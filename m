@@ -1,42 +1,42 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl_3: 3.0.17 -> 3.0.18
-Date: Wed, 01 Oct 2025 18:56:02 +0000
-Message-ID: <447808.patch.676bb56d5b70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssl_3_4: 3.4.2 -> 3.4.3
+Date: Wed, 01 Oct 2025 18:56:03 +0000
+Message-ID: <447808.patch.3fccc029de46@nixpkgs.nixlore.dev>
 In-Reply-To: <447808@nixpkgs.nixlore.dev>
 References: <447808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447808/commits/676bb56d5b703330447f0d57bc2442489d7cb4fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447808/commits/3fccc029de46530e4af70208fa19beea4ed43c01
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog:
-https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md#changes-between-3017-and-3018-30-sep-2025
+https://github.com/openssl/openssl/blob/openssl-3.4/CHANGES.md#changes-between-342-and-343-30-sep-2025
 
-Fixed CVEs:
+CVEs fixed:
 - CVE-2025-9230
+- CVE-2025-9231
 - CVE-2025-9232
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
-(cherry picked from commit 9e4cf668a33a2478058b4b64b8e4ec1a88876645)
 ---
  pkgs/development/libraries/openssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 89d24f87e30f..a7318c9725bf 100644
+index a7318c9725bf..9a07aec7baf4 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -343,8 +343,8 @@ in
+@@ -366,8 +366,8 @@ in
    };
  
-   openssl_3 = common {
--    version = "3.0.17";
--    hash = "sha256-39135OobV/86bb3msL3D8x21rJnn/dTq+eH7tuwtuM4=";
-+    version = "3.0.18";
-+    hash = "sha256-2Aw09c+QLczx8bXfXruG0DkuNwSeXXPfGzq65y5P/os=";
+   openssl_3_4 = common {
+-    version = "3.4.2";
+-    hash = "sha256-F7AkWfwovkFUcMzKrnQ080lsrBMGuGtSyDiGWA6Cg0w=";
++    version = "3.4.3";
++    hash = "sha256-+nJ+0TmaZOdUAwoDNDUAOZGu42vamlsICZXLKsXPfzc=";
  
      patches = [
        ./3.0/nix-ssl-cert-file.patch
