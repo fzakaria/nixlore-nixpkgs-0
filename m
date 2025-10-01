@@ -1,45 +1,74 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] duckmarines: correct license
-Date: Wed, 01 Oct 2025 18:03:38 +0000
-Message-ID: <447796.patch.f3bd9335ddd8@nixpkgs.nixlore.dev>
-In-Reply-To: <447796@nixpkgs.nixlore.dev>
-References: <447796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot: fix build with gcc15
+Date: Wed, 01 Oct 2025 18:05:25 +0000
+Message-ID: <447797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796/commits/f3bd9335ddd8f11cfd1887b5941c54f227aa45e5
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447797
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/du/duckmarines/package.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+- add patch from merged upstream commit:
+https://github.com/dovecot/core/commit/9f642dd868db6e7401f24e4fb4031b5bdca8aae7
+fixing assert in test-data-stack.c
 
-diff --git a/pkgs/by-name/du/duckmarines/package.nix b/pkgs/by-name/du/duckmarines/package.nix
-index d3bda6ffff96..6482d1928b2c 100644
---- a/pkgs/by-name/du/duckmarines/package.nix
-+++ b/pkgs/by-name/du/duckmarines/package.nix
-@@ -76,7 +76,20 @@ stdenv.mkDerivation rec {
-     description = "Duck-themed action puzzle video game";
-     platforms = lib.platforms.linux;
-     hydraPlatforms = [ ];
--    license = lib.licenses.free;
-+    license = with lib.licenses; [
-+      # code
-+      zlib
-+
-+      # assets
-+      cc-by-sa-40
-+      cc-by-nc-nd-40
-+
-+      # slam
-+      mit
-+
-+      # tserial
-+      unfree
-+    ];
-     downloadPage = "http://tangramgames.dk/games/duckmarines";
-   };
- 
+Fixes build failure with gcc15:
+```
+test-data-stack.c:191: Assert failed: a == b
+data-stack buffer interruption ....................................... : FAILED
+...
+1 / 41563 tests failed
+make: *** [Makefile:704: check-recursive] Error 1
+```
+---
+
+Tested build with:
+```bash
+nix-build --expr 'with import ./. {}; dovecot.override { stdenv = gcc15Stdenv; }'
+```
+Part of fixes for gcc15 update:
+https://github.com/NixOS/nixpkgs/pull/440456
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447797
+base-commit: 5d286bae6c3d942a048c54d1844152e35e64b936
