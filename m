@@ -1,65 +1,55 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "treewide: undo changes causing rebuilds"
-Date: Wed, 01 Oct 2025 13:35:47 +0000
-Message-ID: <447736.patch.b8cf634aa1f6@nixpkgs.nixlore.dev>
-In-Reply-To: <447736@nixpkgs.nixlore.dev>
-References: <447736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gajim: switch to libspelling for spell checking
+Date: Wed, 01 Oct 2025 13:36:10 +0000
+Message-ID: <447737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447736/commits/b8cf634aa1f64ff828a2fe5c729ddce490deab28
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447737
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e098bea39d9d1c15214aa026bb50893a7459b2b0.
----
- .../compilers/gcc/patches/default.nix         |  2 +-
- pkgs/stdenv/generic/make-derivation.nix       | 21 +++++++------------
- 2 files changed, 9 insertions(+), 14 deletions(-)
+- Enable tests
 
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 2c0fa1b40852..619b3a922f31 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -224,7 +224,7 @@ in
-   .${majorVersion} or [ ]
- )
- 
--++ optional targetPlatform.isCygwin (fetchpatch {
-+++ optional (targetPlatform.isWindows || targetPlatform.isCygwin) (fetchpatch {
-   name = "libstdc-fix-compilation-in-freestanding-win32.patch";
-   url = "https://inbox.sourceware.org/gcc-patches/20250922182808.2599390-2-corngood@gmail.com/raw";
-   hash = "sha256-+EYW9lG8CviVX7RyNHp+iX+8BRHUjt5b07k940khbbY=";
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index bbd4c0a14f65..8c291ccf4920 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -706,19 +706,14 @@ let
-               __propagatedImpureHostDeps = computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps;
-             }
-           )
--          // optionalAttrs (isWindows || isCygwin) (
--            let
--              dlls =
--                allowedImpureDLLs
--                ++ lib.optionals isCygwin [
--                  "KERNEL32.dll"
--                  "cygwin1.dll"
--                ];
--            in
--            {
--              allowedImpureDLLs = if dlls != [ ] then dlls else null;
--            }
--          )
-+          // optionalAttrs (isWindows || isCygwin) {
-+            allowedImpureDLLs =
-+              allowedImpureDLLs
-+              ++ lib.optionals isCygwin [
-+                "KERNEL32.dll"
-+                "cygwin1.dll"
-+              ];
-+          }
-           // (
-             if !__structuredAttrs then
-               makeOutputChecks attrs
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447737
+base-commit: c3db796c59c0c5c5ef1e6e8a37f4fc3431f2211a
