@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langsmith: 0.4.29 -> 0.4.31
-Date: Wed, 01 Oct 2025 15:27:33 +0000
-Message-ID: <447763.patch.b60109ab98a7@nixpkgs.nixlore.dev>
-In-Reply-To: <447763@nixpkgs.nixlore.dev>
-References: <447763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nodePackages,vimPlugins}.coc-rls: drop
+Date: Wed, 01 Oct 2025 15:27:45 +0000
+Message-ID: <447754.rc2395019052@nixpkgs.nixlore.dev>
+In-Reply-To: <447754.rc2395015594@nixpkgs.nixlore.dev>
+References: <447754@nixpkgs.nixlore.dev> <447754.rc2395015594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447763/commits/b60109ab98a704fcca87119adae3613527bb0340
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447754#discussion_r2395019052
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langsmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+> @@ -42,6 +42,7 @@ mapAliases (
+>      blueballs-neovim = throw "`blueballs-neovim` has been removed"; # added 2025-06-17
+>      BufOnly = BufOnly-vim;
+>      calendar = calendar-vim;
+> +    coc-rls = throw "coc-rls has been removed, as rls has been archived since 2022. You should use coc-rust-analyzer instead, as rust-analyzer is maintained."; # addedd 2025-10-01
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index e2ab1f82f2b1..ee956d45e690 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.4.29";
-+  version = "0.4.31";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     tag = "v${version}";
--    hash = "sha256-/x8e9ZfHhAQYPtGpp4PRW92QAeLNCPs9p+TnviGg6bY=";
-+    hash = "sha256-lHehU+qJBl1pX7H0QmmmVuMYrcbopQZhmCiyQ6D3k2Q=";
-   };
- 
-   sourceRoot = "${src.name}/python";
+When i say its archived, I'm talking about upstream RLS, which was archived dec 2022.
