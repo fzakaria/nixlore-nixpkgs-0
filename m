@@ -1,41 +1,43 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "martijnbastiaan" <martijnbastiaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] popsicle: enable `versionCheckHook`
-Date: Wed, 01 Oct 2025 08:05:58 +0000
-Message-ID: <447669.patch.abcd6e77d24c@nixpkgs.nixlore.dev>
-In-Reply-To: <447669@nixpkgs.nixlore.dev>
-References: <447669@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ghdl-gcc
+Date: Wed, 01 Oct 2025 08:06:02 +0000
+Message-ID: <447662.c3355211469@nixpkgs.nixlore.dev>
+In-Reply-To: <447662@nixpkgs.nixlore.dev>
+References: <447662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447669/commits/abcd6e77d24c79b3153fcb23a0268c502bc9aff8
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447662#issuecomment-3355211469
+X-GitHub-Login: martijnbastiaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/popsicle/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Minimal reproducer would be to checkout `nixpkgs` and run:
 
-diff --git a/pkgs/by-name/po/popsicle/package.nix b/pkgs/by-name/po/popsicle/package.nix
-index 8a60443de2af..5792c9348792 100644
---- a/pkgs/by-name/po/popsicle/package.nix
-+++ b/pkgs/by-name/po/popsicle/package.nix
-@@ -10,6 +10,7 @@
-   wrapGAppsHook3,
-   gdk-pixbuf,
-   gtk3,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -47,6 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "prefix=$(out)"
-   ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-   meta = {
-     description = "Multiple USB File Flasher";
-     homepage = "https://github.com/pop-os/popsicle";
+```
+nix-build -A ghdl-gcc.passthru.tests
+```
+
+This fails. One of the things I can see is:
+
+```
+/build/source/gcc-14.3.0/libcc1/configure: line 6594: /usr/bin/file: No such file or directory
+```
+
+which happens in a case:
+
+```
+x86_64-*kfreebsd*-gnu|x86_64-*linux*|powerpc*-*linux*| \
+s390*-*linux*|s390*-*tpf*|sparc*-*linux*)
+  # Find out which ABI we are using.
+  echo 'int i;' > conftest.$ac_ext
+  if { { eval echo "\"\$as_me\":${as_lineno-$LINENO}: \"$ac_compile\""; } >&5
+  (eval $ac_compile) 2>&5
+  ac_status=$?
+  $as_echo "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
+  test $ac_status = 0; }; then
+    case `/usr/bin/file conftest.o` in
+      *32-bit*)
+```
+
+Not sure what the correct course of action is: do we patch the configure script? Or can we somehow make `file` available under `/usr/bin`?
