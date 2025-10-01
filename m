@@ -1,19 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "linux: default stdenv.hostPlatform.linux-kernel"
-Date: Wed, 01 Oct 2025 13:16:40 +0000
-Message-ID: <447443.r3289089377@nixpkgs.nixlore.dev>
-In-Reply-To: <447443@nixpkgs.nixlore.dev>
-References: <447443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mmctl: 10.5.10 -> 10.5.11
+Date: Wed, 01 Oct 2025 13:19:26 +0000
+Message-ID: <447397.r3289099916@nixpkgs.nixlore.dev>
+In-Reply-To: <447397@nixpkgs.nixlore.dev>
+References: <447397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447443#pullrequestreview-3289089377
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447397#pullrequestreview-3289099916
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-FYI so that we don't duplicate work: I actually re-did your drvAttrs-removal change a few days ago, I just haven't had the chance to push it. Just thought I might mention it so that we don't duplicate that :))
+Running `mattermost.tests` and testing a quick deployment did not surface any new issue.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447397`
+Commit: `ae4bf390364e7a11bdc6b4d11a071472244e4140`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mattermost
+- mmctl
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
