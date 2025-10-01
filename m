@@ -1,15 +1,19 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Wed, 01 Oct 2025 07:08:45 +0000
-Message-ID: <442904.c3355029162@nixpkgs.nixlore.dev>
-In-Reply-To: <442904@nixpkgs.nixlore.dev>
-References: <442904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 2.0.8 -> 2.0.10
+Date: Wed, 01 Oct 2025 08:19:41 +0000
+Message-ID: <443022.r3288054915@nixpkgs.nixlore.dev>
+In-Reply-To: <443022@nixpkgs.nixlore.dev>
+References: <443022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#issuecomment-3355029162
-X-GitHub-Login: WitteShadovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443022#pullrequestreview-3288054915
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything else that needs to be changed so that the PR can be merged?
+Approved.
+
+Tested on my end, no issues found.
+
+Reviewed-by: ProxyVT <ProxyVT@users.noreply.github.com>
