@@ -1,74 +1,54 @@
-From: "Marta Sokolska" <marta@pionaiki.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pidgin-msn-pecan-crosstalk: init at 0.1.4-unstable-2025-08-11
-Date: Wed, 01 Oct 2025 14:23:51 +0000
-Message-ID: <447748.patch.aa685d6834c6@nixpkgs.nixlore.dev>
-In-Reply-To: <447748@nixpkgs.nixlore.dev>
-References: <447748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.coc-docker: migrate to pkgs/by-name
+Date: Wed, 01 Oct 2025 14:25:09 +0000
+Message-ID: <447749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447748/commits/aa685d6834c658d444a3ce4bb3edc6bfc4e3839e
-X-GitHub-Login: pionaiki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447749
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin/pidgin-plugins/default.nix         |  2 ++
- .../pidgin-msn-pecan-crosstalk/default.nix    | 35 +++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-index 5356d189112e..eb7b78f4c45f 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-@@ -38,6 +38,8 @@ lib.makeScope newScope (
- 
-     pidgin-window-merge = callPackage ./window-merge { };
- 
-+    pidgin-msn-pecan-crosstalk = callPackage ./pidgin-msn-pecan-crosstalk { };
-+
-     purple-discord = callPackage ./purple-discord { };
- 
-     purple-googlechat = callPackage ./purple-googlechat { };
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix
-new file mode 100644
-index 000000000000..c640b19ae44d
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchgit,
-+  pidgin,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pidgin-msn-pecan-crosstalk";
-+  version = "0.1.4-unstable-2025-08-11";
-+  src = fetchgit {
-+    url = "https://git.hiden.cc/CrossTalk/msn-pecan";
-+    rev = "4d064f7665d41bee757a41f3d0c44a1ba2d3ce03";
-+    hash = "sha256-Qh73CQVydS/sx5dHuH3onzjDFq/EwKlWbpsYGhKUkfs=";
-+  };
-+
-+  meta = with lib; {
-+    description = "A modified version of the pidgin-msn-pecan libpurple plugin, updated to connect to the CrossTalk service.";
-+    license = licenses.gpl2Plus;
-+    homepage = "https://git.hiden.cc/CrossTalk/msn-pecan";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pionaiki ];
-+  };
-+
-+  makeFlags = [
-+    "PURPLE_LIBDIR=${placeholder "out"}/lib/purple-2"
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p "$out/lib/purple-2"
-+    install -D -m 755 "./libmsn-pecan.so" "$out/lib/purple-2/libmsn-pecan.so"
-+  '';
-+
-+  buildInputs = [ pidgin ];
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447749
+base-commit: 53253907100a809583c0344bba5743abc45a64b7
