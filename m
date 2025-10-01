@@ -1,30 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: 0.43.0->0.43.1
-Date: Wed, 01 Oct 2025 07:03:18 +0000
-Message-ID: <447654.c3355012020@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 07:03:32 +0000
+Message-ID: <447654.r3287822884@nixpkgs.nixlore.dev>
 In-Reply-To: <447654@nixpkgs.nixlore.dev>
 References: <447654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447654#issuecomment-3355012020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447654#pullrequestreview-3287822884
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 447654`
-Commit: `cabaf20875e382d33d053911d78f47829bb5f76a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
