@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.hxd: 0.3.4 -> 0.3.5
-Date: Wed, 01 Oct 2025 13:58:18 +0000
-Message-ID: <447743.patch.36dddbb1cd9b@nixpkgs.nixlore.dev>
-In-Reply-To: <447743@nixpkgs.nixlore.dev>
-References: <447743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-language-tools: 0.5.1 -> 0.6.0
+Date: Wed, 01 Oct 2025 13:59:11 +0000
+Message-ID: <447558.merged.1759327151@nixpkgs.nixlore.dev>
+In-Reply-To: <447558@nixpkgs.nixlore.dev>
+References: <447558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447743/commits/36dddbb1cd9b2092c9af9e7c2ece35b311b5916b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447558
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/hxd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-index 530351a27dac..42ce81f3af77 100644
---- a/pkgs/development/ocaml-modules/hxd/default.nix
-+++ b/pkgs/development/ocaml-modules/hxd/default.nix
-@@ -10,13 +10,13 @@
- 
- buildDunePackage rec {
-   pname = "hxd";
--  version = "0.3.4";
-+  version = "0.3.5";
- 
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/dinosaure/hxd/releases/download/v${version}/hxd-${version}.tbz";
--    sha256 = "sha256-jor8KLUvHqgt37Dnh3JRB/eMIYSevVzGEBsvG4quDmI=";
-+    sha256 = "sha256-E1I198ErT9/Cpvdk/Qjpq360OIVuAsbmaNc7qJzndEM=";
-   };
- 
-   propagatedBuildInputs = lib.optional withLwt lwt;
+Merged into master as 53253907100a809583c0344bba5743abc45a64b7.
