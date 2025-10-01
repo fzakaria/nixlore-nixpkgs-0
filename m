@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.5.8 -> 2.5.9
-Date: Wed, 01 Oct 2025 00:27:25 +0000
-Message-ID: <447601.merged.1759278445@nixpkgs.nixlore.dev>
-In-Reply-To: <447601@nixpkgs.nixlore.dev>
-References: <447601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemap: 5.11 -> 5.12
+Date: Wed, 01 Oct 2025 00:31:22 +0000
+Message-ID: <447611.r3287156925@nixpkgs.nixlore.dev>
+In-Reply-To: <447611@nixpkgs.nixlore.dev>
+References: <447611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447601
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447611#pullrequestreview-3287156925
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a011a37912f5c81f8414008db565b746ccfb8e3.
+Approved.
+
+Seems like a regular update without any changes required for the module
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
