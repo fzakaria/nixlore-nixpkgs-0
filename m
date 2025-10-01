@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python312Packages.mypy-boto3-ecs: 1.40.29 -> 1.40.42
-Date: Wed, 01 Oct 2025 06:42:59 +0000
-Message-ID: <447652.patch.854590500870@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python312Packages.mypy-boto3-fsx: 1.40.10 -> 1.40.42
+Date: Wed, 01 Oct 2025 06:43:00 +0000
+Message-ID: <447652.patch.48a5ecafc72b@nixpkgs.nixlore.dev>
 In-Reply-To: <447652@nixpkgs.nixlore.dev>
 References: <447652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447652/commits/854590500870858dfeb48e174be1818cf8c15cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447652/commits/48a5ecafc72b6d9457d4fec2b3e8e7e5854583d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 90b2d994d2b0..f2a12d5ee7fb 100644
+index f2a12d5ee7fb..e1ececcd9cd5 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -462,8 +462,8 @@ rec {
-       "sha256-mkaBmHn3LsOHnH4kTWkGbCsL4w/TrPBt/pBXnj+1Ai8=";
+@@ -558,8 +558,8 @@ rec {
+       "sha256-BpY3WWeFvaGfDaGk/dxJijSK3giz7wrgvHk/lKOaxzk=";
  
-   mypy-boto3-ecs =
--    buildMypyBoto3Package "ecs" "1.40.29"
--      "sha256-EDI1QRd8X3KbDuqb42Kfoe8YtWBll5T+zwkGNj3JYaQ=";
-+    buildMypyBoto3Package "ecs" "1.40.42"
-+      "sha256-1U8AdbZK5u7HVuuCPoeyMqSzQDZEzfYfJzqf1mAjqVI=";
+   mypy-boto3-fsx =
+-    buildMypyBoto3Package "fsx" "1.40.10"
+-      "sha256-E9s3Mh66bXUsy/BUPorYaOp58hkY0HpkyX3dX0OsXz4=";
++    buildMypyBoto3Package "fsx" "1.40.42"
++      "sha256-phgje7MZt9KoKUb6bQYqZ4/BqjYflEDPJ/uN7J04zuE=";
  
-   mypy-boto3-efs =
-     buildMypyBoto3Package "efs" "1.40.0"
+   mypy-boto3-gamelift =
+     buildMypyBoto3Package "gamelift" "1.40.0"
