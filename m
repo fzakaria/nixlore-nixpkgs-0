@@ -1,60 +1,47 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "Leon Hubrich" <mail@leon-hubrich.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv: 1.18.1 -> 1.18.2
-Date: Wed, 01 Oct 2025 12:52:21 +0000
-Message-ID: <447725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv: 1.18.1 -> 1.18.2
+Date: Wed, 01 Oct 2025 12:52:22 +0000
+Message-ID: <447725.patch.c7d533ba36ed@nixpkgs.nixlore.dev>
+In-Reply-To: <447725@nixpkgs.nixlore.dev>
+References: <447725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447725/commits/c7d533ba36ed8c1ec18e0f41af32ef2277a4973e
 X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the version number and hashes.
-
-The changelog of upstream is in https://www.makemkv.com/download/
-
-I've successfully built and tested it with `allowUnfree = true` on x86_64-linux.
-Both the UI (`makemkv`) and CLI (`makemkvcon`) versions run as expected.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/makemkv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447725
-base-commit: ee4cd98afba682ca27242f2d7fdbd8583f6ef51a
+diff --git a/pkgs/by-name/ma/makemkv/package.nix b/pkgs/by-name/ma/makemkv/package.nix
+index 83bfb1c94de4..5c18ed3bf0c9 100644
+--- a/pkgs/by-name/ma/makemkv/package.nix
++++ b/pkgs/by-name/ma/makemkv/package.nix
+@@ -18,21 +18,21 @@
+ }:
+ 
+ let
+-  version = "1.18.1";
++  version = "1.18.2";
+   # Using two URLs as the first one will break as soon as a new version is released
+   src_bin = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
+     ];
+-    hash = "sha256-sWV2ZR6t7DWF6BeEOioaDryqcTuJ3R4CDYsdBW3bL9Y=";
++    hash = "sha256-v8THzrwPAEl2cf/Vbmo08HcKnmr37/LwEn76FD8oY24=";
+   };
+   src_oss = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
+     ];
+-    hash = "sha256-3Efu+x5o99U55LB5u5POZBRBBK0jPeVoGJOYEOzQO3s=";
++    hash = "sha256-uUl/VVXCV/XTx/GLarA8dM/z6kQ36ANJ1hjRFb9fpEU=";
+   };
+ in
+ stdenv.mkDerivation {
