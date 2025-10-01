@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.143.1 -> 1.144.1
-Date: Wed, 01 Oct 2025 13:50:33 +0000
-Message-ID: <447599.merged.1759326633@nixpkgs.nixlore.dev>
-In-Reply-To: <447599@nixpkgs.nixlore.dev>
-References: <447599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fastcdr: 2.3.1 -> 2.3.2
+Date: Wed, 01 Oct 2025 13:54:05 +0000
+Message-ID: <447588.merged.1759326845@nixpkgs.nixlore.dev>
+In-Reply-To: <447588@nixpkgs.nixlore.dev>
+References: <447588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447599
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447588
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca0d96f9dc387e909c5e5d242f40ea31a354ff03.
+Merged into release-25.05 as 840e8405978644a20844b54e70a09b518f5c7709.
