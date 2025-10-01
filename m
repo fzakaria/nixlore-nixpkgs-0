@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openobserve: fix checkPhase on Darwin
-Date: Wed, 01 Oct 2025 00:52:17 +0000
-Message-ID: <447421.c3354285502@nixpkgs.nixlore.dev>
-In-Reply-To: <447421@nixpkgs.nixlore.dev>
-References: <447421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnotify: 0.8.6 -> 0.8.7
+Date: Wed, 01 Oct 2025 03:04:19 +0000
+Message-ID: <447288.c3354532551@nixpkgs.nixlore.dev>
+In-Reply-To: <447288@nixpkgs.nixlore.dev>
+References: <447288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447421#issuecomment-3354285502
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447288#issuecomment-3354532551
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, please ping me when youve had time and ill review again.
+Fixed darwin build.
