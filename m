@@ -1,57 +1,93 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] symengine: modernize; fix downstream build with cmake v4
-Date: Wed, 01 Oct 2025 05:36:45 +0000
-Message-ID: <447644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.symengine: cleanup
+Date: Wed, 01 Oct 2025 05:36:46 +0000
+Message-ID: <447644.patch.1d4e4b48d918@nixpkgs.nixlore.dev>
+In-Reply-To: <447644@nixpkgs.nixlore.dev>
+References: <447644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447644/commits/1d4e4b48d918bf1dbaa6181223bd03d778ea0724
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SymEngineConfig.cmake declare cmake_minimum_required(VERSION 2.8.12).
-This block downstream build with Cmake v4 .e.g python3Packages.symengine.
-We apply patches from upstream to upgrade it's supported cmake version range.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/symengine/default.nix      | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447644
-base-commit: 73bb504135b1fbf1226cda0096774f08cc6813ad
+diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
+index 9b5a0b4fd9ec..0033cc62d303 100644
+--- a/pkgs/development/python-modules/symengine/default.nix
++++ b/pkgs/development/python-modules/symengine/default.nix
+@@ -3,19 +3,17 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   cython,
++  setuptools,
+   cmake,
+   symengine,
+   pytest,
+   sympy,
+   python,
+-  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "symengine";
+   version = "0.14.1";
+-
+-  build-system = [ setuptools ];
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -25,19 +23,24 @@ buildPythonPackage rec {
+     hash = "sha256-adzODm7gAqwAf7qzfRQ1AG8mC3auiXM4OsV/0h+ZmUg=";
+   };
+ 
+-  env = {
+-    SymEngine_DIR = "${symengine}";
+-  };
+-
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace-fail "'cython>=0.29.24'" "'cython'"
+   '';
+ 
++  build-system = [
++    cython
++    setuptools
++  ];
++
+   dontUseCmakeConfigure = true;
++
+   nativeBuildInputs = [
+     cmake
+-    cython
++  ];
++
++  buildInputs = [
++    symengine
+   ];
+ 
+   nativeCheckInputs = [
+@@ -47,15 +50,17 @@ buildPythonPackage rec {
+ 
+   checkPhase = ''
+     runHook preCheck
++
+     mkdir empty && cd empty
+     ${python.interpreter} ../bin/test_python.py
++
+     runHook postCheck
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library providing wrappers to SymEngine";
+     homepage = "https://github.com/symengine/symengine.py";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+ }
