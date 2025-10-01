@@ -1,15 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_libre: remove
-Date: Wed, 01 Oct 2025 08:29:41 +0000
-Message-ID: <447671.c3355286466@nixpkgs.nixlore.dev>
-In-Reply-To: <447671@nixpkgs.nixlore.dev>
-References: <447671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-cli: add python3 to its environment
+Date: Wed, 01 Oct 2025 08:30:13 +0000
+Message-ID: <447649.c3355288395@nixpkgs.nixlore.dev>
+In-Reply-To: <447649@nixpkgs.nixlore.dev>
+References: <447649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447671#issuecomment-3355286466
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447649#issuecomment-3355288395
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is the right time for this now that for the first time in ages, we've had somebody show up with interest in the package and an update PR to fix it? https://github.com/NixOS/nixpkgs/pull/447657
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447649`
+Commit: `98e374d51de2d34b3a0971407f353aa8d0013909`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- arduino-ci
+- arduino-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- arduino-ci
+- arduino-cli
