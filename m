@@ -1,17 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scotch: 7.0.9 -> 7.0.10
-Date: Wed, 01 Oct 2025 09:37:09 +0000
-Message-ID: <447645.c3355517054@nixpkgs.nixlore.dev>
-In-Reply-To: <447645@nixpkgs.nixlore.dev>
-References: <447645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glide-browser: init
+Date: Wed, 01 Oct 2025 09:39:18 +0000
+Message-ID: <447604.rc2394001072@nixpkgs.nixlore.dev>
+In-Reply-To: <447604.rc2393776592@nixpkgs.nixlore.dev>
+References: <447604@nixpkgs.nixlore.dev> <447604.rc2393776592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447645#issuecomment-3355517054
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447604#discussion_r2394001072
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Musl is fixed since upstream https://gitlab.inria.fr/scotch/scotch/-/commit/6721dcde654fa549008b687629bbbea0c8fb2f46 (basically the patch i proposed in https://github.com/NixOS/nixpkgs/pull/431612, which i now upstreamed). We should add it to tests so we can quickly spot regressions.
-- The update script allows us to not rely on repology.
-- It makes little sense to update the comment regarding tests, ideally we keep the knowledge *since when* it was broken - testing it is still broken is trivial and there are no shortcuts
+> diff --git a/pkgs/by-name/gl/glide-browser/package.nix b/pkgs/by-name/gl/glide-browser/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +
+> +    pnpmDeps = pnpm.fetchDeps {
+> +      inherit (finalAttrs) pname version src;
+> +      fetcherVersion = 2;
+> +      hash = "sha256-qi/pXZVMnRSLauMGqPisfB4uRl4zBoL4A8rqNPrfYsE=";
+> +    };
+> +
+> +    buildPhase = ''
+
+yes
