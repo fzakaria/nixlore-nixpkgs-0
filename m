@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.google-beta: 7.3.0 -> 7.5.0
-Date: Wed, 01 Oct 2025 07:46:32 +0000
-Message-ID: <447667.patch.edbe92d26dc7@nixpkgs.nixlore.dev>
-In-Reply-To: <447667@nixpkgs.nixlore.dev>
-References: <447667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/slack: add wayland platform flag
+Date: Wed, 01 Oct 2025 07:48:14 +0000
+Message-ID: <447634.c3355160742@nixpkgs.nixlore.dev>
+In-Reply-To: <447634@nixpkgs.nixlore.dev>
+References: <447634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447667/commits/edbe92d26dc7c414e9524e0bad49acb17b1c4903
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447634#issuecomment-3355160742
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This should not be necessary once upstream updates their vendored electron to 38.2.0.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9bc45762bb02..f3818b557f35 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -534,13 +534,13 @@
-     "vendorHash": "sha256-cQybnUaDLVmQrtFkiI5k3OwqN9Oks+J1H2kbkNjO4jc="
-   },
-   "google-beta": {
--    "hash": "sha256-HDTjSxx3TE69B7DvJbn/b67IH/S4IXvXGVTFwrgAWZE=",
-+    "hash": "sha256-efZ/NHcYSv7CSO6gN6DY43px6kJR7KrlOp+HamrvssY=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-google-beta",
--    "rev": "v7.3.0",
-+    "rev": "v7.5.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-9tXElUSD6WSfEn6Urt0GZFkxGXj/iUO83ZkKw3GfAgo="
-+    "vendorHash": "sha256-Bii3UrY1WbhewgsURxq7gGVqT1WSszFkif0V88hiyZo="
-   },
-   "googleworkspace": {
-     "hash": "sha256-dedYnsKHizxJZibuvJOMbJoux0W6zgKaK5fxIofKqCY=",
+EDIT: Our own `electron_38` has already been updated to 38.2.0 https://tracker.nixos.c3d2.de/?pr=447306
