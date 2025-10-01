@@ -1,15 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.11.12-26.BETA -> 8.11.14-19.BETA
-Date: Wed, 01 Oct 2025 17:17:42 +0000
-Message-ID: <447782.merged.1759339062@nixpkgs.nixlore.dev>
-In-Reply-To: <447782@nixpkgs.nixlore.dev>
-References: <447782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.project-nvim: 2025-09-26 -> 2025-10-01
+Date: Wed, 01 Oct 2025 17:19:24 +0000
+Message-ID: <447784.merged.1759339164@nixpkgs.nixlore.dev>
+In-Reply-To: <447784@nixpkgs.nixlore.dev>
+References: <447784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447784
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93e00e88d387fdd7f40355a40ef226e214437e48.
+Merged into master as 6d444f111d150419695bbb25223b66241ae7ce8b.
