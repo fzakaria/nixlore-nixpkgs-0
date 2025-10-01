@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.16 -> 6.17
-Date: Wed, 01 Oct 2025 10:18:15 +0000
-Message-ID: <447500.c3355667686@nixpkgs.nixlore.dev>
-In-Reply-To: <447500@nixpkgs.nixlore.dev>
-References: <447500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: fix the buildEnv if extensionName is not present for an extension
+Date: Wed, 01 Oct 2025 10:20:19 +0000
+Message-ID: <447422.r3288448055@nixpkgs.nixlore.dev>
+In-Reply-To: <447422@nixpkgs.nixlore.dev>
+References: <447422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447500#issuecomment-3355667686
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447422#pullrequestreview-3288448055
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the darwin runners have problems and are not completing their jobs. The job to run the status check only runs when all others have completed.
+Changes requested.
 
-https://www.githubstatus.com/incidents/071h21gptcp0
+This sounds like a hacky way to work around a packaging bug to me.
 
-Edit: Aka, this will require just some more waiting until that is resolved and should then turn green.
+Also, `buildPecl` is already setting `extensionName` to `pname` already by default?
