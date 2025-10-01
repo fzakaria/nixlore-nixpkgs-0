@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runapp: init at 0.4.1
-Date: Wed, 01 Oct 2025 18:08:32 +0000
-Message-ID: <447721.r3290403867@nixpkgs.nixlore.dev>
-In-Reply-To: <447721@nixpkgs.nixlore.dev>
-References: <447721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium,chromedriver: 140.0.7339.207 -> 141.0.7390.54
+Date: Wed, 01 Oct 2025 18:09:27 +0000
+Message-ID: <447766.merged.1759342167@nixpkgs.nixlore.dev>
+In-Reply-To: <447766@nixpkgs.nixlore.dev>
+References: <447766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447721#pullrequestreview-3290403867
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447766
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Merged into master as df096662db2971825a4efafc969889a98605eec1.
