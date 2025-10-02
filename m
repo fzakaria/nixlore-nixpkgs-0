@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KuzushiCat" <KuzushiCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] museeks: 0.23.0 -> 0.23.1
-Date: Thu, 02 Oct 2025 10:25:29 +0000
-Message-ID: <447964.patch.66d065fd52a4@nixpkgs.nixlore.dev>
-In-Reply-To: <447964@nixpkgs.nixlore.dev>
-References: <447964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.jetpack-io.devbox: init at 0.1.6
+Date: Thu, 02 Oct 2025 10:25:48 +0000
+Message-ID: <447799.rc2398215110@nixpkgs.nixlore.dev>
+In-Reply-To: <447799.rc2395992960@nixpkgs.nixlore.dev>
+References: <447799@nixpkgs.nixlore.dev> <447799.rc2395992960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447964/commits/66d065fd52a40bc2e85b404360162254b372d4ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447799#discussion_r2398215110
+X-GitHub-Login: KuzushiCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/museeks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/jetpack-io.devbox/default.nix b/pkgs/applications/editors/vscode/extensions/jetpack-io.devbox/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  mktplcRef = {
+> +    name = "devbox";
+> +    publisher = "jetpack-io";
+> +    version = "0.1.6";
+> +    hash = "sha256-cPlMZzF3UNVJCz16TNPoiGknukEWXNNXnjZVMyp/Dz8=";
+> +  };
+> +
+> +  passthru.updateScript = vscode-extension-update-script { };
 
-diff --git a/pkgs/by-name/mu/museeks/package.nix b/pkgs/by-name/mu/museeks/package.nix
-index a4ab04904132..4e22223b448a 100644
---- a/pkgs/by-name/mu/museeks/package.nix
-+++ b/pkgs/by-name/mu/museeks/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "museeks";
--  version = "0.23.0";
-+  version = "0.23.1";
- 
-   src = fetchurl {
-     url = "https://github.com/martpie/museeks/releases/download/${finalAttrs.version}/Museeks_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-CT/P6tVgS7KD401ZktJBz1rk9CAz6gCm5zefud+prqQ=";
-+    hash = "sha256-bji49ncJriDGrYoC0VYfblcGPDU66Ep+c/z9FNEXnkI=";
-   };
- 
-   nativeBuildInputs = [
+Thank you for the input, I will remove the line.
