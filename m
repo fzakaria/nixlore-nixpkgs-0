@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2025.09.13 -> 2025.09.27.post4
-Date: Thu, 02 Oct 2025 11:47:49 +0000
-Message-ID: <447974.patch.7fa9199d8966@nixpkgs.nixlore.dev>
-In-Reply-To: <447974@nixpkgs.nixlore.dev>
-References: <447974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-cognitiveservices: 13.7.0 -> 14.0.0
+Date: Thu, 02 Oct 2025 11:49:37 +0000
+Message-ID: <447967.rc2398498533@nixpkgs.nixlore.dev>
+In-Reply-To: <447967.patch.c74243f200fa@nixpkgs.nixlore.dev>
+References: <447967@nixpkgs.nixlore.dev> <447967.patch.c74243f200fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447974/commits/7fa9199d896609578e46a20b9bcf441ae7d68cd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447967#discussion_r2398498533
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+> @@ -12,15 +12,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "azure-mgmt-cognitiveservices";
+> -  version = "13.7.0";
+> +  version = "14.0.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index 1b6c801fe163..bc6ce0bdd363 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2025.09.13";
-+  version = "2025.09.27.post4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-Qcf4hZ1MWH2FHWIvaQGjsd5uwNEaV+MTAFaQm0mwLNs=";
-+    hash = "sha256-b+7K5qpIo1Yfeg18bYMCYVvHgr/7NKiZoelFdtq+KZo=";
-   };
- 
-   postPatch = ''
+```suggestion
+  disabled = pythonOlder "3.9";
+```
+or remove
