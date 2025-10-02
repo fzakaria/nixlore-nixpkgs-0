@@ -1,55 +1,238 @@
-From: "cmdorexe" <cmdorexe@users.noreply.github.com>
+From: "joyfulcat" <matyias13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Waterfox: init 6.6.3
-Date: Thu, 02 Oct 2025 23:43:26 +0000
-Message-ID: <448095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] waterfox: init at 6.5.4
+Date: Thu, 02 Oct 2025 23:43:27 +0000
+Message-ID: <448095.patch.5a68a7511360@nixpkgs.nixlore.dev>
+In-Reply-To: <448095@nixpkgs.nixlore.dev>
+References: <448095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448095/commits/5a68a75113608f886389900e1e01daa25c1c438f
 X-GitHub-Login: cmdorexe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Update Waterfox. May I add guthub actions 4 auto update waterfox?
-[waterfox: init at 6.5.6](https://github.com/NixOS/nixpkgs/pull/388679)
-
-- Built on platform:
-  - [*] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [*] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [*] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [*] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/browsers/waterfox/default.nix  | 213 ++++++++++++++++++
+ 1 file changed, 213 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/waterfox/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448095
-base-commit: a2d829eaa7a455eaa3013c45f6431e705702dd46
+diff --git a/pkgs/applications/networking/browsers/waterfox/default.nix b/pkgs/applications/networking/browsers/waterfox/default.nix
+new file mode 100644
+index 000000000000..d34528e3615a
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/waterfox/default.nix
+@@ -0,0 +1,213 @@
++➜  ~ cat /media/mm/Ventoy/default.nix 
++{ lib
++, stdenv
++, fetchurl
++, wrapGAppsHook
++, alsa-lib
++, at-spi2-atk
++, at-spi2-core
++, atk
++, cairo
++, cups
++, dbus-glib
++, libnotify
++, libdrm
++, libxkbcommon
++, mesa
++, nspr
++, nss
++, pango
++, systemd
++, libpulseaudio
++, gdk-pixbuf
++, gtk3
++, makeDesktopItem
++, unzip
++, libX11
++, libXScrnSaver
++, libXcomposite
++, libXcursor
++, libXdamage
++, libXext
++, libXfixes
++, libXi
++, libXrandr
++, libXrender
++, libXtst
++, libxcb
++, writeText
++, patchelf
++, makeWrapper
++, libGL
++, ffmpeg
++, glib
++, pciutils  # Added for libpci.so
++}:
++
++let
++  version = "6.5.4";
++  
++  desktopItem = makeDesktopItem {
++    name = "waterfox";
++    exec = "waterfox %U";
++    icon = "waterfox";
++    desktopName = "Waterfox";
++    genericName = "Web Browser";
++    categories = [ "Network" "WebBrowser" ];
++    mimeTypes = [
++      "text/html"
++      "text/xml"
++      "application/xhtml+xml"
++      "application/vnd.mozilla.xul+xml"
++      "x-scheme-handler/http"
++      "x-scheme-handler/https"
++      "x-scheme-handler/ftp"
++    ];
++  };
++  
++  prefsFile = writeText "waterfox-prefs.js" ''
++    // Disable automatic updates and notifications
++    pref("app.update.auto", false);
++    pref("app.update.enabled", false);
++    pref("browser.crashReports.unsubmittedCheck.enabled", false);
++  '';
++
++in stdenv.mkDerivation rec {
++  pname = "waterfox";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://cdn1.waterfox.net/waterfox/releases/${version}/Linux_x86_64/waterfox-${version}.tar.bz2";
++    sha256 = "d73a14315199a88d91b42b6d7f8dd6d427962d8a10d23c6717ac749f42292d0d";
++  };
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++    unzip
++    patchelf
++    makeWrapper
++  ];
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-atk
++    at-spi2-core
++    atk
++    cairo
++    cups
++    dbus-glib
++    libnotify
++    libdrm
++    libxkbcommon
++    mesa
++    nspr
++    nss
++    pango
++    systemd
++    libpulseaudio
++    gdk-pixbuf
++    gtk3
++    libX11
++    libXScrnSaver
++    libXcomposite
++    libXcursor
++    libXdamage
++    libXext
++    libXfixes
++    libXi
++    libXrandr
++    libXrender
++    libXtst
++    libxcb
++    stdenv.cc.cc.lib
++    libGL
++    ffmpeg
++    glib
++    pciutils  # Added here
++  ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,opt,share/applications}
++    cp -r . $out/opt/waterfox
++
++    # Wrap the binary with LD_LIBRARY_PATH
++    makeWrapper $out/opt/waterfox/waterfox-bin $out/bin/waterfox \
++      --set GTK_IM_MODULE gtk-im-context-simple \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
++
++    # Install desktop file
++    cp ${desktopItem}/share/applications/* $out/share/applications/
++
++    # Install icon
++    mkdir -p $out/share/icons/hicolor/256x256/apps
++    cp $out/opt/waterfox/browser/chrome/icons/default/default256.png \
++      $out/share/icons/hicolor/256x256/apps/waterfox.png
++
++    # Install preferences
++    mkdir -p $out/opt/waterfox/browser/defaults/preferences
++    cp ${prefsFile} $out/opt/waterfox/browser/defaults/preferences/nix-prefs.js
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    # Patch only dynamically linked .so files
++    find $out/opt/waterfox -type f -name "*.so" -exec sh -c '
++      if patchelf --print-interpreter "{}" >/dev/null 2>&1; then
++        patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath "${lib.makeLibraryPath buildInputs}:$out/opt/waterfox" \
++          "{}"
++      fi
++    ' \;
++
++    # Patch the main binary
++    patchelf \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      --set-rpath "${lib.makeLibraryPath buildInputs}:$out/opt/waterfox" \
++      $out/opt/waterfox/waterfox-bin
++
++    # Patch glxtest for GPU detection
++    patchelf \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      --set-rpath "${lib.makeLibraryPath buildInputs}:$out/opt/waterfox" \
++      $out/opt/waterfox/glxtest
++
++    # Patch vaapitest for video acceleration
++    patchelf \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      --set-rpath "${lib.makeLibraryPath buildInputs}:$out/opt/waterfox" \
++      $out/opt/waterfox/vaapitst
++
++    # Copy NSPR libraries
++    cp -L ${nspr}/lib/libnspr4.so $out/opt/waterfox/
++    cp -L ${nspr}/lib/libplc4.so $out/opt/waterfox/
++    cp -L ${nspr}/lib/libplds4.so $out/opt/waterfox/
++    
++    # Copy NSS libraries if not already present
++    for lib in ${nss}/lib/lib{nss3,nssutil3,smime3,ssl3}.so; do
++      if [ ! -e $out/opt/waterfox/$(basename $lib) ]; then
++        cp -L $lib $out/opt/waterfox/
++      fi
++    done
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:$out/share"
++    )
++  '';
++
++  meta = with lib; {
++    description = "A privacy-focused, multi-platform web browser";
++    homepage = "https://www.waterfox.net/";
++    license = licenses.mpl20;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ joyfulcat ];
++  };
++}
