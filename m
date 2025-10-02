@@ -1,72 +1,94 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] displaylink: 6.1.0 -> 6.2.0
-Date: Thu, 02 Oct 2025 10:10:28 +0000
-Message-ID: <447963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] displaylink: 6.1.0 -> 6.2.0
+Date: Thu, 02 Oct 2025 10:10:29 +0000
+Message-ID: <447963.patch.bb0aced87c93@nixpkgs.nixlore.dev>
+In-Reply-To: <447963@nixpkgs.nixlore.dev>
+References: <447963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447963/commits/bb0aced87c93e66fa23ba519a0e4a894504be49a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has been created to check if it would solve my display issue with my new laptop. Sadly, it doesn't fix it, I guess I have to wait a bit given the fact that the laptop is brand new.
-
-However, the update seem to work. Please test it as well and when I have a positive review, I'll merge it.
-
-Tested locally with:
-```nix
-system.replaceDependencies.replacements = [
-  {
-    oldDependency = pkgs.displaylink;
-    newDependency = pkgs.displaylink.overrideAttrs (oldAttrs: {
-      version = "6.2.0-30";
-      src = pkgs.fetchurl {
-        url = "https://www.synaptics.com/sites/default/files/exe_files/2025-09/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.2-EXE.zip";
-        hash = "sha256-JQO7eEz4pdoPkhcn9tIuy5R4KyfsCniuw6eXw/rLaYE=";
-      };
-    });
-  }
-];
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../os-specific/linux/displaylink/default.nix | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447963
-base-commit: 209483abf59417e7d897ad0202797376d1a4c460
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index 39389a93da74..e6b58bf48bdb 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -28,28 +28,28 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "displaylink";
+-  version = "6.1.0-17";
++  version = "6.2.0-30";
+ 
+   src = requireFile rec {
+-    name = "displaylink-610.zip";
+-    hash = "sha256-RJgVrX+Y8Nvz106Xh+W9N9uRLC2VO00fBJeS8vs7fKw=";
++    name = "displaylink-620.zip";
++    hash = "sha256-JQO7eEz4pdoPkhcn9tIuy5R4KyfsCniuw6eXw/rLaYE=";
+     message = ''
+       In order to install the DisplayLink drivers, you must first
+       comply with DisplayLink's EULA and download the binaries and
+       sources from here:
+ 
+-      https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-61
++      https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-62
+ 
+       Once you have downloaded the file, please use the following
+       commands and re-run the installation:
+ 
+-      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu6.1-EXE.zip" \$PWD/${name}
++      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu6.2-EXE.zip" \$PWD/${name}
+       nix-prefetch-url file://\$PWD/${name}
+ 
+       Alternatively, you can use the following command to download the
+       file directly:
+ 
+-      nix-prefetch-url --name ${name} https://www.synaptics.com/sites/default/files/exe_files/2024-10/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.1-EXE.zip
++      nix-prefetch-url --name ${name} https://www.synaptics.com/sites/default/files/exe_files/2025-09/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.2-EXE.zip
+     '';
+   };
+ 
+@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
++
+     install -Dt $out/lib/displaylink *.spkg
+     install -Dm755 ${bins}/DisplayLinkManager $out/bin/DisplayLinkManager
+     mkdir -p $out/lib/udev/rules.d $out/share
+@@ -81,17 +82,18 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # We introduce a dependency on the source file so that it need not be redownloaded everytime
+     echo $src >> "$out/share/workspace_dependencies.pin"
++
+     runHook postInstall
+   '';
+ 
+   dontStrip = true;
+   dontPatchELF = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "DL-7xxx, DL-6xxx, DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
+     homepage = "https://www.displaylink.com/";
+     hydraPlatforms = [ ];
+-    license = licenses.unfree;
++    license = lib.licenses.unfree;
+     mainProgram = "DisplayLinkManager";
+     maintainers = [ ];
+     platforms = [
+@@ -99,6 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "i686-linux"
+       "aarch64-linux"
+     ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ })
