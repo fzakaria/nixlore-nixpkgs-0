@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rpcs3: 0.0.37 -> 0.0.38
-Date: Thu, 02 Oct 2025 21:05:43 +0000
-Message-ID: <448077.patch.d7cf90125a50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rpcs3: unvendor some dependencies
+Date: Thu, 02 Oct 2025 21:05:44 +0000
+Message-ID: <448077.patch.ba76e2f7af21@nixpkgs.nixlore.dev>
 In-Reply-To: <448077@nixpkgs.nixlore.dev>
 References: <448077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448077/commits/d7cf90125a50c3583c9afe64bdc48e68b3a9d320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448077/commits/ba76e2f7af216d35cdfa1fe1e7d8456ad3dfbefb
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/rp/rpcs3/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/by-name/rp/rpcs3/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index e0c9abfbc793..a30bbd580a6d 100644
+index a30bbd580a6d..ed68bcb2ec19 100644
 --- a/pkgs/by-name/rp/rpcs3/package.nix
 +++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   nix-update-script,
-   cmake,
-   pkg-config,
-@@ -46,24 +45,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpcs3";
--  version = "0.0.37";
-+  version = "0.0.38";
+@@ -33,6 +33,13 @@
+   waylandSupport ? true,
+   wayland,
+   wrapGAppsHook3,
++  miniupnpc,
++  rtmidi,
++  asmjit,
++  glslang,
++  zstd,
++  hidapi,
++  vulkan-memory-allocator,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "RPCS3";
-     repo = "rpcs3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/ve1qe76Rc+mXHemq8DI2U9IP6+tPV5m5SNh/wmppEw=";
-+    hash = "sha256-HaguOzCN0/FvAb0b4RZWnw9yvVum14wEj26WnqOnSag=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      # https://github.com/RPCS3/rpcs3/pull/17316
--      url = "https://github.com/RPCS3/rpcs3/commit/bad6e992586264344ee1a3943423863d2bd39b45.patch?full_index=1";
--      hash = "sha256-rSyA1jcmRiV6m8rPKqTnDFuBh9WYFTGmyTSU2qrd+Go=";
--    })
--  ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   preConfigure = ''
+ let
+@@ -80,6 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "USE_SYSTEM_SDL" true)
+     (lib.cmakeBool "USE_SYSTEM_OPENCV" true)
+     (lib.cmakeBool "USE_SYSTEM_CUBEB" true)
++    (lib.cmakeBool "USE_SYSTEM_MINIUPNPC" true)
++    (lib.cmakeBool "USE_SYSTEM_RTMIDI" true)
++    (lib.cmakeBool "USE_SYSTEM_GLSLANG" true)
++    (lib.cmakeBool "USE_SYSTEM_ZSTD" true)
++    (lib.cmakeBool "USE_SYSTEM_HIDAPI" true)
++    (lib.cmakeBool "USE_SYSTEM_VULKAN_MEMORY_ALLOCATOR" true)
+     (lib.cmakeBool "USE_SDL" true)
+     (lib.cmakeBool "WITH_LLVM" true)
+     (lib.cmakeBool "BUILD_LLVM" false)
+@@ -121,6 +134,13 @@ stdenv.mkDerivation (finalAttrs: {
+     libSM
+     opencv.cxxdev
+     cubeb
++    miniupnpc
++    rtmidi
++    asmjit
++    glslang
++    zstd
++    hidapi
++    vulkan-memory-allocator
+   ]
+   ++ lib.optional faudioSupport faudio
+   ++ lib.optionals waylandSupport [
