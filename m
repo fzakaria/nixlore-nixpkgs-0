@@ -1,15 +1,19 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
-Date: Wed, 01 Oct 2025 15:56:09 +0000
-Message-ID: <435914.c3357073459@nixpkgs.nixlore.dev>
-In-Reply-To: <435914@nixpkgs.nixlore.dev>
-References: <435914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libtatsu: init at 1.0.5; idevicerestore: 1.0.0+date=2023-05-23 -> 1.0.0-unstable-2025-08-21
+Date: Thu, 02 Oct 2025 02:09:40 +0000
+Message-ID: <435575.r3291827084@nixpkgs.nixlore.dev>
+In-Reply-To: <435575@nixpkgs.nixlore.dev>
+References: <435575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3357073459
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435575#pullrequestreview-3291827084
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not related directly to this PR, yes, but to OpenSSL QUIC and curl
+Approved.
+
+tested with an iPhone, was able to see device and list available firmware versions. thanks!
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
