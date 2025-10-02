@@ -1,17 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
-Date: Thu, 02 Oct 2025 20:07:25 +0000
-Message-ID: <447400.c3362752475@nixpkgs.nixlore.dev>
-In-Reply-To: <447400@nixpkgs.nixlore.dev>
-References: <447400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnucash: 5.12 -> 5.13
+Date: Thu, 02 Oct 2025 20:09:32 +0000
+Message-ID: <447086.merged.1759435772@nixpkgs.nixlore.dev>
+In-Reply-To: <447086@nixpkgs.nixlore.dev>
+References: <447086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#issuecomment-3362752475
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447086
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have added a NixOS test case.
-
-Thanks! I should've done so myself.
+Merged into master as 6d1ceb6c153cde09753cb37e6873a9344220d361.
