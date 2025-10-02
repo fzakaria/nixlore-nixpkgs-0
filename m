@@ -1,21 +1,21 @@
-From: "cmdorexe" <cmdorexe@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1c enterprise client: init at (8.3.27.1606)
-Date: Thu, 02 Oct 2025 19:11:49 +0000
-Message-ID: <447739.c3362597920@nixpkgs.nixlore.dev>
-In-Reply-To: <447739@nixpkgs.nixlore.dev>
-References: <447739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tts-mod-vault: init at 1.3.0
+Date: Thu, 02 Oct 2025 19:13:28 +0000
+Message-ID: <447885.rc2399832552@nixpkgs.nixlore.dev>
+In-Reply-To: <447885.patch.b48e11d14084@nixpkgs.nixlore.dev>
+References: <447885@nixpkgs.nixlore.dev> <447885.patch.b48e11d14084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447739#issuecomment-3362597920
-X-GitHub-Login: cmdorexe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#discussion_r2399832552
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acid-bong, thanks for pointing out the contribution conventions.
+> diff --git a/pkgs/by-name/tt/tts-mod-vault/pubspec.lock.json b/pkgs/by-name/tt/tts-mod-vault/pubspec.lock.json
 
-I've just reviewed the commit. Requested title format (PROGRAM: CHANGES) has already been applied. The PR and its history should now be fully aligned with the project's standards.
-
-Please note this is an initial commit — the package is stable and runs without crashes, but still a work in progress.
-
-My best regards.
+and probably regenerate this lockfile with
+```sh
+yq . result/pubspec.lock > pkgs/by-name/tt/tts-mod-vault/pubspec.lock.json
+```
+so that Treefmt doesn't complain about it
