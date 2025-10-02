@@ -1,27 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlmod: 0.0.9 -> 0.1.1
-Date: Thu, 02 Oct 2025 16:25:07 +0000
-Message-ID: <446286.rc2399374882@nixpkgs.nixlore.dev>
-In-Reply-To: <446286.rc2399359453@nixpkgs.nixlore.dev>
-References: <446286@nixpkgs.nixlore.dev> <446286.rc2399359453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] snakemake: 9.5.1 -> 9.11.8
+Date: Thu, 02 Oct 2025 17:46:58 +0000
+Message-ID: <446245.r3295737376@nixpkgs.nixlore.dev>
+In-Reply-To: <446245@nixpkgs.nixlore.dev>
+References: <446245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#discussion_r2399374882
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446245#pullrequestreview-3295737376
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlmod/default.nix b/pkgs/development/tools/ocaml/ocamlmod/default.nix
-> @@ -1,56 +1,31 @@
-> [...]
-> +    hash = "sha256-qMG+y/iS+L4qtKiJX01pTTAdQuGLoIA+so1fqY9bm8o=";
-> +  };
->  
-> -  stdenv.mkDerivation
-> -  {
-> -    pname = "ocamlmod";
-> -    version = "0.0.9";
-> +  doCheck = lib.versionAtLeast ocaml.version "4.03";
+Approved.
 
-sorry i dont remember what i was thinking 🤣
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
