@@ -1,36 +1,59 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra: expose all binaries under support dir
-Date: Thu, 02 Oct 2025 15:23:23 +0000
-Message-ID: <448011.patch.636d65a33708@nixpkgs.nixlore.dev>
-In-Reply-To: <448011@nixpkgs.nixlore.dev>
-References: <448011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django_5_2: 5.2.6 -> 5.2.7; python3Packages.django_5_1: 5.1.12 -> 5.1.13
+Date: Thu, 02 Oct 2025 15:31:07 +0000
+Message-ID: <448012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448011/commits/636d65a33708de84e735c3c79cfe6a06a6694020
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448012
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example I am making use of `bsim` tooling
----
- pkgs/tools/security/ghidra/build.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+https://docs.djangoproject.com/en/5.1/releases/5.1.13/
+https://docs.djangoproject.com/en/5.2/releases/5.2.7/
+https://www.djangoproject.com/weblog/2025/oct/01/security-releases/
 
-diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
-index 5171667f2554..987054c50d78 100644
---- a/pkgs/tools/security/ghidra/build.nix
-+++ b/pkgs/tools/security/ghidra/build.nix
-@@ -179,7 +179,11 @@ stdenv.mkDerivation (finalAttrs: {
-   postFixup = ''
-     mkdir -p "$out/bin"
-     ln -s "${pkg_path}/ghidraRun" "$out/bin/ghidra"
--    ln -s "${pkg_path}/support/analyzeHeadless" "$out/bin/ghidra-analyzeHeadless"
-+    for bin ${pkg_path}/support/*; do
-+      if [[ -x $bin ]]; then
-+        ln -s "$bin" "$out/bin/ghidra-$(basename $bin)"
-+      fi
-+    done
-     wrapProgram "${pkg_path}/support/launch.sh" \
-       --set-default NIX_GHIDRAHOME "${pkg_path}/Ghidra" \
-       --prefix PATH : ${lib.makeBinPath [ openjdk21 ]}
+Fixes: CVE-2025-59681, CVE-2025-59682
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448012
+base-commit: f4256365098bdf87646b1705b0146cb28613acb7
