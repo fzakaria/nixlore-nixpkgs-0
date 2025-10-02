@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] signal-desktop: 7.70.0 -> 7.73.0
-Date: Thu, 02 Oct 2025 17:06:45 +0000
-Message-ID: <447978.r3295583794@nixpkgs.nixlore.dev>
-In-Reply-To: <447978@nixpkgs.nixlore.dev>
-References: <447978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.13.2 -> 0.13.4
+Date: Thu, 02 Oct 2025 17:07:54 +0000
+Message-ID: <447780.merged.1759424874@nixpkgs.nixlore.dev>
+In-Reply-To: <447780@nixpkgs.nixlore.dev>
+References: <447780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978#pullrequestreview-3295583794
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447780
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Merged into master as f71c02f85970b87dbedbc6f0042af663404ea15c.
