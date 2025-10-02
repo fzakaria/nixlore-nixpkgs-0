@@ -1,15 +1,19 @@
-From: "istimaldar" <istimaldar@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/rke2: add manifests deployment support
-Date: Wed, 01 Oct 2025 17:24:41 +0000
-Message-ID: <445117.c3357373121@nixpkgs.nixlore.dev>
-In-Reply-To: <445117@nixpkgs.nixlore.dev>
-References: <445117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Thu, 02 Oct 2025 02:03:20 +0000
+Message-ID: <445407.c3358738564@nixpkgs.nixlore.dev>
+In-Reply-To: <445407@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445117#issuecomment-3357373121
-X-GitHub-Login: istimaldar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#issuecomment-3358738564
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I've checked your PR and it works for my use-case. Would love to see it merged, great work. Let me leave feedback on PR.
+> kmonad metadata change at #447134.
+> 
+> Won't comment on the non Haskell stuff.
+
+rebased on top of that
