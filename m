@@ -1,19 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.9.12 -> 1.9.14
-Date: Thu, 02 Oct 2025 21:04:57 +0000
-Message-ID: <447794.r3296398839@nixpkgs.nixlore.dev>
-In-Reply-To: <447794@nixpkgs.nixlore.dev>
-References: <447794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vt-cli: 1.1.1 -> 1.2.0
+Date: Thu, 02 Oct 2025 21:05:14 +0000
+Message-ID: <447809.r3296399471@nixpkgs.nixlore.dev>
+In-Reply-To: <447809@nixpkgs.nixlore.dev>
+References: <447809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447794#pullrequestreview-3296398839
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447809#pullrequestreview-3296399471
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
