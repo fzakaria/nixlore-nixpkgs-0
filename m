@@ -1,31 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: First-class GitHub team support for review requests
-Date: Thu, 02 Oct 2025 12:14:52 +0000
-Message-ID: <447514.c3360917841@nixpkgs.nixlore.dev>
-In-Reply-To: <447514@nixpkgs.nixlore.dev>
-References: <447514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioasuswrt: 1.4.0 -> 1.5.0
+Date: Thu, 02 Oct 2025 12:15:13 +0000
+Message-ID: <447103.c3360919732@nixpkgs.nixlore.dev>
+In-Reply-To: <447103@nixpkgs.nixlore.dev>
+References: <447103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3360917841
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447103#issuecomment-3360919732
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > We should treat this as a separate issue to deal with. I don't think the hash stuff is going to work nicely, because that will be what shows up in review requests, too.
-> 
-> I think that's fine? The team is just an instrument to help a group of people deal with the workload better. It can be a completely arbitrary group of people, not necessarily related to a company, and so from my perspective it is ok to give the team an arbitrary name. I can see that the hash might be confusing to people at first, but once again it can be resolved with proper documentation (i.e. an announcement and team descriptions).
+## `nixpkgs-review` result
 
-The problem of a hash is that it's one-way. That means I have no simple way of taking the hash, and looking at the code files I touched - I will only find the *name* of the team in team-list.nix in there.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also, putting these hash-teams in OWNERS, would be really annoying - because all context is missing.
+Command: `nixpkgs-review pr 447103`
+Commit: `271adc4df7d728deb158b06eee3b98bc17cb0617`
 
-> After all, individual contributors are not required to have a descriptive handle of any kind, you can make your username by base64-ing `/dev/random`. I can't see why not let teams do the same.
+---
+### `x86_64-linux`
 
-That's something different, because the connection mentioned above is still kept. It still wouldn't be better for OWNERS, though.
+  :x: 1 package failed to build:
 
-Yes, maintainers can (and do!) have the same problem where github handle and maintainer entry are different. There have been asks to force them to be the same as well. So this is not something to *encourage*, imho.
+- home-assistant-component-tests.asuswrt
 
-> Ultimately it can be handled by either the Nixpkgs core team or the SC on a case-by-case basis, just as we do with sponsoring and discourse job posts already. Maybe we could have a mixed system, where the already-approved and paying sponsors get a team with their company name, and anyone else can make an opaquely-named team with arbitrary members.
+  :white_check_mark: 4 packages built:
 
-I'm pretty opposed to making any of this be related to "sponsoring or not". I don't want Nixpkgs-the-code to even appear as driven by that.
+- python312Packages.aioasuswrt
+- python312Packages.aioasuswrt.dist
+- python313Packages.aioasuswrt
+- python313Packages.aioasuswrt.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.asuswrt
+<pre>    hassjob.target(*args)
+  File &quot;/build/source/homeassistant/core.py&quot;, line 1436, in __call__
+    self.hass.async_run_hass_job(self.listener_job, event)
+  File &quot;/build/source/homeassistant/core.py&quot;, line 940, in async_run_hass_job
+    return self._async_add_hass_job(hassjob, *args, background=background)
+  File &quot;/build/source/homeassistant/core.py&quot;, line 755, in _async_add_hass_job
+    task = create_eager_task(
+  File &quot;/build/source/homeassistant/util/async_.py&quot;, line 44, in create_eager_task
+    return Task(coro, loop=loop, name=name, eager_start=True)
+Traceback (most recent call last):
+  File &quot;/build/source/homeassistant/components/asuswrt/__init__.py&quot;, line 24, in async_close_connection
+    await router.close()
+  File &quot;/build/source/homeassistant/components/asuswrt/router.py&quot;, line 363, in close
+    await self._api.async_disconnect()
+  File &quot;/build/source/homeassistant/components/asuswrt/bridge.py&quot;, line 227, in async_disconnect
+    self._api.connection.disconnect()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/829wb290i87wngxlh404klwxql5v18p4-python3-3.13.7/lib/python3.13/unittest/mock.py&quot;, line 690, in __getattr__
+    raise AttributeError(&quot;Mock object has no attribute %r&quot; % name)
+AttributeError: Mock object has no attribute &#x27;disconnect&#x27;. Did you mean: &#x27;_disconnect&#x27;?</pre>
