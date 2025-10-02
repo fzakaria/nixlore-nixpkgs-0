@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.32.0 -> 2.33.0
-Date: Thu, 02 Oct 2025 08:17:11 +0000
-Message-ID: <447771.merged.1759393031@nixpkgs.nixlore.dev>
-In-Reply-To: <447771@nixpkgs.nixlore.dev>
-References: <447771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coc-{explorer,git,sh,spell-checker}: migrate from nodePackages
+Date: Thu, 02 Oct 2025 08:21:11 +0000
+Message-ID: <447826.r3293222404@nixpkgs.nixlore.dev>
+In-Reply-To: <447826@nixpkgs.nixlore.dev>
+References: <447826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447771
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447826#pullrequestreview-3293222404
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 106597f1fae18e0266b73f3480a7d1d308d845b9.
+Approved.
+
+Love the change but needs a rebase
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
