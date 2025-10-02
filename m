@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cspell: migrate from nodePackages
-Date: Thu, 02 Oct 2025 08:10:26 +0000
-Message-ID: <447840.r3293167078@nixpkgs.nixlore.dev>
-In-Reply-To: <447840@nixpkgs.nixlore.dev>
-References: <447840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.13.5 -> 0.14.0
+Date: Thu, 02 Oct 2025 08:11:00 +0000
+Message-ID: <447912.merged.1759392660@nixpkgs.nixlore.dev>
+In-Reply-To: <447912@nixpkgs.nixlore.dev>
+References: <447912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447840#pullrequestreview-3293167078
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447912
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Less usage of nodePackages is always nice
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as 59d597e5f2d124bf119576cf89c6a42ef862d14f.
