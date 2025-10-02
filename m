@@ -1,22 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] systemd: v257.9 -> v258
-Date: Sun, 28 Sep 2025 12:19:08 +0000
-Message-ID: <427968.c3343113292@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 21:51:04 +0000
+Message-ID: <427968.c3363338721@nixpkgs.nixlore.dev>
 In-Reply-To: <427968@nixpkgs.nixlore.dev>
 References: <427968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968#issuecomment-3343113292
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968#issuecomment-3363338721
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been trying to build my system with this PR. Notes so far:
+@philiptaron Looks like `udevCheckHook` needs the same `--resolve-names=late` treatment.
 
-### `colord` has a build break in `udevCheckPhase`
-
-```
-/nix/store/jngkccy3ib1dg8pc9308aci7cz9zazw5-colord-1.4.6/lib/udev/rules.d/69-cd-sensors.rules:105 The line has no effect, ignoring.
-/nix/store/jngkccy3ib1dg8pc9308aci7cz9zazw5-colord-1.4.6/lib/udev/rules.d/69-cd-sensors.rules: udev rules check failed.
-```
+I'm putting on the last finishing touches and running the tests, once that's done I think this will be good to go.
