@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozillavpn: 2.31.0 -> 2.31.1
-Date: Thu, 02 Oct 2025 00:28:24 +0000
-Message-ID: <447858.patch.e121e14311ec@nixpkgs.nixlore.dev>
-In-Reply-To: <447858@nixpkgs.nixlore.dev>
-References: <447858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadered: drop
+Date: Thu, 02 Oct 2025 00:34:14 +0000
+Message-ID: <447859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447858/commits/e121e14311ec0839b51acfb52bfcc024f3cab3f1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447859
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b08d5c06f99eac5b9a54e55da6528556de257800)
----
- pkgs/by-name/mo/mozillavpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Cc @Scriptkiddi as the maintainer and sole substantial contributor.
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index 088ece466bd4..f030fca0be29 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mozillavpn";
--  version = "2.31.0";
-+  version = "2.31.1";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-++j3BMTkg5TG09hmsUGDcKbkvTGrd9u0FaRebbOsI3s=";
-+    hash = "sha256-+Aexwj/iNIhriiUrMhtj2c9S3e5jGN7OvREXUzi/03s=";
-   };
-   patches = [ ];
- 
+Broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
+
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` entry added.
+* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447859
+base-commit: ffd85dba25452bccef06610329d23aa2ecc37bf0
