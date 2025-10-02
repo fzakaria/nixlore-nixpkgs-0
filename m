@@ -1,101 +1,61 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.19.1 -> 3.20.1
-Date: Thu, 02 Oct 2025 16:48:58 +0000
-Message-ID: <448002.c3362148193@nixpkgs.nixlore.dev>
-In-Reply-To: <448002@nixpkgs.nixlore.dev>
-References: <448002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] erlang: simplify generic builder and overriding
+Date: Thu, 02 Oct 2025 16:50:25 +0000
+Message-ID: <448033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448002#issuecomment-3362148193
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448033
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The existing API for overriding the erlang package itself is awkward, requires a lot of unnecessary code, and isn't idiomatic. In this I've removed one level of callPackage and simplified the API that's used internally.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+My testing shows this to be an improvement with no breakage, but I would appreciate assistance in any cases others can think of.
 
-Command: `nixpkgs-review pr 448002`
+I've wanted to do this for a while, and it's likely a breaking change, so I'd like to get this in before non-critical freeze if possible.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18199538724
+I also included moving internal packages to use beamPackages. I strongly recommend doing this with an extend if necessary, as it ensures consistent erlang/elixir/etc packages throughout the package set.
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 1 package built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- mieru
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mieru
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mieru
-
----
-
-Error logs: `x86_64-darwin`
-
-mieru
-<pre>Building subPackage ./pkg/version
-Building subPackage ./pkg/version/updater
-Building subPackage ./pkg/version/updater/updaterpb
-Building subPackage ./test/cmd/exampleapiclient
-Building subPackage ./test/cmd/httpserver
-Building subPackage ./test/cmd/sockshttpclient
-Building subPackage ./test/cmd/socksudpclient
-Building subPackage ./test/cmd/udpserver
-buildPhase completed in 59 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
---- FAIL: TestResolveTCPAddr (0.03s)
-    --- FAIL: TestResolveTCPAddr/localhost (0.02s)
-        dns_test.go:77: ResolveTCPAddr() error = lookup localhost on [::1]:53: dial udp [::1]:53: connect: operation not permitted, wantErr false
---- FAIL: TestResolveUDPAddr (0.00s)
-    --- FAIL: TestResolveUDPAddr/localhost (0.00s)
-        dns_test.go:145: ResolveUDPAddr() error = lookup localhost on [::1]:53: dial udp [::1]:53: connect: operation not permitted, wantErr false
-FAIL
-FAIL	github.com/enfein/mieru/v3/apis/common	0.402s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mieru
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-mieru
-<pre>Building subPackage ./pkg/testtool
-Building subPackage ./pkg/version
-Building subPackage ./pkg/version/updater
-Building subPackage ./pkg/version/updater/updaterpb
-Building subPackage ./test/cmd/exampleapiclient
-Building subPackage ./test/cmd/httpserver
-Building subPackage ./test/cmd/sockshttpclient
-Building subPackage ./test/cmd/socksudpclient
-Building subPackage ./test/cmd/udpserver
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
---- FAIL: TestResolveTCPAddr (0.00s)
-    --- FAIL: TestResolveTCPAddr/localhost (0.00s)
-        dns_test.go:77: ResolveTCPAddr() error = lookup localhost on [::1]:53: dial udp [::1]:53: connect: operation not permitted, wantErr false
---- FAIL: TestResolveUDPAddr (0.00s)
-    --- FAIL: TestResolveUDPAddr/localhost (0.00s)
-        dns_test.go:145: ResolveUDPAddr() error = lookup localhost on [::1]:53: dial udp [::1]:53: connect: operation not permitted, wantErr false
-FAIL
-FAIL	github.com/enfein/mieru/v3/apis/common	0.016s
-FAIL</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448033
+base-commit: 9bea8d594d489c2909e7f00bb5aef9e9c31dd241
