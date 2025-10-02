@@ -1,155 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-10-02
-Date: Thu, 02 Oct 2025 17:53:30 +0000
-Message-ID: <447993.c3362358302@nixpkgs.nixlore.dev>
-In-Reply-To: <447993@nixpkgs.nixlore.dev>
-References: <447993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerlab: 0.69.3 -> 0.70.2
+Date: Thu, 02 Oct 2025 17:54:10 +0000
+Message-ID: <448035.c3362361217@nixpkgs.nixlore.dev>
+In-Reply-To: <448035@nixpkgs.nixlore.dev>
+References: <448035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447993#issuecomment-3362358302
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448035#issuecomment-3362361217
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+1. Note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
+2. Package update should only take one commit. Squash your efforts into one.
+3. (not Nixpkgs specific, but something that I consider a universal thing) Do not merge inside the contributing branch, it must remain linear. If you really need a fresher `master`, update `master` and rebase your branch onto it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+See more in the contributing docs.
 
-Command: `nixpkgs-review pr 447993`
-Commit: `76f913f16329f86e840bd7d15ca05644c9d855a0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.godot_resource
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.inko
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.rifleconf
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.godot_resource
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.inko
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.rifleconf
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.godot_resource
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.inko
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.rifleconf
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.godot_resource
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.inko
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.rifleconf
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.vectorcode-nvim
+May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
