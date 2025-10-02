@@ -1,46 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadog-agent: 7.70.2 -> 7.71.2
-Date: Thu, 02 Oct 2025 05:45:17 +0000
-Message-ID: <447905.patch.7d15ad223147@nixpkgs.nixlore.dev>
-In-Reply-To: <447905@nixpkgs.nixlore.dev>
-References: <447905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: 2.4.125 -> 2.4.126
+Date: Thu, 02 Oct 2025 05:57:27 +0000
+Message-ID: <447906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447905/commits/7d15ad223147c3a54f087a3f0a7ec222563a204a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447906
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes: https://lists.x.org/archives/xorg-announce/2025-October/003632.html
 
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index edd4ed74468f..94261b7be1ce 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -23,12 +23,12 @@ let
-   owner = "DataDog";
-   repo = "datadog-agent";
-   goPackagePath = "github.com/${owner}/${repo}";
--  version = "7.70.2";
-+  version = "7.71.2";
- 
-   src = fetchFromGitHub {
-     inherit owner repo;
-     tag = version;
--    hash = "sha256-yXtybHWrm+6kWW396FLlRZI0YVuThGuLfSYzoNXAEBU=";
-+    hash = "sha256-WERO2vs0x5w+9L68BucvcuBWF2qoYU6qP7FvCYrnfrc=";
-   };
-   rtloader = stdenv.mkDerivation {
-     pname = "datadog-agent-rtloader";
-@@ -49,7 +49,7 @@ buildGoModule rec {
- 
-   doCheck = false;
- 
--  vendorHash = "sha256-iWOwhfSI7mLmDy6yewV0h9Y4pjYAV6Tz6TxsINOxYMg=";
-+  vendorHash = "sha256-lL31RZqSQy3iqdJ/07pxjeMMFCK9HOX2TI7xvIa2Z3s=";
- 
-   subPackages = [
-     "cmd/agent"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447906
+base-commit: 0b7ec80e1cd493e40b850147447cc2a4acaf0122
