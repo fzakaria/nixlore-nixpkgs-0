@@ -1,76 +1,91 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tree-sitter-zeek: init at 0.2.9
-Date: Thu, 02 Oct 2025 02:14:59 +0000
-Message-ID: <447878.patch.b8f1d99ca276@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zeekscript: 1.2.8 -> 1.3.2-unstable-2025-09-29; unbreak; modernize
+Date: Thu, 02 Oct 2025 02:15:00 +0000
+Message-ID: <447878.patch.cf01a2caf854@nixpkgs.nixlore.dev>
 In-Reply-To: <447878@nixpkgs.nixlore.dev>
 References: <447878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447878/commits/b8f1d99ca276591e469301b2b7fda2acaf0c43c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447878/commits/cf01a2caf8547c96545348637b0a62dc527617ca
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tree-sitter-zeek/default.nix              | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter-zeek/default.nix
+Diff: https://github.com/zeek/zeekscript/compare/v1.2.8...f0fa5746633a709759a94695fcc81b43feb8e2d9
 
-diff --git a/pkgs/development/python-modules/tree-sitter-zeek/default.nix b/pkgs/development/python-modules/tree-sitter-zeek/default.nix
-new file mode 100644
-index 000000000000..6cf9524de186
---- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter-zeek/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
+Changelog: https://github.com/zeek/zeekscript/blob/f0fa5746633a709759a94695fcc81b43feb8e2d9/CHANGES
+---
+ pkgs/by-name/ze/zeekscript/package.nix | 35 ++++++++++++++------------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zeekscript/package.nix b/pkgs/by-name/ze/zeekscript/package.nix
+index fc81ec1b707c..1570a8149ee9 100644
+--- a/pkgs/by-name/ze/zeekscript/package.nix
++++ b/pkgs/by-name/ze/zeekscript/package.nix
+@@ -1,32 +1,36 @@
+ {
+   lib,
+   python3,
+-  fetchPypi,
 +  fetchFromGitHub,
-+  setuptools,
-+  tree-sitter,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tree-sitter-zeek";
-+  version = "0.2.9";
-+  pyproject = true;
-+
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "zeekscript";
+-  version = "1.2.8";
++  version = "1.3.2-unstable-2025-09-29";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-v0PJY0Ahxa4k011AwtWSIAWBXvt3Aybrd382j1SIT6M=";
 +  src = fetchFromGitHub {
 +    owner = "zeek";
-+    repo = "tree-sitter-zeek";
-+    tag = "v${version}";
-+    hash = "sha256-0ixZAJ940mYIPD//RJVJ3PAVdY/jtYNJ5+WIlq+zfnY=";
-+  };
++    repo = "zeekscript";
++    rev = "f0fa5746633a709759a94695fcc81b43feb8e2d9";
++    hash = "sha256-g4Iv9xw6Owuqi+UudRzWatK09mjNDWdp0cBvH7iuV+U=";
+   };
+ 
+-  postPatch = ''
+-    sed -i '/name = "zeekscript"/a version = "${version}"' pyproject.toml
+-  '';
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  nativeBuildInputs = with python3.pkgs; [
+-    setuptools
+-    wheel
++  dependencies = with python3.pkgs; [
++    argcomplete
++    tree-sitter
++    tree-sitter-zeek
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    tree-sitter
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    pytest-cov-stub
+   ];
+ 
++  checkInputs = with python3.pkgs; [ syrupy ];
 +
-+  build-system = [ setuptools ];
-+
-+  optional-dependencies = {
-+    core = [ tree-sitter ];
-+  };
-+
-+  pythonImportsCheck = [ "tree_sitter_zeek" ];
-+
-+  meta = {
-+    description = "Tree-sitter grammar for the Zeek scripting language";
-+    homepage = "https://github.com/zeek/tree-sitter-zeek";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
+   pythonImportsCheck = [
+     "zeekscript"
+   ];
+@@ -34,13 +38,12 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "Zeek script formatter and analyzer";
+     homepage = "https://github.com/zeek/zeekscript";
+-    changelog = "https://github.com/zeek/zeekscript/blob/v${version}/CHANGES";
++    changelog = "https://github.com/zeek/zeekscript/blob/${src.rev}/CHANGES";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       fab
+       tobim
 +      mdaniels5757
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9cf17237c5b1..c4fc4b16a77e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18715,6 +18715,8 @@ self: super: with self; {
- 
-   tree-sitter-yaml = callPackage ../development/python-modules/tree-sitter-yaml { };
- 
-+  tree-sitter-zeek = callPackage ../development/python-modules/tree-sitter-zeek { };
-+
-   treelib = callPackage ../development/python-modules/treelib { };
- 
-   treelog = callPackage ../development/python-modules/treelog { };
+     ];
+-    # Incompatible with tree-sitter > 0.21.
+-    broken = true;
+   };
+ }
