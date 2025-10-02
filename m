@@ -1,25 +1,57 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-webkit: apply CMake 4 compat patch to overriden libjxl
-Date: Thu, 02 Oct 2025 00:06:52 +0000
-Message-ID: <447855.c3358567472@nixpkgs.nixlore.dev>
-In-Reply-To: <447855@nixpkgs.nixlore.dev>
-References: <447855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.144.1 -> 2.0.0
+Date: Thu, 02 Oct 2025 00:07:55 +0000
+Message-ID: <447842.c3358569200@nixpkgs.nixlore.dev>
+In-Reply-To: <447842@nixpkgs.nixlore.dev>
+References: <447842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447855#issuecomment-3358567472
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447842#issuecomment-3358569200
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-vet the nixpkgs-vet check failed oddly. `./ci/nixpkgs-vet.sh staging-next https://github.com/NixOS/nixpkgs.git` passes on my machine.
+## `nixpkgs-review` result
 
-```
-error: SQLite database '/build/tmp.QHFPBbdmin/db/db.sqlite' is busy
-- Nix evaluation failed for some package in `pkgs/by-name`, see error above
-This PR introduces the problems listed above. Please fix them before merging, otherwise the base branch would break.
-error: Cannot build '/nix/store/llfyzqmgn41jsgnp95vh5kx085f1nw7a-nixpkgs-vet.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/qq610051nzig5hfa72sjsrmjzrk6bdxa-nixpkgs-vet
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447842`
+Commit: [`64b1940f723f3720e9bfc223731fae9d84fc0fae`](https://github.com/NixOS/nixpkgs/commit/64b1940f723f3720e9bfc223731fae9d84fc0fae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64b1940f723f3720e9bfc223731fae9d84fc0fae..pull/447842/head))
+Merge: [`8b784e452571e6b9a3b6f1609fe7531cb1d9541b`](https://github.com/NixOS/nixpkgs/commit/8b784e452571e6b9a3b6f1609fe7531cb1d9541b)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18178947794
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- immich-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- immich-cli
