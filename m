@@ -1,66 +1,77 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cgal: propagate boost
-Date: Thu, 02 Oct 2025 17:03:31 +0000
-Message-ID: <448036.patch.9b48e6f7ccb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kagen: build with cgal
+Date: Thu, 02 Oct 2025 17:03:32 +0000
+Message-ID: <448036.patch.7ff10fc2bbd1@nixpkgs.nixlore.dev>
 In-Reply-To: <448036@nixpkgs.nixlore.dev>
 References: <448036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448036/commits/9b48e6f7ccb31be01d8bdb164d3da794cd44bc20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448036/commits/7ff10fc2bbd112d0863b809a3ed9813f106ebac6
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cg/cgal/package.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/by-name/ka/kagen/package.nix | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/cg/cgal/package.nix b/pkgs/by-name/cg/cgal/package.nix
-index 8ccae7b37b7e..e475e253adeb 100644
---- a/pkgs/by-name/cg/cgal/package.nix
-+++ b/pkgs/by-name/cg/cgal/package.nix
-@@ -6,6 +6,7 @@
-   boost,
-   gmp,
-   mpfr,
+diff --git a/pkgs/by-name/ka/kagen/package.nix b/pkgs/by-name/ka/kagen/package.nix
+index 9f44dfb760a7..57842dfa679a 100644
+--- a/pkgs/by-name/ka/kagen/package.nix
++++ b/pkgs/by-name/ka/kagen/package.nix
+@@ -5,16 +5,14 @@
+   cmake,
+   pkg-config,
+   mpi,
+-  cgal_5,
+-  boost,
+-  gmp,
+-  mpfr,
++  cgal,
+   sparsehash,
+   imagemagick,
+   gtest,
+   ctestCheckHook,
+   mpiCheckPhaseHook,
+   withExamples ? false,
 +  testers,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -17,19 +18,32 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-8wxb58JaKj6iS8y6q1z2P6/aY8AnnzTX5/izISgh/tY=";
-   };
- 
-+  patches = [ ./cgal_path.patch ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-   # note: optional component libCGAL_ImageIO would need zlib and opengl;
-   #   there are also libCGAL_Qt{3,4} omitted ATM
-   buildInputs = [
--    boost
-     gmp
-     mpfr
+@@ -36,14 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
    ];
--  nativeBuildInputs = [ cmake ];
  
--  patches = [ ./cgal_path.patch ];
-+  propagatedBuildInputs = [
-+    boost
+   buildInputs = [
++    imagemagick
 +  ];
++
++  propagatedBuildInputs = [
+     mpi
+-    cgal_5
++    cgal
+     sparsehash
+-    imagemagick
+-    # should be propagated by cgal
+-    boost
+-    gmp
+-    mpfr
+   ];
  
-   doCheck = false;
+   cmakeFlags = [
+@@ -73,6 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "test_permutation.4cores"
+   ];
  
 +  passthru = {
 +    tests = {
 +      cmake-config = testers.hasCmakeConfigModules {
-+        moduleNames = [ "CGAL" ];
++        moduleNames = [ "KaGen" ];
 +        package = finalAttrs.finalPackage;
 +      };
 +    };
 +  };
 +
    meta = {
-     description = "Computational Geometry Algorithms Library";
-     homepage = "http://cgal.org";
+     description = "Communication-free Massively Distributed Graph Generators";
+     homepage = "https://github.com/KarlsruheGraphGeneration/KaGen";
