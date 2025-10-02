@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] LibreSSL: 4.0.0 -> 4.0.1, 4.1.0 -> 4.1.1, delete unsupported 3.9
-Date: Thu, 02 Oct 2025 21:13:41 +0000
-Message-ID: <448075.closed.1759439621@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 21:13:42 +0000
+Message-ID: <448075.reopened.1759439622@nixpkgs.nixlore.dev>
 In-Reply-To: <448075@nixpkgs.nixlore.dev>
 References: <448075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
