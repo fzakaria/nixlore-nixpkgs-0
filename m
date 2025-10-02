@@ -1,46 +1,25 @@
-From: "Defelo" <mail@defelo.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-admin-etkecc: 0.11.1-etke47 -> 0.11.1-etke48
-Date: Thu, 02 Oct 2025 18:23:51 +0000
-Message-ID: <448047.patch.2df6e6364b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <448047@nixpkgs.nixlore.dev>
-References: <448047@nixpkgs.nixlore.dev>
+Subject: Re: displaycal: Python-related failure when starting calibration.
+Date: Thu, 02 Oct 2025 18:25:27 +0000
+Message-ID: <448007.c3362455928@nixpkgs.nixlore.dev>
+In-Reply-To: <448007@nixpkgs.nixlore.dev>
+References: <448007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448047/commits/2df6e6364b4ec4168729a1baac700e5e0fa8f8bc
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448007#issuecomment-3362455928
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke48
-Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke47...v0.11.1-etke48
----
- pkgs/by-name/sy/synapse-admin-etkecc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Weird. I coincidentally ran DisplayCAL with a ColorMunki on unstable today without issue. Python packages like to break in Nixpkgs (& in general). Looks like some sort of syntax change. I would first try pinning unstable & overlaying its DisplayCAL (note that unstable is running a newer, non-backported version as well).
 
-diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-index 72fff5363ebf..d1aa50ba853f 100644
---- a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-+++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synapse-admin-etkecc";
--  version = "0.11.1-etke47";
-+  version = "0.11.1-etke48";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "synapse-admin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pf8g61jKj7nQXgEED3RGZiLHSvoBsYNo+M1cMsRCWnw=";
-+    hash = "sha256-1bxkC91OPXPjwPgbjRlCvUth/Q7w7O4WeW3vYaGmo5A=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-E9ukVprsM6GAUuWw+5l4PoYQc9VoDh1YgtpCRmCCam0=";
-+    hash = "sha256-Vv/keQXNBxBDgKXNBHLFuNDNHEnEWJuFa/pU+ejpDCY=";
-   };
- 
-   nativeBuildInputs = [
+```console
+$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.49, NixOS, 25.11 (Xantusia), 25.11.20250928.e9f00bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/jc3mfa7ybzh32bkvdj5xiib1vkx8jy6x-source`
+```
