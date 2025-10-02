@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.mini-media-player: 1.16.9 -> 1.16.10
-Date: Thu, 02 Oct 2025 07:39:48 +0000
-Message-ID: <447937.patch.99e3920b74f6@nixpkgs.nixlore.dev>
-In-Reply-To: <447937@nixpkgs.nixlore.dev>
-References: <447937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.docker.docker: init at 0.17.0
+Date: Thu, 02 Oct 2025 07:40:32 +0000
+Message-ID: <447852.c3359638483@nixpkgs.nixlore.dev>
+In-Reply-To: <447852@nixpkgs.nixlore.dev>
+References: <447852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447937/commits/99e3920b74f6fa5fd8740afa6ca7876e08ac54b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447852#issuecomment-3359638483
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/mini-media-player/package.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It is default, as can be seen in this example: https://github.com/NixOS/nixpkgs/pull/385241
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix
-index ebfca7e42437..1779b31937af 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "mini-media-player";
--  version = "1.16.9";
-+  version = "1.16.10";
- 
-   src = fetchFromGitHub {
-     owner = "kalkih";
-     repo = "mini-media-player";
-     rev = "v${version}";
--    hash = "sha256-tEG8xmqsPDssXmsCobHJoNK3qdRvBRe6FcTfm16r6+g=";
-+    hash = "sha256-nUZL+zYZoWjhs0Xc/3EeuwewryEl4/g3Dv70Q/85bQc=";
-   };
- 
--  npmDepsHash = "sha256-pN6Hq0ECnmSZgKPoSfdAQsqNykUakLqRCTyLGVK57KQ=";
-+  npmDepsHash = "sha256-GkkrPeBADjabLiCPvehR6p4Z9LRNgSPInaESd2rLC6U=";
- 
-   installPhase = ''
-     runHook preInstall
+The PR for the update was created by the update bot, so no need to specify this by hand.
