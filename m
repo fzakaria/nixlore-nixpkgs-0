@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: 1.5.1 -> 1.5.2
-Date: Thu, 02 Oct 2025 09:24:57 +0000
-Message-ID: <447922.merged.1759397097@nixpkgs.nixlore.dev>
-In-Reply-To: <447922@nixpkgs.nixlore.dev>
-References: <447922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Thu, 02 Oct 2025 09:25:32 +0000
+Message-ID: <447666.r3293547946@nixpkgs.nixlore.dev>
+In-Reply-To: <447666@nixpkgs.nixlore.dev>
+References: <447666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447922
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447666#pullrequestreview-3293547946
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57391a2d9af2e4c7c96fa234888e5ef15c5eb97c.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
