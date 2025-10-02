@@ -1,24 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation/podman: add completion for dockerCompat
-Date: Thu, 02 Oct 2025 14:27:02 +0000
-Message-ID: <446817.rc2399031398@nixpkgs.nixlore.dev>
-In-Reply-To: <446817.patch.6f339bd25bac@nixpkgs.nixlore.dev>
-References: <446817@nixpkgs.nixlore.dev> <446817.patch.6f339bd25bac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord: refactor; add client mod tests
+Date: Thu, 02 Oct 2025 14:39:32 +0000
+Message-ID: <446990.rc2399065712@nixpkgs.nixlore.dev>
+In-Reply-To: <446990.rc2386392643@nixpkgs.nixlore.dev>
+References: <446990@nixpkgs.nixlore.dev> <446990.rc2386392643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446817#discussion_r2399031398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990#discussion_r2399065712
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -31,6 +32,12 @@ let
->            basename=$(basename $f | sed s/podman/docker/g)
->            ln -s $f $man/share/man/man1/$basename
->          done
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+> @@ -116,5 +117,20 @@ stdenv.mkDerivation {
+>          lib.optionalString (!stdenv.buildPlatform.isDarwin) "pkgsCross.aarch64-darwin."
+>        }${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+>      '';
 > +
+> +    tests = {
+> +      withVencord = self.override {
 
-```suggestion
-      '' + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-```
+I don't see how any of this is invalid.
