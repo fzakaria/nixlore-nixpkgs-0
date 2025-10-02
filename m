@@ -1,92 +1,95 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "tennysontbardwell" <tennysontbardwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valum: drop
-Date: Thu, 02 Oct 2025 00:57:15 +0000
-Message-ID: <447865.patch.b5bb0b63dc17@nixpkgs.nixlore.dev>
-In-Reply-To: <447865@nixpkgs.nixlore.dev>
-References: <447865@nixpkgs.nixlore.dev>
+Subject: util-linux: programs do no appear in path on nix-darwin
+Date: Thu, 02 Oct 2025 01:01:58 +0000
+Message-ID: <447866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447865/commits/b5bb0b63dc175f16628b81e45ca871b47f1ca2ac
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447866
+X-GitHub-Login: tennysontbardwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been marked broken for at least a full release cycle.
+### Nixpkgs version
 
-Dropping per RFC 180.
+- Stable (25.05)
+
+### Describe the bug
+
+On macos, when building nix-darwin, it seems as though programs are not in the path. However, `nix-shell -p util-linux` does seem to have the appropriate path setup.
+
+### Steps to reproduce
+
+Nix config is here (for `onyx`). However, this is a long config so it might not be the best "steps to reproduce".
+
+https://github.com/tennysontbardwell/public/blob/bf0af3f70ffc7662f13dcc2f8312342ebb92828f/dotfiles/nix/.config/nix/tools.nix#L200
+
+```
+/run/current-system/sw/bin
+$ which renice
+/usr/bin/renice
+
+/run/current-system/sw/bin
+$ which ul
+/usr/bin/ul
+
+/run/current-system/sw/bin
+$ which ul
+/usr/bin/ul
+```
+
+### Expected behaviour
+
+I expect `which` to point to a nix path
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.6.2) 2.29.0`
+ - nixpkgs: `/nix/store/lsdw9m87nam4syiycx607yjf1b8v9zir-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@numinit 
+
 ---
- pkgs/by-name/va/valum/package.nix | 51 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/by-name/va/valum/package.nix
 
-diff --git a/pkgs/by-name/va/valum/package.nix b/pkgs/by-name/va/valum/package.nix
-deleted file mode 100644
-index e2dec1824b57..000000000000
---- a/pkgs/by-name/va/valum/package.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  stdenv,
--  meson,
--  ninja,
--  pkg-config,
--  fetchFromGitHub,
--  glib,
--  vala,
--  ctpl,
--  libgee,
--  libsoup_2_4,
--  fcgi,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "valum";
--  version = "0.3.18";
--
--  src = fetchFromGitHub {
--    owner = "valum-framework";
--    repo = "valum";
--    rev = "v${version}";
--    sha256 = "sha256-baAv83YiX8HdBm/t++ktB7pmTVlt4aWZ5xnsAs/NrTI=";
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--  ];
--  buildInputs = [
--    glib
--    vala
--    ctpl
--    libgee
--    libsoup_2_4
--    fcgi
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/valum-framework/valum";
--    description = "Web micro-framework written in Vala";
--    license = licenses.lgpl3;
--    platforms = platforms.linux;
--    maintainers = [ ];
--    # Likely broken by GLib 2.74 switch to PCRE 2.
--    # https://github.com/valum-framework/valum/issues/238
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1911c58b7e7c..35afd939ad7a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2609,6 +2609,7 @@ mapAliases {
-   };
-   vaapiIntel = intel-vaapi-driver; # Added 2023-05-31
-   vaapiVdpau = libva-vdpau-driver; # Added 2024-06-05
-+  valum = throw "'valum' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
-   vaultwarden-vault = vaultwarden.webvault; # Added 2022-12-13
-   varnish74 = throw "varnish 7.4 is EOL. Either use the LTS or upgrade."; # Added 2024-10-31
-   varnish74Packages = throw "varnish 7.4 is EOL. Either use the LTS or upgrade."; # Added 2024-10-31
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/447866
