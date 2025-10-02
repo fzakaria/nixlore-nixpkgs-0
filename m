@@ -1,34 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] linux_5_15: 5.15.193 -> 5.15.194
+Subject: [PATCH 1/1] goctl: 1.9.0 -> 1.9.1
 Date: Thu, 02 Oct 2025 17:20:21 +0000
-Message-ID: <448037.patch.468913609689@nixpkgs.nixlore.dev>
-In-Reply-To: <448037@nixpkgs.nixlore.dev>
-References: <448037@nixpkgs.nixlore.dev>
+Message-ID: <448038.patch.b39472bae2da@nixpkgs.nixlore.dev>
+In-Reply-To: <448038@nixpkgs.nixlore.dev>
+References: <448038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448037/commits/468913609689386f332286432ebdefc30ce7b70d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448038/commits/b39472bae2da122cdeb77471ec01ae0d174165df
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dca42db029bdd338162297671a965b24d440e0f0)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/goctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b7633326d0e5..f9fb0ede9afe 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
-         "lts": true
-     },
-     "5.15": {
--        "version": "5.15.193",
--        "hash": "sha256:168ymh51hm0l6pd9g2kc33ji28gznc25rwzj7rvhnw82z79640n7",
-+        "version": "5.15.194",
-+        "hash": "sha256:0zi6ihvjmaf940arnc7jjvdqrjf3cvkc9mqc8n24dz85vam6z39l",
-         "lts": true
-     },
-     "5.10": {
+diff --git a/pkgs/by-name/go/goctl/package.nix b/pkgs/by-name/go/goctl/package.nix
+index c45f254be05f..22cd69867f5b 100644
+--- a/pkgs/by-name/go/goctl/package.nix
++++ b/pkgs/by-name/go/goctl/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "goctl";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zeromicro";
+     repo = "go-zero";
+     tag = "v${version}";
+-    hash = "sha256-1V/LH38H0alylKLid/nQxNF8fA02G++m6Nq2/JIen2w=";
++    hash = "sha256-iTkxfMzrKbSRMyG1VWV5VbnDNwpE9t+YQzmL6DwRGHQ=";
+   };
+ 
+-  vendorHash = "sha256-clbTaXZck16guROF6bHeDt95CtwtgkvIAEM8JBS5u7Y=";
++  vendorHash = "sha256-rARM93I+m8I99Vdevd/v/h8CB+fQ+Abj4J//KOu6+Pc=";
+ 
+   modRoot = "tools/goctl";
+   subPackages = [ "." ];
