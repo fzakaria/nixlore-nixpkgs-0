@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 140.0.7339.207-1 -> 141.0.7390.54-1
-Date: Thu, 02 Oct 2025 19:52:49 +0000
-Message-ID: <448054.c3362715056@nixpkgs.nixlore.dev>
-In-Reply-To: <448054@nixpkgs.nixlore.dev>
-References: <448054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: set pname and version
+Date: Thu, 02 Oct 2025 19:53:17 +0000
+Message-ID: <448051.c3362716174@nixpkgs.nixlore.dev>
+In-Reply-To: <448051@nixpkgs.nixlore.dev>
+References: <448051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448054#issuecomment-3362715056
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448051#issuecomment-3362716174
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #448064
+You could always specify all three, and that's the case for almost every derivation factory I've seen in Nixpkgs.
+
+Anyway, do you want to `inherit meta` while the PR is open?
