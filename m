@@ -1,116 +1,188 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] signal-desktop: 7.72.1 -> 7.73.0
-Date: Thu, 02 Oct 2025 11:58:35 +0000
-Message-ID: <447978.patch.bfaa7961bc76@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rust_1_89: init
+Date: Thu, 02 Oct 2025 11:58:36 +0000
+Message-ID: <447978.patch.d7e4b14f3515@nixpkgs.nixlore.dev>
 In-Reply-To: <447978@nixpkgs.nixlore.dev>
 References: <447978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978/commits/bfaa7961bc760683f66b5ed289c0a10601b5ef4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978/commits/d7e4b14f3515273fc1dbab42c97eb0d1c8f74115
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c002c6a3110e8fe8c0fd08b831aa1dae2f6f73c8)
 ---
- pkgs/by-name/si/signal-desktop/libsignal-node.nix |  8 ++++----
- pkgs/by-name/si/signal-desktop/package.nix        | 10 +++++-----
- pkgs/by-name/si/signal-desktop/ringrtc.nix        |  6 +++---
- 3 files changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/compilers/rust/1_89.nix | 140 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |   4 +
+ 2 files changed, 144 insertions(+)
+ create mode 100644 pkgs/development/compilers/rust/1_89.nix
 
-diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-index 6c51525497f0..81e8fa18f448 100644
---- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-+++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-@@ -24,23 +24,23 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libsignal-node";
--  version = "0.81.0";
-+  version = "0.81.1";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SOQyps+iGVQ3RWPLmQHzXwmMwmR1PrGIbViCmNg60P4=";
-+    hash = "sha256-uhxfVFsoB+c1R5MUOgpJFm8ZD3vgU8BIn35QSfbEp5w=";
+diff --git a/pkgs/development/compilers/rust/1_89.nix b/pkgs/development/compilers/rust/1_89.nix
+new file mode 100644
+index 000000000000..c2cfb784303b
+--- /dev/null
++++ b/pkgs/development/compilers/rust/1_89.nix
+@@ -0,0 +1,140 @@
++# New rust versions should first go to staging.
++# Things to check after updating:
++# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
++#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
++#    This testing can be also done by other volunteers as part of the pull
++#    request review, in case platforms cannot be covered.
++# 2. The LLVM version used for building should match with rust upstream.
++#    Check the version number in the src/llvm-project git submodule in:
++#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
++
++{
++  stdenv,
++  lib,
++  newScope,
++  callPackage,
++  pkgsBuildTarget,
++  pkgsBuildBuild,
++  pkgsBuildHost,
++  pkgsHostTarget,
++  pkgsTargetTarget,
++  makeRustPlatform,
++  wrapRustcWith,
++  llvmPackages_20,
++  llvm_20,
++  wrapCCWith,
++  overrideCC,
++  fetchpatch,
++}@args:
++let
++  llvmSharedFor =
++    pkgSet:
++    pkgSet.llvmPackages_20.libllvm.override (
++      {
++        enableSharedLibraries = true;
++      }
++      // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
++        # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
++        stdenv = pkgSet.stdenv.override {
++          allowedRequisites = null;
++          cc = pkgSet.pkgsBuildHost.llvmPackages_20.clangUseLLVM;
++        };
++      }
++    );
++in
++import ./default.nix
++  {
++    rustcVersion = "1.89.0";
++    rustcSha256 = "sha256-JXb59EDdmbAVG9KPWaoKxhAtXE8+1O+KgQyN0FBXJQ0=";
++
++    llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
++    llvmSharedForHost = llvmSharedFor pkgsBuildHost;
++    llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
++
++    # For use at runtime
++    llvmShared = llvmSharedFor pkgsHostTarget;
++
++    # Expose llvmPackages used for rustc from rustc via passthru for LTO in Firefox
++    llvmPackages =
++      if (stdenv.targetPlatform.useLLVM or false) then
++        callPackage (
++          {
++            pkgs,
++            bootBintoolsNoLibc ? if stdenv.targetPlatform.linker == "lld" then null else pkgs.bintoolsNoLibc,
++            bootBintools ? if stdenv.targetPlatform.linker == "lld" then null else pkgs.bintools,
++          }:
++          let
++            llvmPackages = llvmPackages_20;
++
++            setStdenv =
++              pkg:
++              pkg.override {
++                stdenv = stdenv.override {
++                  allowedRequisites = null;
++                  cc = pkgsBuildHost.llvmPackages_20.clangUseLLVM;
++                };
++              };
++          in
++          rec {
++            inherit (llvmPackages) bintools;
++
++            libunwind = setStdenv llvmPackages.libunwind;
++            llvm = setStdenv llvmPackages.llvm;
++
++            libcxx = llvmPackages.libcxx.override {
++              stdenv = stdenv.override {
++                allowedRequisites = null;
++                cc = pkgsBuildHost.llvmPackages_20.clangNoLibcxx;
++                hostPlatform = stdenv.hostPlatform // {
++                  useLLVM = !stdenv.hostPlatform.isDarwin;
++                };
++              };
++              inherit libunwind;
++            };
++
++            clangUseLLVM = llvmPackages.clangUseLLVM.override { inherit libcxx; };
++
++            stdenv = overrideCC args.stdenv clangUseLLVM;
++          }
++        ) { }
++      else
++        llvmPackages_20;
++
++    # Note: the version MUST be the same version that we are building. Upstream
++    # ensures that each released compiler can compile itself:
++    # https://github.com/NixOS/nixpkgs/pull/351028#issuecomment-2438244363
++    bootstrapVersion = "1.89.0";
++
++    # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
++    bootstrapHashes = {
++      i686-unknown-linux-gnu = "676ef74ce8ce3137ca66e3941b0221516e1713862053d8aa219e91b491417dd9";
++      x86_64-unknown-linux-gnu = "542f517d0624cbee516627221482b166bf0ffe5fd560ec32beb778c01f5c99b6";
++      x86_64-unknown-linux-musl = "35695721d53d7eb83ce0153be4c399babf5afd8597bed84f3386d9aac2b4b391";
++      arm-unknown-linux-gnueabihf = "e618d08b1547c143cfbfc040023914f4a33a4fcf7addff6778d7cfccbd444c5e";
++      armv7-unknown-linux-gnueabihf = "09a295d2d6821a404ca3bf5d1163b9642139105618d0583241b05b7dbf6e22dc";
++      aarch64-unknown-linux-gnu = "26d6de84ac59da702aa8c2f903e3c344e3259da02e02ce92ad1c735916b29a4a";
++      aarch64-unknown-linux-musl = "b5fdcad8289adf94c45727c33773a05acca994b01b333cf7a508f95fa6adc454";
++      x86_64-apple-darwin = "8590528cade978ecb5249184112887489c9d77ae846539e3ef4d04214a6d8663";
++      aarch64-apple-darwin = "87baeb57fb29339744ac5f99857f0077b12fa463217fc165dfd8f77412f38118";
++      powerpc64-unknown-linux-gnu = "30d97f8d757c6ff171815c8af36eed85e44401a58c5e04f25b721c7776ed8337";
++      powerpc64le-unknown-linux-gnu = "80db8e203357a050780fb8a2cdc027b81d5ae1634fa999c3be69cf8a2e10bbf6";
++      riscv64gc-unknown-linux-gnu = "3885629641fd670e50c9e6553bdc6505457ef2163757a27dbf33fbc6351b2161";
++      s390x-unknown-linux-gnu = "696dad74886467a5092ee8bd2265aaab85039fc563803166966c7cae389e2ef7";
++      loongarch64-unknown-linux-gnu = "171696c45e4a91ccf17a239f00d5a3a8bbd40125d7a274506e1630423d714bec";
++      loongarch64-unknown-linux-musl = "86e5d8b0f0c868559de3ec2a0902d0e516a710adb845c8904595c54807e821c2";
++      x86_64-unknown-freebsd = "4baf0d5a44e64eecc91dc7ab89d8b0a8f8607e1d39b6989767861b34459a0396";
++    };
++
++    selectRustPackage = pkgs: pkgs.rust_1_89;
++  }
++
++  (
++    removeAttrs args [
++      "llvmPackages_20"
++      "llvm_20"
++      "wrapCCWith"
++      "overrideCC"
++      "pkgsHostTarget"
++      "fetchpatch"
++    ]
++  )
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d06a704edc8d..336058e191e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6044,6 +6044,9 @@ with pkgs;
+   rust_1_88 = callPackage ../development/compilers/rust/1_88.nix {
+     llvm_20 = llvmPackages_20.libllvm;
    };
++  rust_1_89 = callPackage ../development/compilers/rust/1_89.nix {
++    llvm_20 = llvmPackages_20.libllvm;
++  };
+   rust = rust_1_86;
  
--  cargoHash = "sha256-O4v9GgNrs4+HpfgoHh6YLy4dNF1LrF1ZS50RaEHh1iM=";
-+  cargoHash = "sha256-Q3GSeaW3YveLxLeJPpPXUVwlJ0QLRkAmRGSJetxKl4Y=";
+   mrustc = callPackage ../development/compilers/mrustc { };
+@@ -6054,6 +6057,7 @@ with pkgs;
  
-   npmRoot = "node";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-npm-deps";
-     inherit (finalAttrs) version src;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
--    hash = "sha256-KvMEQ9nJunqF2CDjiP3s3CMoeF+nbUpZDzSIMsImbPg=";
-+    hash = "sha256-6Mr3SJn4pO0p6PISXvEOhN9uPk1TIEU03ssclNUg2No=";
-   };
+   rustPackages_1_86 = rust_1_86.packages.stable;
+   rustPackages_1_88 = rust_1_88.packages.stable;
++  rustPackages_1_89 = rust_1_89.packages.stable;
+   rustPackages = rustPackages_1_86;
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 9c8f6a129272..13bd5410abe6 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -50,13 +50,13 @@ let
-     '';
-   });
- 
--  version = "7.72.1";
-+  version = "7.73.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-X+ENbHnlr9VL+flaZAHsOjRSBnXHa32qLNEXntxnRLA=";
-+    hash = "sha256-5cwGV0WPOS7O/xnQZ38t/hiQppqFFtVQmGuniGsD6H8=";
-   };
- 
-   sticker-creator = stdenv.mkDerivation (finalAttrs: {
-@@ -132,15 +132,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fetcherVersion = 1;
-     hash =
-       if withAppleEmojis then
--        "sha256-7VDIUyQBhFNrAmpfemKcNgjJEuvQ355uU6oZdWM1Hk8="
-+        "sha256-9YvNs925xBUYEpF429rHfMXIGPapVYd8j1jZa/yBuhA="
-       else
--        "sha256-gpK4WZjD//jZkxLvhAzXVAKmLjya8D1MVCPD4KKJJdA=";
-+        "sha256-lcr8EeL+wd6VihKcBgfXNRny8VskX8g7I7WTAkLuBss=";
-   };
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     SIGNAL_ENV = "production";
--    SOURCE_DATE_EPOCH = 1758811882;
-+    SOURCE_DATE_EPOCH = 1759413120;
-   };
- 
-   preBuild = ''
-diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-index 89fa8a30e16b..ad0c5223c2d6 100644
---- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
-+++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-@@ -20,16 +20,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ringrtc";
--  version = "2.57.1";
-+  version = "2.58.1";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "ringrtc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U3sfNjJInT7QBqLLNK1j/0xzmwi/pfZZGOtL/JZ5gZM=";
-+    hash = "sha256-HI+HVDv+nuJp2BPIAVY+PI6Pof1pnB8L6CIAgBT+tJA=";
-   };
- 
--  cargoHash = "sha256-DcaZmOPVO/eAMZ9NsqmwnI2d7Vdz/aVmvI4COivvDBM=";
-+  cargoHash = "sha256-n+1pe202U2lljisSRBWeVvuBLyp7jhXG+ovDDi5WV8Q=";
- 
-   cargoBuildFlags = [
-     "-p"
+   inherit (rustPackages)
