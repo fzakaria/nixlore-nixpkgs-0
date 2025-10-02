@@ -1,86 +1,59 @@
-From: "Daniel Salwasser" <daniel.salwasser@outlook.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kagen: 1.1.0 -> 1.2.0
-Date: Thu, 02 Oct 2025 15:21:39 +0000
-Message-ID: <448009.patch.eaede0e7cef5@nixpkgs.nixlore.dev>
-In-Reply-To: <448009@nixpkgs.nixlore.dev>
-References: <448009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyghidra: init at 12.0
+Date: Thu, 02 Oct 2025 15:22:49 +0000
+Message-ID: <448010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448009/commits/eaede0e7cef5802569d53d0f7d412f7d58517f64
-X-GitHub-Login: dsalwasser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448010
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kagen/package.nix | 27 +++------------------------
- 1 file changed, 3 insertions(+), 24 deletions(-)
+The package is available on pypi but it is built from Ghidra sources[^1]. I packaged it directly from Ghidra sources, so nixpkgs always has a consistent version of the two.
 
-diff --git a/pkgs/by-name/ka/kagen/package.nix b/pkgs/by-name/ka/kagen/package.nix
-index 1b830896ca49..9979e2323a36 100644
---- a/pkgs/by-name/ka/kagen/package.nix
-+++ b/pkgs/by-name/ka/kagen/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   pkg-config,
-   mpi,
-@@ -20,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kagen";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "KarlsruheGraphGeneration";
-@@ -28,26 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = "v${finalAttrs.version}";
-     # use vendor libmorton and xxHash
-     fetchSubmodules = true;
--    hash = "sha256-FSlTNOQgwPGOn4mIVIgFejvU0dpyydomHYJOKPz1UjU=";
-+    hash = "sha256-2jXHHS9Siu6hXrYPIrZSOWe6D2PgsvrbMw/7Ykpc3wk=";
-   };
- 
--  patches = [
--    # replace asm by builtin function to ensure compatibility with arm64
--    (fetchpatch2 {
--      url = "https://github.com/KarlsruheGraphGeneration/KaGen/commit/cab9d5dc6cc256972e52675ad9c385524d40ecd9.patch?full_index=1";
--      hash = "sha256-DCsuwUiE98UKZMxlUI9p36/wq486uHHrUphrIVqM+Cc=";
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace tests/CMakeLists.txt \
--      --replace-fail "FetchContent_MakeAvailable(googletest)" "find_package(GTest REQUIRED)"\
--      --replace-fail "set_property(DIRECTORY" "#set_property(DIRECTORY"
--
--    substituteInPlace kagen/CMakeLists.txt \
--      --replace-fail "OBJECT" ""
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -66,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "KAGEN_USE_BUNDLED_GTEST" false)
-     (lib.cmakeBool "KAGEN_BUILD_EXAMPLES" withExamples)
-     (lib.cmakeBool "KAGEN_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
-@@ -86,10 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "test_rgg2d.4cores"
-   ];
- 
--  postInstall = ''
--    cmake --install . --component tools
--  '';
--
-   meta = {
-     description = "Communication-free Massively Distributed Graph Generators";
-     homepage = "https://github.com/KarlsruheGraphGeneration/KaGen";
+`pyghidra` can be started both by using the provided cli script or by importing the packages from a Python program.
+
+[^1]: https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/PyGhidra/src/main/py
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448010
+base-commit: 82cfa668783d5ddd97a19592f586f3387604e931
