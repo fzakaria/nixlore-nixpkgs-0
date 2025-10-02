@@ -1,77 +1,19 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kagen: build with cgal
-Date: Thu, 02 Oct 2025 17:03:32 +0000
-Message-ID: <448036.patch.7ff10fc2bbd1@nixpkgs.nixlore.dev>
-In-Reply-To: <448036@nixpkgs.nixlore.dev>
-References: <448036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.19.1 -> 3.20.1
+Date: Thu, 02 Oct 2025 17:03:42 +0000
+Message-ID: <448002.r3295568795@nixpkgs.nixlore.dev>
+In-Reply-To: <448002@nixpkgs.nixlore.dev>
+References: <448002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448036/commits/7ff10fc2bbd112d0863b809a3ed9813f106ebac6
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448002#pullrequestreview-3295568795
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kagen/package.nix | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ka/kagen/package.nix b/pkgs/by-name/ka/kagen/package.nix
-index 9f44dfb760a7..57842dfa679a 100644
---- a/pkgs/by-name/ka/kagen/package.nix
-+++ b/pkgs/by-name/ka/kagen/package.nix
-@@ -5,16 +5,14 @@
-   cmake,
-   pkg-config,
-   mpi,
--  cgal_5,
--  boost,
--  gmp,
--  mpfr,
-+  cgal,
-   sparsehash,
-   imagemagick,
-   gtest,
-   ctestCheckHook,
-   mpiCheckPhaseHook,
-   withExamples ? false,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -36,14 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    imagemagick
-+  ];
-+
-+  propagatedBuildInputs = [
-     mpi
--    cgal_5
-+    cgal
-     sparsehash
--    imagemagick
--    # should be propagated by cgal
--    boost
--    gmp
--    mpfr
-   ];
- 
-   cmakeFlags = [
-@@ -73,6 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "test_permutation.4cores"
-   ];
- 
-+  passthru = {
-+    tests = {
-+      cmake-config = testers.hasCmakeConfigModules {
-+        moduleNames = [ "KaGen" ];
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+  };
-+
-   meta = {
-     description = "Communication-free Massively Distributed Graph Generators";
-     homepage = "https://github.com/KarlsruheGraphGeneration/KaGen";
+lgtm, we can have __darwinAllowLocalNetworking set true
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
