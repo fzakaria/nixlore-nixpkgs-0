@@ -1,24 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: init strings.join
-Date: Thu, 02 Oct 2025 15:31:50 +0000
-Message-ID: <446278.c3361866245@nixpkgs.nixlore.dev>
-In-Reply-To: <446278@nixpkgs.nixlore.dev>
-References: <446278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.torch:_ensure_torch_compile_can?= =?utf-8?q?_find_and_use_gcc_from=E2=80=A6?=
+Date: Thu, 02 Oct 2025 15:32:11 +0000
+Message-ID: <446105.c3361871278@nixpkgs.nixlore.dev>
+In-Reply-To: <446105@nixpkgs.nixlore.dev>
+References: <446105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446278#issuecomment-3361866245
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446105#issuecomment-3361871278
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> raises the [Fairbairn threshold](https://wiki.haskell.org/Fairbairn_threshold)
+> baking it in has some downsides.
 
-Had to wrap my head around that. I normally think about individual functions _passing_ it or not.
-What you're describing is setting a higher standard. That's great!
-
-There's some subtlety to this, in the sense that this family of functions has a _system_ to its naming that can be understood and applied in a way that typical function families might not, but nonetheless, the principle applies.
-
-So we should see this as a first step towards soft-deprecating the `concat*Strings*` family, and to recommend compositions with other functions instead.
-
-This would be significantly more attractive with pipe-operators, which I support for this very reason and other instances of it (like combined list operations, etc (other than `concatMap` but let's not get into monads ;) ))
+Can you elaborate on this please? I can't see any downsides to patching the path to the compiler in torch's source code. Maybe I'm missing something.
