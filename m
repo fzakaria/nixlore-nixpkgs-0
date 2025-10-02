@@ -1,27 +1,38 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce kernelPackagesExtensions
-Date: Thu, 02 Oct 2025 20:39:50 +0000
-Message-ID: <448069.rc2400010132@nixpkgs.nixlore.dev>
-In-Reply-To: <448069.patch.fa533ecbdf1c@nixpkgs.nixlore.dev>
-References: <448069@nixpkgs.nixlore.dev> <448069.patch.fa533ecbdf1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 140.0.7339.207-1 -> 141.0.7390.54-1
+Date: Thu, 02 Oct 2025 20:45:37 +0000
+Message-ID: <448064.r3296339767@nixpkgs.nixlore.dev>
+In-Reply-To: <448064@nixpkgs.nixlore.dev>
+References: <448064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448069#discussion_r2400010132
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448064#pullrequestreview-3296339767
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-> @@ -7,6 +7,89 @@
-> [...]
-> +
-> +                        else
-> +                        # normal makefile
-> +                        KDIR ?= /lib/modules/`uname -r`/build
-> +
-> +                        .PHONY: modules
-> +                        modules:
-> +                        	$(MAKE) -C $(KDIR) M=$$PWD modules
+Approved.
 
-treefmt is not happy about the tabs in here, but they are required as Make is only happy with tabs.
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/3mqhkjjfvvrcayjc7va8rhbj06g7zh18-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448064`
+Commit: `77afcc96d3503d4b3589d8c97add4add05d0ebb4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
