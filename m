@@ -1,35 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 25.2 -> 25.3
-Date: Thu, 02 Oct 2025 16:39:55 +0000
-Message-ID: <448016.c3362117037@nixpkgs.nixlore.dev>
-In-Reply-To: <448016@nixpkgs.nixlore.dev>
-References: <448016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tts-mod-vault: init at 1.3.0
+Date: Thu, 02 Oct 2025 16:41:01 +0000
+Message-ID: <447885.rc2399410916@nixpkgs.nixlore.dev>
+In-Reply-To: <447885.patch.b48e11d14084@nixpkgs.nixlore.dev>
+References: <447885@nixpkgs.nixlore.dev> <447885.patch.b48e11d14084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448016#issuecomment-3362117037
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#discussion_r2399410916
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tt/tts-mod-vault/package.nix b/pkgs/by-name/tt/tts-mod-vault/package.nix
+> @@ -17,25 +18,21 @@ flutter329.buildFlutterApplication rec {
+> [...]
+> +    icon = tts-mod-vault;
+>      comment = "Tabletop Simulator Mod Vault";
+>      desktopName = "TTS Mod Vault";
+>      categories = [ "Utility" ];
+> -  };
+> +  }) ];
+> +
+> +  nativeBuildInputs = [copyDesktopItems];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 448016`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18199132816
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stellarium
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stellarium
+and it needs a Nixfmt run
