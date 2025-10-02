@@ -1,48 +1,99 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtorrent-rasterbar: fix pkgconfig file
-Date: Thu, 02 Oct 2025 08:35:01 +0000
-Message-ID: <447945.patch.2a0de31c8d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libtorrent-rasterbar: cleanup
+Date: Thu, 02 Oct 2025 08:35:02 +0000
+Message-ID: <447945.patch.93c3b6f10bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <447945@nixpkgs.nixlore.dev>
 References: <447945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447945/commits/2a0de31c8d07f94387b77873acae912773fe8fd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447945/commits/93c3b6f10bd64923fe0523c36e6840ad04f4bb8d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Milan Hauth <milahu@gmail.com>
 ---
- .../by-name/li/libtorrent-rasterbar-2_0_x/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../li/libtorrent-rasterbar-2_0_x/package.nix | 35 +++++++++----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-index cde586922b7c..d03b15c5da8e 100644
+index d03b15c5da8e..f9c578dca6f9 100644
 --- a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
 +++ b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-@@ -55,6 +55,11 @@ stdenv.mkDerivation {
-       --replace-fail 'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
-                      'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
-                       set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
-+  ''
-+  # a: libdir=''${prefix}//nix/store/...
-+  # b: libdir=/nix/store/...
-+  # https://github.com/NixOS/nixpkgs/issues/144170
-+  + ''
-     substituteInPlace cmake/Modules/GeneratePkgConfig/pkg-config.cmake.in \
-       --replace-fail '$'{prefix}/@_INSTALL_LIBDIR@ @_INSTALL_FULL_LIBDIR@
-   '';
-@@ -67,6 +72,12 @@ stdenv.mkDerivation {
-   postFixup = ''
-     substituteInPlace "$dev/lib/cmake/LibtorrentRasterbar/LibtorrentRasterbarTargets-release.cmake" \
-       --replace-fail "\''${_IMPORT_PREFIX}/lib" "$out/lib"
-+  ''
-+  # a: Cflags: ... -I/nix/store/x//nix/store/x-dev/include ...
-+  # b: Cflags: ... -I/nix/store/x-dev/include ...
-+  + ''
-+    substituteInPlace $dev/lib/pkgconfig/libtorrent-rasterbar.pc \
-+      --replace-fail "$out/$dev" "$dev"
-   '';
+@@ -1,35 +1,30 @@
+ {
+   lib,
+   stdenv,
++  boost,
+   fetchFromGitHub,
+   cmake,
+-  zlib,
+-  boost,
+   openssl,
+   python3,
+-  ncurses,
+ }:
  
-   outputs = [
+ let
+-  version = "2.0.11";
+-
+   # Make sure we override python, so the correct version is chosen
+   boostPython = boost.override {
+     enablePython = true;
+     python = python3;
+   };
+-
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libtorrent-rasterbar";
+-  inherit version;
++  version = "2.0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "arvidn";
+     repo = "libtorrent";
+-    tag = "v${version}";
+-    hash = "sha256-iph42iFEwP+lCWNPiOJJOejISFF6iwkGLY9Qg8J4tyo=";
++    tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
++    hash = "sha256-iph42iFEwP+lCWNPiOJJOejISFF6iwkGLY9Qg8J4tyo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -52,9 +47,10 @@ stdenv.mkDerivation {
+   # https://github.com/arvidn/libtorrent/issues/6865
+   postPatch = ''
+     substituteInPlace cmake/Modules/GeneratePkgConfig/target-compile-settings.cmake.in \
+-      --replace-fail 'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
+-                     'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
+-                      set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
++      --replace-fail \
++        'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
++        'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
++         set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
+   ''
+   # a: libdir=''${prefix}//nix/store/...
+   # b: libdir=/nix/store/...
+@@ -87,14 +83,15 @@ stdenv.mkDerivation {
+   ];
+ 
+   cmakeFlags = [
+-    "-Dpython-bindings=on"
++    (lib.cmakeBool "python-bindings" true)
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://libtorrent.org/";
+-    description = "C++ BitTorrent implementation focusing on efficiency and scalability";
+-    license = licenses.bsd3;
++    description = "Efficient feature complete C++ bittorrent implementation";
++    changelog = "https://github.com/arvidn/libtorrent/blob/${finalAttrs.src.tag}/ChangeLog";
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+-}
++})
