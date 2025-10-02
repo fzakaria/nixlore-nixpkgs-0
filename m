@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.38.0 -> 1.39.0
-Date: Thu, 02 Oct 2025 15:51:20 +0000
-Message-ID: <446310.closed.1759420280@nixpkgs.nixlore.dev>
-In-Reply-To: <446310@nixpkgs.nixlore.dev>
-References: <446310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos/mautrix-whatsapp: adapt to new config file format (#420722)
+Date: Thu, 02 Oct 2025 16:07:53 +0000
+Message-ID: <446155.c3362013659@nixpkgs.nixlore.dev>
+In-Reply-To: <446155@nixpkgs.nixlore.dev>
+References: <446155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446310
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446155#issuecomment-3362013659
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@hsjobeki @GetPsyched @fricklerhandwerk Anything I can do to unblock the review?
