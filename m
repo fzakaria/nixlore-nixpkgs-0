@@ -1,59 +1,63 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ax-platform: 1.0.0 -> 1.1.2
-Date: Thu, 02 Oct 2025 18:10:03 +0000
-Message-ID: <448044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.botorch: add optional-dependencies.pymoo
+Date: Thu, 02 Oct 2025 18:10:04 +0000
+Message-ID: <448044.patch.4ca551bbe89c@nixpkgs.nixlore.dev>
+In-Reply-To: <448044@nixpkgs.nixlore.dev>
+References: <448044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448044/commits/4ca551bbe89c6e06430f8ad49eb7dfe6c802d087
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/facebook/ax/compare/1.0.0...1.1.2
-Changelog: https://github.com/facebook/Ax/releases/tag/1.1.2
-
-cc @veprbl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/botorch/default.nix        | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448044
-base-commit: 9124465ea57629fd6d793546d36d7b530578773a
+diff --git a/pkgs/development/python-modules/botorch/default.nix b/pkgs/development/python-modules/botorch/default.nix
+index 4253117e7563..f2b60e3b4a26 100644
+--- a/pkgs/development/python-modules/botorch/default.nix
++++ b/pkgs/development/python-modules/botorch/default.nix
+@@ -3,15 +3,24 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
+   gpytorch,
+   linear-operator,
+   multipledispatch,
+   pyre-extensions,
+   pyro-ppl,
+-  setuptools,
+-  setuptools-scm,
+-  torch,
+   scipy,
++  torch,
++
++  # optional-dependencies
++  pymoo,
++
++  # tests
+   pytestCheckHook,
+   pythonAtLeast,
+ }:
+@@ -43,6 +52,12 @@ buildPythonPackage rec {
+     torch
+   ];
+ 
++  optional-dependencies = {
++    pymoo = [
++      pymoo
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
