@@ -1,56 +1,70 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Introduce kernelPackagesExtensions
-Date: Thu, 02 Oct 2025 20:20:05 +0000
-Message-ID: <448069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-kernels: Introduce kernelPackagesExtensions
+Date: Thu, 02 Oct 2025 20:20:06 +0000
+Message-ID: <448069.patch.b1fa8068afe7@nixpkgs.nixlore.dev>
+In-Reply-To: <448069@nixpkgs.nixlore.dev>
+References: <448069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448069/commits/b1fa8068afe7f7abd1426f555c463949187bdc1b
 X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presently, we can only override or extend specific versions of linuxPackages_*. This is not ideal for a overlay which adds a kernel
-module or overrides the version for a Linux package because we must override every kernel version individually. Python has introduced a pattern, "pythonPackagesExtensions" which is an array of extensions (overlay functions) to modify a given pythonPackages. CUDA has recently done the same with _cuda.extensions. Bring this approach to kernelPackages as well.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Presently, we can only override or extend specific versions of
+linuxPackages_*. This is not ideal for a overlay which adds a kernel
+module or overrides the version for a Linux package because we must
+override every version individually. Python has introduced a pattern,
+"pythonPackagesExtensions" which is an array of extensions (functions)
+to modify a given pythonPackages. CUDA has recently done the same with
+_cuda.extensions. Apply this approach to kernelPackages as well.
 ---
+ pkgs/top-level/all-packages.nix  | 2 ++
+ pkgs/top-level/linux-kernels.nix | 6 ++++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448069
-base-commit: 7adec725147076453c6c4812c8d034b651f75db4
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 727a3546353b..6a6f484aa7d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10273,6 +10273,8 @@ with pkgs;
+ 
+   inherit (linuxKernel) buildLinux linuxConfig kernelPatches;
+ 
++  kernelPackagesExtensions = [ ];
++
+   linuxPackagesFor = linuxKernel.packagesFor;
+ 
+   hardenedLinuxPackagesFor = linuxKernel.hardenedPackagesFor;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 1faba9a7f1b5..91d11d00f01a 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -1,6 +1,7 @@
+ {
+   pkgs,
+   linuxKernel,
++  kernelPackagesExtensions,
+   config,
+   buildPackages,
+   callPackage,
+@@ -327,7 +328,7 @@ in
+ 
+   packagesFor =
+     kernel_:
+-    lib.makeExtensible (
++    (lib.makeExtensible (
+       self:
+       with self;
+       let
+@@ -724,7 +725,8 @@ in
+         tuxedo-keyboard = self.tuxedo-drivers; # Added 2024-09-28
+         phc-intel = throw "phc-intel drivers are no longer supported by any kernel >=4.17"; # added 2025-07-18
+       }
+-    );
++    )).extend
++      (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
+ 
+   hardenedPackagesFor = kernel: overrides: packagesFor (hardenedKernelFor kernel overrides);
+ 
