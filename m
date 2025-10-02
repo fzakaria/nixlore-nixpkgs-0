@@ -1,15 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] symengine: modernize; fix downstream build with cmake v4
-Date: Thu, 02 Oct 2025 00:20:30 +0000
-Message-ID: <447644.c3358592389@nixpkgs.nixlore.dev>
-In-Reply-To: <447644@nixpkgs.nixlore.dev>
-References: <447644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: 0.10.1.1 -> 0.10.2
+Date: Thu, 02 Oct 2025 00:21:22 +0000
+Message-ID: <447722.r3291687609@nixpkgs.nixlore.dev>
+In-Reply-To: <447722@nixpkgs.nixlore.dev>
+References: <447722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447644#issuecomment-3358592389
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447722#pullrequestreview-3291687609
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review should be happy with all downstream packages if targetting staging-next.
+Approved.
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
