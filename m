@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.6.10 -> 0.6.19
-Date: Thu, 02 Oct 2025 07:01:45 +0000
-Message-ID: <447846.merged.1759388505@nixpkgs.nixlore.dev>
-In-Reply-To: <447846@nixpkgs.nixlore.dev>
-References: <447846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-09-18 -> 1.21.1-unstable-2025-10-01
+Date: Thu, 02 Oct 2025 07:06:33 +0000
+Message-ID: <447923.r3292857347@nixpkgs.nixlore.dev>
+In-Reply-To: <447923@nixpkgs.nixlore.dev>
+References: <447923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447846
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447923#pullrequestreview-3292857347
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c94ad5b1330f823fd4f2a3a37957e6e7870f7474.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
