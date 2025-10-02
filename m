@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.14.900 -> 2.14.901
-Date: Thu, 02 Oct 2025 15:49:15 +0000
-Message-ID: <448014.merged.1759420155@nixpkgs.nixlore.dev>
-In-Reply-To: <448014@nixpkgs.nixlore.dev>
-References: <448014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.12.1 -> 2.12.5
+Date: Thu, 02 Oct 2025 15:49:31 +0000
+Message-ID: <448000.c3361952710@nixpkgs.nixlore.dev>
+In-Reply-To: <448000@nixpkgs.nixlore.dev>
+References: <448000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448014
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448000#issuecomment-3361952710
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 488b887c88e769e1cd6ef1dbace534bfc1e9c30a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448000`
+Commit: `4911427883a4f089ac5a535d916a6297df41802c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goreleaser
