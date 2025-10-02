@@ -1,17 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.sigstore-models: init at 0.0.5, python313Packages.sigstore: 3.6.4 -> 4.0.0
-Date: Thu, 02 Oct 2025 07:41:59 +0000
-Message-ID: <447934.r3293030303@nixpkgs.nixlore.dev>
-In-Reply-To: <447934@nixpkgs.nixlore.dev>
-References: <447934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nodePackages,vimPlugins}.coc-vetur: drop
+Date: Thu, 02 Oct 2025 07:42:29 +0000
+Message-ID: <447777.merged.1759390949@nixpkgs.nixlore.dev>
+In-Reply-To: <447777@nixpkgs.nixlore.dev>
+References: <447777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447934#pullrequestreview-3293030303
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447777
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Merged into master as c32654bdc4a460b8e23719f62132c7dcfe99e4de.
