@@ -1,46 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 140.0.3485.94 -> 141.0.3537.57
-Date: Thu, 02 Oct 2025 21:37:55 +0000
-Message-ID: <448083.patch.a5f11947f999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 140.0.3485.94 -> 141.0.3537.57
+Date: Thu, 02 Oct 2025 21:48:56 +0000
+Message-ID: <448083.c3363333775@nixpkgs.nixlore.dev>
 In-Reply-To: <448083@nixpkgs.nixlore.dev>
 References: <448083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448083/commits/a5f11947f99956c8cd3efd476dfff926f0e388ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448083#issuecomment-3363333775
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 1335eeada7e7..330851a5b5a6 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -162,11 +162,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "140.0.3485.94";
-+  version = "141.0.3537.57";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-UvnAT87X9YMlyF1i9z7bBCWpz3CU2ZWe9hoABgGSXY8=";
-+    hash = "sha256-xqHu6OdB6BFJVi+YmQJjMjh7CbL2m9drUHgtRVHBhrk=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
-@@ -216,9 +216,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --replace-fail /usr/bin/microsoft-edge-$dist $exe
-     substituteInPlace $out/share/gnome-control-center/default-apps/microsoft-edge.xml \
-       --replace-fail /opt/microsoft/msedge $exe
--    substituteInPlace $out/share/menu/microsoft-edge.menu \
--      --replace-fail /opt $out/share \
--      --replace-fail $out/share/microsoft/$appname/microsoft-edge $exe
- 
-     for icon_file in $out/share/microsoft/msedge/product_logo_[0-9]*.png; do
-       num_and_suffix="''${icon_file##*logo_}"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448083`
+Commit: [`a5f11947f99956c8cd3efd476dfff926f0e388ac`](https://github.com/NixOS/nixpkgs/commit/a5f11947f99956c8cd3efd476dfff926f0e388ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5f11947f99956c8cd3efd476dfff926f0e388ac..pull/448083/head))
+Merge: [`e8b09f5bfb22ebb62bee4f5478cdca8211d49da1`](https://github.com/NixOS/nixpkgs/commit/e8b09f5bfb22ebb62bee4f5478cdca8211d49da1)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18206384873
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
