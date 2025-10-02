@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename romner-set to azey7f
-Date: Thu, 02 Oct 2025 16:26:26 +0000
-Message-ID: <444507.c3362078135@nixpkgs.nixlore.dev>
-In-Reply-To: <444507@nixpkgs.nixlore.dev>
-References: <444507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: init at 0.1.7
+Date: Thu, 02 Oct 2025 17:02:49 +0000
+Message-ID: <444117.c3362191579@nixpkgs.nixlore.dev>
+In-Reply-To: <444117@nixpkgs.nixlore.dev>
+References: <444117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444507#issuecomment-3362078135
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444117#issuecomment-3362191579
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad this is all cleared up.
-
-If you'd like to get requested for review whether or not there was rebuilds to the package, use the `ci/OWNERS` file. It can be a lot, and usually it's not needed. But I do use it as a way of contributing broadly to the community, and if you're up for that, it's a powerful mechanism for helping review and contribute.
+pushed v0.1.7
