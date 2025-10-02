@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.conda: 25.7.0 -> 25.11.1
-Date: Thu, 02 Oct 2025 14:59:16 +0000
-Message-ID: <448006.patch.b07c6128afd3@nixpkgs.nixlore.dev>
-In-Reply-To: <448006@nixpkgs.nixlore.dev>
-References: <448006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: 0.10.1.1 -> 0.10.2
+Date: Thu, 02 Oct 2025 15:00:06 +0000
+Message-ID: <447722.c3361613695@nixpkgs.nixlore.dev>
+In-Reply-To: <447722@nixpkgs.nixlore.dev>
+References: <447722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448006/commits/b07c6128afd312f73aa915b0b5723ffd4ef467ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447722#issuecomment-3361613695
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/conda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
-index cc9512bd9bbc..daf9d0b89e0e 100644
---- a/pkgs/development/python-modules/conda/default.nix
-+++ b/pkgs/development/python-modules/conda/default.nix
-@@ -28,7 +28,7 @@
- buildPythonPackage rec {
-   __structuredAttrs = true;
-   pname = "conda";
--  version = "25.7.0";
-+  version = "25.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "conda";
-     repo = "conda";
-     tag = version;
--    hash = "sha256-lvqR1ksYE23enSf4pxFpb/Z8yPoU9bVb4Hi2ZrhI0XA=";
-+    hash = "sha256-Jp7C7rwgzVGjNBRwViyDIBom67VevYG5e46/wpAWJX4=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447722 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `e7fb8960241ab2211c471004bcd2b04683767c33`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- nixpkgs-manual
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
