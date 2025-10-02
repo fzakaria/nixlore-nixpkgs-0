@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "phijor" <phijor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: add `nixpkgs.patches` option
-Date: Thu, 02 Oct 2025 16:13:57 +0000
-Message-ID: <447744.closed.1759421637@nixpkgs.nixlore.dev>
-In-Reply-To: <447744@nixpkgs.nixlore.dev>
-References: <447744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add an Agda team
+Date: Thu, 02 Oct 2025 16:14:33 +0000
+Message-ID: <447957.c3362037524@nixpkgs.nixlore.dev>
+In-Reply-To: <447957@nixpkgs.nixlore.dev>
+References: <447957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447744
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447957#issuecomment-3362037524
+X-GitHub-Login: phijor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Created @NixOS/agda and invited @turion and @alexarice. Anyone else?
+
+I'm happy to help, I can be a member!
