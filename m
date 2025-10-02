@@ -1,27 +1,15 @@
-From: "KuzushiCat" <KuzushiCat@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.jetpack-io.devbox: init at 0.1.6
-Date: Thu, 02 Oct 2025 10:25:48 +0000
-Message-ID: <447799.rc2398215110@nixpkgs.nixlore.dev>
-In-Reply-To: <447799.rc2395992960@nixpkgs.nixlore.dev>
-References: <447799@nixpkgs.nixlore.dev> <447799.rc2395992960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add an Agda team
+Date: Thu, 02 Oct 2025 10:26:16 +0000
+Message-ID: <447957.c3360370126@nixpkgs.nixlore.dev>
+In-Reply-To: <447957@nixpkgs.nixlore.dev>
+References: <447957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447799#discussion_r2398215110
-X-GitHub-Login: KuzushiCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447957#issuecomment-3360370126
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/jetpack-io.devbox/default.nix b/pkgs/applications/editors/vscode/extensions/jetpack-io.devbox/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  mktplcRef = {
-> +    name = "devbox";
-> +    publisher = "jetpack-io";
-> +    version = "0.1.6";
-> +    hash = "sha256-cPlMZzF3UNVJCz16TNPoiGknukEWXNNXnjZVMyp/Dz8=";
-> +  };
-> +
-> +  passthru.updateScript = vscode-extension-update-script { };
-
-Thank you for the input, I will remove the line.
+I would like to be added (assuming I don't need commit privileges to be added as a code owner).
