@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.2.59 -> 0.3.0
-Date: Thu, 02 Oct 2025 13:27:05 +0000
-Message-ID: <447823.merged.1759411625@nixpkgs.nixlore.dev>
-In-Reply-To: <447823@nixpkgs.nixlore.dev>
-References: <447823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.4.3 -> 8.5.1
+Date: Thu, 02 Oct 2025 13:28:53 +0000
+Message-ID: <447650.merged.1759411733@nixpkgs.nixlore.dev>
+In-Reply-To: <447650@nixpkgs.nixlore.dev>
+References: <447650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447650
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 566dd668f1c411e9503df7637993248acdc55edc.
+Merged into master as db8556be0060cd2f57e58010f95b710b0f4021c7.
