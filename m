@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: fix wrong homepage url
-Date: Thu, 02 Oct 2025 20:24:11 +0000
-Message-ID: <448048.merged.1759436651@nixpkgs.nixlore.dev>
-In-Reply-To: <448048@nixpkgs.nixlore.dev>
-References: <448048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tts-mod-vault: init at 1.3.0
+Date: Thu, 02 Oct 2025 20:25:46 +0000
+Message-ID: <447885.c3362813543@nixpkgs.nixlore.dev>
+In-Reply-To: <447885@nixpkgs.nixlore.dev>
+References: <447885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448048
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#issuecomment-3362813543
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6d818cf6b196a3232bacb22661263a6295a35e0.
+The first commit has a bad name.
+It needs to be "maintainers: add esch"
