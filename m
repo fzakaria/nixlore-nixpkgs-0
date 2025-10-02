@@ -1,17 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-sync: Add package brave-sync to nixpkgs.
-Date: Thu, 02 Oct 2025 18:57:06 +0000
-Message-ID: <448018.c3362556040@nixpkgs.nixlore.dev>
-In-Reply-To: <448018@nixpkgs.nixlore.dev>
-References: <448018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/rke2: merge code with nixos/k3s
+Date: Thu, 02 Oct 2025 18:58:40 +0000
+Message-ID: <447847.c3362560334@nixpkgs.nixlore.dev>
+In-Reply-To: <447847@nixpkgs.nixlore.dev>
+References: <447847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448018#issuecomment-3362556040
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447847#issuecomment-3362560334
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and on the name choice: i'm not sure that `go-sync` is the intended package name. Repo names aren't a reliable source for package naming, plus Go, unlike Cargo or Zig, doesn't utilize a build manifest with metadata in it, and `brave/go-sync` seems to be just a Go rewrite of their JS-based `brave/sync`. And that one had `brave-sync` set as its name: https://github.com/brave/sync/blob/staging/package.json#L2, so i'd suggest using that instead of `go-sync`.
+> It would be nice to cover the auto deploy stuff in rke2 tests like in https://github.com/NixOS/nixpkgs/pull/401080
 
-What's your opinion on that?
+@rorosen Really glad you mentioned this, apparently the `manifests`/`autoDeployCharts` options weren't working... RKE2 was trying to open the generated manifests as `O_RDWR`, which didn't work since they were just `/nix/store` links. I can't really think of any good way to fix this short of a patch or upstream PR, so I borrowed your solution of making the generated manifests JSON instead of YAML which seems to have worked.
+
+In any case I copied your changes to the tests from the other PR, and after the JSON fix they ran perfectly out of the box. We should probably also be testing `autoDeployCharts`, but that would require `./../` linking to or duplicating the k3s test's helm chart, which feels a bit dirty so I didn't include anything for now.
