@@ -1,60 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyqwikswitch: replace async-timeout with asyncio.timeout
-Date: Thu, 02 Oct 2025 10:53:02 +0000
-Message-ID: <447970.patch.96b565dad226@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: tests don't depend on qwikswitch component
+Date: Thu, 02 Oct 2025 10:53:03 +0000
+Message-ID: <447970.patch.86bbe05622d2@nixpkgs.nixlore.dev>
 In-Reply-To: <447970@nixpkgs.nixlore.dev>
 References: <447970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447970/commits/96b565dad2262dcc799c3978b3c9f4d87edd26c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447970/commits/86bbe05622d24dc060078139f330767142f837bc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyqwikswitch/default.nix     | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyqwikswitch/default.nix b/pkgs/development/python-modules/pyqwikswitch/default.nix
-index b68e11db72d6..f519e7c21275 100644
---- a/pkgs/development/python-modules/pyqwikswitch/default.nix
-+++ b/pkgs/development/python-modules/pyqwikswitch/default.nix
-@@ -1,22 +1,35 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchpatch,
-   fetchPypi,
-   attrs,
-   requests,
-+  setuptools,
- }:
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 212e26c50b79..88712d93b1d4 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -490,7 +490,6 @@ python.pkgs.buildPythonApplication rec {
+       # some components are needed even if tests in tests/components are disabled
+       "default_config"
+       "hue"
+-      "qwikswitch"
+     ];
  
- buildPythonPackage rec {
-   pname = "pyqwikswitch";
-   version = "0.94";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-IpyWz+3EMr0I+xULBJJhBgdnQHNPJIM1SqKFLpszhQc=";
-   };
- 
--  propagatedBuildInputs = [
-+  patches = [
-+    # https://github.com/kellerza/pyqwikswitch/pull/7
-+    (fetchpatch {
-+      name = "replace-async-timeout-with-asyncio.timeout.patch";
-+      url = "https://github.com/kellerza/pyqwikswitch/commit/7b3f2211962b30bb6beea9a4fe17cd04cdf8e27f.patch";
-+      hash = "sha256-sdO5jzIgKdneNY5dTngIzUFtyRg7HBGaZA1BBeAJxu4=";
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     attrs
-     requests
-   ];
+   pytestFlags = [
