@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ginkgo: 2.25.3 -> 2.26.0
-Date: Thu, 02 Oct 2025 17:39:58 +0000
-Message-ID: <448040.c3362316483@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 17:40:07 +0000
+Message-ID: <448040.c3362316931@nixpkgs.nixlore.dev>
 In-Reply-To: <448040@nixpkgs.nixlore.dev>
 References: <448040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448040#issuecomment-3362316483
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448040#issuecomment-3362316931
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)
