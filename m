@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] chromium,chromedriver: 140.0.7339.207 -> 141.0.7390.54
-Date: Thu, 02 Oct 2025 01:30:18 +0000
-Message-ID: <447800.c3358695235@nixpkgs.nixlore.dev>
-In-Reply-To: <447800@nixpkgs.nixlore.dev>
-References: <447800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shader-slang: 2025.17.2 -> 2025.18.2
+Date: Thu, 02 Oct 2025 01:30:47 +0000
+Message-ID: <447624.c3358695794@nixpkgs.nixlore.dev>
+In-Reply-To: <447624@nixpkgs.nixlore.dev>
+References: <447624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447800#issuecomment-3358695235
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447624#issuecomment-3358695794
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to drop 713691f9ea04cbe760e589c99531244fbc393749 because #445467 hasn't been merged yet. Not sure how I missed that.
+
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/18180501295)
