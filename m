@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/top-level/release.nix: add jobs for packages rebuilt by enableRocm
-Date: Thu, 02 Oct 2025 08:49:54 +0000
-Message-ID: <446976.c3359939467@nixpkgs.nixlore.dev>
-In-Reply-To: <446976@nixpkgs.nixlore.dev>
-References: <446976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.hass-scene_presets: init at 2.3.1
+Date: Thu, 02 Oct 2025 12:23:45 +0000
+Message-ID: <446956.rc2398622604@nixpkgs.nixlore.dev>
+In-Reply-To: <446956@nixpkgs.nixlore.dev>
+References: <446956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446976#issuecomment-3359939467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446956#discussion_r2398622604
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see an indication of it being a temporary problem.  Even if the queue runner rewrite manages to handle this more efficiently, those 250k+ extra packages will need their database entries getting touched on every eval, etc.  So I think there will be significant extra costs in the foreseeable future.
+> diff --git a/pkgs/servers/home-assistant/custom-components/hass-scene_presets/disable-custom-presets.diff b/pkgs/servers/home-assistant/custom-components/hass-scene_presets/disable-custom-presets.diff
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/custom_components/scene_presets/file_utils.py
+> ++++ b/custom_components/scene_presets/file_utils.py
+> +@@ -12,7 +12,7 @@ VERSION = MANIFEST['version']
+> + 
+> + 
+> + 
+> +-os.makedirs(os.path.join(BASE_PATH, 'userdata/custom/assets'), exist_ok=True)
+> ++# os.makedirs(os.path.join(BASE_PATH, 'userdata/custom/assets'), exist_ok=True)
 
-Should I take this as objection to merging this PR as it is?  (I'd probably merge it to `staging-next` now otherwise.)
+Can we rather change where those custom presets and assets are stored?
+It would be worth opening an upstream issue.
