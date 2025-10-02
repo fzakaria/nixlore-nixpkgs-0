@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wasmtime
-Date: Thu, 02 Oct 2025 19:52:03 +0000
-Message-ID: <444423.closed.1759434723@nixpkgs.nixlore.dev>
-In-Reply-To: <444423@nixpkgs.nixlore.dev>
-References: <444423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: init at 0.1.7
+Date: Thu, 02 Oct 2025 20:21:06 +0000
+Message-ID: <444117.r3296263006@nixpkgs.nixlore.dev>
+In-Reply-To: <444117@nixpkgs.nixlore.dev>
+References: <444117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444423
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444117#pullrequestreview-3296263006
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
