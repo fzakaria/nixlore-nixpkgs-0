@@ -1,57 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libtorrent-rasterbar: fix pkgconfig file
-Date: Thu, 02 Oct 2025 08:35:00 +0000
-Message-ID: <447945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtorrent-rasterbar: fix pkgconfig file
+Date: Thu, 02 Oct 2025 08:35:01 +0000
+Message-ID: <447945.patch.2a0de31c8d07@nixpkgs.nixlore.dev>
+In-Reply-To: <447945@nixpkgs.nixlore.dev>
+References: <447945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447945/commits/2a0de31c8d07f94387b77873acae912773fe8fd4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix `libtorrent-rasterbar.pc` generation, allowing for proper import via pkg-config.
-
-Fixes https://github.com/milahu/nixpkgs/issues/93
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Milan Hauth <milahu@gmail.com>
 ---
+ .../by-name/li/libtorrent-rasterbar-2_0_x/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447945
-base-commit: 114da121aedd8caba2ff4d785bbf8465c73c6054
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
+index cde586922b7c..d03b15c5da8e 100644
+--- a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
++++ b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
+@@ -55,6 +55,11 @@ stdenv.mkDerivation {
+       --replace-fail 'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
+                      'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
+                       set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
++  ''
++  # a: libdir=''${prefix}//nix/store/...
++  # b: libdir=/nix/store/...
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  + ''
+     substituteInPlace cmake/Modules/GeneratePkgConfig/pkg-config.cmake.in \
+       --replace-fail '$'{prefix}/@_INSTALL_LIBDIR@ @_INSTALL_FULL_LIBDIR@
+   '';
+@@ -67,6 +72,12 @@ stdenv.mkDerivation {
+   postFixup = ''
+     substituteInPlace "$dev/lib/cmake/LibtorrentRasterbar/LibtorrentRasterbarTargets-release.cmake" \
+       --replace-fail "\''${_IMPORT_PREFIX}/lib" "$out/lib"
++  ''
++  # a: Cflags: ... -I/nix/store/x//nix/store/x-dev/include ...
++  # b: Cflags: ... -I/nix/store/x-dev/include ...
++  + ''
++    substituteInPlace $dev/lib/pkgconfig/libtorrent-rasterbar.pc \
++      --replace-fail "$out/$dev" "$dev"
+   '';
+ 
+   outputs = [
