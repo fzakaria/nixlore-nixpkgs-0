@@ -1,96 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlpath: drop
-Date: Thu, 02 Oct 2025 01:09:55 +0000
-Message-ID: <447869.patch.0a748530d402@nixpkgs.nixlore.dev>
-In-Reply-To: <447869@nixpkgs.nixlore.dev>
-References: <447869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.docker.docker: init at 0.17.0
+Date: Thu, 02 Oct 2025 01:09:59 +0000
+Message-ID: <447852.r3291764687@nixpkgs.nixlore.dev>
+In-Reply-To: <447852@nixpkgs.nixlore.dev>
+References: <447852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447869/commits/0a748530d4025ed263ab80c190a0e932801f954d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447852#pullrequestreview-3291764687
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been marked broken for at least a full release cycle.
+Changes requested.
 
-Dropping per RFC 180.
----
- pkgs/by-name/ya/yamlpath/package.nix | 55 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 55 deletions(-)
- delete mode 100644 pkgs/by-name/ya/yamlpath/package.nix
+Please integrate the last two commits into the [vscode-extensions.docker.docker: init at 0.17.0](https://github.com/NixOS/nixpkgs/pull/447852/commits/ca3b9cb3da565d7bd46a6bbe752ce3df4c7edcf6)
+[ca3b9cb](https://github.com/NixOS/nixpkgs/pull/447852/commits/ca3b9cb3da565d7bd46a6bbe752ce3df4c7edcf6) commit.
 
-diff --git a/pkgs/by-name/ya/yamlpath/package.nix b/pkgs/by-name/ya/yamlpath/package.nix
-deleted file mode 100644
-index 36d46665e8a1..000000000000
---- a/pkgs/by-name/ya/yamlpath/package.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  hiera-eyaml,
--  python3,
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "yamlpath";
--  version = "3.8.0";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "wwkimball";
--    repo = "yamlpath";
--    tag = "v${version}";
--    sha256 = "sha256-6N2s/LWFa3mgMQ88rt3IaWk+b2PTWfT7z1mi+ioQEyU=";
--  };
--
--  propagatedBuildInputs = with python3.pkgs; [
--    python-dateutil
--    ruamel-yaml
--  ];
--
--  nativeCheckInputs = with python3.pkgs; [
--    hiera-eyaml
--    mock
--    pytest-console-scripts
--    pytestCheckHook
--  ];
--
--  preCheck = ''
--    export PATH=$PATH:$out/bin
--  '';
--
--  pythonImportsCheck = [
--    "yamlpath"
--  ];
--
--  meta = {
--    description = "Command-line processors for YAML/JSON/Compatible data";
--    homepage = "https://github.com/wwkimball/yamlpath";
--    changelog = "https://github.com/wwkimball/yamlpath/releases/tag/v${version}";
--    longDescription = ''
--      Command-line get/set/merge/validate/scan/convert/diff processors for YAML/JSON/Compatible data
--      using powerful, intuitive, command-line friendly syntax
--    '';
--    license = lib.licenses.isc;
--    maintainers = with lib.maintainers; [ Flakebi ];
--
--    # No support for ruamel.yaml > 0.17.21
--    # https://github.com/wwkimball/yamlpath/issues/217
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1911c58b7e7c..a68b2bcfc1b1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2747,6 +2747,7 @@ mapAliases {
-   yaml-cpp_0_3 = throw "yaml-cpp_0_3 has been removed, as it was unused"; # Added 2025-09-16
-   yesplaymusic = throw "YesPlayMusic has been removed as it was broken, unmaintained, and used deprecated Node and Electron versions"; # Added 2024-12-13
-   yafaray-core = libyafaray; # Added 2022-09-23
-+  yamlpath = throw "'yamlpath' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
-   yandex-browser = throw "'yandex-browser' has been removed, as it was broken and unmaintained"; # Added 2025-04-17
-   yandex-browser-beta = throw "'yandex-browser-beta' has been removed, as it was broken and unmaintained"; # Added 2025-04-17
-   yandex-browser-corporate = throw "'yandex-browser-corporate' has been removed, as it was broken and unmaintained"; # Added 2025-04-17
+The end result should be 2 commits, first the one that adds you to the maintainer list, then the one that creates the package. 
+
+You can undo the last 3 commits, then recommit those changes as one commit, and then force push, that should clean this up like needed. 
+
+Besides that it looks good to me. Re-Request a review when you did this, i will take another look afterwards.
