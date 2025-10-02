@@ -1,53 +1,15 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] brave: 1.84.135 -> 1.84.139
-Date: Thu, 02 Oct 2025 04:26:58 +0000
-Message-ID: <447898.patch.53c06ee3331f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] esphome: 2025.10.4 -> 2025.10.5 (#461108)
+Date: Thu, 02 Oct 2025 04:26:59 +0000
+Message-ID: <447898.patch.319bfff48785@nixpkgs.nixlore.dev>
 In-Reply-To: <447898@nixpkgs.nixlore.dev>
 References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898/commits/53c06ee3331f4f3dc5a6047a7cdbd2e883f3b1b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898/commits/319bfff48785da4499123b176ed2c0febd9867fd
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/brave/brave-browser/releases/tag/v1.84.139
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 0d4a929b82d1..6729d18efb7b 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.84.135";
-+  version = "1.84.139";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-DekkbvOpVn+NDSzltiafsS7cE2QbVn47mIaVvXUQUUM=";
-+      hash = "sha256-/RChQFWZu3K43IIUfxtBVGy+bap+CCpUzHx7wuO+ae4=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-mPZqszSPkMC77eUY+CpTzYbbDKMKt7LoM6lncgBqSFo=";
-+      hash = "sha256-1DwoQ+ttN0Yd65cqVb0xdSQ2Qx/RS788xaB7RWBM7PY=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-yC1XS1NdJ6kTd16kK/MlVV5KYoMVgRAr8/JLOdr+r74=";
-+      hash = "sha256-Ygf7SnK0sFAOZ6KruV0JPJ+62PbYHWB/E7g1f5+wd1I=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-Au42zUX21ZFvfNyrNRb3sWH+c+DGqqGUulbK02Xjrsg=";
-+      hash = "sha256-t94eOizpltZAjLdHaushZzNIWRqyO58ne1qXr3p2wes=";
-     };
-   };
- 
+[nixlore: commit 319bfff48785da4499123b176ed2c0febd9867fd is a merge and has no patch of its own.]
