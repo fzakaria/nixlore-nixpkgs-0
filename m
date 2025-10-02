@@ -1,19 +1,23 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.asap3: init at 3.13.9
-Date: Thu, 02 Oct 2025 05:17:06 +0000
-Message-ID: <447677.c3359142876@nixpkgs.nixlore.dev>
-In-Reply-To: <447677@nixpkgs.nixlore.dev>
-References: <447677@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 05:17:54 +0000
+Message-ID: <447677.rc2396946067@nixpkgs.nixlore.dev>
+In-Reply-To: <447677.patch.e74deccf5cd3@nixpkgs.nixlore.dev>
+References: <447677@nixpkgs.nixlore.dev> <447677.patch.e74deccf5cd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447677#issuecomment-3359142876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447677#discussion_r2396946067
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OP, you must squash all your commits: package init should only take two commits
-1. new maintainer
-2. new package
+> diff --git a/pkgs/development/python-modules/asap3/default.nix b/pkgs/development/python-modules/asap3/default.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  pkgs,
 
-may `git rebase -i` and `git push --force-with-lease` be with you 🖖
+`pkgs.callPackage` already allows all `pkgs` for its top args
+```suggestion
+  which,
+```
