@@ -1,15 +1,15 @@
-From: "AndreiRegiani" <AndreiRegiani@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keet: 2.4.1 -> 2.5.2
-Date: Thu, 02 Oct 2025 00:30:04 +0000
-Message-ID: <447337.c3358611139@nixpkgs.nixlore.dev>
-In-Reply-To: <447337@nixpkgs.nixlore.dev>
-References: <447337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redland-wayland: init at 0.1.0
+Date: Thu, 02 Oct 2025 00:51:33 +0000
+Message-ID: <447349.c3358641571@nixpkgs.nixlore.dev>
+In-Reply-To: <447349@nixpkgs.nixlore.dev>
+References: <447349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447337#issuecomment-3358611139
-X-GitHub-Login: AndreiRegiani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447349#issuecomment-3358641571
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR looks good, ready to merge @bodison
+True, since GeoClue is a service, the way to depend on it would be to add a service for this package that also enables the GeoClue service. I did not think about that.
