@@ -1,31 +1,17 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: fix wrong homepage url
-Date: Thu, 02 Oct 2025 18:29:50 +0000
-Message-ID: <448048.patch.45da6cc85237@nixpkgs.nixlore.dev>
-In-Reply-To: <448048@nixpkgs.nixlore.dev>
-References: <448048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.amp-nvim: init at 2025-10-01
+Date: Thu, 02 Oct 2025 18:30:46 +0000
+Message-ID: <448041.r3295892718@nixpkgs.nixlore.dev>
+In-Reply-To: <448041@nixpkgs.nixlore.dev>
+References: <448041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448048/commits/45da6cc8523771bc7efded3ce3463e4da3f146bb
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448041#pullrequestreview-3295892718
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 9c95572eac35..3b9debb93967 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -255,7 +255,7 @@ stdenv.mkDerivation (
-           modifications to the core source
-         - Improve extensibility with a new plugin architecture
-       '';
--      homepage = "https://www.neovim.io";
-+      homepage = "https://neovim.io";
-       changelog = "https://github.com/neovim/neovim/releases/tag/${finalAttrs.src.tag}";
-       mainProgram = "nvim";
-       # "Contributions committed before b17d96 by authors who did not sign the
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
