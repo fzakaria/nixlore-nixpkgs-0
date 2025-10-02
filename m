@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] deco: fix build
-Date: Wed, 01 Oct 2025 08:01:01 +0000
-Message-ID: <426954.rc2393767225@nixpkgs.nixlore.dev>
-In-Reply-To: <426954.patch.14b42392542f@nixpkgs.nixlore.dev>
-References: <426954@nixpkgs.nixlore.dev> <426954.patch.14b42392542f@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 00:54:34 +0000
+Message-ID: <426954.rc2396370434@nixpkgs.nixlore.dev>
+In-Reply-To: <426954.rc2393767225@nixpkgs.nixlore.dev>
+References: <426954@nixpkgs.nixlore.dev> <426954.rc2393767225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426954#discussion_r2393767225
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426954#discussion_r2396370434
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "unstable-2019-04-03";
 > +  version = "unstable-2025-07-07";
 
-```suggestion
-  version = "0-unstable-2025-07-07";
-```
-We now require all versions to start with a digit. Since the project doesn't have any previous tagged release, prefix with `0`.
+Thank you.
