@@ -1,58 +1,57 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envoy: fix build by using go 1.24
-Date: Thu, 02 Oct 2025 20:08:52 +0000
-Message-ID: <448066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envoy: fix build by using go 1.24
+Date: Thu, 02 Oct 2025 20:08:53 +0000
+Message-ID: <448066.patch.75159e0e81fa@nixpkgs.nixlore.dev>
+In-Reply-To: <448066@nixpkgs.nixlore.dev>
+References: <448066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448066/commits/75159e0e81fafc95d5cfdb7e986ef587a6a201ec
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed upstream issue https://github.com/envoyproxy/envoy/issues/41337 Meanwhile we can use older Go
+Filed upstream issue https://github.com/envoyproxy/envoy/issues/41337
+Meanwhile we can use older Go
 
 Also FOD values got stale and needed update
-(https://github.com/NixOS/nixpkgs/issues/438433 is older instance of it, but got broken again)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(https://github.com/NixOS/nixpkgs/issues/438433 is older instance of it,
+but got broken again)
 ---
+ pkgs/by-name/en/envoy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448066
-base-commit: cb946da0ac625d964001309f96075a2486226be1
+diff --git a/pkgs/by-name/en/envoy/package.nix b/pkgs/by-name/en/envoy/package.nix
+index a455b4620a37..738f1b5fd606 100644
+--- a/pkgs/by-name/en/envoy/package.nix
++++ b/pkgs/by-name/en/envoy/package.nix
+@@ -12,7 +12,7 @@
+   rustPlatform,
+   cmake,
+   gn,
+-  go,
++  go_1_24,
+   openjdk11_headless,
+   ninja,
+   patchelf,
+@@ -50,8 +50,8 @@ let
+       depsHash
+     else
+       {
+-        x86_64-linux = "sha256-pih2EaVFDSTaCDpqkVSt39wBFGc4MFrhc1BioeHBp+w=";
+-        aarch64-linux = "sha256-RpgZSsDJctTzqm8M3u0+jyEi51HaNC2RZH0Hrelovo8=";
++        x86_64-linux = "sha256-xBSSDxvp6VjZt+Fc62/eP5Z2WWfpkAGl1Z+PupyDpg4=";
++        aarch64-linux = "sha256-2g8x12zkyZyjkv5NubG4bVmiLiN8uoEZ33e6Azd1guw=";
+       }
+       .${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+ 
+@@ -124,7 +124,7 @@ buildBazelPackage rec {
+     cmake
+     python3
+     gn
+-    go
++    go_1_24
+     jdk
+     ninja
+     patchelf
