@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2025-09-19 -> 0-unstable-2025-10-16
-Date: Thu, 02 Oct 2025 11:55:50 +0000
-Message-ID: <447975.patch.e4293713c475@nixpkgs.nixlore.dev>
-In-Reply-To: <447975@nixpkgs.nixlore.dev>
-References: <447975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] typescript: 5.9.2 -> 5.9.3 after using GitHub source again
+Date: Thu, 02 Oct 2025 11:57:01 +0000
+Message-ID: <447976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447975/commits/e4293713c475064f3f75a6c829231fbcac213dbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447976
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 5c558f5eea40..10acd1191cfc 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2025-09-19";
-+  version = "0-unstable-2025-10-16";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdBrowser";
-     repo = "ladybird";
--    rev = "5bd867f1dcb1f1b1c1397c4615ce7f091c8370aa";
--    hash = "sha256-/SPWjgHiWgrLThgAxBt9gZVELH+rrJWkfhxnuKEIxd8=";
-+    rev = "62c00712faa2cd923f18feb3c72a1348aef51145";
-+    hash = "sha256-0sJeSCW5OkhjnQL/vKwi63xOfg63cPFN/jAVrH0Bk/A=";
-   };
- 
-   postPatch = ''
+The issue described in https://github.com/microsoft/TypeScript/pull/61218#issuecomment-2911401739 seems to be fixed in https://github.com/microsoft/TypeScript/pull/62522
+
+We can now revert the workarounds that were added in https://github.com/NixOS/nixpkgs/pull/411350 and https://github.com/NixOS/nixpkgs/pull/414404
+
+- https://github.com/microsoft/TypeScript/releases/tag/v5.9.3
+- https://github.com/microsoft/TypeScript/releases/tag/v5.9.2
+- https://github.com/microsoft/TypeScript/releases/tag/v5.8.3
+
+https://github.com/user-attachments/assets/a5d5b38a-edaf-44bd-afa4-d112c80b0005
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+
+cc: @JohnRTitor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447976
+base-commit: 2c9b9bcf7dc50355dabd02d72dbcafc6ae42034d
