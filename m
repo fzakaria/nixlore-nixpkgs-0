@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/uptimed: add `settings`, systemd-notify, `DynamicUser`, add nixos test
-Date: Thu, 02 Oct 2025 01:17:16 +0000
-Message-ID: <440650.c3358677475@nixpkgs.nixlore.dev>
-In-Reply-To: <440650@nixpkgs.nixlore.dev>
-References: <440650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update asfp dependences
+Date: Thu, 02 Oct 2025 01:25:55 +0000
+Message-ID: <440630.c3358689343@nixpkgs.nixlore.dev>
+In-Reply-To: <440630@nixpkgs.nixlore.dev>
+References: <440630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440650#issuecomment-3358677475
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440630#issuecomment-3358689343
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> and it looks like generated code
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5906
+nah, they just committed to an upstream branch and did an unfortunate update/rebase
