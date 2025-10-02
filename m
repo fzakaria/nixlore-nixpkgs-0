@@ -1,27 +1,15 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tts-mod-vault: init at 1.3.0
-Date: Thu, 02 Oct 2025 16:41:01 +0000
-Message-ID: <447885.rc2399410916@nixpkgs.nixlore.dev>
-In-Reply-To: <447885.patch.b48e11d14084@nixpkgs.nixlore.dev>
-References: <447885@nixpkgs.nixlore.dev> <447885.patch.b48e11d14084@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 16:41:06 +0000
+Message-ID: <447885.r3295461020@nixpkgs.nixlore.dev>
+In-Reply-To: <447885@nixpkgs.nixlore.dev>
+References: <447885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#discussion_r2399410916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447885#pullrequestreview-3295461020
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tt/tts-mod-vault/package.nix b/pkgs/by-name/tt/tts-mod-vault/package.nix
-> @@ -17,25 +18,21 @@ flutter329.buildFlutterApplication rec {
-> [...]
-> +    icon = tts-mod-vault;
->      comment = "Tabletop Simulator Mod Vault";
->      desktopName = "TTS Mod Vault";
->      categories = [ "Utility" ];
-> -  };
-> +  }) ];
-> +
-> +  nativeBuildInputs = [copyDesktopItems];
-
-and it needs a Nixfmt run
+Changes requested.
