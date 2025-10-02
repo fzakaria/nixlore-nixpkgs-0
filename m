@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] home-assistant: 2025.9.4 -> 2025.10.0
-Date: Thu, 02 Oct 2025 10:53:43 +0000
-Message-ID: <447720.c3360518239@nixpkgs.nixlore.dev>
-In-Reply-To: <447720@nixpkgs.nixlore.dev>
-References: <447720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 2.6.4 -> 2.7.0
+Date: Thu, 02 Oct 2025 10:53:45 +0000
+Message-ID: <447904.r3293950578@nixpkgs.nixlore.dev>
+In-Reply-To: <447904@nixpkgs.nixlore.dev>
+References: <447904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720#issuecomment-3360518239
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447904#pullrequestreview-3293950578
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 1 package failed to build:
-> 
->   * home-assistant-component-tests.qwikswitch
+Approved.
 
-fixed in https://github.com/NixOS/nixpkgs/pull/447970
+LGTM
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
