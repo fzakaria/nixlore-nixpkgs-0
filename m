@@ -1,50 +1,21 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whisper-cpp: 1.7.6 -> 1.8.0, fix CoreML support
-Date: Thu, 02 Oct 2025 09:53:00 +0000
-Message-ID: <447887.c3360227305@nixpkgs.nixlore.dev>
-In-Reply-To: <447887@nixpkgs.nixlore.dev>
-References: <447887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: 0.10.1.1 -> 0.10.2
+Date: Thu, 02 Oct 2025 09:54:03 +0000
+Message-ID: <447722.c3360231718@nixpkgs.nixlore.dev>
+In-Reply-To: <447722@nixpkgs.nixlore.dev>
+References: <447722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447887#issuecomment-3360227305
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447722#issuecomment-3360231718
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 447887`
-Commit: `e7554d384d3a8c96246702ee74c1e7f32a081234`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- ffmpeg_8-full
-- ffmpeg_8-full.bin
-- ffmpeg_8-full.data
-- ffmpeg_8-full.dev
-- ffmpeg_8-full.doc
-- ffmpeg_8-full.lib
-- ffmpeg_8-full.man
-- whisper-cpp
-- whisper-cpp-vulkan
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- ffmpeg_8-full
-- ffmpeg_8-full.bin
-- ffmpeg_8-full.data
-- ffmpeg_8-full.dev
-- ffmpeg_8-full.doc
-- ffmpeg_8-full.lib
-- ffmpeg_8-full.man
-- whisper-cpp
-- whisper-cpp-vulkan
+Command to reproduce building with CUDA support from my fork, for reference:
+```bash
+nix-build \
+  -I nixpkgs=https://github.com/daniel-fahey/nixpkgs/archive/fbc1629b8775a9eeb932f1b79d14fa973adb67ec.tar.gz \
+  --expr 'with import <nixpkgs> { config = { allowUnfree = true; cudaSupport = true; }; }; python313Packages.vllm'
+```
+Edit: see [nixbuild.net failed build #4558385](https://nixbuild.net/builds/4558385?t=EtkBCm8KBWJ1aWxkCgpidWlsZDpyZWFkGAMiCQoHCAcSAxD5BSINCgsIBBIHOgUKAxiBCDImCiQKAggbEgYIBRICCAUaFgoECgIIBQoICgYg052n0wYKBBoCCAAyFgoUCgIIGxIOCAISAxiACBIFELGclgISJAgAEiCieb6rKk_bZ2C4v__ikaMAEoO7Dc_hTqHIWfz_ka95dxpApSWf20R0mwDxsKwqbkuDUb8r6MGQpwxJUpGvAlEqa6meo1iW1YoNbJvh4kWgHT0yma-12sDy2n0N_eGKoPrDCiIiCiDpCyudSmsH9v64M6vxUL2mW4v4o8C_fm-FyxEsb8H4Hw==) for derivation `0kxin9dzbsac40xpd7xlc5yfds2b0zah-python3.13-vllm-0.10.2.drv` (same error as earlier build above).
