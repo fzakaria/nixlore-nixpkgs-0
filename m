@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-backend: init at 0.1.3
-Date: Thu, 02 Oct 2025 09:07:36 +0000
-Message-ID: <447753.c3360027600@nixpkgs.nixlore.dev>
-In-Reply-To: <447753@nixpkgs.nixlore.dev>
-References: <447753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amd-blis: add patch to make output reproducible, cleanup
+Date: Thu, 02 Oct 2025 09:08:19 +0000
+Message-ID: <447706.merged.1759396099@nixpkgs.nixlore.dev>
+In-Reply-To: <447706@nixpkgs.nixlore.dev>
+References: <447706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447753#issuecomment-3360027600
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447706
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks like so far CI just complains about an internal service error about darwin. might there be a way to retry that?
+Merged into master as 114da121aedd8caba2ff4d785bbf8465c73c6054.
