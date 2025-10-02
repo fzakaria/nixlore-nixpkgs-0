@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce-fast: 0-unstable-2025-09-19 -> 0-unstable-2025-09-26
-Date: Thu, 02 Oct 2025 08:55:37 +0000
-Message-ID: <447897.r3293400747@nixpkgs.nixlore.dev>
-In-Reply-To: <447897@nixpkgs.nixlore.dev>
-References: <447897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.16.1 -> 6.17
+Date: Thu, 02 Oct 2025 08:56:38 +0000
+Message-ID: <447576.r3293406461@nixpkgs.nixlore.dev>
+In-Reply-To: <447576@nixpkgs.nixlore.dev>
+References: <447576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447897#pullrequestreview-3293400747
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447576#pullrequestreview-3293406461
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
