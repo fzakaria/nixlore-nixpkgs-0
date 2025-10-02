@@ -1,30 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-sync: Add package brave-sync to nixpkgs.
-Date: Thu, 02 Oct 2025 17:58:18 +0000
-Message-ID: <448018.rc2399630912@nixpkgs.nixlore.dev>
-In-Reply-To: <448018.r3295764575@nixpkgs.nixlore.dev>
-References: <448018@nixpkgs.nixlore.dev> <448018.r3295764575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: add externalPath
+Date: Thu, 02 Oct 2025 17:58:38 +0000
+Message-ID: <447832.rc2399631927@nixpkgs.nixlore.dev>
+In-Reply-To: <447832.patch.3106949fd710@nixpkgs.nixlore.dev>
+References: <447832@nixpkgs.nixlore.dev> <447832.patch.3106949fd710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448018#discussion_r2399630912
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447832#discussion_r2399631927
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-sync/package.nix b/pkgs/by-name/go/go-sync/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -31,6 +31,11 @@ merging is handled.
+>  :   A path that is contained in the Nix store. This can be a top-level store
+>      path like `pkgs.hello` or a descendant like `"${pkgs.hello}/bin/hello"`.
+>  
+> +`types.externalPath`
 > +
-> +buildGoModule rec {
-> +  pname = "go-sync";
-> +  version = "v0.1.19-259-g9aaf1352";
+> +:   A path that is not contained in the Nix store. This can be a secret like
 
-```suggestion
-  version = "0.1.19-unstable-2025-09-30";
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+Absolute path?
+
+"Typical use cases are: ..."
+
+Would be a better formulation i think. We shouldnt be too opinonated with the docs.
