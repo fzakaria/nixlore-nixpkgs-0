@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goctl: 1.9.0 -> 1.9.1
-Date: Thu, 02 Oct 2025 17:20:21 +0000
-Message-ID: <448038.patch.b39472bae2da@nixpkgs.nixlore.dev>
-In-Reply-To: <448038@nixpkgs.nixlore.dev>
-References: <448038@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] linux_5_10: 5.10.244 -> 5.10.245
+Date: Thu, 02 Oct 2025 17:20:22 +0000
+Message-ID: <448037.patch.208425add215@nixpkgs.nixlore.dev>
+In-Reply-To: <448037@nixpkgs.nixlore.dev>
+References: <448037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448038/commits/b39472bae2da122cdeb77471ec01ae0d174165df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448037/commits/208425add2157d5de2cc76b23de712ffe6b7ccab
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit a4ffd4b89b5bf40e32f39e4df9c27ce28878a472)
 ---
- pkgs/by-name/go/goctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/goctl/package.nix b/pkgs/by-name/go/goctl/package.nix
-index c45f254be05f..22cd69867f5b 100644
---- a/pkgs/by-name/go/goctl/package.nix
-+++ b/pkgs/by-name/go/goctl/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "goctl";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "zeromicro";
-     repo = "go-zero";
-     tag = "v${version}";
--    hash = "sha256-1V/LH38H0alylKLid/nQxNF8fA02G++m6Nq2/JIen2w=";
-+    hash = "sha256-iTkxfMzrKbSRMyG1VWV5VbnDNwpE9t+YQzmL6DwRGHQ=";
-   };
- 
--  vendorHash = "sha256-clbTaXZck16guROF6bHeDt95CtwtgkvIAEM8JBS5u7Y=";
-+  vendorHash = "sha256-rARM93I+m8I99Vdevd/v/h8CB+fQ+Abj4J//KOu6+Pc=";
- 
-   modRoot = "tools/goctl";
-   subPackages = [ "." ];
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index f9fb0ede9afe..6cb0e85cbfa9 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -15,8 +15,8 @@
+         "lts": true
+     },
+     "5.10": {
+-        "version": "5.10.244",
+-        "hash": "sha256:1h3dqaran5zrfgs0vybwq576yka8s9jirahiy3bb7hpm1763f2i1",
++        "version": "5.10.245",
++        "hash": "sha256:17wxs8i8vd5ivv99ra0sri3wmkw5c22wsaw8nf1xcvys2kmpa7hk",
+         "lts": true
+     },
+     "5.4": {
