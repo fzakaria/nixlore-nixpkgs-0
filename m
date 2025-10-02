@@ -1,17 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: Add tests.withChecks passthru to run tests
-Date: Thu, 02 Oct 2025 10:35:17 +0000
-Message-ID: <435033.r3293868321@nixpkgs.nixlore.dev>
-In-Reply-To: <435033@nixpkgs.nixlore.dev>
-References: <435033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
+Date: Thu, 02 Oct 2025 15:49:53 +0000
+Message-ID: <434986.c3361953982@nixpkgs.nixlore.dev>
+In-Reply-To: <434986@nixpkgs.nixlore.dev>
+References: <434986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435033#pullrequestreview-3293868321
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#issuecomment-3361953982
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: balsoft <balsoft@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5911
