@@ -1,120 +1,103 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.spook: 3.1.0 -> 4.0.1
-Date: Thu, 02 Oct 2025 12:06:53 +0000
-Message-ID: <447982.patch.4d0f3d0e7aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <447982@nixpkgs.nixlore.dev>
-References: <447982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.37.1 -> 1.37.2
+Date: Thu, 02 Oct 2025 12:08:27 +0000
+Message-ID: <447871.c3360886379@nixpkgs.nixlore.dev>
+In-Reply-To: <447871@nixpkgs.nixlore.dev>
+References: <447871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447982/commits/4d0f3d0e7aaaa1391b9a606630bfa286b5ee0da4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447871#issuecomment-3360886379
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/spook/compare/v3.1.0...v4.0.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/frenck/spook/releases/tag/v4.0.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447871`
+Commit: [`f12f0fe39f7e2025b3cd614ffe80a50dfd4e4c8c`](https://github.com/NixOS/nixpkgs/commit/f12f0fe39f7e2025b3cd614ffe80a50dfd4e4c8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f12f0fe39f7e2025b3cd614ffe80a50dfd4e4c8c..pull/447871/head))
+Merge: [`8f06151243990a670c4cc3a0d26840d53194a6ff`](https://github.com/NixOS/nixpkgs/commit/8f06151243990a670c4cc3a0d26840d53194a6ff)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/18192127037
+
 ---
- .../custom-components/spook/package.nix       |  9 +++--
- .../remove-sub-integration-symlink-hack.patch | 34 +++++++++----------
- 2 files changed, 24 insertions(+), 19 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-index 5848508d29e3..2a4af86c8896 100644
---- a/pkgs/servers/home-assistant/custom-components/spook/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-@@ -10,17 +10,22 @@
- buildHomeAssistantComponent rec {
-   owner = "frenck";
-   domain = "spook";
--  version = "3.1.0";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-IV3n++uFSOvQANPfbCeBj3GP0CCL+w9icKp/k5VO3Qg=";
-+    hash = "sha256-0IihrhATgraGmuMRnrbGTUrtlXAR+CooENSIKSWIknY=";
-   };
- 
-   patches = [ ./remove-sub-integration-symlink-hack.patch ];
- 
-+  postPatch = ''
-+    substituteInPlace custom_components/spook/manifest.json \
-+      --replace-fail '"version": "0.0.0"' '"version": "${version}"'
-+  '';
-+
-   dependencies = [
-     pillow
-     fnv-hash-fast
-diff --git a/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch b/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch
-index 4756e4a2c389..30a30d7166fa 100644
---- a/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch
-+++ b/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch
-@@ -1,18 +1,18 @@
- diff --git a/custom_components/spook/__init__.py b/custom_components/spook/__init__.py
--index 213fb2c..c7dc299 100644
-+index 1abc79d..68d48d1 100644
- --- a/custom_components/spook/__init__.py
- +++ b/custom_components/spook/__init__.py
--@@ -23,8 +23,6 @@ from .templating import SpookTemplateFunctionManager
-+@@ -22,8 +22,6 @@ from .services import SpookServiceManager
-  from .util import (
--     async_ensure_template_environments_exists,
-      async_forward_setup_entry,
-+     async_setup_all_entity_ids_cache_invalidation,
- -    link_sub_integrations,
- -    unlink_sub_integrations,
-  )
--
-+ 
-  if TYPE_CHECKING:
--@@ -34,48 +32,6 @@ if TYPE_CHECKING:
--
-+@@ -35,48 +33,6 @@ if TYPE_CHECKING:
-+ 
-  async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-      """Set up from a config entry."""
- -    # Symlink all sub integrations from Spook to the parent integrations folder
-@@ -57,22 +57,22 @@ index 213fb2c..c7dc299 100644
- -            severity=ir.IssueSeverity.WARNING,
- -            translation_key="restart_required",
- -        )
--
--     # Ensure template environments exists
--     async_ensure_template_environments_exists(hass)
--@@ -120,4 +76,3 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
--
-+ 
-+     # Forward async_setup_entry to ectoplasms
-+     await async_forward_setup_entry(hass, entry)
-+@@ -131,4 +87,3 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-+ 
-  async def async_remove_entry(hass: HomeAssistant, _: ConfigEntry) -> None:
-      """Remove a config entry."""
- -    await hass.async_add_executor_job(unlink_sub_integrations, hass)
- diff --git a/custom_components/spook/util.py b/custom_components/spook/util.py
--index 32e9bd2..845d463 100644
-+index 6aea27c..1437913 100644
- --- a/custom_components/spook/util.py
- +++ b/custom_components/spook/util.py
--@@ -104,37 +104,6 @@ async def async_forward_platform_entry_setups_to_ectoplasm(
-+@@ -284,37 +284,6 @@ async def async_forward_platform_entry_setups_to_ectoplasm(
-      )
--
--
-+ 
-+ 
- -def link_sub_integrations(hass: HomeAssistant) -> bool:
- -    """Link Spook sub integrations."""
- -    LOGGER.debug("Linking up Spook sub integrations")
-@@ -105,5 +105,5 @@ index 32e9bd2..845d463 100644
- -
- -
-  @callback
-- def async_ensure_template_environments_exists(hass: HomeAssistant) -> None:
--     """Ensure default template environments exist.
-+ def async_get_all_area_ids(hass: HomeAssistant) -> set[str]:
-+     """Return all area IDs, known to Home Assistant."""
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- stripe-cli
+
+---
+
+Error logs: `x86_64-darwin`
+
+stripe-cli
+<pre>testing.tRunner.func1.2({0x1037c7920, 0xc000059400})
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/testing/testing.go:1872 +0x237
+testing.tRunner.func1()
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/testing/testing.go:1875 +0x35b
+panic({0x1037c7920?, 0xc000059400?})
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/runtime/panic.go:783 +0x132
+net/http/httptest.newLocalListener()
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/net/http/httptest/server.go:71 +0xda
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x1038d75a0, 0xc0000593c0})
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/net/http/httptest/server.go:106 +0x25
+github.com/stripe/stripe-cli/pkg/cmd/resource.TestRunEventsResendCmd(0xc0001a8700)
+	/nix/build/nix-10443-2503395062/source/pkg/cmd/resource/events_resend_test.go:19 +0x85
+testing.tRunner(0xc0001a8700, 0x1038d0b20)
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/testing/testing.go:1934 +0xea
+created by testing.(*T).Run in goroutine 1
+	/nix/store/hz7dfw13v8iff4vf6vbnqnlnd7wh7j5x-go-1.25.0/share/go/src/testing/testing.go:1997 +0x465
+FAIL	github.com/stripe/stripe-cli/pkg/cmd/resource	0.962s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- stripe-cli
+
+---
+
+Error logs: `aarch64-darwin`
+
+stripe-cli
+<pre>testing.tRunner.func1.2({0x10126c800, 0x14000057400})
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/testing/testing.go:1872 +0x190
+testing.tRunner.func1()
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/testing/testing.go:1875 +0x31c
+panic({0x10126c800?, 0x14000057400?})
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/runtime/panic.go:783 +0x120
+net/http/httptest.newLocalListener()
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/net/http/httptest/server.go:71 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x10137c200, 0x140000573c0})
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/net/http/httptest/server.go:106 +0x28
+github.com/stripe/stripe-cli/pkg/cmd/resource.TestRunEventsResendCmd(0x140001bc540)
+	/nix/build/nix-4343-668101362/source/pkg/cmd/resource/events_resend_test.go:19 +0x78
+testing.tRunner(0x140001bc540, 0x1013757a0)
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/testing/testing.go:1934 +0xc8
+created by testing.(*T).Run in goroutine 1
+	/nix/store/cr196bvbbai01r0w11p1inkzkdrqdx6y-go-1.25.0/share/go/src/testing/testing.go:1997 +0x364
+FAIL	github.com/stripe/stripe-cli/pkg/cmd/resource	0.037s
+FAIL</pre>
