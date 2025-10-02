@@ -1,17 +1,15 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-ftl: fix `useDnsmasqConfig = true` and add test
-Date: Wed, 01 Oct 2025 07:46:38 +0000
-Message-ID: <434351.r3287954438@nixpkgs.nixlore.dev>
-In-Reply-To: <434351@nixpkgs.nixlore.dev>
-References: <434351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 7.0.20 -> 7.0.27
+Date: Thu, 02 Oct 2025 15:11:47 +0000
+Message-ID: <434196.c3361666981@nixpkgs.nixlore.dev>
+In-Reply-To: <434196@nixpkgs.nixlore.dev>
+References: <434196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434351#pullrequestreview-3287954438
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434196#issuecomment-3361666981
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: averyvigolo <averyvigolo@users.noreply.github.com>
+I checked the release page, and if I counted correctly, there have been 11 releases this year that targeted all platforms, and 4 that were limited to specific ones. So roughly a quarter of the releases applied only to a subset of platforms.
