@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iplotx: 0.6.5 -> 0.9.0
-Date: Thu, 02 Oct 2025 13:26:47 +0000
-Message-ID: <445992.merged.1759411607@nixpkgs.nixlore.dev>
-In-Reply-To: <445992@nixpkgs.nixlore.dev>
-References: <445992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: 0.3.2308 -> 0.3.2593
+Date: Thu, 02 Oct 2025 14:02:56 +0000
+Message-ID: <446008.merged.1759413776@nixpkgs.nixlore.dev>
+In-Reply-To: <446008@nixpkgs.nixlore.dev>
+References: <446008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445992
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446008
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b549f8e3b990d2e04b23078dce0027fba01bf66.
+Merged into master as 1cc20891993f3b67c41fa12fca6b582abc3e56d6.
