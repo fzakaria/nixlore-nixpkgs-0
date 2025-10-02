@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.ocamlmod: 0.0.9 -> 0.1.1
-Date: Thu, 02 Oct 2025 16:19:53 +0000
-Message-ID: <446286.rc2399359453@nixpkgs.nixlore.dev>
-In-Reply-To: <446286.patch.b1c58f7f210c@nixpkgs.nixlore.dev>
-References: <446286@nixpkgs.nixlore.dev> <446286.patch.b1c58f7f210c@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 16:25:07 +0000
+Message-ID: <446286.rc2399374882@nixpkgs.nixlore.dev>
+In-Reply-To: <446286.rc2399359453@nixpkgs.nixlore.dev>
+References: <446286@nixpkgs.nixlore.dev> <446286.rc2399359453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#discussion_r2399359453
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#discussion_r2399374882
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    version = "0.0.9";
 > +  doCheck = lib.versionAtLeast ocaml.version "4.03";
 
-```suggestion
-  doCheck = true;
-  minimalOCamlVersion = "4.03";
-```
+sorry i dont remember what i was thinking 🤣
