@@ -1,94 +1,103 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] displaylink: 6.1.0 -> 6.2.0
-Date: Thu, 02 Oct 2025 10:10:29 +0000
-Message-ID: <447963.patch.bb0aced87c93@nixpkgs.nixlore.dev>
-In-Reply-To: <447963@nixpkgs.nixlore.dev>
-References: <447963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisper-cpp: 1.7.6 -> 1.8.0, fix CoreML support
+Date: Thu, 02 Oct 2025 10:15:56 +0000
+Message-ID: <447887.c3360325111@nixpkgs.nixlore.dev>
+In-Reply-To: <447887@nixpkgs.nixlore.dev>
+References: <447887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447963/commits/bb0aced87c93e66fa23ba519a0e4a894504be49a
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447887#issuecomment-3360325111
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/linux/displaylink/default.nix | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index 39389a93da74..e6b58bf48bdb 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -28,28 +28,28 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "displaylink";
--  version = "6.1.0-17";
-+  version = "6.2.0-30";
- 
-   src = requireFile rec {
--    name = "displaylink-610.zip";
--    hash = "sha256-RJgVrX+Y8Nvz106Xh+W9N9uRLC2VO00fBJeS8vs7fKw=";
-+    name = "displaylink-620.zip";
-+    hash = "sha256-JQO7eEz4pdoPkhcn9tIuy5R4KyfsCniuw6eXw/rLaYE=";
-     message = ''
-       In order to install the DisplayLink drivers, you must first
-       comply with DisplayLink's EULA and download the binaries and
-       sources from here:
- 
--      https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-61
-+      https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-62
- 
-       Once you have downloaded the file, please use the following
-       commands and re-run the installation:
- 
--      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu6.1-EXE.zip" \$PWD/${name}
-+      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu6.2-EXE.zip" \$PWD/${name}
-       nix-prefetch-url file://\$PWD/${name}
- 
-       Alternatively, you can use the following command to download the
-       file directly:
- 
--      nix-prefetch-url --name ${name} https://www.synaptics.com/sites/default/files/exe_files/2024-10/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.1-EXE.zip
-+      nix-prefetch-url --name ${name} https://www.synaptics.com/sites/default/files/exe_files/2025-09/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.2-EXE.zip
-     '';
-   };
- 
-@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installPhase = ''
-     runHook preInstall
-+
-     install -Dt $out/lib/displaylink *.spkg
-     install -Dm755 ${bins}/DisplayLinkManager $out/bin/DisplayLinkManager
-     mkdir -p $out/lib/udev/rules.d $out/share
-@@ -81,17 +82,18 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # We introduce a dependency on the source file so that it need not be redownloaded everytime
-     echo $src >> "$out/share/workspace_dependencies.pin"
-+
-     runHook postInstall
-   '';
- 
-   dontStrip = true;
-   dontPatchELF = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "DL-7xxx, DL-6xxx, DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
-     homepage = "https://www.displaylink.com/";
-     hydraPlatforms = [ ];
--    license = licenses.unfree;
-+    license = lib.licenses.unfree;
-     mainProgram = "DisplayLinkManager";
-     maintainers = [ ];
-     platforms = [
-@@ -99,6 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
-       "i686-linux"
-       "aarch64-linux"
-     ];
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447887`
+Commit: `e7554d384d3a8c96246702ee74c1e7f32a081234`
+
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- ffmpeg_8-full
+- ffmpeg_8-full.bin
+- ffmpeg_8-full.data
+- ffmpeg_8-full.dev
+- ffmpeg_8-full.doc
+- ffmpeg_8-full.lib
+- ffmpeg_8-full.man
+- galene-stt
+- whisper-cpp
+- whisper-cpp-vulkan
+
+---
+### `aarch64-linux`
+
+  :x: 10 packages failed to build:
+
+- ffmpeg_8-full
+- ffmpeg_8-full.bin
+- ffmpeg_8-full.data
+- ffmpeg_8-full.dev
+- ffmpeg_8-full.doc
+- ffmpeg_8-full.lib
+- ffmpeg_8-full.man
+- galene-stt
+- whisper-cpp
+- whisper-cpp-vulkan
+
+---
+
+Error logs: `x86_64-linux`
+
+whisper-cpp
+<pre>https://cache.nixos.org/8g17dh1adnymi8im6hhwygadadzyays8.narinfo</pre>
+
+whisper-cpp-vulkan
+<pre>https://cache.nixos.org/nar/1jgqa2lyd37niph20wq9zyjmnyb4v14rmcdkgviws3kl3zxxh5sc.nar.xz
+https://cache.nixos.org/nar/0p3a3dl57dwv1pij5c9ifhamr5ha9gpnbzwvz2i0658sv3ldh3pd.nar.xz
+https://cache.nixos.org/nar/0zph6dswc0ggfxrzf6l80frw1jfzrwsmm7xy7z7bcrkk38sa643q.nar.xz
+https://cache.nixos.org/nar/0c302p1bv5gj55br3ffcg0l3zmrwymdvrwipya0l1l7p2h28m8yj.nar.xz
+https://cache.nixos.org/nar/04zqk9ivsblis38v4jajf3zza02pp8ngjr3z358zdwhqspmslslp.nar.xz
+https://cache.nixos.org/nar/1zkfjhf8lssqypbcqpgmq2m75lwykq2szw5syx6qd8xqiz2yrl16.nar.xz
+https://cache.nixos.org/nar/0y5a9f72chv2gxis2nzg7zsbl2fbzaxvxmmfmd7hp9icgvqamqw9.nar.xz
+https://cache.nixos.org/nar/0mzb21k7ysw811qqi09kbwwy58s5a1dsgnlfm8xnplhjn55xvamh.nar.xz
+https://cache.nixos.org/nar/0dfp9563xs92zgji1qdrjsb44jkbc6zgqcj9lv0ygz9bicvjv5y8.nar.xz
+https://cache.nixos.org/nar/1ck4g52jw93r8pxk73g8jblfkk9sar1yqj93557gpns0zljzgvla.nar.xz
+https://cache.nixos.org/nar/1vbmfdaq85dxlzjhiwhfqb1m3xsp4nwjkg1n1bflizr207qmad75.nar.xz
+https://cache.nixos.org/nar/00d4w14s7484wpibg98wirilp144hga9z7va3rksxyav3ywjf01b.nar.xz
+https://cache.nixos.org/nar/1rd87zr4vkv460wj0k9vky4kh7s65axwrmqfkr9j87x59pbnz0r6.nar.xz
+https://cache.nixos.org/nar/0cmy0hqj214jlhn4ljscj3drb6a2lcdk5bc35pwl3imgf3c0ivdm.nar.xz
+https://cache.nixos.org/nar/02i6knf814zbj3lv9a0g4nh69c6426x50b1wcjykhd87cx943i4q.nar.xz
+https://cache.nixos.org/nar/1vw3ysr9ds9mnyffsz5n4blvb246rx33h7i2m5vfzjm3ygkqml5x.nar.xz
+https://cache.nixos.org/nar/0167xjpyghkvn432piwfvm7jh2f07wg9jw4r2nhvipxb8xf8wmir.nar.xz
+https://cache.nixos.org/nar/12gc6bm4lbzdg4i9h7xhhviwd85lxx6hl03hddlvcvxm3zp638vi.nar.xz
+https://cache.nixos.org/nar/0hnlvbgs7nsm0m1n5cp4a56yxdfy4r2ghwkgb48b0ldy0ym0bkk8.nar.xz
+https://cache.nixos.org/zjl90ry0zpff6ab70jschhjh5s60vg11.narinfo</pre>
+
+---
+
+Error logs: `aarch64-linux`
+
+whisper-cpp
+<pre>
+CMake Error at src/CMakeLists.txt:149 (install):
+  install TARGETS given target &quot;whisper.coreml&quot; which does not exist.
+
+CMake Error at src/CMakeLists.txt:150 (install):
+  install TARGETS given target &quot;whisper.coreml&quot; which does not exist.
+
+CMake Error at src/CMakeLists.txt:151 (install):
+  install TARGETS given target &quot;whisper.coreml&quot; which does not exist.
+
+CMake Error at src/CMakeLists.txt:152 (install):
+  install TARGETS given target &quot;whisper.coreml&quot; which does not exist.
+
+-- SDL2_INCLUDE_DIRS = /nix/store/rghhkizlwf5ya10s3ns0ykclvdx7gbmp-sdl2-compat-2.32.56-dev/include;/nix/store/rghhkizlwf5ya10s3ns0ykclvdx7gbmp-sdl2-compat-2.32.56-dev/include/SDL2;/nix/store/rghhkizlwf5ya10s3ns0ykclvdx7gbmp-sdl2-compat-2.32.56-dev/include/SDL2;/nix/store/rghhkizlwf5ya10s3ns0ykclvdx7gbmp-sdl2-compat-2.32.56-dev/include/SDL2
+-- SDL2_LIBRARIES    = SDL2::SDL2main;SDL2::SDL2
+-- Configuring incomplete, errors occurred!</pre>
