@@ -1,35 +1,56 @@
-From: "Defelo" <mail@defelo.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uiua-unstable: 0.17.1 -> 0.17.2
-Date: Thu, 02 Oct 2025 18:22:58 +0000
-Message-ID: <448046.patch.bd03b64aabd3@nixpkgs.nixlore.dev>
-In-Reply-To: <448046@nixpkgs.nixlore.dev>
-References: <448046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synapse-admin-etkecc: 0.11.1-etke47 -> 0.11.1-etke48
+Date: Thu, 02 Oct 2025 18:23:50 +0000
+Message-ID: <448047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448046/commits/bd03b64aabd306fd8fdfe558286f74ee3df46cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448047
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/uiua-lang/uiua/blob/refs/tags/0.17.2/changelog.md
-Diff: https://github.com/uiua-lang/uiua/compare/0.17.1...0.17.2
----
- pkgs/by-name/ui/uiua/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke48
+Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke47...v0.11.1-etke48
 
-diff --git a/pkgs/by-name/ui/uiua/unstable.nix b/pkgs/by-name/ui/uiua/unstable.nix
-index 5d1daf2287e2..fa67fc295145 100644
---- a/pkgs/by-name/ui/uiua/unstable.nix
-+++ b/pkgs/by-name/ui/uiua/unstable.nix
-@@ -1,7 +1,7 @@
- rec {
--  version = "0.17.1";
-+  version = "0.17.2";
-   tag = version;
--  hash = "sha256-bRazhDhqXnY+nDDWg/unqVuOg9ib3AND0HivFL68Iko=";
--  cargoHash = "sha256-llg/BoiGiD9AT8UTDyTpzrSvEinXbLdT1rQECH2ftdE=";
-+  hash = "sha256-Ceuow3BguxLoBQEX88cRZe8KGVnddIG3ojuJsm+4EJA=";
-+  cargoHash = "sha256-zD3Wi1SZbYaV+KlVB3EBPzFDafqP/jGjKuhhQoPb/P8=";
-   updateScript = ./update-unstable.sh;
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448047
+base-commit: adc400d9d439960adf72d9a0c3991044945ac331
