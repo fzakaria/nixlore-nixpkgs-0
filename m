@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-10-02
-Date: Thu, 02 Oct 2025 18:33:07 +0000
-Message-ID: <447993.merged.1759429987@nixpkgs.nixlore.dev>
-In-Reply-To: <447993@nixpkgs.nixlore.dev>
-References: <447993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: set pname and version
+Date: Thu, 02 Oct 2025 18:33:23 +0000
+Message-ID: <448051.c3362482573@nixpkgs.nixlore.dev>
+In-Reply-To: <448051@nixpkgs.nixlore.dev>
+References: <448051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447993
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448051#issuecomment-3362482573
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87992b545cf2c0bff91edb5d6d5b5da5362613fe.
+> symlinkJoin doesn't take pname or version. See https://github.com/NixOS/nixpkgs/blob/adc400d9d439960adf72d9a0c3991044945ac331/pkgs/build-support/trivial-builders/default.nix#L576
+
+@scrumplex If you look closer at the line you highlighted, just below it, it can infer `name` from `pname` and `version`, then `_args` is passed to the `mkDerivation` with the specified `pname` and `version`.
