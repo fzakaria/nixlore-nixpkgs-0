@@ -1,23 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: remove yajo as maintainer
-Date: Thu, 02 Oct 2025 12:42:31 +0000
-Message-ID: <447723.r3294426561@nixpkgs.nixlore.dev>
-In-Reply-To: <447723@nixpkgs.nixlore.dev>
-References: <447723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.bpg_proxmox: init at 0.84.1
+Date: Thu, 02 Oct 2025 12:42:59 +0000
+Message-ID: <447750.c3361055050@nixpkgs.nixlore.dev>
+In-Reply-To: <447750@nixpkgs.nixlore.dev>
+References: <447750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447723#pullrequestreview-3294426561
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447750#issuecomment-3361055050
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@zowoq: thanks for attending me to that.
 
-Hi @yajo !
-I'm sorry to see you go.
-Thanks for your contributions!
-Hope you come back one day. :-)
-Best regards!
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+i found the update script allowed invocations name-spaced like `<owner>/<provider>`, and found a way to use that as a naming pattern.
+nevertheless, i'm not sure how usual this is as a naming pattern, so feedback welcome.
