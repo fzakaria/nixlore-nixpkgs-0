@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.sigstore-models: init at 0.0.5, python313Packages.sigstore: 3.6.4 -> 4.0.0
-Date: Thu, 02 Oct 2025 18:13:36 +0000
-Message-ID: <447934.merged.1759428816@nixpkgs.nixlore.dev>
-In-Reply-To: <447934@nixpkgs.nixlore.dev>
-References: <447934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mediamate: init at 3.8.2-316
+Date: Thu, 02 Oct 2025 18:13:44 +0000
+Message-ID: <447969.merged.1759428824@nixpkgs.nixlore.dev>
+In-Reply-To: <447969@nixpkgs.nixlore.dev>
+References: <447969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447934
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447969
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f44d3f5980368c9368ef120113c514e315f33881.
+Merged into release-25.05 as f88ddd18b31b383750629000476e298a81cd9ef2.
