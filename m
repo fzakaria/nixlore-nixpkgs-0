@@ -1,17 +1,15 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.12.1 -> 2.12.5
-Date: Thu, 02 Oct 2025 16:13:38 +0000
-Message-ID: <448000.r3295374074@nixpkgs.nixlore.dev>
-In-Reply-To: <448000@nixpkgs.nixlore.dev>
-References: <448000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: add `nixpkgs.patches` option
+Date: Thu, 02 Oct 2025 16:13:57 +0000
+Message-ID: <447744.closed.1759421637@nixpkgs.nixlore.dev>
+In-Reply-To: <447744@nixpkgs.nixlore.dev>
+References: <447744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448000#pullrequestreview-3295374074
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447744
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>
+Closed without merging.
