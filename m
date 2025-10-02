@@ -1,15 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.13.2 -> 0.13.4
-Date: Thu, 02 Oct 2025 17:07:54 +0000
-Message-ID: <447780.merged.1759424874@nixpkgs.nixlore.dev>
-In-Reply-To: <447780@nixpkgs.nixlore.dev>
-References: <447780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 2.1.0 -> 2.2.0
+Date: Thu, 02 Oct 2025 17:09:31 +0000
+Message-ID: <448024.r3295597859@nixpkgs.nixlore.dev>
+In-Reply-To: <448024@nixpkgs.nixlore.dev>
+References: <448024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447780
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448024#pullrequestreview-3295597859
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f71c02f85970b87dbedbc6f0042af663404ea15c.
+Approved.
+
+lgtm
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
