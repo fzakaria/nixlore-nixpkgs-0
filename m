@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] devenv: 1.8.2 -> 1.9
-Date: Thu, 02 Oct 2025 07:41:42 +0000
-Message-ID: <443793.merged.1759390902@nixpkgs.nixlore.dev>
-In-Reply-To: <443793@nixpkgs.nixlore.dev>
-References: <443793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages.hiprt: tidy, disable kernel encryption support
+Date: Thu, 02 Oct 2025 08:57:34 +0000
+Message-ID: <443608.merged.1759395454@nixpkgs.nixlore.dev>
+In-Reply-To: <443608@nixpkgs.nixlore.dev>
+References: <443608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443793
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443608
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 95d4fb5fc5e63d8d70e547735a2b0e207353ed25.
+Merged into master as 342a416931d57234ae84d342e3ac0eb0d2e8d389.
