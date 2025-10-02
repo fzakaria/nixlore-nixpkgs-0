@@ -1,19 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] time: fix build on non-glibc
-Date: Thu, 02 Oct 2025 19:58:07 +0000
-Message-ID: <447166.c3362728132@nixpkgs.nixlore.dev>
-In-Reply-To: <447166@nixpkgs.nixlore.dev>
-References: <447166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
+Date: Thu, 02 Oct 2025 20:07:25 +0000
+Message-ID: <447400.c3362752475@nixpkgs.nixlore.dev>
+In-Reply-To: <447400@nixpkgs.nixlore.dev>
+References: <447400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447166#issuecomment-3362728132
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#issuecomment-3362752475
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you send that to [bug-time@gnu.org](mailto:bug-time@gnu.org)?
+> I have added a NixOS test case.
 
-Done but it's not yet visible in the archives, I'm guessing it's in moderation queue.
-
-EDIT: https://lists.gnu.org/archive/html/bug-time/2025-10/msg00000.html
+Thanks! I should've done so myself.
