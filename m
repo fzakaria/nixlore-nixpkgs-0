@@ -1,72 +1,174 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.05] signal-desktop: 7.70.0 -> 7.73.0
-Date: Thu, 02 Oct 2025 11:58:33 +0000
-Message-ID: <447978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] signal-desktop: 7.70.0 -> 7.72.1
+Date: Thu, 02 Oct 2025 11:58:34 +0000
+Message-ID: <447978.patch.20321ffcdfe0@nixpkgs.nixlore.dev>
+In-Reply-To: <447978@nixpkgs.nixlore.dev>
+References: <447978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978/commits/20321ffcdfe0c9c671c7fd76d35440b3c253bb17
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/446377 and https://github.com/NixOS/nixpkgs/pull/448613.
-Resolved merge conflicts caused by:
-- https://github.com/NixOS/nixpkgs/commit/899cd214d943ee7fc18a0f4278da06307964bb81
-- https://github.com/NixOS/nixpkgs/pull/423089
-
-Also adds `rust_1_89` to fix the failing `ringrtc` build:
-```
-   Compiling zkgroup v0.9.0 (https://github.com/signalapp/libsignal?tag=v0.78.3#9e2bcb2a)
-    error[E0658]: use of unstable library feature `result_flattening`
-        --> src/rust/src/webrtc/audio_device_module.rs:1532:14
-         |
-    1532 |             .flatten()
-         |              ^^^^^^^
-         |
-         = note: see issue #70142 <https://github.com/rust-lang/rust/issues/70142> for more information
-
-    For more information about this error, try `rustc --explain E0658`.
-    error: could not compile `ringrtc` (lib) due to 1 previous error
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit 2554cc95eb619314ab0ecfb1a17d3cb52e60ba6d)
 ---
+ .../si/signal-desktop/libsignal-node.nix      | 19 ++++++-------------
+ pkgs/by-name/si/signal-desktop/package.nix    | 18 ++++++++++--------
+ pkgs/by-name/si/signal-desktop/ringrtc.nix    |  6 +++---
+ 3 files changed, 19 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447978
-base-commit: b4a9eca65f6ac1f372d53f22e7c01c913ef72528
+diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+index bf3b6ecf3536..6c51525497f0 100644
+--- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
++++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+@@ -24,23 +24,23 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "libsignal-node";
+-  version = "0.78.3";
++  version = "0.81.0";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "libsignal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BRNgNE7BR4mlCKS4sydxx7rrfy+s4bTpQkX9GbEfhTg=";
++    hash = "sha256-SOQyps+iGVQ3RWPLmQHzXwmMwmR1PrGIbViCmNg60P4=";
+   };
+ 
+-  cargoHash = "sha256-T8kSQFTvwAYZad9rQRK6vY8vEiilEKv1+fd/1EBlxjI=";
++  cargoHash = "sha256-O4v9GgNrs4+HpfgoHh6YLy4dNF1LrF1ZS50RaEHh1iM=";
+ 
+   npmRoot = "node";
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-npm-deps";
+     inherit (finalAttrs) version src;
+     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
+-    hash = "sha256-e/WyQlea46qTx7x45QuYdlaShezHV5vuB3ptB2DRCVE=";
++    hash = "sha256-KvMEQ9nJunqF2CDjiP3s3CMoeF+nbUpZDzSIMsImbPg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -62,22 +62,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./dont-strip-absolute-paths.patch
+   ];
+   postPatch = ''
+-    substituteInPlace node/binding.gyp \
+-      --replace-fail "'--out-dir', '<(PRODUCT_DIR)/'," \
+-                     "'--out-dir', '$out/lib/<(NODE_OS_NAME)-<(target_arch)/'," \
+-      --replace-fail "'target_name': 'libsignal_client_<(NODE_OS_NAME)_<(target_arch).node'," \
+-                     "'target_name': '@signalapp+libsignal-client',"
+-
+     substituteInPlace node/build_node_bridge.py \
+-      --replace-fail "dst_base = 'libsignal_client_%s_%s' % (node_os_name, node_arch)" \
+-                     "dst_base = '@signalapp+libsignal-client'"
++      --replace-fail "'prebuilds'" "'$out/lib'"
+   '';
+ 
+   buildPhase = ''
+     runHook preBuild
+ 
+     pushd node
+-    npx node-gyp rebuild
++    npm run build -- --copy-to-prebuilds
+     popd
+ 
+     runHook postBuild
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 0fe52f4f94f6..9c8f6a129272 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -3,7 +3,7 @@
+   lib,
+   nodejs_22,
+   pnpm_10,
+-  electron_37,
++  electron_38,
+   gn_2233,
+   python3,
+   makeWrapper,
+@@ -20,7 +20,7 @@
+ let
+   nodejs = nodejs_22;
+   pnpm = pnpm_10.override { inherit nodejs; };
+-  electron = electron_37;
++  electron = electron_38;
+   gn = gn_2233;
+ 
+   libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs; };
+@@ -50,13 +50,13 @@ let
+     '';
+   });
+ 
+-  version = "7.70.0";
++  version = "7.72.1";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "Signal-Desktop";
+     tag = "v${version}";
+-    hash = "sha256-y9i9YQPsLt3SLqROyEZsyIkVy/os3hy+1UMUSFMZJTY=";
++    hash = "sha256-X+ENbHnlr9VL+flaZAHsOjRSBnXHa32qLNEXntxnRLA=";
+   };
+ 
+   sticker-creator = stdenv.mkDerivation (finalAttrs: {
+@@ -132,15 +132,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fetcherVersion = 1;
+     hash =
+       if withAppleEmojis then
+-        "sha256-uVVUHvYhBCplKPyuS2+PKCxox8uWU2E/2EXLCG1ot54="
++        "sha256-7VDIUyQBhFNrAmpfemKcNgjJEuvQ355uU6oZdWM1Hk8="
+       else
+-        "sha256-tbfk/tIgqpjDtDiULbTVUOJf5i9eLX9xY7vUPrrjmu0=";
++        "sha256-gpK4WZjD//jZkxLvhAzXVAKmLjya8D1MVCPD4KKJJdA=";
+   };
+ 
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
+-    SOURCE_DATE_EPOCH = 1757542492;
++    SOURCE_DATE_EPOCH = 1758811882;
+   };
+ 
+   preBuild = ''
+@@ -216,10 +216,12 @@ stdenv.mkDerivation (finalAttrs: {
+       install -Dm644 $icon $out/share/icons/hicolor/`basename ''${icon%.png}`/apps/signal-desktop.png
+     done
+ 
++    # TODO: Remove --ozone-platform=wayland after next electron update,
++    # see https://github.com/electron/electron/pull/48309
+     makeWrapper '${lib.getExe electron}' "$out/bin/signal-desktop" \
+       --add-flags "$out/share/signal-desktop/app.asar" \
+       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
+index f06265402018..89fa8a30e16b 100644
+--- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
++++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
+@@ -20,16 +20,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ringrtc";
+-  version = "2.57.0";
++  version = "2.57.1";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "ringrtc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-m73SXjTES1sHGbQRtn9CjurFd/Xby5Yyn6uLVLigfiU=";
++    hash = "sha256-U3sfNjJInT7QBqLLNK1j/0xzmwi/pfZZGOtL/JZ5gZM=";
+   };
+ 
+-  cargoHash = "sha256-LRCgK/w+GcYBCWUKjytErQCxDtS15EnsVOr5Uq6F8ww=";
++  cargoHash = "sha256-DcaZmOPVO/eAMZ9NsqmwnI2d7Vdz/aVmvI4COivvDBM=";
+ 
+   cargoBuildFlags = [
+     "-p"
