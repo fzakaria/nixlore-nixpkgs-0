@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda.withPackages: add libraryFile to passthru
-Date: Thu, 02 Oct 2025 09:18:27 +0000
-Message-ID: <447924.c3360075358@nixpkgs.nixlore.dev>
-In-Reply-To: <447924@nixpkgs.nixlore.dev>
-References: <447924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.138.2 -> 1.139.0
+Date: Thu, 02 Oct 2025 09:18:32 +0000
+Message-ID: <447731.r3293515045@nixpkgs.nixlore.dev>
+In-Reply-To: <447731@nixpkgs.nixlore.dev>
+References: <447731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447924#issuecomment-3360075358
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447731#pullrequestreview-3293515045
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-447924-to-release-25.05 origin/release-25.05
-cd .worktree/backport-447924-to-release-25.05
-git switch --create backport-447924-to-release-25.05
-git cherry-pick -x 1df3c7cb48b52d2ef7a2e92827d609ff92a429a8
+LGTM, `aarch64-linux` CI failure seems unrelated to these changes.
 ```
+postgresql.service: Failed with result 'timeout'.
+```
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
