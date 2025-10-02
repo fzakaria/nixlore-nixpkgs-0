@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.116 -> 1.0.117
-Date: Thu, 02 Oct 2025 07:09:57 +0000
-Message-ID: <447930.patch.37a4ef1fbaec@nixpkgs.nixlore.dev>
-In-Reply-To: <447930@nixpkgs.nixlore.dev>
-References: <447930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202509301 -> 0.1.202510021
+Date: Thu, 02 Oct 2025 07:10:05 +0000
+Message-ID: <447918.c3359505541@nixpkgs.nixlore.dev>
+In-Reply-To: <447918@nixpkgs.nixlore.dev>
+References: <447918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447930/commits/37a4ef1fbaeca12bbbbd332279d9f59041378c41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447918#issuecomment-3359505541
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index 6ca4d6fccbe5..e567998c42dc 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.116";
-+  version = "1.0.117";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = "cargo-expand";
-     rev = version;
--    hash = "sha256-tMM0XTSDby8cuNCQhb0+OwTbr0nSnOueQjrRu1qNgpk=";
-+    hash = "sha256-IpqDab4JYZoWvtuEU4DkKimOhgZ/c5WsH58cVj4RzGU=";
-   };
- 
--  cargoHash = "sha256-NOR6Lv4aqqk6c2ZtcPYPuWv5y0mghG+3zMlFTKe7bi8=";
-+  cargoHash = "sha256-sAXRA+gStgMDi02yObN7lO2G4vQUeYqmUF09tC7k/Q0=";
- 
-   meta = {
-     description = "Cargo subcommand to show result of macro expansion";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447918`
+Commit: `9d1d6a8cc685bb614abf4e666fb5231dda4c9a6d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
