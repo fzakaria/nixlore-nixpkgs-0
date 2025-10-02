@@ -1,26 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.8.3 -> 2025.8.4
-Date: Thu, 02 Oct 2025 15:58:56 +0000
-Message-ID: <447455.rc2399313074@nixpkgs.nixlore.dev>
-In-Reply-To: <447455.patch.8bab17df7d48@nixpkgs.nixlore.dev>
-References: <447455@nixpkgs.nixlore.dev> <447455.patch.8bab17df7d48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "linux: default stdenv.hostPlatform.linux-kernel"
+Date: Thu, 02 Oct 2025 17:18:18 +0000
+Message-ID: <447443.merged.1759425498@nixpkgs.nixlore.dev>
+In-Reply-To: <447443@nixpkgs.nixlore.dev>
+References: <447443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447455#discussion_r2399313074
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447443
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -48,8 +48,8 @@ let
->  
->      outputHash =
->        {
-> -        "aarch64-linux" = "sha256-uJe1v43d3baBUESU+CQk6fYBdiNOBiT3Tt0vFIbI/HY=";
-> -        "x86_64-linux" = "sha256-jVi+pgcz96Dj25T4e/s+SHqsZfonzXs1WZYe0lCI48Q=";
-> +        "aarch64-linux" = "sha256-92UFGgYLmtN13hW0/BV0gJa6ImrVyn+zRpDp5KeRRhs=";
-
-```
-specified: sha256-92UFGgYLmtN13hW0/BV0gJa6ImrVyn+zRpDp5KeRRhs=
-      got: sha256-uJe1v43d3baBUESU+CQk6fYBdiNOBiT3Tt0vFIbI/HY=
+Merged into staging as 87fd63868715e99b24ad9742f0154eb2f8742c9d.
