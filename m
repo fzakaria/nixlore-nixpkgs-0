@@ -1,28 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: Add option to limit scrub throughput
-Date: Thu, 02 Oct 2025 23:24:37 +0000
-Message-ID: <447954.rc2400385508@nixpkgs.nixlore.dev>
-In-Reply-To: <447954.patch.e07671cc0d1f@nixpkgs.nixlore.dev>
-References: <447954@nixpkgs.nixlore.dev> <447954.patch.e07671cc0d1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: set pname and version
+Date: Thu, 02 Oct 2025 23:25:13 +0000
+Message-ID: <448051.r3296850136@nixpkgs.nixlore.dev>
+In-Reply-To: <448051@nixpkgs.nixlore.dev>
+References: <448051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447954#discussion_r2400385508
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448051#pullrequestreview-3296850136
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-> @@ -65,6 +65,16 @@ in
->          '';
->        };
->  
-> +      limit = mkOption {
-> +        default = null;
-> +        type = types.nullOr (types.strMatching "[0-9]+[KMGT]?");
+> I'm also wondering why it has a granular `inherit` from `meta` instead of just `inherit (prismlauncher') meta`.
 
-What happens if the `[KMGT]` is omitted?
-
-```suggestion
-        type = types.nullOr (types.strMatching "[0-9]+[KMGT]");
-```
+Inheriting all of meta includes attributes like `meta.pos`, which will not be accurate to the current derivation (as usually they're generated automatically) and break expected functionality like `:e` in `nix repl` and `nix edit`
