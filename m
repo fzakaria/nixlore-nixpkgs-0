@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lukas Wurzinger" <lukas@wrz.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] changedetection-io: 0.50.14 -> 0.50.43
-Date: Thu, 02 Oct 2025 04:26:22 +0000
-Message-ID: <447898.patch.0616b7e298ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] nixos/navidrome: fix backup
+Date: Thu, 02 Oct 2025 04:26:23 +0000
+Message-ID: <447898.patch.15708bdb30a5@nixpkgs.nixlore.dev>
 In-Reply-To: <447898@nixpkgs.nixlore.dev>
 References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898/commits/0616b7e298ee58b17d490f68a225202e07f01edf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898/commits/15708bdb30a5ad8d2e7c30cd73d7c9b1a8bb0793
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/changedetection-io/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/audio/navidrome.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
-index 8148e58cef54..b02957d48b1a 100644
---- a/pkgs/by-name/ch/changedetection-io/package.nix
-+++ b/pkgs/by-name/ch/changedetection-io/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.50.14";
-+  version = "0.50.43";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
-     tag = version;
--    hash = "sha256-zxCb2mmCicjDxilj/l8HabJm2FsFQB0yLNaRiIDltwI=";
-+    hash = "sha256-a1hlHBYKMejaqi+Q0sCMLugKI0wolVSEgjOPOoIxNA4=";
-   };
- 
-   pythonRelaxDeps = true;
+diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+index 4f40837fed63..28f9dcdb365b 100644
+--- a/nixos/modules/services/audio/navidrome.nix
++++ b/nixos/modules/services/audio/navidrome.nix
+@@ -126,7 +126,8 @@ in
+             ReadWritePaths = "";
+             BindPaths =
+               optional (cfg.settings ? DataFolder) cfg.settings.DataFolder
+-              ++ optional (cfg.settings ? CacheFolder) cfg.settings.CacheFolder;
++              ++ optional (cfg.settings ? CacheFolder) cfg.settings.CacheFolder
++              ++ optional (cfg.settings ? Backup.Path) cfg.settings.Backup.Path;
+             BindReadOnlyPaths = [
+               # navidrome uses online services to download additional album metadata / covers
+               "${config.security.pki.caBundle}:/etc/ssl/certs/ca-certificates.crt"
