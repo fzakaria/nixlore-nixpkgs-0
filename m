@@ -1,21 +1,59 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vllm: 0.10.1.1 -> 0.10.2
-Date: Thu, 02 Oct 2025 09:54:03 +0000
-Message-ID: <447722.c3360231718@nixpkgs.nixlore.dev>
-In-Reply-To: <447722@nixpkgs.nixlore.dev>
-References: <447722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2025.2.1.1 -> 2025.2.4
+Date: Thu, 02 Oct 2025 09:57:05 +0000
+Message-ID: <447961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447722#issuecomment-3360231718
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447961
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Command to reproduce building with CUDA support from my fork, for reference:
-```bash
-nix-build \
-  -I nixpkgs=https://github.com/daniel-fahey/nixpkgs/archive/fbc1629b8775a9eeb932f1b79d14fa973adb67ec.tar.gz \
-  --expr 'with import <nixpkgs> { config = { allowUnfree = true; cudaSupport = true; }; }; python313Packages.vllm'
 ```
-Edit: see [nixbuild.net failed build #4558385](https://nixbuild.net/builds/4558385?t=EtkBCm8KBWJ1aWxkCgpidWlsZDpyZWFkGAMiCQoHCAcSAxD5BSINCgsIBBIHOgUKAxiBCDImCiQKAggbEgYIBRICCAUaFgoECgIIBQoICgYg052n0wYKBBoCCAAyFgoUCgIIGxIOCAISAxiACBIFELGclgISJAgAEiCieb6rKk_bZ2C4v__ikaMAEoO7Dc_hTqHIWfz_ka95dxpApSWf20R0mwDxsKwqbkuDUb8r6MGQpwxJUpGvAlEqa6meo1iW1YoNbJvh4kWgHT0yma-12sDy2n0N_eGKoPrDCiIiCiDpCyudSmsH9v64M6vxUL2mW4v4o8C_fm-FyxEsb8H4Hw==) for derivation `0kxin9dzbsac40xpd7xlc5yfds2b0zah-python3.13-vllm-0.10.2.drv` (same error as earlier build above).
+datagrip: 2025.2.3 -> 2025.2.4
+pycharm-community: 2025.2.1.1 -> 2025.2.2
+pycharm-professional: 2025.2.1.1 -> 2025.2.2
+rider: 2025.2.2 -> 2025.2.2.1
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447961
+base-commit: 209483abf59417e7d897ad0202797376d1a4c460
