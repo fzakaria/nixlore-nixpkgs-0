@@ -1,19 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] open-vm-tools: 12.5.2 -> 12.5.4
-Date: Thu, 02 Oct 2025 16:24:28 +0000
-Message-ID: <447943.r3295409585@nixpkgs.nixlore.dev>
-In-Reply-To: <447943@nixpkgs.nixlore.dev>
-References: <447943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] protonmail-desktop: 1.9.0 -> 1.9.1
+Date: Thu, 02 Oct 2025 16:24:33 +0000
+Message-ID: <448028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447943#pullrequestreview-3295409585
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #447960.
 
-lgtm
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448028
+base-commit: b2f842e4d99dc35a0951b9582c64bb26789e929d
