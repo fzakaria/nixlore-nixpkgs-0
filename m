@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deco: fix meta.license
-Date: Thu, 02 Oct 2025 16:12:35 +0000
-Message-ID: <447931.r3295371106@nixpkgs.nixlore.dev>
-In-Reply-To: <447931@nixpkgs.nixlore.dev>
-References: <447931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.12.1 -> 2.12.5
+Date: Thu, 02 Oct 2025 16:13:38 +0000
+Message-ID: <448000.r3295374074@nixpkgs.nixlore.dev>
+In-Reply-To: <448000@nixpkgs.nixlore.dev>
+References: <448000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447931#pullrequestreview-3295371106
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448000#pullrequestreview-3295374074
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>
