@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gophernicus: init at 3.1.1 with nixos module
-Date: Thu, 02 Oct 2025 01:17:16 +0000
-Message-ID: <443747.c3358677460@nixpkgs.nixlore.dev>
-In-Reply-To: <443747@nixpkgs.nixlore.dev>
-References: <443747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs-lib/pythonVars: add support for imports and lib.mkRaw
+Date: Thu, 02 Oct 2025 01:26:24 +0000
+Message-ID: <444053.merged.1759368384@nixpkgs.nixlore.dev>
+In-Reply-To: <444053@nixpkgs.nixlore.dev>
+References: <444053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443747#issuecomment-3358677460
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5906
+Merged into master as 2d1799ffe7ce0b17139c95e060968b3cfe3d477a.
