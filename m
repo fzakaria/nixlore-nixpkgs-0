@@ -1,15 +1,15 @@
-From: "RobertCraigie" <RobertCraigie@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glide-browser: init
-Date: Thu, 02 Oct 2025 12:25:10 +0000
-Message-ID: <447604.c3360967614@nixpkgs.nixlore.dev>
-In-Reply-To: <447604@nixpkgs.nixlore.dev>
-References: <447604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] version-cli: init at 0.1.0
+Date: Thu, 02 Oct 2025 12:25:19 +0000
+Message-ID: <447980.c3360968689@nixpkgs.nixlore.dev>
+In-Reply-To: <447980@nixpkgs.nixlore.dev>
+References: <447980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447604#issuecomment-3360967614
-X-GitHub-Login: RobertCraigie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447980#issuecomment-3360968689
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RyanGibb very nice!! are you on x86_64 or aarch64? just asking as I've only been testing linux builds on x86
+Is eval falling because it's confusing the package for a version string?
