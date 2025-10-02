@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 0.3.72 -> 1.0.0a6
-Date: Thu, 02 Oct 2025 20:01:27 +0000
-Message-ID: <448063.closed.1759435287@nixpkgs.nixlore.dev>
-In-Reply-To: <448063@nixpkgs.nixlore.dev>
-References: <448063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 2.6.1 -> 2.6.2
+Date: Thu, 02 Oct 2025 20:05:36 +0000
+Message-ID: <448058.merged.1759435536@nixpkgs.nixlore.dev>
+In-Reply-To: <448058@nixpkgs.nixlore.dev>
+References: <448058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448063
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448058
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as cb946da0ac625d964001309f96075a2486226be1.
