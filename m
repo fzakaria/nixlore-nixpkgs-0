@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: 4.0.6 -> 4.1.0
-Date: Thu, 02 Oct 2025 21:06:09 +0000
-Message-ID: <447893.merged.1759439169@nixpkgs.nixlore.dev>
-In-Reply-To: <447893@nixpkgs.nixlore.dev>
-References: <447893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vt-cli: 1.1.1 -> 1.2.0
+Date: Thu, 02 Oct 2025 21:08:10 +0000
+Message-ID: <447809.merged.1759439290@nixpkgs.nixlore.dev>
+In-Reply-To: <447809@nixpkgs.nixlore.dev>
+References: <447809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447893
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447809
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1833edab47fda6c1a7afa84f1192375fd88c723d.
+Merged into master as e8eb7ca2a855ff3ba7b9e6934b097ef0e05af132.
