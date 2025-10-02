@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "linux: default stdenv.hostPlatform.linux-kernel"
-Date: Thu, 02 Oct 2025 17:18:18 +0000
-Message-ID: <447443.merged.1759425498@nixpkgs.nixlore.dev>
-In-Reply-To: <447443@nixpkgs.nixlore.dev>
-References: <447443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
+Date: Thu, 02 Oct 2025 19:52:33 +0000
+Message-ID: <447400.c3362714429@nixpkgs.nixlore.dev>
+In-Reply-To: <447400@nixpkgs.nixlore.dev>
+References: <447400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447443
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#issuecomment-3362714429
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 87fd63868715e99b24ad9742f0154eb2f8742c9d.
+I have added a NixOS test case. This should be good to merge.
