@@ -1,32 +1,17 @@
-From: "igor-semyonov" <85591519+igor-semyonov@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update open-webui.nix
-Date: Thu, 02 Oct 2025 02:34:38 +0000
-Message-ID: <447882.patch.00d1e57e7c53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update open-webui.nix fixed broken link to environment variables docs
+Date: Thu, 02 Oct 2025 02:34:51 +0000
+Message-ID: <447882.r3291853433@nixpkgs.nixlore.dev>
 In-Reply-To: <447882@nixpkgs.nixlore.dev>
 References: <447882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447882/commits/00d1e57e7c53c74a658aba6de18bd6e3ad36c6f3
-X-GitHub-Login: igor-semyonov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447882#pullrequestreview-3291853433
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed broken link to environment variable configuration page.
----
- nixos/modules/services/misc/open-webui.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
-index b848a2a61eae..bce6d68047f8 100644
---- a/nixos/modules/services/misc/open-webui.nix
-+++ b/nixos/modules/services/misc/open-webui.nix
-@@ -56,7 +56,7 @@ in
-         '';
-         description = ''
-           Extra environment variables for Open-WebUI.
--          For more details see <https://docs.openwebui.com/getting-started/advanced-topics/env-configuration/>
-+          For more details see <https://docs.openwebui.com/getting-started/env-configuration>
-         '';
-       };
- 
+Please target `master` instead.
