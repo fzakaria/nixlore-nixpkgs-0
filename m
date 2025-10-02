@@ -1,35 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.50.1 -> 0.51.1
-Date: Thu, 02 Oct 2025 16:43:24 +0000
-Message-ID: <448008.c3362128156@nixpkgs.nixlore.dev>
-In-Reply-To: <448008@nixpkgs.nixlore.dev>
-References: <448008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] python3Packages.django_5: 5.1.12 -> 5.1.13
+Date: Thu, 02 Oct 2025 16:45:53 +0000
+Message-ID: <448027.merged.1759423553@nixpkgs.nixlore.dev>
+In-Reply-To: <448027@nixpkgs.nixlore.dev>
+References: <448027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448008#issuecomment-3362128156
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448027
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 448008`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18199509644
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprlandPlugins.hyprsplit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprlandPlugins.hyprsplit
+Merged into release-25.05 as 98f0731abd564f3692bfacf0734945ecfceabf52.
