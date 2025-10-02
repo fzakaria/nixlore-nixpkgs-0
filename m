@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.34.0 -> 1.34.1
-Date: Thu, 02 Oct 2025 07:44:55 +0000
-Message-ID: <447870.r3293043459@nixpkgs.nixlore.dev>
-In-Reply-To: <447870@nixpkgs.nixlore.dev>
-References: <447870@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mesa
+Date: Thu, 02 Oct 2025 07:46:02 +0000
+Message-ID: <447936.c3359663791@nixpkgs.nixlore.dev>
+In-Reply-To: <447936@nixpkgs.nixlore.dev>
+References: <447936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447870#pullrequestreview-3293043459
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447936#issuecomment-3359663791
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+I'll test in two or three hours. This morning has been a complete mess for me due to a local strike...
