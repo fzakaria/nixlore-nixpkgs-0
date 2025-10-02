@@ -1,19 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ndonfris.fish-lsp: 0.1.14 -> 0.1.16
-Date: Thu, 02 Oct 2025 13:50:29 +0000
-Message-ID: <447958.r3294746166@nixpkgs.nixlore.dev>
-In-Reply-To: <447958@nixpkgs.nixlore.dev>
-References: <447958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.128.1 -> 2.130.0
+Date: Thu, 02 Oct 2025 13:51:04 +0000
+Message-ID: <447987.r3294749170@nixpkgs.nixlore.dev>
+In-Reply-To: <447987@nixpkgs.nixlore.dev>
+References: <447987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447958#pullrequestreview-3294746166
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447987#pullrequestreview-3294749170
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
