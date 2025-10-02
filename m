@@ -1,21 +1,61 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx: rust modules support
-Date: Thu, 02 Oct 2025 16:45:59 +0000
-Message-ID: <448031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.conda: 25.7.0 -> 25.11.1
+Date: Thu, 02 Oct 2025 16:47:42 +0000
+Message-ID: <448006.c3362142318@nixpkgs.nixlore.dev>
+In-Reply-To: <448006@nixpkgs.nixlore.dev>
+References: <448006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448031
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448006#issuecomment-3362142318
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nginx has support for modules/plugins written in rust through the use of https://github.com/nginx/ngx-rust
+## `nixpkgs-review` result
 
-Sadly the use of `ngx-rust` requires the `objs` directory of a nginx build to be available.
-I'd like to add a new output to the nginx build to export the `objs` directory to support those builds. Would that be something acceptable?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Note: I haven't found anything in nixpkgs at the moment that would support that, but it could be I missed something. Please accept my apologies for the noise if so.
+Command: `nixpkgs-review pr 448006`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18199523545
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/448031
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.conda
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.conda
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.conda
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.conda
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda.dist
