@@ -1,31 +1,19 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deco: fix meta.license
-Date: Thu, 02 Oct 2025 07:11:16 +0000
-Message-ID: <447931.patch.ce05be394f43@nixpkgs.nixlore.dev>
-In-Reply-To: <447931@nixpkgs.nixlore.dev>
-References: <447931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlpath: drop
+Date: Thu, 02 Oct 2025 07:11:21 +0000
+Message-ID: <447869.r3292879558@nixpkgs.nixlore.dev>
+In-Reply-To: <447869@nixpkgs.nixlore.dev>
+References: <447869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447931/commits/ce05be394f43ee79ed3e60d843600971e17a183a
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447869#pullrequestreview-3292879558
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deco/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/de/deco/package.nix b/pkgs/by-name/de/deco/package.nix
-index c6fbf6b5a1c7..4c5d044bc734 100644
---- a/pkgs/by-name/de/deco/package.nix
-+++ b/pkgs/by-name/de/deco/package.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
-   meta = {
-     homepage = "https://github.com/vedatechnologiesinc/deco";
-     description = "Simple root image setter";
--    license = lib.licenses.mit;
-+    license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.ebzzry ];
-     platforms = lib.platforms.unix;
-     mainProgram = "deco";
+Sounds good
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
