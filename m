@@ -1,15 +1,15 @@
-From: "Overloader6" <Overloader6@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-state: init at 1.0.3
-Date: Thu, 02 Oct 2025 14:52:37 +0000
-Message-ID: <448005.c3361584626@nixpkgs.nixlore.dev>
-In-Reply-To: <448005@nixpkgs.nixlore.dev>
-References: <448005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper: 2.6 -> 2.7
+Date: Thu, 02 Oct 2025 14:58:58 +0000
+Message-ID: <447914.c3361609491@nixpkgs.nixlore.dev>
+In-Reply-To: <447914@nixpkgs.nixlore.dev>
+References: <447914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448005#issuecomment-3361584626
-X-GitHub-Login: Overloader6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447914#issuecomment-3361609491
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `nixpkgs_review` rn, will post the results
+How about we continue in an earlier PR #446959?
