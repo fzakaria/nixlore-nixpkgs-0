@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-25.05] Kernel updates for 2025-10-02
-Date: Thu, 02 Oct 2025 17:20:15 +0000
-Message-ID: <448037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Kernel updates for 2025-10-02
+Date: Thu, 02 Oct 2025 17:20:16 +0000
+Message-ID: <448034.c3362254213@nixpkgs.nixlore.dev>
+In-Reply-To: <448034@nixpkgs.nixlore.dev>
+References: <448034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448034#issuecomment-3362254213
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #448034.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448037
-base-commit: b6a45c6a242f5fe8fea9b289ded0324b631733fb
+Successfully created backport PR for `release-25.05`:
+- #448037
