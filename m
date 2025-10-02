@@ -1,57 +1,38 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playwright-webkit: apply CMake 4 compat patch to overriden libjxl
-Date: Thu, 02 Oct 2025 00:01:11 +0000
-Message-ID: <447855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playwright-webkit: apply CMake 4 compat patch to overriden libjxl
+Date: Thu, 02 Oct 2025 00:01:12 +0000
+Message-ID: <447855.patch.26d39038dc97@nixpkgs.nixlore.dev>
+In-Reply-To: <447855@nixpkgs.nixlore.dev>
+References: <447855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447855/commits/26d39038dc9757dc8c0642eb6d2c13341dd99b23
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of the same change that was applied in 166e159ad71ec36e67d86e53cf17e7f54ad1ff70 to libjxl in playwright/webkit.nix
-
-The way this is set up right now seems quite fragile but I don't really want to try to refactor anything I just want to unbreak this on staging-next :sweat_smile:
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is a backport of the same change that was applied in 166e159ad71ec36e67d86e53cf17e7f54ad1ff70
 ---
+ pkgs/development/web/playwright/webkit.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447855
-base-commit: 6232c5918b3919a5acaa396192c55e3ec0a262e6
+diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
+index a068c052825f..1254070e6f6f 100644
+--- a/pkgs/development/web/playwright/webkit.nix
++++ b/pkgs/development/web/playwright/webkit.nix
+@@ -106,6 +106,14 @@ let
+         # Fix multiple definition errors by using C++17 instead of C++11
+         substituteInPlace CMakeLists.txt \
+           --replace "set(CMAKE_CXX_STANDARD 11)" "set(CMAKE_CXX_STANDARD 17)"
++        # Fix the build with CMake 4.
++        # See:
++        # * <https://github.com/webmproject/sjpeg/commit/9990bdceb22612a62f1492462ef7423f48154072>
++        # * <https://github.com/webmproject/sjpeg/commit/94e0df6d0f8b44228de5be0ff35efb9f946a13c9>
++        substituteInPlace third_party/sjpeg/CMakeLists.txt \
++          --replace-fail \
++            'cmake_minimum_required(VERSION 2.8.7)' \
++            'cmake_minimum_required(VERSION 3.5...3.10)'
+       '';
+       postInstall = "";
+ 
