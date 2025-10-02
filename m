@@ -1,19 +1,15 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafanaPlugins.victoriametrics-logs-datasource: 0.19.3 -> 0.21.0 & maintainer
-Date: Thu, 02 Oct 2025 09:41:09 +0000
-Message-ID: <447315.r3293625285@nixpkgs.nixlore.dev>
-In-Reply-To: <447315@nixpkgs.nixlore.dev>
-References: <447315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.ndonfris.fish-lsp_0.1.14_?= =?utf-8?q?=E2=86=92_0.1.15?=
+Date: Thu, 02 Oct 2025 09:47:31 +0000
+Message-ID: <447353.c3360204339@nixpkgs.nixlore.dev>
+In-Reply-To: <447353@nixpkgs.nixlore.dev>
+References: <447353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447315#pullrequestreview-3293625285
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447353#issuecomment-3360204339
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for all the bumps :)
-
-Reviewed-by: wlcx <wlcx@users.noreply.github.com>
+same in #447958
