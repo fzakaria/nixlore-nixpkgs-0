@@ -1,51 +1,20 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] signal-desktop: build ringrtc with rust 1.89
-Date: Thu, 02 Oct 2025 11:58:37 +0000
-Message-ID: <447978.patch.56d2fd8ccc25@nixpkgs.nixlore.dev>
-In-Reply-To: <447978@nixpkgs.nixlore.dev>
-References: <447978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] curl-impersonate-chrome: 0.8.0 -> 1.2.0
+Date: Thu, 02 Oct 2025 11:58:58 +0000
+Message-ID: <447979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978/commits/56d2fd8ccc25f6bca4641b930b563d1fd77755fc
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447979
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes build error:
+Bot-based backport to `release-25.05`, triggered by a label in #434011.
 
-   Compiling zkgroup v0.9.0 (https://github.com/signalapp/libsignal?tag=v0.78.3#9e2bcb2a)
-error[E0658]: use of unstable library feature `result_flattening`
-    --> src/rust/src/webrtc/audio_device_module.rs:1532:14
-     |
-1532 |             .flatten()
-     |              ^^^^^^^
-     |
-     = note: see issue #70142 <https://github.com/rust-lang/rust/issues/70142> for more information
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-For more information about this error, try `rustc --explain E0658`.
-error: could not compile `ringrtc` (lib) due to 1 previous error
 ---
- pkgs/by-name/si/signal-desktop/ringrtc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-index ad0c5223c2d6..daab08a7be29 100644
---- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
-+++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-@@ -1,5 +1,5 @@
- {
--  rustPlatform,
-+  rustPackages_1_89,
-   lib,
-   fetchFromGitHub,
-   cmake,
-@@ -18,7 +18,7 @@ let
-     buildSharedLibs = false;
-   };
- in
--rustPlatform.buildRustPackage (finalAttrs: {
-+rustPackages_1_89.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ringrtc";
-   version = "2.58.1";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/447979
+base-commit: b2f842e4d99dc35a0951b9582c64bb26789e929d
