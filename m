@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: veloren: nixos assets path doesn't work when launched via $PATH / bare name
-Date: Thu, 02 Oct 2025 15:36:37 +0000
-Message-ID: <446235.closed.1759419397@nixpkgs.nixlore.dev>
-In-Reply-To: <446235@nixpkgs.nixlore.dev>
-References: <446235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: init strings.join
+Date: Thu, 02 Oct 2025 15:37:54 +0000
+Message-ID: <446278.merged.1759419474@nixpkgs.nixlore.dev>
+In-Reply-To: <446278@nixpkgs.nixlore.dev>
+References: <446278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446235
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446278
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6a5f6f1a4e41ac16f18417ac28f434869dd64c42.
