@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable DMABUF_MOVE_NOTIFY and HSA_AMD_P2P
-Date: Thu, 02 Oct 2025 17:20:41 +0000
-Message-ID: <447016.merged.1759425641@nixpkgs.nixlore.dev>
-In-Reply-To: <447016@nixpkgs.nixlore.dev>
-References: <447016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2025.8.2 -> 2025.9.0
+Date: Thu, 02 Oct 2025 18:29:53 +0000
+Message-ID: <446845.r3295888975@nixpkgs.nixlore.dev>
+In-Reply-To: <446845@nixpkgs.nixlore.dev>
+References: <446845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447016
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446845#pullrequestreview-3295888975
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ad91d4b6f0efba1df31a8c65feb0258ff4cf04f.
+Approved.
+
+Built and tested on x86_64-linux.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
