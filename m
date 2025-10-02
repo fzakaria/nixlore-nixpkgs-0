@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.ndonfris.fish-lsp_0.1.14_?= =?utf-8?q?=E2=86=92_0.1.15?=
-Date: Thu, 02 Oct 2025 09:47:31 +0000
-Message-ID: <447353.c3360204339@nixpkgs.nixlore.dev>
-In-Reply-To: <447353@nixpkgs.nixlore.dev>
-References: <447353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-desktop: 1.9.0 -> 1.9.1
+Date: Thu, 02 Oct 2025 09:53:09 +0000
+Message-ID: <447123.c3360227906@nixpkgs.nixlore.dev>
+In-Reply-To: <447123@nixpkgs.nixlore.dev>
+References: <447123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447353#issuecomment-3360204339
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447123#issuecomment-3360227906
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same in #447958
+Superseded by #447960
