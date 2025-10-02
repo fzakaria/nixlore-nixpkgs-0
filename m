@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: 5.12.2 -> 5.12.3
-Date: Thu, 02 Oct 2025 18:17:20 +0000
-Message-ID: <447915.merged.1759429040@nixpkgs.nixlore.dev>
-In-Reply-To: <447915@nixpkgs.nixlore.dev>
-References: <447915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave-sync: Add package brave-sync to nixpkgs.
+Date: Thu, 02 Oct 2025 18:18:39 +0000
+Message-ID: <448018.rc2399684710@nixpkgs.nixlore.dev>
+In-Reply-To: <448018.r3295764575@nixpkgs.nixlore.dev>
+References: <448018@nixpkgs.nixlore.dev> <448018.r3295764575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447915
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448018#discussion_r2399684710
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adc400d9d439960adf72d9a0c3991044945ac331.
+> diff --git a/pkgs/by-name/go/go-sync/package.nix b/pkgs/by-name/go/go-sync/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    "-w"
+> +    "-X github.com/brave/go-sync/server.version=${version}"
+> +    "-X github.com/brave/go-sync/server.buildTime=${buildTimestamp}"
+> +    "-X github.com/brave/go-sync/server.commit=${commitId}"
+> +  ];
+> +
+> +  checkFlags = [
+> +    "-skip ^.*"
+
+you must document why you're skipping tests
+
+also, if you really need to disable all of them, use `doCheck = false;` instead
