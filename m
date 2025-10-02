@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fastcache: modernize
-Date: Thu, 02 Oct 2025 07:12:17 +0000
-Message-ID: <447927.c3359514597@nixpkgs.nixlore.dev>
-In-Reply-To: <447927@nixpkgs.nixlore.dev>
-References: <447927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.azure-mgmt-datamigration: 10.0.0 -> 10.1.0
+Date: Thu, 02 Oct 2025 07:14:32 +0000
+Message-ID: <447928.c3359524218@nixpkgs.nixlore.dev>
+In-Reply-To: <447928@nixpkgs.nixlore.dev>
+References: <447928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447927#issuecomment-3359514597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447928#issuecomment-3359524218
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 447927`
-Commit: `1a1de35b5cc46783a9728579261d940ae425ef9a`
+Command: `nixpkgs-review pr 447928`
+Commit: `387fe2d54dcd6ac22069540152280af0ee7946f5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.fastcache
-- python312Packages.fastcache.dist
-- python313Packages.fastcache
-- python313Packages.fastcache.dist
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python312Packages.azure-mgmt-datamigration
+- python312Packages.azure-mgmt-datamigration.dist
+- python313Packages.azure-mgmt-datamigration
+- python313Packages.azure-mgmt-datamigration.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
