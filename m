@@ -1,16 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptpad: 2025.3.0 -> 2025.6.0
-Date: Tue, 30 Sep 2025 22:33:29 +0000
-Message-ID: <434721.c3354005186@nixpkgs.nixlore.dev>
-In-Reply-To: <434721@nixpkgs.nixlore.dev>
-References: <434721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Add tests.withChecks passthru to run tests
+Date: Thu, 02 Oct 2025 10:35:17 +0000
+Message-ID: <435033.r3293868321@nixpkgs.nixlore.dev>
+In-Reply-To: <435033@nixpkgs.nixlore.dev>
+References: <435033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#issuecomment-3354005186
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435033#pullrequestreview-3293868321
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Ugh.. I just noticed the linux-aarch64 test failed :/ . . . but looking at a previous PR it doesn't look like a new failure, some worker fails to spawn and the process exists..
-I guess I'll open an issue upstream when time allows and we can ignore that too for now)
+Approved.
+
+Reviewed-by: balsoft <balsoft@users.noreply.github.com>
