@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whisper-cpp: 1.7.6 -> 1.8.0, fix CoreML support
-Date: Thu, 02 Oct 2025 03:24:03 +0000
-Message-ID: <447887.c3358883582@nixpkgs.nixlore.dev>
-In-Reply-To: <447887@nixpkgs.nixlore.dev>
-References: <447887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 1.9 -> 1.9.1
+Date: Thu, 02 Oct 2025 03:36:04 +0000
+Message-ID: <447872.c3358904269@nixpkgs.nixlore.dev>
+In-Reply-To: <447872@nixpkgs.nixlore.dev>
+References: <447872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447887#issuecomment-3358883582
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447872#issuecomment-3358904269
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 447887`
-Commit: `e7554d384d3a8c96246702ee74c1e7f32a081234`
+Command: `nixpkgs-review pr 447872`
+Commit: `174cd482e2410833cda7ee398f30931a04cd7f99`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- devenv
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 1 package built:
 
-- ffmpeg_8-full
-- ffmpeg_8-full.bin
-- ffmpeg_8-full.data
-- ffmpeg_8-full.dev
-- ffmpeg_8-full.doc
-- ffmpeg_8-full.lib
-- ffmpeg_8-full.man
-- whisper-cpp
-- whisper-cpp-vulkan
+- devenv
