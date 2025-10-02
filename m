@@ -1,78 +1,31 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.sigstore: 3.6.4 -> 4.0.0
-Date: Thu, 02 Oct 2025 07:34:49 +0000
-Message-ID: <447934.patch.023a7dffb27a@nixpkgs.nixlore.dev>
-In-Reply-To: <447934@nixpkgs.nixlore.dev>
-References: <447934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.autarco: 3.1.0 -> 3.2.0
+Date: Thu, 02 Oct 2025 07:35:32 +0000
+Message-ID: <447919.c3359611368@nixpkgs.nixlore.dev>
+In-Reply-To: <447919@nixpkgs.nixlore.dev>
+References: <447919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447934/commits/023a7dffb27aca28af030260d4ac7954c65f03a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447919#issuecomment-3359611368
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sigstore/sigstore-python/blob/4.0.0/CHANGELOG.md
----
- .../python-modules/sigstore/default.nix       | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
-index 6c852835fac3..01681e3259c3 100644
---- a/pkgs/development/python-modules/sigstore/default.nix
-+++ b/pkgs/development/python-modules/sigstore/default.nix
-@@ -7,38 +7,36 @@
-   flit-core,
-   id,
-   importlib-resources,
-+  nix-update-script,
-+  platformdirs,
-   pretend,
-+  pyasn1,
-   pydantic,
-   pyjwt,
-   pyopenssl,
-   pytestCheckHook,
--  pythonOlder,
-   requests,
-+  rfc3161-client,
-+  rfc8785,
-   rich,
--  nix-update-script,
-   securesystemslib,
-+  sigstore-models,
-   sigstore-protobuf-specs,
-   sigstore-rekor-types,
--  rfc3161-client,
-   tuf,
--  rfc8785,
--  pyasn1,
--  platformdirs,
-   writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "sigstore-python";
--  version = "3.6.4";
-+  version = "4.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "sigstore-python";
-     tag = "v${version}";
--    hash = "sha256-yxMNUKFwfNVE/vmkKUx4nhgwzp0cQk2o9IWI8U8to9g=";
-+    hash = "sha256-KAHGg2o5t8qfbvLGTzaVoV7AcMkgi3rXxyOQgSASl7A=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -64,6 +62,7 @@ buildPythonPackage rec {
-     requests
-     rich
-     securesystemslib
-+    sigstore-models
-     sigstore-protobuf-specs
-     sigstore-rekor-types
-     tuf
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447919`
+Commit: `5d876a41da6dc0b15206fa78922ae88893481ce9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.autarco
+- python312Packages.autarco
+- python312Packages.autarco.dist
+- python313Packages.autarco
+- python313Packages.autarco.dist
