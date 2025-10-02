@@ -1,15 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulletty: init at 0.1.7
-Date: Thu, 02 Oct 2025 17:02:49 +0000
-Message-ID: <444117.c3362191579@nixpkgs.nixlore.dev>
-In-Reply-To: <444117@nixpkgs.nixlore.dev>
-References: <444117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: rename romner-set to azey7f
+Date: Thu, 02 Oct 2025 19:52:00 +0000
+Message-ID: <444507.c3362712837@nixpkgs.nixlore.dev>
+In-Reply-To: <444507@nixpkgs.nixlore.dev>
+References: <444507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444117#issuecomment-3362191579
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444507#issuecomment-3362712837
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pushed v0.1.7
+For packages in `by-name` we could probably come up with something that uses touched files alongside package rebuilds, since we know everything in that by-name directory relates to a specific package.
