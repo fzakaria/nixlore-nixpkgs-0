@@ -1,44 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] prometheus-unbound-exporter: 0.4.6 -> 0.5.0
-Date: Thu, 02 Oct 2025 04:27:35 +0000
-Message-ID: <447898.patch.ea6bfe33fa2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] virtnbdbackup: 2.38 -> 2.39
+Date: Thu, 02 Oct 2025 04:27:36 +0000
+Message-ID: <447898.patch.06c068746a56@nixpkgs.nixlore.dev>
 In-Reply-To: <447898@nixpkgs.nixlore.dev>
 References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898/commits/ea6bfe33fa2b945493f4dc35e02b3cb27d59a8f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898/commits/06c068746a5669fa47d2f71d4cfa870eb755d580
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/unbound-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vi/virtnbdbackup/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/unbound-exporter.nix b/pkgs/servers/monitoring/prometheus/unbound-exporter.nix
-index d6281a0264a9..9eaec5fb49f1 100644
---- a/pkgs/servers/monitoring/prometheus/unbound-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/unbound-exporter.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/by-name/vi/virtnbdbackup/package.nix b/pkgs/by-name/vi/virtnbdbackup/package.nix
+index 613e3f63f66f..d83e5fc468b6 100644
+--- a/pkgs/by-name/vi/virtnbdbackup/package.nix
++++ b/pkgs/by-name/vi/virtnbdbackup/package.nix
+@@ -7,14 +7,14 @@
  
- let
--  version = "0.4.6";
-+  version = "0.5.0";
- in
- buildGoModule {
-   pname = "unbound_exporter";
-@@ -16,10 +16,10 @@ buildGoModule {
-     owner = "letsencrypt";
-     repo = "unbound_exporter";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p2VSIQXTnNGgqUSvWQ4J3SbrnWGBO21ps4VCWOjioLM=";
-+    hash = "sha256-xVc6xES3YdKIaP6rwAzI0/RLoer7bcq7VAmfjYii8VI=";
+ python3Packages.buildPythonApplication rec {
+   pname = "virtnbdbackup";
+-  version = "2.38";
++  version = "2.39";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "abbbi";
+     repo = "virtnbdbackup";
+     tag = "v${version}";
+-    hash = "sha256-GKFMldHqIVi8PjnfYjj1nyS6hDH9ANHEm4kH9K+Al9E=";
++    hash = "sha256-YYmvWMWWMCNRWICHVSzRyae77YCSkrvh4mRJC0xpAbE=";
    };
  
--  vendorHash = "sha256-q3JqAGeEU5WZWTzdFE9hR2dAnsFjMM44JiYdodZrnhs=";
-+  vendorHash = "sha256-6ZiBXQRsmlUU7h9Dvlb5WHnYAjrrhbw0rypP5ChoKPs=";
- 
-   passthru.tests = {
-     inherit (nixosTests.prometheus-exporters) unbound;
+   build-system = with python3Packages; [
