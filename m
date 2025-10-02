@@ -1,50 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrfs: Add option to limit scrub throughput
-Date: Thu, 02 Oct 2025 09:25:35 +0000
-Message-ID: <447954.patch.e07671cc0d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <447954@nixpkgs.nixlore.dev>
-References: <447954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feedbackd-device-themes: 0.8.5 -> 0.8.6
+Date: Thu, 02 Oct 2025 09:25:52 +0000
+Message-ID: <447942.c3360109009@nixpkgs.nixlore.dev>
+In-Reply-To: <447942@nixpkgs.nixlore.dev>
+References: <447942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447954/commits/e07671cc0d1f4c40ea1c5f9685275b16ba28a8c3
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447942#issuecomment-3360109009
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/btrfs.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-index 92d5ffd00d6f..9d3039fccbfb 100644
---- a/nixos/modules/tasks/filesystems/btrfs.nix
-+++ b/nixos/modules/tasks/filesystems/btrfs.nix
-@@ -65,6 +65,16 @@ in
-         '';
-       };
- 
-+      limit = mkOption {
-+        default = null;
-+        type = types.nullOr (types.strMatching "[0-9]+[KMGT]?");
-+        example = "100M";
-+        description = ''
-+          The scrub throughput limit applied on all scrubbed filesystems.
-+          The value is bytes per second, and accepts the usual KMGT prefixes.
-+        '';
-+      };
-+
-     };
-   };
- 
-@@ -185,7 +195,9 @@ in
-                 Type = "simple";
-                 Nice = 19;
-                 IOSchedulingClass = "idle";
--                ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${fs}";
-+                ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${
-+                  lib.optionalString (cfgScrub.limit != null) "--limit ${cfgScrub.limit}"
-+                } ${fs}";
-                 # if the service is stopped before scrub end, cancel it
-                 ExecStop = pkgs.writeShellScript "btrfs-scrub-maybe-cancel" ''
-                   (${pkgs.btrfs-progs}/bin/btrfs scrub status ${fs} | ${pkgs.gnugrep}/bin/grep finished) || ${pkgs.btrfs-progs}/bin/btrfs scrub cancel ${fs}
+@NixOS/nixpkgs-merge-bot merge
