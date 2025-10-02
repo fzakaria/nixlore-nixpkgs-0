@@ -1,90 +1,43 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/openlinkhub: init
-Date: Thu, 02 Oct 2025 11:34:16 +0000
-Message-ID: <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openlinkhub: patch for lspci
+Date: Thu, 02 Oct 2025 11:34:17 +0000
+Message-ID: <447973.patch.fbb1b432aea4@nixpkgs.nixlore.dev>
 In-Reply-To: <447973@nixpkgs.nixlore.dev>
 References: <447973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973/commits/c03d52ef995004f3d97054de421eaf370cc461ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973/commits/fbb1b432aea4cf7ac9d536d20cb8f511e11b634d
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix          |  1 +
- nixos/modules/programs/openlinkhub.nix | 52 ++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 nixos/modules/programs/openlinkhub.nix
+ pkgs/by-name/op/openlinkhub/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2bf95dc1c926..179c80fbd129 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -286,6 +286,7 @@
-   ./programs/obs-studio.nix
-   ./programs/oddjobd.nix
-   ./programs/opengamepadui.nix
-+  ./programs/openlinkhub.nix
-   ./programs/openvpn3.nix
-   ./programs/partition-manager.nix
-   ./programs/pay-respects.nix
-diff --git a/nixos/modules/programs/openlinkhub.nix b/nixos/modules/programs/openlinkhub.nix
-new file mode 100644
-index 000000000000..724f3fa64a42
---- /dev/null
-+++ b/nixos/modules/programs/openlinkhub.nix
-@@ -0,0 +1,52 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
+index 14d34a77043a..30ccdcc8d726 100644
+--- a/pkgs/by-name/op/openlinkhub/package.nix
++++ b/pkgs/by-name/op/openlinkhub/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   udev,
+   nix-update-script,
+-  versionCheckHook,
++  pciutils,
+ }:
+ 
+ buildGoModule rec {
+@@ -18,6 +18,11 @@ buildGoModule rec {
+     hash = "sha256-mLMZCnPco3UV6QkogTT/1GOgCvXuwtgpwFS7oT4Sghc=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/systeminfo/systeminfo.go \
++      --replace-fail '"lspci"' '"${lib.getExe' pciutils "lspci"}"'
++  '';
 +
-+let
-+  cfg = config.programs.openlinkhub;
-+  pkg = config.programs.openlinkhub.package;
-+in
-+{
-+  options.programs.openlinkhub = {
-+    enable = lib.mkEnableOption "openlinkhub";
-+    package = lib.mkPackageOption pkgs [ "delta" "openlinkhub" ] { };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    users.users.openlinkhub = {
-+      isSystemUser = true;
-+      group = "openlinkhub";
-+    };
-+    users.groups.openlinkhub = { };
-+
-+    systemd.services.openlinkhub = {
-+      description = "Open source interface for iCUE LINK System Hub, Corsair AIOs and Hubs";
-+      after = [ "sleep.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      preStart = ''
-+        for dir in database static web; do
-+          if ! [[ -d $dir ]]; then
-+            cp -r ${pkg}/share/OpenLinkHub/$dir .
-+            chmod -R u+w $dir
-+          fi
-+        done
-+      '';
-+
-+      serviceConfig = {
-+        ExecStart = lib.getExe pkg;
-+        ExecReload = "kill -s HUB $MAINPID";
-+        User = "openlinkhub";
-+        Group = "openlinkhub";
-+        StateDirectory = "OpenLinkHub";
-+        WorkingDirectory = "/var/lib/OpenLinkHub";
-+      };
-+    };
-+
-+    environment.systemPackages = [ pkg ];
-+
-+    services.udev.packages = [ pkg ];
-+  };
-+}
+   proxyVendor = true;
+ 
+   vendorHash = "sha256-xpIaQzl2jrWRIUe/1woODKLlwxQrdlCLkIk0qmWs7m0=";
