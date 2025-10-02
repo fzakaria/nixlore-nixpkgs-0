@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "asciimoth" <asciimoth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.6.1 -> 0.7.0
-Date: Thu, 02 Oct 2025 16:28:37 +0000
-Message-ID: <447998.c3362084396@nixpkgs.nixlore.dev>
-In-Reply-To: <447998@nixpkgs.nixlore.dev>
-References: <447998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] version-cli: init at 0.1.0
+Date: Thu, 02 Oct 2025 16:28:59 +0000
+Message-ID: <447980.c3362085428@nixpkgs.nixlore.dev>
+In-Reply-To: <447980@nixpkgs.nixlore.dev>
+References: <447980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447998#issuecomment-3362084396
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447980#issuecomment-3362085428
+X-GitHub-Login: asciimoth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Ok, looks like it was temporal issue  
+@Frontear can you restart CI job plz?
