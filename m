@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [kernel] 6.16.9 - x1 carbon gen 13 not booting
-Date: Thu, 02 Oct 2025 21:29:50 +0000
-Message-ID: <447381.c3363176888@nixpkgs.nixlore.dev>
-In-Reply-To: <447381@nixpkgs.nixlore.dev>
-References: <447381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.python.pkgs.octolapse: drop
+Date: Thu, 02 Oct 2025 22:12:59 +0000
+Message-ID: <447347.r3296616348@nixpkgs.nixlore.dev>
+In-Reply-To: <447347@nixpkgs.nixlore.dev>
+References: <447347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447381#issuecomment-3363176888
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447347#pullrequestreview-3296616348
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.16.10 has landed on master, and resolves the issuue
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
