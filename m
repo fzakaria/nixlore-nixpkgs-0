@@ -1,40 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.std-uritemplate: 2.0.5 -> 2.0.6
-Date: Thu, 02 Oct 2025 09:19:23 +0000
-Message-ID: <447953.patch.f1f72fe69732@nixpkgs.nixlore.dev>
-In-Reply-To: <447953@nixpkgs.nixlore.dev>
-References: <447953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: 1.5.1 -> 1.5.2
+Date: Thu, 02 Oct 2025 09:21:56 +0000
+Message-ID: <447922.c3360091074@nixpkgs.nixlore.dev>
+In-Reply-To: <447922@nixpkgs.nixlore.dev>
+References: <447922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447953/commits/f1f72fe69732fc229b0529e03bd5d2e7b749af29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447922#issuecomment-3360091074
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/std-uritemplate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/std-uritemplate/default.nix b/pkgs/development/python-modules/std-uritemplate/default.nix
-index bba85820bd68..552dd798a71f 100644
---- a/pkgs/development/python-modules/std-uritemplate/default.nix
-+++ b/pkgs/development/python-modules/std-uritemplate/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "std-uritemplate";
--  version = "2.0.5";
-+  version = "2.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "std_uritemplate";
-     inherit version;
--    hash = "sha256-dwOohszlnRVcIbWs8a2NSNufMyLemPp4OoOW+/NcvAY=";
-+    hash = "sha256-czU9og88fXOk57wOwKzb1ReHl4BIYyKAoaM3MZFvuUc=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447922`
+Commit: `cd080abe76bd44ae4d38b0cefc57497581e6f6e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_tle
+- postgresql14Packages.pg_tle
+- postgresql15Packages.pg_tle
+- postgresql16Packages.pg_tle
+- postgresqlPackages.pg_tle (postgresql17Packages.pg_tle)
+- postgresql18Packages.pg_tle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_tle
+- postgresql14Packages.pg_tle
+- postgresql15Packages.pg_tle
+- postgresql16Packages.pg_tle
+- postgresqlPackages.pg_tle (postgresql17Packages.pg_tle)
+- postgresql18Packages.pg_tle
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_tle
+- postgresql14Packages.pg_tle
+- postgresql15Packages.pg_tle
+- postgresql16Packages.pg_tle
+- postgresqlPackages.pg_tle (postgresql17Packages.pg_tle)
+- postgresql18Packages.pg_tle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_tle
+- postgresql14Packages.pg_tle
+- postgresql15Packages.pg_tle
+- postgresql16Packages.pg_tle
+- postgresqlPackages.pg_tle (postgresql17Packages.pg_tle)
+- postgresql18Packages.pg_tle
