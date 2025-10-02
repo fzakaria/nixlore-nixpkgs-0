@@ -1,15 +1,26 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imageio: switch to fetchpatch
-Date: Thu, 02 Oct 2025 20:10:36 +0000
-Message-ID: <448052.c3362760981@nixpkgs.nixlore.dev>
-In-Reply-To: <448052@nixpkgs.nixlore.dev>
-References: <448052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow-state: init at 1.0.3
+Date: Thu, 02 Oct 2025 20:12:48 +0000
+Message-ID: <448005.rc2399951134@nixpkgs.nixlore.dev>
+In-Reply-To: <448005.patch.6fb516bb8dba@nixpkgs.nixlore.dev>
+References: <448005@nixpkgs.nixlore.dev> <448005.patch.6fb516bb8dba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448052#issuecomment-3362760981
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448005#discussion_r2399951134
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this difference documented somewhere?
+> diff --git a/pkgs/by-name/fl/flow-state/package.nix b/pkgs/by-name/fl/flow-state/package.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "flow_state";
+> +  version = "1.0.1";
+
+Any reason why version here is `1.0.1` and in `fetchFromGithub` it is `1.0.3` ?
