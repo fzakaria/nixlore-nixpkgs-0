@@ -1,32 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: 1.5.1 -> 1.5.2
-Date: Thu, 02 Oct 2025 07:22:49 +0000
-Message-ID: <447922.r3292934463@nixpkgs.nixlore.dev>
-In-Reply-To: <447922@nixpkgs.nixlore.dev>
-References: <447922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tree-sitter-zeek: init at 0.2.9; zeekscript: update, unbreak, modernize
+Date: Thu, 02 Oct 2025 07:22:58 +0000
+Message-ID: <447878.rc2397432453@nixpkgs.nixlore.dev>
+In-Reply-To: <447878.patch.cf01a2caf854@nixpkgs.nixlore.dev>
+References: <447878@nixpkgs.nixlore.dev> <447878.patch.cf01a2caf854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447922#pullrequestreview-3292934463
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447878#discussion_r2397432453
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ze/zeekscript/package.nix b/pkgs/by-name/ze/zeekscript/package.nix
+> @@ -1,46 +1,50 @@
+> [...]
+> +    repo = "zeekscript";
+> +    rev = "f0fa5746633a709759a94695fcc81b43feb8e2d9";
+> +    hash = "sha256-g4Iv9xw6Owuqi+UudRzWatK09mjNDWdp0cBvH7iuV+U=";
+>    };
+>  
+>    postPatch = ''
+> -    sed -i '/name = "zeekscript"/a version = "${version}"' pyproject.toml
+> +    substituteInPlace pyproject.toml --replace-fail 'addopts = "--cov --cov-report html --cov-report term"' 'addopts = ""'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 447922`
-Commit: `cd080abe76bd44ae4d38b0cefc57497581e6f6e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_tle
-- postgresql14Packages.pg_tle
-- postgresql15Packages.pg_tle
-- postgresql16Packages.pg_tle
-- postgresqlPackages.pg_tle (postgresql17Packages.pg_tle)
-- postgresql18Packages.pg_tle
+`pytest-cov-stub` in `nativeCheckInputs` could help with the coverage.
