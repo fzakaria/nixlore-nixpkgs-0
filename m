@@ -1,36 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 25.9.3 -> 25.10.0
-Date: Thu, 02 Oct 2025 22:39:17 +0000
-Message-ID: <448086.patch.8a2856461f17@nixpkgs.nixlore.dev>
-In-Reply-To: <448086@nixpkgs.nixlore.dev>
-References: <448086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: switch from --replace to --replace-fail
+Date: Thu, 02 Oct 2025 22:42:28 +0000
+Message-ID: <448078.c3363476880@nixpkgs.nixlore.dev>
+In-Reply-To: <448078@nixpkgs.nixlore.dev>
+References: <448078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448086/commits/8a2856461f171effed784c05ab3f00687bd56d3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448078#issuecomment-3363476880
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index fbe21e92e3a8..fe9f2f7ba55c 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -18,11 +18,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "25.9.3";
-+  version = "25.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-B5xKZaayYNClf02O8KHXfqrDX7obS61dPAW999xn9Eo=";
-+    hash = "sha256-hBRVho+BsxGSc+8XGur0AX7iZ/li9p5mM5N87vh92KA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448078`
+Commit: [`a49795855fe6dca3533dcf6cace6da2dbfcbcd8b`](https://github.com/NixOS/nixpkgs/commit/a49795855fe6dca3533dcf6cace6da2dbfcbcd8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a49795855fe6dca3533dcf6cace6da2dbfcbcd8b..pull/448078/head))
+Merge: [`0382f8b4e2817db4d4de500f078af263811f11fd`](https://github.com/NixOS/nixpkgs/commit/0382f8b4e2817db4d4de500f078af263811f11fd)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18205902738
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- phylophlan
+- phylophlan.dist
+
+  :white_check_mark: 19 packages built:
+
+- ardour_7
+- bitwig-studio (bitwig-studio5)
+- bitwig-studio4
+- bitwig-studio5-unwrapped
+- blackfire
+- blast
+- carla
+- codecserver
+- digiham
+- lmms
+- miniaudicle
+- openwebrx
+- openwebrx.dist
+- python312Packages.pydigiham
+- python312Packages.pydigiham.dist
+- python313Packages.pydigiham
+- python313Packages.pydigiham.dist
+- tuxtype
+- zrythm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- ardour_7
+- blackfire
+- blast
+- carla
+- codecserver
+- digiham
+- miniaudicle
+- openwebrx
+- openwebrx.dist
+- python312Packages.pydigiham
+- python312Packages.pydigiham.dist
+- python313Packages.pydigiham
+- python313Packages.pydigiham.dist
+- tuxtype
+- zrythm
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- blackfire
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- blackfire
