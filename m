@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs: remove optional builtins prefixes from prelude functions
-Date: Fri, 03 Oct 2025 21:24:08 +0000
-Message-ID: <447404.c3367252412@nixpkgs.nixlore.dev>
-In-Reply-To: <447404@nixpkgs.nixlore.dev>
-References: <447404@nixpkgs.nixlore.dev>
+Subject: Re: dpigs: grep-status: command not found
+Date: Fri, 03 Oct 2025 22:30:50 +0000
+Message-ID: <447545.c3367421017@nixpkgs.nixlore.dev>
+In-Reply-To: <447545@nixpkgs.nixlore.dev>
+References: <447545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447404#issuecomment-3367252412
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447545#issuecomment-3367421017
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a look at each file and rebuild. This is good to check in once the merge conflict (trivial) is resolved. I would resolve it myself but that would break @trueNAHO's commit signing.
+The package `debian-goodies` is missing the dependency `dctrl-tools`, that contains the executable `grep-status`.
+However `dctrl-tools` isn't available trough nixpkgs.
+
+I've managed to package it and update `debian-goodies`, with that `dpigs` works.
+I'll make a PR to init the package, then another to push the update to `debian-goodies`.
