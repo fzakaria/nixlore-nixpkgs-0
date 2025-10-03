@@ -1,27 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: add aspell support
-Date: Fri, 03 Oct 2025 19:41:27 +0000
-Message-ID: <448223.c3366994017@nixpkgs.nixlore.dev>
-In-Reply-To: <448223@nixpkgs.nixlore.dev>
-References: <448223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: remove due to upstream archival
+Date: Fri, 03 Oct 2025 19:44:53 +0000
+Message-ID: <448119.c3367002939@nixpkgs.nixlore.dev>
+In-Reply-To: <448119@nixpkgs.nixlore.dev>
+References: <448119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448223#issuecomment-3366994017
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448119#issuecomment-3367002939
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upstream archived and marked it unmaintained. They recommend moving to erlang-language-platform https://github.com/erlang-ls/erlang_ls
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448223`
-Commit: `6b8b794747b2b71e020106dca2318b8a1dfa25d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qownnotes
+Our erlang-language-platform package should work, even if not ideal as it's a binary redistribution.
