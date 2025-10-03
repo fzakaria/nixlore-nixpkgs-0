@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.4.9 -> 3.5.1; switch to ow builds
-Date: Fri, 03 Oct 2025 15:04:28 +0000
-Message-ID: <444980.c3366089994@nixpkgs.nixlore.dev>
-In-Reply-To: <444980@nixpkgs.nixlore.dev>
-References: <444980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckstation: revert removal and update to latest version
+Date: Fri, 03 Oct 2025 15:05:11 +0000
+Message-ID: <444821.c3366093504@nixpkgs.nixlore.dev>
+In-Reply-To: <444821@nixpkgs.nixlore.dev>
+References: <444821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444980#issuecomment-3366089994
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444821#issuecomment-3366093504
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've removed both patches, so we aren't including any part of the duckstation source code within nixpkgs. This means that cubeb support will be absent, but users can easily use the SDL backend (I've wrapped pipewire, pulseaudio and jack2).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5912
+Edit: forgot alsa, added that in next force push.
