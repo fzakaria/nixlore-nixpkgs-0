@@ -1,38 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubetail: 1.6.20 -> 1.6.21
-Date: Fri, 03 Oct 2025 20:05:14 +0000
-Message-ID: <448322.patch.98772246de8d@nixpkgs.nixlore.dev>
-In-Reply-To: <448322@nixpkgs.nixlore.dev>
-References: <448322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cma: 4.3.0 -> 4.4.0, python3Packages.pymoo: fix build
+Date: Fri, 03 Oct 2025 20:07:04 +0000
+Message-ID: <448307.c3367059983@nixpkgs.nixlore.dev>
+In-Reply-To: <448307@nixpkgs.nixlore.dev>
+References: <448307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448322/commits/98772246de8d2deba9d87be8757cf0c49b90553a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448307#issuecomment-3367059983
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubetail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubetail/package.nix b/pkgs/by-name/ku/kubetail/package.nix
-index dd34d5042548..9c3d723e0f3d 100644
---- a/pkgs/by-name/ku/kubetail/package.nix
-+++ b/pkgs/by-name/ku/kubetail/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kubetail";
--  version = "1.6.20";
-+  version = "1.6.21";
- 
-   src = fetchFromGitHub {
-     owner = "johanhaleby";
-     repo = "kubetail";
-     rev = version;
--    sha256 = "sha256-RbbZHKXRtbs42cCbw+xb8TLul6ebUeCiNclMFF39c3M=";
-+    sha256 = "sha256-Uzr63TkveJqfZl4USo0MNdlcvofxDp+o+reZmJG5F78=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448307`
+Commit: `bad08fc85d9eedab9af09face21100e139806b7a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cma
+- python312Packages.cma.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.cma
+- python313Packages.cma.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cma
+- python312Packages.cma.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.cma
+- python313Packages.cma.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cma
+- python312Packages.cma.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.cma
+- python313Packages.cma.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cma
+- python312Packages.cma.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.cma
+- python313Packages.cma.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
