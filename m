@@ -1,15 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kfactory: 1.14.3 -> 1.14.4
-Date: Fri, 03 Oct 2025 21:13:24 +0000
-Message-ID: <448076.merged.1759526004@nixpkgs.nixlore.dev>
-In-Reply-To: <448076@nixpkgs.nixlore.dev>
-References: <448076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: switch from --replace to --replace-fail
+Date: Fri, 03 Oct 2025 21:38:42 +0000
+Message-ID: <448078.r3301061645@nixpkgs.nixlore.dev>
+In-Reply-To: <448078@nixpkgs.nixlore.dev>
+References: <448078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448076
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448078#pullrequestreview-3301061645
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6011330391a95ffff3828d00a62793ac4a4cd9ad.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448078`
+Commit: `b88bb726ced7115661aa29f8e9121f673e11b536`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ardour_7
+- bitwig-studio (bitwig-studio5)
+- bitwig-studio4
+- bitwig-studio5-unwrapped
+- blackfire
+- blast
+- carla
+- codecserver
+- digiham
+- lmms
+- miniaudicle
+- openwebrx
+- openwebrx.dist
+- phylophlan
+- phylophlan.dist
+- python312Packages.pydigiham
+- python312Packages.pydigiham.dist
+- python313Packages.pydigiham
+- python313Packages.pydigiham.dist
+- tuxtype
+- zrythm
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
