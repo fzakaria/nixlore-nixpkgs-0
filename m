@@ -1,58 +1,59 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lxml-html-clean: 0.4.2 -> 0.4.3
-Date: Fri, 03 Oct 2025 00:37:36 +0000
-Message-ID: <448103.patch.2df612e10694@nixpkgs.nixlore.dev>
-In-Reply-To: <448103@nixpkgs.nixlore.dev>
-References: <448103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Adding Atuin-Desktop to Nix Packages
+Date: Fri, 03 Oct 2025 00:40:34 +0000
+Message-ID: <448104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448103/commits/2df612e10694bdf999d4e040c6f330820f5716b3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448104
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fedora-python/lxml_html_clean/blob/0.4.3/CHANGES.rst
----
- .../lxml-html-clean/default.nix               | 20 ++-----------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+The following pull request is for adding Atuin-Desktop to nixpkgs. Atuin-Desktop is an Open Source app that provides executable runbooks that incorporate executable code into documentation. You can read more by clicking the links below:
 
-diff --git a/pkgs/development/python-modules/lxml-html-clean/default.nix b/pkgs/development/python-modules/lxml-html-clean/default.nix
-index 07fbef60093a..12de281f9a14 100644
---- a/pkgs/development/python-modules/lxml-html-clean/default.nix
-+++ b/pkgs/development/python-modules/lxml-html-clean/default.nix
-@@ -9,32 +9,16 @@
- 
- buildPythonPackage rec {
-   pname = "lxml-html-clean";
--  version = "0.4.2";
-+  version = "0.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fedora-python";
-     repo = "lxml_html_clean";
-     tag = version;
--    hash = "sha256-KGUFRbcaeDcX2jyoyyZMZsVTbN+h8uy+ugcritkZe38=";
-+    hash = "sha256-pMZgECts7QqddI76EHnEDhQ0IoR/yioQXTqcg1npCOA=";
-   };
- 
--  # Disable failing snapshot tests (AssertionError)
--  # https://github.com/fedora-python/lxml_html_clean/issues/24
--  # As this derivation must use unittestCheckHook, we cannot use disabledTests
--  postPatch = ''
--    substituteInPlace tests/test_clean.py \
--      --replace-fail \
--        "test_host_whitelist_valid" \
--        "DISABLED_test_host_whitelist_valid" \
--      --replace-fail \
--        "test_host_whitelist_invalid" \
--        "DISABLED_test_host_whitelist_invalid" \
--      --replace-fail \
--        "test_host_whitelist_sneaky_userinfo" \
--        "DISABLED_test_host_whitelist_sneaky_userinfo"
--  '';
--
-   build-system = [ setuptools ];
- 
-   dependencies = [ lxml ];
+[Github Repo](https://github.com/atuinsh/desktop)
+
+[Website Link](https://atuin.sh/#desktop-section)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448104
+base-commit: 241a070da636b9af41c0ae7a05c0aad199e894f7
