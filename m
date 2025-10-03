@@ -1,85 +1,49 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] nixos/bcachefs: Don't duplicate assertions.
-Date: Fri, 03 Oct 2025 10:34:28 +0000
-Message-ID: <448195.patch.079c62d428aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] nixos/bcachefs: Use out-of-tree module when possible.
+Date: Fri, 03 Oct 2025 10:34:29 +0000
+Message-ID: <448195.patch.41921adbc6db@nixpkgs.nixlore.dev>
 In-Reply-To: <448195@nixpkgs.nixlore.dev>
 References: <448195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/079c62d428aadce8e20ebc59a06fccfbeae88b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/41921adbc6db29de772e98a5f3108a84b0fc5f74
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first instance is unconditional. No need to have it twice.
-
-(cherry picked from commit 25d56c5a3448624716453590a3eca5b7ef298469)
+(partially cherry picked from commit 89e7815828309ca77cfa37930f9d1998048f65f6)
 ---
- nixos/modules/tasks/filesystems/bcachefs.nix | 39 +++++++++-----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ nixos/modules/tasks/filesystems/bcachefs.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-index 20324a144362..9fb78deb9e32 100644
+index 9fb78deb9e32..6ac728bfaeba 100644
 --- a/nixos/modules/tasks/filesystems/bcachefs.nix
 +++ b/nixos/modules/tasks/filesystems/bcachefs.nix
-@@ -175,25 +175,6 @@ let
-             '';
-       };
-     };
--
--  assertions = [
--    {
--      assertion =
--        let
--          kernel = config.boot.kernelPackages.kernel;
--        in
--        (
--          kernel.kernelAtLeast "6.7"
--          || (lib.elem (kernel.structuredExtraConfig.BCACHEFS_FS or null) [
--            lib.kernel.module
--            lib.kernel.yes
--            (lib.kernel.option lib.kernel.yes)
--          ])
--        );
--
--      message = "Linux 6.7-rc1 at minimum or a custom linux kernel with bcachefs support is required";
--    }
--  ];
- in
+@@ -230,6 +230,14 @@ in
+           }
+         ];
  
- {
-@@ -230,7 +211,24 @@ in
-   config = lib.mkIf (config.boot.supportedFilesystems.bcachefs or false) (
-     lib.mkMerge [
-       {
--        inherit assertions;
-+        assertions = [
-+          {
-+            assertion =
-+              let
-+                kernel = config.boot.kernelPackages.kernel;
-+              in
-+              (
-+                kernel.kernelAtLeast "6.7"
-+                || (lib.elem (kernel.structuredExtraConfig.BCACHEFS_FS or null) [
-+                  lib.kernel.module
-+                  lib.kernel.yes
-+                  (lib.kernel.option lib.kernel.yes)
-+                ])
-+              );
-+
-+            message = "Linux 6.7-rc1 at minimum or a custom linux kernel with bcachefs support is required";
-+          }
++        warnings = lib.mkIf config.boot.kernelPackages.bcachefs.meta.broken [
++          ''
++            Using unmaintained in-tree bcachefs kernel module. This
++            will be removed in 26.05. Please use a kernel supported
++            by the out-of-tree module package.
++          ''
 +        ];
- 
++
          # Bcachefs upstream recommends using the latest kernel
          boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
-@@ -248,7 +246,6 @@ in
-       }
  
-       (lib.mkIf ((config.boot.initrd.supportedFilesystems.bcachefs or false) || (bootFs != { })) {
--        inherit assertions;
-         boot.initrd.availableKernelModules = [
-           "bcachefs"
-           "sha256"
+@@ -237,6 +245,10 @@ in
+         system.fsPackages = [ cfg.package ];
+         services.udev.packages = [ cfg.package ];
+ 
++        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
++          config.boot.kernelPackages.bcachefs
++        ];
++
+         systemd = {
+           packages = [ cfg.package ];
+           services = lib.mapAttrs' (mkUnits "") (
