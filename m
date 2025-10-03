@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kozm9000" <kozm9000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] questdb: 9.0.3 -> 9.1.0
-Date: Fri, 03 Oct 2025 19:25:49 +0000
-Message-ID: <448308.patch.06c673e201c0@nixpkgs.nixlore.dev>
-In-Reply-To: <448308@nixpkgs.nixlore.dev>
-References: <448308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.pranaygp.vscode-css-peek: init at 4.4.3
+Date: Fri, 03 Oct 2025 19:27:03 +0000
+Message-ID: <448099.c3366949877@nixpkgs.nixlore.dev>
+In-Reply-To: <448099@nixpkgs.nixlore.dev>
+References: <448099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448308/commits/06c673e201c0841ee75fcbd68966c413a70331c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448099#issuecomment-3366949877
+X-GitHub-Login: kozm9000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/questdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qu/questdb/package.nix b/pkgs/by-name/qu/questdb/package.nix
-index 90d33fe895fb..897e32a43797 100644
---- a/pkgs/by-name/qu/questdb/package.nix
-+++ b/pkgs/by-name/qu/questdb/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
--  version = "9.0.3";
-+  version = "9.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
--    hash = "sha256-/EkqBK/mero219VUylNLVGD1ZzxBMAYpJ7NcU7BC+aw=";
-+    hash = "sha256-bgeNZi0VonO+L9Vww5n6e0ZOLl9MTXnNe2kPLttbw1c=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448099`
+Commit: [`aa3dce8233848118c4ad1ccaeef899fc381a44fa`](https://github.com/NixOS/nixpkgs/commit/aa3dce8233848118c4ad1ccaeef899fc381a44fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa3dce8233848118c4ad1ccaeef899fc381a44fa..pull/448099/head))
+Merge: [`d84c78d66bfb88dfd20df5fc84918ad9b38e387d`](https://github.com/NixOS/nixpkgs/commit/d84c78d66bfb88dfd20df5fc84918ad9b38e387d)
+
+Logs: https://github.com/kozm9000/nixpkgs-review-gha/actions/runs/18231650577
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.pranaygp.vscode-css-peek
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.pranaygp.vscode-css-peek
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.pranaygp.vscode-css-peek
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.pranaygp.vscode-css-peek
