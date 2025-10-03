@@ -1,96 +1,47 @@
-From: "Ratakor" <ratakor@disroot.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nixos/pmount: init module
-Date: Fri, 03 Oct 2025 07:57:58 +0000
-Message-ID: <448168.patch.5054f454a0b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] protoc-gen-grpc-java: 1.75.0 -> 1.76.0
+Date: Fri, 03 Oct 2025 07:57:59 +0000
+Message-ID: <448168.patch.3dd3343f3c4a@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/5054f454a0b4e2e9ed2ba977575a1341257e8917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/3dd3343f3c4aee228dc4e047e7cd0c48aec5fda1
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2511.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/programs/pmount.nix             | 44 +++++++++++++++++++
- 3 files changed, 47 insertions(+)
- create mode 100644 nixos/modules/programs/pmount.nix
+ pkgs/by-name/pr/protoc-gen-grpc-java/data.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index feed83cfc142..2c78a6d7c5a7 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -124,6 +124,8 @@
- 
- - [Prometheus Storagebox Exporter](https://github.com/fleaz/prometheus-storagebox-exporter), a Prometheus exporter for Hetzner storage boxes.
- 
-+- [pmount](https://salsa.debian.org/debian/pmount), a tool that allows normal users to mount removable devices without requiring root privileges Available at [programs.pmount](#opt-programs.pmount.enable).
-+
- - [lemurs](https://github.com/coastalwhite/lemurs), a customizable TUI display/login manager. Available at [services.displayManager.lemurs](#opt-services.displayManager.lemurs.enable).
- 
- - [paisa](https://github.com/ananthakumaran/paisa), a personal finance tracker and dashboard. Available as [services.paisa](#opt-services.paisa.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 50fec9688828..cda428430449 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -288,6 +288,7 @@
-   ./programs/partition-manager.nix
-   ./programs/pay-respects.nix
-   ./programs/plotinus.nix
-+  ./programs/pmount.nix
-   ./programs/pqos-wrapper.nix
-   ./programs/projecteur.nix
-   ./programs/proxychains.nix
-diff --git a/nixos/modules/programs/pmount.nix b/nixos/modules/programs/pmount.nix
-new file mode 100644
-index 000000000000..d9dc86463e14
---- /dev/null
-+++ b/nixos/modules/programs/pmount.nix
-@@ -0,0 +1,44 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  inherit (lib.options) mkEnableOption mkPackageOption;
-+  inherit (lib.modules) mkIf;
-+  inherit (lib.meta) getExe';
-+
-+  cfg = config.programs.pmount;
-+
-+  mkSetuidWrapper = package: command: {
-+    setuid = true;
-+    owner = "root";
-+    group = "root";
-+    source = getExe' package command;
-+  };
-+in
-+{
-+  options.programs.pmount = {
-+    enable = mkEnableOption ''
-+      pmount, a tool that allows normal users to mount removable devices
-+      without requiring root privileges
-+    '';
-+
-+    package = mkPackageOption pkgs "pmount" { };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    security.wrappers = {
-+      pmount = mkSetuidWrapper cfg.package "pmount";
-+      pumount = mkSetuidWrapper cfg.package "pumount";
-+    };
-+
-+    systemd.tmpfiles.rules = [
-+      "d /media - root root - -"
-+    ];
-+  };
-+}
+diff --git a/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix b/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix
+index 58229d06f822..6f371dabddc7 100644
+--- a/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix
++++ b/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix
+@@ -1,14 +1,14 @@
+ {
+-  version = "1.75.0";
++  version = "1.76.0";
+   hashes = {
+-    linux-aarch_64 = "sha256-fkWjH5rq+rmirorx+SgjgabYw8DZKbUVt5o2poxfAGg=";
+-    linux-ppcle_64 = "sha256-FC0NgeMZuj1KfSyiqffZyK6/dzvmrZLoI5vz4q8IdlE=";
+-    linux-s390_64 = "sha256-+oXkS7B9o07k1k+J3/fkwVrMhji4R8lLdUcdStP6PK0=";
+-    linux-x86_32 = "sha256-givjTIdi/vJtLgitkUW9IxbS5jb7qh42fhFS9drudo0=";
+-    linux-x86_64 = "sha256-WTZvtYoZ79TjZ0wVaOlO8WeBYVGs+q0C+k7wS7yrKT0=";
+-    osx-aarch_64 = "sha256-kzfvzNrQHdj0tO8n+mcMHKZ5QVgAaXkJf6qsDAvCuJY=";
+-    osx-x86_64 = "sha256-kzfvzNrQHdj0tO8n+mcMHKZ5QVgAaXkJf6qsDAvCuJY=";
+-    windows-x86_32 = "sha256-fOa2fuO+q/DTg0Om79mGlUN39Dhr/IvzM8j42/DG7KI=";
+-    windows-x86_64 = "sha256-yaiM0ILXQfMZBBX9IwtpEkO6qqz7h7KurH56mKT+NbA=";
++    linux-aarch_64 = "sha256-Omkq1WIhrUuppemKB8qR5nZsk7BH1oZTxEaMTMyuihQ=";
++    linux-ppcle_64 = "sha256-QG6tupI8BuXIr6dBH/FuKfHmuvgDdXhT929HvK/hS3o=";
++    linux-s390_64 = "sha256-8WfqHgzSUFsDt5iql1AtWJlGKgZ3I+N/bsAeKS6N5vI=";
++    linux-x86_32 = "sha256-LIArnJ6aQEH/0Tg9LgwgD/JUxDrLExJEuiK9cQWk+V0=";
++    linux-x86_64 = "sha256-AZJthJEssAc6vZsxBGdUFtMPKxdXN2tSb6Dfu5QnIhg=";
++    osx-aarch_64 = "sha256-gQDGfR6lR/w03WONsgh2khNJ35nEJgj9/c8c7xXB1v8=";
++    osx-x86_64 = "sha256-gQDGfR6lR/w03WONsgh2khNJ35nEJgj9/c8c7xXB1v8=";
++    windows-x86_32 = "sha256-VtOwQ+PJxsEGEGAzjSFJTcu9W4FiPXmfRqpJQeOAgRU=";
++    windows-x86_64 = "sha256-RAIkIzJRMqK+MkYHsS0QIwt7mFtAevciyreogPRVdA4=";
+   };
+ }
