@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubefirst: 2.9.1 -> 2.10.1
-Date: Fri, 03 Oct 2025 10:47:16 +0000
-Message-ID: <448199.patch.2024bf1823a8@nixpkgs.nixlore.dev>
-In-Reply-To: <448199@nixpkgs.nixlore.dev>
-References: <448199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] strace: 6.16 -> 6.17
+Date: Fri, 03 Oct 2025 10:51:57 +0000
+Message-ID: <448200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448199/commits/2024bf1823a8455395981c2cc8f0867caed4318b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubefirst/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #447500.
 
-diff --git a/pkgs/by-name/ku/kubefirst/package.nix b/pkgs/by-name/ku/kubefirst/package.nix
-index 3578c7ff9724..5f5161b6aa61 100644
---- a/pkgs/by-name/ku/kubefirst/package.nix
-+++ b/pkgs/by-name/ku/kubefirst/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "kubefirst";
--  version = "2.9.1";
-+  version = "2.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "konstructio";
-     repo = "kubefirst";
-     tag = "v${version}";
--    hash = "sha256-llWJTBI0MBVDG2zgersQM7F5RM5ZhpbkF67QxcSeAU0=";
-+    hash = "sha256-/DmYPxnqAoCPXjkaYTj1iYliNfqyqrDrChU6fCbbCkk=";
-   };
- 
-   vendorHash = "sha256-1u34cuPUY/5fYd073UhRUu/5/1nhPadTI06+3o+uE7w=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448200
+base-commit: efd7ad6320770ee0066a6d641e5d5176c38da41b
