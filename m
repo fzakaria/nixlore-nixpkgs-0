@@ -1,42 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.2.14 -> 2.2.15
-Date: Fri, 03 Oct 2025 09:14:35 +0000
-Message-ID: <448182.patch.0e319455e465@nixpkgs.nixlore.dev>
-In-Reply-To: <448182@nixpkgs.nixlore.dev>
-References: <448182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] libressl_3_{6,7,8}: drop
+Date: Fri, 03 Oct 2025 09:15:12 +0000
+Message-ID: <448183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448182/commits/0e319455e465b970553a86e3e5b1a0d655bdeafc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448183
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.com/muttmua/mutt/-/blob/mutt-2-2-15-rel/UPDATING?ref_type=tags
-(cherry picked from commit b27c2da6b8bc09064a7a1eb30d1381c5e4714301)
----
- pkgs/by-name/mu/mutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of #419383 to `release-25.05`. These versions are not maintained anymore.
 
-diff --git a/pkgs/by-name/mu/mutt/package.nix b/pkgs/by-name/mu/mutt/package.nix
-index 2edb07ab08d5..49d75313f582 100644
---- a/pkgs/by-name/mu/mutt/package.nix
-+++ b/pkgs/by-name/mu/mutt/package.nix
-@@ -31,7 +31,7 @@ assert gpgmeSupport -> sslSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.2.14";
-+  version = "2.2.15";
-   outputs = [
-     "out"
-     "doc"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    hash = "sha256-0WL7bUkeOvQ9b2L5Sbfmh7sMfCWE2lLJmpk1SiXeFO8=";
-+    hash = "sha256-pRaGEE5CA/TCo7F2UnvjuV0I6AjpT9LcrbfDBWa/iU0=";
-   };
- 
-   patches = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448183
+base-commit: 5530e0f7bca00c25653f0b245909d71d4487a1e5
