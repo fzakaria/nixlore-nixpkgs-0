@@ -1,71 +1,57 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "Marcos Benevides" <marcos.schonfinkel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dreamchess: fix default engine propagation
-Date: Fri, 03 Oct 2025 21:11:52 +0000
-Message-ID: <448340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dreamchess: fix default engine propagation
+Date: Fri, 03 Oct 2025 21:11:53 +0000
+Message-ID: <448340.patch.68c30fe1c448@nixpkgs.nixlore.dev>
+In-Reply-To: <448340@nixpkgs.nixlore.dev>
+References: <448340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448340/commits/68c30fe1c448ce586f3c1b64b8135878b01fe143
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, `dreamer` is not being properly fetched as the default game engine. This is a small change to make sure that it is picked at the right place in the `/nix/store/`.
-
-To reproduce the original issue:
-
-1. `nix run nixpkgs#dreamchess --`
-2. Play the game against the CPU.
-
-https://github.com/user-attachments/assets/ade4ccf8-f7ae-4a03-9247-bb42d7674744
-
-![2025-10-03-165421_hyprshot](https://github.com/user-attachments/assets/60a86454-2019-4d65-ab9b-c4837b07cd41)
-
-After the fix:
-```
-nix-build -A dreamchess
-./result/bin/dreamchess  
-```
-https://github.com/user-attachments/assets/9f5e8257-7ea1-4838-b456-12955385a921
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dr/dreamchess/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448340
-base-commit: 0e6a273306ac3344ece9de0245f99a970290512b
+diff --git a/pkgs/by-name/dr/dreamchess/package.nix b/pkgs/by-name/dr/dreamchess/package.nix
+index 21622ff9aefb..25ad30bef91b 100644
+--- a/pkgs/by-name/dr/dreamchess/package.nix
++++ b/pkgs/by-name/dr/dreamchess/package.nix
+@@ -6,6 +6,7 @@
+   bison,
+   flex,
+   gettext,
++  makeWrapper,
+   SDL2,
+   SDL2_image,
+   SDL2_mixer,
+@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     bison
+     flex
+     gettext
++    makeWrapper
+   ];
+   cmakeFlags = [
+     (lib.cmakeBool "CMAKE_VERBOSE_MAKEFILE" true)
+@@ -55,10 +57,18 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "CMAKE_INSTALL_DATAROOTDIR" "${placeholder "out"}/share")
+   ];
+ 
++  # This makes sure the default engine (dreamer) will be called from
++  # the /nix/store/ as well when starting a new game
++  postFixup = ''
++    wrapProgram $out/bin/dreamchess \
++      --prefix PATH : $out/bin
++  '';
++
+   doInstallCheck = true;
+ 
+   postInstallCheck = ''
+     stat "''${!outputBin}/bin/${finalAttrs.meta.mainProgram}"
++    stat "''${!outputBin}/bin/dreamer"
+   '';
+ 
+   meta = {
