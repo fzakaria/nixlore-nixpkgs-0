@@ -1,36 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510021 -> 0.1.202510031
-Date: Fri, 03 Oct 2025 07:52:02 +0000
-Message-ID: <448159.c3364657551@nixpkgs.nixlore.dev>
-In-Reply-To: <448159@nixpkgs.nixlore.dev>
-References: <448159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vita3k: init at 3821
+Date: Fri, 03 Oct 2025 07:54:49 +0000
+Message-ID: <448144.c3364665223@nixpkgs.nixlore.dev>
+In-Reply-To: <448144@nixpkgs.nixlore.dev>
+References: <448144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448159#issuecomment-3364657551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448144#issuecomment-3364665223
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448159`
-Commit: `48d2e8b7f2db6a2ebff04645f07fbe83790c19cc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+Thanks for the contribution, but usually packages in nixpkgs get build from source, for vita3k there is documentation here: https://github.com/Vita3K/Vita3K/blob/master/building.md Edit: nvm i just read trough https://github.com/NixOS/nixpkgs/pull/195556
