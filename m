@@ -1,35 +1,60 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sdr-j-fm: fix build with cmake>=4
-Date: Fri, 03 Oct 2025 19:46:50 +0000
-Message-ID: <448315.patch.c85e9adeae24@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sdr-j-fm: make upstream's dlopen work
+Date: Fri, 03 Oct 2025 19:46:51 +0000
+Message-ID: <448315.patch.3a633edf3184@nixpkgs.nixlore.dev>
 In-Reply-To: <448315@nixpkgs.nixlore.dev>
 References: <448315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315/commits/c85e9adeae24e607a7a2683d7faa716376dee8f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315/commits/3a633edf3184e0980dcf6be79435bb37f4fc6e51
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sdr-j-fm/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/sd/sdr-j-fm/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-index c82e3adebfc5..fc77a4c2c1b4 100644
+index fc77a4c2c1b4..cc588fdff082 100644
 --- a/pkgs/by-name/sd/sdr-j-fm/package.nix
 +++ b/pkgs/by-name/sd/sdr-j-fm/package.nix
-@@ -41,7 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libusb1
-     libsndfile
-   ];
--  cmakeFlags = lib.mapAttrsToList lib.cmakeBool finalAttrs.passthru.features;
-+  cmakeFlags = lib.mapAttrsToList lib.cmakeBool finalAttrs.passthru.features ++ [
-+    # https://github.com/JvanKatwijk/sdr-j-fm/issues/27#issuecomment-3371932903
-+    # https://github.com/NixOS/nixpkgs/issues/445447
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
-+  ];
+@@ -12,6 +12,11 @@
+   libusb1,
+   libsndfile,
+   featuresOverride ? { },
++  airspy,
++  hackrf,
++  libiio,
++  limesuite,
++  rtl-sdr,
+ }:
  
-   passthru = {
-     features = {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -61,12 +66,25 @@ stdenv.mkDerivation (finalAttrs: {
+       # but they don't actually make a difference.
+     }
+     // featuresOverride;
++    runtimeDependencies = [
++      airspy
++      hackrf
++      libiio
++      limesuite
++      rtl-sdr
++    ];
+   };
+ 
+   postInstall = ''
+     # Weird default of upstream
+     mv $out/linux-bin $out/bin
+     mv $out/bin/fmreceiver{-3.15,}
++
++    # Ideally, upstream's cmake files should link these libraries to the
++    # executable, but it'd require a bit of work. See:
++    # https://github.com/JvanKatwijk/sdr-j-fm/issues/27
++    wrapProgram $out/bin/fmreceiver \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.finalPackage.passthru.runtimeDependencies}
+   '';
+ 
+   meta = {
