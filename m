@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ben-krieger" <ben-krieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-storage: 23.0.1 -> 23.1.0
-Date: Fri, 03 Oct 2025 03:54:43 +0000
-Message-ID: <448135.patch.1a88d801e8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <448135@nixpkgs.nixlore.dev>
-References: <448135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 25.9.0 -> 25.11.0
+Date: Fri, 03 Oct 2025 03:55:33 +0000
+Message-ID: <448102.c3364161455@nixpkgs.nixlore.dev>
+In-Reply-To: <448102@nixpkgs.nixlore.dev>
+References: <448102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448135/commits/1a88d801e8cdb148cacf627eedfeea9a60df20d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448102#issuecomment-3364161455
+X-GitHub-Login: ben-krieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was testing this PR out and found that it works as expected, but the server version is "N/A" in settings.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index 33d28d122754..0176d99e4bf2 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-storage";
--  version = "23.0.1";
-+  version = "23.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_storage";
-     inherit version;
--    hash = "sha256-w6sqyTUtHAHYW1bWcW3M4eRoD5ILFIoktDabuRuSI7Q=";
-+    hash = "sha256-K92SL5DJL4+QHnMtNGPZDO5mF8f3leDLRyROzQrpiyA=";
-   };
- 
-   build-system = [ setuptools ];
+This seems to be the case for prior releases in nixpkgs as well.
+
+`GET /info` returns `{"build":{}}` and `GET /mode` returns `development`.
+
+For the mode, I think `makeWrapper` needs `--set NODE_ENV production` added.
+
+However, for the build info, I think it's searching for a `package.json` file and I'm not sure if the wrapper is causing it to not find it.
+
+EDIT: The `installPhase` seems to comment on why the package.json of sync-server is explicitly excluded. Or maybe this is why the package.json of desktop-client is explicitly included?
+
+> \# sync-server uses package.json to determine path to web ui.
