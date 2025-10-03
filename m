@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Kernel updates for 2025-10-02
-Date: Fri, 03 Oct 2025 10:02:26 +0000
-Message-ID: <448034.c3365112319@nixpkgs.nixlore.dev>
-In-Reply-To: <448034@nixpkgs.nixlore.dev>
-References: <448034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 22.4.6 -> 22.4.9
+Date: Fri, 03 Oct 2025 10:10:07 +0000
+Message-ID: <447895.merged.1759486207@nixpkgs.nixlore.dev>
+In-Reply-To: <447895@nixpkgs.nixlore.dev>
+References: <447895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448034#issuecomment-3365112319
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447895
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about the ambiguity, let me clarify.
-
-What I meant is that this PR is fixing a critical issue with XE driver (https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/6239) in kernel 6.16.9. The problematic commit has been reverted in 6.16.10.
+Merged into master as cf597a8d9c1de44c9ed7da9fdaeb1554a98ec7ef.
