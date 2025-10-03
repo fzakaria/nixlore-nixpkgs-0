@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse-steamvr: 1.3.1 -> 1.3.2
-Date: Fri, 03 Oct 2025 22:28:39 +0000
-Message-ID: <448321.merged.1759530519@nixpkgs.nixlore.dev>
-In-Reply-To: <448321@nixpkgs.nixlore.dev>
-References: <448321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Fri, 03 Oct 2025 22:29:29 +0000
+Message-ID: <448189.c3367417466@nixpkgs.nixlore.dev>
+In-Reply-To: <448189@nixpkgs.nixlore.dev>
+References: <448189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448321
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3367417466
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f0a8ff6cee8d96a8ed81795bb1f96e018f5bbf5.
+@caniko would you mind taking the pyproject-nix suggestion to a more sync channel like [#python:nixos.org on matrix](https://matrix.to/#/#python:nixos.org)? not sure how this pull would benefit from the discussion this would spark
