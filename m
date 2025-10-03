@@ -1,55 +1,40 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librealsense: install udev rules
-Date: Fri, 03 Oct 2025 15:19:02 +0000
-Message-ID: <448261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librealsense: install udev rules
+Date: Fri, 03 Oct 2025 15:19:03 +0000
+Message-ID: <448261.patch.1ab1f64e6448@nixpkgs.nixlore.dev>
+In-Reply-To: <448261@nixpkgs.nixlore.dev>
+References: <448261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448261/commits/1ab1f64e64483a4011102d71ffebe68cab52519f
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, it's problematic to use realsense cameras on NixOS without being root. This change ensures that when `librealsense` is added to `services.udev.packages`, all users will have access to realsense cameras.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Without this, it's problematic to use realsense cameras on NixOS
+without being root. This change ensures that when `librealsense` is
+added to `services.udev.packages`, all users will have access to
+realsense cameras.
 ---
+ pkgs/development/libraries/librealsense/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448261
-base-commit: b17a48dd18e887ae17172fb6e9dde40807c160ca
+diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+index 77efee9a7023..3ae70cc4b155 100644
+--- a/pkgs/development/libraries/librealsense/default.nix
++++ b/pkgs/development/libraries/librealsense/default.nix
+@@ -106,6 +106,13 @@ stdenv'.mkDerivation rec {
+   postInstall = ''
+     substituteInPlace $out/lib/cmake/realsense2/realsense2Targets.cmake \
+     --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
++
++    # udev rules allow all users to access realsense cameras.
++    # On NixOS, this is enabled by adding librealsense to services.udev.packages.
++    install -D -t $out/libexec/librealsense/ ../config/usb-R200-in
++    substituteInPlace ../config/99-realsense-libusb.rules \
++      --replace-fail "/usr/local/bin/usb-R200-in_udev" "$out/libexec/librealsense/usb-R200-in"
++    install -m 644 -D -t $out/etc/udev/rules.d/ ../config/99-realsense-libusb.rules
+   ''
+   + lib.optionalString enablePython ''
+     cp ../wrappers/python/pyrealsense2/__init__.py $out/${pythonPackages.python.sitePackages}/pyrealsense2
