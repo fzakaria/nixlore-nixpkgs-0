@@ -2,14 +2,14 @@ From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crocoddyl: 3.0.1 -> 3.1.0
 Date: Fri, 03 Oct 2025 16:06:15 +0000
-Message-ID: <448272.c3366299850@nixpkgs.nixlore.dev>
+Message-ID: <448272.closed.1759507575@nixpkgs.nixlore.dev>
 In-Reply-To: <448272@nixpkgs.nixlore.dev>
 References: <448272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448272#issuecomment-3366299850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448272
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This need more work to activate BUILD_STANDALONE_PYTHON_INTERFACE, and divide the required resources (time/cpu/ram) to build the package by 3. And I can't push here. So I'll push this commit in another PR instead.
+Closed without merging.
