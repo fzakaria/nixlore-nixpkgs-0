@@ -1,19 +1,35 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discourse: 3.4.7 -> 3.5.2
-Date: Fri, 03 Oct 2025 16:57:06 +0000
-Message-ID: <447219.r3299875136@nixpkgs.nixlore.dev>
-In-Reply-To: <447219@nixpkgs.nixlore.dev>
-References: <447219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt-dbus: init at 1.4.1
+Date: Fri, 03 Oct 2025 17:15:38 +0000
+Message-ID: <447197.c3366531335@nixpkgs.nixlore.dev>
+In-Reply-To: <447197@nixpkgs.nixlore.dev>
+References: <447197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447219#pullrequestreview-3299875136
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447197#issuecomment-3366531335
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> although i am unsure on how to test this properly 😅
 
-I've tried this out a bit in our testing environment now, but rebased on master. It seems to work well! Great work!
+If you have a system with libvirt enabled, you can add this:
 
-`3.5.1` was released a few days ago: https://meta.discourse.org/t/3-5-1-security-and-maintenance-release/383511. Could you include it as well?
+```nix
+{
+  environment.systemPackages = [ pkgs.libvirt-dbus ];
+  systemd.packages = [ pkgs.libvirt-dbus ];
+
+  users = {
+    users.libvirtdbus = {
+      isSystemUser = true;
+      group = "libvirtdbus";
+      description = "Libvirt D-Bus bridge";
+    };
+    groups.libvirtdbus = { };
+  };
+}
+```
+
+Then play around with it using `busctl`. For example `busctl introspect org.libvirt /org/libvirt/QEMU/domain` as root (unprivileged users aren't allowed to access it)
