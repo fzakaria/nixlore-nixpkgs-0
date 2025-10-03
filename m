@@ -1,27 +1,19 @@
-From: "Overloader6" <Overloader6@users.noreply.github.com>
+From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-state: init at 1.0.3
-Date: Fri, 03 Oct 2025 06:45:45 +0000
-Message-ID: <448005.rc2400961773@nixpkgs.nixlore.dev>
-In-Reply-To: <448005.rc2400437893@nixpkgs.nixlore.dev>
-References: <448005@nixpkgs.nixlore.dev> <448005.rc2400437893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_rustc-demangle:_0.1.20_=E2=86=92_0.1.26,_enable?= =?utf-8?q?_on_darwin?=
+Date: Fri, 03 Oct 2025 06:46:08 +0000
+Message-ID: <447848.r3297642753@nixpkgs.nixlore.dev>
+In-Reply-To: <447848@nixpkgs.nixlore.dev>
+References: <447848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448005#discussion_r2400961773
-X-GitHub-Login: Overloader6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447848#pullrequestreview-3297642753
+X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flow-state/package.nix b/pkgs/by-name/fl/flow-state/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "flow_state";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-7j8W370lr/QaLL+T7N/2SlcrPe+dTW5zlNPL7+U/Vog=";
-> +  };
-> +
-> +  cargoHash = "sha256-IY4Kd43zLIGRjQbkeZddl6ayRv997HuSKV1DKI8Z6BY=";
-> +
-> +  meta = with lib; {
+Approved.
 
-Is there a reason not to use `with`?
+i tested this by using hotspot on linux, which works. i'm not sure how to test on macos. anyway, lgtm.
+
+Reviewed-by: sledgehammervampire <sledgehammervampire@users.noreply.github.com>
