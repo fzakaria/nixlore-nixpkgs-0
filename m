@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-09-10 -> 0-unstable-2025-09-30
-Date: Fri, 03 Oct 2025 10:25:41 +0000
-Message-ID: <445105.r3298375538@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 10:28:45 +0000
+Message-ID: <445105.merged.1759487325@nixpkgs.nixlore.dev>
 In-Reply-To: <445105@nixpkgs.nixlore.dev>
 References: <445105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445105#pullrequestreview-3298375538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445105
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as f8bb9b8045932fb12e3984d8f8fb2b23092c63e4.
