@@ -1,15 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: fix pkgsStatic build
-Date: Thu, 02 Oct 2025 19:52:02 +0000
-Message-ID: <443365.merged.1759434722@nixpkgs.nixlore.dev>
-In-Reply-To: <443365@nixpkgs.nixlore.dev>
-References: <443365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 2.7.1 -> 2.7.2
+Date: Fri, 03 Oct 2025 20:12:44 +0000
+Message-ID: <443284.r3300746938@nixpkgs.nixlore.dev>
+In-Reply-To: <443284@nixpkgs.nixlore.dev>
+References: <443284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443365
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443284#pullrequestreview-3300746938
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0009c68b3c49295ee284130c9474260f4dc9f8c.
+Approved.
+
+LGTM, tested build locally ✔️ 
+
+https://github.com/rubygems/rubygems/compare/bundler-v2.7.1...bundler-v2.7.2
+https://github.com/rubygems/rubygems/compare/v3.7.1...v3.7.2
+
+https://github.com/rubygems/rubygems/releases/tag/v3.7.2
+https://github.com/rubygems/rubygems/releases/tag/bundler-v2.7.2
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
