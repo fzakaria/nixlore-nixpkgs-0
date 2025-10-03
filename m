@@ -1,15 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Lokito23" <Lokito23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add dhcp test for ifstate
-Date: Fri, 03 Oct 2025 15:50:52 +0000
-Message-ID: <448268.c3366256534@nixpkgs.nixlore.dev>
-In-Reply-To: <448268@nixpkgs.nixlore.dev>
-References: <448268@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: crashes upon trying to access a samba shared folder
+Date: Fri, 03 Oct 2025 15:52:56 +0000
+Message-ID: <448208.c3366262369@nixpkgs.nixlore.dev>
+In-Reply-To: <448208@nixpkgs.nixlore.dev>
+References: <448208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448268#issuecomment-3366256534
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448208#issuecomment-3366262369
+X-GitHub-Login: Lokito23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not quiet sure, if we should try to implement this too: https://codeberg.org/liske/ifstate/src/branch/master/ex/hooks/start-stop-daemon/udhcpc
+So, do I open the bug report without a backtrace, or do I send the new core dump?
+
+I'm linking into this issue on the upstream bug report, so the context is here regardless.
+
+EDIT: I'll send the new core dump, since having that data accessible isn't a bad idea.
