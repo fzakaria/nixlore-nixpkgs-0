@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.5.2 -> 2.5.3
-Date: Fri, 03 Oct 2025 13:36:16 +0000
-Message-ID: <448239.c3365712699@nixpkgs.nixlore.dev>
-In-Reply-To: <448239@nixpkgs.nixlore.dev>
-References: <448239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2025-09-21 -> 0-unstable-2025-10-02
+Date: Fri, 03 Oct 2025 13:42:30 +0000
+Message-ID: <448217.r3299044362@nixpkgs.nixlore.dev>
+In-Reply-To: <448217@nixpkgs.nixlore.dev>
+References: <448217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448239#issuecomment-3365712699
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448217#pullrequestreview-3299044362
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running review
+Approved.
+
+Builds and loads for me, testing done in WSL2 with NixOS.
+
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>
