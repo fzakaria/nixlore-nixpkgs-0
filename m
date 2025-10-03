@@ -1,28 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kozm9000" <kozm9000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-mfcj995dw: init at 1.0.5-0
-Date: Fri, 03 Oct 2025 00:24:23 +0000
-Message-ID: <448098.rc2400444459@nixpkgs.nixlore.dev>
-In-Reply-To: <448098.patch.c7a6cbb610ac@nixpkgs.nixlore.dev>
-References: <448098@nixpkgs.nixlore.dev> <448098.patch.c7a6cbb610ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.pranaygp.vscode-css-peek: init at 4.4.3
+Date: Fri, 03 Oct 2025 00:24:30 +0000
+Message-ID: <448099.closed.1759451070@nixpkgs.nixlore.dev>
+In-Reply-To: <448099@nixpkgs.nixlore.dev>
+References: <448099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448098#discussion_r2400444459
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448099
+X-GitHub-Login: kozm9000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cups-brother-mfcj995dw/package.nix b/pkgs/by-name/cu/cups-brother-mfcj995dw/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +    description = "Brother MFC-J995DW printer driver";
-> +    license = with lib.licenses; [
-> +      unfreeRedistributable
-> +      gpl2Only
-> +    ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    platforms = [
-> +      "x86_64-linux"
-
-```suggestion
-```
+Closed without merging.
