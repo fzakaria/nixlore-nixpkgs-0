@@ -1,55 +1,60 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rs-tftpd: 0.4.0 -> 0.5.0
-Date: Fri, 03 Oct 2025 12:32:53 +0000
-Message-ID: <448225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rs-tftpd: 0.4.0 -> 0.5.0
+Date: Fri, 03 Oct 2025 12:32:54 +0000
+Message-ID: <448225.patch.840242c77d86@nixpkgs.nixlore.dev>
+In-Reply-To: <448225@nixpkgs.nixlore.dev>
+References: <448225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448225/commits/840242c77d86d4242e995e8568870c1e3ffd9d0e
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/altugbakan/rs-tftpd/releases/tag/0.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/rs/rs-tftpd/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448225
-base-commit: 7d1239738c55ec74103a7d6a80061a0271f81699
+diff --git a/pkgs/by-name/rs/rs-tftpd/package.nix b/pkgs/by-name/rs/rs-tftpd/package.nix
+index ba0ea94b2a8f..e136008eb6e8 100644
+--- a/pkgs/by-name/rs/rs-tftpd/package.nix
++++ b/pkgs/by-name/rs/rs-tftpd/package.nix
+@@ -5,18 +5,18 @@
+   nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rs-tftpd";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "altugbakan";
+     repo = "rs-tftpd";
+-    rev = version;
+-    hash = "sha256-iUoIBQTMC+oXsuZcnSp1K4uFuETKTcfaW6+fBa5PQw8=";
++    tag = finalAttrs.version;
++    hash = "sha256-YxXUwbzkuxnRrri49DhjvO/LJRWWtFutLbg151GnT5M=";
+   };
+ 
+-  cargoHash = "sha256-ZED5+WnOALLXAW/l/QMFKWco6kJnz4rFv8nfp00HS78=";
++  cargoHash = "sha256-FKwQr4u7lVN12XPyDus7QoIpthYbT84SFkMJvLTqXRU=";
+ 
+   buildFeatures = [ "client" ];
+ 
+@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "TFTP Server Daemon implemented in Rust";
+     homepage = "https://github.com/altugbakan/rs-tftpd";
++    changelog = "https://github.com/altugbakan/rs-tftpd/releases/tag/${finalAttrs.version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [
+       adamcstephens
+@@ -32,4 +33,4 @@ rustPlatform.buildRustPackage rec {
+     ];
+     mainProgram = "tftpd";
+   };
+-}
++})
