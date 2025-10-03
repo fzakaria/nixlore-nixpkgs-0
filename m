@@ -1,19 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: 0.69.3 -> 0.70.2
-Date: Fri, 03 Oct 2025 09:28:02 +0000
-Message-ID: <448035.r3298205037@nixpkgs.nixlore.dev>
-In-Reply-To: <448035@nixpkgs.nixlore.dev>
-References: <448035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Kernel updates for 2025-10-02
+Date: Fri, 03 Oct 2025 09:50:48 +0000
+Message-ID: <448034.c3365062209@nixpkgs.nixlore.dev>
+In-Reply-To: <448034@nixpkgs.nixlore.dev>
+References: <448034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448035#pullrequestreview-3298205037
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448034#issuecomment-3365062209
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Fixing a critical issue with xe driver, preventing my laptop to boot !
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+I think I'm missing some context: are you fixing something? Did this broke something (except for what Vladimir mentioned before)?
