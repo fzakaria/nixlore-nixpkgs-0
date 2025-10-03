@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "H3rmt" <H3rmt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libxml2: 2.14.6 -> 2.15.0
-Date: Fri, 03 Oct 2025 21:23:31 +0000
-Message-ID: <444599.merged.1759526611@nixpkgs.nixlore.dev>
-In-Reply-To: <444599@nixpkgs.nixlore.dev>
-References: <444599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] hyprshell: update version and wrap program
+Date: Fri, 03 Oct 2025 22:38:55 +0000
+Message-ID: <445042.closed.1759531135@nixpkgs.nixlore.dev>
+In-Reply-To: <445042@nixpkgs.nixlore.dev>
+References: <445042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445042
+X-GitHub-Login: H3rmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a705c22860b964473ddb198c1ed683b87e166705.
+Closed without merging.
