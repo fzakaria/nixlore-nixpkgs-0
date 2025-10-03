@@ -1,31 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Waterfox: init 6.6.3
-Date: Fri, 03 Oct 2025 11:11:41 +0000
-Message-ID: <448095.rc2401554798@nixpkgs.nixlore.dev>
-In-Reply-To: <448095.rc2400419615@nixpkgs.nixlore.dev>
-References: <448095@nixpkgs.nixlore.dev> <448095.rc2400419615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: fix darwin build
+Date: Fri, 03 Oct 2025 11:30:40 +0000
+Message-ID: <448081.c3365347581@nixpkgs.nixlore.dev>
+In-Reply-To: <448081@nixpkgs.nixlore.dev>
+References: <448081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448095#discussion_r2401554798
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448081#issuecomment-3365347581
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waterfox/package.nix b/pkgs/by-name/wa/waterfox/package.nix
-> @@ -0,0 +1,210 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Privacy-focused, multi-platform web browser";
-> +    homepage = "https://www.waterfox.net/";
-> +    license = lib.licenses.mpl20;
-> +    platforms = [ "x86_64-linux" ];
-> +    maintainers = with lib.maintainers; [
+## `nixpkgs-review` result
 
-> I'm just curious how much of a burden the automated PRs would actually create for committers if the maintenance work is fully automated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Unfortunately, I do not have merge permissions here, so I am unable to help you with that step.
+Command: `nixpkgs-review pr 448081`
+Commit: `b50862fe8da5c254d84ebaa54e316fd3482e207d`
 
-The primary bottleneck is not the creation of PRs, but ensuring they are merged in a timely manner. Due to the high volume of contributions, it is common for PRs to stall for weeks or months. This rule was implemented specifically to ensure that updates have the necessary oversight to be merged as quickly as possible.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- saga
