@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-09-10 -> 0-unstable-2025-09-30
-Date: Fri, 03 Oct 2025 10:28:45 +0000
-Message-ID: <445105.merged.1759487325@nixpkgs.nixlore.dev>
-In-Reply-To: <445105@nixpkgs.nixlore.dev>
-References: <445105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx-loader: init scx-loader at 1.0.16
+Date: Fri, 03 Oct 2025 10:54:57 +0000
+Message-ID: <445224.c3365251502@nixpkgs.nixlore.dev>
+In-Reply-To: <445224@nixpkgs.nixlore.dev>
+References: <445224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445105
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224#issuecomment-3365251502
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8bb9b8045932fb12e3984d8f8fb2b23092c63e4.
+Sorry for the delay, but given https://github.com/sched-ext/scx/issues/2847
+
+Should we adopt this at all?
