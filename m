@@ -1,19 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openlinkhub: init
-Date: Fri, 03 Oct 2025 04:08:16 +0000
-Message-ID: <447973.rc2400724688@nixpkgs.nixlore.dev>
-In-Reply-To: <447973.rc2400712684@nixpkgs.nixlore.dev>
-References: <447973@nixpkgs.nixlore.dev> <447973.rc2400712684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1c enterprise client: init at (8.3.27.1606)
+Date: Fri, 03 Oct 2025 04:35:39 +0000
+Message-ID: <447739.c3364222965@nixpkgs.nixlore.dev>
+In-Reply-To: <447739@nixpkgs.nixlore.dev>
+References: <447739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973#discussion_r2400724688
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447739#issuecomment-3364222965
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/openlinkhub.nix b/nixos/modules/programs/openlinkhub.nix
-> @@ -0,0 +1,58 @@
-> +{
-
-oh no
+you don't need a follow-up, just submit all in one
