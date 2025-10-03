@@ -1,15 +1,15 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "kozm9000" <kozm9000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Adding Atuin-Desktop to Nix Packages
-Date: Fri, 03 Oct 2025 00:51:27 +0000
-Message-ID: <448104.c3363756225@nixpkgs.nixlore.dev>
-In-Reply-To: <448104@nixpkgs.nixlore.dev>
-References: <448104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.pranaygp.vscode-css-peek: init at 4.4.3
+Date: Fri, 03 Oct 2025 00:54:52 +0000
+Message-ID: <448099.reopened.1759452892@nixpkgs.nixlore.dev>
+In-Reply-To: <448099@nixpkgs.nixlore.dev>
+References: <448099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448104#issuecomment-3363756225
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448099
+X-GitHub-Login: kozm9000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first attempt so please be gentle! I was able to build this locally on NixOS 25.05.
+Reopened.
