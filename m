@@ -1,17 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rimsort: 1.0.30 -> 1.0.47, fix desktop item
-Date: Fri, 03 Oct 2025 12:16:40 +0000
-Message-ID: <447727.r3298680332@nixpkgs.nixlore.dev>
-In-Reply-To: <447727@nixpkgs.nixlore.dev>
-References: <447727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-ebpf-exporter: 2.4.2 -> 2.5.1
+Date: Fri, 03 Oct 2025 12:19:34 +0000
+Message-ID: <447992.r3298688509@nixpkgs.nixlore.dev>
+In-Reply-To: <447992@nixpkgs.nixlore.dev>
+References: <447992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447727#pullrequestreview-3298680332
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447992#pullrequestreview-3298688509
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
