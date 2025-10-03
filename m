@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.docker.docker: init at 0.17.0
-Date: Fri, 03 Oct 2025 14:56:23 +0000
-Message-ID: <447852.merged.1759503383@nixpkgs.nixlore.dev>
-In-Reply-To: <447852@nixpkgs.nixlore.dev>
-References: <447852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: switch to fetchpatch
+Date: Fri, 03 Oct 2025 15:13:09 +0000
+Message-ID: <448052.c3366127131@nixpkgs.nixlore.dev>
+In-Reply-To: <448052@nixpkgs.nixlore.dev>
+References: <448052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447852
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448052#issuecomment-3366127131
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d40c7d426c102023aae52888215699bc024cfd3.
+> Is this difference documented somewhere?
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches
