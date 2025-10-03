@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.spook: 3.1.0 -> 4.0.1
-Date: Fri, 03 Oct 2025 23:31:48 +0000
-Message-ID: <447982.merged.1759534308@nixpkgs.nixlore.dev>
-In-Reply-To: <447982@nixpkgs.nixlore.dev>
-References: <447982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.bpg_proxmox: init at 0.84.1
+Date: Fri, 03 Oct 2025 23:36:44 +0000
+Message-ID: <447750.c3367551695@nixpkgs.nixlore.dev>
+In-Reply-To: <447750@nixpkgs.nixlore.dev>
+References: <447750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447750#issuecomment-3367551695
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as eac637e0510a5f595c2cd2991ad0dd0821520051.
+I didn't initially notice but using `/` seems to mean that it isn't picked up by CI, the rebuild count is 0.
