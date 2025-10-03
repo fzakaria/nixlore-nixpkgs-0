@@ -1,17 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Lokito23" <Lokito23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvBootstrapTools: fix build by fetching pie fix commit
-Date: Fri, 03 Oct 2025 12:35:46 +0000
-Message-ID: <448220.c3365519313@nixpkgs.nixlore.dev>
-In-Reply-To: <448220@nixpkgs.nixlore.dev>
-References: <448220@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: crashes upon trying to access a samba shared folder
+Date: Fri, 03 Oct 2025 12:36:33 +0000
+Message-ID: <448208.c3365521705@nixpkgs.nixlore.dev>
+In-Reply-To: <448208@nixpkgs.nixlore.dev>
+References: <448208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448220#issuecomment-3365519313
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448208#issuecomment-3365521705
+X-GitHub-Login: Lokito23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably fixed by [gcc-mirror/gcc@3f1f99e](https://github.com/gcc-mirror/gcc/commit/3f1f99ef82a65d66e3aaa429bf4fb746b93da0db)
-
-I guess next cycle we can revert this and bring this patch in or update to a newer version that has this? I have no idea how these stuff usually work...
+When I can, I'll report it on Upstream, but for now, I'm guessing that keeping this issue open is the best course of action.
