@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netbird: automated login using Setup Keys file
-Date: Fri, 03 Oct 2025 11:29:39 +0000
-Message-ID: <444291.rc2401588351@nixpkgs.nixlore.dev>
-In-Reply-To: <444291.patch.8dbd7f2d3857@nixpkgs.nixlore.dev>
-References: <444291@nixpkgs.nixlore.dev> <444291.patch.8dbd7f2d3857@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 11:47:45 +0000
+Message-ID: <444291.rc2401624179@nixpkgs.nixlore.dev>
+In-Reply-To: <444291.rc2401588351@nixpkgs.nixlore.dev>
+References: <444291@nixpkgs.nixlore.dev> <444291.rc2401588351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444291#discussion_r2401588351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444291#discussion_r2401624179
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              main "$@"
 
-We don't do anything with the args, also wrapping this in a function for me just makes things more complicated. 😅
+this is something I do by default with all of the bash longer than ~10 lines:
+- to have a clear entrypoint (where things start actually happening)
+- allow using locals in the entrypoint
+- allow for some form of code organization
+
+I can drop it if you want to
