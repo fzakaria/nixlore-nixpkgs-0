@@ -1,15 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libxml2: 2.14.6 -> 2.15.0
-Date: Fri, 03 Oct 2025 08:55:59 +0000
-Message-ID: <444599.c3364852762@nixpkgs.nixlore.dev>
-In-Reply-To: <444599@nixpkgs.nixlore.dev>
-References: <444599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2025-09-21
+Date: Fri, 03 Oct 2025 09:31:52 +0000
+Message-ID: <444862.c3364962204@nixpkgs.nixlore.dev>
+In-Reply-To: <444862@nixpkgs.nixlore.dev>
+References: <444862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599#issuecomment-3364852762
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862#issuecomment-3364962204
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, i have dug through libxml2 and librsvg, and conclude: the `too_many_elements` fail is just a case of a different error being thrown, this is *not* a security-critical regression.
+- [x] `qt5.qtdeclarative` broke on x86_64-darwin
+  https://hydra.nixos.org/build/308119015/nixlog/3/tail
+  probably triggered by clang: 19 -> 21
+  This would block the `nixpkgs-unstable` channel via `qt5.qtmultimedia`.
+  maintainers: @qknight @ttuegel @periklis @bkchr
+  
+- [x] `python3Packages.cherrypy` broke on x86_64-darwin
+  https://hydra.nixos.org/build/308085146/nixlog/2/tail
+  This would block the `nixpkgs-unstable` channel via inkscape (though this blocker membership might be disputable/changed).
+  No maintainers.  /cc inkscape maintainers: @jtojnar @x123 @Luflosi
+  EDIT: after several attempts we did get a success, so I'm ticking it, but...
