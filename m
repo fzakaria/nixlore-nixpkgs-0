@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose: 3.25.0 -> 3.26.0
-Date: Fri, 03 Oct 2025 22:08:28 +0000
-Message-ID: <448253.r3301133958@nixpkgs.nixlore.dev>
-In-Reply-To: <448253@nixpkgs.nixlore.dev>
-References: <448253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: 1.4.1-55-g03726250a -> 1.4.1-58-gbae968a2f
+Date: Fri, 03 Oct 2025 22:09:11 +0000
+Message-ID: <448264.r3301136753@nixpkgs.nixlore.dev>
+In-Reply-To: <448264@nixpkgs.nixlore.dev>
+References: <448264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448253#pullrequestreview-3301133958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448264#pullrequestreview-3301136753
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
