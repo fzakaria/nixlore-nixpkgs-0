@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] albert: 0.27.8 -> 0.28.0
-Date: Fri, 03 Oct 2025 06:25:34 +0000
-Message-ID: <446228.c3364423902@nixpkgs.nixlore.dev>
-In-Reply-To: <446228@nixpkgs.nixlore.dev>
-References: <446228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: 1.0.10 -> 1.1.0
+Date: Fri, 03 Oct 2025 08:55:50 +0000
+Message-ID: <446470.c3364852367@nixpkgs.nixlore.dev>
+In-Reply-To: <446470@nixpkgs.nixlore.dev>
+References: <446470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446228#issuecomment-3364423902
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446470#issuecomment-3364852367
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2572
+upstream has released [1.1.0](https://github.com/ndonfris/fish-lsp/releases/tag/v1.1.0)
