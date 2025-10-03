@@ -1,56 +1,94 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cma: 4.3.0 -> 4.4.0, python3Packages.pymoo: fix build
-Date: Fri, 03 Oct 2025 19:23:52 +0000
-Message-ID: <448307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cma: 4.3.0 -> 4.4.0
+Date: Fri, 03 Oct 2025 19:23:53 +0000
+Message-ID: <448307.patch.9e326e076dc1@nixpkgs.nixlore.dev>
+In-Reply-To: <448307@nixpkgs.nixlore.dev>
+References: <448307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448307/commits/9e326e076dc1c4f79c6d113f9e78ba8d945645da
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/CMA-ES/pycma/compare/r4.3.0...r4.4.0
+
 Changelog: https://github.com/CMA-ES/pycma/releases/tag/r4.4.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/cma/default.nix            | 38 +++++++++++++------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448307
-base-commit: 70f03deffe82db0fb326b80533a34ece99632eb4
+diff --git a/pkgs/development/python-modules/cma/default.nix b/pkgs/development/python-modules/cma/default.nix
+index 82b689d06ddd..829d15efad6b 100644
+--- a/pkgs/development/python-modules/cma/default.nix
++++ b/pkgs/development/python-modules/cma/default.nix
+@@ -2,19 +2,22 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   numpy,
++
++  # tests
+   python,
+-  pythonOlder,
+-  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cma";
+-  version = "4.3.0";
++  version = "4.4.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "CMA-ES";
+     repo = "pycma";
+@@ -22,22 +25,33 @@ buildPythonPackage rec {
+     hash = "sha256-2uCn5CZma9RLK8zaaPhiQCqnK+2dWgLNr5+Ck2cV6vI=";
+   };
+ 
++  # setuptools.errors.PackageDiscoveryError:
++  # Multiple top-level packages discovered in a flat-layout: ['cma', 'notebooks'].
++  postPatch = ''
++    rm -rf notebooks
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [ numpy ];
+ 
++  pythonImportsCheck = [ "cma" ];
++
++  # At least one doctest fails, thus only limited amount of files is tested
+   checkPhase = ''
+-    # At least one doctest fails, thus only limited amount of files is tested
+-    ${python.executable} -m cma.test interfaces.py purecma.py logger.py optimization_tools.py transformations.py
++    ${python.executable} -m cma.test \
++      interfaces.py \
++      purecma.py \
++      logger.py \
++      optimization_tools.py \
++      transformations.py
+   '';
+ 
+-  pythonImportsCheck = [ "cma" ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Library for Covariance Matrix Adaptation Evolution Strategy for non-linear numerical optimization";
+     homepage = "https://github.com/CMA-ES/pycma";
+-    changelog = "https://github.com/CMA-ES/pycma/releases/tag/r${src.tag}";
+-    license = licenses.bsd3;
++    changelog = "https://github.com/CMA-ES/pycma/releases/tag/${src.tag}";
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+ }
