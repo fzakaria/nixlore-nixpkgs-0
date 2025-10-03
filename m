@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-temp: 0.3.3 -> 0.3.4
-Date: Fri, 03 Oct 2025 15:35:25 +0000
-Message-ID: <448260.c3366210072@nixpkgs.nixlore.dev>
-In-Reply-To: <448260@nixpkgs.nixlore.dev>
-References: <448260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Fri, 03 Oct 2025 15:36:02 +0000
+Message-ID: <448189.c3366211833@nixpkgs.nixlore.dev>
+In-Reply-To: <448189@nixpkgs.nixlore.dev>
+References: <448189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448260#issuecomment-3366210072
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3366211833
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I know it is out of scope to mention it here, but I have been curious if `pyproject-nix` [definitions](https://pyproject-nix.github.io/pyproject.nix/use-cases/pyproject.html) would be able to solve the issues related to override if we integrate it into nixpkgs. Every python project that makes it into nixpkgs should be defined this way IMO.
