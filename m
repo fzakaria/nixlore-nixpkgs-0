@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.misoc: 0-unstable-2024-05-14 -> 0.12
-Date: Fri, 03 Oct 2025 13:21:36 +0000
-Message-ID: <446634.merged.1759497696@nixpkgs.nixlore.dev>
-In-Reply-To: <446634@nixpkgs.nixlore.dev>
-References: <446634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord: refactor; add client mod tests
+Date: Fri, 03 Oct 2025 13:34:02 +0000
+Message-ID: <446990.r3299001230@nixpkgs.nixlore.dev>
+In-Reply-To: <446990@nixpkgs.nixlore.dev>
+References: <446990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446634
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990#pullrequestreview-3299001230
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f8059c923200a93c06d0cafab491e71ca41c272.
+Approved.
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
