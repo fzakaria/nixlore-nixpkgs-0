@@ -1,28 +1,25 @@
 From: "cyclopentane" <cyclopentane@aidoskyneen.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] hackrf: backport cmake < 3.5 fix
-Date: Fri, 03 Oct 2025 07:59:15 +0000
-Message-ID: <448168.patch.8ac6ff699ffe@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] soapyhackrf: backport cmake < 3.5 fix
+Date: Fri, 03 Oct 2025 07:59:16 +0000
+Message-ID: <448168.patch.7746d906b45d@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/8ac6ff699ffe16a118ad915e0383a8d7157449ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/7746d906b45d7a4a6421b086bf320ebc08b7b1b4
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports the hackrf commit that raises the minimum cmake version to
-3.10, so the newest version of cmake doesn't complain about having
-removed cmake < 3.5 compatibility anymore.
 ---
- pkgs/by-name/ha/hackrf/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/so/soapyhackrf/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ha/hackrf/package.nix b/pkgs/by-name/ha/hackrf/package.nix
-index 1bdd32f0afda..4661be18215e 100644
---- a/pkgs/by-name/ha/hackrf/package.nix
-+++ b/pkgs/by-name/ha/hackrf/package.nix
+diff --git a/pkgs/by-name/so/soapyhackrf/package.nix b/pkgs/by-name/so/soapyhackrf/package.nix
+index 7bcc40719a37..1164fd0a9f02 100644
+--- a/pkgs/by-name/so/soapyhackrf/package.nix
++++ b/pkgs/by-name/so/soapyhackrf/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
@@ -30,19 +27,18 @@ index 1bdd32f0afda..4661be18215e 100644
 +  fetchpatch,
    cmake,
    pkg-config,
-   libusb1,
-@@ -29,6 +30,14 @@ stdenv.mkDerivation rec {
-     fftwSinglePrec
+   hackrf,
+@@ -32,6 +33,13 @@ stdenv.mkDerivation {
+     soapysdr
    ];
  
 +  patches = [
-+    # CMake < 3.5 fix. Remove upon next version bump.
 +    (fetchpatch {
-+      url = "https://github.com/greatscottgadgets/hackrf/commit/5c394520403c40b656a7400681e4ae167943e43f.patch";
-+      hash = "sha256-FRzb+Bt5fQm94d1EDbMv8oUFwD93VZQHFpQpMDe/BAA=";
++      url = "https://github.com/pothosware/SoapyHackRF/commit/143ff5e7e0f786e341df8846c04e8273c5183c26.patch";
++      hash = "sha256-8tMN6uEWUt1sUC45kBM6WHXDd/oTFyo6u+NpVPg+z5Q=";
 +    })
 +  ];
 +
-   cmakeFlags = [
-     "-DUDEV_RULES_GROUP=plugdev"
-     "-DUDEV_RULES_PATH=lib/udev/rules.d"
+   cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
+ 
+   meta = with lib; {
