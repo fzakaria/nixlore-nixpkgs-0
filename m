@@ -1,15 +1,49 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.php-codesniffer: 3.13.2 -> 4.0.0
-Date: Tue, 30 Sep 2025 14:48:12 +0000
-Message-ID: <440844.merged.1759243692@nixpkgs.nixlore.dev>
-In-Reply-To: <440844@nixpkgs.nixlore.dev>
-References: <440844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: build from source at 17.5.1
+Date: Fri, 03 Oct 2025 11:20:07 +0000
+Message-ID: <441012.c3365314741@nixpkgs.nixlore.dev>
+In-Reply-To: <441012@nixpkgs.nixlore.dev>
+References: <441012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440844
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441012#issuecomment-3365314741
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 495dc9a8982cd34b10d785eaeb3e0ed5d8f7e415.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441012`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18220705781
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.eamodio.gitlens
