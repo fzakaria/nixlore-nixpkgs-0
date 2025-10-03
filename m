@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php83: 8.3.25 -> 8.3.26
-Date: Fri, 03 Oct 2025 17:50:02 +0000
-Message-ID: <448291.patch.11ca5ce7c0da@nixpkgs.nixlore.dev>
-In-Reply-To: <448291@nixpkgs.nixlore.dev>
-References: <448291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container: 0.4.1 -> 0.5.0
+Date: Fri, 03 Oct 2025 17:50:12 +0000
+Message-ID: <448290.r3300188643@nixpkgs.nixlore.dev>
+In-Reply-To: <448290@nixpkgs.nixlore.dev>
+References: <448290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448291/commits/11ca5ce7c0da30ef2106795a5b12c6ee8e73897a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448290#pullrequestreview-3300188643
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index da589dc17fb8..2dcebdc9e65b 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -4,8 +4,8 @@ let
-   base = callPackage ./generic.nix (
-     _args
-     // {
--      version = "8.3.25";
--      hash = "sha256-BuVHkeERkvCJ5NIMcW8lvdzr3elRtXC1Ve37WYiotxo=";
-+      version = "8.3.26";
-+      hash = "sha256-chtj1TSfEx9Ql1N7O+a6aAHi2Ob6uh8fLqlbT9YudSU=";
-     }
-   );
- in
+Reviewed-by: ojsef39 <ojsef39@users.noreply.github.com>
