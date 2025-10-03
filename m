@@ -1,19 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 140.0.7339.207 -> 141.0.7390.54
-Date: Fri, 03 Oct 2025 13:07:40 +0000
-Message-ID: <448206.r3298891501@nixpkgs.nixlore.dev>
-In-Reply-To: <448206@nixpkgs.nixlore.dev>
-References: <448206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vita3k: init at 3821
+Date: Fri, 03 Oct 2025 13:08:15 +0000
+Message-ID: <448144.r3298893750@nixpkgs.nixlore.dev>
+In-Reply-To: <448144@nixpkgs.nixlore.dev>
+References: <448144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448206#pullrequestreview-3298891501
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448144#pullrequestreview-3298893750
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+builds and and seems to work
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
