@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lokito23" <Lokito23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xdxf2html: 0.1.0 -> 0.2.0
-Date: Fri, 03 Oct 2025 16:06:17 +0000
-Message-ID: <448274.patch.2dad15a3e075@nixpkgs.nixlore.dev>
-In-Reply-To: <448274@nixpkgs.nixlore.dev>
-References: <448274@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: crashes upon trying to access a samba shared folder
+Date: Fri, 03 Oct 2025 16:09:12 +0000
+Message-ID: <448208.c3366308899@nixpkgs.nixlore.dev>
+In-Reply-To: <448208@nixpkgs.nixlore.dev>
+References: <448208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448274/commits/2dad15a3e0750f56aae6664e9b181a45fe3d7e18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448208#issuecomment-3366308899
+X-GitHub-Login: Lokito23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xdxf2html/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xdxf2html/default.nix b/pkgs/development/python-modules/xdxf2html/default.nix
-index 4c31e36ff128..f61edcbc6966 100644
---- a/pkgs/development/python-modules/xdxf2html/default.nix
-+++ b/pkgs/development/python-modules/xdxf2html/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "xdxf2html";
--  version = "0.1.0";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-u2UaEALzD583+hbgwTItQOdGQ6GIhdVy79C2gfJwzlI=";
-+    hash = "sha256-ux622mch+sc6LzaYxbt35JGRL5mrnn/Tk7nrO5Z03xU=";
-   };
- 
-   build-system = [ setuptools ];
+Opened the Upstream bug report, can be found within <https://bugs.kde.org/show_bug.cgi?id=510201>, I'll edit the description to link it there too.
