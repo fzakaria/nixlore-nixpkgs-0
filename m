@@ -1,15 +1,46 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-modprobe: 580.82.09 -> 580.95.05
-Date: Fri, 03 Oct 2025 21:32:44 +0000
-Message-ID: <448117.merged.1759527164@nixpkgs.nixlore.dev>
-In-Reply-To: <448117@nixpkgs.nixlore.dev>
-References: <448117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beets: update test exclusions
+Date: Fri, 03 Oct 2025 21:34:21 +0000
+Message-ID: <448344.c3367275575@nixpkgs.nixlore.dev>
+In-Reply-To: <448344@nixpkgs.nixlore.dev>
+References: <448344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448117
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448344#issuecomment-3367275575
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b447d2a2caa5e185e4b73f0c685961d73b1c069b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448344`
+Commit: `478eee30aff6d02872ede4e331a07a6375d1ae41`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable, python313Packages.beets)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist, python313Packages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc, python313Packages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man, python313Packages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.audible
+- beetsPackages.audible.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- python312Packages.beetcamp
+- python312Packages.beetcamp.dist
+- python312Packages.beets
+- python312Packages.beets.dist
+- python312Packages.beets.doc
+- python312Packages.beets.man
+- python313Packages.beetcamp
+- python313Packages.beetcamp.dist
