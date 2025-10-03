@@ -1,40 +1,34 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.elevenlabs: 2.16.0 -> 2.17.0
-Date: Fri, 03 Oct 2025 07:58:46 +0000
-Message-ID: <448168.patch.9ab4690b5b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] scx.full: 1.0.16 -> 1.0.17
+Date: Fri, 03 Oct 2025 07:58:47 +0000
+Message-ID: <448168.patch.f4a3704c036e@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/9ab4690b5b4cb640bd4b0c71a99627796d3b49de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/f4a3704c036e848f146f485a0cc5ef79893ae87b
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/scx/version.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index 5c5f1e8473a9..a7290769ad12 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "2.16.0";
-+  version = "2.17.0";
-   tag = "v${version}";
- in
- buildPythonPackage {
-@@ -25,7 +25,7 @@ buildPythonPackage {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     inherit tag;
--    hash = "sha256-YKmOLJsaU7a1Kf6JzCETqtQTRyarltxMQtrobQpkCn4=";
-+    hash = "sha256-nIIUMz43o3C7nMMpBnPAPFLTcK3WJyW0v4Vb29yRa88=";
-   };
- 
-   build-system = [ poetry-core ];
+diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
+index 67d5cb1bed11..f655beec2bb9 100644
+--- a/pkgs/os-specific/linux/scx/version.json
++++ b/pkgs/os-specific/linux/scx/version.json
+@@ -1,8 +1,8 @@
+ {
+   "scx": {
+-    "version": "1.0.16",
+-    "hash": "sha256-fL8SlwIJOEme3bUTk1huv61jg/2QUWtUFaplM3DmCWI=",
+-    "cargoHash": "sha256-CrQclEsb/Bkoe3SI069vKWiIUepk8f1Tts1MKpgphsM="
++    "version": "1.0.17",
++    "hash": "sha256-UhFHT8cSrdjhSqjj4qFzn5UvfPOLPwrBh1ytL2gFhzU=",
++    "cargoHash": "sha256-yQM2zx1IzGjegwLK4epsluWl8m5RSP3jB00Lpd8+TLE="
+   },
+   "bpftool": {
+     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",
