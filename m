@@ -1,43 +1,28 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beets: fix disabled test list on Linux
-Date: Fri, 03 Oct 2025 21:24:03 +0000
-Message-ID: <448344.patch.478eee30aff6@nixpkgs.nixlore.dev>
-In-Reply-To: <448344@nixpkgs.nixlore.dev>
-References: <448344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] stdenv: pURL perl implementation
+Date: Fri, 03 Oct 2025 21:24:07 +0000
+Message-ID: <448343.c3367252385@nixpkgs.nixlore.dev>
+In-Reply-To: <448343@nixpkgs.nixlore.dev>
+References: <448343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448344/commits/478eee30aff6d02872ede4e331a07a6375d1ae41
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448343#issuecomment-3367252385
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/common.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+@stigtsp:
 
-diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-index e5f60e321390..2fee2461ab53 100644
---- a/pkgs/tools/audio/beets/common.nix
-+++ b/pkgs/tools/audio/beets/common.nix
-@@ -173,6 +173,20 @@ python3Packages.buildPythonApplication {
-       #   raise Empty
-       #   _queue.Empty
-       "test/plugins/test_bpd.py"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      # fail on Hydra with `RuntimeError: image cannot be obtained without artresizer backend`
-+      "test/plugins/test_art.py::AlbumArtOperationConfigurationTest::test_enforce_ratio"
-+      "test/plugins/test_art.py::AlbumArtOperationConfigurationTest::test_enforce_ratio_with_percent_margin"
-+      "test/plugins/test_art.py::AlbumArtOperationConfigurationTest::test_enforce_ratio_with_px_margin"
-+      "test/plugins/test_art.py::AlbumArtOperationConfigurationTest::test_minwidth"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_deinterlaced"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_deinterlaced_and_resized"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_file_not_resized"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_file_resized"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_file_resized_and_scaled"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_file_resized_but_not_scaled"
-+      "test/plugins/test_art.py::AlbumArtPerformOperationTest::test_resize"
-     ];
-   disabledTests = disabledTests ++ [
-     # https://github.com/beetbox/beets/issues/5880
+> An issue with the CPAN pURLs is the inclusion of the (required) author id. Since authors can vary across versions for authorized distributions, this could cause problems with version ranges and mapping to the single `affected.packageURL` field coming to CVE.
+> 
+> According to [cpan-definition.md](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/cpan-definition.md), the implementation in this PR is correct however.
+> 
+> On CPAN multiple maintainers can have permissions to publish authorized releases for a distribution, for example:
+> 
+> * TIMB published [DBI 1.643](https://metacpan.org/release/TIMB/DBI-1.643)
+> * HMBRAND published [DBI 1.644](https://metacpan.org/release/HMBRAND/DBI-1.644)
+> 
+> Since the [pURL support](https://github.com/CVEProject/cve-schema/pull/407) in the new CVE format seems to only support a single `packageURL` in the `affected` section, a correct pURL like `pkg:cpan/HMBRAND/DBI` would give a false negative for a hypothetical vulnerability that effects versions 1.643 through 1.644.
+> 
+> I think we should wait adding pURLs to `perl-packages.nix` until this concern has been addressed or resolved in the pURL specification. @pombredanne @sjn
