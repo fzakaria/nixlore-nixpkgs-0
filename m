@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdscript-formatter: init at 0.14.0
-Date: Fri, 03 Oct 2025 06:25:35 +0000
-Message-ID: <445935.c3364423960@nixpkgs.nixlore.dev>
-In-Reply-To: <445935@nixpkgs.nixlore.dev>
-References: <445935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncps: add support to the --netrc-file flag
+Date: Fri, 03 Oct 2025 07:53:13 +0000
+Message-ID: <445875.rc2401108819@nixpkgs.nixlore.dev>
+In-Reply-To: <445875.rc2400649083@nixpkgs.nixlore.dev>
+References: <445875@nixpkgs.nixlore.dev> <445875.rc2400649083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935#issuecomment-3364423960
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445875#discussion_r2401108819
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+> @@ -50,6 +50,7 @@ let
+>      ++ (lib.optional (cfg.cache.secretKeyPath != null) "--cache-secret-key-path='%d/secretKey'")
+>      ++ (lib.forEach cfg.upstream.caches (url: "--upstream-cache='${url}'"))
+>      ++ (lib.forEach cfg.upstream.publicKeys (pk: "--upstream-public-key='${pk}'"))
+> +    ++ (lib.optional (cfg.netrcFile != null) "--netrc-file ${cfg.netrcFile}")
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2572
+Done! At this point perhaps we should pass the entire `serveFlags` into `lib.escapeShellArgs`?
