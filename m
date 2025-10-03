@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yoshimi: 2.3.4.1 -> 2.3.5.1
-Date: Fri, 03 Oct 2025 03:13:08 +0000
-Message-ID: <448131.patch.69535dae76b7@nixpkgs.nixlore.dev>
-In-Reply-To: <448131@nixpkgs.nixlore.dev>
-References: <448131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaperglot-cli: 1.1.2 -> 1.2.0
+Date: Fri, 03 Oct 2025 03:14:30 +0000
+Message-ID: <448129.r3297233969@nixpkgs.nixlore.dev>
+In-Reply-To: <448129@nixpkgs.nixlore.dev>
+References: <448129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448131/commits/69535dae76b71c5821f844d63b03a038285b6e7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448129#pullrequestreview-3297233969
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/yoshimi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/yo/yoshimi/package.nix b/pkgs/by-name/yo/yoshimi/package.nix
-index f7cf1f740c8a..f27f33c179a6 100644
---- a/pkgs/by-name/yo/yoshimi/package.nix
-+++ b/pkgs/by-name/yo/yoshimi/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yoshimi";
--  version = "2.3.4.1";
-+  version = "2.3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "Yoshimi";
-     repo = "yoshimi";
-     rev = version;
--    hash = "sha256-d0NA4/uCC1jhksM7KOi+SXqeLiq9XZimXV0KUyRhWGs=";
-+    hash = "sha256-A6laO4JhYFjuqBYmaQzZduHbDwdC+8zAVPqifbpJ8JQ=";
-   };
- 
-   sourceRoot = "${src.name}/src";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448129`
+Commit: `cf8b185b23c2dafb2681759aa9a4ac2708e98b21`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
