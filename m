@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Overloader6" <Overloader6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 17.0.1 -> 17.0.2
-Date: Fri, 03 Oct 2025 06:37:22 +0000
-Message-ID: <447730.merged.1759473442@nixpkgs.nixlore.dev>
-In-Reply-To: <447730@nixpkgs.nixlore.dev>
-References: <447730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow-state: init at 1.0.3
+Date: Fri, 03 Oct 2025 06:45:45 +0000
+Message-ID: <448005.rc2400961773@nixpkgs.nixlore.dev>
+In-Reply-To: <448005.rc2400437893@nixpkgs.nixlore.dev>
+References: <448005@nixpkgs.nixlore.dev> <448005.rc2400437893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447730
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448005#discussion_r2400961773
+X-GitHub-Login: Overloader6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf0c37a7b6da987d1bee2c4e7fa70fd63691a38d.
+> diff --git a/pkgs/by-name/fl/flow-state/package.nix b/pkgs/by-name/fl/flow-state/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "flow_state";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-7j8W370lr/QaLL+T7N/2SlcrPe+dTW5zlNPL7+U/Vog=";
+> +  };
+> +
+> +  cargoHash = "sha256-IY4Kd43zLIGRjQbkeZddl6ayRv997HuSKV1DKI8Z6BY=";
+> +
+> +  meta = with lib; {
+
+Is there a reason not to use `with`?
