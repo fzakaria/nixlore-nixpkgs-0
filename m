@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meross-iot: 0.4.9.2 -> 0.4.10.3
-Date: Fri, 03 Oct 2025 07:41:02 +0000
-Message-ID: <448167.patch.4dd10a287020@nixpkgs.nixlore.dev>
-In-Reply-To: <448167@nixpkgs.nixlore.dev>
-References: <448167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510021 -> 0.1.202510031
+Date: Fri, 03 Oct 2025 07:52:02 +0000
+Message-ID: <448159.c3364657551@nixpkgs.nixlore.dev>
+In-Reply-To: <448159@nixpkgs.nixlore.dev>
+References: <448159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448167/commits/4dd10a287020383835460f1ea49b18f920e5a899
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448159#issuecomment-3364657551
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meross-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
-index 823a87c580c8..73f0b3220105 100644
---- a/pkgs/development/python-modules/meross-iot/default.nix
-+++ b/pkgs/development/python-modules/meross-iot/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "meross-iot";
--  version = "0.4.9.2";
-+  version = "0.4.10.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "albertogeniola";
-     repo = "MerossIot";
-     tag = version;
--    hash = "sha256-l0mw/V965JqX/pgcs9ek9dMLzUCGnam0E5Cu8W/HfEU=";
-+    hash = "sha256-VxwOigIyLTeP1P9uyiavsu14zTjuLCZuka+2cLqJDUw=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448159`
+Commit: `48d2e8b7f2db6a2ebff04645f07fbe83790c19cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
