@@ -1,27 +1,27 @@
-From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Fri, 03 Oct 2025 09:59:18 +0000
-Message-ID: <431371.c3365103880@nixpkgs.nixlore.dev>
-In-Reply-To: <431371@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 10:48:06 +0000
+Message-ID: <431371.rc2401510937@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#issuecomment-3365103880
-X-GitHub-Login: Nyxvectar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2401510937
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +  ];
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "dingtalk";
+> +  version = "7.6.45.5062501";
+> +  src =
+> +    let
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431371`
-Commit: `3e68b7ee24789dfc2d7b37f276fd466f1110d04f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dingtalk
+This empty line should be removed.
