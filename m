@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msticpy: 2.17.0 -> 2.17.1
-Date: Fri, 03 Oct 2025 22:01:18 +0000
-Message-ID: <448203.r3301121364@nixpkgs.nixlore.dev>
-In-Reply-To: <448203@nixpkgs.nixlore.dev>
-References: <448203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tagoio-sdk: 5.0.3 -> 5.0.4
+Date: Fri, 03 Oct 2025 22:01:27 +0000
+Message-ID: <448184.merged.1759528887@nixpkgs.nixlore.dev>
+In-Reply-To: <448184@nixpkgs.nixlore.dev>
+References: <448184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448203#pullrequestreview-3301121364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448184
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 226cdaccc5a0c450fa33139414770f9583148407.
