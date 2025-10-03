@@ -1,27 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Fri, 03 Oct 2025 10:51:19 +0000
-Message-ID: <431371.rc2401516624@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 10:51:44 +0000
+Message-ID: <431371.r3298429328@nixpkgs.nixlore.dev>
+In-Reply-To: <431371@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2401516624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#pullrequestreview-3298429328
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +    rm -f $out/libexec/dingtalk/{libGLES*,libgtk-x11-2.0.so.*,libharfbuzz*,libicu*,libidn2*,libjpeg*,libm.so.*,libnghttp2*}
-> +    rm -f $out/libexec/dingtalk/{libpango-1.0.*,libpangocairo-1.0.*,libpangoft2-1.0.*,libpcre2*,libpng*,libpsl*,libQt5*,libssh2*}
-> +    rm -f $out/libexec/dingtalk/{libstdc++.so.6,libstdc++*,libunistring*,libvk*,libvulkan*,libxcb*,libz*}
-> +    rm -rf $out/libexec/dingtalk/{engines-1_1,imageformats,platform*,swiftshader,xcbglintegrations}
-> +    rm -rf $out/libexec/dingtalk/Resources/{i18n/tool/*.exe,qss/mac}
-> +
-> +    # Explicitly preserve the gtkglext library that the application needs
-> +    # This is the bundled version that works with the application
-
-I don't see why this is explicit.
+Changes requested.
