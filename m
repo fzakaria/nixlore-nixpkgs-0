@@ -1,134 +1,74 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-cli: uh oh
-Date: Fri, 03 Oct 2025 19:10:07 +0000
-Message-ID: <448301.patch.b5d9e0d0f36d@nixpkgs.nixlore.dev>
-In-Reply-To: <448301@nixpkgs.nixlore.dev>
-References: <448301@nixpkgs.nixlore.dev>
+Subject: bcache-tools: bcache enabled by default
+Date: Fri, 03 Oct 2025 19:11:58 +0000
+Message-ID: <448302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448301/commits/b5d9e0d0f36deb4fd483990af94926639774f3ba
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448302
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sentry-cli/package.nix | 105 ++++++++++++++++---------
- 1 file changed, 68 insertions(+), 37 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/se/sentry-cli/package.nix b/pkgs/by-name/se/sentry-cli/package.nix
-index 236c3873795d..8067e84f598a 100644
---- a/pkgs/by-name/se/sentry-cli/package.nix
-+++ b/pkgs/by-name/se/sentry-cli/package.nix
-@@ -6,43 +6,74 @@
-   openssl,
-   pkg-config,
-   stdenv,
-+  swift,
-+  swiftpm,
-+  writeShellScriptBin,
-+  darwin,
- }:
--rustPlatform.buildRustPackage rec {
--  pname = "sentry-cli";
--  version = "2.55.0";
--
--  src = fetchFromGitHub {
--    owner = "getsentry";
--    repo = "sentry-cli";
--    rev = version;
--    hash = "sha256-QOYk/WT/4rOjNMU4h22+Lbl9X6Ezw1oBE5yVZZwLNo4=";
--  };
--  doCheck = false;
--
--  # Needed to get openssl-sys to use pkgconfig.
--  OPENSSL_NO_VENDOR = 1;
--
--  buildInputs = [ openssl ];
--  nativeBuildInputs = [
--    installShellFiles
--    pkg-config
--  ];
--
--  cargoHash = "sha256-8OIBIMlR0XAhJrYNd0gtBhApuZF6r2+7iHrATQdMfr0=";
--
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd sentry-cli \
--        --bash <($out/bin/sentry-cli completions bash) \
--        --fish <($out/bin/sentry-cli completions fish) \
--        --zsh <($out/bin/sentry-cli completions zsh)
-+let
-+  # TODO: This should probably be in the `darwin` package set.
-+  xcode-select = writeShellScriptBin "xcode-select" ''
-+    echo ${darwin.xcode}/Contents/Developer
-   '';
-+in
-+rustPlatform.buildRustPackage (
-+   rec {
-+    pname = "sentry-cli";
-+    version = "2.55.0";
- 
--  meta = {
--    homepage = "https://docs.sentry.io/cli/";
--    license = lib.licenses.bsd3;
--    description = "Command line utility to work with Sentry";
--    mainProgram = "sentry-cli";
--    changelog = "https://github.com/getsentry/sentry-cli/raw/${version}/CHANGELOG.md";
--    maintainers = with lib.maintainers; [ rizary ];
--  };
--}
-+    src = fetchFromGitHub {
-+      owner = "getsentry";
-+      repo = "sentry-cli";
-+      rev = version;
-+      hash = "sha256-QOYk/WT/4rOjNMU4h22+Lbl9X6Ezw1oBE5yVZZwLNo4=";
-+    };
-+    doCheck = false;
-+
-+    # `build.rs` wants to run a Swift build 😩
-+    postPatch = lib.optionalString stdenv.isDarwin ''
-+      substituteInPlace \
-+        apple-catalog-parsing/native/swift/AssetCatalogParser/Package.swift \
-+        --replace-fail "// swift-tools-version: 5.10" \
-+                       "// swift-tools-version: 5.8"
-+
-+    '';
-+
-+    # Needed to get openssl-sys to use pkgconfig.
-+    OPENSSL_NO_VENDOR = 1;
-+
-+    buildInputs = [ openssl ];
-+    nativeBuildInputs = [
-+      installShellFiles
-+      pkg-config
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      swift
-+      swiftpm
-+      xcode-select
-+    ];
-+
-+    cargoHash = "sha256-8OIBIMlR0XAhJrYNd0gtBhApuZF6r2+7iHrATQdMfr0=";
-+
-+    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd sentry-cli \
-+          --bash <($out/bin/sentry-cli completions bash) \
-+          --fish <($out/bin/sentry-cli completions fish) \
-+          --zsh <($out/bin/sentry-cli completions zsh)
-+    '';
-+
-+    meta = {
-+      homepage = "https://docs.sentry.io/cli/";
-+      license = lib.licenses.bsd3;
-+      description = "Command line utility to work with Sentry";
-+      mainProgram = "sentry-cli";
-+      changelog = "https://github.com/getsentry/sentry-cli/raw/${version}/CHANGELOG.md";
-+      maintainers = with lib.maintainers; [ rizary ];
-+    };
-+  }
-+  // lib.optionalAttrs stdenv.isDarwin {
-+    # Disable the `swiftpm` `setupHook`.
-+    dontUseSwiftpmBuild = true;
-+    dontUseSwiftpmCheck = true;
-+  }
-+)
+Please select a version.
+
+### Describe the bug
+
+Currently `bcache-tools` is installed on all systems and initramfs. It shouldn't be needed in most PATHs, but it was enabled by default in the past and now people are hesitant switching it off.
+
+This tool is used for interacting with "bcache" not "bcachefs".
+
+
+https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/tasks/filesystems.nix
+
+### Steps to reproduce
+
+https://github.com/NixOS/nixpkgs/commit/566e32dd4290d951267e2a4d44a45c4c99f04efb
+
+### Expected behaviour
+
+No bcache-tools
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+NixOS 25.11
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/448302
