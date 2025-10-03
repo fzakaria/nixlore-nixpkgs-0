@@ -1,19 +1,29 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: add aspell support
-Date: Fri, 03 Oct 2025 18:06:29 +0000
-Message-ID: <448223.c3366722634@nixpkgs.nixlore.dev>
-In-Reply-To: <448223@nixpkgs.nixlore.dev>
-References: <448223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
+Date: Fri, 03 Oct 2025 18:09:55 +0000
+Message-ID: <448244.rc2402880304@nixpkgs.nixlore.dev>
+In-Reply-To: <448244.patch.352edc67de2d@nixpkgs.nixlore.dev>
+References: <448244@nixpkgs.nixlore.dev> <448244.patch.352edc67de2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448223#issuecomment-3366722634
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#discussion_r2402880304
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What the fuck? Who enabled this bullshit AI?
+> diff --git a/pkgs/by-name/fa/fallout-ce/package.nix b/pkgs/by-name/fa/fallout-ce/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "fallout-ce";
+> +  version = "1.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "alexbatalov";
+> +    repo = "fallout1-ce";
+> +    rev = "v${finalAttrs.version}";
 
-I fear that was me. I saw a link to request a review by copilot in the reviewers list and clicked to see if it does something valuable. It looks like it does a summary of the changes in a comment. Seems like that's a new GitHub feature.
-
-But I find the new issue analysis of build errors quite handy to quickly grasp a problem without reading through 100s of lines of log files. I never saw the review feature before.
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
