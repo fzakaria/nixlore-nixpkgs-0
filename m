@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch: 1.6.0 -> 1.7.0
-Date: Fri, 03 Oct 2025 12:56:22 +0000
-Message-ID: <448127.merged.1759496182@nixpkgs.nixlore.dev>
-In-Reply-To: <448127@nixpkgs.nixlore.dev>
-References: <448127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools: fix build by fetching pie fix commit
+Date: Fri, 03 Oct 2025 12:56:35 +0000
+Message-ID: <448220.c3365592183@nixpkgs.nixlore.dev>
+In-Reply-To: <448220@nixpkgs.nixlore.dev>
+References: <448220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448127
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448220#issuecomment-3365592183
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54ce213af5829c39a4d370bd6422b8960b037e1e.
+@dramforever nice digging, i ended up fetching the patch instead. This should probably be moved to default gcc, but that'd be a big rebuild and needs to happen next staging cycle.
