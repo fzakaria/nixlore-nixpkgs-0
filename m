@@ -1,28 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Adding Atuin-Desktop to Nix Packages
-Date: Fri, 03 Oct 2025 06:53:19 +0000
-Message-ID: <448104.rc2400974178@nixpkgs.nixlore.dev>
-In-Reply-To: <448104.rc2400835912@nixpkgs.nixlore.dev>
-References: <448104@nixpkgs.nixlore.dev> <448104.rc2400835912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2025.1.4.5 -> 2025.2.1.3
+Date: Fri, 03 Oct 2025 06:56:32 +0000
+Message-ID: <448145.merged.1759474592@nixpkgs.nixlore.dev>
+In-Reply-To: <448145@nixpkgs.nixlore.dev>
+References: <448145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448104#discussion_r2400974178
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448145
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin-desktop/package..nix b/pkgs/by-name/at/atuin-desktop/package..nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  libsoup_3,
-> +  glib,
-> +  glib-networking,
-> +  gcc,
-> +  pkg-config,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-1. only overrides support two-arg lambdas, a primary mkDerivation call only supports `(final: {})`-type lambdas
-2. until those lambdas are made to propagate differently than rec (they currently don't) and are documented (they currently aren't), let's not suggest that: #445898
+Merged into master as b0ebc663edefc6be24b758b259fc657aa2d1fbde.
