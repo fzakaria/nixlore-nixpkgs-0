@@ -1,12 +1,12 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: build from source at 17.5.1
-Date: Fri, 03 Oct 2025 11:20:07 +0000
-Message-ID: <441012.c3365314741@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 13:42:57 +0000
+Message-ID: <441012.c3365734246@nixpkgs.nixlore.dev>
 In-Reply-To: <441012@nixpkgs.nixlore.dev>
 References: <441012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441012#issuecomment-3365314741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441012#issuecomment-3365734246
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -37,13 +37,13 @@ Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18220705781
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - vscode-extensions.eamodio.gitlens
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - vscode-extensions.eamodio.gitlens
