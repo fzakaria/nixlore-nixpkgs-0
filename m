@@ -1,15 +1,17 @@
-From: "Vortriz" <Vortriz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia: packages precompile even after build stage when using `withPackages`
-Date: Fri, 03 Oct 2025 06:59:32 +0000
-Message-ID: <445298.c3364506183@nixpkgs.nixlore.dev>
-In-Reply-To: <445298@nixpkgs.nixlore.dev>
-References: <445298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-09-10 -> 0-unstable-2025-09-30
+Date: Fri, 03 Oct 2025 10:25:41 +0000
+Message-ID: <445105.r3298375538@nixpkgs.nixlore.dev>
+In-Reply-To: <445105@nixpkgs.nixlore.dev>
+References: <445105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445298#issuecomment-3364506183
-X-GitHub-Login: Vortriz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445105#pullrequestreview-3298375538
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works! Even with the polluted `LD_LIBRARY_PATH`, Julia works normally.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
