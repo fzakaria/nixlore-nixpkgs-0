@@ -1,20 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] libressl: 4.0.0 -> 4.1.0
-Date: Fri, 03 Oct 2025 08:54:18 +0000
-Message-ID: <448178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libressl_4_1: init at 4.1.0
+Date: Fri, 03 Oct 2025 08:54:19 +0000
+Message-ID: <448178.patch.9f4af2bb46c7@nixpkgs.nixlore.dev>
+In-Reply-To: <448178@nixpkgs.nixlore.dev>
+References: <448178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448178/commits/9f4af2bb46c7d95e7db6753ea083f3fe0c79fe95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421245.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a087a5760b89244c19505541f5ca060e712634b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/448178
-base-commit: cacb0bf08c2f851ec166ec665c777cf9fc542283
+ pkgs/development/libraries/libressl/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                 | 1 +
+ 2 files changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index 9e2503c1da79..fd4cfe7ac0c0 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -191,4 +191,9 @@ in
+       })
+     ];
+   };
++
++  libressl_4_1 = generic {
++    version = "4.1.0";
++    hash = "sha256-D3HBa9NL2qzNy5al2UpJIb+2EuxuDrp6gNiFTu/Yu2E=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 738742dd758d..fb0e4cc44a9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9330,6 +9330,7 @@ with pkgs;
+     libressl_3_8
+     libressl_3_9
+     libressl_4_0
++    libressl_4_1
+     ;
+ 
+   libressl = libressl_4_0;
