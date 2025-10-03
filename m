@@ -1,83 +1,58 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python: fix venv creation; resolve sys.prefix to realpath
-Date: Fri, 03 Oct 2025 04:57:07 +0000
-Message-ID: <448141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] makeWrapper: delete unused option --resolve-argv0
+Date: Fri, 03 Oct 2025 04:57:08 +0000
+Message-ID: <448141.patch.7d50fe14b8c9@nixpkgs.nixlore.dev>
+In-Reply-To: <448141@nixpkgs.nixlore.dev>
+References: <448141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448141/commits/7d50fe14b8c98c3714f0c593d268e0c1409f71a1
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An attempt tring to fix python's sys.prefix not targetting the realpath in python-env or python-venv .  See https://github.com/NixOS/nixpkgs/pull/442540
-
-Before
-```
-> nix-build -I nixpkgs=$HOME/nixpkgs -E '{pkgs ? import <nixpkgs> {}}: pkgs.python3.withPackages (ps: [])' -o result
-> result/bin/python3 -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/home/qbisi/nixpkgs/result
-/home/qbisi/nixpkgs/result
-
-> result/bin/python3 -m venv --system-site-packages result-venv 
-> result-venv/bin/python3 -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/home/qbisi/nixpkgs/result
-/home/qbisi/nixpkgs/result-venv
-> ls -al result-venv/bin/python3
-/home/qbisi/nixpkgs/result/bin/python3
-```
-After
-```
-> nix-build -I nixpkgs=$HOME/nixpkgs -E '{pkgs ? import <nixpkgs> {}}: pkgs.python3.withPackages (ps: [])' -o result
-> result/bin/python3 -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/nix/store/82hqqjwsg9xgm0mxmbj495hk6sfwd0iv-python3-3.13.7-env
-/nix/store/82hqqjwsg9xgm0mxmbj495hk6sfwd0iv-python3-3.13.7-env
-
-> result/bin/python3 -m venv --system-site-packages result-venv 
-> result-venv/bin/python3 -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/nix/store/82hqqjwsg9xgm0mxmbj495hk6sfwd0iv-python3-3.13.7-env
-/home/qbisi/nixpkgs/result-venv
-> ls -al result-venv/bin/python3
-/nix/store/82hqqjwsg9xgm0mxmbj495hk6sfwd0iv-python3-3.13.7-env/bin/python3
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Partially reverts https://github.com/NixOS/nixpkgs/pull/297628.
+The --resolve-argv0 option in makeWrapper does nothing, and no
+packages use it.
 ---
+ doc/stdenv/stdenv.chapter.md                   | 3 ++-
+ pkgs/build-support/setup-hooks/make-wrapper.sh | 4 ----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448141
-base-commit: cd92809687662b513223fbecec00af3ba04ac3ee
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 24536c35b2c3..96ddee90548d 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1279,7 +1279,8 @@ someVar=$(stripHash $name)
+ 
+ ### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
+ 
+-Convenience function for `makeWrapper` that replaces `<executable>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation) and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
++Convenience function for `makeWrapper` that replaces `<executable>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation), `--resolve-argv0`
++(also used by `makeBinaryWrapper`), and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
+ 
+ If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+ 
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index 0fb5aac50a7a..52d711bee70f 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -15,7 +15,6 @@ assertExecutable() {
+ #                          (if unset or empty, defaults to EXECUTABLE)
+ # --inherit-argv0        : the executable inherits argv0 from the wrapper.
+ #                          (use instead of --argv0 '$0')
+-# --resolve-argv0        : if argv0 doesn't include a / character, resolve it against PATH
+ # --set          VAR VAL : add VAR with value VAL to the executable's environment
+ # --set-default  VAR VAL : like --set, but only adds VAR if not already set in
+ #                          the environment
+@@ -188,9 +187,6 @@ makeShellWrapper() {
+         elif [[ "$p" == "--inherit-argv0" ]]; then
+             # Whichever comes last of --argv0 and --inherit-argv0 wins
+             argv0='$0'
+-        elif [[ "$p" == "--resolve-argv0" ]]; then
+-            # this is noop in shell wrappers, since bash will always resolve $0
+-            resolve_argv0=1
+         else
+             die "makeWrapper doesn't understand the arg $p"
+         fi
