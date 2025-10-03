@@ -1,56 +1,39 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: v2025.09.0+387 -> v2025.09.1+401
-Date: Fri, 03 Oct 2025 08:04:56 +0000
-Message-ID: <448170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: v2025.09.0+387 -> v2025.09.1+401
+Date: Fri, 03 Oct 2025 08:04:57 +0000
+Message-ID: <448170.patch.8d4ac26d1d4b@nixpkgs.nixlore.dev>
+In-Reply-To: <448170@nixpkgs.nixlore.dev>
+References: <448170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448170/commits/8d4ac26d1d4b3b50942db7d53c1a006005351408
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Simple update to bugfix release
-@TomaSajt @jbedo
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/rs/rstudio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448170
-base-commit: bb9c7537288d5410c0661f7762c175beffd75170
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 49ba9ec88850..94ee478ea25f 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -88,13 +88,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "RStudio";
+-  version = "2025.09.0+387";
++  version = "2025.09.1+401";
+ 
+   src = fetchFromGitHub {
+     owner = "rstudio";
+     repo = "rstudio";
+     tag = "v${version}";
+-    hash = "sha256-je2nfWIToGGizWyH/YbhtD4XhtP39qUIhatzDOUnsSc=";
++    hash = "sha256-FVK/1trMVFEv17HbUpaISC9gyE2HBKtdZWjxbgdXALc=";
+   };
+ 
+   # sources fetched into _deps via cmake's FetchContent
