@@ -1,17 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discourse: 3.4.7 -> 3.5.2
-Date: Fri, 03 Oct 2025 16:51:20 +0000
-Message-ID: <447219.rc2402633414@nixpkgs.nixlore.dev>
-In-Reply-To: <447219.patch.b5d03c91faa7@nixpkgs.nixlore.dev>
-References: <447219@nixpkgs.nixlore.dev> <447219.patch.b5d03c91faa7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt-dbus: init at 1.4.1
+Date: Fri, 03 Oct 2025 16:57:04 +0000
+Message-ID: <447197.r3299960838@nixpkgs.nixlore.dev>
+In-Reply-To: <447197@nixpkgs.nixlore.dev>
+References: <447197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447219#discussion_r2402633414
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447197#pullrequestreview-3299960838
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+Approved.
 
-This is already included in `runtimeDeps`.
+Nothing to say on the derivation code, although i am unsure on how to test this properly 😅
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
