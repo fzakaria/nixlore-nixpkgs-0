@@ -1,47 +1,40 @@
-From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] ncps: add support to the --netrc-file flag
-Date: Fri, 03 Oct 2025 19:23:25 +0000
-Message-ID: <448306.patch.09f91985f60e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] forgejo-runner: 11.1.1 -> 11.1.2
+Date: Fri, 03 Oct 2025 19:23:26 +0000
+Message-ID: <448306.patch.dc9896f546b4@nixpkgs.nixlore.dev>
 In-Reply-To: <448306@nixpkgs.nixlore.dev>
 References: <448306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448306/commits/09f91985f60e9868aabb3e5950767e673910677e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448306/commits/dc9896f546b4cb82d4ad84a343760f703f726031
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://code.forgejo.org/forgejo/runner/releases/tag/v11.1.2
 ---
- nixos/modules/services/networking/ncps.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index 9a518ca07b61..b0e821fee5b1 100644
---- a/nixos/modules/services/networking/ncps.nix
-+++ b/nixos/modules/services/networking/ncps.nix
-@@ -50,6 +50,7 @@ let
-     ++ (lib.optional (cfg.cache.secretKeyPath != null) "--cache-secret-key-path='%d/secretKey'")
-     ++ (lib.forEach cfg.upstream.caches (url: "--upstream-cache='${url}'"))
-     ++ (lib.forEach cfg.upstream.publicKeys (pk: "--upstream-public-key='${pk}'"))
-+    ++ (lib.optional (cfg.netrcFile != null) "--netrc-file='${cfg.netrcFile}'")
-   );
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 8175f086deb8..e25f348ef2ce 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -41,14 +41,14 @@ let
+ in
+ buildGoModule rec {
+   pname = "forgejo-runner";
+-  version = "11.1.1";
++  version = "11.1.2";
  
-   isSqlite = lib.strings.hasPrefix "sqlite:" cfg.cache.databaseURL;
-@@ -211,6 +212,16 @@ in
-           '';
-         };
-       };
-+
-+      netrcFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+        example = "/etc/nix/netrc";
-+        description = ''
-+          The path to netrc file for upstream authentication.
-+          When unspecified ncps will look for ``$HOME/.netrc`.
-+        '';
-+      };
-     };
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-gItynq665YLHdSXcUrtgIp282t/TBjThDgAYyVYesx0=";
++    hash = "sha256-/rkBrG8hRn52M1ybjbWtSDFYsJ4fHzw9qAoc5325g9A=";
    };
  
+   vendorHash = "sha256-eVOmUozNLHRiNwIhbf7ebVNdRiMAtLMdYI7pnALvl8U=";
