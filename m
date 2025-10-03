@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/syncthing: add guiPasswordFile option, add and move Syncthing tests
-Date: Fri, 03 Oct 2025 11:34:52 +0000
-Message-ID: <446197.rc2401597794@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 11:37:36 +0000
+Message-ID: <446197.rc2401603497@nixpkgs.nixlore.dev>
 In-Reply-To: <446197.rc2401500596@nixpkgs.nixlore.dev>
 References: <446197@nixpkgs.nixlore.dev> <446197.rc2401500596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197#discussion_r2401597794
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197#discussion_r2401603497
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >              syncthing-init
 >              syncthing-many-devices
 
-Oh I'm sorry I got confused a bit. I think it should be commented out in the `all-tests.nix` file, with a comment linking to the nixpkgs issue etc. The line here should be removed completely IMO, to not write the comment twice.
+ah okay, that sounds good to me!
