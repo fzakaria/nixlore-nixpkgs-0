@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/syncthing: add guiPasswordFile option, add and move Syncthing tests
-Date: Fri, 03 Oct 2025 10:40:48 +0000
-Message-ID: <446197.rc2401497090@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 10:41:29 +0000
+Message-ID: <446197.rc2401498319@nixpkgs.nixlore.dev>
 In-Reply-To: <446197.patch.dffad9dff3a7@nixpkgs.nixlore.dev>
 References: <446197@nixpkgs.nixlore.dev> <446197.patch.dffad9dff3a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197#discussion_r2401497090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197#discussion_r2401498319
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,5 @@ Content-Transfer-Encoding: 8bit
 >            inherit (nixosTests)
 >              syncthing
 > +            syncthing-folders
-> +            syncthing-guiPassword
-> +            syncthing-guiPasswordFile
 
-Specifically these 2 can be squashed into the previous commit.
+This one was missing from before and I'd put it in a separate commit.
