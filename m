@@ -1,15 +1,16 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-desktop: explicitly add darwin to platforms
-Date: Fri, 03 Oct 2025 10:40:58 +0000
-Message-ID: <447231.merged.1759488058@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 10:41:45 +0000
+Message-ID: <447231.c3365219035@nixpkgs.nixlore.dev>
 In-Reply-To: <447231@nixpkgs.nixlore.dev>
 References: <447231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447231
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447231#issuecomment-3365219035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21eea40c9a0826372fd01f527dd105f0a25f7a07.
+Successfully created backport PR for `release-25.05`:
+- #448198
