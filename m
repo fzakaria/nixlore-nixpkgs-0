@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.dolphin: crashes upon trying to access a samba shared folder
-Date: Fri, 03 Oct 2025 12:34:08 +0000
-Message-ID: <448208.c3365513441@nixpkgs.nixlore.dev>
-In-Reply-To: <448208@nixpkgs.nixlore.dev>
-References: <448208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools: fix build by fetching pie fix commit
+Date: Fri, 03 Oct 2025 12:35:46 +0000
+Message-ID: <448220.c3365519313@nixpkgs.nixlore.dev>
+In-Reply-To: <448220@nixpkgs.nixlore.dev>
+References: <448220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448208#issuecomment-3365513441
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448220#issuecomment-3365519313
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it should not. I would maybe try reporting this upstream.
+> Probably fixed by [gcc-mirror/gcc@3f1f99e](https://github.com/gcc-mirror/gcc/commit/3f1f99ef82a65d66e3aaa429bf4fb746b93da0db)
+
+I guess next cycle we can revert this and bring this patch in or update to a newer version that has this? I have no idea how these stuff usually work...
