@@ -1,92 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.20?=
+Subject: [PATCH 1/1] h2: 2.3.232 -> 2.4.240
 Date: Fri, 03 Oct 2025 19:46:48 +0000
-Message-ID: <448315.patch.424e2d884c45@nixpkgs.nixlore.dev>
-In-Reply-To: <448315@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev>
+Message-ID: <448316.patch.049d10855759@nixpkgs.nixlore.dev>
+In-Reply-To: <448316@nixpkgs.nixlore.dev>
+References: <448316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315/commits/424e2d884c45ee4e8e718fc49c5cdba2c3a7d551
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448316/commits/049d10855759c3e6032b3871435615194ef9b65d
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/h2database/h2database/releases/tag/version-2.4.240
 ---
- pkgs/by-name/sd/sdr-j-fm/package.nix | 30 ++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ pkgs/by-name/h2/h2/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-index 7e9d44689810..55c5ca80691b 100644
---- a/pkgs/by-name/sd/sdr-j-fm/package.nix
-+++ b/pkgs/by-name/sd/sdr-j-fm/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   pkg-config,
-   qt5,
-@@ -16,18 +17,23 @@
+diff --git a/pkgs/by-name/h2/h2/package.nix b/pkgs/by-name/h2/h2/package.nix
+index d060e2465b79..bd076f31073f 100644
+--- a/pkgs/by-name/h2/h2/package.nix
++++ b/pkgs/by-name/h2/h2/package.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdr-j-fm";
--  # The stable release doen't include the commit the came after 3.16 which
--  # added support for cmake options instead of using cmake set() commands. See
--  # also: https://github.com/JvanKatwijk/sdr-j-fm/pull/25
--  version = "3.16-unstable-2023-12-07";
-+  version = "3.20";
+ maven.buildMavenPackage rec {
+   pname = "h2";
+-  version = "2.3.232";
++  version = "2.4.240";
  
-   src = fetchFromGitHub {
-     owner = "JvanKatwijk";
-     repo = "sdr-j-fm";
--    rev = "8e3a67f8fbf72dd6968cbeb2e3d7d513fd107c71";
--    hash = "sha256-l9WqfhDp2V01lhleYZqRpmyL1Ww+tJj10bjkMMlvyA0=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-qNSmBVY1n5+DR9k1d+nY11gBrYS7Ah774R2FMgCR4ks=";
+   outputs = [
+     "out"
+@@ -20,7 +20,7 @@ maven.buildMavenPackage rec {
+     owner = "h2database";
+     repo = "h2database";
+     tag = "version-${version}";
+-    hash = "sha256-voqQ4JqYkHRxVdxMGsHmKirQXMP7s44rTXeasWWW2Jw=";
++    hash = "sha256-Cy6MoumJBhhcYT6dCHWeOfmhjGRkdNvSONdIiZaf6uU=";
    };
  
-+  patches = [
-+    # Fix linking error, https://github.com/JvanKatwijk/sdr-j-fm/pull/26
-+    (fetchpatch {
-+      url = "https://github.com/JvanKatwijk/sdr-j-fm/pull/26/commits/b336b5175a267347e037adb333669e571f7bde01.patch";
-+      hash = "sha256-xYNR6XZVSKKk+s/DQJFGaSGc2U+P1AWFIeiRnGfpZX8=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     qt5.wrapQtAppsHook
-@@ -53,7 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
-       SDRPLAY = true;
-       SDRPLAY_V3 = true;
-       HACKRF = true;
-+      LIME = true;
-       PLUTO = true;
-+      RTLSDR = true;
-       # Some more cmake flags are mentioned in upstream's CMakeLists.txt file
-       # but they don't actually make a difference.
-     }
-@@ -63,15 +71,17 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     # Weird default of upstream
-     mv $out/linux-bin $out/bin
-+    mv $out/bin/fmreceiver{-3.15,}
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "SDR based FM radio receiver software";
-     homepage = "https://github.com/JvanKatwijk/sdr-j-fm";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ doronbehar ];
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-     # Upstream doesn't find libusb1 on Darwin. Upstream probably doesn't
-     # support it officially.
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "fmreceiver";
-   };
- })
+   mvnParameters = "-f h2/pom.xml";
+@@ -52,7 +52,10 @@ maven.buildMavenPackage rec {
+     description = "Java SQL database";
+     homepage = "https://h2database.com/html/main.html";
+     changelog = "https://h2database.com/html/changelog.html";
+-    license = lib.licenses.mpl20;
++    license = with lib.licenses; [
++      epl10
++      mpl20
++    ];
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       mahe
