@@ -1,59 +1,73 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scotch: doCheck
-Date: Fri, 03 Oct 2025 08:48:32 +0000
-Message-ID: <448176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scotch: doCheck
+Date: Fri, 03 Oct 2025 08:48:33 +0000
+Message-ID: <448176.patch.de2fad2151ba@nixpkgs.nixlore.dev>
+In-Reply-To: <448176@nixpkgs.nixlore.dev>
+References: <448176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448176/commits/de2fad2151badf232c150323fa27c13824ced67a
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what the patch do:
-fix cmake regex replacement of test_libmetis_dual_f.f90.in to test_libmetis_dual_f.f90,
-previously `\${SCOTCH_METIS_PREFIXFU}` expand to env variable, however we should use cmake variable `${SCOTCH_METIS_PREFIXFU}` here.
-
-cc @nim65s can you help submit the patch to upstream. I would like to unvendor this patch.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../sc/scotch/fix-cmake-suffix-fortran-file.patch   | 13 +++++++++++++
+ pkgs/by-name/sc/scotch/package.nix                  |  9 +++++++--
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/sc/scotch/fix-cmake-suffix-fortran-file.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448176
-base-commit: 89c0fd3272c90aaa237c6f2a1cb0cc5741d2b6ca
+diff --git a/pkgs/by-name/sc/scotch/fix-cmake-suffix-fortran-file.patch b/pkgs/by-name/sc/scotch/fix-cmake-suffix-fortran-file.patch
+new file mode 100644
+index 000000000000..0c79c944b7f3
+--- /dev/null
++++ b/pkgs/by-name/sc/scotch/fix-cmake-suffix-fortran-file.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/check/CMakeLists.txt b/src/check/CMakeLists.txt
++index 8c83ca1..8242c5a 100644
++--- a/src/check/CMakeLists.txt
+++++ b/src/check/CMakeLists.txt
++@@ -90,7 +90,7 @@ function(suffix_fortran_file src)
++     "${CMAKE_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/CMakeTmp/cmake_sed_${file_we}.cmake"
++ "
++ file(READ \"${file_we}.tmp\" FILE_CONTENTS)
++-string(REGEX REPLACE \"SCOTCHMETISNAMEFU[ \\t\\r\\n]*\\\\(([A-Za-z0-9_]*)\\\\)\" \"\${SCOTCH_METIS_PREFIXFU}\\\\1\" FILE_CONTENTS \"\${FILE_CONTENTS}\")
+++string(REGEX REPLACE \"SCOTCHMETISNAMEFU[ \\t\\r\\n]*\\\\(([A-Za-z0-9_]*)\\\\)\" \"${SCOTCH_METIS_PREFIXFU}\\\\1\" FILE_CONTENTS \"\${FILE_CONTENTS}\")
++ file(WRITE \"\${CMAKE_CURRENT_BINARY_DIR}/${file_we}\" \"\${FILE_CONTENTS}\")
++ "
++ )
+diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+index cdc572cbae56..c1a1d5ee89c3 100644
+--- a/pkgs/by-name/sc/scotch/package.nix
++++ b/pkgs/by-name/sc/scotch/package.nix
+@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-qeMgTkoM/RDsZa0T6hmrDLbLuSeR8WNxllyHSlkMVzA=";
+   };
+ 
++  patches = [
++    ./fix-cmake-suffix-fortran-file.patch
++  ];
++
+   outputs = [
+     "bin"
+     "dev"
+@@ -39,8 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_PTSCOTCH" withPtScotch)
+     # Prefix Scotch version of MeTiS routines
+     (lib.cmakeBool "SCOTCH_METIS_PREFIX" true)
+-    # building tests is broken with SCOTCH_METIS_PREFIX enabled, at least since 7.0.9
+-    (lib.cmakeBool "ENABLE_TESTS" false)
++    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+   nativeBuildInputs = [
+@@ -60,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mpi
+   ];
+ 
++  doCheck = true;
++
+   # SCOTCH provide compatibility with Metis/Parmetis interface.
+   # We install the metis compatible headers to subdirectory to
+   # avoid conflict with metis/parmetis.
