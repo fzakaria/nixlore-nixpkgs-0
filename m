@@ -1,27 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
-Date: Fri, 03 Oct 2025 23:47:06 +0000
-Message-ID: <448244.rc2403584379@nixpkgs.nixlore.dev>
-In-Reply-To: <448244.rc2402880304@nixpkgs.nixlore.dev>
-References: <448244@nixpkgs.nixlore.dev> <448244.rc2402880304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.56.2 -> 4.57.0
+Date: Fri, 03 Oct 2025 23:48:50 +0000
+Message-ID: <448330.r3301332429@nixpkgs.nixlore.dev>
+In-Reply-To: <448330@nixpkgs.nixlore.dev>
+References: <448330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#discussion_r2403584379
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448330#pullrequestreview-3301332429
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fallout-ce/package.nix b/pkgs/by-name/fa/fallout-ce/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "fallout-ce";
-> +  version = "1.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "alexbatalov";
-> +    repo = "fallout1-ce";
-> +    rev = "v${finalAttrs.version}";
+Approved.
 
-Done! Thank you.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
