@@ -1,57 +1,34 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "zapashcanon" <leo@ndrs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.synchronizer: init at 0.1
-Date: Fri, 03 Oct 2025 14:09:08 +0000
-Message-ID: <448246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add redianthus
+Date: Fri, 03 Oct 2025 14:09:09 +0000
+Message-ID: <448246.patch.2236baec5051@nixpkgs.nixlore.dev>
+In-Reply-To: <448246@nixpkgs.nixlore.dev>
+References: <448246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448246/commits/2236baec50513d9810951a9cf8f1fc32e237997e
 X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-This is the first release of the [synchronizer](https://github.com/ocamlpro/synchronizer) OCaml library.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448246
-base-commit: 788c9cc749aec8558108710d469733929621d84f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0aa55447d929..cbd27f09bfd0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21630,6 +21630,11 @@
+     githubId = 77415970;
+     name = "Redhawk";
+   };
++  redianthus = {
++    github = "redianthus";
++    githubId = 16472988;
++    name = "redianthus";
++  };
+   redlonghead = {
+     email = "git@beardit.net";
+     github = "Redlonghead";
