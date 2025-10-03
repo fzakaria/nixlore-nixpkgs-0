@@ -1,56 +1,92 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.petsctools: init at 2025.2
-Date: Fri, 03 Oct 2025 22:55:18 +0000
-Message-ID: <448366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.petsctools: init at 2025.2
+Date: Fri, 03 Oct 2025 22:55:19 +0000
+Message-ID: <448366.patch.45531d9caac4@nixpkgs.nixlore.dev>
+In-Reply-To: <448366@nixpkgs.nixlore.dev>
+References: <448366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448366/commits/45531d9caac4643208d666da229652fea130d1b7
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-petsctools is an extension for petsc4py/slepc4py that expose infomation from petscvariable to firedrake.
-It is required for upgrading firedrake.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/petsctools/default.nix     | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/petsctools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448366
-base-commit: ffa0aa18ae4ac35179d4db2e34d83fb008cf93fe
+diff --git a/pkgs/development/python-modules/petsctools/default.nix b/pkgs/development/python-modules/petsctools/default.nix
+new file mode 100644
+index 000000000000..6caad243b97b
+--- /dev/null
++++ b/pkgs/development/python-modules/petsctools/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  packaging,
++  petsc4py,
++  slepc4py,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "petsctools";
++  version = "2025.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "firedrakeproject";
++    repo = "petsctools";
++    tag = version;
++    hash = "sha256-DC0jFybDEacA6otYvID5DfbUe1ANz5W4UmPXCSsRvOo=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    packaging
++  ];
++
++  optional-dependencies = {
++    petsc4py = [ petsc4py ];
++    slepc4py = [ slepc4py ];
++  };
++
++  pythonImportsCheck = [
++    "petsctools"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ optional-dependencies.petsc4py;
++
++  meta = {
++    homepage = "https://github.com/firedrakeproject/petsctools";
++    description = "Pythonic extensions for petsc4py and slepc4py";
++    changelog = "https://github.com/firedrakeproject/petsctools/releases/tag/${src.tag}";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0f0db0aea59..be4aad9afe78 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11672,6 +11672,8 @@ self: super: with self; {
+     }
+   );
+ 
++  petsctools = callPackage ../development/python-modules/petsctools { };
++
+   pettingzoo = callPackage ../development/python-modules/pettingzoo { };
+ 
+   pex = callPackage ../development/python-modules/pex { };
