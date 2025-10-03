@@ -1,15 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdserve: init at 0.4.0
-Date: Fri, 03 Oct 2025 06:47:52 +0000
-Message-ID: <447058.c3364470117@nixpkgs.nixlore.dev>
-In-Reply-To: <447058@nixpkgs.nixlore.dev>
-References: <447058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave.withPackages: fix null reference on darwin
+Date: Fri, 03 Oct 2025 06:51:20 +0000
+Message-ID: <447122.c3364481401@nixpkgs.nixlore.dev>
+In-Reply-To: <447122@nixpkgs.nixlore.dev>
+References: <447122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447058#issuecomment-3364470117
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447122#issuecomment-3364481401
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream released 0.4.0 since making this pr
+I think I am fine with declaring the CI issue transient (after looking at _all green_ report, rerunning the task, and getting error cleared out)
