@@ -1,51 +1,57 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenvBootstrapTools: fix build by fetching pie fix commit
-Date: Fri, 03 Oct 2025 12:12:21 +0000
-Message-ID: <448220.patch.200b5eb08af1@nixpkgs.nixlore.dev>
-In-Reply-To: <448220@nixpkgs.nixlore.dev>
-References: <448220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich: fix immich-admin CLI
+Date: Fri, 03 Oct 2025 12:13:49 +0000
+Message-ID: <448221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448220/commits/200b5eb08af1d01145061e9c45bafa6d6db85f40
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448221
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-partially fixes https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3365441611
+This also renames the executable from admin-cli to immich-admin, aligning with upstream.
 
-Co-authored-by: dramforever <dramforever@live.com>
+fixes https://github.com/NixOS/nixpkgs/issues/400512
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 6a1507df734d..d9f968c84300 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -47,10 +47,21 @@ rec {
-     '';
-   };
- 
--  bootGCC = pkgs.gcc.cc.override {
--    enableLTO = false;
--    isl = null;
--  };
-+  bootGCC =
-+    (pkgs.gcc.cc.override {
-+      enableLTO = false;
-+      isl = null;
-+    }).overrideAttrs
-+      (old: {
-+        patches = old.patches or [ ] ++ [
-+          (pkgs.fetchpatch {
-+            # c++tools: Don't check --enable-default-pie.
-+            # --enable-default-pie breaks bootstrap gcc otherwise, because libiberty.a is not found
-+            url = "https://github.com/gcc-mirror/gcc/commit/3f1f99ef82a65d66e3aaa429bf4fb746b93da0db.patch";
-+            hash = "sha256-wKVuwrW22gSN1woYFYxsyVk49oYmbogIN6FWbU8cVds=";
-+          })
-+        ];
-+      });
- 
-   bootBinutils = pkgs.binutils.bintools.override {
-     withAllTargets = false;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448221
+base-commit: cc1003a2ceed7f83953f3b743e01aeddfe043161
