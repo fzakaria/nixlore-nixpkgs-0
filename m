@@ -1,55 +1,249 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] svxlink: migrate to by-name, modernize
-Date: Fri, 03 Oct 2025 21:09:40 +0000
-Message-ID: <448338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] svxlink: migrate to by-name
+Date: Fri, 03 Oct 2025 21:09:41 +0000
+Message-ID: <448338.patch.88ff20cd4452@nixpkgs.nixlore.dev>
+In-Reply-To: <448338@nixpkgs.nixlore.dev>
+References: <448338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448338/commits/88ff20cd445287cad9a8d2687fc73a7073aba0e7
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add optional dependency libgpiod_1
-* Use .desktop from upstream
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/radio/svxlink/default.nix | 102 --------------------
+ pkgs/by-name/sv/svxlink/package.nix         | 100 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |   2 -
+ 3 files changed, 100 insertions(+), 104 deletions(-)
+ delete mode 100644 pkgs/applications/radio/svxlink/default.nix
+ create mode 100644 pkgs/by-name/sv/svxlink/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448338
-base-commit: 0e6a273306ac3344ece9de0245f99a970290512b
+diff --git a/pkgs/applications/radio/svxlink/default.nix b/pkgs/applications/radio/svxlink/default.nix
+deleted file mode 100644
+index e3db5ce7eb2f..000000000000
+--- a/pkgs/applications/radio/svxlink/default.nix
++++ /dev/null
+@@ -1,102 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  cmake,
+-  pkg-config,
+-  fetchFromGitHub,
+-  makeDesktopItem,
+-  alsa-lib,
+-  speex,
+-  libopus,
+-  curl,
+-  gsm,
+-  libgcrypt,
+-  libsigcxx,
+-  popt,
+-  qtbase,
+-  qttools,
+-  wrapQtAppsHook,
+-  rtl-sdr,
+-  tcl,
+-  doxygen,
+-  groff,
+-  jsoncpp,
+-}:
+-
+-let
+-  desktopItem = makeDesktopItem rec {
+-    name = "Qtel";
+-    exec = "qtel";
+-    icon = "qtel";
+-    desktopName = name;
+-    genericName = "EchoLink Client";
+-    categories = [
+-      "HamRadio"
+-      "Qt"
+-      "Network"
+-    ];
+-  };
+-
+-in
+-stdenv.mkDerivation rec {
+-  pname = "svxlink";
+-  version = "25.05.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "sm0svx";
+-    repo = "svxlink";
+-    tag = version;
+-    hash = "sha256-OyAR/6heGX6J53p6x+ZPXY6nzSv22umMTg0ISlWcjp8=";
+-  };
+-
+-  cmakeFlags = [
+-    "-DDO_INSTALL_CHOWN=NO"
+-    "-DRTLSDR_LIBRARIES=${rtl-sdr}/lib/librtlsdr.so"
+-    "-DRTLSDR_INCLUDE_DIRS=${rtl-sdr}/include"
+-    "../src"
+-  ];
+-
+-  dontWrapQtApps = true;
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    doxygen
+-    groff
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    curl
+-    gsm
+-    libgcrypt
+-    libsigcxx
+-    libopus
+-    popt
+-    qtbase
+-    qttools
+-    rtl-sdr
+-    speex
+-    tcl
+-    jsoncpp
+-  ];
+-
+-  postInstall = ''
+-    rm -rf $out/share/applications
+-    ln -s ${desktopItem}/share/applications $out/share/applications
+-    wrapQtApp $out/bin/qtel
+-  '';
+-
+-  meta = {
+-    description = "Advanced repeater controller and EchoLink software";
+-    longDescription = ''
+-      Advanced repeater controller and EchoLink software for Linux including a
+-      GUI, Qtel - The Qt EchoLink client
+-    '';
+-    homepage = "http://www.svxlink.org/";
+-    license = with lib.licenses; [ gpl2 ];
+-    maintainers = with lib.maintainers; [ zaninime ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/sv/svxlink/package.nix b/pkgs/by-name/sv/svxlink/package.nix
+new file mode 100644
+index 000000000000..b83751ef2a77
+--- /dev/null
++++ b/pkgs/by-name/sv/svxlink/package.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  pkg-config,
++  fetchFromGitHub,
++  makeDesktopItem,
++  alsa-lib,
++  speex,
++  libopus,
++  curl,
++  gsm,
++  libgcrypt,
++  libsigcxx,
++  popt,
++  qt5,
++  rtl-sdr,
++  tcl,
++  doxygen,
++  groff,
++  jsoncpp,
++}:
++
++let
++  desktopItem = makeDesktopItem rec {
++    name = "Qtel";
++    exec = "qtel";
++    icon = "qtel";
++    desktopName = name;
++    genericName = "EchoLink Client";
++    categories = [
++      "HamRadio"
++      "Qt"
++      "Network"
++    ];
++  };
++
++in
++stdenv.mkDerivation rec {
++  pname = "svxlink";
++  version = "25.05.1";
++
++  src = fetchFromGitHub {
++    owner = "sm0svx";
++    repo = "svxlink";
++    tag = version;
++    hash = "sha256-OyAR/6heGX6J53p6x+ZPXY6nzSv22umMTg0ISlWcjp8=";
++  };
++
++  cmakeFlags = [
++    "-DDO_INSTALL_CHOWN=NO"
++    "-DRTLSDR_LIBRARIES=${rtl-sdr}/lib/librtlsdr.so"
++    "-DRTLSDR_INCLUDE_DIRS=${rtl-sdr}/include"
++    "../src"
++  ];
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    doxygen
++    groff
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    curl
++    gsm
++    libgcrypt
++    libsigcxx
++    libopus
++    popt
++    qt5.qtbase
++    qt5.qttools
++    rtl-sdr
++    speex
++    tcl
++    jsoncpp
++  ];
++
++  postInstall = ''
++    rm -rf $out/share/applications
++    ln -s ${desktopItem}/share/applications $out/share/applications
++    wrapQtApp $out/bin/qtel
++  '';
++
++  meta = {
++    description = "Advanced repeater controller and EchoLink software";
++    longDescription = ''
++      Advanced repeater controller and EchoLink software for Linux including a
++      GUI, Qtel - The Qt EchoLink client
++    '';
++    homepage = "http://www.svxlink.org/";
++    license = with lib.licenses; [ gpl2 ];
++    maintainers = with lib.maintainers; [ zaninime ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 069ee2a27620..1082b5321cb4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8895,8 +8895,6 @@ with pkgs;
+ 
+   structuresynth = libsForQt5.callPackage ../development/libraries/structuresynth { };
+ 
+-  svxlink = libsForQt5.callPackage ../applications/radio/svxlink { };
+-
+   szurubooru = callPackage ../servers/web-apps/szurubooru { };
+ 
+   tclap = tclap_1_2;
