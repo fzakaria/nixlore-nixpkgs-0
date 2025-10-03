@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] libressl_3_{6,7,8}: drop
-Date: Fri, 03 Oct 2025 09:34:27 +0000
-Message-ID: <448183.merged.1759484067@nixpkgs.nixlore.dev>
-In-Reply-To: <448183@nixpkgs.nixlore.dev>
-References: <448183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-caffeine: 2025-09-29 -> 0-unstable-2025-09-29
+Date: Fri, 03 Oct 2025 09:35:18 +0000
+Message-ID: <448109.merged.1759484118@nixpkgs.nixlore.dev>
+In-Reply-To: <448109@nixpkgs.nixlore.dev>
+References: <448109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448183
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448109
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 23fc93532e3ebf56e169a465f0a5e9eadf03792b.
+Merged into master as 93f822b60ea3a66d66a01b2bc992c81b4a82ffdd.
