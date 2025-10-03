@@ -1,30 +1,24 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qownnotes: add missing mainProgram
-Date: Fri, 03 Oct 2025 12:14:58 +0000
-Message-ID: <448223.patch.6b8b794747b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: add aspell support
+Date: Fri, 03 Oct 2025 12:15:47 +0000
+Message-ID: <448223.r3298677788@nixpkgs.nixlore.dev>
 In-Reply-To: <448223@nixpkgs.nixlore.dev>
 References: <448223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448223/commits/6b8b794747b2b71e020106dca2318b8a1dfa25d9
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448223#pullrequestreview-3298677788
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Patrizio Bekerle <patrizio@bekerle.com>
----
- pkgs/by-name/qo/qownnotes/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Pull Request Overview
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index 65d926aa94c8..73750185fcec 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -106,5 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
-       matthiasbeyer
-     ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "qownnotes";
-   };
- })
+This PR enhances the QOwnNotes package by adding aspell support for improved spell-checking capabilities and includes the missing `mainProgram` attribute for better package metadata.
+
+- Add aspell dependency and enable aspell build support
+- Include missing `mainProgram` attribute for proper package identification
+
+---
+
+**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
