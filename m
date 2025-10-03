@@ -1,57 +1,90 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parcellite: drop
-Date: Fri, 03 Oct 2025 20:00:50 +0000
-Message-ID: <448320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parcellite: drop
+Date: Fri, 03 Oct 2025 20:00:51 +0000
+Message-ID: <448320.patch.81429ef4e187@nixpkgs.nixlore.dev>
+In-Reply-To: <448320@nixpkgs.nixlore.dev>
+References: <448320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448320/commits/81429ef4e187dbee2daed68d1ee7a073e0ee1627
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Has no maintainers
-- No one bother to update it, despite multiple release in 2024
-- Still relies on gtk2, https://github.com/NixOS/nixpkgs/issues/410814
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pa/parcellite/package.nix | 52 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 52 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/parcellite/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448320
-base-commit: 64f174a74b6591145d772d941170acb1893c1829
+diff --git a/pkgs/by-name/pa/parcellite/package.nix b/pkgs/by-name/pa/parcellite/package.nix
+deleted file mode 100644
+index a39b4d9f8ac8..000000000000
+--- a/pkgs/by-name/pa/parcellite/package.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  gtk2,
+-  hicolor-icon-theme,
+-  intltool,
+-  pkg-config,
+-  which,
+-  wrapGAppsHook3,
+-  xdotool,
+-  libappindicator-gtk2,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "parcellite";
+-  version = "1.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "rickyrockrat";
+-    repo = "parcellite";
+-    rev = version;
+-    sha256 = "19q4x6x984s6gxk1wpzaxawgvly5vnihivrhmja2kcxhzqrnfhiy";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    intltool
+-    pkg-config
+-    wrapGAppsHook3
+-  ];
+-  buildInputs = [
+-    gtk2
+-    hicolor-icon-theme
+-    libappindicator-gtk2
+-  ];
+-  NIX_LDFLAGS = "-lgio-2.0";
+-
+-  preFixup = ''
+-    # Need which and xdotool on path to fix auto-pasting.
+-    gappsWrapperArgs+=(--prefix PATH : "${which}/bin:${xdotool}/bin")
+-  '';
+-
+-  meta = with lib; {
+-    description = "Lightweight GTK clipboard manager";
+-    homepage = "https://github.com/rickyrockrat/parcellite";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    mainProgram = "parcellite";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 09c9e0d8900a..fc47f1566450 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1151,6 +1151,7 @@ mapAliases {
+   PageEdit = throw "'PageEdit' has been renamed to/replaced by 'pageedit'"; # Converted to throw 2025-10-27
+   pal = throw "pal has been removed, as it was broken"; # Added 2025-08-25
+   paperless-ng = throw "'paperless-ng' has been renamed to/replaced by 'paperless-ngx'"; # Converted to throw 2025-10-27
++  parcellite = throw "'parcellite' was remove due to lack of maintenance and relying on gtk2"; # Added 2025-10-03
+   patchelfStable = throw "'patchelfStable' has been renamed to/replaced by 'patchelf'"; # Converted to throw 2025-10-27
+   paup = throw "'paup' has been renamed to/replaced by 'paup-cli'"; # Converted to throw 2025-10-27
+   pcp = throw "'pcp' has been removed because the upstream repo was archived and it hasn't been updated since 2021"; # Added 2025-09-23
