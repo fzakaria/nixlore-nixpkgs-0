@@ -1,21 +1,55 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: 2.3.1 -> 2.4.0
-Date: Fri, 03 Oct 2025 20:40:41 +0000
-Message-ID: <444095.c3367158116@nixpkgs.nixlore.dev>
-In-Reply-To: <444095@nixpkgs.nixlore.dev>
-References: <444095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 03 Oct 2025 23:08:26 +0000
+Message-ID: <444137.c3367488224@nixpkgs.nixlore.dev>
+In-Reply-To: <444137@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444095#issuecomment-3367158116
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#issuecomment-3367488224
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The tests are passing locally for me but hydra is not happy: https://hydra.nixos.org/build/307683966/nixlog/1
+## `nixpkgs-review` result
 
-They all have the same failure message: `RuntimeError: image cannot be obtained without artresizer backend`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Smells like a sandbox interaction. Maybe disable them?
+Command: `nixpkgs-review pr 444137`
+Commit: [`d56a42d631d2211bae6ff3e854e15c79532d8442`](https://github.com/NixOS/nixpkgs/commit/d56a42d631d2211bae6ff3e854e15c79532d8442) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d56a42d631d2211bae6ff3e854e15c79532d8442..pull/444137/head))
+Merge: [`e97c7a365cae140eacfd1d852030546c8e8ec6ea`](https://github.com/NixOS/nixpkgs/commit/e97c7a365cae140eacfd1d852030546c8e8ec6ea)
 
-UPDATE: Doesn't appear to be the sandbox. Disabled affected tests in #448344
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/18235710097
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- librepods
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- librepods
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
