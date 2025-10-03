@@ -1,64 +1,58 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python313Packages.pyexcel: modernize
-Date: Fri, 03 Oct 2025 07:59:12 +0000
-Message-ID: <448168.patch.7725e0351695@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python313Packages.heapdict: modernize
+Date: Fri, 03 Oct 2025 07:59:13 +0000
+Message-ID: <448168.patch.e964a9153811@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/7725e03516957cd39257b98b5121f0adb6415ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/e964a9153811e8a014788f5cbec147517babe4f8
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyexcel/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../python-modules/heapdict/default.nix           | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexcel/default.nix b/pkgs/development/python-modules/pyexcel/default.nix
-index 4a303b6e4d79..e08dd1241f98 100644
---- a/pkgs/development/python-modules/pyexcel/default.nix
-+++ b/pkgs/development/python-modules/pyexcel/default.nix
-@@ -1,27 +1,27 @@
- {
+diff --git a/pkgs/development/python-modules/heapdict/default.nix b/pkgs/development/python-modules/heapdict/default.nix
+index 74676a41f3fa..af5bf61db989 100644
+--- a/pkgs/development/python-modules/heapdict/default.nix
++++ b/pkgs/development/python-modules/heapdict/default.nix
+@@ -2,25 +2,30 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
+   fetchPypi,
 -  isPy3k,
-   chardet,
-+  fetchPypi,
-   lml,
-   pyexcel-io,
 +  setuptools,
-   texttable,
++  unittestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "pyexcel";
-   version = "0.7.3";
+   pname = "heapdict";
+   version = "1.0.1";
 -  format = "setuptools";
--
--  disabled = !isPy3k;
 +  pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-V7PD+1XdCaYsu/Kunx54qhG2J8K/xgcv8tlYfAIrBtQ=";
+     pname = "HeapDict";
+     inherit version;
+-    sha256 = "8495f57b3e03d8e46d5f1b2cc62ca881aca392fd5cc048dc0aa2e1a6d23ecdb6";
++    hash = "sha256-hJX1ez4D2ORtXxssxiyogayjkv1cwEjcCqLhptI+zbY=";
    };
  
--  propagatedBuildInputs = [
+-  doCheck = !isPy3k;
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-     chardet
-     lml
-     pyexcel-io
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Single API for reading, manipulating and writing data in csv, ods, xls, xlsx and xlsm files";
-     homepage = "http://docs.pyexcel.org/";
-+    changelog = "https://github.com/pyexcel/pyexcel/releases/tag/v${version}";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  pythonImportsCheck = [ "heapdict" ];
+ 
+   meta = with lib; {
+     description = "Heap with decrease-key and increase-key operations";
+-    homepage = "http://stutzbachenterprises.com";
++    homepage = "https://github.com/DanielStutzbach/heapdict";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ teh ];
    };
