@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.13.0 -> 1.13.1
-Date: Fri, 03 Oct 2025 11:37:00 +0000
-Message-ID: <448123.r3298557475@nixpkgs.nixlore.dev>
-In-Reply-To: <448123@nixpkgs.nixlore.dev>
-References: <448123@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: crashes upon trying to access a samba shared folder
+Date: Fri, 03 Oct 2025 11:38:03 +0000
+Message-ID: <448208.c3365364599@nixpkgs.nixlore.dev>
+In-Reply-To: <448208@nixpkgs.nixlore.dev>
+References: <448208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448123#pullrequestreview-3298557475
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448208#issuecomment-3365364599
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Can't reproduce here. What does `coredumpctl info` show?
