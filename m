@@ -1,120 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] home-assistant-custom-components.spook: 3.1.0 -> 4.0.1
-Date: Fri, 03 Oct 2025 23:39:22 +0000
-Message-ID: <448378.patch.eac637e0510a@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.homeassistant-stubs: 2025.10.0 -> 2025.10.1
+Date: Fri, 03 Oct 2025 23:39:23 +0000
+Message-ID: <448378.patch.137560cb50ba@nixpkgs.nixlore.dev>
 In-Reply-To: <448378@nixpkgs.nixlore.dev>
 References: <448378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448378/commits/eac637e0510a5f595c2cd2991ad0dd0821520051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448378/commits/137560cb50ba0ef0ddbe1885a5975f26a4c4437f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/spook/compare/v3.1.0...v4.0.1
-
-Changelog: https://github.com/frenck/spook/releases/tag/v4.0.1
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.10.1
 ---
- .../custom-components/spook/package.nix       |  9 +++--
- .../remove-sub-integration-symlink-hack.patch | 34 +++++++++----------
- 2 files changed, 24 insertions(+), 19 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-index 5848508d29e3..2a4af86c8896 100644
---- a/pkgs/servers/home-assistant/custom-components/spook/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-@@ -10,17 +10,22 @@
- buildHomeAssistantComponent rec {
-   owner = "frenck";
-   domain = "spook";
--  version = "3.1.0";
-+  version = "4.0.1";
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 7512a98e9553..fb08bb681361 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-IV3n++uFSOvQANPfbCeBj3GP0CCL+w9icKp/k5VO3Qg=";
-+    hash = "sha256-0IihrhATgraGmuMRnrbGTUrtlXAR+CooENSIKSWIknY=";
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2025.10.0";
++  version = "2025.10.1";
+   pyproject = true;
+ 
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     tag = version;
+-    hash = "sha256-WxuOHHOgzbF+9XJwn+5dAk+m5hZ4fSRjzhfWEHVghTE=";
++    hash = "sha256-uLr6ZBasZNsCqD2DmOV/zestPW0lak9MSvvvUVWgUqQ=";
    };
  
-   patches = [ ./remove-sub-integration-symlink-hack.patch ];
- 
-+  postPatch = ''
-+    substituteInPlace custom_components/spook/manifest.json \
-+      --replace-fail '"version": "0.0.0"' '"version": "${version}"'
-+  '';
-+
-   dependencies = [
-     pillow
-     fnv-hash-fast
-diff --git a/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch b/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch
-index 4756e4a2c389..30a30d7166fa 100644
---- a/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch
-+++ b/pkgs/servers/home-assistant/custom-components/spook/remove-sub-integration-symlink-hack.patch
-@@ -1,18 +1,18 @@
- diff --git a/custom_components/spook/__init__.py b/custom_components/spook/__init__.py
--index 213fb2c..c7dc299 100644
-+index 1abc79d..68d48d1 100644
- --- a/custom_components/spook/__init__.py
- +++ b/custom_components/spook/__init__.py
--@@ -23,8 +23,6 @@ from .templating import SpookTemplateFunctionManager
-+@@ -22,8 +22,6 @@ from .services import SpookServiceManager
-  from .util import (
--     async_ensure_template_environments_exists,
-      async_forward_setup_entry,
-+     async_setup_all_entity_ids_cache_invalidation,
- -    link_sub_integrations,
- -    unlink_sub_integrations,
-  )
--
-+ 
-  if TYPE_CHECKING:
--@@ -34,48 +32,6 @@ if TYPE_CHECKING:
--
-+@@ -35,48 +33,6 @@ if TYPE_CHECKING:
-+ 
-  async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-      """Set up from a config entry."""
- -    # Symlink all sub integrations from Spook to the parent integrations folder
-@@ -57,22 +57,22 @@ index 213fb2c..c7dc299 100644
- -            severity=ir.IssueSeverity.WARNING,
- -            translation_key="restart_required",
- -        )
--
--     # Ensure template environments exists
--     async_ensure_template_environments_exists(hass)
--@@ -120,4 +76,3 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
--
-+ 
-+     # Forward async_setup_entry to ectoplasms
-+     await async_forward_setup_entry(hass, entry)
-+@@ -131,4 +87,3 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-+ 
-  async def async_remove_entry(hass: HomeAssistant, _: ConfigEntry) -> None:
-      """Remove a config entry."""
- -    await hass.async_add_executor_job(unlink_sub_integrations, hass)
- diff --git a/custom_components/spook/util.py b/custom_components/spook/util.py
--index 32e9bd2..845d463 100644
-+index 6aea27c..1437913 100644
- --- a/custom_components/spook/util.py
- +++ b/custom_components/spook/util.py
--@@ -104,37 +104,6 @@ async def async_forward_platform_entry_setups_to_ectoplasm(
-+@@ -284,37 +284,6 @@ async def async_forward_platform_entry_setups_to_ectoplasm(
-      )
--
--
-+ 
-+ 
- -def link_sub_integrations(hass: HomeAssistant) -> bool:
- -    """Link Spook sub integrations."""
- -    LOGGER.debug("Linking up Spook sub integrations")
-@@ -105,5 +105,5 @@ index 32e9bd2..845d463 100644
- -
- -
-  @callback
-- def async_ensure_template_environments_exists(hass: HomeAssistant) -> None:
--     """Ensure default template environments exist.
-+ def async_get_all_area_ids(hass: HomeAssistant) -> set[str]:
-+     """Return all area IDs, known to Home Assistant."""
+   build-system = [
