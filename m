@@ -1,55 +1,37 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuist: 4.79.7 -> 4.81.1
-Date: Fri, 03 Oct 2025 21:41:25 +0000
-Message-ID: <448346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuist: 4.79.7 -> 4.81.1
+Date: Fri, 03 Oct 2025 21:41:26 +0000
+Message-ID: <448346.patch.5977f1202ecc@nixpkgs.nixlore.dev>
+In-Reply-To: <448346@nixpkgs.nixlore.dev>
+References: <448346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448346/commits/5977f1202eccfbd62efe64d50c818f3c20b8ee9f
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/tuist/tuist/blob/4.81.1/cli/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tu/tuist/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448346
-base-commit: b447d2a2caa5e185e4b73f0c685961d73b1c069b
+diff --git a/pkgs/by-name/tu/tuist/package.nix b/pkgs/by-name/tu/tuist/package.nix
+index 7b7cb6d22bb1..79e6e38c89cb 100644
+--- a/pkgs/by-name/tu/tuist/package.nix
++++ b/pkgs/by-name/tu/tuist/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tuist";
+-  version = "4.79.7";
++  version = "4.81.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/tuist/tuist/releases/download/${finalAttrs.version}/tuist.zip";
+-    hash = "sha256-afZToryR7SXLlS/MKFuQFoBv2JQAaF4bHvEk5tO6xiw=";
++    hash = "sha256-mBgkYcV9p2m53CSHl2FuVLkyQFyPrckt9lgwGiVB3wA=";
+   };
+ 
+   dontUnpack = true;
