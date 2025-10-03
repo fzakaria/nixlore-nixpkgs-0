@@ -1,16 +1,34 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xrandr-invert-colors
-Date: Fri, 03 Oct 2025 09:50:34 +0000
-Message-ID: <446388.c3365060487@nixpkgs.nixlore.dev>
-In-Reply-To: <446388@nixpkgs.nixlore.dev>
-References: <446388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/syncthing: add guiPasswordFile option, add and move Syncthing tests
+Date: Fri, 03 Oct 2025 10:22:17 +0000
+Message-ID: <446197.rc2401463965@nixpkgs.nixlore.dev>
+In-Reply-To: <446197.patch.dffad9dff3a7@nixpkgs.nixlore.dev>
+References: <446197@nixpkgs.nixlore.dev> <446197.patch.dffad9dff3a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446388#issuecomment-3365060487
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197#discussion_r2401463965
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon I just added a review 🙂.
-As for the nick completion, I have no idea why it fails on your side, it seems to work on my side with my own nickname, that's strange...
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -1404,12 +1404,12 @@ in
+> [...]
+> -  syncthing-no-settings = runTest ./syncthing-no-settings.nix;
+> -  syncthing-relay = runTest ./syncthing-relay.nix;
+> +  syncthing = runTest ./syncthing/syncthing.nix;
+> +  syncthing-folders = runTest ./syncthing/syncthing-folders.nix;
+> +  syncthing-init = runTest ./syncthing/syncthing-init.nix;
+> +  syncthing-many-devices = runTest ./syncthing/syncthing-many-devices.nix;
+> +  syncthing-no-settings = runTest ./syncthing/syncthing-no-settings.nix;
+> +  syncthing-relay = runTest ./syncthing/syncthing-relay.nix;
+
+```suggestion
+  syncthing = runTest ./syncthing/main.nix;
+  syncthing-folders = runTest ./syncthing/folders.nix;
+  syncthing-init = runTest ./syncthing/init.nix;
+  syncthing-many-devices = runTest ./syncthing/many-devices.nix;
+  syncthing-no-settings = runTest ./syncthing/no-settings.nix;
+  syncthing-relay = runTest ./syncthing/relay.nix
+```
