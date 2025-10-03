@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.qcs-sdk-python: 0.21.18 -> 0.21.19
-Date: Fri, 03 Oct 2025 11:58:14 +0000
-Message-ID: <448218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.qcs-sdk-python: 0.21.18 -> 0.21.19
+Date: Fri, 03 Oct 2025 11:58:15 +0000
+Message-ID: <448218.patch.f8ee30901a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <448218@nixpkgs.nixlore.dev>
+References: <448218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448218/commits/f8ee30901a9ef6d7f8cfb2003fbf72c5e745036f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,72 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/rigetti/qcs-sdk-rust/compare/python/v0.21.18...python/v0.21.19
 
 Changelog: https://github.com/rigetti/qcs-sdk-rust/blob/python/v0.21.19/crates/python/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/qcs-sdk-python/default.nix   | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448218
-base-commit: cc1003a2ceed7f83953f3b743e01aeddfe043161
+diff --git a/pkgs/development/python-modules/qcs-sdk-python/default.nix b/pkgs/development/python-modules/qcs-sdk-python/default.nix
+index bded61ec97cd..208ee5f1fa7b 100644
+--- a/pkgs/development/python-modules/qcs-sdk-python/default.nix
++++ b/pkgs/development/python-modules/qcs-sdk-python/default.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitUpdater,
+   opentelemetry-api,
+   opentelemetry-sdk,
+   pytest-asyncio,
+@@ -11,25 +11,24 @@
+   qcs-api-client-common,
+   quil,
+   rustPlatform,
+-  libiconv,
+   syrupy,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "qcs-sdk-python";
+-  version = "0.21.18";
++  version = "0.21.19";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rigetti";
+     repo = "qcs-sdk-rust";
+     tag = "python/v${version}";
+-    hash = "sha256-uN9SQnQR5y4gyJeQI5H04hT1OL1ZQBwCdz8GkNMMTLY=";
++    hash = "sha256-116+DbsvLBNWjyeGcm3+zrmY9HKWONii2Me0XjEGACo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-PqQMG8RKF8Koz796AeoG/X9SeL1TruwOVPqwfKuq984=";
++    hash = "sha256-+F7PRBg73GFSeUCmt5NWa+gBhuZU5J7F5TGqRJKqwGc=";
+   };
+ 
+   buildAndTestSubdir = "crates/python";
+@@ -48,10 +47,6 @@ buildPythonPackage rec {
+     tracing-opentelemetry = [ opentelemetry-api ];
+   };
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    libiconv
+-  ];
+-
+   nativeCheckInputs = [
+     opentelemetry-sdk
+     pytest-asyncio
+@@ -72,6 +67,10 @@ buildPythonPackage rec {
+     "test_qvm_tracing"
+   ];
+ 
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "python/v";
++  };
++
+   meta = {
+     changelog = "https://github.com/rigetti/qcs-sdk-rust/blob/${src.tag}/crates/python/CHANGELOG.md";
+     description = "Python interface for the QCS Rust SDK";
