@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commonsIo: 2.19.0 -> 2.20.0
-Date: Fri, 03 Oct 2025 13:06:35 +0000
-Message-ID: <448230.patch.84160ebefaa0@nixpkgs.nixlore.dev>
-In-Reply-To: <448230@nixpkgs.nixlore.dev>
-References: <448230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 140.0.7339.207 -> 141.0.7390.54
+Date: Fri, 03 Oct 2025 13:07:39 +0000
+Message-ID: <448206.c3365624695@nixpkgs.nixlore.dev>
+In-Reply-To: <448206@nixpkgs.nixlore.dev>
+References: <448206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448230/commits/84160ebefaa0dae5e82833a2852a80797ffc5b1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448206#issuecomment-3365624695
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commonsIo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/commonsIo/package.nix b/pkgs/by-name/co/commonsIo/package.nix
-index ef7dc20cfcd8..06eaa4e96a6b 100644
---- a/pkgs/by-name/co/commonsIo/package.nix
-+++ b/pkgs/by-name/co/commonsIo/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.19.0";
-+  version = "2.20.0";
-   pname = "commons-io";
- 
-   src = fetchurl {
-     url = "mirror://apache/commons/io/binaries/${pname}-${version}-bin.tar.gz";
--    sha256 = "sha256-zhS4nMCrwL2w2qNXco5oRkXSiOzzepD6EiZzmCgfnNI=";
-+    sha256 = "sha256-+hNGq8TV4g8w9Q2df9kpYniBg1h8dOX6mF/1kk4VLcw=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448206`
+Commit: [`04f09a5ef73ca78dbf4fd6d161e4e91040e7abdd`](https://github.com/NixOS/nixpkgs/commit/04f09a5ef73ca78dbf4fd6d161e4e91040e7abdd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04f09a5ef73ca78dbf4fd6d161e4e91040e7abdd..pull/448206/head))
+Merge: [`457797b4412085fbb1a4090adcf229f0db587a6b`](https://github.com/NixOS/nixpkgs/commit/457797b4412085fbb1a4090adcf229f0db587a6b)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/18222927772
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
