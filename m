@@ -1,40 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.universal-silabs-flasher: 0.0.34 -> 0.0.35
-Date: Fri, 03 Oct 2025 23:39:19 +0000
-Message-ID: <448378.patch.5d270a2602d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] home-assistant: 2025.10.0 -> 2025.10.1
+Date: Fri, 03 Oct 2025 23:39:20 +0000
+Message-ID: <448378.patch.fa6a6ef84ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <448378@nixpkgs.nixlore.dev>
 References: <448378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448378/commits/5d270a2602d3bc7247f5f8d45c882b0779f2b671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448378/commits/fa6a6ef84ad6685fc73397a9c891cdc08e68c26d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.35
+https://github.com/home-assistant/core/releases/tag/2025.10.1
 ---
- .../python-modules/universal-silabs-flasher/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index 2d65e65880b3..797f9b71a849 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index d0d12067eeed..8e56ef1c9be6 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "universal-silabs-flasher";
--  version = "0.0.34";
-+  version = "0.0.35";
-   pyproject = true;
+ {
+-  version = "2025.10.0";
++  version = "2025.10.1";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 88712d93b1d4..d0deaf0ff42e 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -330,7 +330,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "universal-silabs-flasher";
-     tag = "v${version}";
--    hash = "sha256-08ay5W5DHY1GwzZDwjPGPnVjXfHgiwWUIHzuAZZpS9M=";
-+    hash = "sha256-6NOcEH1UUicZHKOQ91o4l7JiC1Qwpc8vWyRR7TRENqs=";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2025.10.0";
++  hassVersion = "2025.10.1";
+ 
+ in
+ python.pkgs.buildPythonApplication rec {
+@@ -351,13 +351,13 @@ python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-E+rA6Pwzcoz0yPmbZ8NqEswZQ1Kmdc9H2BXZTgjnumk=";
++    hash = "sha256-1C7Lg/pL1C+pUoo4RiL1TVECTqtEn6jnZ6muLohYPcw=";
    };
  
-   postPatch = ''
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-6HmHTG37hLtBFX/lMbqoNUrbVJjdTswug41y7ziuHdg=";
++    hash = "sha256-cVARVLg80wVkruSed7ywrnK+lutLWbMJL2MBIwAapBA=";
+   };
+ 
+   build-system = with python.pkgs; [
