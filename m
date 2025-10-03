@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.narwhals: 2.4.0 -> 2.6.0
-Date: Fri, 03 Oct 2025 22:37:15 +0000
-Message-ID: <447661.c3367432561@nixpkgs.nixlore.dev>
-In-Reply-To: <447661@nixpkgs.nixlore.dev>
-References: <447661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxtyping: 0.3.2 -> 0.3.3
+Date: Fri, 03 Oct 2025 22:49:06 +0000
+Message-ID: <447775.c3367452754@nixpkgs.nixlore.dev>
+In-Reply-To: <447775@nixpkgs.nixlore.dev>
+References: <447775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447661#issuecomment-3367432561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447775#issuecomment-3367452754
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/448044 and https://github.com/NixOS/nixpkgs/pull/448344 for the failures.
+Blocked by #448044.
