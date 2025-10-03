@@ -1,61 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: 2.10.38 -> 3.0.4
-Date: Fri, 03 Oct 2025 19:08:37 +0000
-Message-ID: <448263.c3366891775@nixpkgs.nixlore.dev>
-In-Reply-To: <448263@nixpkgs.nixlore.dev>
-References: <448263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] sentry-cli: fix on macOS
+Date: Fri, 03 Oct 2025 19:10:06 +0000
+Message-ID: <448301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448263#issuecomment-3366891775
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448301
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 448263`
-Commit: `dbafee5cd0f18d715418a7c1f06416fbfc160f29`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- tests.nixos-functions.nixos-test
-
-  :x: 1 package failed to build:
-
-- toppler
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-toppler
-<pre>In file included from datafile/graphics.c:7:
-datafile/colorreduction.h: In function &#x27;Uint32 count(SDL_Surface*)&#x27;:
-datafile/colorreduction.h:15:17: warning: comparison of integer expressions of different signedness: &#x27;Uint32&#x27; {aka &#x27;unsigned int&#x27;} and &#x27;int&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-sign-compare-Wsign-compare8;;]
-   15 |   for (y = 0; y &lt; s-&gt;h; y++) {
-      |               ~~^~~~~~
-datafile/colorreduction.h:17:19: warning: comparison of integer expressions of different signedness: &#x27;Uint32&#x27; {aka &#x27;unsigned int&#x27;} and &#x27;int&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-sign-compare-Wsign-compare8;;]
-   17 |     for (x = 0; x &lt; s-&gt;w; x++) {
-      |                 ~~^~~~~~
-In file included from datafile/menu_pov/tower2inc.cc:9:
-src/archi.cc:26:17: warning: &#x27;uint32_t byteswap(uint32_t)&#x27; defined but not used [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-unused-function-Wunused-function8;;]
-   26 | static uint32_t byteswap(uint32_t v)
-      |                 ^~~~~~~~
-datafile/graphics.c: In function &#x27;void putstein_pinacle(short unsigned int, short unsigned int, short unsigned int, double, double, double)&#x27;:
-datafile/graphics.c:349:14: warning: variable &#x27;b3&#x27; set but not used [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-unused-but-set-variable-Wunused-but-set-variable8;;]
-  349 |   static int b3 = 0;
-      |              ^~
-datafile/graphics.c: In function &#x27;void createzinne(short unsigned int, double)&#x27;:
-datafile/graphics.c:518:19: warning: variable &#x27;xl&#x27; set but not used [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wno-unused-but-set-variable-Wunused-but-set-variable8;;]
-  518 |   long t, x1, x2, xl;
-      |                   ^~</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/448301
+base-commit: a1593cd22d7ed2c6ea9d0c76f58c650ff9b6910b
