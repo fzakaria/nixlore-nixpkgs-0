@@ -1,86 +1,128 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.pydantic-docs: init at unstable-2026-01-23
-Date: Fri, 03 Oct 2025 15:36:53 +0000
-Message-ID: <448269.patch.ac859043f66b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.pydantic.doc: build offline documentation
+Date: Fri, 03 Oct 2025 15:36:54 +0000
+Message-ID: <448269.patch.e18f10b09253@nixpkgs.nixlore.dev>
 In-Reply-To: <448269@nixpkgs.nixlore.dev>
 References: <448269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448269/commits/ac859043f66b30f94aa9248b913d285d84f96c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448269/commits/e18f10b09253618ce4bf10c5dd9e705d7fadea97
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has no releases or tags, and is not published on PyPi; it
-only exists to build the python3.pkgs.pydantic documentation.
+Since documentation is built in a separate derivation to avoid infinite
+recursion, this is no-rebuild change.
 ---
- .../python-modules/pydantic-docs/default.nix  | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-docs/default.nix
+ .../python-modules/pydantic/default.nix       | 86 +++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pydantic-docs/default.nix b/pkgs/development/python-modules/pydantic-docs/default.nix
-new file mode 100644
-index 000000000000..14c796b2d444
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-docs/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  click,
-+  markdown,
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index a34ffbb95b29..7e641d828e53 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -1,10 +1,30 @@
+ {
++  stdenv,
+   lib,
+   python,
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchpatch,
+ 
++  # documentation
++  autoflake,
++  beautifulsoup4,
++  build,
++  mike,
 +  mkdocs,
++  mkdocs-exclude,
 +  mkdocs-material,
-+  pymdown-extensions,
-+  ruamel-yaml,
-+}:
++  mkdocs-redirects,
++  mkdocstrings,
++  mkdocstrings-python,
++  pydantic-docs,
++  pydantic-extra-types,
++  pydantic-settings,
++  pyupgrade,
++  ruff,
++  tomli,
++  pydantic,
 +
-+buildPythonPackage {
-+  pname = "pydantic-docs";
-+  version = "unstable-2026-01-23";
-+  pyproject = true;
+   # build-system
+   hatchling,
+   hatch-fancy-pypi-readme,
+@@ -84,6 +104,72 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pydantic" ];
+ 
++  passthru = {
++    # Can't build the documentation as output of the main derivation, since
++    # "mkdocstrings-python" indirectly depends on pydantic, causing infinite
++    # recursion.
++    #
++    # Adjust "name" output derivation to replicate look-and-feel of "doc" output,
++    # though.
++    doc = stdenv.mkDerivation {
++      inherit (pydantic) src version;
++      name = "${pydantic.name}-doc";
 +
-+  src = fetchFromGitHub {
-+    owner = "pydantic";
-+    repo = "pydantic-docs";
-+    rev = "6a53b295cad781f92a8485d7217964b571426269";
-+    hash = "sha256-mEjsZVBuPXR7gvzw9h/3v7/SvuZQnT7uiAtTAX859S8=";
++      nativeBuildInputs = [
++        autoflake
++        beautifulsoup4
++        build
++        mike
++        mkdocs
++        mkdocs-exclude
++        mkdocs-material
++        mkdocs-material.optional-dependencies.imaging
++        mkdocs-redirects
++        mkdocstrings
++        mkdocstrings-python
++        pydantic
++        pydantic-docs
++        pydantic-core
++        pydantic-extra-types
++        pydantic-settings
++        python
++        pyupgrade
++        ruff
++        tomli
++      ];
++
++      #  * Patch-out LLM plugin for mkdocs which is not packaged in nixpkgs.
++      #  * Patch-out social plugin that tries to download fonts from goodle.
++      #  * Patch upstream build system to get "pydantic-settings" documentation
++      #    from the source of another package, and not from github.
++      patchPhase = ''
++        awk '/^-/         { skip = 0 }
++             /^- social/  { skip = 1 }
++             /^- llmstxt/ { skip = 1 }
++                          { if (!skip) print; }
++        ' mkdocs.yml > mkdocs.yml~
++        mv mkdocs.yml~ mkdocs.yml
++        cat << EOF >> docs/plugins/main.py
++        def render_pydantic_settings(markdown: str, page: Page) -> str | None:
++            if page.file.src_uri != 'concepts/pydantic_settings.md':
++                return None
++            with open("${pydantic-settings.src}/docs/index.md") as fp:
++                return re.sub(r'{{ *pydantic_settings *}}', fp.read(), markdown)
++        EOF
++      '';
++
++      buildPhase = ''
++        mkdocs build --no-strict
++      '';
++
++      # Follow the "sphinxHook" conventions.
++      installPhase = ''
++        mkdir -p $out/share/doc
++        cp -r ./site $out/share/doc/${pydantic.name}
++      '';
++    };
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    click
-+    markdown
-+    mkdocs
-+    mkdocs-material
-+    pymdown-extensions
-+    ruamel-yaml
-+  ];
-+
-+  pythonImportsCheck = [ "pydantic_docs.mdext" ];
-+
-+  meta = {
-+    description = "Common infrastructure to build documentation for the Pydantic projects";
-+    homepage = "https://github.com/pydantic/pydantic-docs";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kaction ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d63ceadbc1cb..e73cd6d6e025 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13522,6 +13522,8 @@ self: super: with self; {
- 
-   pydantic-core = callPackage ../development/python-modules/pydantic-core { };
- 
-+  pydantic-docs = callPackage ../development/python-modules/pydantic-docs { };
-+
-   pydantic-extra-types = callPackage ../development/python-modules/pydantic-extra-types { };
- 
-   pydantic-graph = callPackage ../development/python-modules/pydantic-graph { };
+   meta = {
+     description = "Data validation and settings management using Python type hinting";
+     homepage = "https://github.com/pydantic/pydantic";
