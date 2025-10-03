@@ -1,12 +1,12 @@
 From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msgpack-tools: unbreak
-Date: Fri, 03 Oct 2025 20:06:50 +0000
-Message-ID: <436281.rc2403229971@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 21:16:46 +0000
+Message-ID: <436281.rc2403372955@nixpkgs.nixlore.dev>
 In-Reply-To: <436281.rc2402583879@nixpkgs.nixlore.dev>
 References: <436281@nixpkgs.nixlore.dev> <436281.rc2402583879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2403229971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2403372955
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-hyiXygbAHnNgF4TIg+DemBvtdBnSgJ7fAhknVuL+T/c=";
 > +  };
 
-@SuperSandro2000 maybe, but it's not straightforward. It expects those tarballs to exist in a certain location, and tries to fetch them if they don't. I was able to patch that out, but it fails to build, because our version of mpack doesn't copy the header files.
-
-~My attempt is here: https://gist.github.com/deejayem/51e843e46dbcb92982522074c0b5f0e5~
-
-So we can either go with the version on this PR, or we can look at updating mpack to copy the header files, if you think that approach is better.
+I'm not sure it would work though, as it also wants access to the C code for mpack and libb64.
