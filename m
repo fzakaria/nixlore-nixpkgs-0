@@ -1,17 +1,15 @@
-From: "srieger1" <srieger1@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: 0.69.3 -> 0.70.2
-Date: Fri, 03 Oct 2025 07:48:59 +0000
-Message-ID: <448035.c3364648515@nixpkgs.nixlore.dev>
-In-Reply-To: <448035@nixpkgs.nixlore.dev>
-References: <448035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] open-vm-tools: 12.5.2 -> 12.5.4
+Date: Fri, 03 Oct 2025 08:01:40 +0000
+Message-ID: <447943.c3364684785@nixpkgs.nixlore.dev>
+In-Reply-To: <447943@nixpkgs.nixlore.dev>
+References: <447943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448035#issuecomment-3364648515
-X-GitHub-Login: srieger1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447943#issuecomment-3364684785
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry! Thank you @acid-bong for pointing out helpful hints! Forgot to squash commits and will avoid syncing the fork (accidentally clicked on sync in GitHub web interface). 
-
-Should be fixed now?
+Given the approvals, I'm moving to merge this. Thanks for the reviews/checks :)
