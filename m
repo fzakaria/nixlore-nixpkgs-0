@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapweb: 0.9.1 -> 0.9.2
-Date: Fri, 03 Oct 2025 21:39:35 +0000
-Message-ID: <448124.r3301063624@nixpkgs.nixlore.dev>
-In-Reply-To: <448124@nixpkgs.nixlore.dev>
-References: <448124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0: 1.30.0 -> 1.31.0
+Date: Fri, 03 Oct 2025 21:39:50 +0000
+Message-ID: <448126.r3301064141@nixpkgs.nixlore.dev>
+In-Reply-To: <448126@nixpkgs.nixlore.dev>
+References: <448126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448124#pullrequestreview-3301063624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448126#pullrequestreview-3301064141
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
