@@ -1,120 +1,38 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] bcachefs-kernel-module: init at 1.31.3
-Date: Fri, 03 Oct 2025 10:34:26 +0000
-Message-ID: <448195.patch.0e14bc81117a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] Partially revert "nixos/bcachefs: remove linuxPackages_latest requirement"
+Date: Fri, 03 Oct 2025 10:34:27 +0000
+Message-ID: <448195.patch.24c828789b73@nixpkgs.nixlore.dev>
 In-Reply-To: <448195@nixpkgs.nixlore.dev>
 References: <448195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/0e14bc81117ab2352a5e3195fabbda721f1b76fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/24c828789b739d90e60256655d9bfee8105a618f
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7582c9166d53e749f859604c56445781e27a749f)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix    | 10 ++++
- .../linux/bcachefs-kernel-module/default.nix  | 48 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  2 +
- 3 files changed, 60 insertions(+)
- create mode 100644 pkgs/os-specific/linux/bcachefs-kernel-module/default.nix
+This reverts commit afbaa572ed2747442bf2256ddb2572a4066fe78f.
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 3d15aad3ae4f..db2c7254ca5b 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -67,16 +67,26 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-04YrgYfhZ5NfA2BcF2H6Np1SXRiH6CJpkgc9hzlbMAo=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "dkms"
-+  ];
+Bcachefs upstream recommends using the latest kernel for best compatibility.
+
+(cherry picked from commit f93738d6a24e3be8bdada1a9f6613b8864ac1607)
+---
+ nixos/modules/tasks/filesystems/bcachefs.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 1afc60b970a1..20324a144362 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -231,6 +231,10 @@ in
+     lib.mkMerge [
+       {
+         inherit assertions;
 +
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-     "VERSION=${finalAttrs.version}"
-     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
-+    "DKMSDIR=${placeholder "dkms"}"
- 
-     # Tries to install to the 'systemd-minimal' and 'udev' nix installation paths
-     "PKGCONFIG_SERVICEDIR=$(out)/lib/systemd/system"
-     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
-   ]
-   ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
-+  installFlags = [
-+    "install"
-+    "install_dkms"
-+  ];
- 
-   env = {
-     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-diff --git a/pkgs/os-specific/linux/bcachefs-kernel-module/default.nix b/pkgs/os-specific/linux/bcachefs-kernel-module/default.nix
-new file mode 100644
-index 000000000000..a43e55225681
---- /dev/null
-+++ b/pkgs/os-specific/linux/bcachefs-kernel-module/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenv,
-+  bcachefs-tools,
-+  kernelModuleMakeFlags,
-+  kernel,
-+}:
++        # Bcachefs upstream recommends using the latest kernel
++        boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 +
-+stdenv.mkDerivation {
-+  pname = "bcachefs";
-+  version = "${kernel.version}-${bcachefs-tools.version}";
-+
-+  __structuredAttrs = true;
-+
-+  src = bcachefs-tools.dkms;
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  enableParallelBuilding = true;
-+
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    inherit (bcachefs-tools.passthru) tests;
-+  };
-+
-+  meta = {
-+    description = "out-of-tree bcachefs kernel module";
-+
-+    inherit (bcachefs-tools.meta)
-+      homepage
-+      license
-+      maintainers
-+      platforms
-+      ;
-+
-+    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.18");
-+  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d85d74248cc7..8dfff8c23842 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -383,6 +383,8 @@ in
- 
-         bbswitch = callPackage ../os-specific/linux/bbswitch { };
- 
-+        bcachefs = callPackage ../os-specific/linux/bcachefs-kernel-module { };
-+
-         ch9344 = callPackage ../os-specific/linux/ch9344 { };
- 
-         chipsec = callPackage ../tools/security/chipsec {
+         # needed for systemd-remount-fs
+         system.fsPackages = [ cfg.package ];
+         services.udev.packages = [ cfg.package ];
