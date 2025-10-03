@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.dolphin: crashes upon trying to access a samba shared folder
-Date: Fri, 03 Oct 2025 15:45:45 +0000
-Message-ID: <448208.c3366238478@nixpkgs.nixlore.dev>
-In-Reply-To: <448208@nixpkgs.nixlore.dev>
-References: <448208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: 2.10.38 -> 3.0.4
+Date: Fri, 03 Oct 2025 15:47:32 +0000
+Message-ID: <448263.c3366245516@nixpkgs.nixlore.dev>
+In-Reply-To: <448263@nixpkgs.nixlore.dev>
+References: <448263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448208#issuecomment-3366238478
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448263#issuecomment-3366245516
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We know exactly what the issue is with DrKonqi and it will be fixed once all the required infrastructure is set up.
+Thanks. Sounds good.
+
+Though note that `gimp3` still does not support Darwin.
+
+Also several packages have `gimp` in dependencies (e.g. gutenprint) so we might need to check if they still work with the change.
