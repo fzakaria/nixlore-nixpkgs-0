@@ -1,18 +1,17 @@
-From: "martinfarnan" <martinfarnan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: picoscope: Unsupported device
-Date: Wed, 01 Oct 2025 07:24:17 +0000
-Message-ID: <429209.c3355087948@nixpkgs.nixlore.dev>
-In-Reply-To: <429209@nixpkgs.nixlore.dev>
-References: <429209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ankiAddons.puppy-reinforcement: init at 1.1.1
+Date: Fri, 03 Oct 2025 06:25:36 +0000
+Message-ID: <429180.c3364423990@nixpkgs.nixlore.dev>
+In-Reply-To: <429180@nixpkgs.nixlore.dev>
+References: <429180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429209#issuecomment-3355087948
-X-GitHub-Login: martinfarnan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429180#issuecomment-3364423990
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I check the comments for the changes https://github.com/NixOS/nixpkgs/pull/446030 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Several devices are working, including a 2 series... 
-Martin
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2572
