@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytibber: 0.32.1 -> 0.32.2
-Date: Fri, 03 Oct 2025 23:16:14 +0000
-Message-ID: <448212.closed.1759533374@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 23:16:15 +0000
+Message-ID: <448212.reopened.1759533375@nixpkgs.nixlore.dev>
 In-Reply-To: <448212@nixpkgs.nixlore.dev>
 References: <448212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
