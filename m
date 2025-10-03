@@ -1,29 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-sync: Add package brave-sync to nixpkgs.
-Date: Fri, 03 Oct 2025 00:22:41 +0000
-Message-ID: <448018.rc2400442945@nixpkgs.nixlore.dev>
-In-Reply-To: <448018.patch.bb616949db9d@nixpkgs.nixlore.dev>
-References: <448018@nixpkgs.nixlore.dev> <448018.patch.bb616949db9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vllm: 0.10.1.1 -> 0.10.2
+Date: Fri, 03 Oct 2025 00:25:13 +0000
+Message-ID: <447722.c3363705854@nixpkgs.nixlore.dev>
+In-Reply-To: <447722@nixpkgs.nixlore.dev>
+References: <447722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448018#discussion_r2400442945
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447722#issuecomment-3363705854
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brave-sync/package.nix b/pkgs/by-name/br/brave-sync/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  # Network tests hang (only in the nixbld environment) and there
-> +  # are a few timeouts. Disabling for now.
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Sync server implemented in go to communicate with Brave sync clients.";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Sync server implemented in go to communicate with Brave sync clients";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447722`
+Commit: `a4e10ee271237cf6c8c53fa3152b7f1cc6f20706`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.blake3
+- python312Packages.blake3.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.blake3
+- python313Packages.blake3.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
