@@ -1,23 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
-Date: Fri, 03 Oct 2025 14:53:21 +0000
-Message-ID: <447785.rc2402257046@nixpkgs.nixlore.dev>
-In-Reply-To: <447785.patch.6dd8ec6dea48@nixpkgs.nixlore.dev>
-References: <447785@nixpkgs.nixlore.dev> <447785.patch.6dd8ec6dea48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.docker.docker: init at 0.17.0
+Date: Fri, 03 Oct 2025 14:54:10 +0000
+Message-ID: <447852.c3366036194@nixpkgs.nixlore.dev>
+In-Reply-To: <447852@nixpkgs.nixlore.dev>
+References: <447852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785#discussion_r2402257046
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447852#issuecomment-3366036194
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-> @@ -41,7 +60,7 @@ rustPlatform.buildRustPackage rec {
->      description = "Like IntelliSense, but for shells";
->      homepage = "https://github.com/lasantosr/intelli-shell";
->      license = licenses.asl20;
-> -    maintainers = with maintainers; [ iogamaster ];
-> +    maintainers = with maintainers; [ lasantosr ];
-
-Best not remove a maintainer when adding yourself
+Thank you for your first contribution, welcome aboard :)
