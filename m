@@ -1,34 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] scx.full: 1.0.16 -> 1.0.17
-Date: Fri, 03 Oct 2025 07:58:47 +0000
-Message-ID: <448168.patch.f4a3704c036e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] jetbrains-toolbox: 2.9.0.56191 -> 2.9.1.58121
+Date: Fri, 03 Oct 2025 07:58:48 +0000
+Message-ID: <448168.patch.e5b2df2051bb@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/f4a3704c036e848f146f485a0cc5ef79893ae87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/e5b2df2051bb5424a05e9d533acf0d4519fae513
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/scx/version.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/je/jetbrains-toolbox/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
-index 67d5cb1bed11..f655beec2bb9 100644
---- a/pkgs/os-specific/linux/scx/version.json
-+++ b/pkgs/os-specific/linux/scx/version.json
-@@ -1,8 +1,8 @@
- {
-   "scx": {
--    "version": "1.0.16",
--    "hash": "sha256-fL8SlwIJOEme3bUTk1huv61jg/2QUWtUFaplM3DmCWI=",
--    "cargoHash": "sha256-CrQclEsb/Bkoe3SI069vKWiIUepk8f1Tts1MKpgphsM="
-+    "version": "1.0.17",
-+    "hash": "sha256-UhFHT8cSrdjhSqjj4qFzn5UvfPOLPwrBh1ytL2gFhzU=",
-+    "cargoHash": "sha256-yQM2zx1IzGjegwLK4epsluWl8m5RSP3jB00Lpd8+TLE="
-   },
-   "bpftool": {
-     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+index 5f96887477de..73e75055e476 100644
+--- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
++++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+@@ -10,7 +10,7 @@
+ 
+ let
+   pname = "jetbrains-toolbox";
+-  version = "2.9.0.56191";
++  version = "2.9.1.58121";
+ 
+   updateScript = ./update.sh;
+ 
+@@ -55,10 +55,10 @@ let
+         aarch64 = "-arm64";
+       };
+       hash = selectSystem {
+-        x86_64-linux = "sha256-alhX+m7AQgvrzEGBdJQ4j10IsbNpuTqQEMXFjriu1ms=";
+-        aarch64-linux = "sha256-sUL5FeySOLiy3H2DeY7orPlkC4KsYlcA2pw0B5dWw78=";
+-        x86_64-darwin = "sha256-qC0jmRmREUqixlhcSWuHCbE4NecQaj7E9mjc3u4wq2I=";
+-        aarch64-darwin = "sha256-cTc0s/DwCYyPwPWUcWcMcZTGVIxpDQsNYG3yoKyx5Tw=";
++        x86_64-linux = "sha256-RrE5NACYPS+ekZYFl/6MOTHOmn0u4zn7pi1q/prmr+s=";
++        aarch64-linux = "sha256-z5Bm761XjmkX1vq0ygx3bQpsdK7HN5KcJl6mojt9hXg=";
++        x86_64-darwin = "sha256-GbdLpUSn0nlGIwsuKq5AIaizbd4fIpM8QKsQEbhFwXc=";
++        aarch64-darwin = "sha256-tSqUvIfNt8iyLof8UU0A40mI9EpFABxDE+1B1adSQ/o=";
+       };
+     in
+     selectKernel {
