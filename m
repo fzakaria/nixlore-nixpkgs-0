@@ -1,19 +1,36 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
-Date: Fri, 03 Oct 2025 18:10:26 +0000
-Message-ID: <448244.r3300123430@nixpkgs.nixlore.dev>
-In-Reply-To: <448244@nixpkgs.nixlore.dev>
-References: <448244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo-rs: 0.2.8 -> 0.2.9
+Date: Fri, 03 Oct 2025 18:10:31 +0000
+Message-ID: <448294.c3366734132@nixpkgs.nixlore.dev>
+In-Reply-To: <448294@nixpkgs.nixlore.dev>
+References: <448294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#pullrequestreview-3300123430
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448294#issuecomment-3366734132
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Tested that both games work on `aarch64-linux` with GOG files. I left a few suggestions, these should apply equally well to the Fallout 2.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The diffs would be easier to review if modernization and moving to `by-name` were in separate commits.
+Command: `nixpkgs-review pr 448294 --additional-package sudo-rs.tests`
+Commit: `3a9a257d6bb755dfabb1c0bffe78ccb5af06161f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sudo-rs
+- sudo-rs.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sudo-rs
+- sudo-rs.tests
