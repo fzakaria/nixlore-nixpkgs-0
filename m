@@ -1,55 +1,56 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.30.8 -> 1.30.9
-Date: Fri, 03 Oct 2025 17:18:51 +0000
-Message-ID: <448283.c3366545949@nixpkgs.nixlore.dev>
-In-Reply-To: <448283@nixpkgs.nixlore.dev>
-References: <448283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.typer{,-slim}: 0.17.4 -> 0.19.2
+Date: Fri, 03 Oct 2025 17:29:40 +0000
+Message-ID: <448286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448283#issuecomment-3366545949
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448286
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/fastapi/typer/releases/tag/0.19.2
+Diff: https://github.com/fastapi/typer/compare/0.17.4...0.19.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 448283`
-Commit: [`e57aba5313de0f682108a9c78947c0b61b922745`](https://github.com/NixOS/nixpkgs/commit/e57aba5313de0f682108a9c78947c0b61b922745) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e57aba5313de0f682108a9c78947c0b61b922745..pull/448283/head))
-Merge: [`02d538abc6e216c51fbf9d679cb6b612b7e0fa2d`](https://github.com/NixOS/nixpkgs/commit/02d538abc6e216c51fbf9d679cb6b612b7e0fa2d)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/18228816188
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gallery-dl
-- gallery-dl.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/448286
+base-commit: c2123cc2ba8ff08a8f3c7ddc231414b7cea56bb8
