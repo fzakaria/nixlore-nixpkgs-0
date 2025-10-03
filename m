@@ -1,15 +1,16 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 143.0 -> 143.0.1
-Date: Fri, 03 Oct 2025 11:54:33 +0000
-Message-ID: <447844.merged.1759492473@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 11:55:13 +0000
+Message-ID: <447844.c3365405209@nixpkgs.nixlore.dev>
 In-Reply-To: <447844@nixpkgs.nixlore.dev>
 References: <447844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447844
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447844#issuecomment-3365405209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc1003a2ceed7f83953f3b743e01aeddfe043161.
+Successfully created backport PR for `release-25.05`:
+- #448214
