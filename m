@@ -1,17 +1,15 @@
-From: "lasantosr" <lasantosr@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
-Date: Fri, 03 Oct 2025 16:53:28 +0000
-Message-ID: <447785.c3366445524@nixpkgs.nixlore.dev>
-In-Reply-To: <447785@nixpkgs.nixlore.dev>
-References: <447785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [25.05] diffoscope: 295 -> 304
+Date: Fri, 03 Oct 2025 18:13:13 +0000
+Message-ID: <447829.merged.1759515193@nixpkgs.nixlore.dev>
+In-Reply-To: <447829@nixpkgs.nixlore.dev>
+References: <447829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785#issuecomment-3366445524
-X-GitHub-Login: lasantosr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447829
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've already solved the merge conflict, not sure how to remove the label.
-
-Edit: It seems like it was automatic 😅
+Merged into release-25.05 as 6d50596beb5762e3e81211056e14ec4ef9787767.
