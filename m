@@ -1,31 +1,35 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nftables: fix build failure
-Date: Fri, 03 Oct 2025 07:58:31 +0000
-Message-ID: <448168.patch.3c30b4cc880d@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] rime-moegirl: 20250909 -> 20251009
+Date: Fri, 03 Oct 2025 07:58:32 +0000
+Message-ID: <448168.patch.b3461467af75@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/3c30b4cc880d53e119353e3824eb68f5f7f7164f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/b3461467af753ef53fa936a0180adc3f2bd37e41
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nftables/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ri/rime-moegirl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index c60be5f264bd..2e8c760fa504 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optional withCli libedit
-   ++ lib.optional withXtables iptables;
+diff --git a/pkgs/by-name/ri/rime-moegirl/package.nix b/pkgs/by-name/ri/rime-moegirl/package.nix
+index d599fab6c184..10597a8092e8 100644
+--- a/pkgs/by-name/ri/rime-moegirl/package.nix
++++ b/pkgs/by-name/ri/rime-moegirl/package.nix
+@@ -5,10 +5,10 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "rime-moegirl";
+-  version = "20250909";
++  version = "20251009";
+   src = fetchurl {
+     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict.yaml";
+-    hash = "sha256-wsxtiTOg9/yzdkhTuLwdfLev0MAzXWID96bq1AyJN6k=";
++    hash = "sha256-8WmfnkfTg8zdMKvn3I+Ag5KYjdbUpeWhgeSEEc/WUss=";
+   };
  
--  env.NIX_LDFLAGS = if stdenv.hostPlatform.isStatic then "-lncursesw" else null;
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-lncursesw";
- 
-   configureFlags = [
-     "--with-json"
+   dontUnpack = true;
