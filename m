@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scotch: 7.0.9 -> 7.0.10
-Date: Fri, 03 Oct 2025 03:42:23 +0000
-Message-ID: <447645.merged.1759462943@nixpkgs.nixlore.dev>
-In-Reply-To: <447645@nixpkgs.nixlore.dev>
-References: <447645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openlinkhub: init
+Date: Fri, 03 Oct 2025 03:56:35 +0000
+Message-ID: <447973.rc2400712684@nixpkgs.nixlore.dev>
+In-Reply-To: <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
+References: <447973@nixpkgs.nixlore.dev> <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447645
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973#discussion_r2400712684
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd92809687662b513223fbecec00af3ba04ac3ee.
+> diff --git a/nixos/modules/programs/openlinkhub.nix b/nixos/modules/programs/openlinkhub.nix
+> @@ -0,0 +1,58 @@
+> +{
+
+Remember to add to module-list
