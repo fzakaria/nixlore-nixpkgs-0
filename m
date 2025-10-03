@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-storage: 23.0.1 -> 23.1.0
-Date: Fri, 03 Oct 2025 22:57:36 +0000
-Message-ID: <448135.merged.1759532256@nixpkgs.nixlore.dev>
-In-Reply-To: <448135@nixpkgs.nixlore.dev>
-References: <448135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dctrl-tools: init 2.24-2
+Date: Fri, 03 Oct 2025 22:57:52 +0000
+Message-ID: <448359.c3367468376@nixpkgs.nixlore.dev>
+In-Reply-To: <448359@nixpkgs.nixlore.dev>
+References: <448359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448135
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448359#issuecomment-3367468376
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe32de8c907c341a3e9d8baa1becec8e35d8f287.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448359`
+Commit: `d02ce91a58f4b24346767f8c998138ed6c1ee369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dctrl-tools
