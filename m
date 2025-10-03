@@ -1,17 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.12.1 -> 2.12.5
-Date: Fri, 03 Oct 2025 15:52:23 +0000
-Message-ID: <448000.c3366260869@nixpkgs.nixlore.dev>
-In-Reply-To: <448000@nixpkgs.nixlore.dev>
-References: <448000@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_rustc-demangle:_0.1.20_=E2=86=92_0.1.26,_enable?= =?utf-8?q?_on_darwin?=
+Date: Fri, 03 Oct 2025 15:57:31 +0000
+Message-ID: <447848.merged.1759507051@nixpkgs.nixlore.dev>
+In-Reply-To: <447848@nixpkgs.nixlore.dev>
+References: <447848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448000#issuecomment-3366260869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447848
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Requires go 1.25.1
-
-See https://github.com/NixOS/nixpkgs/commit/e84ec1a23cdb2494ca871eebc0edf34a00c351da
+Merged into master as ac4960ff10c428d8511477a883741880e2c49013.
