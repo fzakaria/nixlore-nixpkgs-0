@@ -1,46 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] jetbrains-toolbox: 2.9.0.56191 -> 2.9.1.58121
-Date: Fri, 03 Oct 2025 07:58:48 +0000
-Message-ID: <448168.patch.e5b2df2051bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] vscode-extensions.svelte.svelte-vscode: 109.11.1 -> 109.11.2
+Date: Fri, 03 Oct 2025 07:58:49 +0000
+Message-ID: <448168.patch.7caab337bfd1@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/e5b2df2051bb5424a05e9d533acf0d4519fae513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/7caab337bfd11d707a3dca596eedbb75a5c7dc43
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jetbrains-toolbox/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-index 5f96887477de..73e75055e476 100644
---- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
-+++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "jetbrains-toolbox";
--  version = "2.9.0.56191";
-+  version = "2.9.1.58121";
- 
-   updateScript = ./update.sh;
- 
-@@ -55,10 +55,10 @@ let
-         aarch64 = "-arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-alhX+m7AQgvrzEGBdJQ4j10IsbNpuTqQEMXFjriu1ms=";
--        aarch64-linux = "sha256-sUL5FeySOLiy3H2DeY7orPlkC4KsYlcA2pw0B5dWw78=";
--        x86_64-darwin = "sha256-qC0jmRmREUqixlhcSWuHCbE4NecQaj7E9mjc3u4wq2I=";
--        aarch64-darwin = "sha256-cTc0s/DwCYyPwPWUcWcMcZTGVIxpDQsNYG3yoKyx5Tw=";
-+        x86_64-linux = "sha256-RrE5NACYPS+ekZYFl/6MOTHOmn0u4zn7pi1q/prmr+s=";
-+        aarch64-linux = "sha256-z5Bm761XjmkX1vq0ygx3bQpsdK7HN5KcJl6mojt9hXg=";
-+        x86_64-darwin = "sha256-GbdLpUSn0nlGIwsuKq5AIaizbd4fIpM8QKsQEbhFwXc=";
-+        aarch64-darwin = "sha256-tSqUvIfNt8iyLof8UU0A40mI9EpFABxDE+1B1adSQ/o=";
-       };
-     in
-     selectKernel {
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 36998a703929..668439c1fa8b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4474,8 +4474,8 @@ let
+         mktplcRef = {
+           name = "svelte-vscode";
+           publisher = "svelte";
+-          version = "109.11.1";
+-          hash = "sha256-HS1urzrdPTf6AGOH1Uh3vNvtt8Nxjyp41xulhqcgg04=";
++          version = "109.11.2";
++          hash = "sha256-ANeFsYvvOFvoQh59gfMrXRV8l1H8lKjNjjk5byruMno=";
+         };
+         meta = {
+           changelog = "https://github.com/sveltejs/language-tools/releases";
