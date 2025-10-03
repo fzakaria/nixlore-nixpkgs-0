@@ -1,17 +1,17 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libxml2: 2.14.6 -> 2.15.0
-Date: Fri, 03 Oct 2025 20:11:52 +0000
-Message-ID: <444599.rc2403239265@nixpkgs.nixlore.dev>
-In-Reply-To: <444599.patch.f6d8ba3220b0@nixpkgs.nixlore.dev>
-References: <444599@nixpkgs.nixlore.dev> <444599.patch.f6d8ba3220b0@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 20:12:48 +0000
+Message-ID: <444599.r3300747187@nixpkgs.nixlore.dev>
+In-Reply-To: <444599@nixpkgs.nixlore.dev>
+References: <444599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599#discussion_r2403239265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599#pullrequestreview-3300747187
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+Approved.
 
-If `pythonSupport` in libxml2 now always defaults to false, doesn't this need an override to re-enable it?
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
