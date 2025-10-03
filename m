@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meross-iot: 0.4.9.2 -> 0.4.10.3
-Date: Fri, 03 Oct 2025 22:16:03 +0000
-Message-ID: <448167.r3301154573@nixpkgs.nixlore.dev>
-In-Reply-To: <448167@nixpkgs.nixlore.dev>
-References: <448167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darklua: 0.17.1 -> 0.17.2
+Date: Fri, 03 Oct 2025 22:16:36 +0000
+Message-ID: <448336.r3301155739@nixpkgs.nixlore.dev>
+In-Reply-To: <448336@nixpkgs.nixlore.dev>
+References: <448336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448167#pullrequestreview-3301154573
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448336#pullrequestreview-3301155739
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
