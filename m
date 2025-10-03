@@ -1,69 +1,61 @@
 From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libressl_4_1: 4.1.0 -> 4.1.1
-Date: Fri, 03 Oct 2025 09:42:31 +0000
-Message-ID: <448186.patch.545e9b4cf1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libressl_3_9: remove unsupported package
+Date: Fri, 03 Oct 2025 09:42:32 +0000
+Message-ID: <448186.patch.b494d5170acf@nixpkgs.nixlore.dev>
 In-Reply-To: <448186@nixpkgs.nixlore.dev>
 References: <448186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448186/commits/545e9b4cf1ebf6e11aebf16bf120311b71be5891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448186/commits/b494d5170acf705bd9eb98875665e4dd14c0e178
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes a fix for CVE-2025-9230, see the release notes at
-https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.1.1-relnotes.txt
+The current supported versions are 4.0 and 4.1. 3.9 is no longer
+supported, and has not received the fix for CVE-2025-9230 that 4.0 and
+4.1 did receive. I think it's better to remove it at this point.
 
-(cherry picked from commit a0b7ed298ac2965639eb7eb2f82946d702e47962)
+(cherry picked from commit 2277092388c1d317e05a8948a2657a42db0fbd7b)
 ---
- .../libraries/libressl/default.nix            | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libressl/default.nix | 14 --------------
+ pkgs/top-level/all-packages.nix                 |  1 -
+ 2 files changed, 15 deletions(-)
 
 diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 990de1430043..e85a06aefff7 100644
+index e85a06aefff7..af6fcb0d0672 100644
 --- a/pkgs/development/libraries/libressl/default.nix
 +++ b/pkgs/development/libraries/libressl/default.nix
-@@ -16,9 +16,10 @@ let
-       version,
-       hash,
-       patches ? [ ],
-+      postPatch ? "",
-       knownVulnerabilities ? [ ],
-     }:
--    stdenv.mkDerivation rec {
-+    stdenv.mkDerivation {
-       pname = "libressl";
-       inherit version;
+@@ -118,20 +118,6 @@ let
+     };
+ in
+ {
+-  libressl_3_9 = generic {
+-    version = "3.9.2";
+-    hash = "sha256-ewMdrGSlnrbuMwT3/7ddrTOrjJ0nnIR/ksifuEYGj5c=";
+-
+-    patches = [
+-      # Fixes build on ppc64
+-      # https://github.com/libressl/portable/pull/1073
+-      (fetchpatch {
+-        url = "https://github.com/libressl/portable/commit/e6c7de3f03c51fbdcf5ad88bf12fe9e128521f0d.patch";
+-        hash = "sha256-LJy3fjbnc9h5DG3/+8bLECwJeBpPxy3hU8sPuhovmcw=";
+-      })
+-    ];
+-  };
+-
+   libressl_4_0 = generic {
+     version = "4.0.1";
+     hash = "sha256-IClLh3eMJidIk4Y5Q8hjWJebSZ03tJl31r+Gj3tZfL0=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 72305fdebc51..a3b19f870787 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9325,7 +9325,6 @@ with pkgs;
+   openvdb = callPackage ../development/libraries/openvdb { };
  
-@@ -58,7 +59,8 @@ let
- 
-       postPatch = ''
-         patchShebangs tests/
--      '';
-+      ''
-+      + postPatch;
- 
-       doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
-       preCheck = ''
-@@ -151,7 +153,18 @@ in
-   };
- 
-   libressl_4_1 = generic {
--    version = "4.1.0";
--    hash = "sha256-D3HBa9NL2qzNy5al2UpJIb+2EuxuDrp6gNiFTu/Yu2E=";
-+    version = "4.1.1";
-+    hash = "sha256-x/96fWddX1dzCUDlzP8dvi3NW3QFtTl+D3/9ZqXtVnk=";
-+    # Fixes build on loongarch64
-+    # https://github.com/libressl/portable/pull/1184
-+    postPatch = ''
-+      mkdir -p include/arch/loongarch64
-+      cp ${
-+        fetchurl {
-+          url = "https://github.com/libressl/portable/raw/refs/tags/v4.1.0/include/arch/loongarch64/opensslconf.h";
-+          hash = "sha256-68dw5syUy1z6GadCMR4TR9+0UQX6Lw/CbPWvjHGAhgo=";
-+        }
-+      } include/arch/loongarch64/opensslconf.h
-+    '';
-   };
- }
+   inherit (callPackages ../development/libraries/libressl { })
+-    libressl_3_9
+     libressl_4_0
+     libressl_4_1
+     ;
