@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.13.0 -> 1.13.1
-Date: Fri, 03 Oct 2025 21:39:13 +0000
-Message-ID: <448123.r3301062421@nixpkgs.nixlore.dev>
-In-Reply-To: <448123@nixpkgs.nixlore.dev>
-References: <448123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapweb: 0.9.1 -> 0.9.2
+Date: Fri, 03 Oct 2025 21:39:35 +0000
+Message-ID: <448124.r3301063624@nixpkgs.nixlore.dev>
+In-Reply-To: <448124@nixpkgs.nixlore.dev>
+References: <448124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448123#pullrequestreview-3301062421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448124#pullrequestreview-3301063624
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
