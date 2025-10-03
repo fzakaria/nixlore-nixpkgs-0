@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2025.1.4.5 -> 2025.2.1.3
-Date: Fri, 03 Oct 2025 06:56:32 +0000
-Message-ID: <448145.merged.1759474592@nixpkgs.nixlore.dev>
-In-Reply-To: <448145@nixpkgs.nixlore.dev>
-References: <448145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 12.0.0 -> 12.1.0
+Date: Fri, 03 Oct 2025 06:58:53 +0000
+Message-ID: <448134.c3364504798@nixpkgs.nixlore.dev>
+In-Reply-To: <448134@nixpkgs.nixlore.dev>
+References: <448134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448145
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448134#issuecomment-3364504798
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0ebc663edefc6be24b758b259fc657aa2d1fbde.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448134`
+Commit: `983ef44beae329083a9948977963b20aff1fe8c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fastly
