@@ -1,15 +1,15 @@
-From: "H3rmt" <H3rmt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] hyprshell: update version and wrap program
-Date: Fri, 03 Oct 2025 22:38:55 +0000
-Message-ID: <445042.closed.1759531135@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 23:10:20 +0000
+Message-ID: <445042.c3367492874@nixpkgs.nixlore.dev>
 In-Reply-To: <445042@nixpkgs.nixlore.dev>
 References: <445042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445042
-X-GitHub-Login: H3rmt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445042#issuecomment-3367492874
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Huh, what happened here
