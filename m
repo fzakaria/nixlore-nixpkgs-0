@@ -1,92 +1,55 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] various: add myself to a few packages to start out with
-Date: Fri, 03 Oct 2025 18:00:18 +0000
-Message-ID: <448293.patch.e75f697ae377@nixpkgs.nixlore.dev>
-In-Reply-To: <448293@nixpkgs.nixlore.dev>
-References: <448293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sudo-rs: 0.2.8 -> 0.2.9
+Date: Fri, 03 Oct 2025 18:02:41 +0000
+Message-ID: <448294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448293/commits/e75f697ae3771f1c40b5b5f71727dc46225fe0c3
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448294
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bundler/package.nix    | 5 ++++-
- pkgs/by-name/fe/fetchit/package.nix    | 2 +-
- pkgs/by-name/fl/fluidsynth/package.nix | 5 ++++-
- pkgs/by-name/on/onedrive/package.nix   | 1 +
- pkgs/by-name/si/simplenes/package.nix  | 2 +-
- 5 files changed, 11 insertions(+), 4 deletions(-)
+Changelog: https://github.com/trifectatechfoundation/sudo-rs/blob/v0.2.9/CHANGELOG.md
 
-diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
-index e1e5c1fdbc36..1b6ac8a1cff1 100644
---- a/pkgs/by-name/bu/bundler/package.nix
-+++ b/pkgs/by-name/bu/bundler/package.nix
-@@ -37,7 +37,10 @@ buildRubyGem rec {
-     homepage = "https://bundler.io";
-     changelog = "https://github.com/rubygems/rubygems/blob/bundler-v${version}/bundler/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ anthonyroussel ];
-+    maintainers = with lib.maintainers; [
-+      anthonyroussel
-+      guylamar2006
-+    ];
-     mainProgram = "bundler";
-   };
- }
-diff --git a/pkgs/by-name/fe/fetchit/package.nix b/pkgs/by-name/fe/fetchit/package.nix
-index 04842d497869..752acf9cc877 100644
---- a/pkgs/by-name/fe/fetchit/package.nix
-+++ b/pkgs/by-name/fe/fetchit/package.nix
-@@ -81,7 +81,7 @@ buildGoModule rec {
-     homepage = "https://fetchit.readthedocs.io";
-     changelog = "https://github.com/containers/fetchit/releases/tag/${src.rev}";
-     license = licenses.agpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ guylamar2006 ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-index 2e146cd53ad8..cde0b245e18d 100644
---- a/pkgs/by-name/fl/fluidsynth/package.nix
-+++ b/pkgs/by-name/fl/fluidsynth/package.nix
-@@ -53,7 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Real-time software synthesizer based on the SoundFont 2 specifications";
-     homepage = "https://www.fluidsynth.org";
-     license = lib.licenses.lgpl21Plus;
--    maintainers = with lib.maintainers; [ lovek323 ];
-+    maintainers = with lib.maintainers; [
-+      lovek323
-+      guylamar2006
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "fluidsynth";
-   };
-diff --git a/pkgs/by-name/on/onedrive/package.nix b/pkgs/by-name/on/onedrive/package.nix
-index 312f23b3eebe..64a0077d23b1 100644
---- a/pkgs/by-name/on/onedrive/package.nix
-+++ b/pkgs/by-name/on/onedrive/package.nix
-@@ -89,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       peterhoeg
-       bertof
-+      guylamar2006
-     ];
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/by-name/si/simplenes/package.nix b/pkgs/by-name/si/simplenes/package.nix
-index 6a58fa8619d9..74ee84a47edd 100644
---- a/pkgs/by-name/si/simplenes/package.nix
-+++ b/pkgs/by-name/si/simplenes/package.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/amhndu/SimpleNES";
-     description = "NES emulator written in C++";
-     license = lib.licenses.gpl3;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ guylamar2006 ];
-     platforms = lib.platforms.linux;
-     mainProgram = "SimpleNES";
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448294
+base-commit: 885fd34de32f9c47ec0151aba0e9e80e40ef93c9
