@@ -1,22 +1,22 @@
-From: "vivax3794" <vivax3794@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
-Date: Fri, 03 Oct 2025 21:32:36 +0000
-Message-ID: <443183.c3367272773@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 21:52:19 +0000
+Message-ID: <443183.c3367317500@nixpkgs.nixlore.dev>
 In-Reply-To: <443183@nixpkgs.nixlore.dev>
 References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3367272773
-X-GitHub-Login: vivax3794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3367317500
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could we just `overrideAttrs` on packages that need it and patch ones that don't? That seems like the best solution to me, as we don't have multiple versions in the tree, and are only overriding it at specific places. Especially if versions are only used once or twice in-tree.
-> 
-> In tree, [we avoid `overrideAttrs`](https://github.com/NixOS/nixpkgs/pull/421201).
-> 
-> I do want to see a case that needs a specific version and understand why that is. I've seen the assertions above in the thread, but I don't really understand them. An example would help.
+I don't see a `wasm-bindgen` derivation in the tree. What I understand you to mean:
 
-The issue isnt that projects dont work with newer versions, the issue that theres two packages at play, `wasm-bindgen-cli` and `wasm-bindgen` and for a project to build their versions need to match.
-Tbh I haven't looked at how nixpkgs handles cargo dependencies, and whether its easy to just bump all of them at once or not.
+1. There's a crate called `wasm-bindgen`. It lets you annotate Rust code with `#[wasm_bindgen]` to expose functions, types, and methods to JavaScript (and sometimes vice versa). When you compile with `--target wasm32-unknown-unknown`, the crate inserts the necessary glue code into the `.wasm` so that JS can call your Rust functions (and so that Rust can call JS APIs).
+2. There's a command-line tool called `wasm-bindgen-cli`. It processes the raw .wasm file produced by cargo build and generates JavaScript (or TypeScript) bindings that know how to talk to your wasm module, as well as the cleaned-up `.wasm` binary with exports/imports wired correctly.
+
+In Nixpkgs, there's no 1:1 mapping of crates to derivations, and by and large the Cargo lock files from upstream are respected. So some packages use a version of `wasm-bindgen` (the crate) in their lock file and also need to run `wasm-bindgen-cli` during the build, and these need to be the same version.
+
+Is that correct?
