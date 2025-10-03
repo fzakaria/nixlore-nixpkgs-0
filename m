@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyftpdlib: 2.1.0 -> 2.2.0
-Date: Fri, 03 Oct 2025 17:50:31 +0000
-Message-ID: <448292.patch.c1c4b2ab19a6@nixpkgs.nixlore.dev>
-In-Reply-To: <448292@nixpkgs.nixlore.dev>
-References: <448292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
+Date: Fri, 03 Oct 2025 17:59:54 +0000
+Message-ID: <448244.rc2402849754@nixpkgs.nixlore.dev>
+In-Reply-To: <448244.patch.352edc67de2d@nixpkgs.nixlore.dev>
+References: <448244@nixpkgs.nixlore.dev> <448244.patch.352edc67de2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448292/commits/c1c4b2ab19a6dfebabc15a594bcde21b3988f64f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#discussion_r2402849754
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyftpdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fa/fallout-ce/package.nix b/pkgs/by-name/fa/fallout-ce/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    [ -d "$assetDir" ] || mkdir -p "$assetDir"
+> +    cd "$assetDir"
+> +
+> +    notice=0 fault=0
+> +    requiredFiles=(master.dat critter.dat)
+> +    for f in "''${requiredFiles[@]}"; do
+> +      if [ ! -f "$f" ]; then
+> +        echo "Required file $f not found in $PWD, note the files are case-sensitive"
 
-diff --git a/pkgs/development/python-modules/pyftpdlib/default.nix b/pkgs/development/python-modules/pyftpdlib/default.nix
-index 2bb8828400a7..b6ab6cd0b686 100644
---- a/pkgs/development/python-modules/pyftpdlib/default.nix
-+++ b/pkgs/development/python-modules/pyftpdlib/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyftpdlib";
--  version = "2.1.0";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XpLnujfD5FjsRY5cIB4t65kstgEclj5qhRKmNNjYARY=";
-+    hash = "sha256-S6BkIHh5LfY907LpyPg48qPs9CjHUY1ZIcBTDVNRKs8=";
-   };
- 
-   build-system = [ setuptools ];
+They don't seem to be case-sensitive anymore. GOG version of Fallout 1 has them uppercased but they still work if I remove this check.
