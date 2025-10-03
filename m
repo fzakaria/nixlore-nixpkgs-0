@@ -1,41 +1,64 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.libpyvivotek: 0.4.0 -> 0.6.1
-Date: Fri, 03 Oct 2025 22:55:39 +0000
-Message-ID: <448367.patch.89503ae9bf39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.libpyvivotek: modernize
+Date: Fri, 03 Oct 2025 22:55:40 +0000
+Message-ID: <448367.patch.69baf1b6acb7@nixpkgs.nixlore.dev>
 In-Reply-To: <448367@nixpkgs.nixlore.dev>
 References: <448367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448367/commits/89503ae9bf39a6bd665338eb9eeef46af0a9c2c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448367/commits/69baf1b6acb762388c1d2c8d45bc1a3f723fc1ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/HarlemSquirrel/python-vivotek/compare/v0.4.0...v0.6.1
 ---
- pkgs/development/python-modules/libpyvivotek/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/libpyvivotek/default.nix       | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/libpyvivotek/default.nix b/pkgs/development/python-modules/libpyvivotek/default.nix
-index 7320880a1539..de2c893a15aa 100644
+index de2c893a15aa..4adcefc505a0 100644
 --- a/pkgs/development/python-modules/libpyvivotek/default.nix
 +++ b/pkgs/development/python-modules/libpyvivotek/default.nix
-@@ -10,7 +10,7 @@
+@@ -3,26 +3,26 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
++  setuptools,
+   vcrpy,
+ }:
  
  buildPythonPackage rec {
    pname = "libpyvivotek";
--  version = "0.4.0";
-+  version = "0.6.1";
-   format = "setuptools";
+   version = "0.6.1";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "HarlemSquirrel";
      repo = "python-vivotek";
-     rev = "v${version}";
--    sha256 = "pNlnGpDjdYE7Lxog8GGZV+UZZmfmt5bwHof5LngPQjg=";
-+    sha256 = "sha256-ai+FlvyrdeLyg/PJU8T0fTtbdnlyGo6mE4AM2oRATj8=";
+-    rev = "v${version}";
+-    sha256 = "sha256-ai+FlvyrdeLyg/PJU8T0fTtbdnlyGo6mE4AM2oRATj8=";
++    tag = "v${version}";
++    hash = "sha256-ai+FlvyrdeLyg/PJU8T0fTtbdnlyGo6mE4AM2oRATj8=";
    };
  
-   propagatedBuildInputs = [ requests ];
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -34,6 +34,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python Library for Vivotek IP Cameras";
+     homepage = "https://github.com/HarlemSquirrel/python-vivotek";
++    changelog = "https://github.com/HarlemSquirrel/python-vivotek/releases/tag/${src.tag}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
