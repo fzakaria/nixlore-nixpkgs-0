@@ -1,51 +1,96 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ratakor" <ratakor@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python313Packages.channels-redis: modernize
-Date: Fri, 03 Oct 2025 07:57:57 +0000
-Message-ID: <448168.patch.ba67692da30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] nixos/pmount: init module
+Date: Fri, 03 Oct 2025 07:57:58 +0000
+Message-ID: <448168.patch.5054f454a0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/ba67692da30ae557774e20b598c0bd2c5a907736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/5054f454a0b4e2e9ed2ba977575a1341257e8917
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/channels-redis/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../manual/release-notes/rl-2511.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/pmount.nix             | 44 +++++++++++++++++++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/programs/pmount.nix
 
-diff --git a/pkgs/development/python-modules/channels-redis/default.nix b/pkgs/development/python-modules/channels-redis/default.nix
-index f596113b56eb..242520999b35 100644
---- a/pkgs/development/python-modules/channels-redis/default.nix
-+++ b/pkgs/development/python-modules/channels-redis/default.nix
-@@ -6,9 +6,8 @@
-   cryptography,
-   fetchFromGitHub,
-   msgpack,
--  pythonOlder,
--  redis,
-   setuptools,
-+  redis,
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index feed83cfc142..2c78a6d7c5a7 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -124,6 +124,8 @@
  
- buildPythonPackage rec {
-@@ -16,8 +15,6 @@ buildPythonPackage rec {
-   version = "4.3.0";
-   pyproject = true;
+ - [Prometheus Storagebox Exporter](https://github.com/fleaz/prometheus-storagebox-exporter), a Prometheus exporter for Hetzner storage boxes.
  
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "channels_redis";
-@@ -47,7 +44,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Redis-backed ASGI channel layer implementation";
-     homepage = "https://github.com/django/channels_redis/";
--    changelog = "https://github.com/django/channels_redis/blob/${version}/CHANGELOG.txt";
-+    changelog = "https://github.com/django/channels_redis/blob/${src.tag}/CHANGELOG.txt";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ mmai ];
-   };
++- [pmount](https://salsa.debian.org/debian/pmount), a tool that allows normal users to mount removable devices without requiring root privileges Available at [programs.pmount](#opt-programs.pmount.enable).
++
+ - [lemurs](https://github.com/coastalwhite/lemurs), a customizable TUI display/login manager. Available at [services.displayManager.lemurs](#opt-services.displayManager.lemurs.enable).
+ 
+ - [paisa](https://github.com/ananthakumaran/paisa), a personal finance tracker and dashboard. Available as [services.paisa](#opt-services.paisa.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 50fec9688828..cda428430449 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -288,6 +288,7 @@
+   ./programs/partition-manager.nix
+   ./programs/pay-respects.nix
+   ./programs/plotinus.nix
++  ./programs/pmount.nix
+   ./programs/pqos-wrapper.nix
+   ./programs/projecteur.nix
+   ./programs/proxychains.nix
+diff --git a/nixos/modules/programs/pmount.nix b/nixos/modules/programs/pmount.nix
+new file mode 100644
+index 000000000000..d9dc86463e14
+--- /dev/null
++++ b/nixos/modules/programs/pmount.nix
+@@ -0,0 +1,44 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  inherit (lib.options) mkEnableOption mkPackageOption;
++  inherit (lib.modules) mkIf;
++  inherit (lib.meta) getExe';
++
++  cfg = config.programs.pmount;
++
++  mkSetuidWrapper = package: command: {
++    setuid = true;
++    owner = "root";
++    group = "root";
++    source = getExe' package command;
++  };
++in
++{
++  options.programs.pmount = {
++    enable = mkEnableOption ''
++      pmount, a tool that allows normal users to mount removable devices
++      without requiring root privileges
++    '';
++
++    package = mkPackageOption pkgs "pmount" { };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    security.wrappers = {
++      pmount = mkSetuidWrapper cfg.package "pmount";
++      pumount = mkSetuidWrapper cfg.package "pumount";
++    };
++
++    systemd.tmpfiles.rules = [
++      "d /media - root root - -"
++    ];
++  };
++}
