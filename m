@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2025-06-28 -> 0-unstable-2025-09-30
-Date: Fri, 03 Oct 2025 05:58:58 +0000
-Message-ID: <447614.rc2400892203@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 06:09:22 +0000
+Message-ID: <447614.rc2400906400@nixpkgs.nixlore.dev>
 In-Reply-To: <447614.rc2393487949@nixpkgs.nixlore.dev>
 References: <447614@nixpkgs.nixlore.dev> <447614.rc2393487949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447614#discussion_r2400892203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447614#discussion_r2400906400
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-NK6hooWn78Hk26tcQbIwUiiJuQ/hhlbLK+pgiZT//fI=";
 > +    })
 
-IIRC, their hashes are different.  You have to invalidate the old hash after changing the fetcher to get the new hash.
+OK, in the case, the hash indeed does not change.  Interesting.
