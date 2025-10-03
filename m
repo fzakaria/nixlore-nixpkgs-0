@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shutdown-or-switch: init at 1.1.3
-Date: Fri, 03 Oct 2025 15:52:45 +0000
-Message-ID: <447227.rc2402451706@nixpkgs.nixlore.dev>
-In-Reply-To: <447227@nixpkgs.nixlore.dev>
-References: <447227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdserve: init at 0.4.0
+Date: Fri, 03 Oct 2025 16:37:20 +0000
+Message-ID: <447058.merged.1759509440@nixpkgs.nixlore.dev>
+In-Reply-To: <447058@nixpkgs.nixlore.dev>
+References: <447058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447227#discussion_r2402451706
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shutdown_or_switch/package.nix b/pkgs/by-name/sh/shutdown_or_switch/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/plasma/plasmoids/
-> +    cp -r $src/package $out/share/plasma/plasmoids/org.kde.plasma.shutdownorswitch
-> +  '';
-> +
-> +  meta = with lib; {
-
-This `with lib;` shouldn't be needed
+Merged into master as baca055a7bb2ea7fd04fc435e1c428e809781fc0.
