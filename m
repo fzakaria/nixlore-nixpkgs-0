@@ -1,42 +1,35 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] python3Packages.cython: 3.1.2 -> 3.1.4
-Date: Fri, 03 Oct 2025 19:23:35 +0000
-Message-ID: <448306.patch.77f84dc42886@nixpkgs.nixlore.dev>
-In-Reply-To: <448306@nixpkgs.nixlore.dev>
-References: <448306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.0.0 -> 2.0.1
+Date: Fri, 03 Oct 2025 19:23:36 +0000
+Message-ID: <448299.c3366938369@nixpkgs.nixlore.dev>
+In-Reply-To: <448299@nixpkgs.nixlore.dev>
+References: <448299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448306/commits/77f84dc428862110cb0c9ccd07930b2dd0fc4154
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448299#issuecomment-3366938369
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cython/cython/compare/3.1.2...3.1.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cython/cython/blob/3.1.4/CHANGES.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448299 --additional-package nixosTests.immich --additional-package nixosTests.immich-vectorchord-migration`
+Commit: `f88aeda3e6d62eb203cd7bae8995bb6c92b5e0c3`
+
 ---
- pkgs/development/python-modules/cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index f62acbab3b90..decea832cb46 100644
---- a/pkgs/development/python-modules/cython/default.nix
-+++ b/pkgs/development/python-modules/cython/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "cython";
--  version = "3.1.2";
-+  version = "3.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cython";
-     repo = "cython";
-     tag = version;
--    hash = "sha256-lP8ILCzAZuoPzFhCqGXwIpifN8XoWz93SJ7c3XVe69Y=";
-+    hash = "sha256-qFj7w0fQY6X1oADLsAgwFefzx92/Pmgv9j5S6v0sdPg=";
-   };
- 
-   build-system = [
+  :white_check_mark: 2 tests built:
+
+- nixosTests.immich
+- nixosTests.immich-vectorchord-migration
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
