@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
-Date: Fri, 03 Oct 2025 08:57:48 +0000
-Message-ID: <447400.rc2401276653@nixpkgs.nixlore.dev>
-In-Reply-To: <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
-References: <447400@nixpkgs.nixlore.dev> <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 09:24:52 +0000
+Message-ID: <447400.rc2401344494@nixpkgs.nixlore.dev>
+In-Reply-To: <447400.rc2401276653@nixpkgs.nixlore.dev>
+References: <447400@nixpkgs.nixlore.dev> <447400.rc2401276653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#discussion_r2401276653
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#discussion_r2401344494
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      ++ (lib.mapAttrsToList mkBorgWrapper jobs);
 > +      ++ (lib.flatten (lib.mapAttrsToList mkBorgWrapper jobs));
 
-```suggestion
-      ++ lib.flatten (lib.mapAttrsToList mkBorgWrapper jobs);
+There will be coming another PR for borgbackup module this weekend. Will include this there.
