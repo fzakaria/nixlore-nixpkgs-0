@@ -1,15 +1,17 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcache-tools: bcache enabled by default
-Date: Fri, 03 Oct 2025 19:18:00 +0000
-Message-ID: <448302.c3366919741@nixpkgs.nixlore.dev>
-In-Reply-To: <448302@nixpkgs.nixlore.dev>
-References: <448302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: make gc mark trace buffer configurable, disable by default
+Date: Fri, 03 Oct 2025 19:19:40 +0000
+Message-ID: <448201.c3366925651@nixpkgs.nixlore.dev>
+In-Reply-To: <448201@nixpkgs.nixlore.dev>
+References: <448201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448302#issuecomment-3366919741
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448201#issuecomment-3366925651
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @JohnRTitor and @ElvishJerricco you were recently working on the bcachefs topics, what do you think? :)
+> `emacs-macport` was updated to 30 in #440245
+
+Ah, you are right. How could I forget? Thanks again.
