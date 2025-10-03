@@ -1,55 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.openssl-legacy: remove
-Date: Fri, 03 Oct 2025 22:13:09 +0000
-Message-ID: <448352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.openssl-legacy: remove
+Date: Fri, 03 Oct 2025 22:13:10 +0000
+Message-ID: <448352.patch.a7708d33db94@nixpkgs.nixlore.dev>
+In-Reply-To: <448352@nixpkgs.nixlore.dev>
+References: <448352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448352/commits/a7708d33db94a928b6ff4c46c1af5c1c6e9506d1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem used in our tree anymore and openssl_1_1 is dead anyways, so let's remove this entirely.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Doesn't seem used in our tree anymore and openssl_1_1 is dead anyways,
+so let's remove this entirely.
 ---
+ pkgs/top-level/php-packages.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448352
-base-commit: 4712e17631392388633e946178d29d830ba80bcb
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index f9180f44b37a..1a78090fc0ff 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -407,6 +407,7 @@ lib.makeScope pkgs.newScope (
+       }
+       // lib.optionalAttrs config.allowAliases {
+         php-spx = throw "php-spx is deprecated, use spx instead";
++        openssl-legacy = throw "openssl-legacy has been removed";
+       }
+       // (
+         # Core extensions
+@@ -599,16 +600,6 @@ lib.makeScope pkgs.newScope (
+               configureFlags = [ "--with-openssl" ];
+               doCheck = false;
+             }
+-            # This provides a legacy OpenSSL PHP extension
+-            # For situations where OpenSSL 3 do not support a set of features
+-            # without a specific openssl.cnf file
+-            {
+-              name = "openssl-legacy";
+-              extName = "openssl";
+-              buildInputs = [ openssl_1_1 ];
+-              configureFlags = [ "--with-openssl" ];
+-              doCheck = false;
+-            }
+             { name = "pcntl"; }
+             {
+               name = "pdo";
