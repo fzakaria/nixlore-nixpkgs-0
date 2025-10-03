@@ -1,24 +1,17 @@
-From: "cmdorexe" <cmdorexe@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] p7zip: adjust to symlink to _7zz
-Date: Fri, 03 Oct 2025 05:58:45 +0000
-Message-ID: <433137.c3364371436@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 12:16:10 +0000
+Message-ID: <433137.c3365464340@nixpkgs.nixlore.dev>
 In-Reply-To: <433137@nixpkgs.nixlore.dev>
 References: <433137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433137#issuecomment-3364371436
-X-GitHub-Login: cmdorexe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433137#issuecomment-3365464340
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac , thank you for your work on improving this package. I'd like to raise a concern about the removal of 7z.so - this change seems somewhat counterproductive for the following reasons:
+One of the previous iterations was me expanding the 7zz build to a full 7zip build like done in debian etc which more closely matches p7zip with 7z.so etc but it was a lot of rebuilds and IIRC one thing needed fixing.
 
-The 7z.so library is actively used by various third-party tools and scripts (such as file managers, custom archiving utilities, and plugins) that depend on its presence in the system. Removing it may lead to:
-1,)Breaking existing user workflows.
-2.)Requiring modifications in downstream projects.
-3.)Complicating migration for users who rely on this functionality.
-
-Perhaps we could consider alternative approaches:
-a,)Keep 7z.so as an optional component?!
-b,)Provide clear documentation about the transition and suggest temporary solutions for affected users!
+I'll see if I can get full 7zip added in a standalone PR first.
