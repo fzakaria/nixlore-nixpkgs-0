@@ -1,59 +1,82 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitmeter: drop
-Date: Fri, 03 Oct 2025 21:19:05 +0000
-Message-ID: <448342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitmeter: drop
+Date: Fri, 03 Oct 2025 21:19:06 +0000
+Message-ID: <448342.patch.fe83a68b4915@nixpkgs.nixlore.dev>
+In-Reply-To: <448342@nixpkgs.nixlore.dev>
+References: <448342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448342/commits/fe83a68b49159e3b41acd840c3241651040c7527
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- relies on gtk2: #410814
-- no upstream update since 2006
-- seems broken?
-  - `jack_client_new: deprecated`
-  - `Cannot create RT messagebuffer thread: Operation not permitted (1)`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bitmeter/package.nix | 44 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/bi/bitmeter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448342
-base-commit: 6011330391a95ffff3828d00a62793ac4a4cd9ad
+diff --git a/pkgs/by-name/bi/bitmeter/package.nix b/pkgs/by-name/bi/bitmeter/package.nix
+deleted file mode 100644
+index 98258c12a3c6..000000000000
+--- a/pkgs/by-name/bi/bitmeter/package.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  autoreconfHook,
+-  fetchurl,
+-  libjack2,
+-  gtk2,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "bitmeter";
+-  version = "1.2";
+-
+-  src = fetchurl {
+-    url = "https://devel.tlrmx.org/audio/source/${pname}-${version}.tar.gz";
+-    sha256 = "09ck2gxqky701dc1p0ip61rrn16v0pdc7ih2hc2sd63zcw53g2a7";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    libjack2
+-    gtk2
+-  ];
+-
+-  patches = [
+-    (fetchurl {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-sound/bitmeter/files/bitmeter-1.2-fix-build-system.patch?id=dec60bb6900d6ebdaaa6aa1dcb845b30b739f9b5";
+-      sha256 = "021mz6933iw7mpk6b9cbjr8naj6smbq1hwqjszlyx72qbwrrid7k";
+-    })
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "http://devel.tlrmx.org/audio/bitmeter/";
+-    description = "Also known as jack bitscope. Useful to detect denormals";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.magnetophon ];
+-    platforms = platforms.linux;
+-    mainProgram = "bitmeter";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5b26bca0c40d..aa608db0e575 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -527,6 +527,7 @@ mapAliases {
+   bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bird = throw "The bird alias was ambiguous and has been removed for the time being. Please explicitly choose bird2 or bird3."; # Added 2025-01-11
+   bisq-desktop = throw "bisq-desktop has been removed because OpenJFX 11 was removed"; # Added 2024-11-17
++  bitmeter = throw "bitmeter has been removed because it relies on gtk2 and upstream is abandoned since 2006"; # Aded 2025-10-03
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+   blender-with-packages =
+     args:
