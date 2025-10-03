@@ -1,36 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vita3k: init at 3821
-Date: Fri, 03 Oct 2025 11:31:06 +0000
-Message-ID: <448144.rc2401590876@nixpkgs.nixlore.dev>
-In-Reply-To: <448144.patch.9109f5749810@nixpkgs.nixlore.dev>
-References: <448144@nixpkgs.nixlore.dev> <448144.patch.9109f5749810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] joplin-desktop: explicitly add darwin to platforms
+Date: Fri, 03 Oct 2025 11:32:48 +0000
+Message-ID: <448198.merged.1759491168@nixpkgs.nixlore.dev>
+In-Reply-To: <448198@nixpkgs.nixlore.dev>
+References: <448198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448144#discussion_r2401590876
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448198
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vita3k/package.nix b/pkgs/by-name/vi/vita3k/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Experimental PlayStation Vita emulator";
-> +    homepage = "https://vita3k.org/";
-> +    license = licenses.gpl2Only;
-> +    maintainers = with maintainers; [ ekisu ];
-> +    platforms = [ "x86_64-linux" ];
-> +    mainProgram = "vita3k";
-> +  };
-
-```suggestion
-  meta = {
-    description = "Experimental PlayStation Vita emulator";
-    homepage = "https://vita3k.org/";
-    license = lib.licenses.gpl2Only;
-    maintainers = with lib.maintainers; [ ekisu ];
-    platforms = [ "x86_64-linux" ];
-    mainProgram = "vita3k";
-  };
-```
+Merged into release-25.05 as 8b8fb3d78e6c8a81f6893d757598cee7f7c8c4d3.
