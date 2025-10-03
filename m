@@ -1,15 +1,15 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-mail: 5.3.0 -> 5.3.3
-Date: Fri, 03 Oct 2025 05:46:46 +0000
-Message-ID: <447830.closed.1759470406@nixpkgs.nixlore.dev>
-In-Reply-To: <447830@nixpkgs.nixlore.dev>
-References: <447830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktf-cli: migrate from nodePackages
+Date: Fri, 03 Oct 2025 05:48:52 +0000
+Message-ID: <448030.c3364351918@nixpkgs.nixlore.dev>
+In-Reply-To: <448030@nixpkgs.nixlore.dev>
+References: <448030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447830
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448030#issuecomment-3364351918
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This superseeds #446750 and maybe fixes #354841
