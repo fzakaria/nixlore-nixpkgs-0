@@ -1,37 +1,161 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] [Backport release-25.05] bcachefs-tools: 1.31.0 -> 1.31.6; Bcachefs out of tree module, Bcachefs package and scrub nixos option
-Date: Fri, 03 Oct 2025 10:34:15 +0000
-Message-ID: <448195@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] nixos/bcachefs: init module for autoScrub
+Date: Fri, 03 Oct 2025 10:34:16 +0000
+Message-ID: <448195.patch.36a9b7ac795f@nixpkgs.nixlore.dev>
+In-Reply-To: <448195@nixpkgs.nixlore.dev>
+References: <448195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/36a9b7ac795f26ee3aa45b179301dcf0e5a24df4
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As much as I hate backporting feature updates to stable, this has become necessary with 6.18 no longer having Bcachefs in tree module.
-
-This backports: 
-
-1. https://github.com/NixOS/nixpkgs/pull/415614
-2. https://github.com/NixOS/nixpkgs/pull/419473
-3. https://github.com/NixOS/nixpkgs/pull/419830
-4. https://github.com/NixOS/nixpkgs/pull/422961
-5. https://github.com/NixOS/nixpkgs/pull/434476
-6. https://github.com/NixOS/nixpkgs/pull/442667
-7. https://github.com/NixOS/nixpkgs/pull/444428
-8. https://github.com/NixOS/nixpkgs/pull/447552
-9. https://github.com/NixOS/nixpkgs/pull/445441
-10. https://github.com/NixOS/nixpkgs/pull/446975
-11. https://github.com/NixOS/nixpkgs/pull/447453
-
-While I realise we could have shaved off some unrelated feature updates (like the scrub module and systemd stuff), everything from unstable has been backported just so we don't have to deal with conflict resolution.
-
-Scrub module and also the bcachefs option meet the backport criteria (they are new modules essentially).
-
-This was tested by running `bcachefs.passthru.tests`.
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit 774eadda46a487d67f3d3b8c13df32d4cdd27d4a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/448195
-base-commit: 271c0f94cb49bcdd48c8c75897f43b525183ef50
+ nixos/modules/tasks/filesystems/bcachefs.nix | 116 +++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 1d51d54c22c3..022cd3d5ad28 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -7,6 +7,7 @@
+ }:
+ 
+ let
++  cfgScrub = config.services.bcachefs.autoScrub;
+ 
+   bootFs = lib.filterAttrs (
+     n: fs: (fs.fsType == "bcachefs") && (utils.fsNeededForBoot fs)
+@@ -159,6 +160,32 @@ let
+ in
+ 
+ {
++  options.services.bcachefs.autoScrub = {
++    enable = lib.mkEnableOption "regular bcachefs scrub";
++
++    fileSystems = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      example = [ "/" ];
++      description = ''
++        List of paths to bcachefs filesystems to regularly call {command}`bcachefs scrub` on.
++        Defaults to all mount points with bcachefs filesystems.
++      '';
++    };
++
++    interval = lib.mkOption {
++      default = "monthly";
++      type = lib.types.str;
++      example = "weekly";
++      description = ''
++        Systemd calendar expression for when to scrub bcachefs filesystems.
++        The recommended period is a month but could be less.
++        See
++        {manpage}`systemd.time(7)`
++        for more information on the syntax.
++      '';
++    };
++  };
++
+   config = lib.mkIf (config.boot.supportedFilesystems.bcachefs or false) (
+     lib.mkMerge [
+       {
+@@ -209,6 +236,95 @@ in
+ 
+         boot.initrd.systemd.services = lib.mapAttrs' (mkUnits "/sysroot") bootFs;
+       })
++
++      (lib.mkIf (cfgScrub.enable) {
++        assertions = [
++          {
++            assertion = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.14";
++            message = "Bcachefs scrubbing is supported from kernel version 6.14 or later.";
++          }
++          {
++            assertion = cfgScrub.enable -> (cfgScrub.fileSystems != [ ]);
++            message = ''
++              If 'services.bcachefs.autoScrub' is enabled, you need to have at least one
++              bcachefs file system mounted via 'fileSystems' or specify a list manually
++              in 'services.bcachefs.autoScrub.fileSystems'.
++            '';
++          }
++        ];
++
++        # This will remove duplicated units from either having a filesystem mounted multiple
++        # time, or additionally mounted subvolumes, as well as having a filesystem span
++        # multiple devices (provided the same device is used to mount said filesystem).
++        services.bcachefs.autoScrub.fileSystems =
++          let
++            isDeviceInList = list: device: builtins.filter (e: e.device == device) list != [ ];
++
++            uniqueDeviceList = lib.foldl' (
++              acc: e: if isDeviceInList acc e.device then acc else acc ++ [ e ]
++            ) [ ];
++          in
++          lib.mkDefault (
++            map (e: e.mountPoint) (
++              uniqueDeviceList (
++                lib.mapAttrsToList (name: fs: {
++                  mountPoint = fs.mountPoint;
++                  device = fs.device;
++                }) (lib.filterAttrs (name: fs: fs.fsType == "bcachefs") config.fileSystems)
++              )
++            )
++          );
++
++        systemd.timers =
++          let
++            scrubTimer =
++              fs:
++              let
++                fs' = utils.escapeSystemdPath fs;
++              in
++              lib.nameValuePair "bcachefs-scrub-${fs'}" {
++                description = "regular bcachefs scrub timer on ${fs}";
++
++                wantedBy = [ "timers.target" ];
++                timerConfig = {
++                  OnCalendar = cfgScrub.interval;
++                  AccuracySec = "1d";
++                  Persistent = true;
++                };
++              };
++          in
++          lib.listToAttrs (map scrubTimer cfgScrub.fileSystems);
++
++        systemd.services =
++          let
++            scrubService =
++              fs:
++              let
++                fs' = utils.escapeSystemdPath fs;
++              in
++              lib.nameValuePair "bcachefs-scrub-${fs'}" {
++                description = "bcachefs scrub on ${fs}";
++                # scrub prevents suspend2ram or proper shutdown
++                conflicts = [
++                  "shutdown.target"
++                  "sleep.target"
++                ];
++                before = [
++                  "shutdown.target"
++                  "sleep.target"
++                ];
++
++                script = "${lib.getExe pkgs.bcachefs-tools} data scrub ${fs}";
++
++                serviceConfig = {
++                  Type = "oneshot";
++                  Nice = 19;
++                  IOSchedulingClass = "idle";
++                };
++              };
++          in
++          lib.listToAttrs (map scrubService cfgScrub.fileSystems);
++      })
+     ]
+   );
+ 
