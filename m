@@ -1,104 +1,61 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] nixos/bcachefs: add boot.bcachefs.package
-Date: Fri, 03 Oct 2025 10:34:24 +0000
-Message-ID: <448195.patch.c98a141da951@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] bcachefs-tools: 1.31.0 -> 1.31.3
+Date: Fri, 03 Oct 2025 10:34:25 +0000
+Message-ID: <448195.patch.3ae7b0220763@nixpkgs.nixlore.dev>
 In-Reply-To: <448195@nixpkgs.nixlore.dev>
 References: <448195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/c98a141da95159d7aaf0b5b23a427dcb685f520d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448195/commits/3ae7b02207633904088e94ac030d2a559e1099f3
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows configuring the userspace bcachefs package to use.
-Similar to boot.zfs.package
-
-(cherry picked from commit d6ed16a832461a9fe68c526c7d31c5cb92ecb2c4)
+(cherry picked from commit 2c8bf3896cd8d2eb43ccc5422104b075d2165c0c)
 ---
- nixos/modules/tasks/filesystems/bcachefs.nix | 25 ++++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-index 9f0046d49d9c..1afc60b970a1 100644
---- a/nixos/modules/tasks/filesystems/bcachefs.nix
-+++ b/nixos/modules/tasks/filesystems/bcachefs.nix
-@@ -7,6 +7,7 @@
- }:
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 826b3bfb41fe..3d15aad3ae4f 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -28,13 +28,13 @@
  
- let
-+  cfg = config.boot.bcachefs;
-   cfgScrub = config.services.bcachefs.autoScrub;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.31.0";
++  version = "1.31.3";
  
-   bootFs = lib.filterAttrs (
-@@ -146,7 +147,7 @@ let
-         unitConfig.DefaultDependencies = false;
-         serviceConfig = {
-           Type = "oneshot";
--          ExecCondition = "${pkgs.bcachefs-tools}/bin/bcachefs unlock -c \"${device}\"";
-+          ExecCondition = "${cfg.package}/bin/bcachefs unlock -c \"${device}\"";
-           Restart = "on-failure";
-           RestartMode = "direct";
-           # Ideally, this service would lock the key on stop.
-@@ -155,7 +156,7 @@ let
-         };
-         script =
-           let
--            unlock = ''${pkgs.bcachefs-tools}/bin/bcachefs unlock "${device}"'';
-+            unlock = ''${cfg.package}/bin/bcachefs unlock "${device}"'';
-             unlockInteractively = ''${config.boot.initrd.systemd.package}/bin/systemd-ask-password --timeout=0 "enter passphrase for ${name}" | exec ${unlock}'';
-           in
-           if useClevis fs then
-@@ -196,6 +197,10 @@ let
- in
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wYlfU4PTcVSPSHbIIDbl8pBOJsBAAl44XBapwFZ528U=";
++    hash = "sha256-sXv6YFM91T08WF5dPU7iQNqWbB/QiL2kMaXm6ZtIDqI=";
+   };
  
- {
-+  options.boot.bcachefs.package = lib.mkPackageOption pkgs "bcachefs-tools" { } // {
-+    description = "Configured Bcachefs userspace package.";
-+  };
-+
-   options.services.bcachefs.autoScrub = {
-     enable = lib.mkEnableOption "regular bcachefs scrub";
+   nativeBuildInputs = [
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -227,11 +232,11 @@ in
-       {
-         inherit assertions;
-         # needed for systemd-remount-fs
--        system.fsPackages = [ pkgs.bcachefs-tools ];
--        services.udev.packages = [ pkgs.bcachefs-tools ];
-+        system.fsPackages = [ cfg.package ];
-+        services.udev.packages = [ cfg.package ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     src = finalAttrs.src;
+-    hash = "sha256-ZCzw3cDpQ8fb2jLYdIWrmlNTPStikIs09jx6jzzC2vM=";
++    hash = "sha256-04YrgYfhZ5NfA2BcF2H6Np1SXRiH6CJpkgc9hzlbMAo=";
+   };
  
-         systemd = {
--          packages = [ pkgs.bcachefs-tools ];
-+          packages = [ cfg.package ];
-           services = lib.mapAttrs' (mkUnits "") (
-             lib.filterAttrs (n: fs: (fs.fsType == "bcachefs") && (!utils.fsNeededForBoot fs)) config.fileSystems
-           );
-@@ -253,12 +258,12 @@ in
-         ];
-         boot.initrd.systemd.extraBin = {
-           # do we need this? boot/systemd.nix:566 & boot/systemd/initrd.nix:357
--          "bcachefs" = "${pkgs.bcachefs-tools}/bin/bcachefs";
--          "mount.bcachefs" = "${pkgs.bcachefs-tools}/bin/mount.bcachefs";
-+          "bcachefs" = "${cfg.package}/bin/bcachefs";
-+          "mount.bcachefs" = "${cfg.package}/bin/mount.bcachefs";
-         };
-         boot.initrd.extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
--          copy_bin_and_libs ${pkgs.bcachefs-tools}/bin/bcachefs
--          copy_bin_and_libs ${pkgs.bcachefs-tools}/bin/mount.bcachefs
-+          copy_bin_and_libs ${cfg.package}/bin/bcachefs
-+          copy_bin_and_libs ${cfg.package}/bin/mount.bcachefs
-         '';
-         boot.initrd.extraUtilsCommandsTest = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-           $out/bin/bcachefs version
-@@ -348,7 +353,7 @@ in
-                   "sleep.target"
-                 ];
+   makeFlags = [
+@@ -96,11 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+   checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
  
--                script = "${lib.getExe pkgs.bcachefs-tools} data scrub ${fs}";
-+                script = "${lib.getExe cfg.package} data scrub ${fs}";
- 
-                 serviceConfig = {
-                   Type = "oneshot";
+-  postInstall = ''
+-    substituteInPlace $out/libexec/bcachefsck_all \
+-      --replace-fail "/usr/bin/python3" "${python3.interpreter}"
+-  ''
+-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd bcachefs \
+       --bash <($out/sbin/bcachefs completions bash) \
+       --zsh  <($out/sbin/bcachefs completions zsh) \
