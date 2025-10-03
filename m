@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-10-03
-Date: Fri, 03 Oct 2025 22:30:42 +0000
-Message-ID: <448356.c3367420596@nixpkgs.nixlore.dev>
-In-Reply-To: <448356@nixpkgs.nixlore.dev>
-References: <448356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.adax-local: 0.1.5 -> 0.2.0
+Date: Fri, 03 Oct 2025 22:33:47 +0000
+Message-ID: <448355.c3367424967@nixpkgs.nixlore.dev>
+In-Reply-To: <448355@nixpkgs.nixlore.dev>
+References: <448355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448356#issuecomment-3367420596
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448355#issuecomment-3367424967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review --package linux_xanmod_latest --package linux_xanmod`
-Commit: `09fafc11e2efd565c5b9e4ab4e1c55253c980001`
+Command: `nixpkgs-review pr 448355`
+Commit: `b6d6c86b6cb793a18dd19097ee263b28c34f30c2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 5 packages built:
 
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+- home-assistant-component-tests.adax
+- python312Packages.adax-local
+- python312Packages.adax-local.dist
+- python313Packages.adax-local
+- python313Packages.adax-local.dist
