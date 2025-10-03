@@ -1,43 +1,65 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.millheater: 0.13.1 -> 0.14.0
-Date: Fri, 03 Oct 2025 22:51:13 +0000
-Message-ID: <448363.patch.5b24d34e5021@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.millheater: modernize
+Date: Fri, 03 Oct 2025 22:51:14 +0000
+Message-ID: <448363.patch.622bb13b961b@nixpkgs.nixlore.dev>
 In-Reply-To: <448363@nixpkgs.nixlore.dev>
 References: <448363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448363/commits/5b24d34e50216605465522eae8e2240601052dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448363/commits/622bb13b961b12b7d8bb49d004101c223ee2fd0e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Danielhiversen/pymill/compare/0.13.1...0.14.0
-
-Changelog: https://github.com/Danielhiversen/pymill/releases/tag/0.14.0
 ---
- pkgs/development/python-modules/millheater/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/millheater/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
-index 030d7aea1c1a..dc253f1ffab4 100644
+index dc253f1ffab4..7873650a99a3 100644
 --- a/pkgs/development/python-modules/millheater/default.nix
 +++ b/pkgs/development/python-modules/millheater/default.nix
-@@ -11,7 +11,7 @@
+@@ -1,11 +1,9 @@
+ {
+   lib,
+   aiohttp,
+-  async-timeout,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pyjwt,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "millheater";
--  version = "0.13.1";
-+  version = "0.14.0";
+@@ -14,12 +12,10 @@ buildPythonPackage rec {
+   version = "0.14.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
      owner = "Danielhiversen";
      repo = "pymill";
-     tag = version; # https://github.com/Danielhiversen/pymill/issues/87
--    hash = "sha256-fdKMX85uo5L/1ko5aXHzLcWbr24StzRV38jjEbeRRkw=";
-+    hash = "sha256-s2uufn4G3yTDLd0v72KAL8AuZNSBYwQRkAX8UKXcex4=";
+-    tag = version; # https://github.com/Danielhiversen/pymill/issues/87
++    tag = version;
+     hash = "sha256-s2uufn4G3yTDLd0v72KAL8AuZNSBYwQRkAX8UKXcex4=";
    };
  
-   build-system = [ setuptools ];
+@@ -27,7 +23,6 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     aiohttp
+-    async-timeout
+     pyjwt
+   ];
+ 
+@@ -40,7 +35,7 @@ buildPythonPackage rec {
+     description = "Python library for Mill heater devices";
+     homepage = "https://github.com/Danielhiversen/pymill";
+     changelog = "https://github.com/Danielhiversen/pymill/releases/tag/${src.tag}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }
