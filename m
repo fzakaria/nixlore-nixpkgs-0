@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.airos: 0.5.3 -> 0.5.4
-Date: Fri, 03 Oct 2025 23:39:17 +0000
-Message-ID: <448378.patch.964e186d2570@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.pyportainer: 1.0.1 -> 1.0.3
+Date: Fri, 03 Oct 2025 23:39:18 +0000
+Message-ID: <448378.patch.284b53a5dc4c@nixpkgs.nixlore.dev>
 In-Reply-To: <448378@nixpkgs.nixlore.dev>
 References: <448378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448378/commits/964e186d2570b7c6e4bb78c86a888f50dead6324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448378/commits/284b53a5dc4c0268aee8a291cc38897ca4069348
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CoMPaTech/python-airos/releases/tag/v0.5.4
+https://github.com/erwindouna/pyportainer/releases/tag/v1.0.3
 ---
- pkgs/development/python-modules/airos/default.nix | 4 ++--
+ pkgs/development/python-modules/pyportainer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airos/default.nix b/pkgs/development/python-modules/airos/default.nix
-index 23d9f10af086..06e2fad5956f 100644
---- a/pkgs/development/python-modules/airos/default.nix
-+++ b/pkgs/development/python-modules/airos/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pyportainer/default.nix b/pkgs/development/python-modules/pyportainer/default.nix
+index aa22c41e24fb..145ad7676d87 100644
+--- a/pkgs/development/python-modules/pyportainer/default.nix
++++ b/pkgs/development/python-modules/pyportainer/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "airos";
--  version = "0.5.3";
-+  version = "0.5.4";
+   pname = "pyportainer";
+-  version = "1.0.1";
++  version = "1.0.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "CoMPaTech";
-     repo = "python-airos";
+   src = fetchFromGitHub {
+     owner = "erwindouna";
+     repo = "pyportainer";
      tag = "v${version}";
--    hash = "sha256-P9IQ4MBjOZJksKipaq9+6Zgui9uO4zy2Rx74OCLPYCU=";
-+    hash = "sha256-IiQ/+Ey+CGQfeKRGnNZ54dUSY3t5YMJ1ws7kgc3SQBg=";
+-    hash = "sha256-SAHcIP6M4WjWnrRwz4FlsV6rel1vHzH+cGHT8D/PcQk=";
++    hash = "sha256-Y/O2lhsjkSEKQL7HhdmlzMjY1597uuUOFfI05aLiBXg=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
