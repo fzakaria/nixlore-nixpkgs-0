@@ -1,53 +1,52 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diamond: fix build
-Date: Fri, 03 Oct 2025 16:38:09 +0000
-Message-ID: <448273.c3366391178@nixpkgs.nixlore.dev>
-In-Reply-To: <448273@nixpkgs.nixlore.dev>
-References: <448273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.codecompanion-{lualine, spinner}-nvim: init
+Date: Fri, 03 Oct 2025 16:38:46 +0000
+Message-ID: <448276.c3366392559@nixpkgs.nixlore.dev>
+In-Reply-To: <448276@nixpkgs.nixlore.dev>
+References: <448276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448273#issuecomment-3366391178
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448276#issuecomment-3366392559
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 448273`
-Commit: [`4e0d74f058a77e9dc9996a3d7933f1fe492f1dcc`](https://github.com/NixOS/nixpkgs/commit/4e0d74f058a77e9dc9996a3d7933f1fe492f1dcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e0d74f058a77e9dc9996a3d7933f1fe492f1dcc..pull/448273/head))
-Merge: [`08ae7efb2fceb41c2eac0e2c8f9d8be9e7bea51f`](https://github.com/NixOS/nixpkgs/commit/08ae7efb2fceb41c2eac0e2c8f9d8be9e7bea51f)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18227808809
+Command: `nixpkgs-review pr 448276 --package vimPlugins.codecompanion-lualine-nvim --package vimPlugins.codecompanion-spinner-nvim`
+Commit: `7ae7be9af1d40c2d9d55cb4f186ad2d9fd40ff13`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- diamond
-- phylophlan
-- phylophlan.dist
+- vimPlugins.codecompanion-lualine-nvim
+- vimPlugins.codecompanion-spinner-nvim
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- diamond
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- diamond
+- vimPlugins.codecompanion-lualine-nvim
+- vimPlugins.codecompanion-spinner-nvim
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- diamond
+- vimPlugins.codecompanion-lualine-nvim
+- vimPlugins.codecompanion-spinner-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.codecompanion-lualine-nvim
+- vimPlugins.codecompanion-spinner-nvim
