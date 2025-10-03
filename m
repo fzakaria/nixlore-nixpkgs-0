@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] llama-cpp: 6479 -> 6670
-Date: Fri, 03 Oct 2025 19:23:23 +0000
-Message-ID: <448306.patch.66bfbcbba297@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] ncps: add aciceri as maintainer
+Date: Fri, 03 Oct 2025 19:23:24 +0000
+Message-ID: <448306.patch.4b971e4393ae@nixpkgs.nixlore.dev>
 In-Reply-To: <448306@nixpkgs.nixlore.dev>
 References: <448306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448306/commits/66bfbcbba297958d5c1f6aab2375df75e2774de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448306/commits/4b971e4393ae1471a8fe47c209452d01edfb5553
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/ncps.nix | 5 ++++-
+ pkgs/by-name/nc/ncps/package.nix           | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 782bc5fe98bf..1c6a8c92341f 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -75,13 +75,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "6479";
-+  version = "6670";
+diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+index a9f16e022307..9a518ca07b61 100644
+--- a/nixos/modules/services/networking/ncps.nix
++++ b/nixos/modules/services/networking/ncps.nix
+@@ -341,5 +341,8 @@ in
+     };
+   };
  
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-wgfYjG9m/ainCI85FlCb12Dz01R+pZfFeDX613M4xpQ=";
-+    hash = "sha256-B4Qog7RLcre8KB9N+aVUZSJwlkHIIcCxR8jySoxbXoQ=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+-  meta.maintainers = with lib.maintainers; [ kalbasit ];
++  meta.maintainers = with lib.maintainers; [
++    kalbasit
++    aciceri
++  ];
+ }
+diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
+index 2c2a1c8e18bd..01138fed0746 100644
+--- a/pkgs/by-name/nc/ncps/package.nix
++++ b/pkgs/by-name/nc/ncps/package.nix
+@@ -40,7 +40,10 @@ let
+       homepage = "https://github.com/kalbasit/ncps";
+       license = lib.licenses.mit;
+       mainProgram = "ncps";
+-      maintainers = [ lib.maintainers.kalbasit ];
++      maintainers = with lib.maintainers; [
++        kalbasit
++        aciceri
++      ];
+     };
+   };
+ in
