@@ -1,27 +1,15 @@
-From: "lasantosr" <lasantosr@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
-Date: Fri, 03 Oct 2025 15:43:38 +0000
-Message-ID: <447785.rc2402423112@nixpkgs.nixlore.dev>
-In-Reply-To: <447785.rc2402250999@nixpkgs.nixlore.dev>
-References: <447785@nixpkgs.nixlore.dev> <447785.rc2402250999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlock: 0.9.1 -> 0.9.2
+Date: Fri, 03 Oct 2025 15:44:50 +0000
+Message-ID: <447994.merged.1759506290@nixpkgs.nixlore.dev>
+In-Reply-To: <447994@nixpkgs.nixlore.dev>
+References: <447994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785#discussion_r2402423112
-X-GitHub-Login: lasantosr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447994
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-> @@ -7,20 +7,34 @@
-> [...]
-> +    sed -i -E '/^\s*rusqlite/s/,\s*"bundled"|"\s*bundled"\s*,?//' Cargo.toml
-> +
-> +    # Remove vendored C libraries from git2
-> +    sed -i -E '/\[dependencies\.git2\]/,/version/s/,\s*"vendored-openssl"|"\s*vendored-openssl"\s*,?//' Cargo.toml
-> +    sed -i -E '/\[dependencies\.git2\]/,/version/s/,\s*"vendored-libgit2"|"\s*vendored-libgit2"\s*,?//' Cargo.toml
-> +
-> +    # Disable the self-update feature, as it's incompatible with Nix
-> +    sed -i -E '/default = \[/s/,\s*"self-update"|"\s*self-update"\s*,?//' Cargo.toml
-
-That's cleaner for sure, thanks!
+Merged into master as e5786e4b0fe5edfd1ba03071b9eb6645fe5f1dcd.
