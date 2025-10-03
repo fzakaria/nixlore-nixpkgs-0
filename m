@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] qcal: 0.9.2 -> 0.9.3
-Date: Fri, 03 Oct 2025 07:58:15 +0000
-Message-ID: <448168.patch.5455638e3e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] qcard: 0.7.1 -> 0.7.2
+Date: Fri, 03 Oct 2025 07:58:16 +0000
+Message-ID: <448168.patch.a6deff0010ed@nixpkgs.nixlore.dev>
 In-Reply-To: <448168@nixpkgs.nixlore.dev>
 References: <448168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/5455638e3e348c0d797ad46329eeb70f484f9ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448168/commits/a6deff0010edd4eacd18ff57d94da4b222e89239
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qc/qcal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qc/qcard/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qc/qcal/package.nix b/pkgs/by-name/qc/qcal/package.nix
-index 19934ad7a3cd..3dfc62ce4f40 100644
---- a/pkgs/by-name/qc/qcal/package.nix
-+++ b/pkgs/by-name/qc/qcal/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/qc/qcard/package.nix b/pkgs/by-name/qc/qcard/package.nix
+index 2b16fc335a70..14445cc30fd9 100644
+--- a/pkgs/by-name/qc/qcard/package.nix
++++ b/pkgs/by-name/qc/qcard/package.nix
+@@ -6,13 +6,13 @@
  
  buildGoModule rec {
-   pname = "qcal";
--  version = "0.9.2";
-+  version = "0.9.3";
+   pname = "qcard";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
    src = fetchFromSourcehut {
      owner = "~psic4t";
-     repo = "qcal";
+     repo = "qcard";
      rev = version;
--    hash = "sha256-azUN4oYbD0fBZav4ogh/mELV9+IW6aAV7Oom8Wq6sYI=";
-+    hash = "sha256-VnUbell8/9nnx+FBfXSV+jwQ4SwaX0kzZsp9MeD8uT4=";
+-    hash = "sha256-OwmJSeAOZTX7jMhoLHSIJa0jR8zCadISQF/PqFqltRY=";
++    hash = "sha256-9LLinUIPzvNItzz4LZpUg0zIwzwtDC9k19BQb7Ers5Q=";
    };
--  vendorHash = "sha256-W9g2JzShvm2hJ+fcdwsoD3B6iUU55ufN6FTTl6qK6Oo=";
-+  vendorHash = null;
  
-   # Replace "config-sample.json" in error message with the absolute path
-   # to that config file in the nix store
+   vendorHash = null;
