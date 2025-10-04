@@ -1,45 +1,34 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripplerx: init at 1.5.18
-Date: Sat, 04 Oct 2025 14:02:09 +0000
-Message-ID: <442930.c3368282054@nixpkgs.nixlore.dev>
-In-Reply-To: <442930@nixpkgs.nixlore.dev>
-References: <442930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: fix bundled assets missing
+Date: Sat, 04 Oct 2025 16:10:39 +0000
+Message-ID: <442987.rc2404071751@nixpkgs.nixlore.dev>
+In-Reply-To: <442987.rc2403906248@nixpkgs.nixlore.dev>
+References: <442987@nixpkgs.nixlore.dev> <442987.rc2403906248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442930#issuecomment-3368282054
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442987#discussion_r2404071751
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
+> @@ -41,13 +41,15 @@ php.buildComposerProject2 (finalAttrs: {
+> [...]
+>  
+>    postInstall = ''
+>      # Make available the console utility, as Kimai doesn't list this in
+>      # composer.json.
+>      mkdir -p "$out"/share/php/kimai "$out"/bin
+>      ln -s "$out"/share/php/kimai/bin/console "$out"/bin/console
+> +
+> +    # Copy bundled assets into its place.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Hmm... I mean I'm not trying to say they're not in Nix store/derivative (although they really aren't), rather that it's not installed... Now that I think about it, something like:
 
-Command: `nixpkgs-review pr 442930`
-Commit: [`eb6d0c29a2dddf3a596c9d112b2436b5cc9fab45`](https://github.com/NixOS/nixpkgs/commit/eb6d0c29a2dddf3a596c9d112b2436b5cc9fab45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb6d0c29a2dddf3a596c9d112b2436b5cc9fab45..pull/442930/head))
-Merge: [`90eb3980a5948589b43cb02f882e8b15c28a2765`](https://github.com/NixOS/nixpkgs/commit/90eb3980a5948589b43cb02f882e8b15c28a2765)
+```suggestion
+    # Install bundled assets. This is ordinarily done as `composer install`
+    # post-install script but is being skipped.
+```
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18245092584
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripplerx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripplerx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+probably work better. What do you think?
