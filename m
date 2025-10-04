@@ -1,27 +1,77 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Sat, 04 Oct 2025 17:41:11 +0000
-Message-ID: <448315.rc2404110412@nixpkgs.nixlore.dev>
-In-Reply-To: <448315.rc2404077221@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev> <448315.rc2404077221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scip: 0.5.1 -> 0.6.1
+Date: Sat, 04 Oct 2025 17:42:51 +0000
+Message-ID: <448358.c3368439818@nixpkgs.nixlore.dev>
+In-Reply-To: <448358@nixpkgs.nixlore.dev>
+References: <448358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404110412
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448358#issuecomment-3368439818
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-> @@ -50,19 +56,33 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
->    postInstall = ''
->      # Weird default of upstream
->      mv $out/linux-bin $out/bin
-> +    mv $out/bin/fmreceiver{-3.15,}
-> +
-> +    wrapProgram $out/bin/fmreceiver \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeDependencies}
+## `nixpkgs-review` result
 
-Yea you might be right at the moment on this subject. I suspect that something in upstream's `CMakeLists.txt` should be modified to help us avoid this, so I'm consulting with a LLM for this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448358`
+Commit: [`e7a56476abedcc4966c19bb3543aa1a955287cbc`](https://github.com/NixOS/nixpkgs/commit/e7a56476abedcc4966c19bb3543aa1a955287cbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7a56476abedcc4966c19bb3543aa1a955287cbc..pull/448358/head))
+Merge: [`a827769428e1f31c02e0203ef4e9a0254b33151e`](https://github.com/NixOS/nixpkgs/commit/a827769428e1f31c02e0203ef4e9a0254b33151e)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245446574
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scip
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- scip
+
+---
+
+Error logs: `aarch64-linux`
+
+scip
+<pre>Building subPackage ./bindings/go/scip/testutil
+Building subPackage ./cmd/scip
+Building subPackage ./cmd/scip/tests/reprolang/bindings/go/repro
+Building subPackage ./cmd/scip/tests/reprolang/src
+buildPhase completed in 33 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+ok  	github.com/sourcegraph/scip/bindings/go/scip	0.164s
+ok  	github.com/sourcegraph/scip/bindings/go/scip/internal	0.003s [no tests to run]
+--- FAIL: TestParseSymbol_ZeroAllocationsIfMemoryAvailable (0.00s)
+    low_mem_test.go:89:
+        	Error Trace:	/build/source/bindings/go/scip/memtest/low_mem_test.go:89
+        	Error:      	Not equal:
+        	            	expected: 0x43d71948
+        	            	actual  : 0x43d719a8
+        	Test:       	TestParseSymbol_ZeroAllocationsIfMemoryAvailable
+        	Messages:   	pre-allocated symbol should not cause extra allocations
+FAIL
+FAIL	github.com/sourcegraph/scip/bindings/go/scip/memtest	1.495s
+FAIL</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scip
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scip
