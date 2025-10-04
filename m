@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Sat, 04 Oct 2025 17:33:22 +0000
-Message-ID: <448315.rc2404108209@nixpkgs.nixlore.dev>
-In-Reply-To: <448315.rc2404077221@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev> <448315.rc2404077221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.25.2 -> 0.25.3
+Date: Sat, 04 Oct 2025 17:37:35 +0000
+Message-ID: <448430.r3302026368@nixpkgs.nixlore.dev>
+In-Reply-To: <448430@nixpkgs.nixlore.dev>
+References: <448430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404108209
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448430#pullrequestreview-3302026368
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-> @@ -50,19 +56,33 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
->    postInstall = ''
->      # Weird default of upstream
->      mv $out/linux-bin $out/bin
-> +    mv $out/bin/fmreceiver{-3.15,}
-> +
-> +    wrapProgram $out/bin/fmreceiver \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeDependencies}
+Changes requested.
 
-> In the worst case, we can use substituteInPlace and put there the full Nix path of librtlsdr.so.
-
-I think maintaining such patch would be harder.
+we could bump to 0.25.4
