@@ -1,27 +1,15 @@
 From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Sat, 04 Oct 2025 05:27:59 +0000
-Message-ID: <431371.rc2403771339@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.rc2403719757@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.rc2403719757@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 08:55:41 +0000
+Message-ID: <431371.c3368037273@nixpkgs.nixlore.dev>
+In-Reply-To: <431371@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2403771339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#issuecomment-3368037273
 X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dingtalk/update.sh b/pkgs/by-name/di/dingtalk/update.sh
-> @@ -0,0 +1,75 @@
-> [...]
-> +DARWIN_AARCH64_HASH=$(nix-prefetch-url "$DARWIN_AARCH64_ACTUAL_URL")
-> +
-> +# Darwin x86_64 (Intel)
-> +DARWIN_X86_64_URL="https://www.dingtalk.com/mac/d/"
-> +DARWIN_X86_64_ACTUAL_URL=$(curl -sI "$DARWIN_X86_64_URL" | grep -i location | head -1 | sed 's/location: //i' | tr -d '\r')
-> +DARWIN_X86_64_HASH=$(nix-prefetch-url "$DARWIN_X86_64_ACTUAL_URL")
-> +
-> +extract_mac_version() {
-
-Variables' names have been updated now
+Due to no Darwin devices, temporarily postpone the darwin dingtalk pkg.
