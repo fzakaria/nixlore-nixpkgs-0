@@ -1,22 +1,17 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-matter-server: bundle dashboard
-Date: Sat, 04 Oct 2025 12:20:57 +0000
-Message-ID: <446981.c3368177966@nixpkgs.nixlore.dev>
-In-Reply-To: <446981@nixpkgs.nixlore.dev>
-References: <446981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.27.0 -> 1.27.1
+Date: Sat, 04 Oct 2025 12:55:10 +0000
+Message-ID: <446651.c3368202550@nixpkgs.nixlore.dev>
+In-Reply-To: <446651@nixpkgs.nixlore.dev>
+References: <446651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446981#issuecomment-3368177966
-X-GitHub-Login: leonm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446651#issuecomment-3368202550
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the dashboard expression should be in its own file, which could also keep the diff cleaner.
+Upstream changelog mentions security fixes
 
-After making the other suggested changes, I didn't move the dashboard to its own file for two reasons:
-
-1. The diff is now much clearer when using the package option with override.
-2. The dashboard is not useful without the python server
-
-Please let me know if this reasoning was incorrect.
+https://github.com/FreshRSS/FreshRSS/blob/3f9b7b333102fed5803d06b2366250860a9314c5/CHANGELOG.md?plain=1#L11-L18
