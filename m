@@ -1,60 +1,103 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: modernize
-Date: Sat, 04 Oct 2025 01:34:40 +0000
-Message-ID: <448399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: modernize
+Date: Sat, 04 Oct 2025 01:34:41 +0000
+Message-ID: <448399.patch.b0ecc55d9c17@nixpkgs.nixlore.dev>
+In-Reply-To: <448399@nixpkgs.nixlore.dev>
+References: <448399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448399/commits/b0ecc55d9c170177035da0237d9d5a39351b7562
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While working on dropping gtk2 support for slurm (#448397), I noticed a few improvement could be done to modernize the derivation:
-- use `finalAttrs` instead of `rec`
-- remove `with lib;` around meta
-- avoid `${pname}`
-- import directly xorg packages
-- use `lib.get{Dev,Lib,Exe,Exe'}`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sl/slurm/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448399
-base-commit: 49a636772fd8ea6f25b9c9ff9c5a04434e90b96f
+diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
+index 7912050f5bea..96e3ce98b91f 100644
+--- a/pkgs/by-name/sl/slurm/package.nix
++++ b/pkgs/by-name/sl/slurm/package.nix
+@@ -22,7 +22,7 @@
+   numactl,
+   readline,
+   freeipmi,
+-  xorg,
++  xauth,
+   lz4,
+   rdma-core,
+   nixosTests,
+@@ -37,7 +37,7 @@
+   nvml,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "slurm";
+   version = "25.05.3.1";
+ 
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     owner = "SchedMD";
+     repo = "slurm";
+     # The release tags use - instead of .
+-    rev = "${pname}-${builtins.replaceStrings [ "." ] [ "-" ] version}";
++    rev = "slurm-${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
+     hash = "sha256-W/q9eN4Ov3pxp2qyr3b7G4ayDaNtFUPQeAcOHCB23Q8=";
+   };
+ 
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     substituteInPlace src/common/env.c \
+-        --replace "/bin/echo" "${coreutils}/bin/echo"
++        --replace "/bin/echo" "${lib.getExe' coreutils "echo"}"
+ 
+     # Autoconf does not support split packages for pmix (libs and headers).
+     # Fix the path to the pmix libraries, so dlopen can find it.
+@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
+   ''
+   + (lib.optionalString enableX11 ''
+     substituteInPlace src/common/x11_util.c \
+-        --replace '"/usr/bin/xauth"' '"${xorg.xauth}/bin/xauth"'
++        --replace '"/usr/bin/xauth"' '"${lib.getExe xauth}"'
+   '');
+ 
+   # nixos test fails to start slurmd with 'undefined symbol: slurm_job_preempt_mode'
+@@ -106,12 +106,12 @@ stdenv.mkDerivation rec {
+     libbpf
+     http-parser
+   ]
+-  ++ lib.optionals enableX11 [ xorg.xauth ]
++  ++ lib.optionals enableX11 [ xauth ]
+   ++ lib.optionals enableNVML [
+     (runCommand "collect-nvml" { } ''
+       mkdir $out
+-      ln -s ${nvml.dev}/include $out/include
+-      ln -s ${nvml.lib}/lib/stubs $out/lib
++      ln -s ${lib.getDev nvml}/include $out/include
++      ln -s ${lib.getLib nvml}/lib/stubs $out/lib
+     '')
+   ];
+ 
+@@ -146,14 +146,14 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests.slurm = nixosTests.slurm;
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://www.schedmd.com/";
+     description = "Simple Linux Utility for Resource Management";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [
+       jagajaga
+       markuskowa
+     ];
+   };
+-}
++})
