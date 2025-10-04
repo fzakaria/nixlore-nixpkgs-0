@@ -1,55 +1,117 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mdbook-pandoc: init at 0.10.5
-Date: Sat, 04 Oct 2025 18:02:54 +0000
-Message-ID: <448587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mdbook-pandoc: init at 0.6.4
+Date: Sat, 04 Oct 2025 18:02:55 +0000
+Message-ID: <448587.patch.26f34d7fa0a3@nixpkgs.nixlore.dev>
+In-Reply-To: <448587@nixpkgs.nixlore.dev>
+References: <448587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448587/commits/26f34d7fa0a33b135c906d24c00c3cfb03222a9c
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopen of #324856 and version bump
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/md/mdbook-pandoc/package.nix | 70 +++++++++++++++++++++++
+ pkgs/by-name/md/mdbook-pandoc/wrapper.nix | 14 +++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdbook-pandoc/package.nix
+ create mode 100644 pkgs/by-name/md/mdbook-pandoc/wrapper.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448587
-base-commit: 9d75eab85f656363cbaf13cd5ed29ba8625f0fb0
+diff --git a/pkgs/by-name/md/mdbook-pandoc/package.nix b/pkgs/by-name/md/mdbook-pandoc/package.nix
+new file mode 100644
+index 000000000000..1371d039b1e9
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-pandoc/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  callPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  pandoc,
++  rustPlatform,
++  texliveSmall,
++}:
++
++let
++  self = rustPlatform.buildRustPackage {
++    pname = "mdbook-pandoc";
++    version = "0.6.4";
++
++    src = fetchFromGitHub {
++      owner = "max-heller";
++      repo = "mdbook-pandoc";
++      rev= "v${self.version}";
++      hash = "sha256-WaRcNfVfex9ujZ1fD8NhQ72phUh4WgyZtI3zuZ63Koc=";
++    };
++
++    cargoHash = "sha256-XT/YkR8kRJ30bCXmfxKQJQL7tPl+eAPr4jIhmStJ8TM=";
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    nativeCheckInputs = [
++      pandoc
++      # some tests require pdflatex
++      texliveSmall
++    ];
++
++    checkFlags = let
++      skippedTests = [
++      # require network access
++      "remote_images"
++      "cargo_book"
++      "mdbook_guide"
++      "nomicon"
++      "rust_book"
++      "rust_by_example"
++      "rust_edition_guide"
++      "rust_embedded"
++      "rust_reference"
++      "rustc_dev_guide"
++      # failed because pandoc
++      "code_block_with_very_long_line"
++      "code_block_with_very_long_line_with_special_characters"
++      ];
++    in
++      builtins.map (x: "--skip " + x) skippedTests;
++
++    passthru = {
++      wrapper = callPackage ./wrapper.nix { };
++    };
++
++    meta = {
++      homepage = "https://github.com/max-heller/mdbook-pandoc";
++      description = "A mdbook backend powered by Pandoc";
++      changelog = "https://github.com/max-heller/mdbook-pandoc/releases/tag/${self.src.rev}";
++      license = with lib.licenses; [
++        asl20
++        /* or */
++        mit
++      ];
++      maintainers = with lib.maintainers; [ AndersonTorres ];
++    };
++  };
++in
++self
+diff --git a/pkgs/by-name/md/mdbook-pandoc/wrapper.nix b/pkgs/by-name/md/mdbook-pandoc/wrapper.nix
+new file mode 100644
+index 000000000000..3d8d69a07398
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-pandoc/wrapper.nix
+@@ -0,0 +1,14 @@
++{
++  mdbook-pandoc,
++  pandoc,
++  symlinkJoin,
++}:
++
++symlinkJoin {
++  name = "mdbook-pandoc-wrapped-${mdbook-pandoc.version}";
++
++  paths = [
++    mdbook-pandoc
++    pandoc
++  ];
++}
