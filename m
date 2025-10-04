@@ -1,59 +1,53 @@
-From: "Jasi" <normalc@posteo.net>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xannotate: 20150301 -> 20150301-unstable-2022-06-04
-Date: Sat, 04 Oct 2025 19:37:20 +0000
-Message-ID: <448605.patch.1f11e9be046f@nixpkgs.nixlore.dev>
-In-Reply-To: <448605@nixpkgs.nixlore.dev>
-References: <448605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_rpi: 6.12.34-stable_20250702 -> 6.12.47-stable_20250916
+Date: Sat, 04 Oct 2025 19:41:51 +0000
+Message-ID: <448607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448605/commits/1f11e9be046fa48ba87deddaf835032d370225b5
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448607
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xannotate/package.nix | 21 +++++----------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/xa/xannotate/package.nix b/pkgs/by-name/xa/xannotate/package.nix
-index 77ede9d55589..fc367100f01b 100644
---- a/pkgs/by-name/xa/xannotate/package.nix
-+++ b/pkgs/by-name/xa/xannotate/package.nix
-@@ -1,31 +1,20 @@
- {
-   lib,
-   stdenv,
--  fetchFromBitbucket,
--  fetchpatch,
-+  fetchFromGitHub,
-   libX11,
- }:
- stdenv.mkDerivation {
-   pname = "xannotate";
--  version = "20150301";
-+  version = "20150301-unstable-2022-06-04";
- 
--  src = fetchFromBitbucket {
-+  src = fetchFromGitHub {
-     owner = "blais";
-     repo = "xannotate";
--    rev = "e5591c2ec67ca39988f1fb2966e94f0f623f9aa7";
--    sha256 = "02jy19if0rnbxvs6b0l5mi9ifvdj2qmv0pv278v9kfs0kvir68ik";
-+    rev = "66821cce888e0067f77470ddac19da1670103d1d";
-+    sha256 = "sha256-BDRg29ojBOFfwD4hx3XbcabwrJn2nfgI9Ld27FaQoRw=";
-   };
- 
--  patches = [
--    # Pull patch pending upstream inclusion for -gno-common tollchains:
--    #   https://github.com/blais/xannotate/pull/1
--    (fetchpatch {
--      name = "fno-common.patch";
--      url = "https://github.com/blais/xannotate/commit/ee637e2dee103d0e654865c2202ea1b3af2a20d6.patch";
--      sha256 = "1lw22d5qs1bwp53l332yl3yypfvwrbi750wp7yv90nfn3ia0xhni";
--    })
--  ];
--
-   buildInputs = [ libX11 ];
- 
-   meta = {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448607
+base-commit: 8fc50952905c5bdf4eb3b42b96c27fe19c9a7171
