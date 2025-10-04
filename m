@@ -1,58 +1,56 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "randoneering" <justin@randoneering.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] atuin-desktop: init at 0.1.3
-Date: Sat, 04 Oct 2025 03:33:36 +0000
-Message-ID: <448422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add randoneering and dzervas
+Date: Sat, 04 Oct 2025 03:33:37 +0000
+Message-ID: <448422.patch.5cde84908004@nixpkgs.nixlore.dev>
+In-Reply-To: <448422@nixpkgs.nixlore.dev>
+References: <448422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448422/commits/5cde849080041abbbc192ad57c6c2869c7d7669c
 X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following pull request is for adding Atuin-Desktop to nixpkgs. Atuin-Desktop is an Open Source app that provides executable runbooks that incorporate executable code into documentation. You can read more by clicking the links below:
-
-[Github Repo](https://github.com/atuinsh/desktop)
-
-[Website Link](https://atuin.sh/#desktop-section)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448422
-base-commit: 61563006ceeee78fea0030ca0a4f8a0b4f6769b0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 23e836c8fa7a..33beb9d78997 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6485,6 +6485,7 @@
+     github = "DimitarNestorov";
+     githubId = 8790386;
+   };
++
+   diniamo = {
+     name = "diniamo";
+     email = "diniamo53@gmail.com";
+@@ -7144,6 +7145,12 @@
+     githubId = 15128988;
+     name = "Maksim Dzabraev";
+   };
++  dzervas = {
++    name = "Dimitris Zervas";
++    email = "dzervas@dzervas.gr";
++    github = "dzervas";
++    githubId = 1029195;
++  };
+   dzmitry-lahoda = {
+     email = "dzmitry@lahoda.pro";
+     github = "dzmitry-lahoda";
+@@ -21394,6 +21401,12 @@
+     github = "randomdude16671";
+     githubId = 210965013;
+   };
++  randoneering = {
++     name = "randoneering";
++     email = "justin@randoneering.tech";
++     github = "randoneering";
++     githubId = 127273550;
++   };
+   rane = {
+     name = "Rane";
+     email = "rane+git@junkyard.systems";
