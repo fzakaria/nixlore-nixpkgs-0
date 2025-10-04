@@ -1,41 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_gnome-desktop:_44.3_=E2=86=92_44.4?=
-Date: Sat, 04 Oct 2025 22:29:54 +0000
-Message-ID: <448659.patch.20fd975f088a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_071/100]_libadwaita:_1.7.5_=E2=86=92_1.8.rc?=
+Date: Sat, 04 Oct 2025 22:29:55 +0000
+Message-ID: <448659.patch.4dff55b8a4bc@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/20fd975f088addddc6ed38e7e6b5b5e1e11f5abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/4dff55b8a4bc8d19262c0e3b88afb18ef39a75f2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/44.3...44.4
+https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.7.5...1.8.rc
 ---
- pkgs/by-name/gn/gnome-desktop/package.nix | 4 ++--
+ pkgs/by-name/li/libadwaita/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-desktop/package.nix b/pkgs/by-name/gn/gnome-desktop/package.nix
-index 567f272183f1..722d0e70886f 100644
---- a/pkgs/by-name/gn/gnome-desktop/package.nix
-+++ b/pkgs/by-name/gn/gnome-desktop/package.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index 8153e16a1583..f5e6634d700d 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -23,7 +23,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-desktop";
--  version = "44.3";
-+  version = "44.4";
+   pname = "libadwaita";
+-  version = "1.7.5";
++  version = "1.8.rc";
  
    outputs = [
      "out"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major finalAttrs.version}/gnome-desktop-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-QO+pqo1Q7/7ZIno9cGceMuncNeIPMxyrO1YpdZePT40=";
-+    sha256 = "sha256-HYy5xqMo62ibDBJpz1ODTMhNhR1+cZcM2ruoJwa0SYQ=";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "libadwaita";
+     tag = finalAttrs.version;
+-    hash = "sha256-KlaRwOWHvzm+VwMygiEh8wqJfEwwA+x7o9T72Qpqnmo=";
++    hash = "sha256-wpxPYEkuRh2DaEw6tCAnQLXAwFEQ/TbJZYq15Egt9NM=";
    };
  
-   patches = lib.optionals stdenv.hostPlatform.isLinux [
+   depsBuildBuild = [
