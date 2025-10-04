@@ -1,52 +1,60 @@
 From: "b12f" <git@benjaminbaedorf.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] civicrm: init at 6.7.0
-Date: Sat, 04 Oct 2025 20:33:15 +0000
-Message-ID: <448618.patch.ad9ff77e931e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cv: init at 0.3.65
+Date: Sat, 04 Oct 2025 20:33:16 +0000
+Message-ID: <448618.patch.c428c820854b@nixpkgs.nixlore.dev>
 In-Reply-To: <448618@nixpkgs.nixlore.dev>
 References: <448618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448618/commits/ad9ff77e931e8edddb89411d2ea7533df2a82d30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448618/commits/c428c820854b6e20b8ea57a99edd9ba52bd4f7bd
 X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/civicrm/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/ci/civicrm/package.nix
+ pkgs/by-name/cv/cv/package.nix | 35 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/cv/cv/package.nix
 
-diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
+diff --git a/pkgs/by-name/cv/cv/package.nix b/pkgs/by-name/cv/cv/package.nix
 new file mode 100644
-index 000000000000..edc6cc6c1d58
+index 000000000000..94225307435a
 --- /dev/null
-+++ b/pkgs/by-name/ci/civicrm/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/cv/cv/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
++  php,
 +  stdenv,
-+  fetchzip,
++  fetchurl,
++  writeShellScriptBin,
 +}:
-+
-+stdenv.mkDerivation rec {
-+  name = "civicrm-standalone";
-+  version = "6.7.0";
-+  src = fetchzip {
-+    url = "https://download.civicrm.org/civicrm-${version}-standalone.tar.gz";
-+    hash = "sha256-/Kh4iqaC+Vt4DrAhe1Kidz2RBJixOn3uRhV4/SyMDU8=";
++let
++  phar = stdenv.mkDerivation rec {
++    name = "cv";
++    version = "0.3.65";
++    src = fetchurl {
++      url = "https://download.civicrm.org/cv/cv-${version}.phar";
++      hash = "sha256-4ILEWqx6PDvPM07DdFetBrRwqlOs3kIHNibc8jc78OE=";
++    };
++    phases = [ "installPhase" ];
++    installPhase = ''
++      cp -ra $src $out
++    '';
 +  };
-+  buildPhase = "";
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -ra * $out
-+  '';
++in
++(writeShellScriptBin "cv" ''
++  ${php}/bin/php ${phar} $@
++'').overrideAttrs
++  (oldAttrs: {
++    version = phar.version;
 +
-+  meta = {
-+    homepage = "https://civicrm.org/";
-+    changelog = "https://download.civicrm.org/release/${version}";
-+    description = "Standalone version of CiviCRM, a CRM software for non-profit organizations.";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = [ lib.maintainers.b12f ];
-+  };
-+}
++    meta = with lib; {
++      homepage = "https://civicrm.org/";
++      changelog = "https://github.com/civicrm/cv/releases/tag/v${version}";
++      description = "CiviCRM CLI Utility";
++      license = lib.licenses.agpl3Plus;
++      maintainers = [ lib.maintainers.b12f ];
++    };
++  })
