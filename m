@@ -1,25 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] symengine: modernize; fix downstream build with cmake v4
-Date: Fri, 03 Oct 2025 23:59:45 +0000
-Message-ID: <447644.rc2403595162@nixpkgs.nixlore.dev>
-In-Reply-To: <447644.rc2403589269@nixpkgs.nixlore.dev>
-References: <447644@nixpkgs.nixlore.dev> <447644.rc2403589269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
+Date: Sat, 04 Oct 2025 00:25:07 +0000
+Message-ID: <447785.rc2403611033@nixpkgs.nixlore.dev>
+In-Reply-To: <447785.rc2402971348@nixpkgs.nixlore.dev>
+References: <447785@nixpkgs.nixlore.dev> <447785.rc2402971348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447644#discussion_r2403595162
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785#discussion_r2403611033
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-> @@ -47,15 +49,17 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
+> @@ -11,28 +11,38 @@
+> [...]
+>      sqlite
+>      zlib
+>    ];
 >  
->    checkPhase = ''
->      runHook preCheck
-> +
->      mkdir empty && cd empty
-> -    ${python.interpreter} ../bin/test_python.py
-> +    python ../bin/test_python.py
+> +  checkNoDefaultFeatures = true;
+> +  checkFeatures = [
+> +    "extra-features"
+> +  ];
 
-Yes.
+the former
