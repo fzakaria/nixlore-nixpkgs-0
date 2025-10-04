@@ -1,55 +1,79 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [25.05] matrix-conduit: 0.9.0 -> 0.10.9
-Date: Sat, 04 Oct 2025 15:08:01 +0000
-Message-ID: <448558@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] matrix-conduit: 0.9.0 -> 0.10.3
+Date: Sat, 04 Oct 2025 15:08:02 +0000
+Message-ID: <448558.patch.ab0d93b655dc@nixpkgs.nixlore.dev>
+In-Reply-To: <448558@nixpkgs.nixlore.dev>
+References: <448558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448558/commits/ab0d93b655dc40b81cf5d1ea434790665441b840
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes the `0.10.8` security release, as per https://gitlab.com/famedly/conduit/-/releases/v0.10.8 and https://matrix.org/blog/2025/08/security-release/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 86fd84d3bf107fb39ed390abf510eebd2aa6017c)
 ---
+ pkgs/by-name/ma/matrix-conduit/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448558
-base-commit: 9d25ce756220bd5012db41e1ca5839aeb560d0b6
+diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
+index 3ebf8fadcfd3..70b43ed0477b 100644
+--- a/pkgs/by-name/ma/matrix-conduit/package.nix
++++ b/pkgs/by-name/ma/matrix-conduit/package.nix
+@@ -10,22 +10,22 @@
+   rust-jemalloc-sys,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-conduit";
+-  version = "0.9.0";
++  version = "0.10.3";
+ 
+   src = fetchFromGitLab {
+     owner = "famedly";
+     repo = "conduit";
+-    rev = "v${version}";
+-    hash = "sha256-mQLfRAun2G/LDnw3jyFGJbOqpxh2PL8IGzFELRfAgAI=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-cLPfgRchYLJXA13Xr1Yg3v+O/7SvxWYIAxaKvnsm7HM=";
+   };
+ 
+-  cargoHash = "sha256-r7fOzTug0cKQUGrpXDn1JKb6/lLQDgnA3/colmldA4c=";
++  cargoHash = "sha256-i/x6V/0WgMUuZoG8znREmAnLqw/9lYPk4F5i2SA5mmo=";
+ 
+   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
+   preBuild = ''
+-    substituteInPlace Cargo.toml --replace "features = [\"bundled\"]" "features = []"
++    substituteInPlace Cargo.toml --replace-fail "features = [\"bundled\"]" "features = []"
+     cargo update --offline -p rusqlite
+   '';
+ 
+@@ -37,6 +37,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     sqlite
+     rust-jemalloc-sys
++    rocksdb
+   ];
+ 
+   env = {
+@@ -51,14 +52,14 @@ rustPlatform.buildRustPackage rec {
+     inherit (nixosTests) matrix-conduit;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Matrix homeserver written in Rust";
+     homepage = "https://conduit.rs/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       pstn
+       pimeys
+     ];
+     mainProgram = "conduit";
+   };
+-}
++})
