@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdktf-cli: 0.21.0 -> 0.22.0-pre.0
-Date: Sat, 04 Oct 2025 00:58:02 +0000
-Message-ID: <448390.patch.3d3627aa0e44@nixpkgs.nixlore.dev>
-In-Reply-To: <448390@nixpkgs.nixlore.dev>
-References: <448390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshell: wrap program
+Date: Sat, 04 Oct 2025 01:00:10 +0000
+Message-ID: <448360.rc2403633064@nixpkgs.nixlore.dev>
+In-Reply-To: <448360.patch.611c77912492@nixpkgs.nixlore.dev>
+References: <448360@nixpkgs.nixlore.dev> <448360.patch.611c77912492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448390/commits/3d3627aa0e4489bcc5272791c1e5890f23a26765
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448360#discussion_r2403633064
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdktf-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hy/hyprshell/package.nix b/pkgs/by-name/hy/hyprshell/package.nix
+> @@ -32,6 +36,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +          hyprland.buildInputs
+> +          ++ [
+> +            hyprland
+> +            pixman
+> +          ]
+> +        )
+> +      }
+> +  '';
 
-diff --git a/pkgs/by-name/cd/cdktf-cli/package.nix b/pkgs/by-name/cd/cdktf-cli/package.nix
-index cb7372dc5d76..f7251640afde 100644
---- a/pkgs/by-name/cd/cdktf-cli/package.nix
-+++ b/pkgs/by-name/cd/cdktf-cli/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cdktf-cli";
--  version = "0.21.0";
-+  version = "0.22.0-pre.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-cdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iqy8j1bqwjSRBOj8kjFtAq9dLiv6dDbJsiFGQUhGW7k=";
-+    hash = "sha256-zBWon3REgOEP7pnrZmuU7mPpfhU5vvq3zVF1tYzBeJI=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+I built this, and realized it gets double wrapped. Would it be better to leave these args for the gapps wrapper hook to pick up? (if so, remember to drop `makeBinaryWrapper` from inputs up top)
+
+```suggestion
+  preFixup = ''
+    gappsWrapperArgs+=(
+      --prefix PATH : '${lib.makeBinPath [ gcc ]}'
+      --prefix CPATH : '${
+        lib.makeIncludePath (
+          hyprland.buildInputs
+          ++ [
+            hyprland
+            pixman
+          ]
+        )
+      }'
+    )
+  '';
+```
