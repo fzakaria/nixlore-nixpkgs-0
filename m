@@ -1,38 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_gnome-tweaks:_46.1_=E2=86=92_49.rc?=
-Date: Sat, 04 Oct 2025 22:29:16 +0000
-Message-ID: <448659.patch.62cf268ad202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_033/100]_orca:_48.6_=E2=86=92_49.beta?=
+Date: Sat, 04 Oct 2025 22:29:17 +0000
+Message-ID: <448659.patch.adae078ae587@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/62cf268ad20299e37aa544f8f88106702a375289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/adae078ae58702631d3fe7362ed9cd6a07ef3919
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-tweaks/-/compare/46.1...49.rc
+https://gitlab.gnome.org/GNOME/orca/-/compare/48.6...49.beta
 ---
- pkgs/by-name/gn/gnome-tweaks/package.nix | 4 ++--
+ pkgs/by-name/or/orca/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-tweaks/package.nix b/pkgs/by-name/gn/gnome-tweaks/package.nix
-index 7bdf8bcf9f2a..3b96477b5a60 100644
---- a/pkgs/by-name/gn/gnome-tweaks/package.nix
-+++ b/pkgs/by-name/gn/gnome-tweaks/package.nix
-@@ -28,12 +28,12 @@
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index 34a51734082a..c108c4f26b6c 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -29,13 +29,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-tweaks";
--  version = "46.1";
-+  version = "49.rc";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "orca";
+-  version = "48.6";
++  version = "49.beta";
+ 
    format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-LxkqcIX71oQ+z4JXFtnaIeyScgKRSeo18+FZ4Kwwm4A=";
-+    hash = "sha256-NON85In7878A8EIlO2wDW1/K5ZyVuOVSuKBgT+TpKfQ=";
+     url = "mirror://gnome/sources/orca/${lib.versions.major version}/orca-${version}.tar.xz";
+-    hash = "sha256-7cUDRODf1yR2tcFLOqclyiaHGOpt2JvE7ib0ULM51pY=";
++    hash = "sha256-uS+iewqn7yqZYRo6SWLfIXToV/3MKrH8mHTHX3BSPw8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
