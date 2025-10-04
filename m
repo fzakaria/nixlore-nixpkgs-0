@@ -1,19 +1,30 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: add secretSettings option
-Date: Sat, 04 Oct 2025 09:17:31 +0000
-Message-ID: <448238.c3368062030@nixpkgs.nixlore.dev>
-In-Reply-To: <448238@nixpkgs.nixlore.dev>
-References: <448238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Python.gst-python: fixes, gst_all_1.gst-plugins-rs: disable broken test on Darwin
+Date: Sat, 04 Oct 2025 09:18:56 +0000
+Message-ID: <448371.rc2403871377@nixpkgs.nixlore.dev>
+In-Reply-To: <448371.patch.3ea3a24f3e9a@nixpkgs.nixlore.dev>
+References: <448371@nixpkgs.nixlore.dev> <448371.patch.3ea3a24f3e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448238#issuecomment-3368062030
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448371#discussion_r2403871377
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that there are very few secret values in Immich configuration (just the OIDC secret and SMTP password), I'm not really a fan of this approach.
-> 
-> IMO a `replace-secret` approach, as I currently do ([code.tecosaur.net/tec/golgi/src/commit/568849ce/modules/immich.nix#L94-L104](https://code.tecosaur.net/tec/golgi/src/commit/568849ce/modules/immich.nix#L94-L104)), would be more appropriate.
+> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+> @@ -47,6 +47,13 @@ buildPythonPackage rec {
+>      })
+>    ];
+>  
+> +  # The analytics tests often timeout under load on Darwin (e.g. on Hydra), so remove them
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    substituteInPlace testsuite/meson.build --replace-fail \
 
-I agree. A lot of modules use `envsubst` or a similar tool to facilitate injecting secrets into configs. (A `rg envsubst nixos/` in nixpkgs reveals quite a few examples)
+nit: I prefer comments closer to the action they describe as otherwise it is easy to lose what they refer to once more tests are added:
+
+```suggestion
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  # The analytics tests often timeout under load on Darwin (e.g. on Hydra), so remove them
+    substituteInPlace testsuite/meson.build --replace-fail \
+```
