@@ -1,34 +1,20 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygeocodio: fix build
-Date: Sat, 04 Oct 2025 13:09:33 +0000
-Message-ID: <448417.r3301849973@nixpkgs.nixlore.dev>
-In-Reply-To: <448417@nixpkgs.nixlore.dev>
-References: <448417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] factorio-demo: 2.0.66 -> 2.0.69
+Date: Sat, 04 Oct 2025 13:09:48 +0000
+Message-ID: <448530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448417#pullrequestreview-3301849973
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448530
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #448113.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448417`
-Commit: `97f5cfddc8b5756cb40da0dff3c04b158f4d150b`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pygeocodio
-- python312Packages.pygeocodio.dist
-- python313Packages.pygeocodio
-- python313Packages.pygeocodio.dist
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/448530
+base-commit: 242e1218affd1178279e98b42f6ccae0e75af6c3
