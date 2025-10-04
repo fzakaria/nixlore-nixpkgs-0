@@ -1,53 +1,31 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gerrit: Make sure service directories have proper permissions set
-Date: Sat, 04 Oct 2025 10:12:21 +0000
-Message-ID: <448496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gerrit: Make sure state directory has proper permissions set
+Date: Sat, 04 Oct 2025 10:12:22 +0000
+Message-ID: <448496.patch.49cc0ce8a3ce@nixpkgs.nixlore.dev>
+In-Reply-To: <448496@nixpkgs.nixlore.dev>
+References: <448496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448496/commits/49cc0ce8a3cea7739eaaa4db874b5b142fcb6a3c
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ nixos/modules/services/web-apps/gerrit.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448496
-base-commit: 52d84c8433651dec08db86d2a31b4562f026bd6b
+diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
+index 82bce5ae545d..b7aaf9963e79 100644
+--- a/nixos/modules/services/web-apps/gerrit.nix
++++ b/nixos/modules/services/web-apps/gerrit.nix
+@@ -226,6 +226,7 @@ in
+         StandardInput = "socket";
+         StandardOutput = "journal";
+         StateDirectory = "gerrit";
++        StateDirectoryMode = "750";
+         WorkingDirectory = "%S/gerrit";
+         AmbientCapabilities = "";
+         CapabilityBoundingSet = "";
