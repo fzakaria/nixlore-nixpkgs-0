@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] unftp: init at 0.15.1
-Date: Sat, 04 Oct 2025 02:07:01 +0000
-Message-ID: <448403.merged.1759543621@nixpkgs.nixlore.dev>
-In-Reply-To: <448403@nixpkgs.nixlore.dev>
-References: <448403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.23.3 -> 0.23.4
+Date: Sat, 04 Oct 2025 02:08:04 +0000
+Message-ID: <448392.r3301438694@nixpkgs.nixlore.dev>
+In-Reply-To: <448392@nixpkgs.nixlore.dev>
+References: <448392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448403
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448392#pullrequestreview-3301438694
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 94f5786fd406fa646ca0be13f242d2664a6909e0.
+Approved.
+
+Reviewed-by: guylamar2006 <guylamar2006@users.noreply.github.com>
