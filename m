@@ -1,60 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] smbcrawler: init at 1.2.0
-Date: Sat, 04 Oct 2025 23:55:55 +0000
-Message-ID: <448686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python313Packages.pytest-pycodestyle: init at 2.5.0
+Date: Sat, 04 Oct 2025 23:55:56 +0000
+Message-ID: <448686.patch.fcb4e4480c54@nixpkgs.nixlore.dev>
+In-Reply-To: <448686@nixpkgs.nixlore.dev>
+References: <448686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/fcb4e4480c548aaf5f3d775feea50840e549b4ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool that takes credentials and a list of hosts and crawls
-through shares
+Pytest plugin to run pycodestyle
 
-https://github.com/SySS-Research/smbcrawler
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/henry0312/pytest-pycodestyle
 ---
+ .../pytest-pycodestyle/default.nix            | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-pycodestyle/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448686
-base-commit: 8cb81775aa332e9ad9f9a005429408fef1050eea
+diff --git a/pkgs/development/python-modules/pytest-pycodestyle/default.nix b/pkgs/development/python-modules/pytest-pycodestyle/default.nix
+new file mode 100644
+index 000000000000..f51e8d124a39
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-pycodestyle/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pycodestyle,
++  pytest-isort,
++  pytest,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-pycodestyle";
++  version = "2.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "henry0312";
++    repo = "pytest-pycodestyle";
++    tag = "v${version}";
++    hash = "sha256-X/vacxI0RFHIqlZ2omzvvFDePS/SZYSFQHEmfcbvf/4=";
++  };
++
++  build-system = [ setuptools ];
++
++  buildInputs = [ pytest ];
++
++  dependencies = [ pycodestyle ];
++
++  nativeCheckInputs = [
++    pytest-isort
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pytest_pycodestyle" ];
++
++  meta = {
++    description = "Pytest plugin to run pycodestyle";
++    homepage = "https://github.com/henry0312/pytest-pycodestyle";
++    changelog = "https://github.com/henry0312/pytest-pycodestyle/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57a9b0966e50..1782cf5592fa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14565,6 +14565,8 @@ self: super: with self; {
+ 
+   pytest-pudb = callPackage ../development/python-modules/pytest-pudb { };
+ 
++  pytest-pycodestyle = callPackage ../development/python-modules/pytest-pycodestyle { };
++
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+ 
+   pytest-pytestrail = callPackage ../development/python-modules/pytest-pytestrail { };
