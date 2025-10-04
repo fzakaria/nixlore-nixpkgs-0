@@ -1,46 +1,37 @@
-From: "Logger" <i-am-logger@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprsunset: 0.3.2 -> 0.3.3, add logger as maintainer
-Date: Sat, 04 Oct 2025 23:30:54 +0000
-Message-ID: <448678.patch.8a76a185a24e@nixpkgs.nixlore.dev>
-In-Reply-To: <448678@nixpkgs.nixlore.dev>
-References: <448678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xannotate: 20150301 -> 20150301-unstable-2022-06-04; fix source
+Date: Sat, 04 Oct 2025 23:31:04 +0000
+Message-ID: <448605.c3368602681@nixpkgs.nixlore.dev>
+In-Reply-To: <448605@nixpkgs.nixlore.dev>
+References: <448605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448678/commits/8a76a185a24eddedb852bc84372131e7a858edac
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448605#issuecomment-3368602681
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprsunset/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyprsunset/package.nix b/pkgs/by-name/hy/hyprsunset/package.nix
-index 006ef474ff48..ad8280ba2bb0 100644
---- a/pkgs/by-name/hy/hyprsunset/package.nix
-+++ b/pkgs/by-name/hy/hyprsunset/package.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprsunset";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprsunset";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eYLtZJayWWbKBC3u/gvDSqVyffuD+egryr7zPWRAeyY=";
-+    hash = "sha256-Yk6nDzCXrOehX3At8qdZ0cLr1kPySqACsihMYuP6T8w=";
-   };
- 
-   postPatch = ''
-@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.linux;
-     teams = [ lib.teams.hyprland ];
-+    maintainers = with lib.maintainers; [ logger ];
-     mainProgram = "hyprsunset";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448605`
+Commit: [`1f11e9be046fa48ba87deddaf835032d370225b5`](https://github.com/NixOS/nixpkgs/commit/1f11e9be046fa48ba87deddaf835032d370225b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f11e9be046fa48ba87deddaf835032d370225b5..pull/448605/head))
+Merge: [`08e1a7f5d456691d857a9369b1fc7610523a363e`](https://github.com/NixOS/nixpkgs/commit/08e1a7f5d456691d857a9369b1fc7610523a363e)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250721705
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xannotate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xannotate
