@@ -1,17 +1,27 @@
-From: "Ovyerus" <Ovyerus@users.noreply.github.com>
+From: "nrbray" <nrbray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 25.9.0 -> 25.11.0
-Date: Sat, 04 Oct 2025 12:18:25 +0000
-Message-ID: <448102.rc2403943172@nixpkgs.nixlore.dev>
-In-Reply-To: <448102.rc2400794367@nixpkgs.nixlore.dev>
-References: <448102@nixpkgs.nixlore.dev> <448102.rc2400794367@nixpkgs.nixlore.dev>
+Subject: Re: Geary (GNOME): No message window, unable to read contents of email
+Date: Sat, 04 Oct 2025 12:20:06 +0000
+Message-ID: <448466.c3368177032@nixpkgs.nixlore.dev>
+In-Reply-To: <448466@nixpkgs.nixlore.dev>
+References: <448466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448102#discussion_r2403943172
-X-GitHub-Login: Ovyerus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448466#issuecomment-3368177032
+X-GitHub-Login: nrbray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+Thank you for the help - some progress, I got back a "working" geary in debug mode.  Steps:
 
-Thanks for this! Added.
+geary --debug # from command line, no change, same behaviour, no errors on command line
+
+GTK_DEBUG=interactive geary --debug # my messages came back! many debug messages on command line
+
+> Does that happen for all e-mails or only some of them? Does clicking on a different e-mail and then back fix that?
+
+Yes for all mails.
+
+I have something to explore and will tinker with this while I continue to use Geary but have no GTK background at all.
+
+The upstream comments are pointing to issues with WebKitGTK so I'll probably be limited to reporting here or in that thread what configurations work/don't work for me.
