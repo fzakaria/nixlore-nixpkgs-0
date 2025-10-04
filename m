@@ -1,25 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php81: remove
-Date: Sat, 04 Oct 2025 08:11:47 +0000
-Message-ID: <448348.rc2403844757@nixpkgs.nixlore.dev>
-In-Reply-To: <448348.rc2403840012@nixpkgs.nixlore.dev>
-References: <448348@nixpkgs.nixlore.dev> <448348.rc2403840012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: add secretSettings option
+Date: Sat, 04 Oct 2025 08:14:30 +0000
+Message-ID: <448238.c3368014226@nixpkgs.nixlore.dev>
+In-Reply-To: <448238@nixpkgs.nixlore.dev>
+References: <448238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448348#discussion_r2403844757
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448238#issuecomment-3368014226
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unit/package.nix b/pkgs/by-name/un/unit/package.nix
-> @@ -8,9 +8,7 @@
->    withPython3 ? true,
->    python3,
->    ncurses,
-> -  withPHP81 ? true,
-> -  php81,
-> -  withPHP82 ? false,
-> +  withPHP82 ? true,
+Given that there are very few secret values in Immich configuration (just the OIDC secret and SMTP password), I'm not really a fan of this approach.
 
-(just to mention it as extra information, it should even support [php85](https://github.com/nginx/unit/blob/ad736f9f4fddd844aed1eb6ee8a9dc88df5533fb/CHANGES#L12). Not something for this PR, but just wanted to mention it if someone maintaining the package sees this)
+IMO a `replace-secret` approach, as I currently do (https://code.tecosaur.net/tec/golgi/src/commit/568849ce/modules/immich.nix#L94-L104), would be more appropriate.
