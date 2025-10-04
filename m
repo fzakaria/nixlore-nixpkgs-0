@@ -1,106 +1,103 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.pytest-docker: init at 3.2.3
-Date: Sat, 04 Oct 2025 23:55:57 +0000
-Message-ID: <448686.patch.c2a560bee32d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.zundler: init at 0.3.0
+Date: Sat, 04 Oct 2025 23:55:58 +0000
+Message-ID: <448686.patch.de8ec6019ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <448686@nixpkgs.nixlore.dev>
 References: <448686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/c2a560bee32dea42708684e2602a9971c594dd81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/de8ec6019ba9059f94a13536b19829efd32519d6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Docker-based integration tests
+Bundle assets of distributed HTML docs into one self-contained
+HTML file
 
-https://github.com/avast/pytest-docker
+https://github.com/AdrianVollmer/Zundler
 ---
- .../python-modules/pytest-docker/default.nix  | 64 +++++++++++++++++++
+ .../python-modules/zundler/default.nix        | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-docker/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zundler/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-docker/default.nix b/pkgs/development/python-modules/pytest-docker/default.nix
+diff --git a/pkgs/development/python-modules/zundler/default.nix b/pkgs/development/python-modules/zundler/default.nix
 new file mode 100644
-index 000000000000..e16888e1b635
+index 000000000000..2a1ac8f8195f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-docker/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/zundler/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
-+  attrs,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  py,
-+  pytest-mypy,
-+  pytest-pycodestyle,
-+  pytest-pylint,
-+  pytest,
++  hatch-vcs,
++  hatchling,
++  lxml,
++  nox,
++  pytest-docker,
++  pytest-selenium,
 +  pytestCheckHook,
-+  requests,
-+  setuptools,
-+  types-requests,
-+  types-setuptools,
-+  writableTmpDirAsHomeHook,
++  python-magic,
++  selenium,
++  sphinx,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-docker";
-+  version = "3.2.3";
++  pname = "zundler";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "avast";
-+    repo = "pytest-docker";
-+    tag = "v${version}";
-+    hash = "sha256-LV4v4vyfXwFHOYJdS3kPyPbFWpwXfx1rKZQfFQ0pdQ4=";
++    owner = "AdrianVollmer";
++    repo = "Zundler";
++    tag = version;
++    hash = "sha256-RUzVeJLRB9y6lS0tCkseoFgND1MXT7s2o7vNuUpdRDE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
 +
-+  buildInputs = [ pytest ];
-+
-+  dependencies = [ attrs ];
++  dependencies = [
++    lxml
++    python-magic
++    sphinx
++  ];
 +
 +  nativeCheckInputs = [
-+    py
-+    pytest-mypy
-+    pytest-pycodestyle
-+    pytest-pylint
++    nox
 +    pytestCheckHook
-+    requests
-+    types-requests
-+    types-setuptools
-+    writableTmpDirAsHomeHook
++    pytest-docker
++    pytest-selenium
++    selenium
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_docker" ];
++  # Tests are container-based
++  doCheck = false;
 +
-+  disabledTests = [
-+    # Tests wants to run docker
-+    "test_containers_and_volumes_get_cleaned_up"
-+    "test_main_fixtures_work"
-+  ];
++  pythonImportsCheck = [ "zundler" ];
 +
 +  meta = {
-+    description = "Docker-based integration tests";
-+    homepage = "https://github.com/avast/pytest-docker";
-+    changelog = "https://github.com/avast/pytest-docker/blob/${src.tag}/CHANGELOG.md";
++    description = "Bundle assets of distributed HTML docs into one self-contained HTML file";
++    homepage = "https://github.com/AdrianVollmer/Zundler";
++    changelog = "https://github.com/AdrianVollmer/Zundler/releases/tag/${src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1782cf5592fa..560ecc8aa937 100644
+index 560ecc8aa937..91b707f653e3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14451,6 +14451,8 @@ self: super: with self; {
+@@ -20617,6 +20617,8 @@ self: super: with self; {
  
-   pytest-django = callPackage ../development/python-modules/pytest-django { };
+   zulip-emoji-mapping = callPackage ../development/python-modules/zulip-emoji-mapping { };
  
-+  pytest-docker = callPackage ../development/python-modules/pytest-docker { };
++  zundler = callPackage ../development/python-modules/zundler { };
 +
-   pytest-docker-tools = callPackage ../development/python-modules/pytest-docker-tools { };
+   zwave-js-server-python = callPackage ../development/python-modules/zwave-js-server-python { };
  
-   pytest-doctestplus = callPackage ../development/python-modules/pytest-doctestplus { };
+   zwave-me-ws = callPackage ../development/python-modules/zwave-me-ws { };
