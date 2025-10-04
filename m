@@ -1,45 +1,56 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] tautulli: 2.15.2 -> 2.16.0
-Date: Sat, 04 Oct 2025 21:37:17 +0000
-Message-ID: <448639.c3368554273@nixpkgs.nixlore.dev>
-In-Reply-To: <448639@nixpkgs.nixlore.dev>
-References: <448639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] naya-flow: init at 1.15.0
+Date: Sat, 04 Oct 2025 21:38:36 +0000
+Message-ID: <448642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448639#issuecomment-3368554273
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448642
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds [NayaFlow](https://naya.tech/pages/naya-flow) software. Works only on ARM Darwin (for now).
+The software is needed to customize Naya Create modular keyboard.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 448639`
-Commit: [`847cfbf72028140e6795204534191525ff47d625`](https://github.com/NixOS/nixpkgs/commit/847cfbf72028140e6795204534191525ff47d625) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/847cfbf72028140e6795204534191525ff47d625..pull/448639/head))
-Merge: [`b3d9d19a98aba5917d1b17821f9058a0dd1d7f1f`](https://github.com/NixOS/nixpkgs/commit/b3d9d19a98aba5917d1b17821f9058a0dd1d7f1f)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18249805397
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- tautulli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tautulli
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/448642
+base-commit: efd4aaa39a94a4ba10b982b50b8dbdaba189be06
