@@ -1,54 +1,36 @@
-From: "06kellyjac" <dev@j-k.io>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] luanti: avoid rc releases
-Date: Sat, 04 Oct 2025 14:59:06 +0000
-Message-ID: <448555.patch.f226584a021f@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.cfn-lint: skip failing tests
+Date: Sat, 04 Oct 2025 14:59:07 +0000
+Message-ID: <448555.patch.994329f595b8@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/f226584a021fab64dfd20b1fd7e36e7f6ebe6070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/994329f595b848468e86c7ba449f76107e02b815
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last update was accepting all but -android.
-Might need to provide a regex to avoid -android releases
-but haven't had one for a while.
 ---
- pkgs/by-name/lu/luanti/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cfn-lint/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
-index 51dc07907881..d7fd84e0a78a 100644
---- a/pkgs/by-name/lu/luanti/package.nix
-+++ b/pkgs/by-name/lu/luanti/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  gitUpdater,
-   substitute,
-   cmake,
-   coreutils,
-@@ -35,6 +34,8 @@
-   buildServer ? true,
-   SDL2,
-   useSDL2 ? true,
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index e3bea6456b11..49345a232132 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -76,6 +76,13 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
+ 
++  disabledTestPaths = [
++    # tests fail starting on 2025-10-01
++    # related: https://github.com/aws-cloudformation/cfn-lint/issues/4125
++    "test/integration/test_quickstart_templates.py"
++    "test/integration/test_quickstart_templates_non_strict.py"
++  ];
 +
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -141,10 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
--  passthru.updateScript = gitUpdater {
--    allowedVersions = "\\.";
--    ignoredVersions = "-android$";
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     homepage = "https://www.luanti.org/";
+   disabledTests = [
+     # Requires git directory
+     "test_update_docs"
