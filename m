@@ -1,15 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.10.2 -> 0.11.0
-Date: Sat, 04 Oct 2025 19:11:56 +0000
-Message-ID: <448598.c3368485023@nixpkgs.nixlore.dev>
-In-Reply-To: <448598@nixpkgs.nixlore.dev>
-References: <448598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.27.8 -> 1.27.9
+Date: Sat, 04 Oct 2025 19:13:06 +0000
+Message-ID: <448596.merged.1759605186@nixpkgs.nixlore.dev>
+In-Reply-To: <448596@nixpkgs.nixlore.dev>
+References: <448596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448598#issuecomment-3368485023
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448596
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Snap. Doing some Git housekeeping, I'll show how far I've got with this in a mo'.
+Merged into master as 6eb65e006d9d0c4e7e4c6b28c4eb0fcac6134032.
