@@ -1,29 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Sat, 04 Oct 2025 17:27:45 +0000
-Message-ID: <448315.rc2404106344@nixpkgs.nixlore.dev>
-In-Reply-To: <448315.rc2404077221@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev> <448315.rc2404077221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reproxy: fix build on x86_64-darwin
+Date: Sat, 04 Oct 2025 17:28:43 +0000
+Message-ID: <448459.c3368431901@nixpkgs.nixlore.dev>
+In-Reply-To: <448459@nixpkgs.nixlore.dev>
+References: <448459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404106344
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448459#issuecomment-3368431901
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-> @@ -50,19 +56,33 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
->    postInstall = ''
->      # Weird default of upstream
->      mv $out/linux-bin $out/bin
-> +    mv $out/bin/fmreceiver{-3.15,}
-> +
-> +    wrapProgram $out/bin/fmreceiver \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeDependencies}
+## `nixpkgs-review` result
 
-> Sure, see https://github.com/JvanKatwijk/sdr-j-fm/blob/283d362241da94ea935da6476cc08bc4cf2e7564/devices/rtlsdr-handler/rtlsdr-handler.cpp#L113, without it nothing works.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This link explains only `librtlsdr.so`, not all of the rest of the `runtimeDependencies`. I think that this is also something that should be avoided. Usually open source packages don't need such `LD_LIBRARY_PATH` wrapping. In the worst case, we can use `substituteInPlace` and put there the full Nix path of `librtlsdr.so`.
+Command: `nixpkgs-review pr 448459`
+Commit: [`e54059644acb20e75a1bc7ebe1635cf389dcec01`](https://github.com/NixOS/nixpkgs/commit/e54059644acb20e75a1bc7ebe1635cf389dcec01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e54059644acb20e75a1bc7ebe1635cf389dcec01..pull/448459/head))
+Merge: [`af136d2d3405d285e870dda95d3b66cb146b4292`](https://github.com/NixOS/nixpkgs/commit/af136d2d3405d285e870dda95d3b66cb146b4292)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18247327641
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reproxy
