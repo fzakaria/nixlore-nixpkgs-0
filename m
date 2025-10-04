@@ -1,99 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Dan Lock" <codenil@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] libtorrent-rasterbar: cleanup
-Date: Sat, 04 Oct 2025 14:58:57 +0000
-Message-ID: <448555.patch.93c3b6f10bd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] home-assistant-custom-components.hildebrand_glow_ihd: init at 1.8.0
+Date: Sat, 04 Oct 2025 14:58:58 +0000
+Message-ID: <448555.patch.60bfa442ee70@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/93c3b6f10bd64923fe0523c36e6840ad04f4bb8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/60bfa442ee707c64be4f1aed4e5fd3fcd50062e0
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libtorrent-rasterbar-2_0_x/package.nix | 35 +++++++++----------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+ .../hildebrand_glow_ihd/package.nix           | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/hildebrand_glow_ihd/package.nix
 
-diff --git a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-index d03b15c5da8e..f9c578dca6f9 100644
---- a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-+++ b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-@@ -1,35 +1,30 @@
- {
-   lib,
-   stdenv,
-+  boost,
-   fetchFromGitHub,
-   cmake,
--  zlib,
--  boost,
-   openssl,
-   python3,
--  ncurses,
- }:
- 
- let
--  version = "2.0.11";
--
-   # Make sure we override python, so the correct version is chosen
-   boostPython = boost.override {
-     enablePython = true;
-     python = python3;
-   };
--
- in
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libtorrent-rasterbar";
--  inherit version;
-+  version = "2.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "arvidn";
-     repo = "libtorrent";
--    tag = "v${version}";
--    hash = "sha256-iph42iFEwP+lCWNPiOJJOejISFF6iwkGLY9Qg8J4tyo=";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-+    hash = "sha256-iph42iFEwP+lCWNPiOJJOejISFF6iwkGLY9Qg8J4tyo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,9 +47,10 @@ stdenv.mkDerivation {
-   # https://github.com/arvidn/libtorrent/issues/6865
-   postPatch = ''
-     substituteInPlace cmake/Modules/GeneratePkgConfig/target-compile-settings.cmake.in \
--      --replace-fail 'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
--                     'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
--                      set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
-+      --replace-fail \
-+        'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
-+        'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
-+         set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
-   ''
-   # a: libdir=''${prefix}//nix/store/...
-   # b: libdir=/nix/store/...
-@@ -87,14 +83,15 @@ stdenv.mkDerivation {
-   ];
- 
-   cmakeFlags = [
--    "-Dpython-bindings=on"
-+    (lib.cmakeBool "python-bindings" true)
-   ];
- 
--  meta = with lib; {
+diff --git a/pkgs/servers/home-assistant/custom-components/hildebrand_glow_ihd/package.nix b/pkgs/servers/home-assistant/custom-components/hildebrand_glow_ihd/package.nix
+new file mode 100644
+index 000000000000..68cd1f9464f9
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/hildebrand_glow_ihd/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "megakid";
++  domain = "hildebrand_glow_ihd";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    inherit owner;
++    repo = "ha_hildebrand_glow_ihd_mqtt";
++    tag = "v${version}";
++    hash = "sha256-13NmNHaCYDZkWK5uqKeTZlB84UuThNLOAYaPS4QfTKY=";
++  };
++
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-     homepage = "https://libtorrent.org/";
--    description = "C++ BitTorrent implementation focusing on efficiency and scalability";
--    license = licenses.bsd3;
-+    description = "Efficient feature complete C++ bittorrent implementation";
-+    changelog = "https://github.com/arvidn/libtorrent/blob/${finalAttrs.src.tag}/ChangeLog";
-+    license = lib.licenses.bsd3;
-     maintainers = [ ];
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
++    changelog = "https://github.com/megakid/ha_hildebrand_glow_ihd_mqtt/releases/tag/${src.tag}";
++    description = "Home Assistant integration for local MQTT Hildebrand Glow IHD";
++    homepage = "https://github.com/megakid/ha_hildebrand_glow_ihd_mqtt";
++    maintainers = with lib.maintainers; [ CodedNil ];
++  };
++}
