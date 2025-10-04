@@ -1,94 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ticketbooth: init at 1.2.0
-Date: Sat, 04 Oct 2025 21:49:49 +0000
-Message-ID: <448645.patch.40d65767fab9@nixpkgs.nixlore.dev>
-In-Reply-To: <448645@nixpkgs.nixlore.dev>
-References: <448645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gerrit: Set ProtectControlGroups to `strict`
+Date: Sat, 04 Oct 2025 21:49:55 +0000
+Message-ID: <448646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448645/commits/40d65767fab9bd171a7af8ab605c19f563a33736
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448646
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/ticketbooth/package.nix | 69 +++++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/ti/ticketbooth/package.nix
+For documentation see
+https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectControlGroups=
 
-diff --git a/pkgs/by-name/ti/ticketbooth/package.nix b/pkgs/by-name/ti/ticketbooth/package.nix
-new file mode 100644
-index 000000000000..0229ff0eea76
---- /dev/null
-+++ b/pkgs/by-name/ti/ticketbooth/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  appstream,
-+  blueprint-compiler,
-+  desktop-file-utils,
-+  fetchFromGitHub,
-+  gettext,
-+  glib,
-+  gtk4,
-+  lib,
-+  libadwaita,
-+  meson,
-+  ninja,
-+  nix-update-script,
-+  pkg-config,
-+  python3Packages,
-+  wrapGAppsHook4,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "ticketbooth";
-+  version = "1.2.0";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "aleiepure";
-+    repo = "ticketbooth";
-+    tag = "v${version}";
-+    hash = "sha256-eP5wYNusBcQLMu4MljfcO9QLY74v5Sb8gITx5dDVLpM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    appstream # for appstreamcli
-+    blueprint-compiler
-+    desktop-file-utils # for desktop-file-validate
-+    gettext # for msgfmt
-+    glib # for glib-compile-schemas
-+    gtk4 # for gtk4-update-icon-cache
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  mesonFlags = [
-+    (lib.mesonBool "prerelease" false)
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pillow
-+    pygobject3
-+    tmdbsimple
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/aleiepure/ticketbooth/releases/tag/${src.tag}";
-+    description = "Keep track of your favorite shows";
-+    homepage = "https://github.com/aleiepure/ticketbooth";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "ticketbooth";
-+    maintainers = [ lib.maintainers.dotlambda ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448646
+base-commit: f74599adeca30ec4dc1da849fc82a01c3b2ee933
