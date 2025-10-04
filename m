@@ -1,83 +1,43 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] poco: apply patch for CVE-2025-6375
-Date: Sat, 04 Oct 2025 13:57:02 +0000
-Message-ID: <448540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poco: apply patch for CVE-2025-6375 and another security fix
+Date: Sat, 04 Oct 2025 13:57:03 +0000
+Message-ID: <448540.patch.afca290b7260@nixpkgs.nixlore.dev>
+In-Reply-To: <448540@nixpkgs.nixlore.dev>
+References: <448540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448540/commits/afca290b7260f2051e46a39b5b96bc7fbb7df0e0
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not backported the upgrade to 1.14.2 #443831 since the changelog mention a breaking change.
+Not backported the upgrade to 1.14.2 #443831 since the
+changelog mention a breaking change.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448540`
-Commit: `21e3fa9df429a4d8dd8018dab0a132627512e6f9`
-
+Not-cherry-picked-because: 1.14.2 changelog mention a breaking change
 ---
-### `x86_64-linux`
+ pkgs/by-name/po/poco/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-  :white_check_mark: 15 packages built:
-
-- collabora-online
-- craftos-pc
-- ioq3-scion
-- ioquake3
-- multipass
-- mumble
-- mumble_overlay
-- murmur
-- poco
-- poco.dev
-- pothos
-- projectm-sdl-cpp
-- quake3demo
-- sanjuuni
-- vscode-extensions.jackmacwindows.craftos-pc
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448540
-base-commit: a128baaa2a2caf0d8fab20a5f52ce44d90197b1d
+diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
+index 2117341d5232..b5d1ac6e7583 100644
+--- a/pkgs/by-name/po/poco/package.nix
++++ b/pkgs/by-name/po/poco/package.nix
+@@ -67,6 +67,16 @@ stdenv.mkDerivation rec {
+       url = "https://patch-diff.githubusercontent.com/raw/pocoproject/poco/pull/4879.patch";
+       hash = "sha256-VFWuRuf0GPYFp43WKI8utl+agP+7a5biLg7m64EMnVo=";
+     })
++    (fetchpatch {
++      name = "CVE-2025-6375.patch";
++      url = "https://github.com/pocoproject/poco/commit/6f2f85913c191ab9ddfb8fae781f5d66afccf3bf.patch";
++      hash = "sha256-lkwYidX79UFQMubSj/qmvxv91OGeVSAc5fDYUv5c0Iw=";
++    })
++    (fetchpatch {
++      name = "sec-fix-crash-NTLMCredentials-parseChallengeMessage.patch";
++      url = "https://github.com/pocoproject/poco/commit/da7fcba551a06c4f91a5e06ba983a6afc2480ae6.patch";
++      hash = "sha256-WYQ5MYHE2iBbstamWKmCQaZdK8DxeklEhCFH7mlHYiI=";
++    })
+   ];
+ 
+   postFixup = ''
