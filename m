@@ -1,15 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nvchecker: 2.18 -> 2.19; modernize
-Date: Sat, 04 Oct 2025 09:15:00 +0000
-Message-ID: <448446.merged.1759569300@nixpkgs.nixlore.dev>
-In-Reply-To: <448446@nixpkgs.nixlore.dev>
-References: <448446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Python.gst-python: fixes, gst_all_1.gst-plugins-rs: disable broken test on Darwin
+Date: Sat, 04 Oct 2025 09:16:00 +0000
+Message-ID: <448371.rc2403870704@nixpkgs.nixlore.dev>
+In-Reply-To: <448371.patch.3ea3a24f3e9a@nixpkgs.nixlore.dev>
+References: <448371@nixpkgs.nixlore.dev> <448371.patch.3ea3a24f3e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448446
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448371#discussion_r2403870704
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 67e0cbe24cb831c186862805ecb08b2aa837b687.
+> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+> @@ -70,6 +77,10 @@ buildPythonPackage rec {
+>      pygobject3
+>    ];
+>  
+> +  env = {
+> +    TESTCASE = "test_types";
+
+What is this?
