@@ -1,51 +1,22 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns-admin: fix patch
-Date: Sat, 04 Oct 2025 09:21:04 +0000
-Message-ID: <448461.c3368063756@nixpkgs.nixlore.dev>
-In-Reply-To: <448461@nixpkgs.nixlore.dev>
-References: <448461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: add secretSettings option
+Date: Sat, 04 Oct 2025 09:21:47 +0000
+Message-ID: <448238.c3368064208@nixpkgs.nixlore.dev>
+In-Reply-To: <448238@nixpkgs.nixlore.dev>
+References: <448238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448461#issuecomment-3368063756
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448238#issuecomment-3368064208
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think I came up with a good (and more general) solution but it will take me a while to implement.
+The idea is to specify
+```
+secretSettings.".oauth.clientSecret" = "/path/to/secret";
+```
+where `.oauth.clientSecret` is a [JQ object identifier-index](https://jqlang.org/manual/#object-identifier-index).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 448461`
-Commit: [`4e0f55491dd9e62fcc25fc0997b3a480b29adce7`](https://github.com/NixOS/nixpkgs/commit/4e0f55491dd9e62fcc25fc0997b3a480b29adce7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e0f55491dd9e62fcc25fc0997b3a480b29adce7..pull/448461/head))
-Merge: [`cf78e11674f2263796aad3f28705f3cea3485427`](https://github.com/NixOS/nixpkgs/commit/cf78e11674f2263796aad3f28705f3cea3485427)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/18242389086
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
+Anyway, it's not nice that nobody made their own PR addressing https://github.com/NixOS/nixpkgs/issues/369379 but now people complain about my solution.
