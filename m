@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 14.4 -> 14.5
-Date: Sat, 04 Oct 2025 14:56:14 +0000
-Message-ID: <448482.c3368317957@nixpkgs.nixlore.dev>
-In-Reply-To: <448482@nixpkgs.nixlore.dev>
-References: <448482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: 6.10.2+250127 -> 6.15.14+250924
+Date: Sat, 04 Oct 2025 14:56:23 +0000
+Message-ID: <448525.c3368318046@nixpkgs.nixlore.dev>
+In-Reply-To: <448525@nixpkgs.nixlore.dev>
+References: <448525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448482#issuecomment-3368317957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448525#issuecomment-3368318046
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448482`
-Commit: [`537a71a8a0c3570d42ce50a43f7bfafe49cb07ff`](https://github.com/NixOS/nixpkgs/commit/537a71a8a0c3570d42ce50a43f7bfafe49cb07ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/537a71a8a0c3570d42ce50a43f7bfafe49cb07ff..pull/448482/head))
-Merge: [`af4b1f981270fd176d0aac488433f9b33bc5e7b7`](https://github.com/NixOS/nixpkgs/commit/af4b1f981270fd176d0aac488433f9b33bc5e7b7)
+Command: `nixpkgs-review pr 448525`
+Commit: [`70fa9f4c42b23376301b10b64d4dcf0ebe199351`](https://github.com/NixOS/nixpkgs/commit/70fa9f4c42b23376301b10b64d4dcf0ebe199351) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70fa9f4c42b23376301b10b64d4dcf0ebe199351..pull/448525/head))
+Merge: [`c40eeb92fcd972b59b9e3b2dc54d4384541c8014`](https://github.com/NixOS/nixpkgs/commit/c40eeb92fcd972b59b9e3b2dc54d4384541c8014)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245445903
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245445338
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- freefilesync
+- limesurvey
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- freefilesync
+- limesurvey
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- limesurvey
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- limesurvey
