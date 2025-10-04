@@ -1,13 +1,13 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovhcloud-cli: init at 0.5.0
-Date: Sat, 04 Oct 2025 15:53:02 +0000
-Message-ID: <448312.c3368373011@nixpkgs.nixlore.dev>
-In-Reply-To: <448312@nixpkgs.nixlore.dev>
-References: <448312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-vipaccess: fix build
+Date: Sat, 04 Oct 2025 15:54:42 +0000
+Message-ID: <448410.c3368374191@nixpkgs.nixlore.dev>
+In-Reply-To: <448410@nixpkgs.nixlore.dev>
+References: <448410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448312#issuecomment-3368373011
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448410#issuecomment-3368374191
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448312`
-Commit: [`5b18a5f7b61a011ff226440206d1aa3e288533df`](https://github.com/NixOS/nixpkgs/commit/5b18a5f7b61a011ff226440206d1aa3e288533df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b18a5f7b61a011ff226440206d1aa3e288533df..pull/448312/head))
-Merge: [`fa081f36a6fec7a8648fdc416dee8216d20fae71`](https://github.com/NixOS/nixpkgs/commit/fa081f36a6fec7a8648fdc416dee8216d20fae71)
+Command: `nixpkgs-review pr 448410`
+Commit: [`6d15418d2c94940ebe1077221aed7f5358a56720`](https://github.com/NixOS/nixpkgs/commit/6d15418d2c94940ebe1077221aed7f5358a56720) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d15418d2c94940ebe1077221aed7f5358a56720..pull/448410/head))
+Merge: [`a449e90ce57a985d49bfb2a39620f37d18e19db7`](https://github.com/NixOS/nixpkgs/commit/a449e90ce57a985d49bfb2a39620f37d18e19db7)
 
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/18246331592
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245446285
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- ovhcloud-cli
+- python312Packages.python-vipaccess
+- python312Packages.python-vipaccess.dist
+- python313Packages.python-vipaccess
+- python313Packages.python-vipaccess.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- ovhcloud-cli
+- python312Packages.python-vipaccess
+- python312Packages.python-vipaccess.dist
+- python313Packages.python-vipaccess
+- python313Packages.python-vipaccess.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- ovhcloud-cli
+- python312Packages.python-vipaccess
+- python312Packages.python-vipaccess.dist
+- python313Packages.python-vipaccess
+- python313Packages.python-vipaccess.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- ovhcloud-cli
+- python312Packages.python-vipaccess
+- python312Packages.python-vipaccess.dist
+- python313Packages.python-vipaccess
+- python313Packages.python-vipaccess.dist
