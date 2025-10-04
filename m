@@ -1,26 +1,39 @@
-From: "kosumic" <kosumic@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update package uv to have uvx alias
-Date: Sat, 04 Oct 2025 20:29:53 +0000
-Message-ID: <448616.rc2404158937@nixpkgs.nixlore.dev>
-In-Reply-To: <448616.rc2404157738@nixpkgs.nixlore.dev>
-References: <448616@nixpkgs.nixlore.dev> <448616.rc2404157738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] civicrm: init at 6.7.0
+Date: Sat, 04 Oct 2025 20:33:13 +0000
+Message-ID: <448618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448616#discussion_r2404158937
-X-GitHub-Login: kosumic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448618
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-> @@ -52,6 +52,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->          --bash <(${emulator} $out/bin/uv generate-shell-completion bash) \
->          --fish <(${emulator} $out/bin/uv generate-shell-completion fish) \
->          --zsh <(${emulator} $out/bin/uv generate-shell-completion zsh)
-> +
-> +        # Add uvx alias
-> +        mkdir -p $out/bin
+This adds a a basic CiviCRM standalone package with the corresponding CLI.
 
-I tried.
+No NixOS module yet, I'm currently working on it, but it'll take some time to mature. [link for the interested](https://git.pub.solar/momo/cloud/commit/7450d14978ace37ef2a0451bfb923e3d186aadfc)
 
-It exists when I install uv directly but not when using python313Packages.uv
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448618
+base-commit: 79969e66e77ef71848c31704f86bf509ef04f9ce
