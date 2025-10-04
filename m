@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] podman-tui: 1.8.0 -> 1.8.1
-Date: Sat, 04 Oct 2025 23:03:20 +0000
-Message-ID: <448673.patch.b3947e01373b@nixpkgs.nixlore.dev>
-In-Reply-To: <448673@nixpkgs.nixlore.dev>
-References: <448673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprutils: 0.9.0 -> 0.10.0, add logger as maintainer
+Date: Sat, 04 Oct 2025 23:07:26 +0000
+Message-ID: <448674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448673/commits/b3947e01373b0c0650d757b5092e599afb14858c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448674
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b425de52df5fe7cc06dc9cb2ad83ae2010fa819c)
----
- pkgs/by-name/po/podman-tui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
-index 3e1aaee4f350..73ddb2e0a951 100644
---- a/pkgs/by-name/po/podman-tui/package.nix
-+++ b/pkgs/by-name/po/podman-tui/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "podman-tui";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lTgILCaisnCXMnNL6DSGIszJBC3GiPStZzol3dCm/7s=";
-+    hash = "sha256-lvqitz4H10ILg2b6Mlw1DoWoByFKJaDiCo5zTlzTBQ4=";
-   };
- 
-   vendorHash = null;
+This PR updates hyprutils from version 0.8.4 to 0.10.0 and adds `logger` as a maintainer. hyprutils is a small C++ library for utilities used across the Hypr* ecosystem, which is essential for Hyprland functionality.
+
+The package is actively used by Hyprland users and this update provides bug fixes and new features from the upstream release.
+
+## Changes
+
+- Updates `hyprutils` from version `0.8.4` to `0.10.0`
+- Updates the source hash for the new version
+- Adds `logger` as a maintainer
+
+## Testing
+
+- [x] Package builds successfully on x86_64-linux
+- [x] Tested dependent package `hyprlock` builds successfully with new version
+- [x] `nix fmt` formatting applied (0 changes needed)
+- [x] Dependencies show hyprutils version 0.10.0 is detected correctly
+
+## Release Notes
+
+From [hyprutils v0.10.0](https://github.com/hyprwm/hyprutils/releases/tag/v0.10.0):
+- Fix scale() on some systems (fixes region fuckup from 0.9.0)
+- Performance boost to pointer architecture 
+- Breaks ABI (hence version bump)
+- Memory control blocks are now type agnostic
+
+## Checklist
+
+- [x] Built on NixOS
+- [x] Tested compilation of dependent packages (hyprlock, hyprlang, etc.)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)
+
+## Changelog
+
+Updates to the latest version of hyprutils which provides improved utilities for the Hyprland ecosystem, including important bug fixes and performance improvements.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448674
+base-commit: 8cb81775aa332e9ad9f9a005429408fef1050eea
