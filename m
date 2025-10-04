@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sat, 04 Oct 2025 17:23:00 +0000
-Message-ID: <444721.c3368428473@nixpkgs.nixlore.dev>
-In-Reply-To: <444721@nixpkgs.nixlore.dev>
-References: <444721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.git: 2.94.0-pre-20250912_d90e4a65812c -> 2.94.0-pre-20250920_3ee839cc5ed4
+Date: Sat, 04 Oct 2025 18:48:20 +0000
+Message-ID: <444623.r3302044608@nixpkgs.nixlore.dev>
+In-Reply-To: <444623@nixpkgs.nixlore.dev>
+References: <444623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3368428473
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444623#pullrequestreview-3302044608
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved feature freeze by one week as we think that due to recent events it would be a good idea to give contributors more time to get changes in.
+Approved.
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>
