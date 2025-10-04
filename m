@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: init at 1.8.3
-Date: Sat, 04 Oct 2025 18:15:52 +0000
-Message-ID: <447709.c3368457227@nixpkgs.nixlore.dev>
-In-Reply-To: <447709@nixpkgs.nixlore.dev>
-References: <447709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 3.4.0 -> 3.5.4
+Date: Sat, 04 Oct 2025 18:26:41 +0000
+Message-ID: <447597.c3368462967@nixpkgs.nixlore.dev>
+In-Reply-To: <447597@nixpkgs.nixlore.dev>
+References: <447597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447709#issuecomment-3368457227
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447597#issuecomment-3368462967
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either way is fine, but if you're not in a hurry we can wait for the next release.
+https://github.com/NixOS/nixpkgs/pull/434583
