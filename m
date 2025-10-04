@@ -1,105 +1,58 @@
 From: "Logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: realsnick -> logger
-Date: Sat, 04 Oct 2025 21:27:19 +0000
-Message-ID: <448638.patch.2c6f0af49ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] warp-terminal: 0.2025.09.24.08.11.stable_01 -> 0.2025.10.01.08.12.stable_02
+Date: Sat, 04 Oct 2025 21:27:20 +0000
+Message-ID: <448638.patch.d704f006e8d1@nixpkgs.nixlore.dev>
 In-Reply-To: <448638@nixpkgs.nixlore.dev>
 References: <448638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448638/commits/2c6f0af49ad6b01fd4446bd4a46cd4ba2e20ad55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448638/commits/d704f006e8d1b5d29f19043ba6615448599dab06
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rename maintainer handle from 'realsnick' to 'logger' in maintainer-list.nix
-- Move entry to correct alphabetical position
-- Update all package references in libusb1, fxload, openaiauth, and lenovo-legion-app
+- Updated to latest stable release with bug fixes and improvements
+- Added logger as maintainer
 ---
- maintainers/maintainer-list.nix                      | 12 ++++++------
- pkgs/by-name/fx/fxload/package.nix                   |  2 +-
- pkgs/by-name/li/libusb1/package.nix                  |  2 +-
- .../python-modules/openaiauth/default.nix            |  2 +-
- pkgs/os-specific/linux/lenovo-legion/app.nix         |  2 +-
- 5 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/by-name/wa/warp-terminal/package.nix   |  1 +
+ pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cd20d19d5c32..2cbd544c002f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14868,6 +14868,12 @@
-     githubId = 918448;
-     name = "Anthony Lodi";
-   };
-+  logger = {
-+    name = "Ido Samuelson";
-+    email = "ido.samuelson@gmail.com";
-+    github = "i-am-logger";
-+    githubId = 1440852;
-+  };
-   logo = {
-     email = "logo4poop@protonmail.com";
-     matrix = "@logo4poop:matrix.org";
-@@ -21609,12 +21615,6 @@
-     githubId = 1973389;
-     name = "Reuben D'Netto";
-   };
--  realsnick = {
--    name = "Ido Samuelson";
--    email = "ido.samuelson@gmail.com";
--    github = "i-am-logger";
--    githubId = 1440852;
--  };
-   rebmit = {
-     name = "Lu Wang";
-     email = "rebmit@rebmit.moe";
-diff --git a/pkgs/by-name/fx/fxload/package.nix b/pkgs/by-name/fx/fxload/package.nix
-index ec4b890563ab..7065a161e835 100644
---- a/pkgs/by-name/fx/fxload/package.nix
-+++ b/pkgs/by-name/fx/fxload/package.nix
-@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
-     mainProgram = "fxload";
-     license = licenses.gpl2Only;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ realsnick ];
-+    maintainers = with maintainers; [ logger ];
-   };
- }
-diff --git a/pkgs/by-name/li/libusb1/package.nix b/pkgs/by-name/li/libusb1/package.nix
-index a33be3c214a1..168c970b7bf2 100644
---- a/pkgs/by-name/li/libusb1/package.nix
-+++ b/pkgs/by-name/li/libusb1/package.nix
-@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [
-       prusnak
--      realsnick
+diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
+index f8a2df07dd17..2b6f63153651 100644
+--- a/pkgs/by-name/wa/warp-terminal/package.nix
++++ b/pkgs/by-name/wa/warp-terminal/package.nix
+@@ -123,6 +123,7 @@ let
+       imadnyc
+       FlameFlag
+       johnrtitor
 +      logger
      ];
-   };
+     platforms = platforms.darwin ++ [
+       "x86_64-linux"
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index ca9fbc62b2f2..9446a4254825 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,14 +1,14 @@
+ {
+   "darwin": {
+-    "hash": "sha256-5lSv9/RLHVu9rusUO2MEGDKCEjteNNOiOfhk9f35a78=",
+-    "version": "0.2025.09.24.08.11.stable_01"
++    "hash": "sha256-H8XaO1HKN8L4yKuLd75mMIBm1TWe1guJPOkmg62YLKo=",
++    "version": "0.2025.10.01.08.12.stable_02"
+   },
+   "linux_x86_64": {
+-    "hash": "sha256-Ho8xOs9hke5jiM0y4QVsaE9pUfbEc6rjbipxtGRp6Ec=",
+-    "version": "0.2025.09.24.08.11.stable_01"
++    "hash": "sha256-19QnAg/ZQuPTEzkCaPb9FdBDnZ3tC06ppfoxr+O4q58=",
++    "version": "0.2025.10.01.08.12.stable_02"
+   },
+   "linux_aarch64": {
+-    "hash": "sha256-rdCKoIf6CFltrkaCfGu1X644mhtPC9Z2u+w4msj6Jr4=",
+-    "version": "0.2025.09.24.08.11.stable_01"
++    "hash": "sha256-aw+8SVk6Vp9vFKuf5YRZ4Y0mAn69oXhLffzztRAc9XM=",
++    "version": "0.2025.10.01.08.12.stable_02"
+   }
  }
-diff --git a/pkgs/development/python-modules/openaiauth/default.nix b/pkgs/development/python-modules/openaiauth/default.nix
-index 834ca3ed258b..517d98eff06d 100644
---- a/pkgs/development/python-modules/openaiauth/default.nix
-+++ b/pkgs/development/python-modules/openaiauth/default.nix
-@@ -34,6 +34,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/acheong08/OpenAIAuth";
-     changelog = "https://github.com/acheong08/OpenAIAuth/releases/tag/${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ realsnick ];
-+    maintainers = with maintainers; [ logger ];
-   };
- }
-diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-index 679a739e1c27..6c109d1150e9 100644
---- a/pkgs/os-specific/linux/lenovo-legion/app.nix
-+++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
-@@ -58,7 +58,7 @@ python3.pkgs.buildPythonApplication rec {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-       ulrikstrid
--      realsnick
-+      logger
-       chn
-     ];
-     mainProgram = "legion_gui";
