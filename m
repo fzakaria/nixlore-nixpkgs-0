@@ -1,103 +1,56 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py-eth-sig-utils: drop
-Date: Sat, 04 Oct 2025 04:08:38 +0000
-Message-ID: <448432.patch.b57b9071170e@nixpkgs.nixlore.dev>
-In-Reply-To: <448432@nixpkgs.nixlore.dev>
-References: <448432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.macropy: drop
+Date: Sat, 04 Oct 2025 04:12:12 +0000
+Message-ID: <448433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448432/commits/b57b9071170ed59b2bad5195d4e6b97ef65a30df
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448433
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been marked broken for at least a full release cycle.
+@mdaniels5757 here is a fun one, broken since 2020 :upside_down_face:
+- Marked as broken on commit https://github.com/NixOS/nixpkgs/commit/ca1f0aaa2d0c7608be6259adbf012bb64c2e5603
 
-Dropping per RFC 180.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../py-eth-sig-utils/default.nix              | 48 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/development/python-modules/py-eth-sig-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/py-eth-sig-utils/default.nix b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-deleted file mode 100644
-index bf95fb2da73f..000000000000
---- a/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  eth-abi,
--  py-ecc,
--  pycryptodome,
--  python,
--  rlp,
--}:
--
--buildPythonPackage rec {
--  pname = "py-eth-sig-utils";
--  version = "0.4.0";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "rmeissner";
--    repo = "py-eth-sig-utils";
--    rev = "v${version}";
--    hash = "sha256-PNvEHH5w2ptntRGzqWrqlbIzJJsT60OXg/Dh5f6Wq9k=";
--  };
--
--  propagatedBuildInputs = [
--    eth-abi
--    py-ecc
--    pycryptodome
--    rlp
--  ];
--
--  # lots of: isinstance() arg 2 must be a type or tuple of types
--  doCheck = false;
--
--  checkPhase = ''
--    ${python.interpreter} -m unittest
--  '';
--
--  pythonImportsCheck = [ "py_eth_sig_utils" ];
--
--  meta = with lib; {
--    description = "Collection of functions to generate hashes for signing on Ethereum";
--    homepage = "https://github.com/rmeissner/py-eth-sig-utils";
--    license = licenses.mit;
--    maintainers = [ ];
--    # TODO: upstream is stale and doesn't not work with the new `eth-abi` package any more.
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f17434b17512..f8636e9b50d6 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -556,6 +556,7 @@ mapAliases ({
-   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
-   pxml = throw "pxml was removed, because it was disabled on all python version since 3.8 and last updated in 2020."; # added 2024-05-13
-   py3to2 = throw "py3to2 is unmaintained and source is no longer available"; # added 2024-10-23
-+  py-eth-sig-utils = throw "py-eth-sig-utils has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
-   pypcap = throw "pypcap has been removed because it is broken and unmaintained upstream."; # added 2025-06-18
-   pytedee-async = aiotedee; # added 2025-07-06
-   pytricia = throw "pytricia has been removed, since it is unmaintained"; # added 2025-05-25
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dd003ebee66..1c2ff136dc9f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12443,8 +12443,6 @@ self: super: with self; {
- 
-   py-ecc = callPackage ../development/python-modules/py-ecc { };
- 
--  py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
--
-   py-evm = callPackage ../development/python-modules/py-evm { };
- 
-   py-expression-eval = callPackage ../development/python-modules/py-expression-eval { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448433
+base-commit: 955dacef9de29cbb7883fec19567a181869779ab
