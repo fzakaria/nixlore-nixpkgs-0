@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.5.4 -> 0.6.1
-Date: Fri, 03 Oct 2025 23:29:19 +0000
-Message-ID: <446022.merged.1759534159@nixpkgs.nixlore.dev>
-In-Reply-To: <446022@nixpkgs.nixlore.dev>
-References: <446022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cffi: 1.17.1 -> 2.0.0
+Date: Sat, 04 Oct 2025 13:12:23 +0000
+Message-ID: <445749.rc2403969138@nixpkgs.nixlore.dev>
+In-Reply-To: <445749.patch.3e4b64a501f4@nixpkgs.nixlore.dev>
+References: <445749@nixpkgs.nixlore.dev> <445749.patch.3e4b64a501f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445749#discussion_r2403969138
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad4e39c5789c3563feb42fd2e45c684e1e4b431b.
+> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+> @@ -1,75 +1,61 @@
+> [...]
+> +  // (
+> +    # for PyPy use its builtin cffi for more highly optimized code
+> +    # https://github.com/python-cffi/cffi/discussions/204
+> +    if isPyPy then
+> +      {
+> +        pyproject = false;
+> +        dontUnpack = true;
+> +      }
+
+Make the whole package `null` for `isPyPy` in `pkgs/top-level/python-packages.nix` instead.
