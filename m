@@ -1,19 +1,23 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] geoblock: add description
-Date: Sat, 04 Oct 2025 14:31:45 +0000
-Message-ID: <448546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] temurin-{,jre-}bin-24: drop, open{jdk,jfx}24: drop
+Date: Sat, 04 Oct 2025 14:37:09 +0000
+Message-ID: <448547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448546
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448547
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As per https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3315417343
+
+Built openjdk25 because I messed with the patches.
+
 ## Things done
 
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -21,14 +25,14 @@ Content-Transfer-Encoding: 8bit
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -49,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/448546
-base-commit: e0794ec3f0a857ac9b64fb7103da8b7562a5e6a8
+GitHub: https://github.com/NixOS/nixpkgs/pull/448547
+base-commit: 90fa540f071e8dec3cf7ce5fcf1692e1126ffe8a
