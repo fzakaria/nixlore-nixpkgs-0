@@ -1,36 +1,30 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] tla: be more specific with license
-Date: Sat, 04 Oct 2025 14:58:25 +0000
-Message-ID: <448555.patch.29aa01659798@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] torque: make use of lib.licenses
+Date: Sat, 04 Oct 2025 14:58:26 +0000
+Message-ID: <448555.patch.0cbf4b21018d@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/29aa0165979877a878fc725fa103423fbac94cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/0cbf4b21018d21c0f8682cdc34aa1a2b2a00c3f1
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tla/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/to/torque/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tl/tla/package.nix b/pkgs/by-name/tl/tla/package.nix
-index 9554be300e46..3d978d922b32 100644
---- a/pkgs/by-name/tl/tla/package.nix
-+++ b/pkgs/by-name/tl/tla/package.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenv,
-   fetchurl,
-   which,
-@@ -41,6 +42,6 @@ stdenv.mkDerivation rec {
-     description = "GNU Arch (aka. `tla'), a distributed revision control system";
-     mainProgram = "tla";
-     homepage = "https://www.gnu.org/software/gnu-arch/";
--    license = "GPL";
-+    license = lib.licenses.gpl2Plus;
+diff --git a/pkgs/by-name/to/torque/package.nix b/pkgs/by-name/to/torque/package.nix
+index 49210ab7179a..55162d324708 100644
+--- a/pkgs/by-name/to/torque/package.nix
++++ b/pkgs/by-name/to/torque/package.nix
+@@ -94,6 +94,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/adaptivecomputing/torque";
+     description = "Resource management system for submitting and controlling jobs on supercomputers, clusters, and grids";
+     platforms = platforms.linux;
+-    license = "TORQUEv1.1";
++    license = lib.licenses.torque11;
    };
  }
