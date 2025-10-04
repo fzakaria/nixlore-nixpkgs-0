@@ -1,49 +1,71 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] gamescope: 3.16.12 -> 3.16.14
-Date: Sat, 04 Oct 2025 22:12:25 +0000
-Message-ID: <448655.patch.4d84549407f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] gamescope: use pending upstream patch for unvendoring
+Date: Sat, 04 Oct 2025 22:12:26 +0000
+Message-ID: <448655.patch.e37d35b007fd@nixpkgs.nixlore.dev>
 In-Reply-To: <448655@nixpkgs.nixlore.dev>
 References: <448655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448655/commits/4d84549407f6506fd4f1258b5963ceda08c7380e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448655/commits/e37d35b007fd1bc326e86f2e34fa09b7c7398e46
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef05c5ddb936341f81e9d44c2458c32b7d11a6a4)
+(cherry picked from commit a0a49ea3b15fa7fd06c4501b9a4000aeeb0b1dc3)
 ---
- pkgs/by-name/ga/gamescope/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ga/gamescope/package.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index ea760655f470..61d26394737d 100644
+index 61d26394737d..fc9286bf22b9 100644
 --- a/pkgs/by-name/ga/gamescope/package.nix
 +++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -49,14 +49,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gamescope";
--  version = "3.16.12";
-+  version = "3.16.14";
+@@ -65,17 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # patch relative gamescopereaper path with absolute
+     ./gamescopereaper.patch
  
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "gamescope";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-uh2MHatpgSnEH5LJE+TFCONDM5oxxPPv24vwD/iQh7U=";
-+    hash = "sha256-i1a3nTospbGR/uPbwuM0z6cATANvw3QCFXd99e3tXCs=";
-   };
+-    # Revert change to always use vendored stb/glm libraries
+-    # Upstream discussion: https://github.com/ValveSoftware/gamescope/pull/1751
++    # Pending upstream patch to allow using system libraries
++    # See: https://github.com/ValveSoftware/gamescope/pull/1846
+     (fetchpatch {
+-      url = "https://github.com/ValveSoftware/gamescope/commit/baae74c4b13676fa76a8b200f21ac78f55079734.patch";
+-      revert = true;
+-      hash = "sha256-XpbyLQ4R9KgBR3hlrgPzmM7Zxr2jm4Q10zGjyhh/Qxw=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/ValveSoftware/gamescope/commit/72bae179ba2ebbbc91ed07c7f66e7e4964a4cd9e.patch";
+-      revert = true;
+-      hash = "sha256-aglfGvEuycNyPlaFYxqqvPAgFpWns3xZ3B2GiAefxtg=";
++      url = "https://github.com/ValveSoftware/gamescope/commit/4ce1a91fb219f570b0871071a2ec8ac97d90c0bc.diff";
++      hash = "sha256-O358ScIIndfkc1S0A8g2jKvFWoCzcXB/g6lRJamqOI4=";
+     })
+   ];
  
-   patches = [
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Replace gamescopereeaper with absolute path
-     substituteInPlace src/Utils/Process.cpp --subst-var-by "gamescopereaper" "$out/bin/gamescopereaper"
--    patchShebangs default_scripts_install.sh
-+    patchShebangs default_extras_install.sh
-   '';
- 
+@@ -95,6 +89,9 @@ stdenv.mkDerivation (finalAttrs: {
    mesonFlags = [
+     (lib.mesonBool "enable_gamescope" enableExecutable)
+     (lib.mesonBool "enable_gamescope_wsi_layer" enableWsi)
++
++    (lib.mesonOption "glm_include_dir" "${lib.getInclude glm}/include")
++    (lib.mesonOption "stb_include_dir" "${lib.getInclude stb}/include/stb")
+   ];
+ 
+   # don't install vendored vkroots etc
+@@ -133,7 +130,6 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland
+     wayland-protocols
+     vulkan-loader
+-    glm
+     luajit
+   ]
+   ++ lib.optionals enableWsi [
+@@ -163,7 +159,6 @@ stdenv.mkDerivation (finalAttrs: {
+       gbenchmark
+       pixman
+       libcap
+-      stb
+       lcms
+     ]
+   );
