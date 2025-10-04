@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacetimedb: 1.4.0 -> 1.5.0
-Date: Sat, 04 Oct 2025 04:44:46 +0000
-Message-ID: <448441.patch.f19058289477@nixpkgs.nixlore.dev>
-In-Reply-To: <448441@nixpkgs.nixlore.dev>
-References: <448441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riemann_c_client: fix cross compilation
+Date: Sat, 04 Oct 2025 04:45:01 +0000
+Message-ID: <448439.c3367894201@nixpkgs.nixlore.dev>
+In-Reply-To: <448439@nixpkgs.nixlore.dev>
+References: <448439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448441/commits/f1905828947795ef44aa35bfdf5248149976b3e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448439#issuecomment-3367894201
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacetimedb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-index 523bfc391df3..ddda40733761 100644
---- a/pkgs/by-name/sp/spacetimedb/package.nix
-+++ b/pkgs/by-name/sp/spacetimedb/package.nix
-@@ -13,16 +13,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spacetimedb";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "clockworklabs";
-     repo = "spacetimedb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SB8OWHWsYc2nrnap9BoHefTQx8BufIbfy//ga9M4N4I=";
-+    hash = "sha256-fUs3EdyOzUogEEhSOnpFrA1LeivEa/crmlhQcf2lGUE=";
-   };
- 
--  cargoHash = "sha256-MOx1jBKVX69Hhn8BomnVb0UUOCvzrW2HTPPulIJMYY4=";
-+  cargoHash = "sha256-EWLfAyYN/U2kt03lmR8mVXc+j/DbjFat+RysNUt99QI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448439 --package pkgsCross.aarch64-multiplatform.riemann_c_client --package pkgsCross.riscv64.riemann_c_client`
+Commit: `dede983f2f3d9f6ca73ce0ed85975f5acff58b45`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- pkgsCross.aarch64-multiplatform.riemann_c_client
+- pkgsCross.aarch64-multiplatform.riemann_c_client.bin (pkgsCross.aarch64-multiplatform.riemann_c_client.bin.bin, pkgsCross.aarch64-multiplatform.riemann_c_client.bin.dev)
+- pkgsCross.aarch64-multiplatform.riemann_c_client.dev (pkgsCross.aarch64-multiplatform.riemann_c_client.dev.bin, pkgsCross.aarch64-multiplatform.riemann_c_client.dev.dev)
+- pkgsCross.riscv64.riemann_c_client
+- pkgsCross.riscv64.riemann_c_client.bin (pkgsCross.riscv64.riemann_c_client.bin.bin, pkgsCross.riscv64.riemann_c_client.bin.dev)
+- pkgsCross.riscv64.riemann_c_client.dev (pkgsCross.riscv64.riemann_c_client.dev.bin, pkgsCross.riscv64.riemann_c_client.dev.dev)
