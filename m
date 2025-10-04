@@ -1,34 +1,31 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] tahoe-lafs: make use of lib.licenses
-Date: Sat, 04 Oct 2025 14:58:23 +0000
-Message-ID: <448555.patch.9b4e80b20c61@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] tcp_wrappers: make use of its own license
+Date: Sat, 04 Oct 2025 14:58:24 +0000
+Message-ID: <448555.patch.b54fc33379a5@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/9b4e80b20c6126db14d4138b14900773100ea120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/b54fc33379a519ba229518f7745093c45e2762aa
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tahoe-lafs/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/tc/tcp_wrappers/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ta/tahoe-lafs/package.nix b/pkgs/by-name/ta/tahoe-lafs/package.nix
-index 5680ce76fd7d..7d8f4d3a089c 100644
---- a/pkgs/by-name/ta/tahoe-lafs/package.nix
-+++ b/pkgs/by-name/ta/tahoe-lafs/package.nix
-@@ -163,7 +163,10 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://tahoe-lafs.org/";
-     license = [
-       lib.licenses.gpl2Plus # or
--      "TGPPLv1+"
-+      {
-+        fullName = "Transitive Grace Period Public Licence version 1.0";
-+        url = "https://github.com/tahoe-lafs/tahoe-lafs/blob/master/COPYING.TGPPL.rst";
-+      }
-     ];
-     maintainers = with lib.maintainers; [ MostAwesomeDude ];
+diff --git a/pkgs/by-name/tc/tcp_wrappers/package.nix b/pkgs/by-name/tc/tcp_wrappers/package.nix
+index 1bfadfbf5ef2..e9319aaa4974 100644
+--- a/pkgs/by-name/tc/tcp_wrappers/package.nix
++++ b/pkgs/by-name/tc/tcp_wrappers/package.nix
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+     '';
+ 
+     homepage = "ftp://ftp.porcupine.org/pub/security/index.html";
+-    license = "BSD-style";
++    license = lib.licenses.tcpWrappers;
      platforms = lib.platforms.linux;
+   };
+ }
