@@ -1,27 +1,17 @@
-From: "lasantosr" <lasantosr@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
-Date: Sat, 04 Oct 2025 07:57:42 +0000
-Message-ID: <447785.rc2403839573@nixpkgs.nixlore.dev>
-In-Reply-To: <447785.rc2402971348@nixpkgs.nixlore.dev>
-References: <447785@nixpkgs.nixlore.dev> <447785.rc2402971348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrent-rasterbar: fix pkgconfig file
+Date: Sat, 04 Oct 2025 08:57:00 +0000
+Message-ID: <447945.r3301693145@nixpkgs.nixlore.dev>
+In-Reply-To: <447945@nixpkgs.nixlore.dev>
+References: <447945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785#discussion_r2403839573
-X-GitHub-Login: lasantosr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447945#pullrequestreview-3301693145
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-> @@ -11,28 +11,38 @@
-> [...]
->      sqlite
->      zlib
->    ];
->  
-> +  checkNoDefaultFeatures = true;
-> +  checkFeatures = [
-> +    "extra-features"
-> +  ];
+Approved.
 
-Done, thanks!
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
