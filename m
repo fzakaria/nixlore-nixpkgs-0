@@ -1,35 +1,35 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] unnethack: use the license listed in the git repo
-Date: Sat, 04 Oct 2025 14:58:34 +0000
-Message-ID: <448555.patch.31d61189f5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] uniscii: replace link with actual licenses
+Date: Sat, 04 Oct 2025 14:58:35 +0000
+Message-ID: <448555.patch.94d7541775b1@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/31d61189f5d16dce7989d2732d7c4a22b2abe637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/94d7541775b1c0a4268d11bf4fa5148176ad620f
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unnethack/package.nix | 6 +++++-
+ pkgs/by-name/un/unscii/package.nix | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/un/unnethack/package.nix b/pkgs/by-name/un/unnethack/package.nix
-index 4250a98d0a3e..5e112d919a4e 100644
---- a/pkgs/by-name/un/unnethack/package.nix
-+++ b/pkgs/by-name/un/unnethack/package.nix
-@@ -77,7 +77,11 @@ stdenv.mkDerivation {
-     description = "Fork of NetHack";
-     mainProgram = "unnethack";
-     homepage = "https://unnethack.wordpress.com/";
--    license = "nethack";
+diff --git a/pkgs/by-name/un/unscii/package.nix b/pkgs/by-name/un/unscii/package.nix
+index b622a5fd95cc..41cc2f470479 100644
+--- a/pkgs/by-name/un/unscii/package.nix
++++ b/pkgs/by-name/un/unscii/package.nix
+@@ -80,7 +80,11 @@ stdenv.mkDerivation rec {
+     description = "Bitmapped character-art-friendly Unicode fonts";
+     # Basically GPL2+ with font exception — because of the Unifont-augmented
+     # version. The reduced version is public domain.
+-    license = "http://unifoundry.com/LICENSE.txt";
 +    license = with lib.licenses; [
-+      gpl3Only
-+      cc-by-sa-30
-+      publicDomain
++      gpl2Plus
++      fontException
++      ofl
 +    ];
-     platforms = lib.platforms.all;
-     maintainers = [ ];
+     maintainers = [ lib.maintainers.raskin ];
+     homepage = "http://viznut.fi/unscii/";
    };
