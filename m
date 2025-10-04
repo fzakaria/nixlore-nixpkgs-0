@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.0.3 -> 8.2.2
-Date: Sat, 04 Oct 2025 20:00:05 +0000
-Message-ID: <448600.merged.1759608005@nixpkgs.nixlore.dev>
-In-Reply-To: <448600@nixpkgs.nixlore.dev>
-References: <448600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: migrate kdePackages to by-name
+Date: Sat, 04 Oct 2025 20:06:11 +0000
+Message-ID: <448571.r3302063201@nixpkgs.nixlore.dev>
+In-Reply-To: <448571@nixpkgs.nixlore.dev>
+References: <448571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448600
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571#pullrequestreview-3302063201
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7eec4ec6c7dddaee1ce7bbbef619a9fd1d93740.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
