@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Sat, 04 Oct 2025 17:16:25 +0000
-Message-ID: <448315.rc2404102463@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 17:21:08 +0000
+Message-ID: <448315.rc2404103963@nixpkgs.nixlore.dev>
 In-Reply-To: <448315.rc2404076630@nixpkgs.nixlore.dev>
 References: <448315@nixpkgs.nixlore.dev> <448315.rc2404076630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404102463
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404103963
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -      SDRPLAY = true;
 > -      SDRPLAY_V3 = true;
 
-Do you mean disable sdrplay support?
+> Do you mean disable sdrplay support?
+
+No. I'm complaining that you simply moved these lines downwards, but haven't changed anything substantial.
