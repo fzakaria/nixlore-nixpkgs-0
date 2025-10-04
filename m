@@ -1,55 +1,37 @@
-From: "mtpham99" <mtpham99@users.noreply.github.com>
+From: "Matthew T. Pham" <pham.matthew+git@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update mtpham99
-Date: Sat, 04 Oct 2025 22:45:17 +0000
-Message-ID: <448666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update mtpham99
+Date: Sat, 04 Oct 2025 22:45:18 +0000
+Message-ID: <448666.patch.543ae3cb17ff@nixpkgs.nixlore.dev>
+In-Reply-To: <448666@nixpkgs.nixlore.dev>
+References: <448666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448666/commits/543ae3cb17ffba51d3dfc244b7a8028f34fa294e
 X-GitHub-Login: mtpham99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated my (mtpham99) maintainer name, email, and key.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448666
-base-commit: 3adb965163682bb0370519ca657a2c5b21797b47
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e22f136b52fd..3a7a7106853d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17624,11 +17624,11 @@
+     name = "Marko Poikonen";
+   };
+   mtpham99 = {
+-    name = "Matthew Pham";
+-    email = "mtpham.nixos@protonmail.com";
++    name = "Matthew T. Pham";
++    email = "pham.matthew+git@protonmail.com";
+     github = "mtpham99";
+     githubId = 72663763;
+-    keys = [ { fingerprint = "DB3E A12D B291 594A 79C5 F6B3 10AB 6868 37F6 FA3F"; } ];
++    keys = [ { fingerprint = "9656 0514 5815 198E 4EC6  8FCB 7E21 7574 BF8B 385B"; } ];
+   };
+   mtreskin = {
+     email = "zerthurd@gmail.com";
