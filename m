@@ -1,45 +1,56 @@
 From: "Hoang Nguyen" <folliekazetani@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] virter: add dnsmasq to PATH
-Date: Sat, 04 Oct 2025 18:15:17 +0000
-Message-ID: <448588.patch.8e88a6a10edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] virter: install shell completions
+Date: Sat, 04 Oct 2025 18:15:18 +0000
+Message-ID: <448588.patch.5300ad5cb464@nixpkgs.nixlore.dev>
 In-Reply-To: <448588@nixpkgs.nixlore.dev>
 References: <448588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448588/commits/8e88a6a10edb3c0a84f6c5e3448ac87955609b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448588/commits/5300ad5cb4640339dca63c21c8c09ef0c40185eb
 X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: https://github.com/LINBIT/virter#dhcp-leases
 ---
- pkgs/by-name/vi/virter/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/vi/virter/package.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/vi/virter/package.nix b/pkgs/by-name/vi/virter/package.nix
-index 36875efeb9b7..dc51dafaa370 100644
+index dc51dafaa370..f94417031675 100644
 --- a/pkgs/by-name/vi/virter/package.nix
 +++ b/pkgs/by-name/vi/virter/package.nix
-@@ -1,5 +1,7 @@
+@@ -1,7 +1,10 @@
  {
    lib,
-+  dnsmasq,
-+  makeWrapper,
++  stdenv,
+   dnsmasq,
+   makeWrapper,
++  installShellFiles,
++  writableTmpDirAsHomeHook,
    buildGoModule,
    fetchFromGitHub,
  }:
-@@ -25,6 +27,13 @@ buildGoModule rec {
+@@ -27,11 +30,21 @@ buildGoModule rec {
      "-X github.com/LINBIT/virter/cmd.githash=builtByNix"
    ];
  
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/virter \
-+      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq ]}
-+  '';
-+
-   # requires network access
-   doCheck = false;
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    installShellFiles
++    writableTmpDirAsHomeHook
++  ];
  
+   postInstall = ''
+     wrapProgram $out/bin/virter \
+       --prefix PATH ":" ${lib.makeBinPath [ dnsmasq ]}
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd virter \
++      --bash <($out/bin/virter completion bash) \
++      --fish <($out/bin/virter completion fish) \
++      --zsh <($out/bin/virter completion zsh)
+   '';
+ 
+   # requires network access
