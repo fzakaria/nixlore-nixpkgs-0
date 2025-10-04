@@ -1,44 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshell: wrap program
-Date: Sat, 04 Oct 2025 01:00:10 +0000
-Message-ID: <448360.rc2403633064@nixpkgs.nixlore.dev>
-In-Reply-To: <448360.patch.611c77912492@nixpkgs.nixlore.dev>
-References: <448360@nixpkgs.nixlore.dev> <448360.patch.611c77912492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove aidalgol
+Date: Sat, 04 Oct 2025 01:02:41 +0000
+Message-ID: <448386.rc2403634192@nixpkgs.nixlore.dev>
+In-Reply-To: <448386.patch.54716a246350@nixpkgs.nixlore.dev>
+References: <448386@nixpkgs.nixlore.dev> <448386.patch.54716a246350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448360#discussion_r2403633064
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448386#discussion_r2403634192
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprshell/package.nix b/pkgs/by-name/hy/hyprshell/package.nix
-> @@ -32,6 +36,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +          hyprland.buildInputs
-> +          ++ [
-> +            hyprland
-> +            pixman
-> +          ]
-> +        )
-> +      }
-> +  '';
+> diff --git a/nixos/tests/peroxide.nix b/nixos/tests/peroxide.nix
+> @@ -1,7 +1,7 @@
+>  { pkgs, lib, ... }:
+>  {
+>    name = "peroxide";
+> -  meta.maintainers = with lib.maintainers; [ aidalgol ];
+> +  meta.maintainers = with lib.maintainers; [ aanderse ];
 
-I built this, and realized it gets double wrapped. Would it be better to leave these args for the gapps wrapper hook to pick up? (if so, remember to drop `makeBinaryWrapper` from inputs up top)
-
-```suggestion
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --prefix PATH : '${lib.makeBinPath [ gcc ]}'
-      --prefix CPATH : '${
-        lib.makeIncludePath (
-          hyprland.buildInputs
-          ++ [
-            hyprland
-            pixman
-          ]
-        )
-      }'
-    )
-  '';
-```
+@aanderse this ok by you?
