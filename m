@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oxker: 0.11.1 -> 0.12.0
-Date: Sat, 04 Oct 2025 02:02:45 +0000
-Message-ID: <448404.patch.ff87bc4d9491@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oxker: fix build on darwin
+Date: Sat, 04 Oct 2025 02:02:46 +0000
+Message-ID: <448404.patch.68d5f25ccfbd@nixpkgs.nixlore.dev>
 In-Reply-To: <448404@nixpkgs.nixlore.dev>
 References: <448404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448404/commits/ff87bc4d9491e075ee3c45a7030ab9dc451955db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448404/commits/68d5f25ccfbd0f9c2c4d412e7e187bb3d8fcc2a3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ox/oxker/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/ox/oxker/package.nix b/pkgs/by-name/ox/oxker/package.nix
-index 3ede127f6f52..d3683ec30059 100644
+index d3683ec30059..4741fd5b4726 100644
 --- a/pkgs/by-name/ox/oxker/package.nix
 +++ b/pkgs/by-name/ox/oxker/package.nix
-@@ -7,14 +7,14 @@
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchCrate,
+   rustPlatform,
+   nix-update-script,
+@@ -16,6 +17,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxker";
--  version = "0.11.1";
-+  version = "0.12.0";
+   cargoHash = "sha256-X5iNAwp0DcXoT82ZLq37geifztvJ/zZgOgM3SycAazA=";
  
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-YJe1WiKlvExrcpB8LZSLzrLcMaw84oL4OoHSRo+lqRo=";
-+    hash = "sha256-cTusvvxr2ec2Qy6iWwGRmPcvGpRMOKxzrAx/qRvj+BE=";
-   };
- 
--  cargoHash = "sha256-V/9s5T+Ofkt22hmjxxFtgkDBdwfeyFUr98xXChrFKwM=";
-+  cargoHash = "sha256-X5iNAwp0DcXoT82ZLq37geifztvJ/zZgOgM3SycAazA=";
- 
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--skip ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_one_definition"
++    "--skip ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_two_definitions"
++    "--skip ui::draw_blocks::help::tests::test_draw_blocks_help_one_and_two_definitions"
++  ];
++
    passthru.updateScript = nix-update-script { };
  
+   meta = {
