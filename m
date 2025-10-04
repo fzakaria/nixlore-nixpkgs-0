@@ -1,56 +1,161 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] naya-flow: init at 1.15.0
-Date: Sat, 04 Oct 2025 21:38:36 +0000
-Message-ID: <448642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] naya-flow: init at 1.15.1
+Date: Sat, 04 Oct 2025 21:38:37 +0000
+Message-ID: <448642.patch.e5c5b724982e@nixpkgs.nixlore.dev>
+In-Reply-To: <448642@nixpkgs.nixlore.dev>
+References: <448642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448642/commits/e5c5b724982e29ba062b0e9aa4c3e6af5e6f86c9
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [NayaFlow](https://naya.tech/pages/naya-flow) software. Works only on ARM Darwin (for now).
-The software is needed to customize Naya Create modular keyboard.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/na/naya-flow/darwin.nix  | 30 +++++++++++++++++++++
+ pkgs/by-name/na/naya-flow/package.nix | 39 +++++++++++++++++++++++++++
+ pkgs/by-name/na/naya-flow/sources.nix | 12 +++++++++
+ pkgs/by-name/na/naya-flow/update.sh   | 31 +++++++++++++++++++++
+ 4 files changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/na/naya-flow/darwin.nix
+ create mode 100644 pkgs/by-name/na/naya-flow/package.nix
+ create mode 100644 pkgs/by-name/na/naya-flow/sources.nix
+ create mode 100755 pkgs/by-name/na/naya-flow/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448642
-base-commit: efd4aaa39a94a4ba10b982b50b8dbdaba189be06
+diff --git a/pkgs/by-name/na/naya-flow/darwin.nix b/pkgs/by-name/na/naya-flow/darwin.nix
+new file mode 100644
+index 000000000000..db28c94b6736
+--- /dev/null
++++ b/pkgs/by-name/na/naya-flow/darwin.nix
+@@ -0,0 +1,30 @@
++{
++  pname,
++  version,
++  src,
++  passthru,
++  meta,
++
++  stdenvNoCC,
++  _7zz,
++}:
++stdenvNoCC.mkDerivation {
++  inherit
++    pname
++    version
++    src
++    passthru
++    meta
++    ;
++
++  nativeBuildInputs = [ _7zz ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications
++    cp -a NayaFlow.app $out/Applications
++    runHook postInstall
++  '';
++}
+diff --git a/pkgs/by-name/na/naya-flow/package.nix b/pkgs/by-name/na/naya-flow/package.nix
+new file mode 100644
+index 000000000000..e176b462dff4
+--- /dev/null
++++ b/pkgs/by-name/na/naya-flow/package.nix
+@@ -0,0 +1,39 @@
++{
++  callPackage,
++  fetchurl,
++  lib,
++  stdenvNoCC,
++}:
++
++let
++  inherit (stdenvNoCC.hostPlatform) system;
++  sources = import ./sources.nix { inherit fetchurl; };
++
++  pname = "naya-flow";
++
++  passthru = {
++    updateScript = ./update.sh;
++  };
++
++  meta = {
++    description = "Customisation tool for modular Naya Create keyboard";
++    homepage = "https://naya.tech/pages/naya-flow";
++    # software-updates channel in Naya discord server
++    changelog = "https://discord.com/channels/1049303598745538651/1367532319455449099";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      wrbbz
++    ];
++    platforms = [
++      "aarch64-darwin"
++    ];
++    mainProgram = "nayaFlow";
++  };
++in
++# There are plans on releasing Linux version.
++# After that - linux.nix file will be added
++callPackage ./darwin.nix {
++  inherit pname passthru meta;
++  inherit (sources.${system} or (throw "Unsupported system: ${system}")) version src;
++}
+diff --git a/pkgs/by-name/na/naya-flow/sources.nix b/pkgs/by-name/na/naya-flow/sources.nix
+new file mode 100644
+index 000000000000..ed06970caac9
+--- /dev/null
++++ b/pkgs/by-name/na/naya-flow/sources.nix
+@@ -0,0 +1,12 @@
++# Generated by ./update.sh - do not update manually!
++# Last updated: 2026-01-22
++{ fetchurl }:
++{
++  aarch64-darwin = {
++    version = "1.15.1";
++    src = fetchurl {
++      url = "https://github.com/NayaTech/NayaFlow-releases/releases/download/v1.15.1/NayaFlow-arm64.dmg";
++      hash = "sha256-BvE3fC8F4yf3hN3srGv3QRy0u/0XB2gPM8O9cjxxT2Q=";
++    };
++  };
++}
+diff --git a/pkgs/by-name/na/naya-flow/update.sh b/pkgs/by-name/na/naya-flow/update.sh
+new file mode 100755
+index 000000000000..1677f6ddd1a9
+--- /dev/null
++++ b/pkgs/by-name/na/naya-flow/update.sh
+@@ -0,0 +1,31 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash --pure -p cacert curl nix
++
++set -euo pipefail
++
++cd $(readlink -e $(dirname "${BASH_SOURCE[0]}"))
++VERSION=$1
++
++aarch64_darwin_version=${VERSION}
++
++aarch64_darwin_url="https://github.com/NayaTech/NayaFlow-releases/releases/download/v${VERSION}/NayaFlow-arm64.dmg"
++
++aarch64_darwin_hash=$(nix-prefetch-url "$aarch64_darwin_url")
++
++# use friendlier hashes
++aarch64_darwin_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$aarch64_darwin_hash")
++
++cat >sources.nix <<EOF
++# Generated by ./update.sh - do not update manually!
++# Last updated: $(date +%F)
++{ fetchurl }:
++{
++  aarch64-darwin = {
++    version = "$aarch64_darwin_version";
++    src = fetchurl {
++      url = "$aarch64_darwin_url";
++      hash = "$aarch64_darwin_hash";
++    };
++  };
++}
++EOF
