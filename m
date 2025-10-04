@@ -1,57 +1,76 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "nrbray" <nrbray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subfinder: 2.8.0 -> 2.9.0
-Date: Sat, 04 Oct 2025 08:10:05 +0000
-Message-ID: <448465.patch.530c8ed64b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <448465@nixpkgs.nixlore.dev>
-References: <448465@nixpkgs.nixlore.dev>
+Subject: Geary (GNOME): No message window, unable to read contents of email
+Date: Sat, 04 Oct 2025 08:10:22 +0000
+Message-ID: <448466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448465/commits/530c8ed64b2b1ad46a0792acb902215d4741766d
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448466
+X-GitHub-Login: nrbray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/subfinder/disable-update-check.patch | 4 ++--
- pkgs/by-name/su/subfinder/package.nix                | 8 +++-----
- 2 files changed, 5 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/su/subfinder/disable-update-check.patch b/pkgs/by-name/su/subfinder/disable-update-check.patch
-index 18b16babea23..eeb718bcd725 100644
---- a/pkgs/by-name/su/subfinder/disable-update-check.patch
-+++ b/pkgs/by-name/su/subfinder/disable-update-check.patch
-@@ -1,5 +1,5 @@
----- a/v2/pkg/runner/options.go
--+++ b/v2/pkg/runner/options.go
-+--- a/pkg/runner/options.go
-++++ b/pkg/runner/options.go
- @@ -107,7 +107,7 @@ func ParseOptions() *Options {
-  
-  	flagSet.CreateGroup("update", "Update",
-diff --git a/pkgs/by-name/su/subfinder/package.nix b/pkgs/by-name/su/subfinder/package.nix
-index 09c8700d15ff..1d5e82653358 100644
---- a/pkgs/by-name/su/subfinder/package.nix
-+++ b/pkgs/by-name/su/subfinder/package.nix
-@@ -6,18 +6,16 @@
- 
- buildGoModule rec {
-   pname = "subfinder";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "subfinder";
-     tag = "v${version}";
--    hash = "sha256-HfQz0tLBKt16IrtxOT3lX28FcVG05X1hICw5Xq/dQJw=";
-+    hash = "sha256-llyzTGy7nj5RFwt0KDPP9Ua1FkcrErW8GdvbSWg3mpk=";
-   };
- 
--  vendorHash = "sha256-3bHIrjA5Bbl6prF+ttEs+N2Sa4AMZDtRk3ysoIitsdY=";
--
--  modRoot = "./v2";
-+  vendorHash = "sha256-z+CKoRxxskyKYmBfIEQjtf8nXuGfWH+4IG98+1eCCmk=";
- 
-   patches = [
-     # Disable automatic version check
+- Unstable (25.11)
+
+### Describe the bug
+
+https://github.com/user-attachments/assets/7e5d4a7e-065e-4861-ac9b-0c8c37607e06
+
+No message window below email header in
+
+### Steps to reproduce
+```nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";```
+instead of
+```nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";```
+in ```flake.nix```
+### Expected behaviour
+
+message window appears below email header
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+70cebcd0b55ea072df629936f86059abde373b38_nixos-configuration on  HEAD (3bd5525) [!] took 41s ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.49, NixOS, 25.11 (Xantusia), 25.11.20251002.7df7ff7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/9v6qa656sq3xc58vkxslqy646p0ajj61-source`
+ ```
+### Notify maintainers
+
+@jtojnar can you help me find someone who is familiar with the issue (or how I might debug and fix?)
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/448466
