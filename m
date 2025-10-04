@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.repl-python-wakatime: 0.1.1 -> 0.1.6
-Date: Sat, 04 Oct 2025 10:31:40 +0000
-Message-ID: <448505.patch.0ab8cd5491ba@nixpkgs.nixlore.dev>
-In-Reply-To: <448505@nixpkgs.nixlore.dev>
-References: <448505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt6: 6.9.2 -> 6.9.3
+Date: Sat, 04 Oct 2025 10:34:20 +0000
+Message-ID: <448500.merged.1759574060@nixpkgs.nixlore.dev>
+In-Reply-To: <448500@nixpkgs.nixlore.dev>
+References: <448500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448505/commits/0ab8cd5491babf853666e1a10523ef70db5ba6d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448500
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/repl-python-wakatime/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/repl-python-wakatime/default.nix b/pkgs/development/python-modules/repl-python-wakatime/default.nix
-index 5eb699fde156..f57f620b3282 100644
---- a/pkgs/development/python-modules/repl-python-wakatime/default.nix
-+++ b/pkgs/development/python-modules/repl-python-wakatime/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "repl-python-wakatime";
--  version = "0.1.1";
-+  version = "0.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wakatime";
-     repo = "repl-python-wakatime";
-     tag = version;
--    hash = "sha256-1uzW3Q1PE4Gdpo354JewzkR8UREPrAFMXiwOKEMbW3M=";
-+    hash = "sha256-U7p0TnGtjxssYAMk6QteeU1Vdq7mrjdDZvwYhyNOIoY=";
-   };
- 
-   build-system = [
+Merged into staging as 6563bd14c7a75a057026e9ed25e77b895d5719e0.
