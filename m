@@ -1,33 +1,18 @@
-From: "Jasi" <normalc@posteo.net>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc/rl-2511: document `fetchFromBitbucket` changes
-Date: Sat, 04 Oct 2025 20:36:23 +0000
-Message-ID: <448621.patch.5654a1221744@nixpkgs.nixlore.dev>
-In-Reply-To: <448621@nixpkgs.nixlore.dev>
-References: <448621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update package uv to have uvx alias
+Date: Sat, 04 Oct 2025 20:38:51 +0000
+Message-ID: <448616.c3368526213@nixpkgs.nixlore.dev>
+In-Reply-To: <448616@nixpkgs.nixlore.dev>
+References: <448616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448621/commits/5654a122174485894bb35772e20924d156e82347
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448616#issuecomment-3368526213
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Ah, I see. You're not going to be able to achieve this without modifying the `python3Packages.uv` to be something that the original module outside of nixpkgs is not. If you're just looking for `uvx`, I'd recommend just adding `uv` to your dev-shell or however you reference `uv` in your project / setup.
+The `python3Packages.uv` package only contains 1 function, which returns the location of the `uv` binary anyway.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 081daf8cbdb7..ff62d76487d2 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -144,7 +144,9 @@
- 
- - `tooling-language-server` has been renamed to `deputy` (both the package and binary), following the rename of the upstream project.
- 
--- `fetchtorrent`, when using the "rqbit" backend, erroneously started fetching files into a subdirectory in Nixpkgs 24.11. The original behaviour -- which matches the behaviour using the "transmission" backend -- has now been restored. Users reliant on the erroneous behaviour can temporarily maintain it by adding `flatten = false` to the `fetchtorrent` arguments; Nix will produce an evaluation warning for anyone using `backend = "rqbit"` without `flatten = true`.
-+- `fetchFromBitBucket` has gained a `fetchgit` backend when passing in git-related arguments similar to `fetchFromGitHub`.
-+
-+- `fetchtorrent`, when using the "rqbit" backend, erroneously started fetching files into a subdirectory in Nixpkgs 24.11.  The original behaviour &ndash; which matches the behaviour using the "transmission" backend &ndash; has now been restored.  Users reliant on the erroneous behaviour can temporarily maintain it by adding `flatten = false` to the `fetchtorrent` arguments; Nix will produce an evaluation warning for anyone using `backend = "rqbit"` without `flatten = true`.
- 
- - `steamcontroller` has been removed due to lack of upstream maintenance. Consider using `sc-controller` instead.
- 
+No need to apologize, it's not a trivial project to grok 😄
