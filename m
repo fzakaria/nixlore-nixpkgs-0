@@ -1,41 +1,63 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_049/100]_nautilus:_48.3_=E2=86=92_49.rc?=
-Date: Sat, 04 Oct 2025 22:29:33 +0000
-Message-ID: <448659.patch.1d0abe29e61b@nixpkgs.nixlore.dev>
-In-Reply-To: <448659@nixpkgs.nixlore.dev>
-References: <448659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] phpExtensions.zstd: 0.14.0+pie -> 0.15.2
+Date: Sat, 04 Oct 2025 22:29:34 +0000
+Message-ID: <448657.c3368578046@nixpkgs.nixlore.dev>
+In-Reply-To: <448657@nixpkgs.nixlore.dev>
+References: <448657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/1d0abe29e61b39eb9101894ec92092626bfc6ada
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448657#issuecomment-3368578046
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/48.3...49.rc
----
- pkgs/by-name/na/nautilus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index 0fad8a9d816d..249d45931324 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -40,7 +40,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "48.3";
-+  version = "49.rc";
- 
-   outputs = [
-     "out"
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-IaKuoAUWDbCDx6HU0sCYm4RcxyLATvnrtgElp+xbOT0=";
-+    hash = "sha256-hN7XI8Z4l/qBskma1aKH03/OFiQd73+PcgkEcGP62Kw=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448657`
+Commit: [`925ee791d4bee7b1b14fe60a58c0e68376fac578`](https://github.com/NixOS/nixpkgs/commit/925ee791d4bee7b1b14fe60a58c0e68376fac578) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/925ee791d4bee7b1b14fe60a58c0e68376fac578..pull/448657/head))
+Merge: [`4836eb2a07cadb54cbd497e3276981867ed6469f`](https://github.com/NixOS/nixpkgs/commit/4836eb2a07cadb54cbd497e3276981867ed6469f)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18250290205
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php81Extensions.zstd
+- php82Extensions.zstd
+- php83Extensions.zstd
+- php84Extensions.zstd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php81Extensions.zstd
+- php82Extensions.zstd
+- php83Extensions.zstd
+- php84Extensions.zstd
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- php81Extensions.zstd
+- php82Extensions.zstd
+- php83Extensions.zstd
+- php84Extensions.zstd
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- php81Extensions.zstd
+- php82Extensions.zstd
+- php83Extensions.zstd
+- php84Extensions.zstd
