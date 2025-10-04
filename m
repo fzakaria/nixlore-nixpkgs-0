@@ -1,59 +1,78 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vllm: 0.10.2 -> 0.11.0
-Date: Sat, 04 Oct 2025 19:07:26 +0000
-Message-ID: <448598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vllm: 0.10.2 -> 0.11.0
+Date: Sat, 04 Oct 2025 19:07:27 +0000
+Message-ID: <448598.patch.52047c30129e@nixpkgs.nixlore.dev>
+In-Reply-To: <448598@nixpkgs.nixlore.dev>
+References: <448598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448598/commits/52047c30129eb1bd860a5549f2b2b2d61e0dbfbc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/vllm-project/vllm/compare/v0.10.2...v0.11.0
+
 Changelog: https://github.com/vllm-project/vllm/releases/tag/v0.11.0
-
-cc @happysalada @CertainLach @daniel-fahey
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/vllm/0005-drop-intel-reqs.patch     | 10 ++++++----
+ pkgs/development/python-modules/vllm/default.nix       |  8 ++++----
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448598
-base-commit: 84eab1ac114ce7d6420f57b8c4c49e6fd75f1b7e
+diff --git a/pkgs/development/python-modules/vllm/0005-drop-intel-reqs.patch b/pkgs/development/python-modules/vllm/0005-drop-intel-reqs.patch
+index f16982ece4a7..4314aff33fb9 100644
+--- a/pkgs/development/python-modules/vllm/0005-drop-intel-reqs.patch
++++ b/pkgs/development/python-modules/vllm/0005-drop-intel-reqs.patch
+@@ -1,12 +1,14 @@
+ diff --git a/requirements/cpu.txt b/requirements/cpu.txt
+-index d80354342..7434f32f0 100644
++index 2db6d87ee..37f816170 100644
+ --- a/requirements/cpu.txt
+ +++ b/requirements/cpu.txt
+-@@ -21,7 +21,4 @@ torchvision; platform_machine != "ppc64le" and platform_machine != "s390x"
+- torchvision==0.22.0; platform_machine == "ppc64le"
++@@ -21,9 +21,6 @@ torchvision; platform_machine != "ppc64le" and platform_machine != "s390x"
++ torchvision==0.23.0; platform_machine == "ppc64le"
+  datasets # for benchmark scripts
+  
+ -# Intel Extension for PyTorch, only for x86_64 CPUs
+ -intel-openmp==2024.2.1; platform_machine == "x86_64"
+--intel_extension_for_pytorch==2.6.0; platform_machine == "x86_64" # torch>2.6.0+cpu has performance regression on x86 platform, see https://github.com/pytorch/pytorch/pull/151218
++-intel_extension_for_pytorch==2.8.0; platform_machine == "x86_64"
+  triton==3.2.0; platform_machine == "x86_64" # Triton is required for torch 2.6+cpu, as it is imported in torch.compile.
++ 
++ # Use this to gather CPU info and optimize based on ARM Neoverse cores
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index 9c42c6b5e016..7e56b1796f59 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -115,8 +115,8 @@ let
+     src = fetchFromGitHub {
+       owner = "vllm-project";
+       repo = "FlashMLA";
+-      rev = "a757314c04eedd166e329e846c820eb1bdd702de";
+-      hash = "sha256-KT9R6ju7XzgqKHPGQwzw0yNiKL3DNW6qJrEBvmLn4hY=";
++      rev = "5f65b85703c7ed75fda01e06495077caad207c3f";
++      hash = "sha256-DO9EFNSoAgyfRRc095v1UjT+Zdzk4cFY0+n28FVEwI0=";
+     };
+ 
+     dontConfigure = true;
+@@ -271,7 +271,7 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "vllm";
+-  version = "0.10.2";
++  version = "0.11.0";
+   pyproject = true;
+ 
+   stdenv = torch.stdenv;
+@@ -280,7 +280,7 @@ buildPythonPackage rec {
+     owner = "vllm-project";
+     repo = "vllm";
+     tag = "v${version}";
+-    hash = "sha256-m9P4cxxdAToGKKIyTQdFupG3vZ3sEueMMxjugYfjKbo=";
++    hash = "sha256-uYK/e9McEyrDTACMk5S0cGCjai9rf6HMR9dpPL7ISYc=";
+   };
+ 
+   patches = [
