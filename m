@@ -1,15 +1,32 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zaparoo: init at 2.5.1
-Date: Fri, 03 Oct 2025 10:56:02 +0000
-Message-ID: <428880.merged.1759488962@nixpkgs.nixlore.dev>
-In-Reply-To: <428880@nixpkgs.nixlore.dev>
-References: <428880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openjpeg: Fix CMake variables about CMake module install location and improve overridability with `finalAttrs`
+Date: Sat, 04 Oct 2025 03:23:53 +0000
+Message-ID: <428932.c3367834531@nixpkgs.nixlore.dev>
+In-Reply-To: <428932@nixpkgs.nixlore.dev>
+References: <428932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428880
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428932#issuecomment-3367834531
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b8ce46647bf2e03f0d6b19ea969fdf8ffa4f52f.
+`openjpeg`'s direct reverse dependencies that uses CMake:
+- ansel
+- arcan
+- blender
+- darktable
+- dcm2niix
+- beamerpresenter
+- eccodes
+- gdal
+- gdcm
+- jfbview
+- krita
+- opencv4
+- pdf4qt
+- poppler
+- python3Packages.pylibjpeg-openjpeg
+- scantailor-universal
+- xygrib
