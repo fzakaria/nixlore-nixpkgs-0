@@ -1,17 +1,17 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: init at 1.8.3
-Date: Sat, 04 Oct 2025 17:31:37 +0000
-Message-ID: <447709.c3368433637@nixpkgs.nixlore.dev>
-In-Reply-To: <447709@nixpkgs.nixlore.dev>
-References: <447709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/rke2: merge code with nixos/k3s
+Date: Sat, 04 Oct 2025 17:59:08 +0000
+Message-ID: <447847.c3368447814@nixpkgs.nixlore.dev>
+In-Reply-To: <447847@nixpkgs.nixlore.dev>
+References: <447847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447709#issuecomment-3368433637
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447847#issuecomment-3368447814
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah sorry, the tests are only available in the next release.
+Labeler needs to be updated to the new paths: https://github.com/NixOS/nixpkgs/blob/master/.github/labeler.yml#L260
 
-Was sure I checked if it had tests before creating the pr lol yeah they only just added, looks like the new release won't be far off if you want to wait and I'll make sure the tests run for that?
+After merge, Wiki as well: https://wiki.nixos.org/wiki/K3s
