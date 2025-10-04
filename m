@@ -1,48 +1,56 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.globus-sdk: 3.63.0 -> 4.3.1
-Date: Sat, 04 Oct 2025 09:44:09 +0000
-Message-ID: <448486.patch.99f256e1e41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] globus-cli: 3.38.0 -> 3.41.0
+Date: Sat, 04 Oct 2025 09:44:10 +0000
+Message-ID: <448486.patch.58217847482c@nixpkgs.nixlore.dev>
 In-Reply-To: <448486@nixpkgs.nixlore.dev>
 References: <448486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448486/commits/99f256e1e41d7d672113fee8fb43a65a4493adae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448486/commits/58217847482c24c3216647fe44cca52df8186db0
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/globus-sdk/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/gl/globus-cli/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 40d92d6f04f4..110a2d6d58ca 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/gl/globus-cli/package.nix b/pkgs/by-name/gl/globus-cli/package.nix
+index 7b0e8c765957..b6f307957362 100644
+--- a/pkgs/by-name/gl/globus-cli/package.nix
++++ b/pkgs/by-name/gl/globus-cli/package.nix
+@@ -8,19 +8,20 @@
  
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "3.63.0";
-+  version = "4.3.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "globus-cli";
+-  version = "3.38.0";
++  version = "3.41.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "globus";
-     repo = "globus-sdk-python";
+     repo = "globus-cli";
      tag = version;
--    hash = "sha256-ucVDjOV1NmHguwXSWbomNz9gjrxpeGmoZqF/Je6BL/4=";
-+    hash = "sha256-q3fYU8/r6IfoC55iN83jAGdFrhnXx7bTtvuf0R4RBv4=";
+-    hash = "sha256-TjJ0GBXRYSMbWfCkGJSBzToHEjoN5ZJAzZe2yiRJhtg=";
++    hash = "sha256-bTS4dXQU49asmPmgUnf4VjAWJ34+1YbXmCJ4KOeOoMI=";
    };
  
-   build-system = [ setuptools ];
-@@ -35,6 +35,8 @@ buildPythonPackage rec {
-     pyjwt
+   build-system = with python3Packages; [
+     setuptools
+     ruamel-yaml
++    flit-core
    ];
  
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [ pytestCheckHook ];
+   dependencies = with python3Packages; [
+@@ -51,6 +52,10 @@ python3Packages.buildPythonApplication rec {
+     versionCheckHook
+   ];
  
-   checkInputs = [
++  pythonRelaxDeps = [
++    "globus-sdk"
++  ];
++
+   versionCheckProgramArg = "version";
+ 
+   postInstall = ''
