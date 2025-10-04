@@ -1,17 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.16.9 -> 6.17
-Date: Sat, 04 Oct 2025 18:11:14 +0000
-Message-ID: <448519.c3368454624@nixpkgs.nixlore.dev>
-In-Reply-To: <448519@nixpkgs.nixlore.dev>
-References: <448519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Python.gst-python: fixes, gst_all_1.gst-plugins-rs: disable broken test on Darwin
+Date: Sat, 04 Oct 2025 18:11:23 +0000
+Message-ID: <448371.rc2404119082@nixpkgs.nixlore.dev>
+In-Reply-To: <448371.rc2403871377@nixpkgs.nixlore.dev>
+References: <448371@nixpkgs.nixlore.dev> <448371.rc2403871377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448519#issuecomment-3368454624
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448371#discussion_r2404119082
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: hash mismatch in fixed-output derivation '/nix/store/wzxmnw7jh4gmha9w4r86f4apl2v0r5yl-source.drv':
->          specified: sha256-42rC+/3heP6NC9PLlFjeETzMMjUNyhFr0Eq1KOKU9SA=
->             got:    sha256-zKaceJtCj5XxQh01v1wR71lw/Nnk3Nji4MKeA6oj1OI=
+> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+> @@ -47,6 +47,13 @@ buildPythonPackage rec {
+>      })
+>    ];
+>  
+> +  # The analytics tests often timeout under load on Darwin (e.g. on Hydra), so remove them
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    substituteInPlace testsuite/meson.build --replace-fail \
+
+re: fetchurl, I'll revert the gitlab change. Several senior reviewers have requested that I replace fetchurl with git whenever I see it, saying that fetchurl's hash can change unexpectedly. I can't find any documentation on this; it may be that it was true of an earlier nix.
