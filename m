@@ -1,55 +1,70 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity: remove un-needed backwards compat layer
-Date: Sat, 04 Oct 2025 02:22:51 +0000
-Message-ID: <448407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity: remove un-needed backwards compat layer
+Date: Sat, 04 Oct 2025 02:22:52 +0000
+Message-ID: <448407.patch.1abe09920e73@nixpkgs.nixlore.dev>
+In-Reply-To: <448407@nixpkgs.nixlore.dev>
+References: <448407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448407/commits/1abe09920e732a8c5395164e07307223afae4a58
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per the deleted comments, this was intended to be removed after 25.05. This doesn't actually cause a rebuild, but I still did try to make sure things worked properly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Per the deleted comments, this was intended to be removed after 25.05
 ---
+ .../virtualization/singularity/generic.nix    | 31 +------------------
+ 1 file changed, 1 insertion(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448407
-base-commit: 6c4f138b35597e4676611e7ea341c251a98112f9
+diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
+index 1d75a9885fb0..9b8be3879b2a 100644
+--- a/pkgs/applications/virtualization/singularity/generic.nix
++++ b/pkgs/applications/virtualization/singularity/generic.nix
+@@ -12,16 +12,6 @@
+   extraDescription ? "",
+   extraMeta ? { },
+ }:
+-
+-let
+-  # Backward compatibility layer for the obsolete workaround of
+-  # the "vendor-related attributes not overridable" issue (#86349),
+-  # whose solution (#225051) is merged and released.
+-  # TODO(@ShamrockLee): Remove after the Nixpkgs 25.05 branch-off.
+-  _defaultGoVendorArgs = {
+-    inherit vendorHash deleteVendor proxyVendor;
+-  };
+-in
+ {
+   lib,
+   buildGoModule,
+@@ -97,28 +87,9 @@ in
+   #   "path/to/source/file1" = [ "<originalDefaultPath11>" "<originalDefaultPath12>" ... ];
+   # }
+   sourceFilesWithDefaultPaths ? { },
+-  # Placeholders for the obsolete workaround of #86349
+-  # TODO(@ShamrockLee): Remove after the Nixpkgs 25.05 branch-off.
+-  vendorHash ? null,
+-  deleteVendor ? null,
+-  proxyVendor ? null,
+-}@args:
++}:
+ 
+ let
+-  # Backward compatibility layer for the obsolete workaround of #86349
+-  # TODO(@ShamrockLee): Convert to simple inheritance after the Nixpkgs 25.05 branch-off.
+-  moduleArgsOverridingCompat =
+-    argName:
+-    if args.${argName} or null == null then
+-      _defaultGoVendorArgs.${argName}
+-    else
+-      lib.warn
+-        "${projectName}: Override ${argName} with .override is deprecated. Use .overrideAttrs instead."
+-        args.${argName};
+-  vendorHash = moduleArgsOverridingCompat "vendorHash";
+-  deleteVendor = moduleArgsOverridingCompat "deleteVendor";
+-  proxyVendor = moduleArgsOverridingCompat "proxyVendor";
+-
+   addShellDoubleQuotes = s: lib.escapeShellArg ''"'' + s + lib.escapeShellArg ''"'';
+ in
+ (buildGoModule {
