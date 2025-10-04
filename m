@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Sat, 04 Oct 2025 17:29:49 +0000
-Message-ID: <448315.rc2404106978@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 17:33:22 +0000
+Message-ID: <448315.rc2404108209@nixpkgs.nixlore.dev>
 In-Reply-To: <448315.rc2404077221@nixpkgs.nixlore.dev>
 References: <448315@nixpkgs.nixlore.dev> <448315.rc2404077221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404106978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404108209
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/fmreceiver \
 > +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeDependencies}
 
-> This link explains only librtlsdr.so, not all of the rest of the runtimeDependencies.
+> In the worst case, we can use substituteInPlace and put there the full Nix path of librtlsdr.so.
 
-The same for other devices: https://github.com/search?q=repo%3AJvanKatwijk%2Fsdr-j-fm%20dlopen&type=code
+I think maintaining such patch would be harder.
