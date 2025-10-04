@@ -1,65 +1,35 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.ax-platform: 1.0.0 -> 1.1.2
-Date: Sat, 04 Oct 2025 14:59:09 +0000
-Message-ID: <448555.patch.73e045c99a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] linux_xanmod: 6.12.49 -> 6.12.50
+Date: Sat, 04 Oct 2025 14:59:10 +0000
+Message-ID: <448555.patch.cd785795d567@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/73e045c99a45d5f53bb1cfbce372299cab03c1da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/cd785795d56750b0ef2ff94329e7af3a761438f7
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/ax/compare/1.0.0...1.1.2
-
-Changelog: https://github.com/facebook/Ax/releases/tag/1.1.2
+- Changelog: https://dl.xanmod.org/changelog/6.12/ChangeLog-6.12.50-xanmod1.gz
+- Diff: https://gitlab.com/xanmod/linux/-/compare/6.12.49-xanmod1..6.12.50-xanmod1?from_project_id=51590166
 ---
- .../development/python-modules/ax-platform/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ax-platform/default.nix b/pkgs/development/python-modules/ax-platform/default.nix
-index 771c02cb87d8..ca6562db40ca 100644
---- a/pkgs/development/python-modules/ax-platform/default.nix
-+++ b/pkgs/development/python-modules/ax-platform/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage rec {
-   pname = "ax-platform";
--  version = "1.0.0";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "ax";
-     tag = version;
--    hash = "sha256-DFsV1w6J7bTZNUq9OYExDvfc7IfTcthGKAnRMNujRKI=";
-+    hash = "sha256-DHB/BcD913gano5N7dlAbB+Tfg1dMTRP3AR1HwJjkLg=";
-   };
- 
-   env.ALLOW_BOTORCH_LATEST = "1";
-@@ -57,11 +57,11 @@ buildPythonPackage rec {
-     scikit-learn
-     scipy
-     sympy
--  ];
-+  ]
-+  ++ botorch.optional-dependencies.pymoo;
- 
-   nativeCheckInputs = [
-     pyfakefs
--    # pytest-xdist
-     pytestCheckHook
-     sqlalchemy
-     tabulate
-@@ -74,7 +74,7 @@ buildPythonPackage rec {
-     # broken with sqlalchemy 2
-     "ax/core/tests/test_experiment.py"
-     "ax/service/tests/test_ax_client.py"
--    "ax/service/tests/test_scheduler.py"
-+    "ax/service/tests/test_orchestrator.py"
-     "ax/service/tests/test_with_db_settings_base.py"
- 
-     # Hangs forever
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index d957e35c43db..6e302819f6d2 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -15,8 +15,8 @@ let
+   variants = {
+     # ./update-xanmod.sh lts
+     lts = {
+-      version = "6.12.49";
+-      hash = "sha256-j7sVP+Aqiwz8cBZZ95NL5FNVT8NizCox1JiibSmfsIo=";
++      version = "6.12.50";
++      hash = "sha256-I3D862tWW+MYDTd5C6iGB8ZLH8nDOsXzlrOYch55K2g=";
+       isLTS = true;
+     };
+     # ./update-xanmod.sh main
