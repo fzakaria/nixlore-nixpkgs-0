@@ -1,36 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python313Packages.pyside6: 6.9.2 -> 6.9.3
-Date: Sat, 04 Oct 2025 10:22:33 +0000
-Message-ID: <448500.patch.3480dcebd5e0@nixpkgs.nixlore.dev>
-In-Reply-To: <448500@nixpkgs.nixlore.dev>
-References: <448500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.20 -> 1.6.21
+Date: Sat, 04 Oct 2025 10:23:46 +0000
+Message-ID: <448328.merged.1759573426@nixpkgs.nixlore.dev>
+In-Reply-To: <448328@nixpkgs.nixlore.dev>
+References: <448328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448500/commits/3480dcebd5e0788be8ad50dd71f5b916987751d3
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448328
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shiboken6/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-index 778a88a397b4..6fece11bb0db 100644
---- a/pkgs/development/python-modules/shiboken6/default.nix
-+++ b/pkgs/development/python-modules/shiboken6/default.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "shiboken6";
--  version = "6.9.2";
-+  version = "6.9.3";
- 
-   src = fetchurl {
-     url = "mirror://qt/official_releases/QtForPython/pyside6/PySide6-${finalAttrs.version}-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
--    hash = "sha256-nsCHRlNCvcnb5JKjDlj9u8VEhlXerPWYKg/nEj9ZIi0=";
-+    hash = "sha256-fNLVq7mPLm9EKw5B9fz5MOcxKuSxf2gTFrGtx7Y7sXI=";
-   };
- 
-   sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/shiboken6";
+Merged into master as 02e2cddec79d25b905edcf2080812815c0b4d052.
