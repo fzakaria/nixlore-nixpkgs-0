@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] treewide: remove optional builtins prefixes from prelude functions
-Date: Sat, 04 Oct 2025 18:33:52 +0000
-Message-ID: <448591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] factorio: remove redundant comment
+Date: Sat, 04 Oct 2025 18:33:53 +0000
+Message-ID: <448591.patch.d8f61676ff65@nixpkgs.nixlore.dev>
+In-Reply-To: <448591@nixpkgs.nixlore.dev>
+References: <448591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448591/commits/d8f61676ff65ad1a95a34af1665bb0ed79dd39ff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #444432.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d17f0c1bf89bcffad26838bbe0278250656659bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/448591
-base-commit: e4e1aa9b219ffb5c3a515453dab8530655a81f59
+ pkgs/by-name/fa/factorio/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
+index 378bba199366..b0d5072db3a8 100644
+--- a/pkgs/by-name/fa/factorio/package.nix
++++ b/pkgs/by-name/fa/factorio/package.nix
+@@ -150,7 +150,6 @@ let
+                 else
+                   ''
+                     # Deliberately failing since username/token was not provided, so we can't fetch.
+-                    # We can't use builtins.throw since we want the result to be used if the tar is in the store already.
+                     exit 1
+                   '';
+               failureHook = ''
