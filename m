@@ -1,65 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python313Packages.millheater: modernize
-Date: Sat, 04 Oct 2025 14:59:31 +0000
-Message-ID: <448555.patch.622bb13b961b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python313Packages.libpyvivotek: 0.4.0 -> 0.6.1
+Date: Sat, 04 Oct 2025 14:59:32 +0000
+Message-ID: <448555.patch.89503ae9bf39@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/622bb13b961b12b7d8bb49d004101c223ee2fd0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/89503ae9bf39a6bd665338eb9eeef46af0a9c2c8
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/HarlemSquirrel/python-vivotek/compare/v0.4.0...v0.6.1
 ---
- pkgs/development/python-modules/millheater/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/libpyvivotek/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
-index dc253f1ffab4..7873650a99a3 100644
---- a/pkgs/development/python-modules/millheater/default.nix
-+++ b/pkgs/development/python-modules/millheater/default.nix
-@@ -1,11 +1,9 @@
- {
-   lib,
-   aiohttp,
--  async-timeout,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pyjwt,
--  pythonOlder,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/libpyvivotek/default.nix b/pkgs/development/python-modules/libpyvivotek/default.nix
+index 7320880a1539..de2c893a15aa 100644
+--- a/pkgs/development/python-modules/libpyvivotek/default.nix
++++ b/pkgs/development/python-modules/libpyvivotek/default.nix
+@@ -10,7 +10,7 @@
  
-@@ -14,12 +12,10 @@ buildPythonPackage rec {
-   version = "0.14.0";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "libpyvivotek";
+-  version = "0.4.0";
++  version = "0.6.1";
+   format = "setuptools";
  
--  disabled = pythonOlder "3.10";
--
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pymill";
--    tag = version; # https://github.com/Danielhiversen/pymill/issues/87
-+    tag = version;
-     hash = "sha256-s2uufn4G3yTDLd0v72KAL8AuZNSBYwQRkAX8UKXcex4=";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "HarlemSquirrel";
+     repo = "python-vivotek";
+     rev = "v${version}";
+-    sha256 = "pNlnGpDjdYE7Lxog8GGZV+UZZmfmt5bwHof5LngPQjg=";
++    sha256 = "sha256-ai+FlvyrdeLyg/PJU8T0fTtbdnlyGo6mE4AM2oRATj8=";
    };
  
-@@ -27,7 +23,6 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     aiohttp
--    async-timeout
-     pyjwt
-   ];
- 
-@@ -40,7 +35,7 @@ buildPythonPackage rec {
-     description = "Python library for Mill heater devices";
-     homepage = "https://github.com/Danielhiversen/pymill";
-     changelog = "https://github.com/Danielhiversen/pymill/releases/tag/${src.tag}";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+   propagatedBuildInputs = [ requests ];
