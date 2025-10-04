@@ -1,55 +1,77 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qiv: 2.3.3 -> 3.0.2, use codeberg, modernize & move to by-name
-Date: Sat, 04 Oct 2025 01:21:46 +0000
-Message-ID: <448395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qiv: 2.3.3 -> 3.0.2
+Date: Sat, 04 Oct 2025 01:21:47 +0000
+Message-ID: <448395.patch.ff62c64d7c99@nixpkgs.nixlore.dev>
+In-Reply-To: <448395@nixpkgs.nixlore.dev>
+References: <448395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448395/commits/ff62c64d7c992d20ce2c548108579eae77777e90
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #410814
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/graphics/qiv/default.nix | 19 ++++++++++---------
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448395
-base-commit: 27ac93958969b5f3dccd654b402599cf3de633ac
+diff --git a/pkgs/applications/graphics/qiv/default.nix b/pkgs/applications/graphics/qiv/default.nix
+index 311ed40220f3..2f0d4d99d131 100644
+--- a/pkgs/applications/graphics/qiv/default.nix
++++ b/pkgs/applications/graphics/qiv/default.nix
+@@ -1,28 +1,29 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitea,
+   pkg-config,
+-  gtk2,
+-  imlib2,
++  gtk3,
+   file,
+   lcms2,
+   libexif,
+ }:
+ 
+ stdenv.mkDerivation (rec {
+-  version = "2.3.3";
+   pname = "qiv";
++  version = "3.0.2";
+ 
+-  src = fetchurl {
+-    url = "https://spiegl.de/qiv/download/${pname}-${version}.tgz";
+-    sha256 = "sha256-7whf/eLUiwWzZlk55a4eNZ06OBAI+4J2hPfW/UxTNwQ=";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "ciberandy";
++    repo = "qiv";
++    tag = "v${version}";
++    hash = "sha256-U++ZyJ0cVa5x/1Me7Em1W33jAYe3Q/TfMZgPj71ZaFA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+-    gtk2
+-    imlib2
++    gtk3
+     file
+     lcms2
+     libexif
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c5a33b35044..a43dbe9fd434 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12418,9 +12418,7 @@ with pkgs;
+ 
+   pothos = libsForQt5.callPackage ../applications/radio/pothos { };
+ 
+-  qiv = callPackage ../applications/graphics/qiv {
+-    imlib2 = imlib2Full;
+-  };
++  qiv = callPackage ../applications/graphics/qiv { };
+ 
+   # perhaps there are better apps for this task? It's how I had configured my previous system.
+   # And I don't want to rewrite all rules
