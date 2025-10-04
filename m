@@ -1,27 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
-Date: Sat, 04 Oct 2025 00:25:07 +0000
-Message-ID: <447785.rc2403611033@nixpkgs.nixlore.dev>
-In-Reply-To: <447785.rc2402971348@nixpkgs.nixlore.dev>
-References: <447785@nixpkgs.nixlore.dev> <447785.rc2402971348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: Add option to limit scrub throughput
+Date: Sat, 04 Oct 2025 01:03:46 +0000
+Message-ID: <447954.rc2403634567@nixpkgs.nixlore.dev>
+In-Reply-To: <447954.rc2400385508@nixpkgs.nixlore.dev>
+References: <447954@nixpkgs.nixlore.dev> <447954.rc2400385508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785#discussion_r2403611033
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447954#discussion_r2403634567
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-> @@ -11,28 +11,38 @@
-> [...]
->      sqlite
->      zlib
->    ];
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -65,6 +65,16 @@ in
+>          '';
+>        };
 >  
-> +  checkNoDefaultFeatures = true;
-> +  checkFeatures = [
-> +    "extra-features"
-> +  ];
+> +      limit = mkOption {
+> +        default = null;
+> +        type = types.nullOr (types.strMatching "[0-9]+[KMGT]?");
 
-the former
+I see, feel free to just mark as resolved then.
