@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subunit2sql: drop
-Date: Sat, 04 Oct 2025 04:24:16 +0000
-Message-ID: <448434.r3301543765@nixpkgs.nixlore.dev>
-In-Reply-To: <448434@nixpkgs.nixlore.dev>
-References: <448434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.macropy: drop
+Date: Sat, 04 Oct 2025 04:26:38 +0000
+Message-ID: <448433.r3301549740@nixpkgs.nixlore.dev>
+In-Reply-To: <448433@nixpkgs.nixlore.dev>
+References: <448433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448434#pullrequestreview-3301543765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448433#pullrequestreview-3301549740
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Oof.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
