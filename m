@@ -1,58 +1,55 @@
-From: "Logger" <i-am-logger@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] warp-terminal: 0.2025.09.24.08.11.stable_01 -> 0.2025.10.01.08.12.stable_02
-Date: Sat, 04 Oct 2025 21:27:20 +0000
-Message-ID: <448638.patch.d704f006e8d1@nixpkgs.nixlore.dev>
-In-Reply-To: <448638@nixpkgs.nixlore.dev>
-References: <448638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] tautulli: 2.15.2 -> 2.16.0
+Date: Sat, 04 Oct 2025 21:31:06 +0000
+Message-ID: <448639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448638/commits/d704f006e8d1b5d29f19043ba6615448599dab06
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448639
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated to latest stable release with bug fixes and improvements
-- Added logger as maintainer
----
- pkgs/by-name/wa/warp-terminal/package.nix   |  1 +
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 2 files changed, 7 insertions(+), 6 deletions(-)
+Manual backport of #431133 #441598 to `release-25.05`.
 
-diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
-index f8a2df07dd17..2b6f63153651 100644
---- a/pkgs/by-name/wa/warp-terminal/package.nix
-+++ b/pkgs/by-name/wa/warp-terminal/package.nix
-@@ -123,6 +123,7 @@ let
-       imadnyc
-       FlameFlag
-       johnrtitor
-+      logger
-     ];
-     platforms = platforms.darwin ++ [
-       "x86_64-linux"
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index ca9fbc62b2f2..9446a4254825 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-5lSv9/RLHVu9rusUO2MEGDKCEjteNNOiOfhk9f35a78=",
--    "version": "0.2025.09.24.08.11.stable_01"
-+    "hash": "sha256-H8XaO1HKN8L4yKuLd75mMIBm1TWe1guJPOkmg62YLKo=",
-+    "version": "0.2025.10.01.08.12.stable_02"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-Ho8xOs9hke5jiM0y4QVsaE9pUfbEc6rjbipxtGRp6Ec=",
--    "version": "0.2025.09.24.08.11.stable_01"
-+    "hash": "sha256-19QnAg/ZQuPTEzkCaPb9FdBDnZ3tC06ppfoxr+O4q58=",
-+    "version": "0.2025.10.01.08.12.stable_02"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-rdCKoIf6CFltrkaCfGu1X644mhtPC9Z2u+w4msj6Jr4=",
--    "version": "0.2025.09.24.08.11.stable_01"
-+    "hash": "sha256-aw+8SVk6Vp9vFKuf5YRZ4Y0mAn69oXhLffzztRAc9XM=",
-+    "version": "0.2025.10.01.08.12.stable_02"
-   }
- }
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448639
+base-commit: 00676d1f0565a5ccdcff3e5055bb9c69e9a2c544
