@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-demo: 2.0.66 -> 2.0.69
-Date: Sat, 04 Oct 2025 12:51:22 +0000
-Message-ID: <448113.merged.1759582282@nixpkgs.nixlore.dev>
-In-Reply-To: <448113@nixpkgs.nixlore.dev>
-References: <448113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxker: 0.11.1 -> 0.12.0
+Date: Sat, 04 Oct 2025 12:51:56 +0000
+Message-ID: <448404.c3368199358@nixpkgs.nixlore.dev>
+In-Reply-To: <448404@nixpkgs.nixlore.dev>
+References: <448404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448113
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448404#issuecomment-3368199358
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3833a277156ab2df438f220291b16251b359008.
+Reported https://github.com/mrjackwills/oxker/issues/73
