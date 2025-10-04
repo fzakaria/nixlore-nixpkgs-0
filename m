@@ -1,31 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] WIP: update.nix: use Unicode arrow
-Date: Sat, 04 Oct 2025 22:28:45 +0000
-Message-ID: <448659.patch.7414527f55c4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_002/100]_gnome-initial-setup:_48.1_=E2=86=92_49.beta.1?=
+Date: Sat, 04 Oct 2025 22:28:46 +0000
+Message-ID: <448659.patch.73bd1fe474ca@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/7414527f55c4d7e7411be4819e392060bc167a90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/73bd1fe474ca6f6ccfbab6d2b1bda554e9c4ef3d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/48.1...49.beta.1
 ---
- maintainers/scripts/update.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gn/gnome-initial-setup/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-index ca35f04d1285..d4fec082680c 100644
---- a/maintainers/scripts/update.py
-+++ b/maintainers/scripts/update.py
-@@ -304,7 +304,7 @@ async def commit_changes(
-         # Git can only handle a single index operation at a time
-         async with merge_lock:
-             await check_subprocess_output("git", "add", *change["files"], cwd=worktree)
--            commit_message = "{attrPath}: {oldVersion} -> {newVersion}".format(**change)
-+            commit_message = "{attrPath}: {oldVersion} → {newVersion}".format(**change)
-             if "commitMessage" in change:
-                 commit_message = change["commitMessage"]
-             elif "commitBody" in change:
+diff --git a/pkgs/by-name/gn/gnome-initial-setup/package.nix b/pkgs/by-name/gn/gnome-initial-setup/package.nix
+index bc0f06ce9ef8..2da96c9dd740 100644
+--- a/pkgs/by-name/gn/gnome-initial-setup/package.nix
++++ b/pkgs/by-name/gn/gnome-initial-setup/package.nix
+@@ -37,11 +37,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-initial-setup";
+-  version = "48.1";
++  version = "49.beta.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-initial-setup/${lib.versions.major finalAttrs.version}/gnome-initial-setup-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-s9q/fnm2Zf8SJB+9umFUiVE9iGIkdZmGr49IZXWSMV4=";
++    hash = "sha256-XfzEnnXQHV243xLRV7c8IE5ppsJ+agDjtUxyzD9lMmc=";
+   };
+ 
+   patches = [
