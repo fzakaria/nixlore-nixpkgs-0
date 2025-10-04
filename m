@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.array-record: 0.7.2 -> 0.8.1
-Date: Sat, 04 Oct 2025 12:35:42 +0000
-Message-ID: <448368.merged.1759581342@nixpkgs.nixlore.dev>
-In-Reply-To: <448368@nixpkgs.nixlore.dev>
-References: <448368@nixpkgs.nixlore.dev>
+Subject: Re: davinci-resolve: segfaulting
+Date: Sat, 04 Oct 2025 12:36:42 +0000
+Message-ID: <448456.c3368188988@nixpkgs.nixlore.dev>
+In-Reply-To: <448456@nixpkgs.nixlore.dev>
+References: <448456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3368188988
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8be3cdcc767fad395b4d55089ef020809f0b37d.
+Could you try running with the latest version from [this PR](https://github.com/NixOS/nixpkgs/pull/439617)?
