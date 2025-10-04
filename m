@@ -1,39 +1,46 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zoneminder: 1.36.35 -> 1.36.36
-Date: Sat, 04 Oct 2025 19:31:38 +0000
-Message-ID: <448601.patch.bc5f34276c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zoneminder: fix building against FFmpeg 8.0
+Date: Sat, 04 Oct 2025 19:31:39 +0000
+Message-ID: <448601.patch.516ddd47be7a@nixpkgs.nixlore.dev>
 In-Reply-To: <448601@nixpkgs.nixlore.dev>
 References: <448601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448601/commits/bc5f34276c7db94bbfd95cdc6fa5d67a97872cba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448601/commits/516ddd47be7aa6b2e3fbfc73087f02549d654442
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ZoneMinder/zoneminder/releases/tag/1.36.36
+We switch default FFmpeg to 8.0 in commit 130c992 ("ffmpeg: switch
+default to ffmpeg_8"), which breaks ZoneMinder. Add a patch to fix it.
 ---
- pkgs/by-name/zo/zoneminder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zo/zoneminder/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/zo/zoneminder/package.nix b/pkgs/by-name/zo/zoneminder/package.nix
-index 1dc750cfe011..bd114d7ff130 100644
+index bd114d7ff130..189bec547916 100644
 --- a/pkgs/by-name/zo/zoneminder/package.nix
 +++ b/pkgs/by-name/zo/zoneminder/package.nix
-@@ -83,13 +83,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "zoneminder";
--  version = "1.36.35";
-+  version = "1.36.36";
- 
-   src = fetchFromGitHub {
-     owner = "ZoneMinder";
-     repo = "zoneminder";
-     tag = version;
--    hash = "sha256-0mpT3qjF8zlcsd6OlNIvrabDsz+oJPPy9Vn2TQSuHAI=";
-+    hash = "sha256-q+LpM8JSjcroGa04CqQ7PUU/WvZ9YCVhGOhwBAhOFY0=";
-     fetchSubmodules = true;
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   fetchurl,
+   cmake,
+   makeWrapper,
+@@ -94,6 +95,13 @@ stdenv.mkDerivation rec {
    };
  
+   patches = [
++    # Fix building against FFmpeg 8.0
++    # https://github.com/ZoneMinder/zoneminder/pull/4466
++    (fetchpatch {
++      url = "https://github.com/peat-psuwit/zoneminder/commit/15241687e9ccd97d7866cc7245324472ff6c7f0e.patch";
++      hash = "sha256-DXeoYOMI3Hcpwshg6wiBxaoTPOswLVV3Weq3Mh5Vaw0=";
++    })
++
+     ./default-to-http-1dot1.patch
+     ./0001-Don-t-use-file-timestamp-in-cache-filename.patch
+   ];
