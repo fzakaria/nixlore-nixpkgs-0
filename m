@@ -1,27 +1,44 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: add support for `libcxxhardeningfast` & `libcxxhardeningextensive` hardening flags
-Date: Fri, 03 Oct 2025 23:02:39 +0000
-Message-ID: <442945.rc2403536069@nixpkgs.nixlore.dev>
-In-Reply-To: <442945.patch.422942c3a6a0@nixpkgs.nixlore.dev>
-References: <442945@nixpkgs.nixlore.dev> <442945.patch.422942c3a6a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripplerx: init at 1.5.18
+Date: Sat, 04 Oct 2025 08:47:41 +0000
+Message-ID: <442930.rc2403858923@nixpkgs.nixlore.dev>
+In-Reply-To: <442930.patch.eb6d0c29a2dd@nixpkgs.nixlore.dev>
+References: <442930@nixpkgs.nixlore.dev> <442930.patch.eb6d0c29a2dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442945#discussion_r2403536069
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442930#discussion_r2403858923
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
-> @@ -114,11 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ri/ripplerx/package.nix b/pkgs/by-name/ri/ripplerx/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
->    buildInputs = [
->      llvm
-> -    libxml2
->      openssl
->      xar
->    ];
->  
-> +  hardeningDisable = [ "libcxxhardeningfast" ];
+> +    libXcursor
+> +    libXext
+> +    libXinerama
+> +    libXrandr
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "BUILD_STANDALONE" "OFF") # doesn't start
 
-`// ld built with this fails to link glib's gio on x86_64 darwin`
+Standalone can be fixed with:
+
+```nix
+# JUCE dlopens these at runtime, crashes without them
+env.NIX_LDFLAGS = (
+  toString [
+    "-lX11"
+    "-lXext"
+    "-lXcursor"
+    "-lXinerama"
+    "-lXrandr"
+  ]
+);
+```
+
+There are other JUCE-based applications that use this, [Surge-XT](https://github.com/NixOS/nixpkgs/blob/c487bd09d71804b43a811d4e6ef975f9577ec91b/pkgs/by-name/su/surge-XT/package.nix#L58-L67) for example.
+
+If you choose to enable the stanalone version, a [desktop file](https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-makeDesktopItem) would be a nice-to-have. The [logo](https://github.com/tiagolr/ripplerx/blob/master/doc/logo.svg) could probably serve as an icon :)
