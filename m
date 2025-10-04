@@ -1,17 +1,15 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.7.0 -> 5.7.4
-Date: Sat, 04 Oct 2025 13:12:24 +0000
-Message-ID: <448484.c3368218061@nixpkgs.nixlore.dev>
-In-Reply-To: <448484@nixpkgs.nixlore.dev>
-References: <448484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygeocodio: fix build
+Date: Sat, 04 Oct 2025 13:12:25 +0000
+Message-ID: <448417.merged.1759583545@nixpkgs.nixlore.dev>
+In-Reply-To: <448417@nixpkgs.nixlore.dev>
+References: <448417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448484#issuecomment-3368218061
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448417
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Erk, that wasn't there when I thought "looks like I need to bump this myself" yesterday evening. Thanks!
-
-Yeah, the update bot can take a bit to make the pr, but even then it's generally still faster than waiting for a committer to merge ;)
+Merged into master as 4eb20d15ac27b944305e12139ab837598a6ea19e.
