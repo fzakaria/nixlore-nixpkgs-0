@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.9.17 -> 2025.9.24
-Date: Sat, 04 Oct 2025 03:53:53 +0000
-Message-ID: <448425.patch.8accac4c4001@nixpkgs.nixlore.dev>
-In-Reply-To: <448425@nixpkgs.nixlore.dev>
-References: <448425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.objax: drop
+Date: Sat, 04 Oct 2025 03:56:02 +0000
+Message-ID: <448426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448425/commits/8accac4c4001c51e0f75babdb8fce8340554ea2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448426
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
 
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index 7181b269bdde..5e76d0a1d5b0 100644
---- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matrix-alertmanager-receiver";
--  version = "2025.9.17";
-+  version = "2025.9.24";
- 
-   src = fetchFromGitHub {
-     owner = "metio";
-     repo = "matrix-alertmanager-receiver";
-     tag = finalAttrs.version;
--    hash = "sha256-cLAB3Pdt+bg8boaRvYclsIrQXIK50fPWi92eCg7g/LA=";
-+    hash = "sha256-6k/pbAWkjvzxVpL7zX/B2ojZOTvSl9HKhLrI5OgsX5Y=";
-   };
- 
--  vendorHash = "sha256-zYcc2Gtdrh0xgHc/Bj+XQovlazlHpv7Rm+3lbw1ry1g=";
-+  vendorHash = "sha256-8b9F4gVqHWznfPFbf7jRNENgBJg2SiMFle8cz5WVuw8=";
- 
-   env.CGO_ENABLED = "0";
- 
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
+* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448426
+base-commit: 7d35c1c89e9b4d087ac3966d2210ef2f4b561881
