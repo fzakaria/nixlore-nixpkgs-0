@@ -1,17 +1,107 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] squid: 7.0.1 -> 7.1
-Date: Sat, 04 Oct 2025 23:31:56 +0000
-Message-ID: <448675.c3368603025@nixpkgs.nixlore.dev>
-In-Reply-To: <448675@nixpkgs.nixlore.dev>
-References: <448675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] llvmPackages_21: 21.1.0-rc1 -> 21.1.0-rc2
+Date: Sat, 04 Oct 2025 23:37:15 +0000
+Message-ID: <448660.c3368605050@nixpkgs.nixlore.dev>
+In-Reply-To: <448660@nixpkgs.nixlore.dev>
+References: <448660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448675#issuecomment-3368603025
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448660#issuecomment-3368605050
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I'm overlooking something but is including 9def1558936ad1d84408cb74bcc45f034fdc25dc required?
+## `nixpkgs-review` result
 
-The version bump removed the explicit `installPhase` so this seems unnecessary.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448660`
+Commit: `1bd47e25e8cfadc7e188e8632272f0e09b037e5d`
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- llvmPackages_21.libc (llvmPackages_21.libc-overlay)
+
+  :white_check_mark: 51 packages built:
+
+- bolt_21 (llvmPackages_21.bolt)
+- bolt_21.dev (llvmPackages_21.bolt.dev)
+- clang_21 (llvmPackages_21.clang, llvmPackages_21.libstdcxxClang)
+- lld_21 (llvmPackages_21.lld)
+- lld_21.dev (llvmPackages_21.lld.dev)
+- lld_21.lib (llvmPackages_21.lld.lib)
+- lldb_21 (llvmPackages_21.lldb)
+- lldb_21.dev (llvmPackages_21.lldb.dev)
+- llvmPackages_21.bintools
+- llvmPackages_21.bintools-unwrapped
+- llvmPackages_21.bintoolsNoLibc
+- llvmPackages_21.clang-manpages
+- llvmPackages_21.clang-tools
+- llvmPackages_21.libclang (llvmPackages_21.clang-unwrapped)
+- llvmPackages_21.libclang.dev (llvmPackages_21.clang-unwrapped.dev)
+- llvmPackages_21.libclang.lib (llvmPackages_21.clang-unwrapped.lib)
+- llvmPackages_21.libclang.python (llvmPackages_21.clang-unwrapped.python)
+- llvmPackages_21.clangNoLibcNoRt (llvmPackages_21.clangNoCompilerRt)
+- llvmPackages_21.clangNoCompilerRtWithLibc
+- llvmPackages_21.clangNoLibc (llvmPackages_21.clangNoLibcWithBasicRt)
+- llvmPackages_21.clangNoLibcxx (llvmPackages_21.clangWithLibcAndBasicRt)
+- llvmPackages_21.clangUseLLVM
+- llvmPackages_21.clangWithLibcAndBasicRtAndLibcxx
+- llvmPackages_21.compiler-rt (llvmPackages_21.compiler-rt-libc)
+- llvmPackages_21.compiler-rt.dev (llvmPackages_21.compiler-rt-libc.dev)
+- llvmPackages_21.compiler-rt-no-libc
+- llvmPackages_21.compiler-rt-no-libc.dev
+- llvmPackages_21.libc-full
+- llvmPackages_21.libc-full.dev
+- llvmPackages_21.libcxx
+- llvmPackages_21.libcxx.dev
+- llvmPackages_21.libcxxClang
+- llvmPackages_21.libcxxStdenv
+- llvm_21 (llvmPackages_21.llvm)
+- llvm_21.dev (llvmPackages_21.llvm.dev)
+- llvm_21.lib (llvmPackages_21.llvm.lib)
+- llvm_21.python (llvmPackages_21.llvm.python)
+- llvmPackages_21.libunwind
+- llvmPackages_21.libunwind.dev
+- llvmPackages_21.lldb-manpages
+- llvmPackages_21.lldbPlugins.llef
+- llvmPackages_21.llvm-manpages
+- llvmPackages_21.mlir
+- llvmPackages_21.mlir.dev
+- llvmPackages_21.openmp
+- llvmPackages_21.openmp.dev
+- llvmPackages_21.stdenv
+- llvmPackages_21.tblgen
+- tests.cc-wrapper.llvmTests.llvmPackages_21.clang
+- tests.cc-wrapper.llvmTests.llvmPackages_21.libcxx
+- tests.cc-wrapper.supported
+
+---
+
+Error logs: `aarch64-linux`
+
+llvmPackages_21.libc
+<pre>[1199/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/clear_cache.c.o
+[1200/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/enable_execute_stack.c.o
+[1201/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/eprintf.c.o
+[1202/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/udivmodti4.c.o
+[1203/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/gcc_personality_v0.c.o
+[1204/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/sme-abi-assert.c.o
+[1205/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/fp_mode.c.o
+[1206/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/emutls.c.o
+[1207/1802] Building C object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/cpu_model/aarch64.c.o
+[1208/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/sme-abi.S.o
+[1209/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/sme-libc-opt-memcpy-memmove.S.o
+[1210/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/aarch64/sme-libc-opt-memset-memchr.S.o
+[1211/1802] Building CXX object libc/test/src/math/performance_testing/CMakeFiles/libc_diff_test_utils.dir/Timer.cpp.o
+[1212/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_2.S.o
+[1213/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_1.S.o
+[1214/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_4.S.o
+[1215/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_3.S.o
+[1216/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas1_5.S.o
+[1217/1802] Building ASM object compiler-rt/lib/builtins/CMakeFiles/clang_rt.builtins-aarch64.dir/outline_atomic_helpers.dir/outline_atomic_cas2_1.S.o
+ninja: build stopped: subcommand failed.</pre>
