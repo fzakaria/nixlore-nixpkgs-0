@@ -1,48 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_076/100]_librsvg:_2.60.0_=E2=86=92_2.61.0?=
-Date: Sat, 04 Oct 2025 22:30:00 +0000
-Message-ID: <448659.patch.e0fb91c3904c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_tinysparql:_3.9.2_=E2=86=92_3.10.rc?=
+Date: Sat, 04 Oct 2025 22:30:01 +0000
+Message-ID: <448659.patch.188349173c22@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/e0fb91c3904cfac5170e224cbc5b2e138cdc5093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/188349173c22c407e5f8b1fd6cece662fc6a9d31
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.60.0...2.61.0
+https://gitlab.gnome.org/GNOME/tinysparql/-/compare/3.9.2...3.10.rc
 ---
- pkgs/by-name/li/librsvg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tinysparql/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/li/librsvg/package.nix b/pkgs/by-name/li/librsvg/package.nix
-index 3fd49e8885d4..dda3030443f7 100644
---- a/pkgs/by-name/li/librsvg/package.nix
-+++ b/pkgs/by-name/li/librsvg/package.nix
-@@ -49,7 +49,7 @@
+diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
+index 627fca114f06..ce0a71a23fe9 100644
+--- a/pkgs/by-name/ti/tinysparql/package.nix
++++ b/pkgs/by-name/ti/tinysparql/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchurl,
+-  fetchpatch2,
+   gettext,
+   meson,
+   mesonEmulatorHook,
+@@ -35,7 +34,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.60.0";
-+  version = "2.61.0";
+   pname = "tinysparql";
+-  version = "3.9.2";
++  version = "3.10.rc";
  
    outputs = [
      "out"
-@@ -61,13 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-C2/8zfbnCvyYdogvXSzp/88scTy6rxrZAXDap1Lh7sM=";
-+    hash = "sha256-29DbQKEXmjgvu4zJMIN2cblz1yK6EGo97iqtD9hY4sQ=";
+@@ -47,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url =
+       with finalAttrs;
+       "mirror://gnome/sources/tinysparql/${lib.versions.majorMinor version}/tinysparql-${version}.tar.xz";
+-    hash = "sha256-FM4DkCQTXhgQIrzOSxqtLgA3fdnH2BK5g5HM/HVtrY4=";
++    hash = "sha256-VCGT9Zs2A0G2KqFTw8JCy2cRSWJd8I3wC3oXum9dXVk=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
-     name = "librsvg-deps-${finalAttrs.version}";
--    hash = "sha256-DMkYsskjw6ARQsaHDRautT0oy8VqW/BJBfBVErxUe88=";
-+    hash = "sha256-ApQM+3I4uToAsKrqkLwFTg39igqibTRhQnmFjA98xVc=";
-     dontConfigure = true;
-   };
+   strictDeps = true;
+@@ -112,14 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
  
+   doCheck = true;
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "make-dbus-dep-optional.patch";
+-      url = "https://gitlab.gnome.org/GNOME/tinysparql/-/commit/31b5a793cd40cdce032e0f7d7c3ef7841c6e3691.patch?full_index=1";
+-      hash = "sha256-YoWJEa2bFIjZdPW9pJ3iHTxi0dvveYDjKaDokcIvnj8=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs \
+       utils/data-generators/cc/generate
