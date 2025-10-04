@@ -1,41 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_082/100]_pango:_1.56.3_=E2=86=92_1.57.0?=
-Date: Sat, 04 Oct 2025 22:30:06 +0000
-Message-ID: <448659.patch.b06e57830445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_glib:_2.84.3_=E2=86=92_2.86.0?=
+Date: Sat, 04 Oct 2025 22:30:07 +0000
+Message-ID: <448659.patch.32f8884c4e86@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/b06e578304458b3bcb5879a2bd0421cae5b502ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/32f8884c4e86125b9a1abac5ca9865608f61571f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pango/-/compare/1.56.3...1.57.0
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.84.3...2.86.0
 ---
- pkgs/by-name/pa/pango/package.nix | 4 ++--
+ pkgs/by-name/gl/glib/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
-index a24383b6d805..42227dd4fc38 100644
---- a/pkgs/by-name/pa/pango/package.nix
-+++ b/pkgs/by-name/pa/pango/package.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index 763bb75f6956..91ef5d200fc9 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -74,7 +74,7 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "pango";
--  version = "1.56.3";
-+  version = "1.57.0";
+   pname = "glib";
+-  version = "2.84.3";
++  version = "2.86.0";
  
    outputs = [
      "bin"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/pango/${lib.versions.majorMinor finalAttrs.version}/pango-${finalAttrs.version}.tar.xz";
--    hash = "sha256-JgYlK8Jc2NJOG39+ksOicrN6zWc0NHtztHpIKDS6JJE=";
-+    hash = "sha256-iQZAyEHa530649j+iVN4S5MPokGxdCPmEgx7/fi4kec=";
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qk+HwyJb9XyoXzIIiPdISQGheTTKNwI8O9hDWnLbhj4=";
++    hash = "sha256-tXOZctc3z7DW/R5/Fj3+ZQ4uA3QLs7jUCOTR+upYDW0=";
    };
  
-   depsBuildBuild = [
+   patches =
