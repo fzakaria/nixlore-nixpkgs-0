@@ -1,207 +1,228 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] skrooge: migrate to by-name
-Date: Sat, 04 Oct 2025 16:24:58 +0000
-Message-ID: <448571.patch.56c1eb11d813@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ktailctl: migrate to by-name
+Date: Sat, 04 Oct 2025 16:24:59 +0000
+Message-ID: <448571.patch.7132a3c6e5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <448571@nixpkgs.nixlore.dev>
 References: <448571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571/commits/56c1eb11d81369876581cc3945019bb4292ed432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571/commits/7132a3c6e5ddb0980ebfb8bbb86c083873de9c75
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/skrooge/default.nix | 89 --------------------
- pkgs/by-name/sk/skrooge/package.nix          | 71 ++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 71 insertions(+), 91 deletions(-)
- delete mode 100644 pkgs/applications/office/skrooge/default.nix
- create mode 100644 pkgs/by-name/sk/skrooge/package.nix
+ .../networking/ktailctl/default.nix           | 98 -------------------
+ pkgs/by-name/kt/ktailctl/package.nix          | 83 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 83 insertions(+), 100 deletions(-)
+ delete mode 100644 pkgs/applications/networking/ktailctl/default.nix
+ create mode 100644 pkgs/by-name/kt/ktailctl/package.nix
 
-diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
+diff --git a/pkgs/applications/networking/ktailctl/default.nix b/pkgs/applications/networking/ktailctl/default.nix
 deleted file mode 100644
-index 884f2ff7bc77..000000000000
---- a/pkgs/applications/office/skrooge/default.nix
+index aa3c56234b22..000000000000
+--- a/pkgs/applications/networking/ktailctl/default.nix
 +++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,98 +0,0 @@
 -{
--  stdenv,
--  lib,
--  fetchurl,
+-  buildGo124Module,
 -  cmake,
 -  extra-cmake-modules,
--  pkg-config,
--  qtbase,
--  wrapQtAppsHook,
--  qtwebengine,
--  grantlee,
--  kxmlgui,
--  kwallet,
--  kparts,
--  kdoctools,
--  kjobwidgets,
--  kiconthemes,
--  knewstuff,
--  sqlcipher,
--  qca,
--  plasma-activities,
--  karchive,
+-  fetchFromGitHub,
+-  git,
+-  go_1_24,
+-  kconfig,
+-  kcoreaddons,
+-  kdbusaddons,
 -  kguiaddons,
--  knotifyconfig,
--  krunner,
--  ktexttemplate,
+-  ki18n,
+-  kirigami,
+-  kirigami-addons,
+-  knotifications,
 -  kwindowsystem,
--  libofx,
--  shared-mime-info,
+-  lib,
+-  nlohmann_json,
+-  qqc2-desktop-style,
+-  qtbase,
+-  qtdeclarative,
+-  qtsvg,
+-  qtwayland,
+-  stdenv,
+-  wrapQtAppsHook,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "skrooge";
--  version = "25.4.0";
+-let
+-  version = "0.21.2";
 -
--  src = fetchurl {
--    url = "mirror://kde/stable/skrooge/skrooge-${version}.tar.xz";
--    hash = "sha256-HNui/SjCN9LWxUxHDae59n5qPIwYWHX1uFSlVnwBlL8=";
+-  src = fetchFromGitHub {
+-    owner = "f-koehler";
+-    repo = "KTailctl";
+-    rev = "v${version}";
+-    hash = "sha256-CP5ivqhYVCotsL6e9eV9L1OGr2W+vNHJOq8hMYj7g/o=";
 -  };
+-
+-  goDeps =
+-    (buildGo124Module {
+-      pname = "ktailctl-go-wrapper";
+-      inherit src version;
+-      modRoot = "src/wrapper";
+-      vendorHash = "sha256-uZydTufEpGKbX3T3Zm4WTU2ZZNhC6oHSb/sHPM4ekmQ=";
+-    }).goModules;
+-in
+-stdenv.mkDerivation {
+-  pname = "ktailctl";
+-  inherit version src;
+-
+-  postPatch = ''
+-    cp -r --reflink=auto ${goDeps} src/wrapper/vendor
+-  '';
+-
+-  # needed for go build to work
+-  preBuild = ''
+-    export HOME=$TMPDIR
+-  '';
+-
+-  cmakeFlags = [
+-    # actually just disables Go vendoring updates
+-    "-DKTAILCTL_FLATPAK_BUILD=ON"
+-  ];
 -
 -  nativeBuildInputs = [
 -    cmake
 -    extra-cmake-modules
--    kdoctools
--    pkg-config
--    shared-mime-info
+-    git
+-    go_1_24
 -    wrapQtAppsHook
 -  ];
 -
 -  buildInputs = [
--    qtbase
--    qtwebengine
--    grantlee
--    kxmlgui
--    kwallet
--    kparts
--    kjobwidgets
--    kiconthemes
--    knewstuff
--    sqlcipher
--    qca
--    plasma-activities
--    karchive
+-    kconfig
+-    kcoreaddons
+-    kdbusaddons
 -    kguiaddons
--    knotifyconfig
--    krunner
--    ktexttemplate
+-    ki18n
+-    kirigami
+-    kirigami-addons
+-    knotifications
 -    kwindowsystem
--    libofx
--  ];
--
--  cmakeFlags = [
--    "-DQT_MAJOR_VERSION=6"
--    # SKG_DESIGNER must be used to generate the needed library for QtDesigner.
--    # This is needed ONLY for developers. So NOT NEEDED for end user.
--    # Source: https://forum.kde.org/viewtopic.php?f=210&t=143375#p393675
--    "-DSKG_DESIGNER=OFF"
--    "-DSKG_WEBENGINE=ON"
--    "-DSKG_WEBKIT=OFF"
--    "-DBUILD_TESTS=ON"
+-    nlohmann_json
+-    qqc2-desktop-style
+-    qtbase
+-    qtdeclarative
+-    qtsvg
+-    qtwayland
 -  ];
 -
 -  meta = with lib; {
--    description = "Personal finances manager, powered by KDE";
--    license = with licenses; [ gpl3 ];
--    maintainers = with maintainers; [ joko ];
--    homepage = "https://skrooge.org/";
+-    description = "GUI to monitor and manage Tailscale on your Linux desktop";
+-    homepage = "https://github.com/f-koehler/KTailctl";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ k900 ];
+-    mainProgram = "ktailctl";
+-    platforms = platforms.unix;
 -  };
 -}
-diff --git a/pkgs/by-name/sk/skrooge/package.nix b/pkgs/by-name/sk/skrooge/package.nix
+diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
 new file mode 100644
-index 000000000000..6bd4487b1531
+index 000000000000..26207bd9d4de
 --- /dev/null
-+++ b/pkgs/by-name/sk/skrooge/package.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/by-name/kt/ktailctl/package.nix
+@@ -0,0 +1,83 @@
 +{
-+  stdenv,
-+  lib,
-+  fetchurl,
++  buildGo124Module,
 +  cmake,
-+  pkg-config,
-+  grantlee,
-+  sqlcipher,
-+  libofx,
-+  shared-mime-info,
++  fetchFromGitHub,
++  git,
++  go_1_24,
++  lib,
++  nlohmann_json,
++  stdenv,
 +  kdePackages,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "skrooge";
-+  version = "25.4.0";
++let
++  version = "0.21.2";
 +
-+  src = fetchurl {
-+    url = "mirror://kde/stable/skrooge/skrooge-${version}.tar.xz";
-+    hash = "sha256-HNui/SjCN9LWxUxHDae59n5qPIwYWHX1uFSlVnwBlL8=";
++  src = fetchFromGitHub {
++    owner = "f-koehler";
++    repo = "KTailctl";
++    rev = "v${version}";
++    hash = "sha256-CP5ivqhYVCotsL6e9eV9L1OGr2W+vNHJOq8hMYj7g/o=";
 +  };
++
++  goDeps =
++    (buildGo124Module {
++      pname = "ktailctl-go-wrapper";
++      inherit src version;
++      modRoot = "src/wrapper";
++      vendorHash = "sha256-uZydTufEpGKbX3T3Zm4WTU2ZZNhC6oHSb/sHPM4ekmQ=";
++    }).goModules;
++in
++stdenv.mkDerivation {
++  pname = "ktailctl";
++  inherit version src;
++
++  postPatch = ''
++    cp -r --reflink=auto ${goDeps} src/wrapper/vendor
++  '';
++
++  # needed for go build to work
++  preBuild = ''
++    export HOME=$TMPDIR
++  '';
++
++  cmakeFlags = [
++    # actually just disables Go vendoring updates
++    "-DKTAILCTL_FLATPAK_BUILD=ON"
++  ];
 +
 +  nativeBuildInputs = with kdePackages; [
 +    cmake
 +    extra-cmake-modules
-+    kdoctools
-+    pkg-config
-+    shared-mime-info
++    git
++    go_1_24
 +    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = with kdePackages; [
-+    qtbase
-+    qtwebengine
-+    grantlee
-+    kxmlgui
-+    kwallet
-+    kparts
-+    kjobwidgets
-+    kiconthemes
-+    knewstuff
-+    sqlcipher
-+    qca
-+    plasma-activities
-+    karchive
++    kconfig
++    kcoreaddons
++    kdbusaddons
 +    kguiaddons
-+    knotifyconfig
-+    krunner
-+    ktexttemplate
++    ki18n
++    kirigami
++    kirigami-addons
++    knotifications
 +    kwindowsystem
-+    libofx
-+  ];
-+
-+  cmakeFlags = [
-+    "-DQT_MAJOR_VERSION=6"
-+    # SKG_DESIGNER must be used to generate the needed library for QtDesigner.
-+    # This is needed ONLY for developers. So NOT NEEDED for end user.
-+    # Source: https://forum.kde.org/viewtopic.php?f=210&t=143375#p393675
-+    "-DSKG_DESIGNER=OFF"
-+    "-DSKG_WEBENGINE=ON"
-+    "-DSKG_WEBKIT=OFF"
-+    "-DBUILD_TESTS=ON"
++    nlohmann_json
++    qqc2-desktop-style
++    qtbase
++    qtdeclarative
++    qtsvg
++    qtwayland
 +  ];
 +
 +  meta = with lib; {
-+    description = "Personal finances manager, powered by KDE";
-+    license = with licenses; [ gpl3 ];
-+    maintainers = with maintainers; [ joko ];
-+    homepage = "https://skrooge.org/";
++    description = "GUI to monitor and manage Tailscale on your Linux desktop";
++    homepage = "https://github.com/f-koehler/KTailctl";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ k900 ];
++    mainProgram = "ktailctl";
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 25ba47ff97ac..97e2ef853014 100644
+index 97e2ef853014..2dc5f94801ce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12694,8 +12694,6 @@ with pkgs;
+@@ -3380,8 +3380,6 @@ with pkgs;
  
-   super-slicer-latest = super-slicer.latest;
+   node2nix = nodePackages.node2nix;
  
--  skrooge = kdePackages.callPackage ../applications/office/skrooge { };
+-  ktailctl = kdePackages.callPackage ../applications/networking/ktailctl { };
 -
-   soci = callPackage ../development/libraries/soci { };
+   ldapdomaindump = with python3Packages; toPythonApplication ldapdomaindump;
  
-   socialscan = with python3.pkgs; toPythonApplication socialscan;
+   leanblueprint = with python3Packages; toPythonApplication leanblueprint;
