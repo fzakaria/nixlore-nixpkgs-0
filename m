@@ -1,63 +1,37 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] phpExtensions.zstd: 0.14.0+pie -> 0.15.2
+Subject: =?utf-8?q?[PATCH_050/100]_gnome-remote-desktop:_48.1_=E2=86=92_49.rc?=
 Date: Sat, 04 Oct 2025 22:29:34 +0000
-Message-ID: <448657.c3368578046@nixpkgs.nixlore.dev>
-In-Reply-To: <448657@nixpkgs.nixlore.dev>
-References: <448657@nixpkgs.nixlore.dev>
+Message-ID: <448659.patch.2e6c75453052@nixpkgs.nixlore.dev>
+In-Reply-To: <448659@nixpkgs.nixlore.dev>
+References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448657#issuecomment-3368578046
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/2e6c7545305289d09c6e7eeecb35998ff9e9b05b
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 448657`
-Commit: [`925ee791d4bee7b1b14fe60a58c0e68376fac578`](https://github.com/NixOS/nixpkgs/commit/925ee791d4bee7b1b14fe60a58c0e68376fac578) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/925ee791d4bee7b1b14fe60a58c0e68376fac578..pull/448657/head))
-Merge: [`4836eb2a07cadb54cbd497e3276981867ed6469f`](https://github.com/NixOS/nixpkgs/commit/4836eb2a07cadb54cbd497e3276981867ed6469f)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18250290205
-
+https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/48.1...49.rc
 ---
-### `x86_64-linux`
+ pkgs/by-name/gn/gnome-remote-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- php81Extensions.zstd
-- php82Extensions.zstd
-- php83Extensions.zstd
-- php84Extensions.zstd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- php81Extensions.zstd
-- php82Extensions.zstd
-- php83Extensions.zstd
-- php84Extensions.zstd
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- php81Extensions.zstd
-- php82Extensions.zstd
-- php83Extensions.zstd
-- php84Extensions.zstd
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- php81Extensions.zstd
-- php82Extensions.zstd
-- php83Extensions.zstd
-- php84Extensions.zstd
+diff --git a/pkgs/by-name/gn/gnome-remote-desktop/package.nix b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
+index 7c2c8b80db4f..8e3482e4158b 100644
+--- a/pkgs/by-name/gn/gnome-remote-desktop/package.nix
++++ b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-remote-desktop";
+-  version = "48.1";
++  version = "49.rc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-remote-desktop/${lib.versions.major version}/gnome-remote-desktop-${version}.tar.xz";
+-    hash = "sha256-vPN3D8oPrtovrjsaP/by6QoCd492pC6P0QPK4YYo9PI=";
++    hash = "sha256-4CXGbr1Ju5VJFDbzexcg48bLMfl8VFaWaoWxPo4GxyY=";
+   };
+ 
+   nativeBuildInputs = [
