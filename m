@@ -1,86 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.pytest-pycodestyle: init at 2.5.0
-Date: Sat, 04 Oct 2025 23:55:56 +0000
-Message-ID: <448686.patch.fcb4e4480c54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.pytest-docker: init at 3.2.3
+Date: Sat, 04 Oct 2025 23:55:57 +0000
+Message-ID: <448686.patch.c2a560bee32d@nixpkgs.nixlore.dev>
 In-Reply-To: <448686@nixpkgs.nixlore.dev>
 References: <448686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/fcb4e4480c548aaf5f3d775feea50840e549b4ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/c2a560bee32dea42708684e2602a9971c594dd81
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pytest plugin to run pycodestyle
+Docker-based integration tests
 
-https://github.com/henry0312/pytest-pycodestyle
+https://github.com/avast/pytest-docker
 ---
- .../pytest-pycodestyle/default.nix            | 44 +++++++++++++++++++
+ .../python-modules/pytest-docker/default.nix  | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-pycodestyle/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-docker/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-pycodestyle/default.nix b/pkgs/development/python-modules/pytest-pycodestyle/default.nix
+diff --git a/pkgs/development/python-modules/pytest-docker/default.nix b/pkgs/development/python-modules/pytest-docker/default.nix
 new file mode 100644
-index 000000000000..f51e8d124a39
+index 000000000000..e16888e1b635
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-pycodestyle/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pytest-docker/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
++  attrs,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pycodestyle,
-+  pytest-isort,
++  py,
++  pytest-mypy,
++  pytest-pycodestyle,
++  pytest-pylint,
 +  pytest,
 +  pytestCheckHook,
++  requests,
 +  setuptools,
++  types-requests,
++  types-setuptools,
++  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-pycodestyle";
-+  version = "2.5.0";
++  pname = "pytest-docker";
++  version = "3.2.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "henry0312";
-+    repo = "pytest-pycodestyle";
++    owner = "avast";
++    repo = "pytest-docker";
 +    tag = "v${version}";
-+    hash = "sha256-X/vacxI0RFHIqlZ2omzvvFDePS/SZYSFQHEmfcbvf/4=";
++    hash = "sha256-LV4v4vyfXwFHOYJdS3kPyPbFWpwXfx1rKZQfFQ0pdQ4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  buildInputs = [ pytest ];
 +
-+  dependencies = [ pycodestyle ];
++  dependencies = [ attrs ];
 +
 +  nativeCheckInputs = [
-+    pytest-isort
++    py
++    pytest-mypy
++    pytest-pycodestyle
++    pytest-pylint
 +    pytestCheckHook
++    requests
++    types-requests
++    types-setuptools
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_pycodestyle" ];
++  pythonImportsCheck = [ "pytest_docker" ];
++
++  disabledTests = [
++    # Tests wants to run docker
++    "test_containers_and_volumes_get_cleaned_up"
++    "test_main_fixtures_work"
++  ];
 +
 +  meta = {
-+    description = "Pytest plugin to run pycodestyle";
-+    homepage = "https://github.com/henry0312/pytest-pycodestyle";
-+    changelog = "https://github.com/henry0312/pytest-pycodestyle/releases/tag/${src.tag}";
++    description = "Docker-based integration tests";
++    homepage = "https://github.com/avast/pytest-docker";
++    changelog = "https://github.com/avast/pytest-docker/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57a9b0966e50..1782cf5592fa 100644
+index 1782cf5592fa..560ecc8aa937 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14565,6 +14565,8 @@ self: super: with self; {
+@@ -14451,6 +14451,8 @@ self: super: with self; {
  
-   pytest-pudb = callPackage ../development/python-modules/pytest-pudb { };
+   pytest-django = callPackage ../development/python-modules/pytest-django { };
  
-+  pytest-pycodestyle = callPackage ../development/python-modules/pytest-pycodestyle { };
++  pytest-docker = callPackage ../development/python-modules/pytest-docker { };
 +
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+   pytest-docker-tools = callPackage ../development/python-modules/pytest-docker-tools { };
  
-   pytest-pytestrail = callPackage ../development/python-modules/pytest-pytestrail { };
+   pytest-doctestplus = callPackage ../development/python-modules/pytest-doctestplus { };
