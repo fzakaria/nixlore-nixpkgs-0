@@ -1,56 +1,56 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scap-security-guide: 0.1.76 -> 0.1.78
-Date: Sat, 04 Oct 2025 22:33:12 +0000
-Message-ID: <448661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scap-security-guide: 0.1.76 -> 0.1.78
+Date: Sat, 04 Oct 2025 22:33:13 +0000
+Message-ID: <448661.patch.b2f39c776e16@nixpkgs.nixlore.dev>
+In-Reply-To: <448661@nixpkgs.nixlore.dev>
+References: <448661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448661/commits/b2f39c776e16a25d02a6b377da698d1ee30b3926
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ComplianceAsCode/content/releases/tag/v0.1.78
-https://github.com/ComplianceAsCode/content/compare/v0.1.76...v0.1.78
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sc/scap-security-guide/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448661
-base-commit: 3adb965163682bb0370519ca657a2c5b21797b47
+diff --git a/pkgs/by-name/sc/scap-security-guide/package.nix b/pkgs/by-name/sc/scap-security-guide/package.nix
+index 3c7c1a1c8a33..28da1073caa4 100644
+--- a/pkgs/by-name/sc/scap-security-guide/package.nix
++++ b/pkgs/by-name/sc/scap-security-guide/package.nix
+@@ -15,15 +15,15 @@
+   yamllint,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "scap-security-guide";
+-  version = "0.1.76";
++  version = "0.1.78";
+ 
+   src = fetchFromGitHub {
+     owner = "ComplianceAsCode";
+     repo = "content";
+-    tag = "v${version}";
+-    hash = "sha256-M1o9UG2pKtkFByp37UP++am8lJFfnoDBkRh1fos+ED0=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4A/nM2aJcmWMxvK8/3isyDn/wPS9V+1CHO6Pfy+0FTc=";
+   };
+ 
+   postPatch = ''
+@@ -54,7 +54,6 @@ stdenv.mkDerivation rec {
+       myst-parser
+       mypy
+       openpyxl
+-      pcre2-py
+       pygithub
+       pyyaml
+       pandas
+@@ -82,4 +81,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ tochiaha ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
