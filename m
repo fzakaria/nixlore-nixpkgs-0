@@ -1,90 +1,61 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.keyrings-passwordstore: drop
-Date: Sat, 04 Oct 2025 14:59:23 +0000
-Message-ID: <448555.patch.1d168b947f1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] php84: 8.4.12 -> 8.4.13
+Date: Sat, 04 Oct 2025 14:59:24 +0000
+Message-ID: <448555.patch.9fefb7cdc446@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/1d168b947f1afbbb7cd09c6a953a12c71cf37819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/9fefb7cdc44667d1eaa639b271c59b3edeeea2bd
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been marked broken for at least a full release cycle.
-
-Dropping per RFC 180.
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.4.13
 ---
- .../keyrings-passwordstore/default.nix        | 35 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/keyrings-passwordstore/default.nix
+ pkgs/development/interpreters/php/8.4.nix | 4 ++--
+ pkgs/top-level/php-packages.nix           | 9 +++++++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keyrings-passwordstore/default.nix b/pkgs/development/python-modules/keyrings-passwordstore/default.nix
-deleted file mode 100644
-index 9acd515ce4fe..000000000000
---- a/pkgs/development/python-modules/keyrings-passwordstore/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  pythonOlder,
--
--  keyring,
--  setuptools-scm,
--}:
--
--buildPythonPackage rec {
--  pname = "keyrings.passwordstore";
--  version = "0.1.0";
--  format = "setuptools";
--  disabled = pythonOlder "3.6";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-pylZw45FUtLHzUV4cDyl/nT8tCZwNj4Jf41MMlyskoU=";
--  };
--
--  nativeBuildInputs = [ setuptools-scm ];
--
--  nativeCheckInputs = [ keyring ];
--
--  pythonImportsCheck = [ "keyrings.passwordstore.backend" ];
--
--  meta = {
--    license = lib.licenses.mit;
--    description = "Keyring backend for password-store";
--    homepage = "https://github.com/stv0g/keyrings.passwordstore";
--    maintainers = [ lib.maintainers.shlevy ];
--    broken = true; # https://github.com/stv0g/keyrings.passwordstore/issues/2
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f17434b17512..9ae1bed2b017 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -394,6 +394,7 @@ mapAliases ({
-   keras-applications = throw "keras-applications has been removed because it's abandoned since 2022"; # added 2025-01-12
-   keras-preprocessing = throw "keras-preprocessing has been removed because it's abandoned since 2024"; # added 2025-01-12
-   keyring_24 = throw "keyring_24 has been removed, use keyring instead"; # added 2025-01-01
-+  keyrings-passwordstore = throw "keyrings-passwordstore has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
-   kivy-garden-modernmenu = throw "kivy-garden-modernmenu has been removed as it's abandoned since 2019"; # added 2505-05-25
-   ldap = python-ldap; # added 2022-09-16
-   lammps-cython = throw "lammps-cython no longer builds and is unmaintained"; # added 2021-07-04
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dd003ebee66..d60f0d13815d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7823,8 +7823,6 @@ self: super: with self; {
-     callPackage ../development/python-modules/keyrings-google-artifactregistry-auth
-       { };
- 
--  keyrings-passwordstore = callPackage ../development/python-modules/keyrings-passwordstore { };
--
-   keystone-engine = callPackage ../development/python-modules/keystone-engine { };
- 
-   keystoneauth1 = callPackage ../development/python-modules/keystoneauth1 { };
+diff --git a/pkgs/development/interpreters/php/8.4.nix b/pkgs/development/interpreters/php/8.4.nix
+index 3f45bf634d80..87784a47966a 100644
+--- a/pkgs/development/interpreters/php/8.4.nix
++++ b/pkgs/development/interpreters/php/8.4.nix
+@@ -4,8 +4,8 @@ let
+   base = callPackage ./generic.nix (
+     _args
+     // {
+-      version = "8.4.12";
+-      hash = "sha256-Lr1TgusJDWAwh9pkntId5ksHlha8mgKrvFMribF+NGg=";
++      version = "8.4.13";
++      hash = "sha256-hRgd3Kez4D8UhSGwQ71iQRlQ1GjGZ9tkAEefGxCBIZQ=";
+     }
+   );
+ in
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index f9180f44b37a..577a6e97308e 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -1,5 +1,6 @@
+ {
+   stdenv,
++  fetchpatch,
+   config,
+   callPackages,
+   lib,
+@@ -445,6 +446,14 @@ lib.makeScope pkgs.newScope (
+               configureFlags = [
+                 "--enable-dom"
+               ];
++              patches = lib.optionals (lib.versionAtLeast php.version "8.4") [
++                # Fix build of ext-dom.
++                # https://github.com/php/php-src/pull/20023 (will be part of 8.4.14)
++                (fetchpatch {
++                  url = "https://github.com/php/php-src/commit/4fe040290da2822c70d3b60d30a2c1256264735d.patch";
++                  hash = "sha256-hCs59X5gCApXMjU9dKEtgdTJBHYq3BcKr9tlQjRCTIA=";
++                })
++              ];
+             }
+             {
+               name = "enchant";
