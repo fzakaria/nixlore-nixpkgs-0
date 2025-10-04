@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] Firefox: 143.0.3 -> 143.0.4
-Date: Sat, 04 Oct 2025 22:18:18 +0000
-Message-ID: <448515.merged.1759616298@nixpkgs.nixlore.dev>
-In-Reply-To: <448515@nixpkgs.nixlore.dev>
-References: <448515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: apply patch for CVE-2025-11230
+Date: Sat, 04 Oct 2025 22:43:31 +0000
+Message-ID: <448541.r3302101375@nixpkgs.nixlore.dev>
+In-Reply-To: <448541@nixpkgs.nixlore.dev>
+References: <448541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448515
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448541#pullrequestreview-3302101375
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c35efb40c468b6f2fbb19b60603d0b04eeaeea70.
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>
