@@ -1,51 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.42.0 -> 0.43.0
-Date: Sat, 04 Oct 2025 23:38:26 +0000
-Message-ID: <448619.c3368605469@nixpkgs.nixlore.dev>
-In-Reply-To: <448619@nixpkgs.nixlore.dev>
-References: <448619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] squid: 7.0.1 -> 7.1
+Date: Sat, 04 Oct 2025 23:39:48 +0000
+Message-ID: <448675.c3368605972@nixpkgs.nixlore.dev>
+In-Reply-To: <448675@nixpkgs.nixlore.dev>
+References: <448675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448619#issuecomment-3368605469
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448675#issuecomment-3368605972
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Maybe I'm overlooking something but is including [9def155](https://github.com/NixOS/nixpkgs/commit/9def1558936ad1d84408cb74bcc45f034fdc25dc) required?
+> 
+> The version bump removed the explicit `installPhase` so this seems unnecessary.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Removing that commit wouldn't result in a change to the package file, for the reason you say. However, it would result in (1) a merge conflict for me to resolve manually, and (2) a cherry-pick warning from the CI.
 
-Command: `nixpkgs-review pr 448619`
-Commit: [`02843ee432e578a56bb16b97bfd44a3544b164cd`](https://github.com/NixOS/nixpkgs/commit/02843ee432e578a56bb16b97bfd44a3544b164cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02843ee432e578a56bb16b97bfd44a3544b164cd..pull/448619/head))
-Merge: [`6873afb4e8a567969c0dfc73b3496e2c901b77bf`](https://github.com/NixOS/nixpkgs/commit/6873afb4e8a567969c0dfc73b3496e2c901b77bf)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250720594
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- comrak
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- comrak
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- comrak
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- comrak
+These are not insurmountable hurdles, of course, but I'd still rather keep it.
