@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antimatter-dimensions: 0-unstable-2025-07-15 -> 0-unstable-2025-09-17
-Date: Sat, 04 Oct 2025 20:54:59 +0000
-Message-ID: <448626.patch.3f72881abfd1@nixpkgs.nixlore.dev>
-In-Reply-To: <448626@nixpkgs.nixlore.dev>
-References: <448626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valkey: 8.1.3 -> 8.1.4
+Date: Sat, 04 Oct 2025 20:55:08 +0000
+Message-ID: <448627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448626/commits/3f72881abfd1209772bf379798942f39c895b59b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448627
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antimatter-dimensions/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/valkey-io/valkey/releases/tag/8.1.4
 
-diff --git a/pkgs/by-name/an/antimatter-dimensions/package.nix b/pkgs/by-name/an/antimatter-dimensions/package.nix
-index 1b32d06b5b7a..7052b32ae64e 100644
---- a/pkgs/by-name/an/antimatter-dimensions/package.nix
-+++ b/pkgs/by-name/an/antimatter-dimensions/package.nix
-@@ -19,12 +19,12 @@ let
- in
- buildNpmPackage rec {
-   pname = "antimatter-dimensions";
--  version = "0-unstable-2025-07-15";
-+  version = "0-unstable-2025-09-17";
-   src = fetchFromGitHub {
-     owner = "IvarK";
-     repo = "AntimatterDimensionsSourceCode";
--    rev = "01d29026a9d4a85193b563ab0a44b2b3cf02ad6e";
--    hash = "sha256-w66JgLo4SX0b63LjRd1XKDs7O/TpFFJYSbE+dOW1Unw=";
-+    rev = "8b5a34c1211df7cb35969dc8e5d402b0b28b7589";
-+    hash = "sha256-ptyLpGtHHhsPBS//LpuO327uXPqQWTs1DLGjcsrvZtw=";
-   };
-   nativeBuildInputs = [
-     copyDesktopItems
+Fixes: CVE-2025-49844, CVE-2025-46817, CVE-2025-46818, CVE-2025-46819
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448627
+base-commit: 79969e66e77ef71848c31704f86bf509ef04f9ce
