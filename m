@@ -1,28 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Sun, 28 Sep 2025 15:00:25 +0000
-Message-ID: <427528.rc2386046979@nixpkgs.nixlore.dev>
-In-Reply-To: <427528.rc2361153942@nixpkgs.nixlore.dev>
-References: <427528@nixpkgs.nixlore.dev> <427528.rc2361153942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
+Date: Sat, 04 Oct 2025 20:45:54 +0000
+Message-ID: <427542.c3368529702@nixpkgs.nixlore.dev>
+In-Reply-To: <427542@nixpkgs.nixlore.dev>
+References: <427542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#discussion_r2386046979
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#issuecomment-3368529702
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -122,32 +105,100 @@ let
-> [...]
-> +          "/etc/wpa_supplicant" # to write wpa_supplicant.conf{,.tmp}
-> +          "/run/wpa_supplicant" # to make control sockets
-> +          # to set up interfaces
-> +          "/proc/sys/net"
-> +          "/dev/rfkill"
-> +        ]
-> +        ++ lib.optional cfg.dbusControlled "/run/dbus"
-> +        ++ lib.optional cfg.allowAuxiliaryImperativeNetworks "/etc/wpa_supplicant";
+Pretty cool!
 
-I don't remember why I added this, probably it was from before I moved the files under `/etc/wpa_supplicant/`.
-Anyway, it doesn't seem to be needed anymore.
+https://github.com/user-attachments/assets/6f6ee140-37f7-40e7-b1f3-4a1bbaf98db5
+
+The homepage should just link to the sourceforge page, not any particular branch.
+```diff
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Maze-based puzzle video game, a clone of the original Boulder Dash";
+-    homepage = "https://bitbucket.org/czirkoszoltan/gdash/src/master/";
++    homepage = "https://bitbucket.org/czirkoszoltan/gdash";
+     changelog = "https://bitbucket.org/czirkoszoltan/gdash/src/master/ChangeLog";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.kupac ];
+
+```
