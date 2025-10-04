@@ -1,29 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elijah-potter.harper: init at 0.61.0
-Date: Fri, 03 Oct 2025 11:25:41 +0000
-Message-ID: <439925.rc2401580356@nixpkgs.nixlore.dev>
-In-Reply-To: <439925.patch.116ed8c489a2@nixpkgs.nixlore.dev>
-References: <439925@nixpkgs.nixlore.dev> <439925.patch.116ed8c489a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
+Date: Sat, 04 Oct 2025 01:21:52 +0000
+Message-ID: <440033.rc2403645039@nixpkgs.nixlore.dev>
+In-Reply-To: <440033.r3301416803@nixpkgs.nixlore.dev>
+References: <440033@nixpkgs.nixlore.dev> <440033.r3301416803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439925#discussion_r2401580356
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2403645039
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    moreutils
-> +  ];
+> +}:
+> +buildGo125Module rec {
+> +  pname = "qbittorrent-exporter";
+> +  version = "1.11.0";
 > +
-> +  postInstall = ''
-> +    cd "$out/$installPrefix"
-> +    jq '.contributes.configuration.properties."harper.path".default = "${harper}/bin/harper-ls"' package.json | sponge package.json
-> +  '';
-> +  passthru.updateScript = vscode-extension-update-script { };
+> +  src = fetchFromGitHub {
+> +    owner = "martabal";
+> +    repo = pname;
 
 ```suggestion
+    repo = "qbittorrent-exporter";
 ```
-this is default
+Not a big issue, but that's discouraged: https://github.com/NixOS/nixpkgs/issues/277994
