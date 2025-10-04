@@ -1,70 +1,55 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simdjson: modernize
-Date: Sat, 04 Oct 2025 10:40:26 +0000
-Message-ID: <448509.patch.4918a2610ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <448509@nixpkgs.nixlore.dev>
-References: <448509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hullcaster: 0.1.2 -> 0.2.0
+Date: Sat, 04 Oct 2025 10:41:59 +0000
+Message-ID: <448510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448509/commits/4918a2610ec2cacb5e290a58a3961955ab74d9ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448510
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdjson/package.nix | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+Updates [`hullcaster`](https://github.com/gilcu3/hullcaster) to [`0.2.0`](https://github.com/gilcu3/hullcaster/releases/tag/v0.2.0).
 
-diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
-index d28da3287089..d4ee91794e25 100644
---- a/pkgs/by-name/si/simdjson/package.nix
-+++ b/pkgs/by-name/si/simdjson/package.nix
-@@ -5,36 +5,34 @@
-   cmake,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "simdjson";
-   version = "4.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
--    rev = "v${version}";
--    sha256 = "sha256-8pmFtMpML7tTXbH1E3aIpSTQkNF8TFcIPOm2nwnKxkA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8pmFtMpML7tTXbH1E3aIpSTQkNF8TFcIPOm2nwnKxkA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
--    "-DSIMDJSON_DEVELOPER_MODE=OFF"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isStatic [
--    "-DBUILD_SHARED_LIBS=OFF"
-+    (lib.cmakeBool "SIMDJSON_DEVELOPER_MODE" false)
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-   ]
-   ++ lib.optionals (with stdenv.hostPlatform; isPower && isBigEndian) [
-     # Assume required CPU features are available, since otherwise we
-     # just get a failed build.
--    "-DCMAKE_CXX_FLAGS=-mpower8-vector"
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-mpower8-vector")
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://simdjson.org/";
-     description = "Parsing gigabytes of JSON per second";
--    license = licenses.asl20;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ chessai ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ chessai ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448510
+base-commit: 76db9242dc3950927ac93cd52b0bc6fc976579fa
