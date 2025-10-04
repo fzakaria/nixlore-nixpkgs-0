@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isd: 0.5.1 -> 0.6.0
-Date: Sat, 04 Oct 2025 18:33:29 +0000
-Message-ID: <448585.merged.1759602809@nixpkgs.nixlore.dev>
-In-Reply-To: <448585@nixpkgs.nixlore.dev>
-References: <448585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] treewide: remove optional builtins prefixes from prelude functions
+Date: Sat, 04 Oct 2025 18:33:52 +0000
+Message-ID: <448591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448585
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef1985efb528cde8fe45fc605f75e25464a54ac8.
+Bot-based backport to `release-25.05`, triggered by a label in #444432.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448591
+base-commit: e4e1aa9b219ffb5c3a515453dab8530655a81f59
