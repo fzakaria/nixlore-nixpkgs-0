@@ -1,55 +1,35 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2025.08_=E2=86=92_2025.10?=
-Date: Sat, 04 Oct 2025 20:00:25 +0000
-Message-ID: <448205.c3368507135@nixpkgs.nixlore.dev>
-In-Reply-To: <448205@nixpkgs.nixlore.dev>
-References: <448205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
+Date: Sat, 04 Oct 2025 20:03:49 +0000
+Message-ID: <448315.rc2404151804@nixpkgs.nixlore.dev>
+In-Reply-To: <448315.rc2404077221@nixpkgs.nixlore.dev>
+References: <448315@nixpkgs.nixlore.dev> <448315.rc2404077221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448205#issuecomment-3368507135
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404151804
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
+> @@ -50,19 +56,33 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+>    postInstall = ''
+>      # Weird default of upstream
+>      mv $out/linux-bin $out/bin
+> +    mv $out/bin/fmreceiver{-3.15,}
+> +
+> +    wrapProgram $out/bin/fmreceiver \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeDependencies}
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> without it nothing works.
 
-Command: `nixpkgs-review pr 448205`
-Commit: [`54cb81b31c813bc9bcafdd0f2c329ac6f74dfeb2`](https://github.com/NixOS/nixpkgs/commit/54cb81b31c813bc9bcafdd0f2c329ac6f74dfeb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54cb81b31c813bc9bcafdd0f2c329ac6f74dfeb2..pull/448205/head))
-Merge: [`e54107201d936e47ed0477055fe4d91b9fefeffa`](https://github.com/NixOS/nixpkgs/commit/e54107201d936e47ed0477055fe4d91b9fefeffa)
+@sikmir what exactly doesn't work? I built and ran this binary with and without this wrapping and it didn't fail. I got many times this message:
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18246309385
+```
+ALSA lib pcm_dmix.c:1000:(snd_pcm_dmix_open) unable to open slave
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- easycrypt
-- easycrypt-runtest
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- easycrypt
-- easycrypt-runtest
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- easycrypt
-- easycrypt-runtest
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- easycrypt
-- easycrypt-runtest
+And many more... But no substantial failure.
