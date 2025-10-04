@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kent: 486 -> 488
-Date: Sat, 04 Oct 2025 18:45:08 +0000
-Message-ID: <448595.patch.57be8089acfe@nixpkgs.nixlore.dev>
-In-Reply-To: <448595@nixpkgs.nixlore.dev>
-References: <448595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchmail: 6.5.1 -> 6.5.6, fetchmail_7: unstable-2022-05-26 -> 7.0.0-alpha11
+Date: Sat, 04 Oct 2025 18:47:48 +0000
+Message-ID: <448562.c3368473435@nixpkgs.nixlore.dev>
+In-Reply-To: <448562@nixpkgs.nixlore.dev>
+References: <448562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448595/commits/57be8089acfeaaec8ea2d164e9830bc78d0b38ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448562#issuecomment-3368473435
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/kent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/kent/package.nix b/pkgs/by-name/ke/kent/package.nix
-index 8c0c9d8bf0f8..ed04394e21a1 100644
---- a/pkgs/by-name/ke/kent/package.nix
-+++ b/pkgs/by-name/ke/kent/package.nix
-@@ -19,13 +19,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kent";
--  version = "486";
-+  version = "488";
- 
-   src = fetchFromGitHub {
-     owner = "ucscGenomeBrowser";
-     repo = "kent";
-     tag = "v${finalAttrs.version}_base";
--    hash = "sha256-NffQ04+5rMtG/VI7YFK4Ff39DDhdh9Wlc0i1iVbg8Js=";
-+    hash = "sha256-7iapTrQBq0VvbSe+lEdf9lISRJ/uPGdnfjJiSA0NLN8=";
-   };
- 
-   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448562`
+Commit: [`3886232a1c7e3da5415d60360dd9eff7d0641cb0`](https://github.com/NixOS/nixpkgs/commit/3886232a1c7e3da5415d60360dd9eff7d0641cb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3886232a1c7e3da5415d60360dd9eff7d0641cb0..pull/448562/head))
+Merge: [`17a9e8a46e30ae0cfc64e63227f555aec76212ad`](https://github.com/NixOS/nixpkgs/commit/17a9e8a46e30ae0cfc64e63227f555aec76212ad)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18246307886
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fetchmail
+- fetchmail_7
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fetchmail
+- fetchmail_7
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- fetchmail
+- fetchmail_7
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- fetchmail
+- fetchmail_7
