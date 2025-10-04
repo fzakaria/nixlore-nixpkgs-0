@@ -1,46 +1,43 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] {rocksdb, matrix-conduit}: switch to tag
-Date: Sat, 04 Oct 2025 15:08:05 +0000
-Message-ID: <448558.patch.eea34d930ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] matrix-conduit: 0.10.3 -> 0.10.4
+Date: Sat, 04 Oct 2025 15:08:06 +0000
+Message-ID: <448558.patch.b67a9718ad55@nixpkgs.nixlore.dev>
 In-Reply-To: <448558@nixpkgs.nixlore.dev>
 References: <448558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448558/commits/eea34d930ac5c0009632f6f8b5b33925e34eb360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448558/commits/b67a9718ad55f253bb3c63708e8a89f26c6f793b
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f94efea4785580e17f2d8eded9f6f2b6007472c1)
+(cherry picked from commit 58d3bc9e062dd824bdb5ff618e560eef7e927414)
 ---
- pkgs/by-name/ma/matrix-conduit/package.nix | 2 +-
- pkgs/by-name/ro/rocksdb/package.nix        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/matrix-conduit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
-index 70b43ed0477b..a90daa9d5ba4 100644
+index a90daa9d5ba4..88e2666c12b1 100644
 --- a/pkgs/by-name/ma/matrix-conduit/package.nix
 +++ b/pkgs/by-name/ma/matrix-conduit/package.nix
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-conduit";
+-  version = "0.10.3";
++  version = "0.10.4";
+ 
    src = fetchFromGitLab {
      owner = "famedly";
      repo = "conduit";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-cLPfgRchYLJXA13Xr1Yg3v+O/7SvxWYIAxaKvnsm7HM=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cLPfgRchYLJXA13Xr1Yg3v+O/7SvxWYIAxaKvnsm7HM=";
++    hash = "sha256-1EY1YTkNnjRIMOvsjowx57PquYMrkv2+8kolD1z19ls=";
    };
  
-diff --git a/pkgs/by-name/ro/rocksdb/package.nix b/pkgs/by-name/ro/rocksdb/package.nix
-index 8b906202b34e..a700587105d6 100644
---- a/pkgs/by-name/ro/rocksdb/package.nix
-+++ b/pkgs/by-name/ro/rocksdb/package.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "rocksdb";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-v8kZShgz0O3nHZwWjTvhcM56qAs/le1XgMVYyvVd4tg=";
-   };
+-  cargoHash = "sha256-i/x6V/0WgMUuZoG8znREmAnLqw/9lYPk4F5i2SA5mmo=";
++  cargoHash = "sha256-IoqCv7ee+vvo0DLpZS4pLn5gBnOC9FyWMxjgWASCdOk=";
  
+   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
+   preBuild = ''
