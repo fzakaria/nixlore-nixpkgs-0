@@ -1,23 +1,20 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: migrate rev to tag
-Date: Sat, 04 Oct 2025 01:59:23 +0000
-Message-ID: <448391.c3367758016@nixpkgs.nixlore.dev>
-In-Reply-To: <448391@nixpkgs.nixlore.dev>
-References: <448391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] unftp: init at 0.15.1
+Date: Sat, 04 Oct 2025 01:59:43 +0000
+Message-ID: <448403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448391#issuecomment-3367758016
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #448398.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 448391`
-Commit: [`18124979e227adfe85e7b24786684c9e395503cf`](https://github.com/NixOS/nixpkgs/commit/18124979e227adfe85e7b24786684c9e395503cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18124979e227adfe85e7b24786684c9e395503cf..pull/448391/head))
-Merge: [`895c5566c088b357c24655527a52bd7ffb88d716`](https://github.com/NixOS/nixpkgs/commit/895c5566c088b357c24655527a52bd7ffb88d716)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18237823585
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448403
+base-commit: a74efe3a572a5521c8066b555a1f91dc97fbc69e
