@@ -1,57 +1,90 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs-lib/formats/systemd: make format a function
-Date: Sat, 04 Oct 2025 07:07:58 +0000
-Message-ID: <448460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs-lib/formats/systemd: make format a function
+Date: Sat, 04 Oct 2025 07:07:59 +0000
+Message-ID: <448460.patch.fa6b7ec3d497@nixpkgs.nixlore.dev>
+In-Reply-To: <448460@nixpkgs.nixlore.dev>
+References: <448460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448460/commits/fa6b7ec3d497e2d631b0b3aa52186348d7a94b23
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.formats.systemd` does not follow the usual pattern of formats being functions. This fixes both the formats and its usage within nixpkgs.
-
-There is unfortunately [a bit of usage outside of nixpkgs already](https://github.com/search?q=lang%3Anix+formats.systemd+-is%3Afork&type=code), but even there there is an example of someone trying to use it as a function...
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../manual/release-notes/rl-2511.section.md    |  2 ++
+ .../system/boot/systemd/journald-remote.nix    |  2 +-
+ .../system/boot/systemd/journald-upload.nix    |  2 +-
+ pkgs/pkgs-lib/formats.nix                      | 18 +++++++++++++++---
+ 4 files changed, 19 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448460
-base-commit: 3648773cc70a0c3658f3fa13b31c52e2109b474f
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 7203addaa835..7432221c264c 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -253,6 +253,8 @@
+ 
+ - The `boot.readOnlyNixStore` has been removed. Control over bind mount options on `/nix/store` is now offered by the `boot.nixStoreMountOpts` option.
+ 
++- Direct use of `pkgs.formats.systemd` has been deprecated, and should now be instantiated with `pkgs.formats.systemd { }` similarly to other items in `pkgs.formats`.
++
+ - The Postfix module has been updated and likely requires configuration changes:
+   - The `services.postfix.sslCert` and `sslKey` options were removed and you now need to configure
+     - [services.postfix.settings.main.smtpd_tls_chain_files](#opt-services.postfix.settings.main.smtpd_tls_chain_files) for server certificates,
+diff --git a/nixos/modules/system/boot/systemd/journald-remote.nix b/nixos/modules/system/boot/systemd/journald-remote.nix
+index 5aeb3c8f1597..89baf421f591 100644
+--- a/nixos/modules/system/boot/systemd/journald-remote.nix
++++ b/nixos/modules/system/boot/systemd/journald-remote.nix
+@@ -7,7 +7,7 @@
+ 
+ let
+   cfg = config.services.journald.remote;
+-  format = pkgs.formats.systemd;
++  format = pkgs.formats.systemd { };
+ 
+   cliArgs = lib.cli.toGNUCommandLineShell { } {
+     inherit (cfg) output;
+diff --git a/nixos/modules/system/boot/systemd/journald-upload.nix b/nixos/modules/system/boot/systemd/journald-upload.nix
+index c2437e7aadf8..8cd67918f4f0 100644
+--- a/nixos/modules/system/boot/systemd/journald-upload.nix
++++ b/nixos/modules/system/boot/systemd/journald-upload.nix
+@@ -7,7 +7,7 @@
+ 
+ let
+   cfg = config.services.journald.upload;
+-  format = pkgs.formats.systemd;
++  format = pkgs.formats.systemd { };
+ in
+ {
+   meta.maintainers = [ lib.maintainers.raitobezarius ];
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 58eda45da319..eb1855797f3f 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -425,10 +425,22 @@ optionalAttrs allowAliases aliases
+     let
+       mkValueString = mkValueStringDefault { };
+       mkKeyValue = k: v: if v == null then "# ${k} is unset" else "${k} = ${mkValueString v}";
++
++      rawFormat = ini {
++        listsAsDuplicateKeys = true;
++        inherit mkKeyValue;
++      };
+     in
+-    ini {
+-      listsAsDuplicateKeys = true;
+-      inherit mkKeyValue;
++    rawFormat
++    // {
++      generate =
++        name: value:
++        lib.warn
++          "Direct use of `pkgs.formats.systemd` has been deprecated, please use `pkgs.formats.systemd { }` instead."
++          rawFormat.generate
++          name
++          value;
++      __functor = self: { }: rawFormat;
+     };
+ 
+   keyValue =
