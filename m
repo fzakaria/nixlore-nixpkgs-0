@@ -1,24 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Python.gst-python: fixes, gst_all_1.gst-plugins-rs: disable broken test on Darwin
-Date: Sat, 04 Oct 2025 18:11:23 +0000
-Message-ID: <448371.rc2404119082@nixpkgs.nixlore.dev>
-In-Reply-To: <448371.rc2403871377@nixpkgs.nixlore.dev>
-References: <448371@nixpkgs.nixlore.dev> <448371.rc2403871377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmail{,_7}: drop
+Date: Sat, 04 Oct 2025 18:16:27 +0000
+Message-ID: <448333.c3368457535@nixpkgs.nixlore.dev>
+In-Reply-To: <448333@nixpkgs.nixlore.dev>
+References: <448333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448371#discussion_r2404119082
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448333#issuecomment-3368457535
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-> @@ -47,6 +47,13 @@ buildPythonPackage rec {
->      })
->    ];
->  
-> +  # The analytics tests often timeout under load on Darwin (e.g. on Hydra), so remove them
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace testsuite/meson.build --replace-fail \
-
-re: fetchurl, I'll revert the gitlab change. Several senior reviewers have requested that I replace fetchurl with git whenever I see it, saying that fetchurl's hash can change unexpectedly. I can't find any documentation on this; it may be that it was true of an earlier nix.
+They still don't have maintainers so I'm still skeptical of them being maintained in the future. Asking if the author is willing to be a maintainer.
