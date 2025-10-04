@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-vdagent: 0.22.1 -> 0.23.0
-Date: Sat, 04 Oct 2025 23:07:26 +0000
-Message-ID: <445532.merged.1759619246@nixpkgs.nixlore.dev>
-In-Reply-To: <445532@nixpkgs.nixlore.dev>
-References: <445532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [25.05] docker_28: 28.3.3 -> 28.4.0, docker_25: 25.0.12 -> 25.0.13
+Date: Sat, 04 Oct 2025 23:41:56 +0000
+Message-ID: <445546.c3368606824@nixpkgs.nixlore.dev>
+In-Reply-To: <445546@nixpkgs.nixlore.dev>
+References: <445546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445532
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546#issuecomment-3368606824
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7dd17f09b8b83075c710f7bc80061e4253f0d06.
+@SuperSandro2000 the cherry-pick check needs to be dismissed for the auto-merge to work. :)
