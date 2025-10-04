@@ -1,55 +1,51 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] brave: 1.82.172 -> 1.83.109, `--replace` -> `--replace-fail`
-Date: Sat, 04 Oct 2025 13:42:56 +0000
-Message-ID: <448538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brave: `--replace` -> `--replace-fail`
+Date: Sat, 04 Oct 2025 13:42:57 +0000
+Message-ID: <448538.patch.6dc1a11a84e6@nixpkgs.nixlore.dev>
+In-Reply-To: <448538@nixpkgs.nixlore.dev>
+References: <448538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448538/commits/6dc1a11a84e63fdde227a8dd652ac1a8ece420f0
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #448415
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 096771ab625f4c31f43ae88fae180e7bbff314c4)
 ---
+ pkgs/by-name/br/brave/make-brave.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448538
-base-commit: 242e1218affd1178279e98b42f6ccae0e75af6c3
+diff --git a/pkgs/by-name/br/brave/make-brave.nix b/pkgs/by-name/br/brave/make-brave.nix
+index bc95db779d82..e27cd628aae0 100644
+--- a/pkgs/by-name/br/brave/make-brave.nix
++++ b/pkgs/by-name/br/brave/make-brave.nix
+@@ -205,7 +205,8 @@ stdenv.mkDerivation {
+ 
+       # Fix path to bash in $BINARYWRAPPER
+       substituteInPlace $BINARYWRAPPER \
+-          --replace /bin/bash ${stdenv.shell}
++          --replace-fail /bin/bash ${stdenv.shell} \
++          --replace-fail 'CHROME_WRAPPER' 'WRAPPER'
+ 
+       ln -sf $BINARYWRAPPER $out/bin/brave
+ 
+@@ -217,13 +218,13 @@ stdenv.mkDerivation {
+ 
+       # Fix paths
+       substituteInPlace $out/share/applications/{brave-browser,com.brave.Browser}.desktop \
+-          --replace /usr/bin/brave-browser-stable $out/bin/brave
++          --replace-fail /usr/bin/brave-browser-stable $out/bin/brave
+       substituteInPlace $out/share/gnome-control-center/default-apps/brave-browser.xml \
+-          --replace /opt/brave.com $out/opt/brave.com
++          --replace-fail /opt/brave.com $out/opt/brave.com
+       substituteInPlace $out/share/menu/brave-browser.menu \
+-          --replace /opt/brave.com $out/opt/brave.com
++          --replace-fail /opt/brave.com $out/opt/brave.com
+       substituteInPlace $out/opt/brave.com/brave/default-app-block \
+-          --replace /opt/brave.com $out/opt/brave.com
++          --replace-fail /opt/brave.com $out/opt/brave.com
+ 
+       # Correct icons location
+       icon_sizes=("16" "24" "32" "48" "64" "128" "256")
