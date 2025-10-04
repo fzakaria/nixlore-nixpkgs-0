@@ -1,43 +1,36 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kdePackages.plasma-workspace: drop workaround for Qt crash
-Date: Sat, 04 Oct 2025 10:22:32 +0000
-Message-ID: <448500.patch.cb4a36487c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.pyside6: 6.9.2 -> 6.9.3
+Date: Sat, 04 Oct 2025 10:22:33 +0000
+Message-ID: <448500.patch.3480dcebd5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <448500@nixpkgs.nixlore.dev>
 References: <448500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448500/commits/cb4a36487c8bfb7a0ac51117cb821f16b2f3c787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448500/commits/3480dcebd5e0788be8ad50dd71f5b916987751d3
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/plasma/plasma-workspace/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/python-modules/shiboken6/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
-index a7cd8fc5388f..90b76badce64 100644
---- a/pkgs/kde/plasma/plasma-workspace/default.nix
-+++ b/pkgs/kde/plasma/plasma-workspace/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   mkKdeDerivation,
-   replaceVars,
--  fetchpatch,
-   dbus,
-   fontconfig,
-   xorg,
-@@ -34,12 +33,6 @@ mkKdeDerivation {
-       # @QtBinariesDir@ only appears in the *removed* lines of the diff
-       QtBinariesDir = null;
-     })
--    # Fixes https://github.com/NixOS/nixpkgs/issues/442630, next upstream release should already contain this patch
--    (fetchpatch {
--      name = "fix-media-applet-crash.diff";
--      url = "https://invent.kde.org/plasma/plasma-workspace/-/commit/30273fb2afcc6e304951c8895bb17d38255fed39.diff";
--      sha256 = "sha256-1p1CjxRioCDm5ugoI8l6kDlOse5FbDJ71tTAY9LPvRc=";
--    })
-   ];
+diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+index 778a88a397b4..6fece11bb0db 100644
+--- a/pkgs/development/python-modules/shiboken6/default.nix
++++ b/pkgs/development/python-modules/shiboken6/default.nix
+@@ -13,11 +13,11 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "shiboken6";
+-  version = "6.9.2";
++  version = "6.9.3";
  
-   postInstall = ''
+   src = fetchurl {
+     url = "mirror://qt/official_releases/QtForPython/pyside6/PySide6-${finalAttrs.version}-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-nsCHRlNCvcnb5JKjDlj9u8VEhlXerPWYKg/nEj9ZIi0=";
++    hash = "sha256-fNLVq7mPLm9EKw5B9fz5MOcxKuSxf2gTFrGtx7Y7sXI=";
+   };
+ 
+   sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/shiboken6";
