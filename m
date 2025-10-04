@@ -1,17 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-bin-unwrapped: 143.0 -> 143.0.1
-Date: Sat, 04 Oct 2025 12:35:30 +0000
-Message-ID: <448214.r3301813014@nixpkgs.nixlore.dev>
-In-Reply-To: <448214@nixpkgs.nixlore.dev>
-References: <448214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.array-record: 0.7.2 -> 0.8.1
+Date: Sat, 04 Oct 2025 12:35:42 +0000
+Message-ID: <448368.merged.1759581342@nixpkgs.nixlore.dev>
+In-Reply-To: <448368@nixpkgs.nixlore.dev>
+References: <448368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448214#pullrequestreview-3301813014
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Merged into master as d8be3cdcc767fad395b4d55089ef020809f0b37d.
