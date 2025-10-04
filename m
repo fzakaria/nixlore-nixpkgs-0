@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchmail: 6.5.1 -> 6.5.6, fetchmail_7: unstable-2022-05-26 -> 7.0.0-alpha11
-Date: Sat, 04 Oct 2025 18:22:20 +0000
-Message-ID: <448562.c3368460794@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 18:25:18 +0000
+Message-ID: <448562.merged.1759602318@nixpkgs.nixlore.dev>
 In-Reply-To: <448562@nixpkgs.nixlore.dev>
 References: <448562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448562#issuecomment-3368460794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448562
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I support as-needed security maintenance. Thanks @lesuisse
+Merged into master as 3de8cbd6f6e3b91c41e9e99493262b4f28424578.
