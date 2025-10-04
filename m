@@ -1,41 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_063/100]_glibmm=5F2=5F68:_2.84.0_=E2=86=92_2.85.0?=
-Date: Sat, 04 Oct 2025 22:29:47 +0000
-Message-ID: <448659.patch.7a23ce26a311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_064/100]_sysprof:_48.0_=E2=86=92_49.rc?=
+Date: Sat, 04 Oct 2025 22:29:48 +0000
+Message-ID: <448659.patch.2db66ffa8236@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/7a23ce26a311dbeccce854ec889038e92807c77c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/2db66ffa82366fb419f2302cf75a53775d45b84a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glibmm/-/compare/2.84.0...2.85.0
+https://gitlab.gnome.org/GNOME/sysprof/-/compare/48.0...49.rc
 ---
- pkgs/development/libraries/glibmm/2.68.nix | 4 ++--
+ pkgs/development/tools/profiling/sysprof/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibmm/2.68.nix b/pkgs/development/libraries/glibmm/2.68.nix
-index be8ea25ae8ac..94f5bb1d32a9 100644
---- a/pkgs/development/libraries/glibmm/2.68.nix
-+++ b/pkgs/development/libraries/glibmm/2.68.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index 1b3d449a3d20..d6b5719a6d8f 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -26,7 +26,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "glibmm";
--  version = "2.84.0";
-+  version = "2.85.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sysprof";
+-  version = "48.0";
++  version = "49.rc";
  
    outputs = [
      "out"
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-Vu5fUcis/Ar99GlZMW5MhVTLUO0ra8XOOJ2XnLtkJQk=";
-+    hash = "sha256-B3EwZxEpn79i5Tx1LVPtWBY1EnFnpsx5rgXyuEIdKdc=";
+     url = "mirror://gnome/sources/sysprof/${lib.versions.major finalAttrs.version}/sysprof-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gw8DgPLzBwi6h4KTIaBv7h2zbfqHeXu/B/CnrPRJjRg=";
++    hash = "sha256-Y4ZkKMR7rSOlCTowWq85bFpPgqDtSz5RWPZYCalx1JA=";
    };
  
    nativeBuildInputs = [
