@@ -1,43 +1,36 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python313Packages.millheater: 0.13.1 -> 0.14.0
-Date: Sat, 04 Oct 2025 14:59:28 +0000
-Message-ID: <448555.patch.5b24d34e5021@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] firefox-unwrapped: 143.0.3 -> 143.0.4
+Date: Sat, 04 Oct 2025 14:59:29 +0000
+Message-ID: <448555.patch.38582f0b4642@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/5b24d34e50216605465522eae8e2240601052dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/38582f0b4642adef61894dbb04304299085a64cc
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Danielhiversen/pymill/compare/0.13.1...0.14.0
-
-Changelog: https://github.com/Danielhiversen/pymill/releases/tag/0.14.0
+https://www.firefox.com/en-US/firefox/143.0.4/releasenotes/
 ---
- pkgs/development/python-modules/millheater/default.nix | 4 ++--
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
-index 030d7aea1c1a..dc253f1ffab4 100644
---- a/pkgs/development/python-modules/millheater/default.nix
-+++ b/pkgs/development/python-modules/millheater/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 33304d10dae5..913b2d18e265 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
- buildPythonPackage rec {
-   pname = "millheater";
--  version = "0.13.1";
-+  version = "0.14.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pymill";
-     tag = version; # https://github.com/Danielhiversen/pymill/issues/87
--    hash = "sha256-fdKMX85uo5L/1ko5aXHzLcWbr24StzRV38jjEbeRRkw=";
-+    hash = "sha256-s2uufn4G3yTDLd0v72KAL8AuZNSBYwQRkAX8UKXcex4=";
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "143.0.3";
++  version = "143.0.4";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "c092bd3aac79f856a804c908b76d40409ce052b00176269ea3029b5a3a6885d4d21ce26bd76c9ea13827ff75459b6b4b0566f5aa49035ac234ae5890c67845b0";
++    sha512 = "2bcbde4e72ea41e9ccc98836901635350b5dc7b50c618e19ab6103a27adc0f017ca3fa7555378c8af6ee1f3a14d02935289fe2b0d35d840d610f5ac07a88e4b6";
    };
  
-   build-system = [ setuptools ];
+   meta = {
