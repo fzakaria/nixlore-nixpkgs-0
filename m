@@ -1,192 +1,167 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] heaptrack: migrate to by-name, move out of top-level
-Date: Sat, 04 Oct 2025 16:24:55 +0000
-Message-ID: <448571.patch.4b0601434916@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] kdiskmark: migrate to by-name, move out of top-level
+Date: Sat, 04 Oct 2025 16:24:56 +0000
+Message-ID: <448571.patch.226c340d7edd@nixpkgs.nixlore.dev>
 In-Reply-To: <448571@nixpkgs.nixlore.dev>
 References: <448571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571/commits/4b0601434916e590cb4d4e85b1761fcae2916191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571/commits/226c340d7edd983cfbf138c999968a2f75d74c2d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/heaptrack/package.nix         | 70 +++++++++++++++++
- .../tools/profiling/heaptrack/default.nix     | 75 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 70 insertions(+), 77 deletions(-)
- create mode 100644 pkgs/by-name/he/heaptrack/package.nix
- delete mode 100644 pkgs/development/tools/profiling/heaptrack/default.nix
+ pkgs/by-name/kd/kdiskmark/package.nix        | 58 ++++++++++++++++++
+ pkgs/tools/filesystems/kdiskmark/default.nix | 62 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 58 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/kd/kdiskmark/package.nix
+ delete mode 100644 pkgs/tools/filesystems/kdiskmark/default.nix
 
-diff --git a/pkgs/by-name/he/heaptrack/package.nix b/pkgs/by-name/he/heaptrack/package.nix
+diff --git a/pkgs/by-name/kd/kdiskmark/package.nix b/pkgs/by-name/kd/kdiskmark/package.nix
 new file mode 100644
-index 000000000000..a663250988f0
+index 000000000000..70aab77d7243
 --- /dev/null
-+++ b/pkgs/by-name/he/heaptrack/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/kd/kdiskmark/package.nix
+@@ -0,0 +1,58 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchFromGitLab,
++  lib,
++  fio,
 +  cmake,
-+  makeBinaryWrapper,
-+  zlib,
-+  boost,
-+  libunwind,
-+  elfutils,
-+  sparsehash,
-+  zstd,
++  fetchFromGitHub,
 +  kdePackages,
 +}:
++stdenv.mkDerivation rec {
++  pname = "kdiskmark";
++  version = "3.2.0";
 +
-+stdenv.mkDerivation {
-+  pname = "heaptrack";
-+  version = "1.5.0-unstable-2025-07-21";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "sdk";
-+    repo = "heaptrack";
-+    rev = "9db5d53df554959478575e080648f6854d362faf";
-+    hash = "sha256-8NLpp/+PK3wIB5Sx0Z1185DCDQ18zsGj9Wp5YNKgX8E=";
++  src = fetchFromGitHub {
++    owner = "jonmagon";
++    repo = "kdiskmark";
++    rev = version;
++    hash = "sha256-b42PNUrG10RyGct6dPtdT89oO222tEovkSPoRcROfaQ=";
++    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with kdePackages; [
 +    cmake
-+    kdePackages.extra-cmake-modules
-+    makeBinaryWrapper
-+    kdePackages.wrapQtAppsHook
++    extra-cmake-modules
++    wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    zlib
-+    boost
-+    libunwind
-+    sparsehash
-+    zstd
-+  ]
-+  ++ (with kdePackages; [
++  buildInputs = with kdePackages; [
 +    qtbase
-+    kio
-+    kitemmodels
-+    threadweaver
-+    kconfigwidgets
-+    kcoreaddons
-+    kdiagram
-+  ])
-+
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    elfutils
++    qttools
++    polkit-qt-1
 +  ];
 +
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    makeWrapper \
-+      $out/Applications/KDE/heaptrack_gui.app/Contents/MacOS/heaptrack_gui \
-+      $out/bin/heaptrack_gui
++  preConfigure = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \$\{POLKITQT-1_POLICY_FILES_INSTALL_DIR\} $out/share/polkit-1/actions
 +  '';
 +
++  qtWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ fio ])
++  ];
++
 +  meta = with lib; {
-+    description = "Heap memory profiler for Linux";
-+    homepage = "https://github.com/KDE/heaptrack";
-+    license = licenses.lgpl21Plus;
-+    mainProgram = "heaptrack_gui";
-+    maintainers = with maintainers; [ ];
-+    platforms = platforms.unix;
++    description = "HDD and SSD benchmark tool with a friendly graphical user interface";
++    longDescription = ''
++      If kdiskmark is not run as root it can rely on polkit to get the necessary
++      privileges. In this case you must install it with `environment.systemPackages`
++      on NixOS, nix-env will not work.
++    '';
++    homepage = "https://github.com/JonMagon/KDiskMark";
++    maintainers = [ maintainers.symphorien ];
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    mainProgram = "kdiskmark";
 +  };
 +}
-diff --git a/pkgs/development/tools/profiling/heaptrack/default.nix b/pkgs/development/tools/profiling/heaptrack/default.nix
+diff --git a/pkgs/tools/filesystems/kdiskmark/default.nix b/pkgs/tools/filesystems/kdiskmark/default.nix
 deleted file mode 100644
-index e5f6e15696d0..000000000000
---- a/pkgs/development/tools/profiling/heaptrack/default.nix
+index c401567ed9b4..000000000000
+--- a/pkgs/tools/filesystems/kdiskmark/default.nix
 +++ /dev/null
-@@ -1,75 +0,0 @@
+@@ -1,62 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitLab,
--  cmake,
--  extra-cmake-modules,
--  makeBinaryWrapper,
--  zlib,
--  boost,
--  libunwind,
--  elfutils,
--  sparsehash,
--  zstd,
--  qtbase,
+-  lib,
 -  wrapQtAppsHook,
--  kio,
--  kitemmodels,
--  threadweaver,
--  kconfigwidgets,
--  kcoreaddons,
--  kdiagram,
+-  qtbase,
+-  qttools,
+-  fio,
+-  cmake,
+-  polkit-qt-1,
+-  extra-cmake-modules,
+-  fetchFromGitHub,
 -}:
+-stdenv.mkDerivation rec {
+-  pname = "kdiskmark";
+-  version = "3.2.0";
 -
--stdenv.mkDerivation {
--  pname = "heaptrack";
--  version = "1.5.0-unstable-2025-07-21";
--
--  src = fetchFromGitLab {
--    domain = "invent.kde.org";
--    owner = "sdk";
--    repo = "heaptrack";
--    rev = "9db5d53df554959478575e080648f6854d362faf";
--    hash = "sha256-8NLpp/+PK3wIB5Sx0Z1185DCDQ18zsGj9Wp5YNKgX8E=";
+-  src = fetchFromGitHub {
+-    owner = "jonmagon";
+-    repo = "kdiskmark";
+-    rev = version;
+-    hash = "sha256-b42PNUrG10RyGct6dPtdT89oO222tEovkSPoRcROfaQ=";
+-    fetchSubmodules = true;
 -  };
 -
 -  nativeBuildInputs = [
 -    cmake
 -    extra-cmake-modules
--    makeBinaryWrapper
 -    wrapQtAppsHook
 -  ];
 -
 -  buildInputs = [
--    zlib
--    boost
--    libunwind
--    sparsehash
--    zstd
 -    qtbase
--    kio
--    kitemmodels
--    threadweaver
--    kconfigwidgets
--    kcoreaddons
--    kdiagram
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    elfutils
+-    qttools
+-    polkit-qt-1
 -  ];
 -
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    makeWrapper \
--      $out/Applications/KDE/heaptrack_gui.app/Contents/MacOS/heaptrack_gui \
--      $out/bin/heaptrack_gui
+-  preConfigure = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail \$\{POLKITQT-1_POLICY_FILES_INSTALL_DIR\} $out/share/polkit-1/actions
 -  '';
 -
+-  qtWrapperArgs = [
+-    "--prefix"
+-    "PATH"
+-    ":"
+-    (lib.makeBinPath [ fio ])
+-  ];
+-
 -  meta = with lib; {
--    description = "Heap memory profiler for Linux";
--    homepage = "https://github.com/KDE/heaptrack";
--    license = licenses.lgpl21Plus;
--    mainProgram = "heaptrack_gui";
--    maintainers = with maintainers; [ ];
--    platforms = platforms.unix;
+-    description = "HDD and SSD benchmark tool with a friendly graphical user interface";
+-    longDescription = ''
+-      If kdiskmark is not run as root it can rely on polkit to get the necessary
+-      privileges. In this case you must install it with `environment.systemPackages`
+-      on NixOS, nix-env will not work.
+-    '';
+-    homepage = "https://github.com/JonMagon/KDiskMark";
+-    maintainers = [ maintainers.symphorien ];
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    mainProgram = "kdiskmark";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9caf1068efe..6edf05ed98b4 100644
+index 6edf05ed98b4..e9613d2de991 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3091,8 +3091,6 @@ with pkgs;
-     threadsafe = true;
-   };
+@@ -3235,8 +3235,6 @@ with pkgs;
  
--  heaptrack = kdePackages.callPackage ../development/tools/profiling/heaptrack { };
+   kaffeine = libsForQt5.callPackage ../applications/video/kaffeine { };
+ 
+-  kdiskmark = kdePackages.callPackage ../tools/filesystems/kdiskmark { };
 -
-   headscale = callPackage ../servers/headscale { };
+   keepkey-agent = with python3Packages; toPythonApplication keepkey-agent;
  
-   highlight = callPackage ../tools/text/highlight {
+   keybase = callPackage ../tools/security/keybase { };
