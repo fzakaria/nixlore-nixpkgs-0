@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: 0.57.2 -> 0.58.2
-Date: Sat, 04 Oct 2025 01:40:09 +0000
-Message-ID: <448334.merged.1759542009@nixpkgs.nixlore.dev>
-In-Reply-To: <448334@nixpkgs.nixlore.dev>
-References: <448334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unftp: init at 0.15.1
+Date: Sat, 04 Oct 2025 01:41:37 +0000
+Message-ID: <448398.rc2403653417@nixpkgs.nixlore.dev>
+In-Reply-To: <448398.rc2403652380@nixpkgs.nixlore.dev>
+References: <448398@nixpkgs.nixlore.dev> <448398.rc2403652380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448334
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448398#discussion_r2403653417
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fdb3d8d2b4f775299f79a9fcfbf0faad9b4348f.
+> diff --git a/pkgs/by-name/un/unftp/package.nix b/pkgs/by-name/un/unftp/package.nix
+
+resolved in de1de0eb13c999d2f2517f24b262484adf9e08a2
