@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] factorio-demo: 2.0.66 -> 2.0.69
-Date: Sat, 04 Oct 2025 13:09:48 +0000
-Message-ID: <448530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-demo: 2.0.66 -> 2.0.69
+Date: Sat, 04 Oct 2025 13:09:49 +0000
+Message-ID: <448113.c3368216591@nixpkgs.nixlore.dev>
+In-Reply-To: <448113@nixpkgs.nixlore.dev>
+References: <448113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448113#issuecomment-3368216591
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #448113.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448530
-base-commit: 242e1218affd1178279e98b42f6ccae0e75af6c3
+Successfully created backport PR for `release-25.05`:
+- #448530
