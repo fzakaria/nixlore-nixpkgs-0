@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau-lsp: 1.53.5 -> 1.54.0
-Date: Sat, 04 Oct 2025 07:36:15 +0000
-Message-ID: <448450.merged.1759563375@nixpkgs.nixlore.dev>
-In-Reply-To: <448450@nixpkgs.nixlore.dev>
-References: <448450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemdLibs: disable nspawn build
+Date: Sat, 04 Oct 2025 07:39:17 +0000
+Message-ID: <448354.c3367997587@nixpkgs.nixlore.dev>
+In-Reply-To: <448354@nixpkgs.nixlore.dev>
+References: <448354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448450
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448354#issuecomment-3367997587
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eb2d3317477146929cb05538ccbc09ee8b0b236.
+Ran the systemd tests, seems good to me.
