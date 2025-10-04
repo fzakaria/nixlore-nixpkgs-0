@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyradiomics: 3.1.0 -> 3.1.1a3
-Date: Sat, 04 Oct 2025 23:37:34 +0000
-Message-ID: <448679.patch.94655191cc70@nixpkgs.nixlore.dev>
-In-Reply-To: <448679@nixpkgs.nixlore.dev>
-References: <448679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.42.0 -> 0.43.0
+Date: Sat, 04 Oct 2025 23:38:26 +0000
+Message-ID: <448619.c3368605469@nixpkgs.nixlore.dev>
+In-Reply-To: <448619@nixpkgs.nixlore.dev>
+References: <448619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448679/commits/94655191cc705c78f1604e8f22e641afb5439dbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448619#issuecomment-3368605469
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyradiomics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyradiomics/default.nix b/pkgs/development/python-modules/pyradiomics/default.nix
-index 1126700a431d..cb237fe78af9 100644
---- a/pkgs/development/python-modules/pyradiomics/default.nix
-+++ b/pkgs/development/python-modules/pyradiomics/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyradiomics";
--  version = "3.1.0";
-+  version = "3.1.1a3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "AIM-Harvard";
-     repo = "pyradiomics";
-     tag = "v${version}";
--    hash = "sha256-/qFNN63Bbq4DUZDPmwUGj1z5pY3ujsbqFJpVXbO+b8E=";
-+    hash = "sha256-o+bwgS668cGUZKDLjyeqTzYc01EFGkg36t1sTDZn5rI=";
-     name = "pyradiomics";
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448619`
+Commit: [`02843ee432e578a56bb16b97bfd44a3544b164cd`](https://github.com/NixOS/nixpkgs/commit/02843ee432e578a56bb16b97bfd44a3544b164cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02843ee432e578a56bb16b97bfd44a3544b164cd..pull/448619/head))
+Merge: [`6873afb4e8a567969c0dfc73b3496e2c901b77bf`](https://github.com/NixOS/nixpkgs/commit/6873afb4e8a567969c0dfc73b3496e2c901b77bf)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250720594
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- comrak
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- comrak
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- comrak
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- comrak
