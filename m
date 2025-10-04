@@ -1,17 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: enable support for user namespaces
-Date: Sat, 04 Oct 2025 10:46:23 +0000
-Message-ID: <440973.r3301751905@nixpkgs.nixlore.dev>
-In-Reply-To: <440973@nixpkgs.nixlore.dev>
-References: <440973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hgrep: init at 0.3.8
+Date: Sat, 04 Oct 2025 15:16:33 +0000
+Message-ID: <440858.rc2404035454@nixpkgs.nixlore.dev>
+In-Reply-To: <440858.rc2383589452@nixpkgs.nixlore.dev>
+References: <440858@nixpkgs.nixlore.dev> <440858.rc2383589452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440973#pullrequestreview-3301751905
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440858#discussion_r2404035454
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hg/hgrep/package.nix b/pkgs/by-name/hg/hgrep/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pname = "hgrep";
+> +  version = "0.3.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rhysd";
+> +    repo = "hgrep";
+> +    tag = "v${version}";
+> +    sha256 = "sha256-GcV6tZLhAtBE0/husOqZ3Gib9nXXg7kcxrNp9IK0eTo=";
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Thanks!
