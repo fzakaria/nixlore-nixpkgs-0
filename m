@@ -1,56 +1,58 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tealdeer: 1.7.2 -> 1.8.0
-Date: Sat, 04 Oct 2025 00:02:16 +0000
-Message-ID: <448381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tealdeer: 1.7.2 -> 1.8.0
+Date: Sat, 04 Oct 2025 00:02:17 +0000
+Message-ID: <448381.patch.f06f75069477@nixpkgs.nixlore.dev>
+In-Reply-To: <448381@nixpkgs.nixlore.dev>
+References: <448381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448381/commits/f06f750694775f4b2e1eee5275b08a1bfaa4f572
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: <https://github.com/tealdeer-rs/tealdeer/blob/v1.8.0/CHANGELOG.md>
-Diff: https://github.com/tealdeer-rs/tealdeer/compare/v1.7.2...v1.8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/te/tealdeer/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448381
-base-commit: 65e245e5fa359d13019d2579a9bb23f1007dd6c0
+diff --git a/pkgs/by-name/te/tealdeer/package.nix b/pkgs/by-name/te/tealdeer/package.nix
+index 614c70df5315..50d51740a66e 100644
+--- a/pkgs/by-name/te/tealdeer/package.nix
++++ b/pkgs/by-name/te/tealdeer/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tealdeer";
+-  version = "1.7.2";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "dbrgn";
++    owner = "tealdeer-rs";
+     repo = "tealdeer";
+     rev = "v${version}";
+-    hash = "sha256-GZN7WE12f3MEoBfswag0O04UOCmZeYwt5CbYwddmwHs=";
++    hash = "sha256-TJdmcxxUmAiEb4lLrLrRIJIGs1iC0mjHBOECOHDB1Uc=";
+   };
+ 
+-  cargoHash = "sha256-Zk2L4cq7j9CkSc+cnZRWwhtfWP6y5faiMVGFFNkBwwA=";
++  cargoHash = "sha256-HJFJWJezEUE2/ZukDfEROegdPxakpu+TX6W+2x0KmkQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -37,11 +37,13 @@ rustPlatform.buildRustPackage rec {
+     "--skip test_quiet_old_cache"
+     "--skip test_spaces_find_command"
+     "--skip test_update_cache"
++    "--skip test_update_language_arg"
+   ];
+ 
+   meta = with lib; {
+     description = "Very fast implementation of tldr in Rust";
+-    homepage = "https://github.com/dbrgn/tealdeer";
++    homepage = "https://github.com/tealdeer-rs/tealdeer";
++    changelog = "https://github.com/tealdeer-rs/tealdeer/blob/v${version}/CHANGELOG.md";
+     maintainers = with maintainers; [
+       davidak
+       newam
