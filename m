@@ -1,24 +1,20 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php81: remove
-Date: Sat, 04 Oct 2025 08:01:06 +0000
-Message-ID: <448348.rc2403840554@nixpkgs.nixlore.dev>
-In-Reply-To: <448348.patch.7cb99c1333d9@nixpkgs.nixlore.dev>
-References: <448348@nixpkgs.nixlore.dev> <448348.patch.7cb99c1333d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] php84: 8.4.12 -> 8.4.13
+Date: Sat, 04 Oct 2025 08:01:15 +0000
+Message-ID: <448463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448348#discussion_r2403840554
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -328,6 +328,8 @@
->  
->    Note that system activation will complete before all certificates may have been renewed or acquired.
->  
-> +- `php81` will was removed.
+Bot-based backport to `release-25.05`, triggered by a label in #448351.
 
-```suggestion
-- `php81` was removed.
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448463
+base-commit: 986174ca422087f1adb6d92900eafbfde1b05eb9
