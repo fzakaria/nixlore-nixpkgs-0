@@ -1,37 +1,46 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticketbooth: init at 1.2.0
-Date: Sat, 04 Oct 2025 23:28:17 +0000
-Message-ID: <448645.c3368601618@nixpkgs.nixlore.dev>
-In-Reply-To: <448645@nixpkgs.nixlore.dev>
-References: <448645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprsunset: 0.3.2 -> 0.3.3, add logger as maintainer
+Date: Sat, 04 Oct 2025 23:30:53 +0000
+Message-ID: <448678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448645#issuecomment-3368601618
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448678
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates hyprsunset to version 0.3.3 which includes fixes and improvements:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Changes in 0.3.3
+- Fix systemd unit install directory
+- Fixes scheduling after suspend
+- Improve output debug message
 
-Command: `nixpkgs-review pr 448645`
-Commit: [`ce2fd0b344be0bbd965191f85ee13114c1f25d55`](https://github.com/NixOS/nixpkgs/commit/ce2fd0b344be0bbd965191f85ee13114c1f25d55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce2fd0b344be0bbd965191f85ee13114c1f25d55..pull/448645/head))
-Merge: [`c1decae7ca4e4c3907077688c1aebde3a94b4913`](https://github.com/NixOS/nixpkgs/commit/c1decae7ca4e4c3907077688c1aebde3a94b4913)
+See [full changelog](https://github.com/hyprwm/hyprsunset/releases/tag/v0.3.3) for details.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250718334
+Also adds myself as a maintainer for the package.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ticketbooth
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ticketbooth
+GitHub: https://github.com/NixOS/nixpkgs/pull/448678
+base-commit: 8cb81775aa332e9ad9f9a005429408fef1050eea
