@@ -1,26 +1,26 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] unifont: write the licenses directly and not a link
-Date: Sat, 04 Oct 2025 14:58:32 +0000
-Message-ID: <448555.patch.26169a3c1495@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] unifont_upper: write the licenses directly and not a link
+Date: Sat, 04 Oct 2025 14:58:33 +0000
+Message-ID: <448555.patch.005febf827dc@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/26169a3c1495344206e3bf5fef38335ded0c46f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/005febf827dc0a775a1c926e7a0b04b515a1540f
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unifont/package.nix | 5 ++++-
+ pkgs/by-name/un/unifont_upper/package.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
-index 5c14b45ca3c5..5e4f8b6f4070 100644
---- a/pkgs/by-name/un/unifont/package.nix
-+++ b/pkgs/by-name/un/unifont/package.nix
-@@ -66,7 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/un/unifont_upper/package.nix b/pkgs/by-name/un/unifont_upper/package.nix
+index bb7453f5d53c..ef2185843d8e 100644
+--- a/pkgs/by-name/un/unifont_upper/package.nix
++++ b/pkgs/by-name/un/unifont_upper/package.nix
+@@ -28,7 +28,10 @@ stdenvNoCC.mkDerivation rec {
      homepage = "https://unifoundry.com/unifont/";
  
      # Basically GPL2+ with font exception.
@@ -29,6 +29,6 @@ index 5c14b45ca3c5..5e4f8b6f4070 100644
 +      gpl2Plus
 +      fontException
 +    ];
-     maintainers = [ maintainers.rycee ];
+     maintainers = [ maintainers.mathnerd314 ];
      platforms = platforms.all;
    };
