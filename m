@@ -1,22 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php81: remove
-Date: Sat, 04 Oct 2025 08:41:54 +0000
-Message-ID: <448348.rc2403856579@nixpkgs.nixlore.dev>
-In-Reply-To: <448348.patch.f4b702bb1172@nixpkgs.nixlore.dev>
-References: <448348@nixpkgs.nixlore.dev> <448348.patch.f4b702bb1172@nixpkgs.nixlore.dev>
+Subject: Re: bcache-tools: bcache enabled by default
+Date: Sat, 04 Oct 2025 08:42:29 +0000
+Message-ID: <448302.c3368030272@nixpkgs.nixlore.dev>
+In-Reply-To: <448302@nixpkgs.nixlore.dev>
+References: <448302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448348#discussion_r2403856579
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448302#issuecomment-3368030272
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -99,7 +99,7 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [input-remapper](https://github.com/sezanzeb/input-remapper), an easy to use tool to change the mapping of your input device buttons. Available at [services.input-remapper](#opt-services.input-remapper.enable).
->  
-> -- [InvoicePlane](https://invoiceplane.com), web application for managing and creating invoices. Available at [services.invoiceplane](#opt-services.invoiceplane.sites._name_.enable).
+OMG, I tried to read up on this and completely misunderstood it, sorry. Thanks for your explanation.
 
-Same here.
+I went to nixpkgs search, looked for bcache-tools, clicked on the "Homepage" link which was https://bcache.evilpiepirate.org/ and it started about funding the work on bcachefs, I didn't read carefully enough from that point forward and assumed it was for bcachefs. So it's the tool for managing bcache, not bcachefs.
+
+
+> *Bcachefs*
+> Bcache is done and stable - but work hasn't stopped. [Bcachefs](https://bcache.evilpiepirate.org/Bcachefs/) is the hot new thing: a next generation, robust, high performance copy on write filesystem. You could think of it as bcache version two, but it might be more accurate to call bcache the prototype for what's happening in bcachefs - incrementally developing a filesystem was part of the bcache plan since nearly the beginning.
+
+
+>[...] Bcache is a Linux kernel block layer cache
