@@ -1,48 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-greeter: 8.0.1-unstable-2025-09-14 -> 8.1.0
-Date: Sat, 04 Oct 2025 09:45:27 +0000
-Message-ID: <448488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-greeter: 8.0.1-unstable-2025-09-14 -> 8.1.0
+Date: Sat, 04 Oct 2025 09:45:28 +0000
+Message-ID: <448488.patch.f0b7935a827b@nixpkgs.nixlore.dev>
+In-Reply-To: <448488@nixpkgs.nixlore.dev>
+References: <448488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448488/commits/f0b7935a827b011ac313a694e655cf2b98db7400
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/greeter/compare/2461ad1be4a4d0e541879abe869cf8911f505215...8.1.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/448488
-base-commit: 0d4f673a88f8405ae14484e6a1ea870e0ba4ca26
+ .../pantheon/desktop/elementary-greeter/default.nix       | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+index fd296dd49790..410f85c6184b 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+@@ -34,15 +34,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-greeter";
+-  # To allow overriding last-session-type.
+-  # nixpkgs-update: no auto update
+-  version = "8.0.1-unstable-2025-09-14";
++  version = "8.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "greeter";
+-    rev = "2461ad1be4a4d0e541879abe869cf8911f505215";
+-    hash = "sha256-rDlaL2KCm0tz73cwHLgNAD7Ddbn1QFJVa+Syh5eTfWo=";
++    tag = version;
++    hash = "sha256-lOk5H1uuaf2Q+z+hRLyhtKAHq+3ibtBzWI7r87KpKgQ=";
+   };
+ 
+   patches = [
