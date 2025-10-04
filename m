@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magic-vlsi: 8.3.552 -> 8.3.555
-Date: Sat, 04 Oct 2025 14:55:46 +0000
-Message-ID: <448377.c3368317715@nixpkgs.nixlore.dev>
-In-Reply-To: <448377@nixpkgs.nixlore.dev>
-References: <448377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spyder: 6.1.0a2 -> 6.1.0
+Date: Sat, 04 Oct 2025 14:55:52 +0000
+Message-ID: <448327.c3368317769@nixpkgs.nixlore.dev>
+In-Reply-To: <448327@nixpkgs.nixlore.dev>
+References: <448327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448377#issuecomment-3368317715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448327#issuecomment-3368317769
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,46 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448377`
-Commit: [`ac01563171a8136446cb96e534e8868eec67aae9`](https://github.com/NixOS/nixpkgs/commit/ac01563171a8136446cb96e534e8868eec67aae9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac01563171a8136446cb96e534e8868eec67aae9..pull/448377/head))
-Merge: [`0178b374c026e08f6d795676b07964de8ba8ae7f`](https://github.com/NixOS/nixpkgs/commit/0178b374c026e08f6d795676b07964de8ba8ae7f)
+Command: `nixpkgs-review pr 448327`
+Commit: [`e3d44a793a2d798516c3aff8d935fe005671387d`](https://github.com/NixOS/nixpkgs/commit/e3d44a793a2d798516c3aff8d935fe005671387d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3d44a793a2d798516c3aff8d935fe005671387d..pull/448327/head))
+Merge: [`5f9e72dc2f961e50f08c40c242164d60e44eacb1`](https://github.com/NixOS/nixpkgs/commit/5f9e72dc2f961e50f08c40c242164d60e44eacb1)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245445266
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245446100
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- magic-vlsi
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- spyder
+- spyder.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.spyder-kernels
+- python312Packages.spyder-kernels.dist
+- python313Packages.spyder-kernels
+- python313Packages.spyder-kernels.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- magic-vlsi
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- spyder
+- spyder.dist
 
----
-### `x86_64-darwin` (sandbox = true)
+  :white_check_mark: 4 packages built:
 
-  :white_check_mark: 1 package built:
-
-- magic-vlsi
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- magic-vlsi
+- python312Packages.spyder-kernels
+- python312Packages.spyder-kernels.dist
+- python313Packages.spyder-kernels
+- python313Packages.spyder-kernels.dist
