@@ -1,41 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_044/100]_template-glib:_3.36.3_=E2=86=92_3.37.1?=
-Date: Sat, 04 Oct 2025 22:29:28 +0000
-Message-ID: <448659.patch.854c20a61186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_045/100]_glycin-loaders:_1.2.3_=E2=86=92_2.0.rc?=
+Date: Sat, 04 Oct 2025 22:29:29 +0000
+Message-ID: <448659.patch.8a57a78e027d@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/854c20a6118662e50f5fd7c7285743ae970b0a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/8a57a78e027d438ce6a1d6b52084bcffca3e5ac5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/template-glib/-/compare/3.36.3...3.37.1
+https://gitlab.gnome.org/GNOME/glycin/-/compare/1.2.3...2.0.rc
 ---
- pkgs/by-name/te/template-glib/package.nix | 4 ++--
+ pkgs/by-name/gl/glycin-loaders/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/template-glib/package.nix b/pkgs/by-name/te/template-glib/package.nix
-index e4a1a4034d25..7f4ef7c5434e 100644
---- a/pkgs/by-name/te/template-glib/package.nix
-+++ b/pkgs/by-name/te/template-glib/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
+index a3588b6628a9..06e619f62808 100644
+--- a/pkgs/by-name/gl/glycin-loaders/package.nix
++++ b/pkgs/by-name/gl/glycin-loaders/package.nix
+@@ -25,11 +25,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "template-glib";
--  version = "3.36.3";
-+  version = "3.37.1";
- 
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glycin-loaders";
+-  version = "1.2.3";
++  version = "2.0.rc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/template-glib/${lib.versions.majorMinor version}/template-glib-${version}.tar.xz";
--    hash = "sha256-1SizWyz5Dgfa5Q4l4S+62w6wSPV/1RUc+fbpjM4d8g4=";
-+    hash = "sha256-16xEMdWUe6KSCGx+R7iK6Kzb7A+PjTiyvbiIoL3MBhw=";
+     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-OAqv4r+07KDEW0JmDr/0SWANAKQ7YJ1bHIP3lfXI+zw=";
++    hash = "sha256-mkREIVtD1b2YUyW0CK4lC0S4Arb/SeGvCCXXAAi5Zz8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
