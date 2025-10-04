@@ -1,65 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] gamescope: correct executable only deps
-Date: Sat, 04 Oct 2025 22:12:27 +0000
-Message-ID: <448655.patch.d655901d6b55@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] gamescope: 3.16.14 -> 3.16.14.2
+Date: Sat, 04 Oct 2025 22:12:28 +0000
+Message-ID: <448655.patch.5c65f1db8ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <448655@nixpkgs.nixlore.dev>
 References: <448655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448655/commits/d655901d6b55bd38791dc04c0a20372b27935c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448655/commits/5c65f1db8ffa2edd0b3d616ef1646dd69b416b09
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This significantly shrinks the build closure of gamescope-wsi on i686.
-
-(cherry picked from commit 207a3e468b6e1014711f0b34fddf68d162d81426)
+(cherry picked from commit ba71ac22f2e20abbe855a13da76a8db7d1d40db3)
 ---
- pkgs/by-name/ga/gamescope/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/ga/gamescope/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index fc9286bf22b9..8c9bff5a8e87 100644
+index 8c9bff5a8e87..522103f30c24 100644
 --- a/pkgs/by-name/ga/gamescope/package.nix
 +++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -108,10 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     ninja
-     wayland-scanner
--    # For `libdisplay-info`
--    python3
--    hwdata
--    edid-decode
-+
-     # For OpenVR
-     cmake
+@@ -49,14 +49,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gamescope";
+-  version = "3.16.14";
++  version = "3.16.14.2";
  
-@@ -121,6 +118,11 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals enableExecutable [
-     makeBinaryWrapper
-     glslang
-+
-+    # For `libdisplay-info`
-+    python3
-+    hwdata
-+    edid-decode
-   ];
+   src = fetchFromGitHub {
+     owner = "ValveSoftware";
+     repo = "gamescope";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-i1a3nTospbGR/uPbwuM0z6cATANvw3QCFXd99e3tXCs=";
++    hash = "sha256-l8SK8LQmFK0KeWxag7CX2lnME+HOvGpn4s3FqUNsK1Q=";
+   };
  
-   buildInputs = [
-@@ -130,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
-     wayland
-     wayland-protocols
-     vulkan-loader
--    luajit
-   ]
-   ++ lib.optionals enableWsi [
-     vulkan-headers
-@@ -160,6 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pixman
-       libcap
-       lcms
-+      luajit
-     ]
-   );
- 
+   patches = [
