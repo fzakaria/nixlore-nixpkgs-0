@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php81: remove
-Date: Sat, 04 Oct 2025 07:54:32 +0000
-Message-ID: <448348.r3301669905@nixpkgs.nixlore.dev>
-In-Reply-To: <448348@nixpkgs.nixlore.dev>
-References: <448348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove aidalgol
+Date: Sat, 04 Oct 2025 07:55:55 +0000
+Message-ID: <448386.c3368004999@nixpkgs.nixlore.dev>
+In-Reply-To: <448386@nixpkgs.nixlore.dev>
+References: <448386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448348#pullrequestreview-3301669905
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448386#issuecomment-3368004999
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Sad to see you go! Thanks for your work so far.
