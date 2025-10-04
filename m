@@ -1,22 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: add secretSettings option
-Date: Sat, 04 Oct 2025 09:21:47 +0000
-Message-ID: <448238.c3368064208@nixpkgs.nixlore.dev>
-In-Reply-To: <448238@nixpkgs.nixlore.dev>
-References: <448238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Python.gst-python: fixes, gst_all_1.gst-plugins-rs: disable broken test on Darwin
+Date: Sat, 04 Oct 2025 09:21:50 +0000
+Message-ID: <448371.r3301705335@nixpkgs.nixlore.dev>
+In-Reply-To: <448371@nixpkgs.nixlore.dev>
+References: <448371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448238#issuecomment-3368064208
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448371#pullrequestreview-3301705335
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I came up with a good (and more general) solution but it will take me a while to implement.
-The idea is to specify
-```
-secretSettings.".oauth.clientSecret" = "/path/to/secret";
-```
-where `.oauth.clientSecret` is a [JQ object identifier-index](https://jqlang.org/manual/#object-identifier-index).
+Thanks.
 
-Anyway, it's not nice that nobody made their own PR addressing https://github.com/NixOS/nixpkgs/issues/369379 but now people complain about my solution.
+> Fetches sources from GitLab rather than using `fetchurl` (the latter doesn't have a consistently stable hash)
+
+Are you sure? These are signed tarballs on download server, last modified at 2025-03-11 20:23 according to the [file listing](https://gstreamer.freedesktop.org/src/gst-python/) so if they changed, something nefarious might be going on.
+
+I tried to verify the checksum locally and it matches to the one in the Nix expression and in the `sha256sum` file on the download server
+
+```ShellSession
+$ sha256sum gst-python-1.26.0.tar.xz 
+e5046a05d77abb15671ad01cd1908d17d62e5a06f5d7841be4342ade2a3fb8db  gst-python-1.26.0.tar.xz
+
+$ nix hash convert --hash-algo sha256 e5046a05d77abb15671ad01cd1908d17d62e5a06f5d7841be4342ade2a3fb8db
+sha256-5QRqBdd6uxVnGtAc0ZCNF9YuWgb114Qb5DQq3io/uNs=
+```
+
+Generally, I prefer to use whatever download method upstream recommends, as it is likely the best tested one and in this case it is the tarball (https://gstreamer.freedesktop.org/modules/gst-python.html). The Freedesktop GitLab instance was also pretty unstable in the past.
