@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] home-assistant-custom-components.xiaomi_miot: 1.0.21 -> 1.1.0
-Date: Sat, 04 Oct 2025 14:59:04 +0000
-Message-ID: <448555.patch.ab4a9f209761@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] immich: fix immich-admin CLI
+Date: Sat, 04 Oct 2025 14:59:05 +0000
+Message-ID: <448555.patch.6843d25e6b83@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/ab4a9f209761340dbae4837037add475ff89c55b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/6843d25e6b83bcd884be874560c29b3ba57952b7
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This also renames the executable from admin-cli to immich-admin,
+aligning with upstream.
 ---
- .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
+ pkgs/by-name/im/immich/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-index a001489108ff..3752430c2334 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "al-one";
-   domain = "xiaomi_miot";
--  version = "1.0.21";
-+  version = "1.1.0";
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index c5e047a40758..f840326475f6 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -224,9 +224,9 @@ stdenv.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "al-one";
-     repo = "hass-xiaomi-miot";
-     rev = "v${version}";
--    hash = "sha256-P/IcWaBv+yj9bMeSm/vDtht0S7YQPOb0+/rWR7DLiJU=";
-+    hash = "sha256-nTxi8bKelHbhs1ivmr+LGHLMrnlRUQYfy+ARHdeVM0Q=";
-   };
+     echo '${builtins.toJSON buildLock}' > "$packageOut/build/build-lock.json"
  
-   dependencies = [
+-    makeWrapper '${lib.getExe nodejs}' "$out/bin/admin-cli" \
++    makeWrapper '${lib.getExe nodejs}' "$out/bin/immich-admin" \
+       --add-flags "$packageOut/dist/main" \
+-      --add-flags cli
++      --add-flags immich-admin
+     makeWrapper '${lib.getExe nodejs}' "$out/bin/server" \
+       --add-flags "$packageOut/dist/main" \
+       --chdir "$packageOut" \
