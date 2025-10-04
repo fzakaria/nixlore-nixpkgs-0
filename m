@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hackeryarn" <hackeryarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.isal: 1.7.2 -> 1.8.0
-Date: Sat, 04 Oct 2025 21:22:57 +0000
-Message-ID: <446980.merged.1759612977@nixpkgs.nixlore.dev>
-In-Reply-To: <446980@nixpkgs.nixlore.dev>
-References: <446980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mudita-center: init at 3.2.0
+Date: Sat, 04 Oct 2025 21:58:50 +0000
+Message-ID: <446727.c3368563538@nixpkgs.nixlore.dev>
+In-Reply-To: <446727@nixpkgs.nixlore.dev>
+References: <446727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446980
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446727#issuecomment-3368563538
+X-GitHub-Login: hackeryarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f340cb1d833adea5e52ba3eeeff379d8696c8319.
+@qzylinra would you mind giving this another look? I believe I addressed all your suggestions.
