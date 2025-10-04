@@ -1,55 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] gnome-manuals: init at 49.0
-Date: Sat, 04 Oct 2025 22:28:44 +0000
-Message-ID: <448659@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] WIP: update.nix: use Unicode arrow
+Date: Sat, 04 Oct 2025 22:28:45 +0000
+Message-ID: <448659.patch.7414527f55c4@nixpkgs.nixlore.dev>
+In-Reply-To: <448659@nixpkgs.nixlore.dev>
+References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/7414527f55c4d7e7411be4819e392060bc167a90
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to https://github.com/NixOS/nixpkgs/pull/440720
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/scripts/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448659
-base-commit: 46391794055c11ed20e22656127d4f728dc1b263
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+index ca35f04d1285..d4fec082680c 100644
+--- a/maintainers/scripts/update.py
++++ b/maintainers/scripts/update.py
+@@ -304,7 +304,7 @@ async def commit_changes(
+         # Git can only handle a single index operation at a time
+         async with merge_lock:
+             await check_subprocess_output("git", "add", *change["files"], cwd=worktree)
+-            commit_message = "{attrPath}: {oldVersion} -> {newVersion}".format(**change)
++            commit_message = "{attrPath}: {oldVersion} → {newVersion}".format(**change)
+             if "commitMessage" in change:
+                 commit_message = change["commitMessage"]
+             elif "commitBody" in change:
