@@ -1,27 +1,19 @@
 From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grayjay: 9 -> 10
-Date: Sat, 04 Oct 2025 13:17:44 +0000
-Message-ID: <448247.c3368220990@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 13:17:45 +0000
+Message-ID: <448247.r3301854947@nixpkgs.nixlore.dev>
 In-Reply-To: <448247@nixpkgs.nixlore.dev>
 References: <448247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448247#issuecomment-3368220990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448247#pullrequestreview-3301854947
 X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 448247`
-Commit: `151f6c486c2e0e13578c265b6326723f8c928d2d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grayjay
+Reviewed-by: MrSom3body <MrSom3body@users.noreply.github.com>
