@@ -1,23 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 26.0.1-57243 -> 26.1.1-57288
-Date: Sat, 04 Oct 2025 10:19:29 +0000
-Message-ID: <448165.rc2403895140@nixpkgs.nixlore.dev>
-In-Reply-To: <448165.patch.cf2677a91807@nixpkgs.nixlore.dev>
-References: <448165@nixpkgs.nixlore.dev> <448165.patch.cf2677a91807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.20 -> 1.6.21
+Date: Sat, 04 Oct 2025 10:20:20 +0000
+Message-ID: <448328.r3301739136@nixpkgs.nixlore.dev>
+In-Reply-To: <448328@nixpkgs.nixlore.dev>
+References: <448328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448165#discussion_r2403895140
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448328#pullrequestreview-3301739136
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -590,7 +598,7 @@ in
->  
->          netatop = callPackage ../os-specific/linux/netatop { };
->  
-> -        prl-tools = callPackage ../os-specific/linux/prl-tools { };
-> +        prl-tools = throw "Parallel Tools no longer provide any kernel module, please use pkgs.prl-tools instead.";
+Approved.
 
-The line should probably be moved somewhere with `lib.optionalAttrs config.allowAliases` in the file.
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
