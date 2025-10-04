@@ -1,22 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hetraeus" <hetraeus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Sat, 04 Oct 2025 17:23:31 +0000
-Message-ID: <448315.rc2404105043@nixpkgs.nixlore.dev>
-In-Reply-To: <448315.patch.3a633edf3184@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev> <448315.patch.3a633edf3184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isd: 0.5.1 -> 0.6.0
+Date: Sat, 04 Oct 2025 17:24:15 +0000
+Message-ID: <448529.closed.1759598655@nixpkgs.nixlore.dev>
+In-Reply-To: <448529@nixpkgs.nixlore.dev>
+References: <448529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404105043
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448529
+X-GitHub-Login: hetraeus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-> @@ -46,32 +57,46 @@ stdenv.mkDerivation (finalAttrs: {
->    cmakeFlags = lib.mapAttrsToList lib.cmakeBool finalAttrs.passthru.features;
->  
->    passthru = {
-> +    inherit runtimeDependencies;
-
-That fails to evaluate. Define it here, and use `finalAttrs.finalPackage.passthru.runtimeDependencies` in `postInstall`.
+Closed without merging.
