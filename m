@@ -1,103 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python313Packages.zundler: init at 0.3.0
-Date: Sat, 04 Oct 2025 23:55:58 +0000
-Message-ID: <448686.patch.de8ec6019ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] smbcrawler: init at 1.2.0
+Date: Sat, 04 Oct 2025 23:55:59 +0000
+Message-ID: <448686.patch.d78f8a5999f0@nixpkgs.nixlore.dev>
 In-Reply-To: <448686@nixpkgs.nixlore.dev>
 References: <448686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/de8ec6019ba9059f94a13536b19829efd32519d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686/commits/d78f8a5999f0fed81012af9a994478a8df585464
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bundle assets of distributed HTML docs into one self-contained
-HTML file
+Tool that takes credentials and a list of hosts and crawls
+through shares
 
-https://github.com/AdrianVollmer/Zundler
+https://github.com/SySS-Research/smbcrawler
 ---
- .../python-modules/zundler/default.nix        | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/zundler/default.nix
+ pkgs/by-name/sm/smbcrawler/package.nix | 60 ++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smbcrawler/package.nix
 
-diff --git a/pkgs/development/python-modules/zundler/default.nix b/pkgs/development/python-modules/zundler/default.nix
+diff --git a/pkgs/by-name/sm/smbcrawler/package.nix b/pkgs/by-name/sm/smbcrawler/package.nix
 new file mode 100644
-index 000000000000..2a1ac8f8195f
+index 000000000000..4938f1953c75
 --- /dev/null
-+++ b/pkgs/development/python-modules/zundler/default.nix
++++ b/pkgs/by-name/sm/smbcrawler/package.nix
 @@ -0,0 +1,60 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  lxml,
-+  nox,
-+  pytest-docker,
-+  pytest-selenium,
-+  pytestCheckHook,
-+  python-magic,
-+  selenium,
-+  sphinx,
++  python3,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "zundler";
-+  version = "0.3.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "smbcrawler";
++  version = "1.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "AdrianVollmer";
-+    repo = "Zundler";
++    owner = "SySS-Research";
++    repo = "smbcrawler";
 +    tag = version;
-+    hash = "sha256-RUzVeJLRB9y6lS0tCkseoFgND1MXT7s2o7vNuUpdRDE=";
++    hash = "sha256-9hom/4wNCiBp70s0a3K4dq1BOcoVV+yAeiPQlvQ7yUw=";
 +  };
 +
-+  build-system = [
++  build-system = with python3.pkgs; [
 +    hatch-vcs
 +    hatchling
 +  ];
 +
-+  dependencies = [
++  dependencies = with python3.pkgs; [
++    click
++    impacket
 +    lxml
++    peewee
++    python-libnmap
 +    python-magic
-+    sphinx
++    pyyaml
++    xdg-base-dirs
++    zundler
 +  ];
 +
-+  nativeCheckInputs = [
-+    nox
-+    pytestCheckHook
-+    pytest-docker
-+    pytest-selenium
-+    selenium
++  optional-dependencies = with python3.pkgs; {
++    binary-conversion = [
++      markitdown
++    ];
++  };
++
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "smbcrawler" ];
++
++  disabledTests = [
++    # Tests are container-based
++    "test_base_guest_access"
++    "test_full"
 +  ];
-+
-+  # Tests are container-based
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "zundler" ];
 +
 +  meta = {
-+    description = "Bundle assets of distributed HTML docs into one self-contained HTML file";
-+    homepage = "https://github.com/AdrianVollmer/Zundler";
-+    changelog = "https://github.com/AdrianVollmer/Zundler/releases/tag/${src.tag}";
++    description = "Tool that takes credentials and a list of hosts and crawls through shares";
++    homepage = "https://github.com/SySS-Research/smbcrawler";
++    changelog = "https://github.com/SySS-Research/smbcrawler/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "smbcrawler";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 560ecc8aa937..91b707f653e3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20617,6 +20617,8 @@ self: super: with self; {
- 
-   zulip-emoji-mapping = callPackage ../development/python-modules/zulip-emoji-mapping { };
- 
-+  zundler = callPackage ../development/python-modules/zundler { };
-+
-   zwave-js-server-python = callPackage ../development/python-modules/zwave-js-server-python { };
- 
-   zwave-me-ws = callPackage ../development/python-modules/zwave-me-ws { };
