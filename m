@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 7.2.10 -> 7.2.11
-Date: Sat, 04 Oct 2025 19:32:57 +0000
-Message-ID: <448604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 7.2.10 -> 7.2.11
+Date: Sat, 04 Oct 2025 19:32:58 +0000
+Message-ID: <448604.patch.0d1025647a7b@nixpkgs.nixlore.dev>
+In-Reply-To: <448604@nixpkgs.nixlore.dev>
+References: <448604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448604/commits/0d1025647a7b5812dc29373eedcec0a4d6da9d10
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,27 @@ Content-Transfer-Encoding: 8bit
 https://github.com/redis/redis/raw/7.2.11/00-RELEASENOTES
 
 Fixes: CVE-2025-49844, CVE-2025-46817, CVE-2025-46818, CVE-2025-46819
-
-cc #448600
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/redis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448604
-base-commit: e4e1aa9b219ffb5c3a515453dab8530655a81f59
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index 4f07669ec8e6..ed634109faf0 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+-  version = "7.2.10";
++  version = "7.2.11";
+ 
+   src = fetchFromGitHub {
+     owner = "redis";
+     repo = "redis";
+     rev = finalAttrs.version;
+-    hash = "sha256-1ls4BF6/L8DtsyfZqRrNuBzzyZBDdLURljHxFFzezPg=";
++    hash = "sha256-RwHJQ6gzgOHYUoffb4BJFLeQjWS4gzv2D08s1jE5BtQ=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc (fetchpatch2 {
