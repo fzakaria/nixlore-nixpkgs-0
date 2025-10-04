@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.turtle: fix mv not working on dirs
-Date: Sat, 04 Oct 2025 14:03:34 +0000
-Message-ID: <446337.c3368282986@nixpkgs.nixlore.dev>
-In-Reply-To: <446337@nixpkgs.nixlore.dev>
-References: <446337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.62.0 -> 0.64.0
+Date: Sat, 04 Oct 2025 14:12:30 +0000
+Message-ID: <446506.r3301892259@nixpkgs.nixlore.dev>
+In-Reply-To: <446506@nixpkgs.nixlore.dev>
+References: <446506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446337#issuecomment-3368282986
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446506#pullrequestreview-3301892259
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann are you going to handle the backport manually or will we not do it?
+Approved.
+
+Reviewed-by: athas <athas@users.noreply.github.com>
