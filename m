@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hullcaster: 0.1.2 -> 0.2.0
-Date: Sat, 04 Oct 2025 14:55:30 +0000
-Message-ID: <448510.c3368317563@nixpkgs.nixlore.dev>
-In-Reply-To: <448510@nixpkgs.nixlore.dev>
-References: <448510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-monado: 0-unstable-2024-06-21 -> 0-unstable-2025-09-25
+Date: Sat, 04 Oct 2025 14:55:37 +0000
+Message-ID: <448501.c3368317640@nixpkgs.nixlore.dev>
+In-Reply-To: <448501@nixpkgs.nixlore.dev>
+References: <448501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448510#issuecomment-3368317563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448501#issuecomment-3368317640
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448510`
-Commit: [`0680da7c792fbf15ce060171009a6c8d95824216`](https://github.com/NixOS/nixpkgs/commit/0680da7c792fbf15ce060171009a6c8d95824216) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0680da7c792fbf15ce060171009a6c8d95824216..pull/448510/head))
-Merge: [`4716bfbc8f5934b92012322a2326a2bc8392dc37`](https://github.com/NixOS/nixpkgs/commit/4716bfbc8f5934b92012322a2326a2bc8392dc37)
+Command: `nixpkgs-review pr 448501`
+Commit: [`56439c36cafeb8bf17c4a6d1167e5b9dea2d1bfd`](https://github.com/NixOS/nixpkgs/commit/56439c36cafeb8bf17c4a6d1167e5b9dea2d1bfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56439c36cafeb8bf17c4a6d1167e5b9dea2d1bfd..pull/448501/head))
+Merge: [`5cdacde4aafbd0d136129d0077cb92cd02ed65f7`](https://github.com/NixOS/nixpkgs/commit/5cdacde4aafbd0d136129d0077cb92cd02ed65f7)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245445425
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18245445484
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- hullcaster
+- basalt-monado
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- hullcaster
+- basalt-monado
