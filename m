@@ -1,79 +1,55 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: remove lib.options.mkPackageOptionMD
-Date: Sat, 04 Oct 2025 02:36:03 +0000
-Message-ID: <448409.patch.92aa5dc19052@nixpkgs.nixlore.dev>
-In-Reply-To: <448409@nixpkgs.nixlore.dev>
-References: <448409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-vipaccess: fix build
+Date: Sat, 04 Oct 2025 02:38:48 +0000
+Message-ID: <448410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448409/commits/92aa5dc190522f147873b17ebb8d31d7cf2787a8
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448410
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed this, as it was deprecated in 24.11 and was intended to be
-removed in 25.05. Better late than never.
----
- doc/release-notes/rl-2511.section.md              | 2 ++
- lib/default.nix                                   | 1 -
- lib/options.nix                                   | 7 -------
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 +-
- 4 files changed, 3 insertions(+), 9 deletions(-)
+- https://hydra.nixos.org/build/306972275
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 6a9a70ea60de..c1907d6f1342 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -297,6 +297,8 @@
- - `reaction` has been updated to version 2, which includes some breaking changes.
-   For more information, [check the release article](https://blog.ppom.me/en-reaction-v2).
- 
-+- `lib.options.mkPackageOptionMD` has been removed, following its deprecation in NixOS 24.11. Use `lib.options.mkPackageOption` instead.
-+
- - The `buildPythonPackage` and `buildPythonApplication` functions now require
-   an explicit `format` attribute. Previously the default format used setuptools
-   and called `setup.py` from the source tree, which is deprecated.
-diff --git a/lib/default.nix b/lib/default.nix
-index de38409b8c67..3e8fdd1c762d 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -505,7 +505,6 @@ let
-         unknownModule
-         mkOption
-         mkPackageOption
--        mkPackageOptionMD
-         literalMD
-         ;
-       inherit (self.types)
-diff --git a/lib/options.nix b/lib/options.nix
-index 0771c5cc2d7d..75f8bfa2535c 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -344,13 +344,6 @@ rec {
-       }
-     );
- 
--  /**
--    Deprecated alias of mkPackageOption, to be removed in 25.05.
--
--    Previously used to create options with markdown documentation, which is no longer required.
--  */
--  mkPackageOptionMD = lib.warn "mkPackageOptionMD is deprecated and will be removed in 25.05; please use mkPackageOption." mkPackageOption;
--
-   /**
-     This option accepts arbitrary definitions, but it does not produce an option value.
- 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index f0fac1194f2f..76b414a871ca 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -1066,7 +1066,7 @@ Module System:
- 
- ### Deprecations {#sec-release-24.11-lib-deprecations}
- 
--- [`lib.options.mkPackageOptionMD`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.options.mkPackageOptionMD) is now obsolete; use the identical [`lib.options.mkPackageOption`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.options.mkPackageOption) instead.
-+- `lib.options.mkPackageOptionMD` is now obsolete; use the identical [`lib.options.mkPackageOption`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.options.mkPackageOption) instead.
- - `lib.misc.mapAttrsFlatten` is now formally deprecated and will be removed in future releases; use the identical [`lib.attrsets.mapAttrsToList`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.attrsets.mapAttrsToList) instead.
- - `lib.isInOldestRelease`: Renamed to [`oldestSupportedReleaseIsAtLeast`](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.trivial.oldestSupportedReleaseIsAtLeast) and deprecated.
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448410
+base-commit: ebf587f91e01917edb0aacf9e7ff7996a5fbfbd8
