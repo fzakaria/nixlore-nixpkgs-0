@@ -1,37 +1,32 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbb_2022: fix build for RiscV
-Date: Sat, 04 Oct 2025 10:26:07 +0000
-Message-ID: <448502.patch.0a15e308790d@nixpkgs.nixlore.dev>
-In-Reply-To: <448502@nixpkgs.nixlore.dev>
-References: <448502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 26.0.1-57243 -> 26.1.1-57288
+Date: Sat, 04 Oct 2025 10:26:10 +0000
+Message-ID: <448165.c3368105429@nixpkgs.nixlore.dev>
+In-Reply-To: <448165@nixpkgs.nixlore.dev>
+References: <448165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448502/commits/0a15e308790d260aba7e29ca59f78bb9ca2b4571
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448165#issuecomment-3368105429
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbb_2022/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tb/tbb_2022/package.nix b/pkgs/by-name/tb/tbb_2022/package.nix
-index 807ca45e9038..c9c3e00b6298 100644
---- a/pkgs/by-name/tb/tbb_2022/package.nix
-+++ b/pkgs/by-name/tb/tbb_2022/package.nix
-@@ -67,9 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
-     NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=stringop-overflow";
- 
-     # Fix undefined reference errors with version script under LLVM.
--    NIX_LDFLAGS = lib.optionalString (
--      stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
--    ) "--undefined-version";
-+    NIX_LDFLAGS =
-+      lib.optionalString (
-+        stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
-+      ) "--undefined-version"
-+      + lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448165`
+Commit: `cf2677a918075e1dd0a7f834b2b8a67fb0961501`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- prl-tools
