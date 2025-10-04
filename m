@@ -1,30 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish: fix cross compilation
-Date: Sat, 04 Oct 2025 05:21:53 +0000
-Message-ID: <448440.c3367915829@nixpkgs.nixlore.dev>
-In-Reply-To: <448440@nixpkgs.nixlore.dev>
-References: <448440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] nvchecker: 2.18 -> 2.19; modernize
+Date: Sat, 04 Oct 2025 05:22:35 +0000
+Message-ID: <448446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448440#issuecomment-3367915829
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #444446.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448440 --package pkgsCross.riscv64.varnish --package pkgsCross.aarch64-multiplatform.varnish`
-Commit: `5bd1cdfead8cd8cc2f07058a4e5516c76b214cd7`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- pkgsCross.aarch64-multiplatform.varnish
-- pkgsCross.aarch64-multiplatform.varnish.dev (pkgsCross.aarch64-multiplatform.varnish.dev.dev)
-- pkgsCross.riscv64.varnish
-- pkgsCross.riscv64.varnish.dev (pkgsCross.riscv64.varnish.dev.dev)
+GitHub: https://github.com/NixOS/nixpkgs/pull/448446
+base-commit: 94f5786fd406fa646ca0be13f242d2664a6909e0
