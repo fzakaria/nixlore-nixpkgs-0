@@ -1,41 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_glib:_2.84.3_=E2=86=92_2.86.0?=
-Date: Sat, 04 Oct 2025 22:30:07 +0000
-Message-ID: <448659.patch.32f8884c4e86@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_gi-docgen:_2025.3_=E2=86=92_2025.4?=
+Date: Sat, 04 Oct 2025 22:30:08 +0000
+Message-ID: <448659.patch.81ef8d574f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/32f8884c4e86125b9a1abac5ca9865608f61571f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/81ef8d574f1d49d2ceee2d01cf3b5ec53c6de530
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.84.3...2.86.0
+https://gitlab.gnome.org/GNOME/gi-docgen/-/compare/2025.3...2025.4
 ---
- pkgs/by-name/gl/glib/package.nix | 4 ++--
+ pkgs/by-name/gi/gi-docgen/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-index 763bb75f6956..91ef5d200fc9 100644
---- a/pkgs/by-name/gl/glib/package.nix
-+++ b/pkgs/by-name/gl/glib/package.nix
-@@ -74,7 +74,7 @@ in
+diff --git a/pkgs/by-name/gi/gi-docgen/package.nix b/pkgs/by-name/gi/gi-docgen/package.nix
+index b1e6d687cd78..1ff554f2f4a5 100644
+--- a/pkgs/by-name/gi/gi-docgen/package.nix
++++ b/pkgs/by-name/gi/gi-docgen/package.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.84.3";
-+  version = "2.86.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gi-docgen";
+-  version = "2025.3";
++  version = "2025.4";
  
-   outputs = [
-     "bin"
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    hash = "sha256-qk+HwyJb9XyoXzIIiPdISQGheTTKNwI8O9hDWnLbhj4=";
-+    hash = "sha256-tXOZctc3z7DW/R5/Fj3+ZQ4uA3QLs7jUCOTR+upYDW0=";
+     url = "mirror://gnome/sources/gi-docgen/${lib.versions.major version}/gi-docgen-${version}.tar.xz";
+-    hash = "sha256-iomli8D3ffw+iioONJf8OfVBOuNeVZfp7GFgq/juFNg=";
++    hash = "sha256-Zshl1Fn+vfteQHiojfBhg2IMPpH3JtHcYI2I7jYFUm4=";
    };
  
-   patches =
+   depsBuildBuild = [
