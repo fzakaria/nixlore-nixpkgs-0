@@ -1,19 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nvchecker: 2.18 -> 2.19; modernize
-Date: Sat, 04 Oct 2025 08:34:54 +0000
-Message-ID: <448446.r3301685469@nixpkgs.nixlore.dev>
-In-Reply-To: <448446@nixpkgs.nixlore.dev>
-References: <448446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
+Date: Sat, 04 Oct 2025 08:37:56 +0000
+Message-ID: <448244.r3301686502@nixpkgs.nixlore.dev>
+In-Reply-To: <448244@nixpkgs.nixlore.dev>
+References: <448244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448446#pullrequestreview-3301685469
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#pullrequestreview-3301686502
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
