@@ -1,47 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nebkor" <nebkor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 15.0.0 -> 15.0.3
-Date: Sat, 04 Oct 2025 23:53:43 +0000
-Message-ID: <448684.patch.d6c53aedacfd@nixpkgs.nixlore.dev>
-In-Reply-To: <448684@nixpkgs.nixlore.dev>
-References: <448684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update jocalsend to latest version, 1.618033988.
+Date: Sat, 04 Oct 2025 23:55:15 +0000
+Message-ID: <448685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448684/commits/d6c53aedacfddeada5a1f348ad7ce6b257757878
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448685
+X-GitHub-Login: nebkor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates `jocalsend` package to latest release, which includes some minor performance enhancements and bugfixes.
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 8016457a79db..8be9245e312e 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -14,13 +14,13 @@
- 
- buildNpmPackage rec {
-   pname = "super-productivity";
--  version = "15.0.0";
-+  version = "15.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "johannesjo";
-     repo = "super-productivity";
-     tag = "v${version}";
--    hash = "sha256-Wik0u5NXWhQUWQar9yV4DkAIYZHOaC7FlhAM+YXWFBA=";
-+    hash = "sha256-Nc9S8vAj8HFFSkVexBpHW1Sd3hGSVNqY0YRWeDyOA3w=";
- 
-     postFetch = ''
-       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
-@@ -63,7 +63,7 @@ buildNpmPackage rec {
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--      hash = "sha256-+lpK8SnXvk33hc/Pmv5g88/gQAT5tHgNDOCetOLgmnU=";
-+      hash = "sha256-PilTsWaNCP6OTFCgIKtwxLGjUCKpCM+HLXwpWNwYTtA=";
-     }
-   );
- 
+[Link to git diff and list of commits since the last release](https://git.kittencollective.com/nebkor/joecalsend/compare/1.61803398...1.618033988).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448685
+base-commit: 8cb81775aa332e9ad9f9a005429408fef1050eea
