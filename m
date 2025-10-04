@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 1.4.0 -> 1.5.0
-Date: Sat, 04 Oct 2025 16:25:36 +0000
-Message-ID: <448441.c3368393913@nixpkgs.nixlore.dev>
-In-Reply-To: <448441@nixpkgs.nixlore.dev>
-References: <448441@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
+Date: Sat, 04 Oct 2025 16:25:48 +0000
+Message-ID: <448315.rc2404077501@nixpkgs.nixlore.dev>
+In-Reply-To: <448315.patch.3a633edf3184@nixpkgs.nixlore.dev>
+References: <448315@nixpkgs.nixlore.dev> <448315.patch.3a633edf3184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448441#issuecomment-3368393913
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2404077501
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
+> @@ -50,19 +56,33 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  runtimeDependencies = [
+> +    airspy
+> +    hackrf
+> +    libiio
+> +    limesuite
+> +    rtl-sdr
+> +  ];
+
+I'd put this in the `passthru`, to allow users to modify this list a bit.
