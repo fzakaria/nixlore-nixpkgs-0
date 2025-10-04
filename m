@@ -1,39 +1,48 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_fixup!_gnome-initial-setup:_48.1_=E2=86=92_49.b?= =?utf-8?q?eta.1?=
-Date: Sat, 04 Oct 2025 22:30:20 +0000
-Message-ID: <448659.patch.9b570c39ce15@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_fixup!_mutter:_48.4_=E2=86=92_49.rc?=
+Date: Sat, 04 Oct 2025 22:30:21 +0000
+Message-ID: <448659.patch.64fd005d7004@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/9b570c39ce152663ab4e4bd900eb5c07799e2711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/64fd005d7004ca369934b396109c3c9d4d68645a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bd1ceca3cb44b1a01616969bc9d94dbeeff3e55)
+(cherry picked from commit 085946d1f2fd7b6075a5bd414b4efbaea915500f)
 ---
- pkgs/by-name/gn/gnome-initial-setup/0001-fix-paths.patch | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/by-name/mu/mutter/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gn/gnome-initial-setup/0001-fix-paths.patch b/pkgs/by-name/gn/gnome-initial-setup/0001-fix-paths.patch
-index f3cd9f6f0427..f429b4830144 100644
---- a/pkgs/by-name/gn/gnome-initial-setup/0001-fix-paths.patch
-+++ b/pkgs/by-name/gn/gnome-initial-setup/0001-fix-paths.patch
-@@ -25,15 +25,6 @@ index 196abf6..613d0e5 100644
-  	g_spawn_command_line_async (commandline, NULL);
-  	g_free (commandline);
-  
--@@ -831,7 +831,7 @@ cc_input_chooser_class_init (CcInputChooserClass *klass)
--                 g_param_spec_string ("showing-extra", "", "", "",
--                                      G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
-- 
---	signals[CHANGED] = 
--+	signals[CHANGED] =
-- 		g_signal_new ("changed",
-- 			      G_TYPE_FROM_CLASS (object_class),
-- 			      G_SIGNAL_RUN_FIRST,
- diff --git a/gnome-initial-setup/pages/timezone/tz.h b/gnome-initial-setup/pages/timezone/tz.h
- index a2376f8..5cb7bc9 100644
- --- a/gnome-initial-setup/pages/timezone/tz.h
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 03b434ad26b4..680090e7f3ce 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -39,6 +39,7 @@
+   libdrm,
+   libgbm,
+   libei,
++  libepoxy,
+   libdisplay-info,
+   gsettings-desktop-schemas,
+   glib,
+@@ -141,6 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libdrm
+     libgbm
+     libei
++    libepoxy
+     libdisplay-info
+     libGL
+     libgudev
+@@ -206,7 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+ 
+   passthru = {
+-    libmutter_api_version = "16"; # bumped each dev cycle
++    libmutter_api_version = "17"; # bumped each dev cycle
+     libdir = "${finalAttrs.finalPackage}/lib/mutter-${finalAttrs.passthru.libmutter_api_version}";
+ 
+     tests = {
