@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crush: 0.9.2 -> 0.11.2
-Date: Sat, 04 Oct 2025 08:11:00 +0000
-Message-ID: <448467.patch.6c1296c39c35@nixpkgs.nixlore.dev>
-In-Reply-To: <448467@nixpkgs.nixlore.dev>
-References: <448467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php81: remove
+Date: Sat, 04 Oct 2025 08:11:47 +0000
+Message-ID: <448348.rc2403844757@nixpkgs.nixlore.dev>
+In-Reply-To: <448348.rc2403840012@nixpkgs.nixlore.dev>
+References: <448348@nixpkgs.nixlore.dev> <448348.rc2403840012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448467/commits/6c1296c39c35de29d741e735b611218e92d33125
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448348#discussion_r2403844757
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/un/unit/package.nix b/pkgs/by-name/un/unit/package.nix
+> @@ -8,9 +8,7 @@
+>    withPython3 ? true,
+>    python3,
+>    ncurses,
+> -  withPHP81 ? true,
+> -  php81,
+> -  withPHP82 ? false,
+> +  withPHP82 ? true,
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index 10165ff07454..24285d6948df 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGo125Module (finalAttrs: {
-   pname = "crush";
--  version = "0.9.2";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "crush";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VFAGjNtXKNjkv8Ryi28oFN/uLomXXdw6NFtyjT3pMEY=";
-+    hash = "sha256-vBjyykNSQ6Mq7OMRS0cCSHa8LUrIcfk9cr66ViU9z54=";
-   };
- 
--  vendorHash = "sha256-ktF3kIr143uPwiEbgafladZRqIsmG6jI2BeumGSu82U=";
-+  vendorHash = "sha256-KaEPF4h5XqCjh91/KmB+AoiQK+fUmGEP0Lnyfe2qEZc=";
- 
-   # rename TestMain to prevent it from running, as it panics in the sandbox.
-   postPatch = ''
+(just to mention it as extra information, it should even support [php85](https://github.com/nginx/unit/blob/ad736f9f4fddd844aed1eb6ee8a9dc88df5533fb/CHANGES#L12). Not something for this PR, but just wanted to mention it if someone maintaining the package sees this)
