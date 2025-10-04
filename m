@@ -1,25 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
-Date: Fri, 03 Oct 2025 19:35:38 +0000
-Message-ID: <437723.c3366975323@nixpkgs.nixlore.dev>
-In-Reply-To: <437723@nixpkgs.nixlore.dev>
-References: <437723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpccm: 23.11.0 -> 25.9.0
+Date: Sat, 04 Oct 2025 01:59:58 +0000
+Message-ID: <437956.r3301435236@nixpkgs.nixlore.dev>
+In-Reply-To: <437956@nixpkgs.nixlore.dev>
+References: <437956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3366975323
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437956#pullrequestreview-3301435236
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you confirm again, is this `config` being a fixpoint? If so, mayve add two three words to the comment above the snippet
+Changes requested.
 
-On October 3, 2025 6:59:40 PM UTC, Connor Baker ***@***.***> wrote:
->@ConnorBaker commented on this pull request.
->
->
->
->On pkgs/top-level/config.nix:
->
->Make sure that specifying these as config options doesn't change evaluation semantics. (Note to self: this was observed while tooling around in `nix-nixpkgs-review` trying to generate attribute paths of packages which depend on CUDA.)
->
+```
+Traceback (most recent call last):
+  File "/nix/store/psj08x1aky1a3hkjj776wqvy9qy961xx-python3.13-hpccm-25.3.0/bin/.hpccm-wrapped", line 6, in <module>
+    from hpccm.cli import main
+  File "/nix/store/psj08x1aky1a3hkjj776wqvy9qy961xx-python3.13-hpccm-25.3.0/lib/python3.13/site-packages/hpccm/__init__.py", line 25, in <module>
+    from hpccm.Stage import Stage
+  File "/nix/store/psj08x1aky1a3hkjj776wqvy9qy961xx-python3.13-hpccm-25.3.0/lib/python3.13/site-packages/hpccm/Stage.py", line 25, in <module>
+    import hpccm.config
+  File "/nix/store/psj08x1aky1a3hkjj776wqvy9qy961xx-python3.13-hpccm-25.3.0/lib/python3.13/site-packages/hpccm/config.py", line 25, in <module>
+    from packaging.version import Version
+ModuleNotFoundError: No module named 'packaging'
+```
