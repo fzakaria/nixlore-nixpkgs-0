@@ -1,34 +1,47 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] buddy: switch license to mit-buddy
-Date: Sat, 04 Oct 2025 14:58:51 +0000
-Message-ID: <448555.patch.851d9a470453@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] kimai: 2.38.0 -> 2.40.0
+Date: Sat, 04 Oct 2025 14:58:52 +0000
+Message-ID: <448555.patch.a0c528a28f81@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/851d9a470453e02181e7d75f36f65aa94b3835b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/a0c528a28f813f3b44a559a2aaecf977d91f2d17
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buddy/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ki/kimai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buddy/package.nix b/pkgs/by-name/bu/buddy/package.nix
-index 9ca2ad864f4b..f47823a3c8fe 100644
---- a/pkgs/by-name/bu/buddy/package.nix
-+++ b/pkgs/by-name/bu/buddy/package.nix
-@@ -27,7 +27,10 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://sourceforge.net/projects/buddy/";
-     description = "Binary decision diagram package";
--    license = "as-is";
-+    license = {
-+      url = "https://sourceforge.net/p/buddy/gitcode/ci/master/tree/README";
-+      fullName = "Buddy License";
-+    };
+diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
+index 90106f4ecda3..8ac6d55981a9 100644
+--- a/pkgs/by-name/ki/kimai/package.nix
++++ b/pkgs/by-name/ki/kimai/package.nix
+@@ -7,13 +7,13 @@
  
-     platforms = lib.platforms.unix; # Once had cygwin problems
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "kimai";
+-  version = "2.38.0";
++  version = "2.40.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kimai";
+     repo = "kimai";
+     tag = finalAttrs.version;
+-    hash = "sha256-4wi87RvNrfd6vmRG/w6BY84j9NxXqNpAD/rfFN93QyY=";
++    hash = "sha256-/962VDi/50PMfSjMtJtlR9uIbJSzkF7kSQiRzb6o+SI=";
    };
+ 
+   php = php.buildEnv {
+@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-U9yBSHL3682dWf2VZDw6/CiSmHLMS0EO/o/JgWbfwVM=";
++  vendorHash = "sha256-I4v4WkPGLc8vBPjCiYzPxcLn4rH3HWtQXSqwGVKXeGg=";
+ 
+   composerNoPlugins = false;
+   composerNoScripts = false;
