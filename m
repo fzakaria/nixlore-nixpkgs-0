@@ -1,167 +1,203 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] kdiskmark: migrate to by-name, move out of top-level
-Date: Sat, 04 Oct 2025 16:24:56 +0000
-Message-ID: <448571.patch.226c340d7edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] whitesur-kde: migrate to by-name, move out of top-level
+Date: Sat, 04 Oct 2025 16:24:57 +0000
+Message-ID: <448571.patch.2a0a311a4d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <448571@nixpkgs.nixlore.dev>
 References: <448571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571/commits/226c340d7edd983cfbf138c999968a2f75d74c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448571/commits/2a0a311a4d5cfe772c6cf13b6b6e4279e509c378
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kd/kdiskmark/package.nix        | 58 ++++++++++++++++++
- pkgs/tools/filesystems/kdiskmark/default.nix | 62 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 58 insertions(+), 64 deletions(-)
- create mode 100644 pkgs/by-name/kd/kdiskmark/package.nix
- delete mode 100644 pkgs/tools/filesystems/kdiskmark/default.nix
+ pkgs/by-name/wh/whitesur-kde/package.nix  | 78 +++++++++++++++++++++++
+ pkgs/data/themes/whitesur-kde/default.nix | 78 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 78 insertions(+), 80 deletions(-)
+ create mode 100644 pkgs/by-name/wh/whitesur-kde/package.nix
+ delete mode 100644 pkgs/data/themes/whitesur-kde/default.nix
 
-diff --git a/pkgs/by-name/kd/kdiskmark/package.nix b/pkgs/by-name/kd/kdiskmark/package.nix
+diff --git a/pkgs/by-name/wh/whitesur-kde/package.nix b/pkgs/by-name/wh/whitesur-kde/package.nix
 new file mode 100644
-index 000000000000..70aab77d7243
+index 000000000000..3c42179c86a0
 --- /dev/null
-+++ b/pkgs/by-name/kd/kdiskmark/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/wh/whitesur-kde/package.nix
+@@ -0,0 +1,78 @@
 +{
-+  stdenv,
 +  lib,
-+  fio,
-+  cmake,
++  stdenvNoCC,
 +  fetchFromGitHub,
-+  kdePackages,
++  gitUpdater,
 +}:
-+stdenv.mkDerivation rec {
-+  pname = "kdiskmark";
-+  version = "3.2.0";
++
++# NOTE:
++#
++# In order to use the whitesur sddm themes, the packages
++# kdePackages.plasma-desktop and kdePackages.qtsvg should be added to
++# the option services.displayManager.sddm.extraPackages of the sddm
++# module:
++#
++# environment.systemPackages = with pkgs; [
++#   whitesur-kde
++# ];
++#
++# services.displayManager.sddm = {
++#     enable = true;
++#     package = pkgs.kdePackages.sddm;
++#     theme = "WhiteSur-dark";
++#     extraPackages = with pkgs; [
++#       kdePackages.plasma-desktop
++#       kdePackages.qtsvg
++#     ];
++# };
++
++stdenvNoCC.mkDerivation rec {
++  pname = "whitesur-kde";
++  version = "2024-11-18";
 +
 +  src = fetchFromGitHub {
-+    owner = "jonmagon";
-+    repo = "kdiskmark";
++    owner = "vinceliuice";
++    repo = "whitesur-kde";
 +    rev = version;
-+    hash = "sha256-b42PNUrG10RyGct6dPtdT89oO222tEovkSPoRcROfaQ=";
-+    fetchSubmodules = true;
++    hash = "sha256-052mKpf8e5pSecMzaWB3McOZ/uAqp/XGJjcVWnlKPLE=";
 +  };
 +
-+  nativeBuildInputs = with kdePackages; [
-+    cmake
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
++  postPatch = ''
++    patchShebangs install.sh sddm/install.sh
 +
-+  buildInputs = with kdePackages; [
-+    qtbase
-+    qttools
-+    polkit-qt-1
-+  ];
++    substituteInPlace install.sh \
++      --replace-fail '[ "$UID" -eq "$ROOT_UID" ]' true \
++      --replace-fail /usr $out \
++      --replace-fail '"$HOME"/.Xresources' $out/doc/.Xresources
 +
-+  preConfigure = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \$\{POLKITQT-1_POLICY_FILES_INSTALL_DIR\} $out/share/polkit-1/actions
++    substituteInPlace sddm/install.sh \
++      --replace-fail '[ "$UID" -eq "$ROOT_UID" ]' true \
++      --replace-fail /usr $out \
++      --replace-fail 'REO_DIR="$(cd $(dirname $0) && pwd)"' 'REO_DIR=sddm'
++
++    substituteInPlace sddm/*/Main.qml \
++      --replace-fail /usr $out
 +  '';
 +
-+  qtWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ fio ])
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  meta = with lib; {
-+    description = "HDD and SSD benchmark tool with a friendly graphical user interface";
-+    longDescription = ''
-+      If kdiskmark is not run as root it can rely on polkit to get the necessary
-+      privileges. In this case you must install it with `environment.systemPackages`
-+      on NixOS, nix-env will not work.
-+    '';
-+    homepage = "https://github.com/JonMagon/KDiskMark";
-+    maintainers = [ maintainers.symphorien ];
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    mainProgram = "kdiskmark";
++    mkdir -p $out/doc
++    name= ./install.sh
++
++    mkdir -p $out/share/sddm/themes
++    sddm/install.sh
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "MacOS big sur like theme for KDE Plasma desktop";
++    homepage = "https://github.com/vinceliuice/WhiteSur-kde";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.romildo ];
 +  };
 +}
-diff --git a/pkgs/tools/filesystems/kdiskmark/default.nix b/pkgs/tools/filesystems/kdiskmark/default.nix
+diff --git a/pkgs/data/themes/whitesur-kde/default.nix b/pkgs/data/themes/whitesur-kde/default.nix
 deleted file mode 100644
-index c401567ed9b4..000000000000
---- a/pkgs/tools/filesystems/kdiskmark/default.nix
+index 3c42179c86a0..000000000000
+--- a/pkgs/data/themes/whitesur-kde/default.nix
 +++ /dev/null
-@@ -1,62 +0,0 @@
+@@ -1,78 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  wrapQtAppsHook,
--  qtbase,
--  qttools,
--  fio,
--  cmake,
--  polkit-qt-1,
--  extra-cmake-modules,
+-  stdenvNoCC,
 -  fetchFromGitHub,
+-  gitUpdater,
 -}:
--stdenv.mkDerivation rec {
--  pname = "kdiskmark";
--  version = "3.2.0";
+-
+-# NOTE:
+-#
+-# In order to use the whitesur sddm themes, the packages
+-# kdePackages.plasma-desktop and kdePackages.qtsvg should be added to
+-# the option services.displayManager.sddm.extraPackages of the sddm
+-# module:
+-#
+-# environment.systemPackages = with pkgs; [
+-#   whitesur-kde
+-# ];
+-#
+-# services.displayManager.sddm = {
+-#     enable = true;
+-#     package = pkgs.kdePackages.sddm;
+-#     theme = "WhiteSur-dark";
+-#     extraPackages = with pkgs; [
+-#       kdePackages.plasma-desktop
+-#       kdePackages.qtsvg
+-#     ];
+-# };
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "whitesur-kde";
+-  version = "2024-11-18";
 -
 -  src = fetchFromGitHub {
--    owner = "jonmagon";
--    repo = "kdiskmark";
+-    owner = "vinceliuice";
+-    repo = "whitesur-kde";
 -    rev = version;
--    hash = "sha256-b42PNUrG10RyGct6dPtdT89oO222tEovkSPoRcROfaQ=";
--    fetchSubmodules = true;
+-    hash = "sha256-052mKpf8e5pSecMzaWB3McOZ/uAqp/XGJjcVWnlKPLE=";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    extra-cmake-modules
--    wrapQtAppsHook
--  ];
+-  postPatch = ''
+-    patchShebangs install.sh sddm/install.sh
 -
--  buildInputs = [
--    qtbase
--    qttools
--    polkit-qt-1
--  ];
+-    substituteInPlace install.sh \
+-      --replace-fail '[ "$UID" -eq "$ROOT_UID" ]' true \
+-      --replace-fail /usr $out \
+-      --replace-fail '"$HOME"/.Xresources' $out/doc/.Xresources
 -
--  preConfigure = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail \$\{POLKITQT-1_POLICY_FILES_INSTALL_DIR\} $out/share/polkit-1/actions
+-    substituteInPlace sddm/install.sh \
+-      --replace-fail '[ "$UID" -eq "$ROOT_UID" ]' true \
+-      --replace-fail /usr $out \
+-      --replace-fail 'REO_DIR="$(cd $(dirname $0) && pwd)"' 'REO_DIR=sddm'
+-
+-    substituteInPlace sddm/*/Main.qml \
+-      --replace-fail /usr $out
 -  '';
 -
--  qtWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath [ fio ])
--  ];
+-  installPhase = ''
+-    runHook preInstall
 -
--  meta = with lib; {
--    description = "HDD and SSD benchmark tool with a friendly graphical user interface";
--    longDescription = ''
--      If kdiskmark is not run as root it can rely on polkit to get the necessary
--      privileges. In this case you must install it with `environment.systemPackages`
--      on NixOS, nix-env will not work.
--    '';
--    homepage = "https://github.com/JonMagon/KDiskMark";
--    maintainers = [ maintainers.symphorien ];
--    license = licenses.gpl3Only;
--    platforms = platforms.linux;
--    mainProgram = "kdiskmark";
+-    mkdir -p $out/doc
+-    name= ./install.sh
+-
+-    mkdir -p $out/share/sddm/themes
+-    sddm/install.sh
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript = gitUpdater { };
+-
+-  meta = {
+-    description = "MacOS big sur like theme for KDE Plasma desktop";
+-    homepage = "https://github.com/vinceliuice/WhiteSur-kde";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.all;
+-    maintainers = [ lib.maintainers.romildo ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6edf05ed98b4..e9613d2de991 100644
+index e9613d2de991..25ba47ff97ac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3235,8 +3235,6 @@ with pkgs;
+@@ -10891,8 +10891,6 @@ with pkgs;
  
-   kaffeine = libsForQt5.callPackage ../applications/video/kaffeine { };
+   tex-gyre-math = callPackages ../data/fonts/tex-gyre-math { };
  
--  kdiskmark = kdePackages.callPackage ../tools/filesystems/kdiskmark { };
+-  whitesur-kde = kdePackages.callPackage ../data/themes/whitesur-kde { };
 -
-   keepkey-agent = with python3Packages; toPythonApplication keepkey-agent;
+   xkeyboard_config = xkeyboard-config;
  
-   keybase = callPackage ../tools/security/keybase { };
+   xlsx2csv = with python3Packages; toPythonApplication xlsx2csv;
