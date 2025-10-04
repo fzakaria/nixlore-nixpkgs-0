@@ -1,38 +1,92 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] chickenPackages: resolve more licenses
-Date: Sat, 04 Oct 2025 14:58:39 +0000
-Message-ID: <448555.patch.b84e54cac131@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] mlton: change license to smlnj
+Date: Sat, 04 Oct 2025 14:58:40 +0000
+Message-ID: <448555.patch.eb0fb69ba181@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/b84e54cac13156b53a8e89750262b31a451b2a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/eb0fb69ba181fbb0abf64561e152e92c1df45f5c
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/chicken/5/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/mlton/20130715.nix        | 2 +-
+ pkgs/development/compilers/mlton/20180207-binary.nix | 2 +-
+ pkgs/development/compilers/mlton/20210117-binary.nix | 2 +-
+ pkgs/development/compilers/mlton/from-git-source.nix | 3 ++-
+ pkgs/development/compilers/mlton/meta.nix            | 5 ++++-
+ 5 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/chicken/5/default.nix b/pkgs/development/compilers/chicken/5/default.nix
-index d53588d1b51c..bead4e3f19cf 100644
---- a/pkgs/development/compilers/chicken/5/default.nix
-+++ b/pkgs/development/compilers/chicken/5/default.nix
-@@ -58,6 +58,7 @@ lib.makeScope newScope (self: {
-                 "bsd" = lib.licenses.bsd3;
-                 "bsd-1-clause" = lib.licenses.bsd1;
-                 "bsd-2-clause" = lib.licenses.bsd2;
-+                "bsd-3" = lib.licenses.bsd3;
-                 "bsd-3-clause" = lib.licenses.bsd3;
-                 "gpl" = lib.licenses.gpl3Only;
-                 "gpl-2" = lib.licenses.gpl2Only;
-@@ -75,6 +76,7 @@ lib.makeScope newScope (self: {
-                 "public-domain" = lib.licenses.publicDomain;
-                 "srfi" = lib.licenses.bsd3;
-                 "unicode" = lib.licenses.ucd;
-+                "unknown" = lib.licenses.free;
-                 "zlib-acknowledgement" = lib.licenses.zlib;
-               }
-             ).${license} or license;
+diff --git a/pkgs/development/compilers/mlton/20130715.nix b/pkgs/development/compilers/mlton/20130715.nix
+index 3dccdf218905..d6fc31337fbd 100644
+--- a/pkgs/development/compilers/mlton/20130715.nix
++++ b/pkgs/development/compilers/mlton/20130715.nix
+@@ -131,5 +131,5 @@ stdenv.mkDerivation rec {
+     cp -r $(pwd)/install/${usr_prefix}/man $out
+   '';
+ 
+-  meta = import ./meta.nix;
++  meta = import ./meta.nix { inherit lib; };
+ }
+diff --git a/pkgs/development/compilers/mlton/20180207-binary.nix b/pkgs/development/compilers/mlton/20180207-binary.nix
+index e348d88a318c..b60b5fa8f015 100644
+--- a/pkgs/development/compilers/mlton/20180207-binary.nix
++++ b/pkgs/development/compilers/mlton/20180207-binary.nix
+@@ -64,5 +64,5 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  meta = import ./meta.nix;
++  meta = import ./meta.nix { inherit lib; };
+ }
+diff --git a/pkgs/development/compilers/mlton/20210117-binary.nix b/pkgs/development/compilers/mlton/20210117-binary.nix
+index 9ed63cff6e3c..2e4f9d21a6c6 100644
+--- a/pkgs/development/compilers/mlton/20210117-binary.nix
++++ b/pkgs/development/compilers/mlton/20210117-binary.nix
+@@ -84,5 +84,5 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  meta = import ./meta.nix;
++  meta = import ./meta.nix { inherit lib; };
+ }
+diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
+index 922ff25c77a2..91735196c1c7 100644
+--- a/pkgs/development/compilers/mlton/from-git-source.nix
++++ b/pkgs/development/compilers/mlton/from-git-source.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   fetchgit,
+   gmp,
+   mltonBootstrap,
+@@ -45,5 +46,5 @@ stdenv.mkDerivation {
+ 
+   doCheck = true;
+ 
+-  meta = import ./meta.nix;
++  meta = import ./meta.nix { inherit lib; };
+ }
+diff --git a/pkgs/development/compilers/mlton/meta.nix b/pkgs/development/compilers/mlton/meta.nix
+index 38a4439c9ff5..a967c741f819 100644
+--- a/pkgs/development/compilers/mlton/meta.nix
++++ b/pkgs/development/compilers/mlton/meta.nix
+@@ -1,3 +1,6 @@
++{
++  lib,
++}:
+ {
+   description = "Open-source, whole-program, optimizing Standard ML compiler";
+   longDescription = ''
+@@ -10,7 +13,7 @@
+   '';
+ 
+   homepage = "http://mlton.org/";
+-  license = "bsd";
++  license = lib.licenses.smlnj;
+   platforms = [
+     "i686-linux"
+     "x86_64-linux"
