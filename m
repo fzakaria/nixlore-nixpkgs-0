@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] love: modernize build system and fix darwin runtime issues
-Date: Sat, 04 Oct 2025 11:53:42 +0000
-Message-ID: <446288.rc2403934506@nixpkgs.nixlore.dev>
-In-Reply-To: <446288.rc2386777171@nixpkgs.nixlore.dev>
-References: <446288@nixpkgs.nixlore.dev> <446288.rc2386777171@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xrandr-invert-colors
+Date: Sat, 04 Oct 2025 12:45:54 +0000
+Message-ID: <446388.c3368195027@nixpkgs.nixlore.dev>
+In-Reply-To: <446388@nixpkgs.nixlore.dev>
+References: <446388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288#discussion_r2403934506
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446388#issuecomment-3368195027
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
-> @@ -2,24 +2,23 @@
-> [...]
-> -  which,
-> -  autoconf,
-> -  automake,
-> -  libtool,
-> +  libmodplug,
-> +  mpg123,
-> +  lua5_1,
-> +  mesa,
-
-Alphabetic is defensible, I guess.
+Fixed in https://github.com/NixOS/nixpkgs/pull/442653
