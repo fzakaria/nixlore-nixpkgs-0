@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php81: remove
-Date: Sat, 04 Oct 2025 09:49:45 +0000
-Message-ID: <448348.merged.1759571385@nixpkgs.nixlore.dev>
-In-Reply-To: <448348@nixpkgs.nixlore.dev>
-References: <448348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keyrings-passwordstore: drop
+Date: Sat, 04 Oct 2025 09:50:34 +0000
+Message-ID: <448349.merged.1759571434@nixpkgs.nixlore.dev>
+In-Reply-To: <448349@nixpkgs.nixlore.dev>
+References: <448349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448348
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448349
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d6d9f140ba67b8b3bf158838c8085bbec3a45d5.
+Merged into master as 40d07fb1a09f374b75481a640f59c5cf8842e5d3.
