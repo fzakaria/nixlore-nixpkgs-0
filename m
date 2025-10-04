@@ -1,103 +1,57 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mesa: drop
-Date: Sat, 04 Oct 2025 02:27:31 +0000
-Message-ID: <448408.patch.15f8dd456a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <448408@nixpkgs.nixlore.dev>
-References: <448408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: remove lib.options.mkPackageOptionMD
+Date: Sat, 04 Oct 2025 02:36:02 +0000
+Message-ID: <448409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448408/commits/15f8dd456a6d685f47ddb58c1af7fd30c2ce3e1d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448409
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mesa/default.nix           | 51 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 53 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mesa/default.nix
+Removed this, as it was deprecated in 24.11 and was intended to be removed in 25.05. Better late than never. No more remaining users in-tree, so it should be fine.
 
-diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-deleted file mode 100644
-index c26bf68c8582..000000000000
---- a/pkgs/development/python-modules/mesa/default.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  isPy27,
--  cookiecutter,
--  networkx,
--  pandas,
--  tornado,
--  tqdm,
--  pytestCheckHook,
--}:
--
--buildPythonPackage rec {
--  pname = "mesa";
--  version = "3.2.0";
--  format = "setuptools";
--
--  # According to their docs, this library is for Python 3+.
--  disabled = isPy27;
--
--  src = fetchPypi {
--    pname = "mesa";
--    inherit version;
--    hash = "sha256-k4UjkUGL4qDgOhucQU7svRNZtM3ZqtO6NUxpl4NhQl0=";
--  };
--
--  propagatedBuildInputs = [
--    cookiecutter
--    networkx
--    pandas
--    tornado
--    tqdm
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  disabledTests = [
--    "test_examples"
--    "test_run"
--    "test_scaffold_creates_project_dir"
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/projectmesa/mesa";
--    description = "Agent-based modeling (or ABM) framework in Python";
--    license = licenses.asl20;
--    maintainers = [ maintainers.dpaetzel ];
--    broken = true; # missing dependencies
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index f17434b17512..a4dc6e95b058 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -441,6 +441,7 @@ mapAliases ({
-   mathlibtools = throw "mathlibtools has been removed because the upstream repository was archived in 2023"; # added 2025-07-09
-   matrix-api-async = throw "matrix-api-async has been removed as it is an old wrapper and no longer in use"; # added 2025-01-01
-   memory_profiler = memory-profiler; # added 2023-10-09
-+  mesa = throw "python3Packages.mesa has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
-   mir_eval = mir-eval; # added 2024-01-07
-   mistune_0_8 = throw "mistune_0_8 was removed because it was outdated and insecure"; # added 2022-08-12
-   mistune_2_0 = mistune; # added 2022-08-12
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 745edcd7a41d..c9e361aa6f20 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9235,8 +9235,6 @@ self: super: with self; {
- 
-   meross-iot = callPackage ../development/python-modules/meross-iot { };
- 
--  mesa = callPackage ../development/python-modules/mesa { };
--
-   meshcat = callPackage ../development/python-modules/meshcat { };
- 
-   meshcore = callPackage ../development/python-modules/meshcore { };
+I believe I've done the documentation right, correct me if I'm wrong.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448409
+base-commit: bad3e00dbad0d8de376b98694ea3e684baf32ef0
