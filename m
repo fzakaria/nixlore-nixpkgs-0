@@ -1,17 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyrings-passwordstore: drop
+Subject: Re: [PATCH 0/1] codebook: 0.3.10 -> 0.3.11
 Date: Sat, 04 Oct 2025 09:47:25 +0000
-Message-ID: <448349.r3301719442@nixpkgs.nixlore.dev>
-In-Reply-To: <448349@nixpkgs.nixlore.dev>
-References: <448349@nixpkgs.nixlore.dev>
+Message-ID: <448478.c3368077790@nixpkgs.nixlore.dev>
+In-Reply-To: <448478@nixpkgs.nixlore.dev>
+References: <448478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448349#pullrequestreview-3301719442
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448478#issuecomment-3368077790
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shlevy <shlevy@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
