@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-ext-tweaks: 0.1.3 -> 0.2.0
-Date: Sat, 04 Oct 2025 09:30:45 +0000
-Message-ID: <448483.patch.edfaa28b2463@nixpkgs.nixlore.dev>
-In-Reply-To: <448483@nixpkgs.nixlore.dev>
-References: <448483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: add secretSettings option
+Date: Sat, 04 Oct 2025 09:31:13 +0000
+Message-ID: <448238.c3368069209@nixpkgs.nixlore.dev>
+In-Reply-To: <448238@nixpkgs.nixlore.dev>
+References: <448238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448483/commits/edfaa28b2463254ba3b948faebca53840f02ffcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448238#issuecomment-3368069209
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-ext-tweaks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Another option, that doesn't need JQ at runtime, could be to have a free-form `secretSettings` like `settings`, and merge it with `settings` during nix evaluation, but replacing the values with stubs that `replace-secret` (or similar) uses.
 
-diff --git a/pkgs/by-name/co/cosmic-ext-tweaks/package.nix b/pkgs/by-name/co/cosmic-ext-tweaks/package.nix
-index c305b6a5e040..b2c2bfc71d1b 100644
---- a/pkgs/by-name/co/cosmic-ext-tweaks/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-tweaks/package.nix
-@@ -14,16 +14,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "cosmic-ext-tweaks";
--  version = "0.1.3";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "tweaks";
-     tag = version;
--    hash = "sha256-SzD2TnPrCKsG3d+t1695GSC+HCqK88wlO42saGAZLS8=";
-+    hash = "sha256-0P/KtfNUlS6E68aR3uLHJ2D4aMAdc05Svl6xSEG8XJA=";
-   };
- 
--  cargoHash = "sha256-LgrjrGusQ5HZJcAPsgV0hUgvcAZr8rlPyE3+z910+pI=";
-+  cargoHash = "sha256-Zl7c/3q5J+9y1vRJdR77NJ6y62bV1bxaVMuiyxDbLX4=";
- 
-   nativeBuildInputs = [
-     libcosmicAppHook
+> Anyway, it's not nice that nobody made their own PR addressing https://github.com/NixOS/nixpkgs/issues/369379 but now people complain about my solution.
+
+When I've made an issue about this and shared code I've written to address this, I think it's perfectly reasonable for me to have feedback on a proposed approach. That I have a critique does not mean that I do not appreciate you spinning up a PR.
