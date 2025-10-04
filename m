@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmacct: add optional apache-kafka dependency
-Date: Sat, 04 Oct 2025 13:02:36 +0000
-Message-ID: <447668.merged.1759582956@nixpkgs.nixlore.dev>
-In-Reply-To: <447668@nixpkgs.nixlore.dev>
-References: <447668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intelli-shell: 0.2.7 -> 3.2.3
+Date: Sat, 04 Oct 2025 13:14:55 +0000
+Message-ID: <447785.merged.1759583695@nixpkgs.nixlore.dev>
+In-Reply-To: <447785@nixpkgs.nixlore.dev>
+References: <447785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447668
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447785
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fcf5b492197d8d51bcf447cf59c8ff985412358.
+Merged into master as cd4f19d4cdcfd408043c670da6f9cdecfd48b4c5.
