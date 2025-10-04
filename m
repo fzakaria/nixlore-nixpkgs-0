@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: add debug option
-Date: Sat, 04 Oct 2025 15:54:47 +0000
-Message-ID: <448254.c3368374253@nixpkgs.nixlore.dev>
-In-Reply-To: <448254@nixpkgs.nixlore.dev>
-References: <448254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
+Date: Sat, 04 Oct 2025 15:54:54 +0000
+Message-ID: <448315.c3368374319@nixpkgs.nixlore.dev>
+In-Reply-To: <448315@nixpkgs.nixlore.dev>
+References: <448315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448254#issuecomment-3368374253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#issuecomment-3368374319
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448254`
-Commit: [`2eceead9e744c2b86014e990f8c2b677351e1929`](https://github.com/NixOS/nixpkgs/commit/2eceead9e744c2b86014e990f8c2b677351e1929) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2eceead9e744c2b86014e990f8c2b677351e1929..pull/448254/head))
-Merge: [`aabcc4b9e52fcbe9842da640f53fb83bc6cf5de6`](https://github.com/NixOS/nixpkgs/commit/aabcc4b9e52fcbe9842da640f53fb83bc6cf5de6)
+Command: `nixpkgs-review pr 448315`
+Commit: [`a309606b630bc4bf4df22d42f7607ddbf8b1aba9`](https://github.com/NixOS/nixpkgs/commit/a309606b630bc4bf4df22d42f7607ddbf8b1aba9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a309606b630bc4bf4df22d42f7607ddbf8b1aba9..pull/448315/head))
+Merge: [`8c6a77d2d4d649eccd9c0defeb41ee63f3c28b35`](https://github.com/NixOS/nixpkgs/commit/8c6a77d2d4d649eccd9c0defeb41ee63f3c28b35)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18246309193
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18246308876
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- sdr-j-fm
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- sdr-j-fm
