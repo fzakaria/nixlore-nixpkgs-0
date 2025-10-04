@@ -1,43 +1,41 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] fontconfig: 2.16.2 -> 2.17.1
-Date: Sat, 04 Oct 2025 22:30:05 +0000
-Message-ID: <448659.patch.b82a141a44bb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_pango:_1.56.3_=E2=86=92_1.57.0?=
+Date: Sat, 04 Oct 2025 22:30:06 +0000
+Message-ID: <448659.patch.b06e57830445@nixpkgs.nixlore.dev>
 In-Reply-To: <448659@nixpkgs.nixlore.dev>
 References: <448659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/b82a141a44bb069a9ac6124cf5061c090b3ad1a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448659/commits/b06e578304458b3bcb5879a2bd0421cae5b502ff
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/fontconfig/fontconfig/-/compare/2.16.2...2.17.1
-
-Signed-off-by: misilelab <misileminecord@gmail.com>
+https://gitlab.gnome.org/GNOME/pango/-/compare/1.56.3...1.57.0
 ---
- pkgs/development/libraries/fontconfig/default.nix | 4 ++--
+ pkgs/by-name/pa/pango/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 5660f553f289..ed74e8219e81 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
+index a24383b6d805..42227dd4fc38 100644
+--- a/pkgs/by-name/pa/pango/package.nix
++++ b/pkgs/by-name/pa/pango/package.nix
+@@ -29,7 +29,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "fontconfig";
--  version = "2.16.2";
-+  version = "2.17.1";
+   pname = "pango";
+-  version = "1.56.3";
++  version = "1.57.0";
  
    outputs = [
      "bin"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # ref: https://github.com/NixOS/nixpkgs/pull/401037#discussion_r2055430206
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchurl {
-     url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${finalAttrs.version}/fontconfig-${finalAttrs.version}.tar.xz";
--    hash = "sha256-FluP0qEZhkyHRksjOYbEobwJ77CcZd4cpAzB6F/7d+I=";
-+    hash = "sha256-n1yuk/T//B+8Ba6ZzfxwjNYN/WYS/8BRKCcCXAJvpUE=";
+     url = "mirror://gnome/sources/pango/${lib.versions.majorMinor finalAttrs.version}/pango-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-JgYlK8Jc2NJOG39+ksOicrN6zWc0NHtztHpIKDS6JJE=";
++    hash = "sha256-iQZAyEHa530649j+iVN4S5MPokGxdCPmEgx7/fi4kec=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [
