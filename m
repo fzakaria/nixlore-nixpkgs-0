@@ -1,59 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openipmi: fix cross compilation
-Date: Sat, 04 Oct 2025 01:58:55 +0000
-Message-ID: <448402.patch.0ae8841c9d36@nixpkgs.nixlore.dev>
-In-Reply-To: <448402@nixpkgs.nixlore.dev>
-References: <448402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unftp: init at 0.15.1
+Date: Sat, 04 Oct 2025 01:59:01 +0000
+Message-ID: <448398.merged.1759543141@nixpkgs.nixlore.dev>
+In-Reply-To: <448398@nixpkgs.nixlore.dev>
+References: <448398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448402/commits/0ae8841c9d367d1fd0dedaca11429d87ebdac693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448398
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f8fa26d6f6ebdcf51964ddcbf33e160f8d8436d)
----
- pkgs/by-name/op/openipmi/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/by-name/op/openipmi/package.nix b/pkgs/by-name/op/openipmi/package.nix
-index 0aec715128c1..fada75ad48cb 100644
---- a/pkgs/by-name/op/openipmi/package.nix
-+++ b/pkgs/by-name/op/openipmi/package.nix
-@@ -1,5 +1,6 @@
- {
-   stdenv,
-+  buildPackages,
-   fetchurl,
-   popt,
-   ncurses,
-@@ -18,6 +19,17 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-xi049dp99Cmaw6ZSUI6VlTd1JEAYHjTHayrs69fzAbk=";
-   };
- 
-+  postConfigure = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    substituteInPlace lanserv/Makefile \
-+      --replace-fail "sdrcomp/sdrcomp_build -o" "${buildPackages.openipmi}/bin/sdrcomp -o"
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    python3
-+  ];
-+
-   buildInputs = [
-     ncurses
-     popt
-@@ -26,6 +38,10 @@ stdenv.mkDerivation rec {
-     openssl
-   ];
- 
-+  makeFlags = [
-+    "BUILD_CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-   outputs = [
-     "out"
-     "lib"
+Merged into master as e32348bb8ed7ff2c0cd3de035504391e94271337.
