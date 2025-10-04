@@ -1,17 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxsim: init at 0.4.36
-Date: Sat, 04 Oct 2025 21:15:10 +0000
-Message-ID: <445155.r3302079037@nixpkgs.nixlore.dev>
-In-Reply-To: <445155@nixpkgs.nixlore.dev>
-References: <445155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-vdagent: 0.22.1 -> 0.23.0
+Date: Sat, 04 Oct 2025 23:07:26 +0000
+Message-ID: <445532.merged.1759619246@nixpkgs.nixlore.dev>
+In-Reply-To: <445532@nixpkgs.nixlore.dev>
+References: <445532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445155#pullrequestreview-3302079037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445532
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as f7dd17f09b8b83075c710f7bc80061e4253f0d06.
