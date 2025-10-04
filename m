@@ -1,15 +1,15 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PACKAGENAME: QEMU-OVMF
-Date: Sat, 04 Oct 2025 06:19:01 +0000
-Message-ID: <448455.c3367951932@nixpkgs.nixlore.dev>
-In-Reply-To: <448455@nixpkgs.nixlore.dev>
-References: <448455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 347 -> 348
+Date: Sat, 04 Oct 2025 06:21:19 +0000
+Message-ID: <448451.merged.1759558879@nixpkgs.nixlore.dev>
+In-Reply-To: <448451@nixpkgs.nixlore.dev>
+References: <448451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448455#issuecomment-3367951932
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448451
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-system-andrew: 25.11.20251003.92c2d89 → 25.11.20251003.228ba70 is work.
+Merged into master as 62fea2b47adb1bfa73df3572d9c1e0c87e24b861.
