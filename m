@@ -1,55 +1,52 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pnetcdf: 1.14.0 -> 1.14.1
-Date: Sat, 04 Oct 2025 09:20:43 +0000
-Message-ID: <448481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnetcdf: 1.14.0 -> 1.14.1
+Date: Sat, 04 Oct 2025 09:20:44 +0000
+Message-ID: <448481.patch.9d1a76da63fb@nixpkgs.nixlore.dev>
+In-Reply-To: <448481@nixpkgs.nixlore.dev>
+References: <448481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448481/commits/9d1a76da63fbef84e48e3fc0aeb899209aeba1b8
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/Parallel-NetCDF/PnetCDF/compare/checkpoint.1.14.0...checkpoint.1.14.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pn/pnetcdf/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448481
-base-commit: 4d60eff8ee6379e27cddfcd126a7008ce4d10e8b
+diff --git a/pkgs/by-name/pn/pnetcdf/package.nix b/pkgs/by-name/pn/pnetcdf/package.nix
+index fc75a96cab44..94011e5b4eb0 100644
+--- a/pkgs/by-name/pn/pnetcdf/package.nix
++++ b/pkgs/by-name/pn/pnetcdf/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pnetcdf";
+-  version = "1.14.0";
++  version = "1.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Parallel-NetCDF";
+     repo = "PnetCDF";
+     tag = "checkpoint.${finalAttrs.version}";
+-    hash = "sha256-Zyhzyvdh9Pf5GkcJW3duGgI6m3Dy0RR5B9YtA83Hpr4=";
++    hash = "sha256-nz40Ji9qh6UatlLOuChsWYvHwfVNacJI87usGBcYyFk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,9 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [ mpi ];
+ 
+   postPatch = ''
+-    patchShebangs src/binding/f77/buildiface
++    patchShebangs src/binding/f77/buildiface test examples benchmarks
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = true;
+ 
+   nativeCheckInputs = [ mpiCheckPhaseHook ];
