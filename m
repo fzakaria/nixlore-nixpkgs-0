@@ -1,36 +1,88 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riemann_c_client: fix cross compilation
-Date: Sat, 04 Oct 2025 04:40:09 +0000
-Message-ID: <448439.patch.dede983f2f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <448439@nixpkgs.nixlore.dev>
-References: <448439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-eth-sig-utils: drop
+Date: Sat, 04 Oct 2025 04:40:12 +0000
+Message-ID: <448432.c3367891522@nixpkgs.nixlore.dev>
+In-Reply-To: <448432@nixpkgs.nixlore.dev>
+References: <448432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448439/commits/dede983f2f3d9f6ca73ce0ed85975f5acff58b45
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448432#issuecomment-3367891522
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/riemann_c_client/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ri/riemann_c_client/package.nix b/pkgs/by-name/ri/riemann_c_client/package.nix
-index 5a691d0fd29e..703d3301a7a5 100644
---- a/pkgs/by-name/ri/riemann_c_client/package.nix
-+++ b/pkgs/by-name/ri/riemann_c_client/package.nix
-@@ -33,10 +33,13 @@ stdenv.mkDerivation rec {
-     "out"
+This patch would fix the build issue. But if it's unmaintained upstream probably best to remove it. Adding this here for posterity.
+```diff
+diff --git a/pkgs/development/python-modules/py-eth-sig-utils/default.nix b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
+index bf95fb2da73f..b076b4551a97 100644
+--- a/pkgs/development/python-modules/py-eth-sig-utils/default.nix
++++ b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
+@@ -5,6 +5,7 @@
+   eth-abi,
+   py-ecc,
+   pycryptodome,
++  pydantic,
+   python,
+   rlp,
+ }:
+@@ -21,18 +22,26 @@ buildPythonPackage rec {
+     hash = "sha256-PNvEHH5w2ptntRGzqWrqlbIzJJsT60OXg/Dh5f6Wq9k=";
+   };
+ 
++  patches = [
++    ./fix-eth-abi-v5.patch
++  ];
++
+   propagatedBuildInputs = [
+     eth-abi
+     py-ecc
+     pycryptodome
++    pydantic
+     rlp
    ];
  
-+  strictDeps = true;
+-  # lots of: isinstance() arg 2 must be a type or tuple of types
+-  doCheck = false;
++  nativeCheckInputs = [
++    python
++  ];
+ 
+   checkPhase = ''
+-    ${python.interpreter} -m unittest
++    runHook preCheck
++    ${python.interpreter} -m unittest discover
++    runHook postCheck
+   '';
+ 
+   pythonImportsCheck = [ "py_eth_sig_utils" ];
+@@ -42,7 +51,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/rmeissner/py-eth-sig-utils";
+     license = licenses.mit;
+     maintainers = [ ];
+-    # TODO: upstream is stale and doesn't not work with the new `eth-abi` package any more.
+-    broken = true;
+   };
+ }
+diff --git a/pkgs/development/python-modules/py-eth-sig-utils/fix-eth-abi-v5.patch b/pkgs/development/python-modules/py-eth-sig-utils/fix-eth-abi-v5.patch
+new file mode 100644
+index 000000000000..37e5128aaa35
+--- /dev/null
++++ b/pkgs/development/python-modules/py-eth-sig-utils/fix-eth-abi-v5.patch
+@@ -0,0 +1,15 @@
++--- a/py_eth_sig_utils/eip712/encoding.py
+++++ b/py_eth_sig_utils/eip712/encoding.py
++@@ -1,5 +1,11 @@
++ from .. import utils
++-from eth_abi import encode_single, encode_abi
+++from eth_abi import encode
+++
+++# Compatibility wrapper for eth-abi v5
+++def encode_single(type_string, value):
+++    return encode([type_string], [value])
+++def encode_abi(type_strings, values):
+++    return encode(type_strings, values)
 +
-   nativeBuildInputs = [
-     autoreconfHook
-     check
-     pkg-config
-+    protobufc
-   ];
-   buildInputs = [
-     file
++ def create_struct_definition(name, schema):
++     schemaTypes = [ (schemaTyp
+```
