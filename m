@@ -1,49 +1,38 @@
-From: "Michael Lundquist" <michaellundquist7@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] perlPackages.PerlStrip: init at 1.2
-Date: Sat, 04 Oct 2025 14:58:53 +0000
-Message-ID: <448555.patch.5706da980890@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] home-assistant-custom-components.alarmo: 1.10.10 -> 1.10.11
+Date: Sat, 04 Oct 2025 14:58:54 +0000
+Message-ID: <448555.patch.5f08a5a15d43@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/5706da9808901f81c6918393c4596aa6f3324b09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/5f08a5a15d43de07aa86d824a05db4574030860c
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ .../home-assistant/custom-components/alarmo/package.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e380e032a556..2e8d8667403a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -29086,6 +29086,26 @@ with self;
-     };
+diff --git a/pkgs/servers/home-assistant/custom-components/alarmo/package.nix b/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
+index cf30c8f30178..6c6483e418bb 100644
+--- a/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "nielsfaber";
+   domain = "alarmo";
+-  version = "1.10.10";
++  version = "1.10.11";
+ 
+   src = fetchFromGitHub {
+     owner = "nielsfaber";
+     repo = "alarmo";
+     tag = "v${version}";
+-    hash = "sha256-vN+zyZFaW00Md5aow5n2b/lTYuC/FXh59OFA3TwrPi4=";
++    hash = "sha256-OASgIudnxPtWiBLpkiOioCRhIqlr2B5E2/XGlhs16sQ=";
    };
  
-+  PerlStrip = buildPerlPackage {
-+    pname = "Perl-Strip";
-+    version = "1.2";
-+    src = pkgs.fetchurl {
-+      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/Perl-Strip-1.2.tar.gz";
-+      sha256 = "sha256-PI7buDcjZwzD/RIEFVUW+a18N2nzPnnan4xlxQItixo=";
-+    };
-+    buildInputs = [
-+      ModuleBuildTiny
-+      PPI
-+    ];
-+    propagatedBuildInputs = [
-+      commonsense
-+    ];
-+    meta = {
-+      description = "Perl::Strip - reduce file size by stripping whitespace, comments, pod etc";
-+      mainProgram = "perlstrip";
-+    };
-+  };
-+
-   PodAbstract = buildPerlPackage {
-     pname = "Pod-Abstract";
-     version = "0.20";
+   postPatch = ''
