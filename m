@@ -1,49 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] phpExtensions.openssl-legacy: remove
-Date: Sat, 04 Oct 2025 14:59:25 +0000
-Message-ID: <448555.patch.a7708d33db94@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] acquire: 3.20 -> 3.20.1
+Date: Sat, 04 Oct 2025 14:59:26 +0000
+Message-ID: <448555.patch.cb190798a682@nixpkgs.nixlore.dev>
 In-Reply-To: <448555@nixpkgs.nixlore.dev>
 References: <448555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/a7708d33db94a928b6ff4c46c1af5c1c6e9506d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448555/commits/cb190798a6827341b18b180490ed7e4affc2ba95
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem used in our tree anymore and openssl_1_1 is dead anyways,
-so let's remove this entirely.
 ---
- pkgs/top-level/php-packages.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/development/python-modules/acquire/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index f9180f44b37a..1a78090fc0ff 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -407,6 +407,7 @@ lib.makeScope pkgs.newScope (
-       }
-       // lib.optionalAttrs config.allowAliases {
-         php-spx = throw "php-spx is deprecated, use spx instead";
-+        openssl-legacy = throw "openssl-legacy has been removed";
-       }
-       // (
-         # Core extensions
-@@ -599,16 +600,6 @@ lib.makeScope pkgs.newScope (
-               configureFlags = [ "--with-openssl" ];
-               doCheck = false;
-             }
--            # This provides a legacy OpenSSL PHP extension
--            # For situations where OpenSSL 3 do not support a set of features
--            # without a specific openssl.cnf file
--            {
--              name = "openssl-legacy";
--              extName = "openssl";
--              buildInputs = [ openssl_1_1 ];
--              configureFlags = [ "--with-openssl" ];
--              doCheck = false;
--            }
-             { name = "pcntl"; }
-             {
-               name = "pdo";
+diff --git a/pkgs/development/python-modules/acquire/default.nix b/pkgs/development/python-modules/acquire/default.nix
+index 5c0a9e3dcf26..d0d4ff5f82c4 100644
+--- a/pkgs/development/python-modules/acquire/default.nix
++++ b/pkgs/development/python-modules/acquire/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "acquire";
+-  version = "3.20";
++  version = "3.20.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "fox-it";
+     repo = "acquire";
+     tag = version;
+-    hash = "sha256-BfY7LKSP82QnRz3QdfUNFvz7epw5RwGT/H2S43MSvVk=";
++    hash = "sha256-QX7rPoJJqBPdvN2LzSBw8kGDSsIHLm65TJ0uXuhwB4Q=";
+   };
+ 
+   build-system = [
