@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 6.2.7 -> 6.2.8
-Date: Sun, 05 Oct 2025 09:47:14 +0000
-Message-ID: <448789.c3368906058@nixpkgs.nixlore.dev>
-In-Reply-To: <448789@nixpkgs.nixlore.dev>
-References: <448789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticketbooth: init at 1.2.0
+Date: Sun, 05 Oct 2025 09:47:38 +0000
+Message-ID: <448645.c3368906260@nixpkgs.nixlore.dev>
+In-Reply-To: <448645@nixpkgs.nixlore.dev>
+References: <448645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448789#issuecomment-3368906058
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448645#issuecomment-3368906260
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> https://private-user-images.githubusercontent.com/53050011/497500680-1a9d4598-9c27-4100-97bd-dc94e44deaa9.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NTk2NTc5MTIsIm5iZiI6MTc1OTY1NzYxMiwicGF0aCI6Ii81MzA1MDAxMS80OTc1MDA2ODAtMWE5ZDQ1OTgtOWMyNy00MTAwLTk3YmQtZGM5NGU0NGRlYWE5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEwMDUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMDA1VDA5NDY1MlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWM5MGI5OTA3NDcwYjg1NDJiMjE4YjgxMTgwOTg4ZTNjOWUxYmVkZDBiZGUzNTI0ZWExYTY3ZmUwZDVmYmM5YzUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.4Y5lzcEDsQuZgQpLVSYfjQLZJagjNA9nqb2oqykrXM0 maybe something to consider too
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448789`
-Commit: `763b2acc1b911e13eed7c40395459e2c5932ff12`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.alexa_devices
-- python312Packages.aioamazondevices
-- python312Packages.aioamazondevices.dist
-- python313Packages.aioamazondevices
-- python313Packages.aioamazondevices.dist
+fixed by replacing `appstream-glib` with `appstream`
