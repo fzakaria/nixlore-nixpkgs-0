@@ -1,17 +1,22 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/sqm: Add smart queue management scripts
-Date: Sun, 05 Oct 2025 12:27:37 +0000
-Message-ID: <438127.c3369024219@nixpkgs.nixlore.dev>
-In-Reply-To: <438127@nixpkgs.nixlore.dev>
-References: <438127@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 12:29:10 +0000
+Message-ID: <438127.rc2404461935@nixpkgs.nixlore.dev>
+In-Reply-To: <438127.patch.cb70fe4e2cf0@nixpkgs.nixlore.dev>
+References: <438127@nixpkgs.nixlore.dev> <438127.patch.cb70fe4e2cf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438127#issuecomment-3369024219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438127#discussion_r2404461935
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is my first non-trivial contribution, so maybe I am missing something.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4807,6 +4807,12 @@
+>      githubId = 9336788;
+>      name = "Claes Hallström";
+>    };
+> +  clarkadamp = {
 
-I don't think you're missing anything, it's just that nixos module reviews can be somewhat more time consuming to do compared to package reviews (especially when the modules get large and complicated), so the reviews are a bit scarce. Feel free to just ping people if stuff gets stale, or alternatively use the pr review thread on discourse or pr review room on matrix :)
+Please add yourself to the maintainer list in a separate commit, `maintainers: add clarkadamp`
