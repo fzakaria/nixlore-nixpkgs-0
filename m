@@ -1,12 +1,12 @@
 From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion-app: 0.0.20 -> 0.0.21-unstable-2025-07-11
-Date: Sun, 05 Oct 2025 00:53:51 +0000
-Message-ID: <448630.c3368643038@nixpkgs.nixlore.dev>
-In-Reply-To: <448630@nixpkgs.nixlore.dev>
-References: <448630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.9.0 -> 0.10.0, add logger as maintainer
+Date: Sun, 05 Oct 2025 00:55:27 +0000
+Message-ID: <448674.c3368643620@nixpkgs.nixlore.dev>
+In-Reply-To: <448674@nixpkgs.nixlore.dev>
+References: <448674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448630#issuecomment-3368643038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448674#issuecomment-3368643620
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +16,63 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review rev HEAD`
-Commit: `330d9de282fdbb3d4b94104cd153d22562265b30`
+Command: `nixpkgs-review pr 448674`
+Commit: `8062a9ec0229033aa9a3a1a2cb4ef45ed62ede03`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 3 packages failed to build:
 
-- linuxKernel.packages.linux_5_10.lenovo-legion-module
-- linuxKernel.packages.linux_5_4.lenovo-legion-module
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 44 packages built:
 
-- lenovo-legion
-- lenovo-legion.dist
-- linuxKernel.packages.linux_5_15.lenovo-legion-module
-- linuxKernel.packages.linux_6_1.lenovo-legion-module
-- linuxKernel.packages.linux_6_12.lenovo-legion-module
-- linuxKernel.packages.linux_hardened.lenovo-legion-module (linuxKernel.packages.linux_6_12_hardened.lenovo-legion-module)
-- linuxKernel.packages.linux_6_16.lenovo-legion-module
-- linuxKernel.packages.linux_6_17.lenovo-legion-module
-- linuxKernel.packages.linux_6_6.lenovo-legion-module
-- linuxKernel.packages.linux_lqx.lenovo-legion-module
-- linuxKernel.packages.linux_xanmod.lenovo-legion-module
-- linuxKernel.packages.linux_xanmod_latest.lenovo-legion-module (linuxKernel.packages.linux_xanmod_stable.lenovo-legion-module)
-- linuxKernel.packages.linux_zen.lenovo-legion-module
+- aquamarine
+- aquamarine.dev
+- grimblast
+- hdrop
+- hyprcursor
+- hyprcursor.dev
+- hyprcursor.lib
+- hyprgraphics
+- hyprgraphics.dev
+- hypridle
+- hyprland
+- hyprland-qt-support
+- hyprland-qtutils
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- hyprlang
+- hyprlang.dev
+- hyprlock
+- hyprmagnifier
+- hyprpanel
+- hyprpaper
+- hyprpicker
+- hyprpolkitagent
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- hyprsunset
+- hyprsysteminfo
+- hyprutils
+- hyprutils.dev
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
 
-**Summary**: ✅ 13 packages built successfully, 2 packages marked broken (expected for older kernel versions). The nixpkgs-review confirms that all dependent packages build correctly with the updated lenovo-legion-app.
+**Summary**: ✅ 44 packages built successfully, ❌ 3 hyprland plugins failed to build. The plugin failures appear to be due to API compatibility issues with the new hyprutils version (this is expected as v0.10.0 breaks ABI according to release notes). The core hyprutils library and most dependent packages (including hyprland, hyprlock, hypridle, etc.) build correctly.
