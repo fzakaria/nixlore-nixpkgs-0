@@ -1,17 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: revert removal and update to latest version
-Date: Sun, 05 Oct 2025 22:23:33 +0000
-Message-ID: <444821.r3302565639@nixpkgs.nixlore.dev>
-In-Reply-To: <444821@nixpkgs.nixlore.dev>
-References: <444821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OWNERS: add `rocm` team to rocm-modules
+Date: Sun, 05 Oct 2025 23:25:37 +0000
+Message-ID: <444734.rc2404718005@nixpkgs.nixlore.dev>
+In-Reply-To: <444734.rc2404634722@nixpkgs.nixlore.dev>
+References: <444734@nixpkgs.nixlore.dev> <444734.rc2404634722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444821#pullrequestreview-3302565639
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444734#discussion_r2404718005
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -190,6 +190,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+>  /pkgs/top-level/release-cuda.nix              @NixOS/cuda-maintainers
+>  /pkgs/development/cuda-modules                @NixOS/cuda-maintainers
+>  
+> +# ROCm
+> +/pkgs/development/rocm-modules                @NixOS/rocm-maintainers
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+PR should be ready, assuming @mschwaig is able to rename the team
