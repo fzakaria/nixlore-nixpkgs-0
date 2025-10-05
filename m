@@ -1,38 +1,37 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.twscrape: fix build
-Date: Sun, 05 Oct 2025 15:56:19 +0000
-Message-ID: <448895.patch.58471c61c0db@nixpkgs.nixlore.dev>
-In-Reply-To: <448895@nixpkgs.nixlore.dev>
-References: <448895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rivercarro: 0.6.0-unstable-2025-03-19 -> 0.6.0
+Date: Sun, 05 Oct 2025 15:56:51 +0000
+Message-ID: <448864.c3369147968@nixpkgs.nixlore.dev>
+In-Reply-To: <448864@nixpkgs.nixlore.dev>
+References: <448864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448895/commits/58471c61c0db6f39ce5afc913018738c29041288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448864#issuecomment-3369147968
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twscrape/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/twscrape/default.nix b/pkgs/development/python-modules/twscrape/default.nix
-index 4ee385b8b8c9..cdfb89d049da 100644
---- a/pkgs/development/python-modules/twscrape/default.nix
-+++ b/pkgs/development/python-modules/twscrape/default.nix
-@@ -10,6 +10,7 @@
-   loguru,
-   pyotp,
-   pytestCheckHook,
-+  pytest-asyncio,
-   pytest-httpx,
-   pythonOlder,
- }:
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-asyncio
-     pytest-httpx
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448864`
+Commit: [`29697195300ed551aca89b690889262e1a7b21f1`](https://github.com/NixOS/nixpkgs/commit/29697195300ed551aca89b690889262e1a7b21f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29697195300ed551aca89b690889262e1a7b21f1..pull/448864/head))
+Merge: [`ecbbe78d39425cfeeabf0be06b51a31cf4ea37c2`](https://github.com/NixOS/nixpkgs/commit/ecbbe78d39425cfeeabf0be06b51a31cf4ea37c2)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260976935
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rivercarro
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rivercarro
