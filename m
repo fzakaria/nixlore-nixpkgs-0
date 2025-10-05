@@ -1,19 +1,15 @@
-From: "MrSom3body" <MrSom3body@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grayjay: 9 -> 10
-Date: Sun, 05 Oct 2025 08:41:30 +0000
-Message-ID: <448247.r3302276518@nixpkgs.nixlore.dev>
-In-Reply-To: <448247@nixpkgs.nixlore.dev>
-References: <448247@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: thunderbird-unwrapped
+Date: Sun, 05 Oct 2025 08:45:16 +0000
+Message-ID: <448498.c3368869756@nixpkgs.nixlore.dev>
+In-Reply-To: <448498@nixpkgs.nixlore.dev>
+References: <448498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448247#pullrequestreview-3302276518
-X-GitHub-Login: MrSom3body
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448498#issuecomment-3368869756
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: MrSom3body <MrSom3body@users.noreply.github.com>
+It got built successfully now, thanks!
