@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harper: 0.65.0 -> 0.68.0
-Date: Sun, 05 Oct 2025 01:38:58 +0000
-Message-ID: <447791.c3368662240@nixpkgs.nixlore.dev>
-In-Reply-To: <447791@nixpkgs.nixlore.dev>
-References: <447791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] structorizer: using freedesktop files from src
+Date: Sun, 05 Oct 2025 01:58:19 +0000
+Message-ID: <447711.c3368670215@nixpkgs.nixlore.dev>
+In-Reply-To: <447711@nixpkgs.nixlore.dev>
+References: <447711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447791#issuecomment-3368662240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447711#issuecomment-3368670215
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 447791`
-Commit: [`85ee5a3862313d06c092ac97a4a6f7309702b514`](https://github.com/NixOS/nixpkgs/commit/85ee5a3862313d06c092ac97a4a6f7309702b514) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85ee5a3862313d06c092ac97a4a6f7309702b514..pull/447791/head))
-Merge: [`9456951afa6d5be1cc03c3795e12930384a9123a`](https://github.com/NixOS/nixpkgs/commit/9456951afa6d5be1cc03c3795e12930384a9123a)
+Command: `nixpkgs-review pr 447711`
+Commit: [`b23a51120260f53be14586319623c96f3b65e6e1`](https://github.com/NixOS/nixpkgs/commit/b23a51120260f53be14586319623c96f3b65e6e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b23a51120260f53be14586319623c96f3b65e6e1..pull/447711/head))
+Merge: [`efc37c41c1f5f5f0cf509b4680ff70df1a566501`](https://github.com/NixOS/nixpkgs/commit/efc37c41c1f5f5f0cf509b4680ff70df1a566501)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251896344
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251902788
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- harper
+- structorizer
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- harper
+- structorizer
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- harper
+- structorizer
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- harper
+- structorizer
