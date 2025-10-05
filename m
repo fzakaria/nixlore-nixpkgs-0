@@ -1,12 +1,12 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion-app: 0.0.20 -> 0.0.21-unstable-2025-07-11
-Date: Sun, 05 Oct 2025 02:42:05 +0000
-Message-ID: <448630.c3368696325@nixpkgs.nixlore.dev>
-In-Reply-To: <448630@nixpkgs.nixlore.dev>
-References: <448630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal-preview: init at 0.2025.10.01.08.12.preview_02
+Date: Sun, 05 Oct 2025 02:43:15 +0000
+Message-ID: <448644.c3368696749@nixpkgs.nixlore.dev>
+In-Reply-To: <448644@nixpkgs.nixlore.dev>
+References: <448644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448630#issuecomment-3368696325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448644#issuecomment-3368696749
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
