@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitbox: 4.48.1 -> 4.48.6
-Date: Sun, 05 Oct 2025 16:00:26 +0000
-Message-ID: <448853.c3369149858@nixpkgs.nixlore.dev>
-In-Reply-To: <448853@nixpkgs.nixlore.dev>
-References: <448853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unicode-slugify: drop
+Date: Sun, 05 Oct 2025 16:00:38 +0000
+Message-ID: <448893.c3369149975@nixpkgs.nixlore.dev>
+In-Reply-To: <448893@nixpkgs.nixlore.dev>
+References: <448893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448853#issuecomment-3369149858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448893#issuecomment-3369149975
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448853`
-Commit: [`110be74cc14ae73aca734d4d38b5612079ed10fd`](https://github.com/NixOS/nixpkgs/commit/110be74cc14ae73aca734d4d38b5612079ed10fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/110be74cc14ae73aca734d4d38b5612079ed10fd..pull/448853/head))
-Merge: [`a8eef0585c87dfe80cc361c6ebd82e8f27bcad71`](https://github.com/NixOS/nixpkgs/commit/a8eef0585c87dfe80cc361c6ebd82e8f27bcad71)
+Command: `nixpkgs-review pr 448893`
+Commit: [`6597c68cd38e86bfc097e7c2abda9b7d19c4a003`](https://github.com/NixOS/nixpkgs/commit/6597c68cd38e86bfc097e7c2abda9b7d19c4a003) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6597c68cd38e86bfc097e7c2abda9b7d19c4a003..pull/448893/head))
+Merge: [`5cd63e06a800c585029ee3e73dd6fc0dcaa956a3`](https://github.com/NixOS/nixpkgs/commit/5cd63e06a800c585029ee3e73dd6fc0dcaa956a3)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260979490
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260968473
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- bitbox
+- python312Packages.unicode-slugify
+- python312Packages.unicode-slugify.dist
+- python313Packages.unicode-slugify
+- python313Packages.unicode-slugify.dist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.unicode-slugify
+- python312Packages.unicode-slugify.dist
+- python313Packages.unicode-slugify
+- python313Packages.unicode-slugify.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.unicode-slugify
+- python312Packages.unicode-slugify.dist
+- python313Packages.unicode-slugify
+- python313Packages.unicode-slugify.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.unicode-slugify
+- python312Packages.unicode-slugify.dist
+- python313Packages.unicode-slugify
+- python313Packages.unicode-slugify.dist
