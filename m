@@ -1,31 +1,45 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brlaser: set cmake minimum version policy to 3.5
-Date: Sun, 05 Oct 2025 20:18:37 +0000
-Message-ID: <448946.patch.c9c2a2f91687@nixpkgs.nixlore.dev>
-In-Reply-To: <448946@nixpkgs.nixlore.dev>
-References: <448946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigfetch: init at 0.23.0
+Date: Sun, 05 Oct 2025 20:18:59 +0000
+Message-ID: <448939.c3369301160@nixpkgs.nixlore.dev>
+In-Reply-To: <448939@nixpkgs.nixlore.dev>
+References: <448939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448946/commits/c9c2a2f91687c76a9deabb168c18d16612c68432
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448939#issuecomment-3369301160
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brlaser/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index 2cc36dd9d4ed..daf5f4b27199 100644
---- a/pkgs/by-name/br/brlaser/package.nix
-+++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
-+    # NOTE: this can be removed once version 6.2.8 is released
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-     "-DCUPS_SERVER_BIN=lib/cups"
-     "-DCUPS_DATA_DIR=share/cups"
-   ];
+```
+            ████████████████                 sigmanificient@Sigmachine
+      ██████░░░░░░░░░░░░░░░░██████           -------------------------
+    ██░░░░░░                ░░░░░░██         OS: NixOS 25.11 (Xantusia)
+  ██░░                            ░░██       Kernel: Linux 6.16.4
+██░░                                ░░██     Uptime: 0 days, 8 hours, 52 minutes
+██    ██████                ██████    ██     Packages: WIP
+██  ░░░░░░░░████        ████░░░░░░░░  ██     Shell: bash 5.3.
+██          ░░████    ████░░          ██     Cpu: 13th Gen Intel(R) Core(TM) i7-1370P (20) @ 5.00 GHz
+██            ░░░░    ░░░░            ██     Gpu: Intel Raptor Lake-P [Iris Xe Graphics]
+██░░  ░░██████░░░░    ░░░░██████░░  ░░██     Gpu: NVIDIA GA107GLM [RTX A500 Laptop GPU]
+██░░░░██████████░░    ░░██████████░░░░██     Ram: 9.26 / 62.46 GiB (14%)
+██░░  ░░░░░░░░  ░░    ░░  ░░░░░░░░  ░░██     Swap: 0.00 / 47.23 GiB (0%)
+██              ░░    ░░              ██     Disk (/): 474.96 / 965.92 GB (49%)
+██  ░░░░░░      ░░    ░░      ░░░░░░  ██     Local IP (wlp0s20f3): 192.168.1.181
+██  ░░░░░░    ░░        ░░    ░░░░░░  ██     Local IP (virbr0): 192.168.122.1
+██░░          ░░        ░░          ░░██     Local IP (br-301b320e171d): 192.168.49.1
+██░░░░██        ██░░░░██        ██░░░░██     Local IP (br-c3b4b1c66515): 172.18.0.1
+██░░  ██████░░████████████░░██████  ░░██     Local IP (docker0): 172.17.0.1
+██  ░░  ██████████    ██████████  ░░  ██     WM: Unknown
+  ██  ░░░░    ░░░░░░░░░░░░    ░░░░  ██       Terminal: Unknown
+  ██      ░░                ░░      ██       Locale: en_US.UTF-8
+    ██  ░░  ░░░░░░████░░░░░░  ░░  ██         
+    ██░░  ░░      ████      ░░  ░░██                         
+      ██░░      ░░████░░      ░░██                           
+        ██░░    ░░████░░    ░░██             
+          ██░░░░  ████  ░░░░██               
+            ████░░████░░████                 
+                ████████                     
+                                             
+```
