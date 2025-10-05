@@ -1,43 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.9.4 -> 1.9.5
-Date: Sun, 05 Oct 2025 05:26:49 +0000
-Message-ID: <448736.patch.4eb4a0d38740@nixpkgs.nixlore.dev>
-In-Reply-To: <448736@nixpkgs.nixlore.dev>
-References: <448736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dafny: 4.10.0 -> 4.11.0
+Date: Sun, 05 Oct 2025 05:26:56 +0000
+Message-ID: <448610.c3368765985@nixpkgs.nixlore.dev>
+In-Reply-To: <448610@nixpkgs.nixlore.dev>
+References: <448610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448736/commits/4eb4a0d387408d9096ac500c3a5654fcfafef152
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448610#issuecomment-3368765985
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/PyO3/maturin/releases/tag/v1.9.5
----
- pkgs/by-name/ma/maturin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ah, error: derivation '/nix/store/6n9qy80gsg516clfp51g07zbw2y3iq0s-Dafny-4.11.0.drv' specifies a sandbox profile, but this is only allowed when 'sandbox' is 'relaxed'
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 7defb66efee7..abb2695d21a1 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-dZIcUaHPdXNgzUhSUld2TAKJVfktRahc7OtOwYRlKSQ=";
-+    hash = "sha256-2WiQtNuhuCJfKIoRKNFaX50Jah4nn2aqlAGrRq/+kww=";
-   };
- 
--  cargoHash = "sha256-tmImZOGERNvAI4I8H4nuJAdrMrMyOYza43+SVdyjFNc=";
-+  cargoHash = "sha256-lLWQy9f7vQ+8K0gOCcantAf5644v6Y6MDRvaBvJZJKA=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+Seems to be a dotnet thing, not specifically related to this package.
