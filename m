@@ -1,34 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox: 3.41 -> 3.43
-Date: Sun, 05 Oct 2025 13:18:33 +0000
-Message-ID: <448760.c3369053626@nixpkgs.nixlore.dev>
-In-Reply-To: <448760@nixpkgs.nixlore.dev>
-References: <448760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmeter: add alternative to alias
+Date: Sun, 05 Oct 2025 13:18:37 +0000
+Message-ID: <448769.rc2404481705@nixpkgs.nixlore.dev>
+In-Reply-To: <448769.rc2404464558@nixpkgs.nixlore.dev>
+References: <448769@nixpkgs.nixlore.dev> <448769.rc2404464558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448760#issuecomment-3369053626
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448769#discussion_r2404481705
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -527,7 +527,7 @@ mapAliases {
+>    bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+>    bird = throw "The bird alias was ambiguous and has been removed for the time being. Please explicitly choose bird2 or bird3."; # Added 2025-01-11
+>    bisq-desktop = throw "bisq-desktop has been removed because OpenJFX 11 was removed"; # Added 2024-11-17
+> -  bitmeter = throw "bitmeter has been removed because it relies on gtk2 and upstream is abandoned since 2006"; # Aded 2025-10-03
+> +  bitmeter = throw "bitmeter has been removed because it relies on gtk2 and upstream is abandoned since 2006, use x42-meter instead."; # Aded 2025-10-03
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 448760`
-Commit: [`dd83c22fcd9d147cfa204b68885a9bac8d7cc570`](https://github.com/NixOS/nixpkgs/commit/dd83c22fcd9d147cfa204b68885a9bac8d7cc570) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd83c22fcd9d147cfa204b68885a9bac8d7cc570..pull/448760/head))
-Merge: [`3ffb18939b52ed4cfa593d50ae991f0f857fa71a`](https://github.com/NixOS/nixpkgs/commit/3ffb18939b52ed4cfa593d50ae991f0f857fa71a)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259149917
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- winbox (winbox3)
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+How about:
+> bitmeter has been removed, use `x42-meter 18` from the x42-plugins pkg instead.
