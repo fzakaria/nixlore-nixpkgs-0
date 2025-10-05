@@ -1,15 +1,30 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetail: 1.6.20 -> 1.6.21
-Date: Sun, 05 Oct 2025 07:08:11 +0000
-Message-ID: <448322.merged.1759648091@nixpkgs.nixlore.dev>
-In-Reply-To: <448322@nixpkgs.nixlore.dev>
-References: <448322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] factorio-demo: 2.0.66 -> 2.0.69
+Date: Sun, 05 Oct 2025 08:23:13 +0000
+Message-ID: <448530.c3368855890@nixpkgs.nixlore.dev>
+In-Reply-To: <448530@nixpkgs.nixlore.dev>
+References: <448530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448322
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448530#issuecomment-3368855890
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f26e311bdf27ee9dd633751e66c2ff17b5bd712b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448530`
+Commit: `60e8c8d8e7a7ffbc54018c75f0dc6c4d71756d98`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- factorio (factorio-experimental)
+- factorio-demo (factorio-demo-experimental)
+- factorio-headless (factorio-headless-experimental)
+- factorio-space-age (factorio-space-age-experimental)
