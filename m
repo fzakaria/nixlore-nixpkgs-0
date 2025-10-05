@@ -1,39 +1,63 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/doc: add pkgs.formats.plist
-Date: Sun, 05 Oct 2025 12:49:48 +0000
-Message-ID: <448839.patch.93ab9d0a42e7@nixpkgs.nixlore.dev>
-In-Reply-To: <448839@nixpkgs.nixlore.dev>
-References: <448839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nom: 2.15.0 -> 2.16.2
+Date: Sun, 05 Oct 2025 12:51:53 +0000
+Message-ID: <448840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839/commits/93ab9d0a42e79de9e9c5a83008307ab176e18125
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448840
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/development/settings-options.section.md | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Changelogs:
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index c46c9fac3606..424613abbb77 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -358,6 +358,16 @@ have a predefined type and string generator already declared under
- 
-     :   Outputs the xml with header.
- 
-+`pkgs.formats.plist` { escape ? true }
-+
-+:   A function taking an attribute set with values
-+
-+    `escape`
-+
-+    :   Whether to escape XML special characters in string values and keys.
-+
-+    It returns a set with Property list (plist) specific attributes `type` and `generate` as specified [below](#pkgs-formats-result).
-+
- `pkgs.formats.pythonVars` { }
- 
- :   A function taking an empty attribute set (for future extensibility)
+  - https://github.com/guyfedwards/nom/releases/tag/v2.16.0
+    - feat: Use transactions when storing feeds to local database
+    - fix: Correct .gitignore syntax
+  - https://github.com/guyfedwards/nom/releases/tag/v2.16.1
+    - feat: Enable proxy support
+  - https://github.com/guyfedwards/nom/releases/tag/v2.16.2
+    - fix: Fix config path handling
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448840
+base-commit: 107f8b572eb41058b610f99aba21b9a1b5925cf8
