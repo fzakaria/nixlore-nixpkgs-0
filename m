@@ -1,38 +1,67 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop evils
-Date: Sun, 05 Oct 2025 22:49:07 +0000
-Message-ID: <448938.r3302574401@nixpkgs.nixlore.dev>
-In-Reply-To: <448938@nixpkgs.nixlore.dev>
-References: <448938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 6.8.2 -> 6.8.3
+Date: Sun, 05 Oct 2025 22:49:14 +0000
+Message-ID: <448643.c3369395730@nixpkgs.nixlore.dev>
+In-Reply-To: <448643@nixpkgs.nixlore.dev>
+References: <448643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448938#pullrequestreview-3302574401
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448643#issuecomment-3369395730
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-yea, this seems for the best
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-i've lost motivation to try and get my changes in
-i'm still maintaining my local branch
-but i mostly became a maintainer for KiCad, which i took up maintainership for in case i ever wanted to use it again, which i've not done for a couple of years
-and i have an unfinished batch of changes for the package for which i have no confidence in getting reviewed
-(the package has the biggest update script in nixpkgs (for how many packages it updates), most of my changes are related to that,
-going as as far as changing fetchzip to get bootstrapping the versions.nix part from scratch working again)
+Command: `nixpkgs-review pr 448643 -p wordpress -p nixosTests.wordpress`
+Commit: [`11e960c73d89396f5fc49311006a5339e05469ad`](https://github.com/NixOS/nixpkgs/commit/11e960c73d89396f5fc49311006a5339e05469ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11e960c73d89396f5fc49311006a5339e05469ad..pull/448643/head))
+Merge: [`996872de77bd24721c94c2c4ce2eaff5a7f8e43a`](https://github.com/NixOS/nixpkgs/commit/996872de77bd24721c94c2c4ce2eaff5a7f8e43a)
 
-i also stopped responding to pings due to my desktop crashing every few days, which forced a logout of github,
-which, with 2fa was too much of a hassle to log back in every time
-even with that crashing resolved, firefox still becomes unusable every few days, forcing the same result
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18265303333
 
+---
+### `x86_64-linux`
 
-while i like that the maintainer list is being maintained / kept clean
-(i like not giving false hope to anyone seeing a listed maintainer pinged)
-this does lose the side effect of me getting emails when someone opens a ticket related to a package/module i maintained (maintenance i likely took up because i use it)
-which loses me some early warning on fixing it
+  :white_check_mark: 1 test built:
 
-if there is another mechanism to get such select information on the modules and packages i have a particular interest / knowledge of, i'd love to hear about it!
+- nixosTests.wordpress
 
-Reviewed-by: evils <evils@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- wordpress
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.wordpress
+
+  :white_check_mark: 1 package built:
+
+- wordpress
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nixosTests.wordpress
+
+  :white_check_mark: 1 package built:
+
+- wordpress
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nixosTests.wordpress
+
+  :white_check_mark: 1 package built:
+
+- wordpress
