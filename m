@@ -1,33 +1,40 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/68] nixos/nexus: replace systemd `script` with `ExecStart`
-Date: Sun, 05 Oct 2025 08:03:00 +0000
-Message-ID: <448763.patch.d681e38b9c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/68] nixos/silverbullet: replace systemd `script` with `ExecStart`
+Date: Sun, 05 Oct 2025 08:03:01 +0000
+Message-ID: <448763.patch.d7a2c9e69fe0@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/d681e38b9c831657ceac3938f2e43d483d178568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/d7a2c9e69fe0cbbe67979f7f6d3c93e5d0c0c237
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/nexus.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/web-apps/silverbullet.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
-index 1a97c88900f9..8afba754315f 100644
---- a/nixos/modules/services/web-apps/nexus.nix
-+++ b/nixos/modules/services/web-apps/nexus.nix
-@@ -142,9 +142,8 @@ in
-         fi
-       '';
+diff --git a/nixos/modules/services/web-apps/silverbullet.nix b/nixos/modules/services/web-apps/silverbullet.nix
+index 789fafb68f7f..6d14842ebebc 100644
+--- a/nixos/modules/services/web-apps/silverbullet.nix
++++ b/nixos/modules/services/web-apps/silverbullet.nix
+@@ -95,7 +95,6 @@ in
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
  
--      script = "${cfg.package}/bin/nexus run";
--
+-      preStart = lib.mkIf (!lib.hasPrefix "/var/lib/" cfg.spaceDir) "mkdir -p '${cfg.spaceDir}'";
        serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/nexus run";
-         User = cfg.user;
-         Group = cfg.group;
-         PrivateTmp = true;
+         Type = "simple";
+         User = "${cfg.user}";
+@@ -104,6 +103,9 @@ in
+         StateDirectory = lib.mkIf (lib.hasPrefix "/var/lib/" cfg.spaceDir) (
+           lib.last (lib.splitString "/" cfg.spaceDir)
+         );
++        ExecStartPre = lib.mkIf (
++          !lib.hasPrefix "/var/lib/" cfg.spaceDir
++        ) "${lib.getExe' pkgs.coreutils "mkdir"} -p '${cfg.spaceDir}'";
+         ExecStart =
+           "${lib.getExe cfg.package} --port ${toString cfg.listenPort} --hostname '${cfg.listenAddress}' '${cfg.spaceDir}' "
+           + lib.concatStringsSep " " cfg.extraArgs;
