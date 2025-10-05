@@ -1,27 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-backend: init at 0.1.3
-Date: Sun, 05 Oct 2025 11:00:23 +0000
-Message-ID: <447753.rc2404419112@nixpkgs.nixlore.dev>
-In-Reply-To: <447753.rc2404299015@nixpkgs.nixlore.dev>
-References: <447753@nixpkgs.nixlore.dev> <447753.rc2404299015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.18.1 -> 1.18.2
+Date: Sun, 05 Oct 2025 12:06:28 +0000
+Message-ID: <447725.r3302369871@nixpkgs.nixlore.dev>
+In-Reply-To: <447725@nixpkgs.nixlore.dev>
+References: <447725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447753#discussion_r2404419112
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447725#pullrequestreview-3302369871
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terraform-backend/package.nix b/pkgs/by-name/te/terraform-backend/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp "$GOPATH/bin/cmd" $out/bin/terraform-backend
+Approved.
 
-the binary would end up named `cmd` :smiling_face_with_tear:
+Reviewed-by: jchv <jchv@users.noreply.github.com>
