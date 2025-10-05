@@ -1,19 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 2.11.0 -> 2.12.0
-Date: Sun, 05 Oct 2025 13:21:22 +0000
-Message-ID: <448843.r3302394219@nixpkgs.nixlore.dev>
-In-Reply-To: <448843@nixpkgs.nixlore.dev>
-References: <448843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmeter: add alternative to alias
+Date: Sun, 05 Oct 2025 13:24:48 +0000
+Message-ID: <448769.rc2404484604@nixpkgs.nixlore.dev>
+In-Reply-To: <448769.rc2404464558@nixpkgs.nixlore.dev>
+References: <448769@nixpkgs.nixlore.dev> <448769.rc2404464558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448843#pullrequestreview-3302394219
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448769#discussion_r2404484604
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -527,7 +527,7 @@ mapAliases {
+>    bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+>    bird = throw "The bird alias was ambiguous and has been removed for the time being. Please explicitly choose bird2 or bird3."; # Added 2025-01-11
+>    bisq-desktop = throw "bisq-desktop has been removed because OpenJFX 11 was removed"; # Added 2024-11-17
+> -  bitmeter = throw "bitmeter has been removed because it relies on gtk2 and upstream is abandoned since 2006"; # Aded 2025-10-03
+> +  bitmeter = throw "bitmeter has been removed because it relies on gtk2 and upstream is abandoned since 2006, use x42-meter instead."; # Aded 2025-10-03
 
-Tested basic functionality, LGTM!
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+OK, done.
+Also: Aded -> Added
