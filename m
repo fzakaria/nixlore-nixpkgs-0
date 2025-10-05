@@ -1,19 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysilero-vad: disable tests on aarch64
-Date: Sun, 05 Oct 2025 11:01:53 +0000
-Message-ID: <448801.r3302337477@nixpkgs.nixlore.dev>
-In-Reply-To: <448801@nixpkgs.nixlore.dev>
-References: <448801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: relax poetry-core dependency
+Date: Sun, 05 Oct 2025 11:03:13 +0000
+Message-ID: <448807.rc2404420679@nixpkgs.nixlore.dev>
+In-Reply-To: <448807.patch.f42911992c33@nixpkgs.nixlore.dev>
+References: <448807@nixpkgs.nixlore.dev> <448807.patch.f42911992c33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448801#pullrequestreview-3302337477
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448807#discussion_r2404420679
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+> @@ -31,7 +31,8 @@ python3Packages.buildPythonApplication rec {
+> 
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail "setuptools_rust>=1.3,<=1.11.1" "setuptools_rust<=1.12,>=1.3"
+> +      --replace-fail "setuptools_rust>=1.3,<=1.11.1" "setuptools_rust<=1.12,>=1.3" \
+> +      --replace-fail "poetry-core>=1.1.0,<=2.1.3" "poetry-core>=1.1.0,<=2.3.0"
 
-Thanks, that makes sense.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+```suggestion
+      --replace-fail "poetry-core>=1.1.0,<=2.1.3" poetry-core
+```
