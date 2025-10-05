@@ -1,27 +1,15 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin-desktop: init at 0.1.3
-Date: Sun, 05 Oct 2025 15:13:51 +0000
-Message-ID: <448422.rc2404529340@nixpkgs.nixlore.dev>
-In-Reply-To: <448422.rc2404523523@nixpkgs.nixlore.dev>
-References: <448422@nixpkgs.nixlore.dev> <448422.rc2404523523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats/systemd: make format a function
+Date: Sun, 05 Oct 2025 15:14:05 +0000
+Message-ID: <448460.c3369123809@nixpkgs.nixlore.dev>
+In-Reply-To: <448460@nixpkgs.nixlore.dev>
+References: <448460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448422#discussion_r2404529340
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448460#issuecomment-3369123809
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +    fi
-> +    runHook postInstall
-> +  '';
-> +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      # Ensure the binary can find all required libraries
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}
-
-I'll double check. I don't think it did but I'll verify when I'm back at my computer.
+Added a backwards incompatibility release note for 25.11, as well as wrapping the `generate` of the non-applied version of the format with an eval warning. Not sure if I should add such a warning for the `type` as well.
