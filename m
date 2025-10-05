@@ -1,27 +1,16 @@
-From: "H3rmt" <H3rmt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshell: wrap program
-Date: Sun, 05 Oct 2025 13:09:51 +0000
-Message-ID: <448360.rc2404478149@nixpkgs.nixlore.dev>
-In-Reply-To: <448360.rc2403633064@nixpkgs.nixlore.dev>
-References: <448360@nixpkgs.nixlore.dev> <448360.rc2403633064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openipmi: fix cross compilation
+Date: Sun, 05 Oct 2025 13:13:14 +0000
+Message-ID: <448402.c3369050614@nixpkgs.nixlore.dev>
+In-Reply-To: <448402@nixpkgs.nixlore.dev>
+References: <448402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448360#discussion_r2404478149
-X-GitHub-Login: H3rmt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448402#issuecomment-3369050614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprshell/package.nix b/pkgs/by-name/hy/hyprshell/package.nix
-> @@ -32,6 +36,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +          hyprland.buildInputs
-> +          ++ [
-> +            hyprland
-> +            pixman
-> +          ]
-> +        )
-> +      }
-> +  '';
-
-I will update this package and the flake to use `gappsWrapperArgs`
+Successfully created backport PR for `release-25.05`:
+- #448846
