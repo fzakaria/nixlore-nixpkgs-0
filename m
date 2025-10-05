@@ -1,55 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] mu: 1.12.9 -> 1.12.13
-Date: Sun, 05 Oct 2025 00:26:17 +0000
-Message-ID: <448695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mu: 1.12.9 -> 1.12.11
+Date: Sun, 05 Oct 2025 00:26:18 +0000
+Message-ID: <448695.patch.8a2670e04ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <448695@nixpkgs.nixlore.dev>
+References: <448695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448695/commits/8a2670e04ef6eb45c24da02444e5afd5517b5e34
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #404126 #426599 #442615 to `release-25.05`.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/djcb/mu/releases/tag/v1.12.10
+https://github.com/djcb/mu/releases/tag/v1.12.11
+(cherry picked from commit dbac89ecc6f09e58c8cf7ee1596a16245d7c8199)
 ---
+ pkgs/by-name/mu/mu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448695
-base-commit: c35efb40c468b6f2fbb19b60603d0b04eeaeea70
+diff --git a/pkgs/by-name/mu/mu/package.nix b/pkgs/by-name/mu/mu/package.nix
+index 7a3f2266d5ac..26193a8a1246 100644
+--- a/pkgs/by-name/mu/mu/package.nix
++++ b/pkgs/by-name/mu/mu/package.nix
+@@ -18,7 +18,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mu";
+-  version = "1.12.9";
++  version = "1.12.11";
+ 
+   outputs = [
+     "out"
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "djcb";
+     repo = "mu";
+     rev = "v${version}";
+-    hash = "sha256-o6K1xHv6dvzv1oRRiAiSXAqTaC0GcPDQ+ymh5kmH98k=";
++    hash = "sha256-t4Jv1RX1mMGwiYg9mFrRuO2j54EfaGM3ouOdg8upds8=";
+   };
+ 
+   postPatch = ''
