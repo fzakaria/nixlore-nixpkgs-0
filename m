@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] consul: 1.21.4 -> 1.21.5
-Date: Sun, 05 Oct 2025 02:58:55 +0000
-Message-ID: <445535.c3368702510@nixpkgs.nixlore.dev>
-In-Reply-To: <445535@nixpkgs.nixlore.dev>
-References: <445535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc2: 2.21.1 -> 2.21.3
+Date: Sun, 05 Oct 2025 09:23:05 +0000
+Message-ID: <445333.r3302297549@nixpkgs.nixlore.dev>
+In-Reply-To: <445333@nixpkgs.nixlore.dev>
+References: <445333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445535#issuecomment-3368702510
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445333#pullrequestreview-3302297549
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-445535-to-release-25.05 origin/release-25.05
-cd .worktree/backport-445535-to-release-25.05
-git switch --create backport-445535-to-release-25.05
-git cherry-pick -x 5ccbd8efd7a22c108dbc785c6c0aced28e40eab4 f59e6d5c01c7633ec6635338f64d42478ae28a5f
-```
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & aarch64-linux.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
