@@ -1,15 +1,60 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nils-van-zuijlen" <nils-van-zuijlen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasttext: fix build with cmake 4
-Date: Sun, 05 Oct 2025 13:51:38 +0000
-Message-ID: <448808.merged.1759672298@nixpkgs.nixlore.dev>
-In-Reply-To: <448808@nixpkgs.nixlore.dev>
-References: <448808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_qlcplus_4.13.1_=E2=86=92_5.0.0?=
+Date: Sun, 05 Oct 2025 13:53:33 +0000
+Message-ID: <448857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448808
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448857
+X-GitHub-Login: nils-van-zuijlen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93e34dcefd2ebd48f4a8073ddd815e295963cc5b.
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Package name
+
+qlcplus
+
+### Upstream version
+
+5.0.0
+
+### Nixpkgs version
+
+4.13.1
+
+### Changelog
+
+https://qlcplus.org/news/qlc-5-0-0-release2
+
+### Additional context
+
+This is a major update from version 4, and it is currently at 85% feature parity with v4, so a dedicated package for v5 or v4 during the transition may be required.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/448857
