@@ -1,17 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] haproxy: apply patch for CVE-2025-11230
-Date: Sun, 05 Oct 2025 14:23:45 +0000
-Message-ID: <448837.r3302415080@nixpkgs.nixlore.dev>
-In-Reply-To: <448837@nixpkgs.nixlore.dev>
-References: <448837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
+Date: Sun, 05 Oct 2025 14:25:04 +0000
+Message-ID: <448839.c3369094334@nixpkgs.nixlore.dev>
+In-Reply-To: <448839@nixpkgs.nixlore.dev>
+References: <448839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448837#pullrequestreview-3302415080
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#issuecomment-3369094334
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We can make that configurable with an option like `coerceToString ? true`.
 
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+It could also be a good thing to change the generator to use spaces instead of tabs, which shouldn't be a breaking change.
