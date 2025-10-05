@@ -1,176 +1,144 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/blackbox-exporter: migrate to rfc42
-Date: Sun, 05 Oct 2025 13:39:30 +0000
-Message-ID: <448852.patch.9998d464daab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/blackbox-exporter: add secret injection support
+Date: Sun, 05 Oct 2025 13:39:31 +0000
+Message-ID: <448852.patch.2c2965339cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <448852@nixpkgs.nixlore.dev>
 References: <448852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448852/commits/9998d464daab1c2fdd8f0ebcd0502dd2305c1431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448852/commits/2c2965339cfe60f73efb988744fb960c99cecd82
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus/exporters/blackbox.nix         | 95 ++++++++-----------
- nixos/tests/prometheus-exporters.nix          | 16 ++--
- 2 files changed, 44 insertions(+), 67 deletions(-)
+ nixos/lib/utils.nix                           | 39 ++++++++++++++-----
+ .../prometheus/exporters/blackbox.nix         | 32 +++++++++------
+ 2 files changed, 49 insertions(+), 22 deletions(-)
 
+diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+index c716e7f98a59..b0102e32829a 100644
+--- a/nixos/lib/utils.nix
++++ b/nixos/lib/utils.nix
+@@ -356,6 +356,18 @@ let
+       {
+         attr ? "_secret",
+         loadCredential ? false,
++        secretsEnvGen ?
++          attr: secrets:
++          concatStringsSep "\n" (
++            imap1 (
++              index: name:
++              # We keep variable assignment and export separated to avoid masking the return code of the file access.
++              # With `set -e` this will now fail if a file doesn't exist.
++              ''
++                secret${toString index}=$(<'${secrets.${name}.${attr}}')
++                export secret${toString index}
++              '') (attrNames secrets)
++          ),
+       }:
+       set: output:
+       let
+@@ -394,16 +406,7 @@ let
+           shopt -pq inherit_errexit && inherit_errexit_enabled=1
+           shopt -s inherit_errexit
+         ''
+-        + concatStringsSep "\n" (
+-          imap1 (
+-            index: name:
+-            # We keep variable assignment and export separated to avoid masking the return code of the file access.
+-            # With `set -e` this will now fail if a file doesn't exist.
+-            ''
+-              secret${toString index}=$(<${credentialPath index name})
+-              export secret${toString index}
+-            '') (attrNames secrets)
+-        )
++        + secretsEnvGen attr secrets
+         + "\n"
+         + "${pkgs.jq}/bin/jq >'${output}' "
+         + escapeShellArg (
+@@ -479,6 +482,22 @@ let
+     */
+     genJqSecretsReplacementSnippet = set: output: (genJqSecretsReplacement { } set output).script;
+ 
++    # Like genJqSecretsReplacementSnippet, but inserts dummy secrets values.
++    # This can be useful to validate configuration files at build-time.
++    # NOTE: This can result in non-valid configuration files if secrets with `quote = false` are used.
++    genJqSecretsReplacementSnippetDummy =
++      set: output:
++      (genJqSecretsReplacement {
++        secretsEnvGen =
++          _attr: secrets:
++          concatStringsSep "\n" (
++            imap1 (index: name: ''
++              secret${toString index}=${if secrets.${name}.quote then "\"DUMMY\"" else "DUMMY"}
++              export secret${toString index}
++            '') (attrNames secrets)
++          );
++      } set output).script;
++
+     /*
+       Remove packages of packagesToRemove from packages, based on their names.
+       Relies on package names and has quadratic complexity so use with caution!
 diff --git a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
-index 55847902aa05..50d55b6374de 100644
+index 50d55b6374de..9a3b6ddcda0a 100644
 --- a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
 +++ b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
-@@ -1,85 +1,64 @@
+@@ -1,5 +1,6 @@
  {
--  config,
    lib,
--  pkgs,
++  utils,
    options,
-+  config,
-+  pkgs,
-   ...
- }:
- 
+   config,
+   pkgs,
+@@ -9,15 +10,14 @@
  let
--  logPrefix = "services.prometheus.exporter.blackbox";
    cfg = config.services.prometheus.exporters.blackbox;
--  inherit (lib)
--    mkOption
--    types
--    concatStringsSep
--    escapeShellArg
--    ;
-+  settingsFormat = pkgs.formats.yaml { };
- 
--  # This ensures that we can deal with string paths, path types and
--  # store-path strings with context.
--  coerceConfigFile =
--    file:
--    if (builtins.isPath file) || (lib.isStorePath file) then
--      file
--    else
--      (lib.warn ''
--        ${logPrefix}: configuration file "${file}" is being copied to the nix-store.
--        If you would like to avoid that, please set enableConfigCheck to false.
--      '' (builtins.toFile (builtins.baseNameOf file) (builtins.readFile file)));
--  checkConfigLocation =
--    file:
--    if lib.hasPrefix "/tmp/" file then
--      throw "${logPrefix}: configuration file must not reside within /tmp - it won't be visible to the systemd service."
--    else
--      file;
--  checkConfig =
--    file:
-+  configFile =
+   settingsFormat = pkgs.formats.yaml { };
+-
+-  configFile =
++  dummyConfigFile =
      pkgs.runCommand "checked-blackbox-exporter.conf"
        {
          preferLocalBuild = true;
          nativeBuildInputs = [ pkgs.buildPackages.prometheus-blackbox-exporter ];
        }
        ''
--        ln -s ${coerceConfigFile file} $out
-+        ln -s ${settingsFormat.generate "blackbox-exporter-unchecked.conf" cfg.settings} $out
+-        ln -s ${settingsFormat.generate "blackbox-exporter-unchecked.conf" cfg.settings} $out
++        ${utils.genJqSecretsReplacementSnippetDummy cfg.settings "${placeholder "out"}"}
          blackbox_exporter --config.check --config.file $out
        '';
  in
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule [ "configFile" ] ''
-+      Use services.prometheus.exporters.blackbox.settings instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "enableConfigCheck" ] ''
-+      The configuration file is now always checked.
-+    '')
-+    {
-+      options.warnings = options.warnings;
-+      options.assertions = options.assertions;
-+    }
-+  ];
-+
-   port = 9115;
-   extraOpts = {
--    configFile = mkOption {
--      type = types.path;
--      description = ''
--        Path to configuration file.
--      '';
--    };
--    enableConfigCheck = mkOption {
--      type = types.bool;
--      default = true;
-+    settings = lib.mkOption {
-+      inherit (settingsFormat) type;
-+      default = { };
-       description = ''
--        Whether to run a correctness check for the configuration file. This depends
--        on the configuration file residing in the nix-store. Paths passed as string will
--        be copied to the store.
-+        Structured configuration that is being written into blackbox' configFile option.
-+
-+        See <https://github.com/prometheus/blackbox_exporter/blob/master/CONFIGURATION.md> for upstream documentation.
-+
-+        Secrets can be passed using the corresponding `file`-options. (ex. username -> username_file)
-+        See the upstream documentation for available `file`-options.
-       '';
+@@ -51,14 +51,22 @@ in
      };
    };
  
--  serviceOpts =
--    let
--      adjustedConfigFile =
--        if cfg.enableConfigCheck then checkConfig cfg.configFile else checkConfigLocation cfg.configFile;
--    in
--    {
--      serviceConfig = {
--        AmbientCapabilities = [ "CAP_NET_RAW" ]; # for ping probes
--        ExecStart = ''
--          ${pkgs.prometheus-blackbox-exporter}/bin/blackbox_exporter \
--            --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
--            --config.file ${escapeShellArg adjustedConfigFile} \
--            ${concatStringsSep " \\\n  " cfg.extraFlags}
--        '';
--        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
--      };
--    };
-+  serviceOpts.serviceConfig = {
-+    AmbientCapabilities = [ "CAP_NET_RAW" ]; # for ping probes
-+    ExecStart = ''
-+      ${lib.getExe pkgs.prometheus-blackbox-exporter} \
-+        --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+        --config.file ${configFile} \
-+        ${lib.concatStringsSep " \\\n  " cfg.extraFlags}
-+    '';
-+    ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+  };
+-  serviceOpts.serviceConfig = {
+-    AmbientCapabilities = [ "CAP_NET_RAW" ]; # for ping probes
+-    ExecStart = ''
+-      ${lib.getExe pkgs.prometheus-blackbox-exporter} \
+-        --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+-        --config.file ${configFile} \
+-        ${lib.concatStringsSep " \\\n  " cfg.extraFlags}
+-    '';
+-    ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++  serviceOpts = {
++    preStart = utils.genJqSecretsReplacementSnippet cfg.settings "/run/prometheus-blackbox-exporter/blackbox-exporter.conf";
++
++    # just add it somewhere to it actually get build and the configuration gets validated at build time
++    restartTriggers = [ dummyConfigFile ];
++
++    serviceConfig = {
++      AmbientCapabilities = [ "CAP_NET_RAW" ]; # for ping probes
++      ExecStart = ''
++        ${lib.getExe pkgs.prometheus-blackbox-exporter} \
++          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
++          --config.file /run/prometheus-blackbox-exporter/blackbox-exporter.conf \
++          ${lib.concatStringsSep " \\\n  " cfg.extraFlags}
++      '';
++      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++      RuntimeDirectory = "prometheus-blackbox-exporter";
++    };
+   };
  }
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 6383f1b54cfd..0b594a34ddf7 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -166,18 +166,16 @@ let
-       };
- 
-     blackbox =
--      { pkgs, ... }:
-+      { ... }:
-       {
-         exporterConfig = {
-           enable = true;
--          configFile = pkgs.writeText "config.yml" (
--            builtins.toJSON {
--              modules.icmp_v6 = {
--                prober = "icmp";
--                icmp.preferred_ip_protocol = "ip6";
--              };
--            }
--          );
-+          settings = {
-+            modules.icmp_v6 = {
-+              prober = "icmp";
-+              icmp.preferred_ip_protocol = "ip6";
-+            };
-+          };
-         };
-         exporterTest = ''
-           wait_for_unit("prometheus-blackbox-exporter.service")
