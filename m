@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: 2.11.55 -> 2.11.56
-Date: Sun, 05 Oct 2025 14:33:45 +0000
-Message-ID: <448861.c3369099720@nixpkgs.nixlore.dev>
-In-Reply-To: <448861@nixpkgs.nixlore.dev>
-References: <448861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdevelop: 5.5.241 -> 5.5.242
+Date: Sun, 05 Oct 2025 14:34:40 +0000
+Message-ID: <448797.c3369100242@nixpkgs.nixlore.dev>
+In-Reply-To: <448797@nixpkgs.nixlore.dev>
+References: <448797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448861#issuecomment-3369099720
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448797#issuecomment-3369100242
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448861`
-Commit: [`ce7a9902c3c9adea3572acbb46dbc142dfea32d4`](https://github.com/NixOS/nixpkgs/commit/ce7a9902c3c9adea3572acbb46dbc142dfea32d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce7a9902c3c9adea3572acbb46dbc142dfea32d4..pull/448861/head))
-Merge: [`955324a75dfe23b86d910409dfcb446f1ac6212d`](https://github.com/NixOS/nixpkgs/commit/955324a75dfe23b86d910409dfcb446f1ac6212d)
+Command: `nixpkgs-review pr 448797`
+Commit: [`bc533461d4ffba2e660b68a1b1a3464ccabbb41c`](https://github.com/NixOS/nixpkgs/commit/bc533461d4ffba2e660b68a1b1a3464ccabbb41c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc533461d4ffba2e660b68a1b1a3464ccabbb41c..pull/448797/head))
+Merge: [`dfa7166f503d7575fe3398875a32778da6b1a37c`](https://github.com/NixOS/nixpkgs/commit/dfa7166f503d7575fe3398875a32778da6b1a37c)
 
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/18260051588
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18260081031
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gdevelop
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- stats
+- gdevelop
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- stats
+- gdevelop
