@@ -1,17 +1,45 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: migrate callPackage to by-name
-Date: Sun, 05 Oct 2025 12:29:11 +0000
-Message-ID: <446807.rc2404461936@nixpkgs.nixlore.dev>
-In-Reply-To: <446807.rc2404427329@nixpkgs.nixlore.dev>
-References: <446807@nixpkgs.nixlore.dev> <446807.rc2404427329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.40 -> 0.41
+Date: Sun, 05 Oct 2025 12:39:11 +0000
+Message-ID: <446657.c3369030557@nixpkgs.nixlore.dev>
+In-Reply-To: <446657@nixpkgs.nixlore.dev>
+References: <446657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446807#discussion_r2404461936
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446657#issuecomment-3369030557
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lutris-unwrapped/package.nix b/pkgs/by-name/lu/lutris-unwrapped/package.nix
+## `nixpkgs-review` result
 
-I see, makes sense.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446657`
+Commit: [`fefbf95c6c6eb0fe5be524efcb8ebceac9807101`](https://github.com/NixOS/nixpkgs/commit/fefbf95c6c6eb0fe5be524efcb8ebceac9807101) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fefbf95c6c6eb0fe5be524efcb8ebceac9807101..pull/446657/head))
+Merge: [`3b8b21b433c5e025c5d8996cab953db8e0b1bea5`](https://github.com/NixOS/nixpkgs/commit/3b8b21b433c5e025c5d8996cab953db8e0b1bea5)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18258462850
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpvScripts.mpvacious
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpvScripts.mpvacious
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
