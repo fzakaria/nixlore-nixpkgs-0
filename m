@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-knots: 28.1.knots20250305 -> 29.1.knots20250903
-Date: Sun, 05 Oct 2025 12:13:58 +0000
-Message-ID: <443212.c3369016874@nixpkgs.nixlore.dev>
-In-Reply-To: <443212@nixpkgs.nixlore.dev>
-References: <443212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peertube: 7.2.3 -> 7.3.0
+Date: Sun, 05 Oct 2025 13:55:47 +0000
+Message-ID: <443185.c3369075825@nixpkgs.nixlore.dev>
+In-Reply-To: <443185@nixpkgs.nixlore.dev>
+References: <443185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443212#issuecomment-3369016874
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443185#issuecomment-3369075825
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed GUI build in https://github.com/NixOS/nixpkgs/pull/448831 by applying more changes from bitcoin
+@SchweGELBin No, you're a member of the NixOS organization, but not the maintainers team: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers?query=SchweGELBin
