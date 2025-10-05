@@ -1,56 +1,85 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos-rebuild-ng: fix mypy issues
-Date: Sun, 05 Oct 2025 01:30:49 +0000
-Message-ID: <448708.patch.3b666d1bd073@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos-rebuild-ng: resolve Flake path for repl
+Date: Sun, 05 Oct 2025 01:30:50 +0000
+Message-ID: <448708.patch.536ee465b092@nixpkgs.nixlore.dev>
 In-Reply-To: <448708@nixpkgs.nixlore.dev>
 References: <448708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448708/commits/3b666d1bd0737a52bcc501296f8efb9311515449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448708/commits/536ee465b0926c69860f127593472f45e0e49887
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5e7824fb3b40bcf3979a7da2064014800a9347d)
+(cherry picked from commit 6b3743ea30f30377c3451ac4b4806aa582e4d7d9)
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py | 1 +
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py    | 2 +-
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py     | 2 +-
- 3 files changed, 3 insertions(+), 2 deletions(-)
+ .../src/nixos_rebuild/models.py                 |  6 ++++++
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py   |  2 +-
+ .../nixos-rebuild-ng/src/tests/test_models.py   | 17 ++++++++++++++++-
+ 3 files changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-index ef706af7b342..2cf95b5fc9e1 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-@@ -1,3 +1,4 @@
-+# mypy: disable-error-code=comparison-overlap
- from typing import Final
- 
- # Build-time flags
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-index 19484f7e36e1..7cf30ae9a62d 100644
+index 7cf30ae9a62d..ef249b9a718a 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-@@ -8,7 +8,7 @@ from typing import Any, ClassVar, Self, TypedDict, override
+@@ -118,6 +118,12 @@ class Flake:
+                 else:
+                     return None
  
- from .process import Remote, run_wrapper
++    def resolve_path_if_exists(self) -> str:
++        try:
++            return str(Path(self.path).resolve(strict=True))
++        except FileNotFoundError:
++            return self.path
++
  
--type ImageVariants = list[str]
-+type ImageVariants = dict[str, str]
+ @dataclass(frozen=True)
+ class Generation:
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 9a2d6a131580..c280bbae8f34 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -557,7 +557,7 @@ def repl_flake(flake: Flake, flake_flags: Args | None = None) -> None:
+         files(__package__).joinpath(FLAKE_REPL_TEMPLATE).read_text()
+     ).substitute(
+         flake=flake,
+-        flake_path=flake.path.resolve() if isinstance(flake.path, Path) else flake.path,
++        flake_path=flake.resolve_path_if_exists(),
+         flake_attr=flake.attr,
+         bold="\033[1m",
+         blue="\033[34;1m",
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+index 4b7f16570c5e..544233e6fd73 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+@@ -71,13 +71,28 @@ def test_flake_to_attr() -> None:
+     )
  
  
- class NixOSRebuildError(Exception):
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
-index b5057e0cc255..6cdfaba456c6 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
-@@ -14,7 +14,7 @@ class LogFormatter(logging.Formatter):
-     }
+-def test_flake__str__(monkeypatch: MonkeyPatch, tmpdir: Path) -> None:
++def test_flake__str__() -> None:
+     assert str(m.Flake("github:nixos/nixpkgs", "attr")) == "github:nixos/nixpkgs#attr"
+     assert str(m.Flake("/etc/nixos", "attr")) == "/etc/nixos#attr"
+     assert str(m.Flake(".", "attr")) == ".#attr"
+     assert str(m.Flake("", "attr")) == "#attr"
  
-     @override
--    def format(self, record: logging.LogRecord) -> str:
-+    def format(self, record: logging.LogRecord) -> Any:
-         record.levelname = record.levelname.lower()
-         formatter = self.formatters.get(record.levelno, self.formatters["DEFAULT"])
-         return formatter.format(record)
+ 
++def test_flake_resolve_path_if_exists(monkeypatch: MonkeyPatch, tmpdir: Path) -> None:
++    assert (
++        m.Flake("github:nixos/nixpkgs", "attr").resolve_path_if_exists()
++        == "github:nixos/nixpkgs"
++    )
++    assert (
++        m.Flake("/an/inexistent/path", "attr").resolve_path_if_exists()
++        == "/an/inexistent/path"
++    )
++    with monkeypatch.context() as patch_context:
++        patch_context.chdir(tmpdir)
++        assert m.Flake(str(tmpdir), "attr").resolve_path_if_exists() == str(tmpdir)
++        assert m.Flake(".", "attr").resolve_path_if_exists() == str(tmpdir)
++
++
+ @patch("platform.node", autospec=True)
+ def test_flake_from_arg(
+     mock_node: Mock, monkeypatch: MonkeyPatch, tmpdir: Path
