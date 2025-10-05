@@ -1,54 +1,113 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samira: init at 0.5.1
-Date: Sun, 05 Oct 2025 22:37:49 +0000
-Message-ID: <448968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samira: init at 0.5.1
+Date: Sun, 05 Oct 2025 22:37:50 +0000
+Message-ID: <448968.patch.a3542b9d27a6@nixpkgs.nixlore.dev>
+In-Reply-To: <448968@nixpkgs.nixlore.dev>
+References: <448968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448968/commits/a3542b9d27a6d0d26425fe878a7c9b9656c06334
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam Achievement Manager for Linux: https://github.com/jsnli/Samira/
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sa/samira/package.nix | 88 ++++++++++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/sa/samira/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448968
-base-commit: 50a73ba93a8a24121837bf0409bef1fcda7ba968
+diff --git a/pkgs/by-name/sa/samira/package.nix b/pkgs/by-name/sa/samira/package.nix
+new file mode 100644
+index 000000000000..c9c1e7a63ebe
+--- /dev/null
++++ b/pkgs/by-name/sa/samira/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  cargo-tauri,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  glib-networking,
++  libayatana-appindicator,
++  nix-update-script,
++  nodejs,
++  npmHooks,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "samira";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "jsnli";
++    repo = "Samira";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SZg4N9fm4+p2vROCx7BLdphHeWlFkQrjQETObwPP8H0=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    inherit (finalAttrs) src;
++    hash = "sha256-l6lgJsrBtnxdWFJUhm2ftrRA8yBw47EY0QA4xNYhG6c=";
++  };
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++  cargoHash = "sha256-XSso9/eZPqv+k+0TBL9bRXWqi9PC5LPhga2zMmVDuUE=";
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    npmHooks.npmConfigHook
++
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib-networking
++    libayatana-appindicator
++    openssl
++    webkitgtk_4_1
++  ];
++
++  preFixup = ''
++    mkdir -p $out/share/lib
++    cp $src/assets/libsteam_api.so $out/share/lib
++
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : "$out/share/lib"
++    )
++  '';
++
++  passthru.updateScript = nix-update-script;
++
++  meta = {
++    description = "Steam Achievement Manager for Linux";
++    homepage = "https://github.com/jsnli/Samira";
++    changelog = "https://github.com/jsnli/Samira/releases/tag/v${finalAttrs.version}";
++    license = [
++      lib.licenses.gpl3
++      (
++        # while the license itself is unfree, it allows redistributing files
++        # inside "redistributable_bin/" directory, that `libsteam_api.so`
++        # conveniently is inside that folder
++        lib.licenses.unfreeRedistributableFirmware
++        // {
++          fullName = "Valve Corporation Steamworks SDK Access Agreement";
++          shortName = "valveSDKLicense";
++          url = "https://partner.steamgames.com/documentation/sdk_access_agreement";
++        }
++      )
++    ];
++    # the libsteam_api.so supports only x86_64-linux
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "samira";
++    maintainers = with lib.maintainers; [ perchun ];
++  };
++})
