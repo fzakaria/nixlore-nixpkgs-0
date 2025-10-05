@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.pyvesync: 3.0.0 -> 3.1.0
-Date: Sun, 05 Oct 2025 09:39:16 +0000
-Message-ID: <448786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.dbus-fast: 2.44.3 -> 2.44.5
+Date: Sun, 05 Oct 2025 09:39:23 +0000
+Message-ID: <448787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448787
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/webdjoe/pyvesync/compare/3.0.0...3.1.0
+Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/v2.44.3...v2.44.5
 
-Changelog: https://github.com/webdjoe/pyvesync/releases/tag/3.1.0
+Changelog: https://github.com/Bluetooth-Devices/dbus-fast/blob/v2.44.5/CHANGELOG.md
 
 ## Things done
 
@@ -53,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/448786
-base-commit: 1929ac83327c2a5002d50048b6893d692001a79c
+GitHub: https://github.com/NixOS/nixpkgs/pull/448787
+base-commit: 1c1451b3d311816596ada40b7fe012b0f89176f8
