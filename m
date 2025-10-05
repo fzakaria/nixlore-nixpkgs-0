@@ -1,15 +1,26 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
-Date: Sun, 05 Oct 2025 23:30:21 +0000
-Message-ID: <448901.c3369467417@nixpkgs.nixlore.dev>
-In-Reply-To: <448901@nixpkgs.nixlore.dev>
-References: <448901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: disable Blackwell GPU support to fix CUDA build
+Date: Sun, 05 Oct 2025 23:33:54 +0000
+Message-ID: <448965.rc2404724060@nixpkgs.nixlore.dev>
+In-Reply-To: <448965.rc2404708748@nixpkgs.nixlore.dev>
+References: <448965@nixpkgs.nixlore.dev> <448965.rc2404708748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3369467417
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448965#discussion_r2404724060
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Adda0 same. Please add me and thank you for doing this from source! And my work laptop is a MacBook so I'll test out the build Tuesday unless someone beats me to it. I'm on vacation 😎
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -438,6 +438,11 @@ buildPythonPackage rec {
+>      (lib.cmakeFeature "CAFFE2_USE_CUDNN" "ON")
+>      (lib.cmakeFeature "CAFFE2_USE_CUFILE" "ON")
+>      (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
+> +    # Disable SM100 kernels - requires CUTLASS v4.2.1+ but v0.11.0 uses v4.0.0
+> +    # See: https://github.com/vllm-project/vllm/pull/24673
+> +    (lib.cmakeFeature "ENABLE_SCALED_MM_SM100" "OFF")
+> +    (lib.cmakeFeature "ENABLE_NVFP4_SM100" "OFF")
+> +    (lib.cmakeFeature "ENABLE_CUTLASS_MOE_SM100" "OFF")
+
+Nitpicks welcome. Probably, and looks more idiomatic. Not sure this approach will even work, though, lol. I'm still at the "Make it Work" stage.
