@@ -1,38 +1,53 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hygg: init at 0.1.19
-Date: Sun, 05 Oct 2025 18:08:36 +0000
-Message-ID: <448907.rc2404598798@nixpkgs.nixlore.dev>
-In-Reply-To: <448907.rc2404595869@nixpkgs.nixlore.dev>
-References: <448907@nixpkgs.nixlore.dev> <448907.rc2404595869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] openipmi: fix cross compilation
+Date: Sun, 05 Oct 2025 18:09:44 +0000
+Message-ID: <448846.c3369227938@nixpkgs.nixlore.dev>
+In-Reply-To: <448846@nixpkgs.nixlore.dev>
+References: <448846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448907#discussion_r2404598798
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448846#issuecomment-3369227938
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hygg/package.nix b/pkgs/by-name/hy/hygg/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Minimalistic Vim-like TUI document reader.";
-> +    homepage = "https://terminaltrove.com/hygg";
+## `nixpkgs-review` result
 
-something like this 
-```nix
-    longDescription = ''
-      Hygg provides universal document support for PDF,EPUB DOCX amongst others
-      It also comes with:
-      * keyboard based navigation - Vim-inspired keybindings
-      * Powerful search - Find anything instantly, highlight important passages, add bookmarks
-      * Never lose your place - Automatic progress saving
-      * Extensible workflows - Execute commands directly from copied text
-      * Respects your privacy - Run locally without server, or selfhost the sync server
-    '';
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448846`
+Commit: [`62182364bde2a9aebc542aa4895aac37f908a509`](https://github.com/NixOS/nixpkgs/commit/62182364bde2a9aebc542aa4895aac37f908a509) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62182364bde2a9aebc542aa4895aac37f908a509..pull/448846/head))
+Merge: [`480c56ba760919329386ba8eb4e8e0b771f33855`](https://github.com/NixOS/nixpkgs/commit/480c56ba760919329386ba8eb4e8e0b771f33855)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18262353069
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- collectd
+- openipmi
+- openipmi.dev
+- openipmi.lib
+- openipmi.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- collectd
+- openipmi
+- openipmi.dev
+- openipmi.lib
+- openipmi.man
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
