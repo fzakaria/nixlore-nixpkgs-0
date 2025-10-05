@@ -1,36 +1,20 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vintagestory: 1.21.1 -> 1.21.2
-Date: Sun, 05 Oct 2025 08:53:11 +0000
-Message-ID: <448772.patch.556c2dcc612f@nixpkgs.nixlore.dev>
-In-Reply-To: <448772@nixpkgs.nixlore.dev>
-References: <448772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.3 -> 0.10.4
+Date: Sun, 05 Oct 2025 08:53:44 +0000
+Message-ID: <448773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448772/commits/556c2dcc612fc3a81a469338ba4c6240b06602f6
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #448589.
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index 59c02dd3a559..d946e23f2776 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vintagestory";
--  version = "1.21.1";
-+  version = "1.21.2";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
--    hash = "sha256-6b0IXzTawRWdm2blOpMAIDqzzv/S7O3c+5k7xOhRFvI=";
-+    hash = "sha256-88EWU6u1UUuIcI789SyxlCaluUp6N0NJIlFpfSHNjyM=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448773
+base-commit: 06b2985f0cc9eb4318bf607168f4b15af1e5e81d
