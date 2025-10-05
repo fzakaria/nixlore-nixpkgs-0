@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gql: 0.40.0 -> 0.41.0
-Date: Sun, 05 Oct 2025 14:15:31 +0000
-Message-ID: <448866.patch.30786ff6131f@nixpkgs.nixlore.dev>
-In-Reply-To: <448866@nixpkgs.nixlore.dev>
-References: <448866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clive: 0.12.12 -> 0.12.13
+Date: Sun, 05 Oct 2025 14:16:16 +0000
+Message-ID: <448737.c3369088684@nixpkgs.nixlore.dev>
+In-Reply-To: <448737@nixpkgs.nixlore.dev>
+References: <448737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448866/commits/30786ff6131f82ea8bc90b7437cb9d358e6359d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448737#issuecomment-3369088684
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gq/gql/package.nix b/pkgs/by-name/gq/gql/package.nix
-index 549dde094d52..708fcf107ded 100644
---- a/pkgs/by-name/gq/gql/package.nix
-+++ b/pkgs/by-name/gq/gql/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gql";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "AmrDeveloper";
-     repo = "GQL";
-     rev = version;
--    hash = "sha256-i6UbgtSWKXd/qqn1eBUoHo1kLTIybu2bnbrNn6aTAos=";
-+    hash = "sha256-iczBVix56aKbvOksxYmZ8WPgngnTDn9MIlVnZ2nA5Ts=";
-   };
- 
--  cargoHash = "sha256-z2AXJGwzMYpGLqXkw8OpqJ++H7GpLbSdPoiA9RpMbKE=";
-+  cargoHash = "sha256-vblQuUSpTK93UEYdiEPq1C3N+E3WCTZHoLJDWG4rZNs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448737`
+Commit: [`5089c8563c5d31266f9edfac8d092b65cfe26efa`](https://github.com/NixOS/nixpkgs/commit/5089c8563c5d31266f9edfac8d092b65cfe26efa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5089c8563c5d31266f9edfac8d092b65cfe26efa..pull/448737/head))
+Merge: [`a5ace06e9798239c092515da5f944dd5180f2b75`](https://github.com/NixOS/nixpkgs/commit/a5ace06e9798239c092515da5f944dd5180f2b75)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259152937
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clive
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clive
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clive
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clive
