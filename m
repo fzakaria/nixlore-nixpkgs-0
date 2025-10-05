@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: 7.0.1 -> 7.1
-Date: Sat, 04 Oct 2025 23:09:55 +0000
-Message-ID: <440445.c3368594642@nixpkgs.nixlore.dev>
-In-Reply-To: <440445@nixpkgs.nixlore.dev>
-References: <440445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vision-cursor: init at 1.0
+Date: Sun, 05 Oct 2025 00:35:08 +0000
+Message-ID: <440541.c3368633308@nixpkgs.nixlore.dev>
+In-Reply-To: <440541@nixpkgs.nixlore.dev>
+References: <440541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440445#issuecomment-3368594642
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440541#issuecomment-3368633308
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was because of a conflict because #431043 was never backported.
+The `package.nix` looks great, but with 0 stars and no apparent users I feel like this is way too niche to be included in nixpkgs... I am closing this for now, but feel free to reopen if you don't agree.
+
+This is probably better handled by a `flake.nix`/`default.nix` in your repo, you should even be able to reuse most of the code you wrote for this PR.
