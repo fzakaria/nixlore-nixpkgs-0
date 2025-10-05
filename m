@@ -1,70 +1,55 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lomiri.teleports: Drop dependency on rlottie CMake config
-Date: Sun, 05 Oct 2025 12:49:27 +0000
-Message-ID: <448838.patch.0c64416e1510@nixpkgs.nixlore.dev>
-In-Reply-To: <448838@nixpkgs.nixlore.dev>
-References: <448838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgs.formats.plist: init
+Date: Sun, 05 Oct 2025 12:49:46 +0000
+Message-ID: <448839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448838/commits/0c64416e151010fee077362c3b2b77ce2bae6305
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rlottie itself doesn't seem to be used by anything in TELEports, it relies on rlottie-qml.
+The main part of this PR is to add a type for property list values which can be useful in free form options.
 
-Still in buildInputs because rlottie-qml propagates a link against rlottie to its users. Prolly needs some cleanup of its CMake files...
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ...-Drop-explicit-dependency-on-rlottie.patch | 27 +++++++++++++++++++
- .../lomiri/applications/teleports/default.nix |  3 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/applications/teleports/1001-app-CMakeLists.txt-Drop-explicit-dependency-on-rlottie.patch
 
-diff --git a/pkgs/desktops/lomiri/applications/teleports/1001-app-CMakeLists.txt-Drop-explicit-dependency-on-rlottie.patch b/pkgs/desktops/lomiri/applications/teleports/1001-app-CMakeLists.txt-Drop-explicit-dependency-on-rlottie.patch
-new file mode 100644
-index 000000000000..468612cb5c3a
---- /dev/null
-+++ b/pkgs/desktops/lomiri/applications/teleports/1001-app-CMakeLists.txt-Drop-explicit-dependency-on-rlottie.patch
-@@ -0,0 +1,27 @@
-+From f9dfacc4b92faa7b60ae37489aa58520b4da95d7 Mon Sep 17 00:00:00 2001
-+From: OPNA2608 <opna2608@protonmail.com>
-+Date: Sun, 5 Oct 2025 14:34:43 +0200
-+Subject: [PATCH] app/CMakeLists.txt: Drop explicit dependency on rlottie
-+
-+- If rlottie is built via Meson instead of CMake, then there will be no CMake module to find here.
-+- rlottie-qml already links against rlottie, and there is no direct usage of rlottie headers in this project,
-+  so explicitly pulling it in shouldn't be necessary.
-+---
-+ app/CMakeLists.txt | 1 -
-+ 1 file changed, 1 deletion(-)
-+
-+diff --git a/app/CMakeLists.txt b/app/CMakeLists.txt
-+index c1f0b85..7a59db5 100644
-+--- a/app/CMakeLists.txt
-++++ b/app/CMakeLists.txt
-+@@ -1,7 +1,6 @@
-+ find_package(Qt5 COMPONENTS Core Quick Multimedia REQUIRED)
-+ 
-+ find_package(QuickFlux REQUIRED)
-+-find_package(rlottie REQUIRED)
-+ find_package(rLottieQml REQUIRED)
-+ 
-+ #"qtdclient.cpp" "qtdthread.cpp" "qml.qrc"
-+-- 
-+2.51.0
-+
-diff --git a/pkgs/desktops/lomiri/applications/teleports/default.nix b/pkgs/desktops/lomiri/applications/teleports/default.nix
-index ec02d9e1d093..fa5a9417819f 100644
---- a/pkgs/desktops/lomiri/applications/teleports/default.nix
-+++ b/pkgs/desktops/lomiri/applications/teleports/default.nix
-@@ -58,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitlab.com/ubports/development/apps/teleports/-/commit/dd537c08453be9bfcdb2ee1eb692514c7e867e41.patch";
-       hash = "sha256-zxxFvoj6jluGPCA9GQsxuYYweaSOVrkD01hZwCtq52U=";
-     })
-+
-+    # Remove when https://gitlab.com/ubports/development/apps/teleports/-/merge_requests/586 merged & in release
-+    ./1001-app-CMakeLists.txt-Drop-explicit-dependency-on-rlottie.patch
-   ];
- 
-   postPatch = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448839
+base-commit: 8642a310a87438ba08ce5cfa97ff34230640b78e
