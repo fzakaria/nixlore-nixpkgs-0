@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlementine: 1.2.2 -> 1.3.0
-Date: Sun, 05 Oct 2025 13:17:09 +0000
-Message-ID: <448848.patch.3193a4d3f63e@nixpkgs.nixlore.dev>
-In-Reply-To: <448848@nixpkgs.nixlore.dev>
-References: <448848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 2.15.0 -> 2.16.2
+Date: Sun, 05 Oct 2025 13:18:16 +0000
+Message-ID: <448840.c3369053461@nixpkgs.nixlore.dev>
+In-Reply-To: <448840@nixpkgs.nixlore.dev>
+References: <448840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448848/commits/3193a4d3f63e80e2db1f16d1103e4f926d1c09bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448840#issuecomment-3369053461
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ql/qlementine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ql/qlementine/package.nix b/pkgs/by-name/ql/qlementine/package.nix
-index b2ab5b9e70de..f6981e33731c 100644
---- a/pkgs/by-name/ql/qlementine/package.nix
-+++ b/pkgs/by-name/ql/qlementine/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qlementine";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "oclero";
-     repo = "qlementine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-icImLN04Ux+pqWaBTNruCkZC+735vzMz8tzssyCncjI=";
-+    hash = "sha256-emP/ln69xdmoRDTKfSCTuv/H7HE4H6Mp7HPjvxjpphw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448840`
+Commit: [`32c357f0bf013bf1c5e989b021a31483044e7c95`](https://github.com/NixOS/nixpkgs/commit/32c357f0bf013bf1c5e989b021a31483044e7c95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32c357f0bf013bf1c5e989b021a31483044e7c95..pull/448840/head))
+Merge: [`df221d81b94c3b994d0779bd001e6b3a0a0e63be`](https://github.com/NixOS/nixpkgs/commit/df221d81b94c3b994d0779bd001e6b3a0a0e63be)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259108982
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nom
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nom
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nom
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nom
