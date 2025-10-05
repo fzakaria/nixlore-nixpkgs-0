@@ -1,377 +1,59 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ZZBaron" <ZZBaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: migrate to by-name
-Date: Sun, 05 Oct 2025 02:56:26 +0000
-Message-ID: <448721.patch.e0d5027e8873@nixpkgs.nixlore.dev>
-In-Reply-To: <448721@nixpkgs.nixlore.dev>
-References: <448721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] imgui-file-dialog: init at 0.6.8
+Date: Sun, 05 Oct 2025 02:57:38 +0000
+Message-ID: <448722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448721/commits/e0d5027e8873eaa5e8f74fba39072fcb231f4b4b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448722
+X-GitHub-Login: ZZBaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Description of changes
+
+File dialog library for Dear ImGui applications.
+
+Upstream: https://github.com/aiekick/ImGuiFileDialog
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/audio/mup/default.nix       |   72 -
- .../mup/ghostscript-permit-file-write.patch   |    5 -
- .../audio/pd-plugins/zexy/default.nix         |   31 -
- .../editors/jupyter-kernels/coq/default.nix   |   97 -
- .../editors/jupyter-kernels/coq/kernel.nix    |   37 -
- .../graphics/mandelbulber/default.nix         |   78 -
- pkgs/applications/misc/whalebird/default.nix  |  108 -
- .../misc/whalebird/missing-hashes.json        |   26 -
- .../networking/browsers/elinks/default.nix    |   99 -
- .../networking/libcoap/default.nix            |   51 -
- .../networking/remote/x2goclient/default.nix  |   87 -
- .../science/electronics/openems/default.nix   |   70 -
- .../science/logic/vampire/default.nix         |   61 -
- .../science/logic/vampire/minisat-fenv.patch  |   57 -
- .../virtualization/virt-manager/default.nix   |  114 -
- pkgs/by-name/ca/carapace/package.nix          |   47 +
- pkgs/by-name/co/coq-kernel/kernel.nix         |   37 +
- pkgs/by-name/co/coq-kernel/package.nix        |   97 +
- pkgs/by-name/cy/cyclonedx-gomod/package.nix   |   36 +
- .../dee/0001-Fix-build-with-Vala-0.54.patch   |   29 +
- pkgs/by-name/de/dee/package.nix               |   81 +
- .../di/directx-shader-compiler/package.nix    |   61 +
- pkgs/by-name/el/elinks/package.nix            |   99 +
- pkgs/by-name/em/embree/package.nix            |   70 +
- pkgs/by-name/em/emojione/package.nix          |   66 +
- pkgs/by-name/et/etcd_3_4/package.nix          |   46 +
- pkgs/by-name/fa/falcon/package.nix            |   40 +
- pkgs/by-name/fc/fclones/package.nix           |   52 +
- pkgs/by-name/fs/fswatch/package.nix           |   44 +
- pkgs/by-name/ge/geos/package.nix              |   45 +
- pkgs/by-name/ge/geos/tests.nix                |   14 +
- pkgs/by-name/gs/gsmlib/package.nix            |   32 +
- pkgs/by-name/he/headscale/package.nix         |   81 +
- pkgs/by-name/kd/kdbg/package.nix              |   54 +
- pkgs/by-name/li/libcoap/package.nix           |   51 +
- pkgs/by-name/li/libmodsecurity/package.nix    |  115 +
- ...to-maintain-the-list-of-cached-rv-ts.patch |  704 ++++++
- .../li/libxslt/new-unified-atype-extra.patch  |  206 ++
- pkgs/by-name/li/libxslt/package.nix           |  115 +
- pkgs/by-name/ma/mandelbulber/package.nix      |   78 +
- pkgs/by-name/mi/mitscheme/package.nix         |  139 ++
- ...naries-instead-of-Python-interpreter.patch |  153 ++
- .../mk/mkosi/0002-Fix-library-resolving.patch |   34 +
- .../mkosi/0003-Fix-QEMU-firmware-path.patch   |   23 +
- pkgs/by-name/mk/mkosi/package.nix             |  135 ++
- .../mup/ghostscript-permit-file-write.patch   |    5 +
- pkgs/by-name/mu/mup/package.nix               |   72 +
- .../ne/networkmanager/fix-install-paths.patch |   16 +
- .../by-name/ne/networkmanager/fix-paths.patch |   69 +
- pkgs/by-name/ne/networkmanager/package.nix    |  247 ++
- pkgs/by-name/on/onlykey/package.nix           |   77 +
- pkgs/by-name/op/openems/package.nix           |   70 +
- pkgs/by-name/pa/parcellite/package.nix        |   52 +
- pkgs/by-name/qd/qdigidoc/package.nix          |   81 +
- pkgs/by-name/qd/qdigidoc/vendor/.editorconfig |    4 +
- pkgs/by-name/qd/qdigidoc/vendor/config.json   |  120 +
- pkgs/by-name/qd/qdigidoc/vendor/config.pub    |    8 +
- pkgs/by-name/qd/qdigidoc/vendor/config.rsa    |    5 +
- pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml   | 2149 +++++++++++++++++
- pkgs/by-name/sc/schroedinger/package.nix      |   55 +
- pkgs/by-name/sp/sparse/package.nix            |   69 +
- pkgs/by-name/sp/sparse/tests.nix              |   36 +
- pkgs/by-name/tt/ttfautohint/package.nix       |   65 +
- pkgs/by-name/ui/uim/data-hook.patch           |   40 +
- pkgs/by-name/ui/uim/package.nix               |  177 ++
- pkgs/by-name/v4/v4l-utils/musl.patch          |  103 +
- pkgs/by-name/v4/v4l-utils/package.nix         |  146 ++
- pkgs/by-name/va/vampire/minisat-fenv.patch    |   57 +
- pkgs/by-name/va/vampire/package.nix           |   61 +
- pkgs/by-name/vi/virt-manager/package.nix      |  114 +
- pkgs/by-name/wh/whalebird/missing-hashes.json |   26 +
- pkgs/by-name/wh/whalebird/package.nix         |  108 +
- pkgs/by-name/x2/x2goclient/package.nix        |   87 +
- pkgs/by-name/ze/zexy/package.nix              |   31 +
- pkgs/data/fonts/emojione/default.nix          |   66 -
- .../compilers/mit-scheme/default.nix          |  139 --
- .../interpreters/falcon/default.nix           |   40 -
- .../dee/0001-Fix-build-with-Vala-0.54.patch   |   29 -
- pkgs/development/libraries/dee/default.nix    |   81 -
- pkgs/development/libraries/embree/default.nix |   70 -
- pkgs/development/libraries/geos/default.nix   |   45 -
- pkgs/development/libraries/geos/tests.nix     |   14 -
- pkgs/development/libraries/gsmlib/default.nix |   32 -
- ...to-maintain-the-list-of-cached-rv-ts.patch |  704 ------
- .../development/libraries/libxslt/default.nix |  115 -
- .../libxslt/new-unified-atype-extra.patch     |  206 --
- .../libraries/schroedinger/default.nix        |   55 -
- .../tools/analysis/sparse/default.nix         |   69 -
- .../tools/analysis/sparse/tests.nix           |   36 -
- .../tools/misc/fswatch/default.nix            |   44 -
- pkgs/development/tools/misc/kdbg/default.nix  |   54 -
- pkgs/os-specific/linux/v4l-utils/default.nix  |  146 --
- pkgs/os-specific/linux/v4l-utils/musl.patch   |  103 -
- pkgs/servers/etcd/3_4/default.nix             |   46 -
- pkgs/servers/headscale/default.nix            |   81 -
- pkgs/shells/carapace/default.nix              |   47 -
- .../directx-shader-compiler/default.nix       |   61 -
- pkgs/tools/inputmethods/uim/data-hook.patch   |   40 -
- pkgs/tools/inputmethods/uim/default.nix       |  177 --
- pkgs/tools/misc/fclones/default.nix           |   52 -
- pkgs/tools/misc/parcellite/default.nix        |   52 -
- pkgs/tools/misc/ttfautohint/default.nix       |   65 -
- .../networking/networkmanager/default.nix     |  247 --
- .../networkmanager/fix-install-paths.patch    |   16 -
- .../networking/networkmanager/fix-paths.patch |   69 -
- .../security/cyclonedx-gomod/default.nix      |   36 -
- .../tools/security/libmodsecurity/default.nix |  115 -
- pkgs/tools/security/onlykey/default.nix       |   77 -
- pkgs/tools/security/qdigidoc/default.nix      |   81 -
- .../security/qdigidoc/vendor/.editorconfig    |    4 -
- .../security/qdigidoc/vendor/config.json      |  120 -
- .../tools/security/qdigidoc/vendor/config.pub |    8 -
- .../tools/security/qdigidoc/vendor/config.rsa |    5 -
- .../security/qdigidoc/vendor/eu-lotl.xml      | 2149 -----------------
- ...naries-instead-of-Python-interpreter.patch |  153 --
- .../mkosi/0002-Fix-library-resolving.patch    |   34 -
- .../mkosi/0003-Fix-QEMU-firmware-path.patch   |   23 -
- pkgs/tools/virtualization/mkosi/default.nix   |  135 --
- pkgs/top-level/all-packages.nix               |   74 -
- 119 files changed, 6934 insertions(+), 7008 deletions(-)
- delete mode 100644 pkgs/applications/audio/mup/default.nix
- delete mode 100644 pkgs/applications/audio/mup/ghostscript-permit-file-write.patch
- delete mode 100644 pkgs/applications/audio/pd-plugins/zexy/default.nix
- delete mode 100644 pkgs/applications/editors/jupyter-kernels/coq/default.nix
- delete mode 100644 pkgs/applications/editors/jupyter-kernels/coq/kernel.nix
- delete mode 100644 pkgs/applications/graphics/mandelbulber/default.nix
- delete mode 100644 pkgs/applications/misc/whalebird/default.nix
- delete mode 100644 pkgs/applications/misc/whalebird/missing-hashes.json
- delete mode 100644 pkgs/applications/networking/browsers/elinks/default.nix
- delete mode 100644 pkgs/applications/networking/libcoap/default.nix
- delete mode 100644 pkgs/applications/networking/remote/x2goclient/default.nix
- delete mode 100644 pkgs/applications/science/electronics/openems/default.nix
- delete mode 100644 pkgs/applications/science/logic/vampire/default.nix
- delete mode 100644 pkgs/applications/science/logic/vampire/minisat-fenv.patch
- delete mode 100644 pkgs/applications/virtualization/virt-manager/default.nix
- create mode 100644 pkgs/by-name/ca/carapace/package.nix
- create mode 100644 pkgs/by-name/co/coq-kernel/kernel.nix
- create mode 100644 pkgs/by-name/co/coq-kernel/package.nix
- create mode 100644 pkgs/by-name/cy/cyclonedx-gomod/package.nix
- create mode 100644 pkgs/by-name/de/dee/0001-Fix-build-with-Vala-0.54.patch
- create mode 100644 pkgs/by-name/de/dee/package.nix
- create mode 100644 pkgs/by-name/di/directx-shader-compiler/package.nix
- create mode 100644 pkgs/by-name/el/elinks/package.nix
- create mode 100644 pkgs/by-name/em/embree/package.nix
- create mode 100644 pkgs/by-name/em/emojione/package.nix
- create mode 100644 pkgs/by-name/et/etcd_3_4/package.nix
- create mode 100644 pkgs/by-name/fa/falcon/package.nix
- create mode 100644 pkgs/by-name/fc/fclones/package.nix
- create mode 100644 pkgs/by-name/fs/fswatch/package.nix
- create mode 100644 pkgs/by-name/ge/geos/package.nix
- create mode 100644 pkgs/by-name/ge/geos/tests.nix
- create mode 100644 pkgs/by-name/gs/gsmlib/package.nix
- create mode 100644 pkgs/by-name/he/headscale/package.nix
- create mode 100644 pkgs/by-name/kd/kdbg/package.nix
- create mode 100644 pkgs/by-name/li/libcoap/package.nix
- create mode 100644 pkgs/by-name/li/libmodsecurity/package.nix
- create mode 100644 pkgs/by-name/li/libxslt/77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch
- create mode 100644 pkgs/by-name/li/libxslt/new-unified-atype-extra.patch
- create mode 100644 pkgs/by-name/li/libxslt/package.nix
- create mode 100644 pkgs/by-name/ma/mandelbulber/package.nix
- create mode 100644 pkgs/by-name/mi/mitscheme/package.nix
- create mode 100644 pkgs/by-name/mk/mkosi/0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch
- create mode 100644 pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch
- create mode 100644 pkgs/by-name/mk/mkosi/0003-Fix-QEMU-firmware-path.patch
- create mode 100644 pkgs/by-name/mk/mkosi/package.nix
- create mode 100644 pkgs/by-name/mu/mup/ghostscript-permit-file-write.patch
- create mode 100644 pkgs/by-name/mu/mup/package.nix
- create mode 100644 pkgs/by-name/ne/networkmanager/fix-install-paths.patch
- create mode 100644 pkgs/by-name/ne/networkmanager/fix-paths.patch
- create mode 100644 pkgs/by-name/ne/networkmanager/package.nix
- create mode 100644 pkgs/by-name/on/onlykey/package.nix
- create mode 100644 pkgs/by-name/op/openems/package.nix
- create mode 100644 pkgs/by-name/pa/parcellite/package.nix
- create mode 100644 pkgs/by-name/qd/qdigidoc/package.nix
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/.editorconfig
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.json
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.pub
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/config.rsa
- create mode 100644 pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml
- create mode 100644 pkgs/by-name/sc/schroedinger/package.nix
- create mode 100644 pkgs/by-name/sp/sparse/package.nix
- create mode 100644 pkgs/by-name/sp/sparse/tests.nix
- create mode 100644 pkgs/by-name/tt/ttfautohint/package.nix
- create mode 100644 pkgs/by-name/ui/uim/data-hook.patch
- create mode 100644 pkgs/by-name/ui/uim/package.nix
- create mode 100644 pkgs/by-name/v4/v4l-utils/musl.patch
- create mode 100644 pkgs/by-name/v4/v4l-utils/package.nix
- create mode 100644 pkgs/by-name/va/vampire/minisat-fenv.patch
- create mode 100644 pkgs/by-name/va/vampire/package.nix
- create mode 100644 pkgs/by-name/vi/virt-manager/package.nix
- create mode 100644 pkgs/by-name/wh/whalebird/missing-hashes.json
- create mode 100644 pkgs/by-name/wh/whalebird/package.nix
- create mode 100644 pkgs/by-name/x2/x2goclient/package.nix
- create mode 100644 pkgs/by-name/ze/zexy/package.nix
- delete mode 100644 pkgs/data/fonts/emojione/default.nix
- delete mode 100644 pkgs/development/compilers/mit-scheme/default.nix
- delete mode 100644 pkgs/development/interpreters/falcon/default.nix
- delete mode 100644 pkgs/development/libraries/dee/0001-Fix-build-with-Vala-0.54.patch
- delete mode 100644 pkgs/development/libraries/dee/default.nix
- delete mode 100644 pkgs/development/libraries/embree/default.nix
- delete mode 100644 pkgs/development/libraries/geos/default.nix
- delete mode 100644 pkgs/development/libraries/geos/tests.nix
- delete mode 100644 pkgs/development/libraries/gsmlib/default.nix
- delete mode 100644 pkgs/development/libraries/libxslt/77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch
- delete mode 100644 pkgs/development/libraries/libxslt/default.nix
- delete mode 100644 pkgs/development/libraries/libxslt/new-unified-atype-extra.patch
- delete mode 100644 pkgs/development/libraries/schroedinger/default.nix
- delete mode 100644 pkgs/development/tools/analysis/sparse/default.nix
- delete mode 100644 pkgs/development/tools/analysis/sparse/tests.nix
- delete mode 100644 pkgs/development/tools/misc/fswatch/default.nix
- delete mode 100644 pkgs/development/tools/misc/kdbg/default.nix
- delete mode 100644 pkgs/os-specific/linux/v4l-utils/default.nix
- delete mode 100644 pkgs/os-specific/linux/v4l-utils/musl.patch
- delete mode 100644 pkgs/servers/etcd/3_4/default.nix
- delete mode 100644 pkgs/servers/headscale/default.nix
- delete mode 100644 pkgs/shells/carapace/default.nix
- delete mode 100644 pkgs/tools/graphics/directx-shader-compiler/default.nix
- delete mode 100644 pkgs/tools/inputmethods/uim/data-hook.patch
- delete mode 100644 pkgs/tools/inputmethods/uim/default.nix
- delete mode 100644 pkgs/tools/misc/fclones/default.nix
- delete mode 100644 pkgs/tools/misc/parcellite/default.nix
- delete mode 100644 pkgs/tools/misc/ttfautohint/default.nix
- delete mode 100644 pkgs/tools/networking/networkmanager/default.nix
- delete mode 100644 pkgs/tools/networking/networkmanager/fix-install-paths.patch
- delete mode 100644 pkgs/tools/networking/networkmanager/fix-paths.patch
- delete mode 100644 pkgs/tools/security/cyclonedx-gomod/default.nix
- delete mode 100644 pkgs/tools/security/libmodsecurity/default.nix
- delete mode 100644 pkgs/tools/security/onlykey/default.nix
- delete mode 100644 pkgs/tools/security/qdigidoc/default.nix
- delete mode 100644 pkgs/tools/security/qdigidoc/vendor/.editorconfig
- delete mode 100644 pkgs/tools/security/qdigidoc/vendor/config.json
- delete mode 100644 pkgs/tools/security/qdigidoc/vendor/config.pub
- delete mode 100644 pkgs/tools/security/qdigidoc/vendor/config.rsa
- delete mode 100644 pkgs/tools/security/qdigidoc/vendor/eu-lotl.xml
- delete mode 100644 pkgs/tools/virtualization/mkosi/0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch
- delete mode 100644 pkgs/tools/virtualization/mkosi/0002-Fix-library-resolving.patch
- delete mode 100644 pkgs/tools/virtualization/mkosi/0003-Fix-QEMU-firmware-path.patch
- delete mode 100644 pkgs/tools/virtualization/mkosi/default.nix
 
-[nixlore: this patch is 1364564 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [pull requests you find important].
 
-diff --git a/pkgs/applications/audio/mup/default.nix b/pkgs/applications/audio/mup/default.nix
-diff --git a/pkgs/applications/audio/mup/ghostscript-permit-file-write.patch b/pkgs/applications/audio/mup/ghostscript-permit-file-write.patch
-diff --git a/pkgs/applications/audio/pd-plugins/zexy/default.nix b/pkgs/applications/audio/pd-plugins/zexy/default.nix
-diff --git a/pkgs/applications/editors/jupyter-kernels/coq/default.nix b/pkgs/applications/editors/jupyter-kernels/coq/default.nix
-diff --git a/pkgs/applications/editors/jupyter-kernels/coq/kernel.nix b/pkgs/applications/editors/jupyter-kernels/coq/kernel.nix
-diff --git a/pkgs/applications/graphics/mandelbulber/default.nix b/pkgs/applications/graphics/mandelbulber/default.nix
-diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
-diff --git a/pkgs/applications/misc/whalebird/missing-hashes.json b/pkgs/applications/misc/whalebird/missing-hashes.json
-diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
-diff --git a/pkgs/applications/networking/libcoap/default.nix b/pkgs/applications/networking/libcoap/default.nix
-diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
-diff --git a/pkgs/applications/science/electronics/openems/default.nix b/pkgs/applications/science/electronics/openems/default.nix
-diff --git a/pkgs/applications/science/logic/vampire/default.nix b/pkgs/applications/science/logic/vampire/default.nix
-diff --git a/pkgs/applications/science/logic/vampire/minisat-fenv.patch b/pkgs/applications/science/logic/vampire/minisat-fenv.patch
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-diff --git a/pkgs/by-name/ca/carapace/package.nix b/pkgs/by-name/ca/carapace/package.nix
-diff --git a/pkgs/by-name/co/coq-kernel/kernel.nix b/pkgs/by-name/co/coq-kernel/kernel.nix
-diff --git a/pkgs/by-name/co/coq-kernel/package.nix b/pkgs/by-name/co/coq-kernel/package.nix
-diff --git a/pkgs/by-name/cy/cyclonedx-gomod/package.nix b/pkgs/by-name/cy/cyclonedx-gomod/package.nix
-diff --git a/pkgs/by-name/de/dee/0001-Fix-build-with-Vala-0.54.patch b/pkgs/by-name/de/dee/0001-Fix-build-with-Vala-0.54.patch
-diff --git a/pkgs/by-name/de/dee/package.nix b/pkgs/by-name/de/dee/package.nix
-diff --git a/pkgs/by-name/di/directx-shader-compiler/package.nix b/pkgs/by-name/di/directx-shader-compiler/package.nix
-diff --git a/pkgs/by-name/el/elinks/package.nix b/pkgs/by-name/el/elinks/package.nix
-diff --git a/pkgs/by-name/em/embree/package.nix b/pkgs/by-name/em/embree/package.nix
-diff --git a/pkgs/by-name/em/emojione/package.nix b/pkgs/by-name/em/emojione/package.nix
-diff --git a/pkgs/by-name/et/etcd_3_4/package.nix b/pkgs/by-name/et/etcd_3_4/package.nix
-diff --git a/pkgs/by-name/fa/falcon/package.nix b/pkgs/by-name/fa/falcon/package.nix
-diff --git a/pkgs/by-name/fc/fclones/package.nix b/pkgs/by-name/fc/fclones/package.nix
-diff --git a/pkgs/by-name/fs/fswatch/package.nix b/pkgs/by-name/fs/fswatch/package.nix
-diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-diff --git a/pkgs/by-name/ge/geos/tests.nix b/pkgs/by-name/ge/geos/tests.nix
-diff --git a/pkgs/by-name/gs/gsmlib/package.nix b/pkgs/by-name/gs/gsmlib/package.nix
-diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
-diff --git a/pkgs/by-name/kd/kdbg/package.nix b/pkgs/by-name/kd/kdbg/package.nix
-diff --git a/pkgs/by-name/li/libcoap/package.nix b/pkgs/by-name/li/libcoap/package.nix
-diff --git a/pkgs/by-name/li/libmodsecurity/package.nix b/pkgs/by-name/li/libmodsecurity/package.nix
-diff --git a/pkgs/by-name/li/libxslt/77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch b/pkgs/by-name/li/libxslt/77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch
-diff --git a/pkgs/by-name/li/libxslt/new-unified-atype-extra.patch b/pkgs/by-name/li/libxslt/new-unified-atype-extra.patch
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-diff --git a/pkgs/by-name/ma/mandelbulber/package.nix b/pkgs/by-name/ma/mandelbulber/package.nix
-diff --git a/pkgs/by-name/mi/mitscheme/package.nix b/pkgs/by-name/mi/mitscheme/package.nix
-diff --git a/pkgs/by-name/mk/mkosi/0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch b/pkgs/by-name/mk/mkosi/0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch
-diff --git a/pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch b/pkgs/by-name/mk/mkosi/0002-Fix-library-resolving.patch
-diff --git a/pkgs/by-name/mk/mkosi/0003-Fix-QEMU-firmware-path.patch b/pkgs/by-name/mk/mkosi/0003-Fix-QEMU-firmware-path.patch
-diff --git a/pkgs/by-name/mk/mkosi/package.nix b/pkgs/by-name/mk/mkosi/package.nix
-diff --git a/pkgs/by-name/mu/mup/ghostscript-permit-file-write.patch b/pkgs/by-name/mu/mup/ghostscript-permit-file-write.patch
-diff --git a/pkgs/by-name/mu/mup/package.nix b/pkgs/by-name/mu/mup/package.nix
-diff --git a/pkgs/by-name/ne/networkmanager/fix-install-paths.patch b/pkgs/by-name/ne/networkmanager/fix-install-paths.patch
-diff --git a/pkgs/by-name/ne/networkmanager/fix-paths.patch b/pkgs/by-name/ne/networkmanager/fix-paths.patch
-diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
-diff --git a/pkgs/by-name/on/onlykey/package.nix b/pkgs/by-name/on/onlykey/package.nix
-diff --git a/pkgs/by-name/op/openems/package.nix b/pkgs/by-name/op/openems/package.nix
-diff --git a/pkgs/by-name/pa/parcellite/package.nix b/pkgs/by-name/pa/parcellite/package.nix
-diff --git a/pkgs/by-name/qd/qdigidoc/package.nix b/pkgs/by-name/qd/qdigidoc/package.nix
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/.editorconfig b/pkgs/by-name/qd/qdigidoc/vendor/.editorconfig
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.json b/pkgs/by-name/qd/qdigidoc/vendor/config.json
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.pub b/pkgs/by-name/qd/qdigidoc/vendor/config.pub
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/config.rsa b/pkgs/by-name/qd/qdigidoc/vendor/config.rsa
-diff --git a/pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml b/pkgs/by-name/qd/qdigidoc/vendor/eu-lotl.xml
-diff --git a/pkgs/by-name/sc/schroedinger/package.nix b/pkgs/by-name/sc/schroedinger/package.nix
-diff --git a/pkgs/by-name/sp/sparse/package.nix b/pkgs/by-name/sp/sparse/package.nix
-diff --git a/pkgs/by-name/sp/sparse/tests.nix b/pkgs/by-name/sp/sparse/tests.nix
-diff --git a/pkgs/by-name/tt/ttfautohint/package.nix b/pkgs/by-name/tt/ttfautohint/package.nix
-diff --git a/pkgs/by-name/ui/uim/data-hook.patch b/pkgs/by-name/ui/uim/data-hook.patch
-diff --git a/pkgs/by-name/ui/uim/package.nix b/pkgs/by-name/ui/uim/package.nix
-diff --git a/pkgs/by-name/v4/v4l-utils/musl.patch b/pkgs/by-name/v4/v4l-utils/musl.patch
-diff --git a/pkgs/by-name/v4/v4l-utils/package.nix b/pkgs/by-name/v4/v4l-utils/package.nix
-diff --git a/pkgs/by-name/va/vampire/minisat-fenv.patch b/pkgs/by-name/va/vampire/minisat-fenv.patch
-diff --git a/pkgs/by-name/va/vampire/package.nix b/pkgs/by-name/va/vampire/package.nix
-diff --git a/pkgs/by-name/vi/virt-manager/package.nix b/pkgs/by-name/vi/virt-manager/package.nix
-diff --git a/pkgs/by-name/wh/whalebird/missing-hashes.json b/pkgs/by-name/wh/whalebird/missing-hashes.json
-diff --git a/pkgs/by-name/wh/whalebird/package.nix b/pkgs/by-name/wh/whalebird/package.nix
-diff --git a/pkgs/by-name/x2/x2goclient/package.nix b/pkgs/by-name/x2/x2goclient/package.nix
-diff --git a/pkgs/by-name/ze/zexy/package.nix b/pkgs/by-name/ze/zexy/package.nix
-diff --git a/pkgs/data/fonts/emojione/default.nix b/pkgs/data/fonts/emojione/default.nix
-diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
-diff --git a/pkgs/development/interpreters/falcon/default.nix b/pkgs/development/interpreters/falcon/default.nix
-diff --git a/pkgs/development/libraries/dee/0001-Fix-build-with-Vala-0.54.patch b/pkgs/development/libraries/dee/0001-Fix-build-with-Vala-0.54.patch
-diff --git a/pkgs/development/libraries/dee/default.nix b/pkgs/development/libraries/dee/default.nix
-diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
-diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
-diff --git a/pkgs/development/libraries/geos/tests.nix b/pkgs/development/libraries/geos/tests.nix
-diff --git a/pkgs/development/libraries/gsmlib/default.nix b/pkgs/development/libraries/gsmlib/default.nix
-diff --git a/pkgs/development/libraries/libxslt/77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch b/pkgs/development/libraries/libxslt/77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-diff --git a/pkgs/development/libraries/libxslt/new-unified-atype-extra.patch b/pkgs/development/libraries/libxslt/new-unified-atype-extra.patch
-diff --git a/pkgs/development/libraries/schroedinger/default.nix b/pkgs/development/libraries/schroedinger/default.nix
-diff --git a/pkgs/development/tools/analysis/sparse/default.nix b/pkgs/development/tools/analysis/sparse/default.nix
-diff --git a/pkgs/development/tools/analysis/sparse/tests.nix b/pkgs/development/tools/analysis/sparse/tests.nix
-diff --git a/pkgs/development/tools/misc/fswatch/default.nix b/pkgs/development/tools/misc/fswatch/default.nix
-diff --git a/pkgs/development/tools/misc/kdbg/default.nix b/pkgs/development/tools/misc/kdbg/default.nix
-diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
-diff --git a/pkgs/os-specific/linux/v4l-utils/musl.patch b/pkgs/os-specific/linux/v4l-utils/musl.patch
-diff --git a/pkgs/servers/etcd/3_4/default.nix b/pkgs/servers/etcd/3_4/default.nix
-diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-diff --git a/pkgs/shells/carapace/default.nix b/pkgs/shells/carapace/default.nix
-diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-diff --git a/pkgs/tools/inputmethods/uim/data-hook.patch b/pkgs/tools/inputmethods/uim/data-hook.patch
-diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
-diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-diff --git a/pkgs/tools/misc/parcellite/default.nix b/pkgs/tools/misc/parcellite/default.nix
-diff --git a/pkgs/tools/misc/ttfautohint/default.nix b/pkgs/tools/misc/ttfautohint/default.nix
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-diff --git a/pkgs/tools/networking/networkmanager/fix-install-paths.patch b/pkgs/tools/networking/networkmanager/fix-install-paths.patch
-diff --git a/pkgs/tools/networking/networkmanager/fix-paths.patch b/pkgs/tools/networking/networkmanager/fix-paths.patch
-diff --git a/pkgs/tools/security/cyclonedx-gomod/default.nix b/pkgs/tools/security/cyclonedx-gomod/default.nix
-diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
-diff --git a/pkgs/tools/security/onlykey/default.nix b/pkgs/tools/security/onlykey/default.nix
-diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
-diff --git a/pkgs/tools/security/qdigidoc/vendor/.editorconfig b/pkgs/tools/security/qdigidoc/vendor/.editorconfig
-diff --git a/pkgs/tools/security/qdigidoc/vendor/config.json b/pkgs/tools/security/qdigidoc/vendor/config.json
-diff --git a/pkgs/tools/security/qdigidoc/vendor/config.pub b/pkgs/tools/security/qdigidoc/vendor/config.pub
-diff --git a/pkgs/tools/security/qdigidoc/vendor/config.rsa b/pkgs/tools/security/qdigidoc/vendor/config.rsa
-diff --git a/pkgs/tools/security/qdigidoc/vendor/eu-lotl.xml b/pkgs/tools/security/qdigidoc/vendor/eu-lotl.xml
-diff --git a/pkgs/tools/virtualization/mkosi/0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch b/pkgs/tools/virtualization/mkosi/0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch
-diff --git a/pkgs/tools/virtualization/mkosi/0002-Fix-library-resolving.patch b/pkgs/tools/virtualization/mkosi/0002-Fix-library-resolving.patch
-diff --git a/pkgs/tools/virtualization/mkosi/0003-Fix-QEMU-firmware-path.patch b/pkgs/tools/virtualization/mkosi/0003-Fix-QEMU-firmware-path.patch
-diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e0d5027e8873eaa5e8f74fba39072fcb231f4b4b.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448722
+base-commit: 446f2bbc9cfbc11e90e76499b949db3566097232
