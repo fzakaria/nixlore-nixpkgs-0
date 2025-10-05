@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: 4.18.6 -> 4.20.1
-Date: Sun, 05 Oct 2025 22:16:37 +0000
-Message-ID: <444650.c3369376026@nixpkgs.nixlore.dev>
-In-Reply-To: <444650@nixpkgs.nixlore.dev>
-References: <444650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckstation: revert removal and update to latest version
+Date: Sun, 05 Oct 2025 22:23:18 +0000
+Message-ID: <444821.c3369380033@nixpkgs.nixlore.dev>
+In-Reply-To: <444821@nixpkgs.nixlore.dev>
+References: <444821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444650#issuecomment-3369376026
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444821#issuecomment-3369380033
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Though we tend to do major bump of GTK 4 and libadwaita as part of GNOME bumps #440720
+@SuperSandro2000 Thanks for clarifying — I didn’t mean to stall this; I just had some concerns about how best to proceed in this particular case. I’m happy to approve the PR.
