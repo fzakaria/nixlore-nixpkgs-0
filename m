@@ -1,17 +1,27 @@
 From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/v2raya: add extraArgs option
-Date: Sun, 05 Oct 2025 00:14:14 +0000
-Message-ID: <440949.r3302113266@nixpkgs.nixlore.dev>
-In-Reply-To: <440949@nixpkgs.nixlore.dev>
-References: <440949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lacy: init at 0.5.1
+Date: Sun, 05 Oct 2025 00:21:19 +0000
+Message-ID: <440869.rc2404216930@nixpkgs.nixlore.dev>
+In-Reply-To: <440869.patch.a0bf33115e5b@nixpkgs.nixlore.dev>
+References: <440869@nixpkgs.nixlore.dev> <440869.patch.a0bf33115e5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440949#pullrequestreview-3302113266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440869#discussion_r2404216930
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/la/lacy/package.nix b/pkgs/by-name/la/lacy/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  nix-update-script,
+> +}:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "lacy";
+> +  version = "0.3.0";
 
-Few things, otherwise it looks good. You should also squash everything into a single `nixos/v2raya: add extraArgs option` commit & force-push, to comply with the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions). The PR should also be named the same.
+Latest version seems to be 0.5.1, the PR should be updated. Also running `lacy -V` reports 0.2.2, I hope that was an upstream bug that's been fixed since.
