@@ -1,17 +1,17 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hygg: init at 0.1.19
-Date: Sun, 05 Oct 2025 18:20:52 +0000
-Message-ID: <448907.c3369234048@nixpkgs.nixlore.dev>
-In-Reply-To: <448907@nixpkgs.nixlore.dev>
-References: <448907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs-lib.formats: fixups for `mkStructuredType`
+Date: Sun, 05 Oct 2025 18:21:21 +0000
+Message-ID: <448871.r3302491539@nixpkgs.nixlore.dev>
+In-Reply-To: <448871@nixpkgs.nixlore.dev>
+References: <448871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448907#issuecomment-3369234048
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448871#pullrequestreview-3302491539
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the TO delay?
+Approved.
 
-dont really see it anywhere in the code, although im not a rust expert truth be told
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
