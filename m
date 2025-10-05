@@ -1,55 +1,40 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ducc0: 0.38.0 -> 0.39.0
-Date: Sun, 05 Oct 2025 19:07:11 +0000
-Message-ID: <448933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ducc0: 0.38.0 -> 0.39.0
+Date: Sun, 05 Oct 2025 19:07:12 +0000
+Message-ID: <448933.patch.20193847cc1b@nixpkgs.nixlore.dev>
+In-Reply-To: <448933@nixpkgs.nixlore.dev>
+References: <448933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448933/commits/20193847cc1b8be0fb0e2fe900fe813752be8c29
 X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regular version bump.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/ducc0/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448933
-base-commit: ca9ec63c6c46c1bcc2d66279e383d22d214f4d13
+diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+index 2f432a5b456e..34c9442bf4ae 100644
+--- a/pkgs/development/python-modules/ducc0/default.nix
++++ b/pkgs/development/python-modules/ducc0/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ducc0";
+-  version = "0.38.0";
++  version = "0.39.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "mtr";
+     repo = "ducc";
+     tag = "ducc0_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-Be7lw9i1uEOY3w/Efnn7sZ4Xg5DenQuih6uReCmOI1I=";
++    hash = "sha256-VF4m0/kna1HEccK5ljFuNwXSYoak9TeFMyhBmUgupf0=";
+   };
+ 
+   postPatch = ''
