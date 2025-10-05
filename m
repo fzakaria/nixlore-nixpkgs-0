@@ -1,55 +1,34 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdrPlugins: fix Nix expression for vdr plugins
-Date: Sun, 05 Oct 2025 10:19:49 +0000
-Message-ID: <448804.patch.5f49970c5bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <448804@nixpkgs.nixlore.dev>
-References: <448804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.locust-cloud: 1.27.0 -> 1.27.2
+Date: Sun, 05 Oct 2025 10:20:10 +0000
+Message-ID: <448754.c3368924863@nixpkgs.nixlore.dev>
+In-Reply-To: <448754@nixpkgs.nixlore.dev>
+References: <448754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448804/commits/5f49970c5bb5b89d0010a79f85f5c7a23a07736c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448754#issuecomment-3368924863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d32a640a489b4b4f25ec00d4589f7f216ddcaae6)
----
- pkgs/applications/video/vdr/plugins.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index 05f1b637f101..c86fead10a56 100644
---- a/pkgs/applications/video/vdr/plugins.nix
-+++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -38,18 +38,6 @@ in
-     buildInputs = oldAttr.buildInputs ++ [ ncurses ];
-   });
- 
--  inherit
--    (lib.genAttrs [
--      "epgtableid0"
--      "hello"
--      "osddemo"
--      "pictures"
--      "servicedemo"
--      "status"
--      "svdrpdemo"
--    ] mkPlugin)
--    ;
--
-   femon = stdenv.mkDerivation rec {
-     pname = "vdr-femon";
-     version = "2.4.0";
-@@ -170,3 +158,12 @@ in
-     };
-   };
- }
-+// (lib.genAttrs [
-+  "epgtableid0"
-+  "hello"
-+  "osddemo"
-+  "pictures"
-+  "servicedemo"
-+  "status"
-+  "svdrpdemo"
-+] mkPlugin)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448754`
+Commit: `6d084df2e3fc1a3843c335eec245070b1586fd19`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.locust
+- python312Packages.locust-cloud
+- python312Packages.locust-cloud.dist
+- python312Packages.locust.dist
+- python313Packages.locust
+- python313Packages.locust-cloud
+- python313Packages.locust-cloud.dist
+- python313Packages.locust.dist
