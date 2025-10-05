@@ -1,15 +1,17 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [OBSOLETE] docutils: fix source not fetchable from the UK
-Date: Sun, 05 Oct 2025 17:00:29 +0000
-Message-ID: <446852.closed.1759683629@nixpkgs.nixlore.dev>
-In-Reply-To: <446852@nixpkgs.nixlore.dev>
-References: <446852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: 2.3.0 -> 2.3.1
+Date: Sun, 05 Oct 2025 20:48:50 +0000
+Message-ID: <446943.r3302536850@nixpkgs.nixlore.dev>
+In-Reply-To: <446943@nixpkgs.nixlore.dev>
+References: <446943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446852
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446943#pullrequestreview-3302536850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
