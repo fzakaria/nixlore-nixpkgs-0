@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "H3rmt" <H3rmt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprshell: wrap program
-Date: Sun, 05 Oct 2025 13:08:48 +0000
-Message-ID: <448360.rc2404477718@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 13:09:51 +0000
+Message-ID: <448360.rc2404478149@nixpkgs.nixlore.dev>
 In-Reply-To: <448360.rc2403633064@nixpkgs.nixlore.dev>
 References: <448360@nixpkgs.nixlore.dev> <448360.rc2403633064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448360#discussion_r2404477718
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448360#discussion_r2404478149
+X-GitHub-Login: H3rmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      }
 > +  '';
 
-Well, it's only for the packages that are using the gapps wrapper in the first place though :)
+I will update this package and the flake to use `gappsWrapperArgs`
