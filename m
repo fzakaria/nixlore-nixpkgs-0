@@ -1,51 +1,40 @@
 From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] soapyrtlsdr: fix cmake 4 compatibility
-Date: Sun, 05 Oct 2025 21:47:29 +0000
-Message-ID: <448959.patch.f2b67e028cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] soapyuhd: fix cmake 4 compatibility
+Date: Sun, 05 Oct 2025 21:47:30 +0000
+Message-ID: <448959.patch.b2eeb6bab796@nixpkgs.nixlore.dev>
 In-Reply-To: <448959@nixpkgs.nixlore.dev>
 References: <448959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959/commits/f2b67e028cc46cee93be2d45068789a9e487d14f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959/commits/b2eeb6bab79606982d641c1f0375b5a7fc87186c
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soapyrtlsdr/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/so/soapyuhd/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/so/soapyrtlsdr/package.nix b/pkgs/by-name/so/soapyrtlsdr/package.nix
-index 31154d62b863..2dbc572ae08f 100644
---- a/pkgs/by-name/so/soapyrtlsdr/package.nix
-+++ b/pkgs/by-name/so/soapyrtlsdr/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   cmake,
-   pkg-config,
-   rtl-sdr,
-@@ -28,6 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
-     soapysdr
-   ];
+diff --git a/pkgs/by-name/so/soapyuhd/package.nix b/pkgs/by-name/so/soapyuhd/package.nix
+index fba5ed77970d..444707bf320a 100644
+--- a/pkgs/by-name/so/soapyuhd/package.nix
++++ b/pkgs/by-name/so/soapyuhd/package.nix
+@@ -11,13 +11,14 @@
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "cmake-update.patch";
-+      url = "https://github.com/pothosware/SoapyRTLSDR/commit/448c9d0d326c2600905b7ce84222ff9d72ba2189.patch?full_index=1";
-+      hash = "sha256-hWlNowkf9yZM6p+EGh+IiUm2JfG5mLe8Qq8gTVIdIak=";
-+    })
-+
-+    (fetchpatch2 {
-+      name = "fix-cmake4-build.patch";
-+      url = "https://github.com/pothosware/SoapyRTLSDR/commit/bb2d1511b957138051764c9193a3d6971e912b85.patch?full_index=1";
-+      hash = "sha256-C90B5WMjx1lJKiX0F/cAfGmz2WRc2BA84FTmVmnC+DI=";
-+    })
-+  ];
-+
-   cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
+ stdenv.mkDerivation {
+   pname = "soapyuhd";
+-  version = "0.4.1-unstable-2025-02-13";
++  version = "0.4.1-unstable-2025-10-05";
  
-   meta = with lib; {
+   src = fetchFromGitHub {
+     owner = "pothosware";
+     repo = "SoapyUHD";
+-    rev = "6b521393cc45c66770f3d4bc69eac7dda982174c";
+-    sha256 = "qg0mbw3S973cnok6tVx7Y38ijOQcJdHtPLi889uo7tI=";
++    # version that supports cmake 4
++    rev = "cf78b9ca3bddfc9263d2acb7e8afcb0036938163";
++    hash = "sha256-/hJ78dUL477gX3c2kV8kUknIk01PUf+ie1Gl7Ujq1Ac=";
+   };
+ 
+   nativeBuildInputs = [
