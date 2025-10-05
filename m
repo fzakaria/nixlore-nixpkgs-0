@@ -1,20 +1,41 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cosmic-greeter: Flashing underscore, fails to load login screen after recent update
-Date: Sun, 05 Oct 2025 05:25:12 +0000
-Message-ID: <448617.c3368765401@nixpkgs.nixlore.dev>
-In-Reply-To: <448617@nixpkgs.nixlore.dev>
-References: <448617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dafny: 4.10.0 -> 4.11.0
+Date: Sun, 05 Oct 2025 05:26:15 +0000
+Message-ID: <448610.c3368765734@nixpkgs.nixlore.dev>
+In-Reply-To: <448610@nixpkgs.nixlore.dev>
+References: <448610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448617#issuecomment-3368765401
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448610#issuecomment-3368765734
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than maintaining a fork, I recommend the following snippet:
-```nix
-services.greetd.settings.default_session.command = lib.mkForce ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-greeter ${lib.getExe pkgs.cosmic-comp} ${lib.getExe config.services.displayManager.cosmic-greeter.package}'';
-```
+## `nixpkgs-review` result
 
-I'm in the middle of diwali cleaning but will look into why the new startup bin/script is failing, soon.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448610`
+Commit: `6d439d52b5e9d602617dd89735b40d1e08dbb6a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dafny
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dafny
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dafny
