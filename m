@@ -1,78 +1,57 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprutils: 0.9.0 -> 0.10.0, add logger as maintainer
-Date: Sun, 05 Oct 2025 00:55:27 +0000
-Message-ID: <448674.c3368643620@nixpkgs.nixlore.dev>
-In-Reply-To: <448674@nixpkgs.nixlore.dev>
-References: <448674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] minimal-bootstrap: lots of updates
+Date: Sun, 05 Oct 2025 00:55:55 +0000
+Message-ID: <448701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448674#issuecomment-3368643620
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448701
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+TL;DR: For a full breakdown, look at the commits individually. I know things are a bit scattered, but this has taken a while and it has been hard to disentangle some things.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a general update of the currently-existing minimal-bootstrap package set in nixpkgs. There are a few updates of the core tools, notably `stage0-posix` going from 1.6.0 to 1.9.1, which gives us smaller seeds and better compilers. There are also new builds of nyacc(to work with the new mes version from stage0-posix), bootstrappable tinycc, and various patches.
 
-Command: `nixpkgs-review pr 448674`
-Commit: `8062a9ec0229033aa9a3a1a2cb4ef45ed62ede03`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux(used `pkgsi686Linux.minimal-bootstrap.test` as the derivation I'm building, but my host is technically x86_64-linux)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 44 packages built:
-
-- aquamarine
-- aquamarine.dev
-- grimblast
-- hdrop
-- hyprcursor
-- hyprcursor.dev
-- hyprcursor.lib
-- hyprgraphics
-- hyprgraphics.dev
-- hypridle
-- hyprland
-- hyprland-qt-support
-- hyprland-qtutils
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprscrolling
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprlandPlugins.xtra-dispatchers
-- hyprlang
-- hyprlang.dev
-- hyprlock
-- hyprmagnifier
-- hyprpanel
-- hyprpaper
-- hyprpicker
-- hyprpolkitagent
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- hyprsunset
-- hyprsysteminfo
-- hyprutils
-- hyprutils.dev
-- nwg-panel
-- nwg-panel.dist
-- xdg-desktop-portal-hyprland
-
-**Summary**: ✅ 44 packages built successfully, ❌ 3 hyprland plugins failed to build. The plugin failures appear to be due to API compatibility issues with the new hyprutils version (this is expected as v0.10.0 breaks ABI according to release notes). The core hyprutils library and most dependent packages (including hyprland, hyprlock, hypridle, etc.) build correctly.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448701
+base-commit: 5d6bdbddb4695a62f0d00a3620b37a15275a5093
