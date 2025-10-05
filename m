@@ -1,37 +1,17 @@
-From: "crertel" <chris@kedagital.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.3.27.4 -> 0.3.28.2
-Date: Sun, 05 Oct 2025 09:20:29 +0000
-Message-ID: <448780.patch.4386aefe998c@nixpkgs.nixlore.dev>
-In-Reply-To: <448780@nixpkgs.nixlore.dev>
-References: <448780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.5 -> 2.0.8
+Date: Sun, 05 Oct 2025 09:23:00 +0000
+Message-ID: <448778.r3302297528@nixpkgs.nixlore.dev>
+In-Reply-To: <448778@nixpkgs.nixlore.dev>
+References: <448778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448780/commits/4386aefe998c0eee8b0f06a321fc7ff7844c5085
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448778#pullrequestreview-3302297528
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index abd8342e999c..3f6eddb71be0 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,10 +7,10 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-darwin = "0.3.27-4";
--  hash_aarch64-darwin = "sha256-KEgUgfYG6yHZzTaKpGiSkyhZcb3W2KTlIhnbQdKpYm0=";
--  version_x86_64-linux = "0.3.27-4";
--  hash_x86_64-linux = "sha256-CU7kfcyo054UvjSar5QB2aGrCPAdh1EMqEJyZkv7Mdk=";
-+  version_aarch64-darwin = "0.3.28-2";
-+  hash_aarch64-darwin = "sha256-7sxhKZwZKzA2VUPHsChgysxXMB7SKEd9zK4kIPbWYjo=";
-+  version_x86_64-linux = "0.3.28-2";
-+  hash_x86_64-linux = "sha256-ewVjJ0Sy5Zwf9tvlfngQKnAfAv3BvPIAO+p1tJ3mO8M=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
