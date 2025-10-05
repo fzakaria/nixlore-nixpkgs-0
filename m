@@ -1,70 +1,57 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qgit: refactor, cleanup
-Date: Sun, 05 Oct 2025 17:43:43 +0000
-Message-ID: <448913.patch.d36ea036bee6@nixpkgs.nixlore.dev>
-In-Reply-To: <448913@nixpkgs.nixlore.dev>
-References: <448913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.duckdb: disable test that fails due to a race condition
+Date: Sun, 05 Oct 2025 17:44:59 +0000
+Message-ID: <448914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448913/commits/d36ea036bee6d2ae01b55e0571c17b9f155e178e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448914
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/qgit/default.nix       | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Hydra: https://hydra.nixos.org/build/308754379
 
-diff --git a/pkgs/applications/version-management/qgit/default.nix b/pkgs/applications/version-management/qgit/default.nix
-index 9955932b340a..cc946a3e78d1 100644
---- a/pkgs/applications/version-management/qgit/default.nix
-+++ b/pkgs/applications/version-management/qgit/default.nix
-@@ -8,36 +8,36 @@
-   wrapQtAppsHook,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "qgit";
-   version = "2.12";
- 
-   src = fetchFromGitHub {
-     owner = "tibirna";
-     repo = "qgit";
--    rev = "qgit-${version}";
-+    rev = "qgit-${finalAttrs.version}";
-     hash = "sha256-q81nY9D/8riMTFP8gDRbY2PjVo+NwRu/XEN1Yn0P/pk=";
-   };
- 
--  buildInputs = [
--    qtbase
--    qt5compat
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     wrapQtAppsHook
-   ];
- 
--  meta = with lib; {
--    license = licenses.gpl2Only;
-+  buildInputs = [
-+    qtbase
-+    qt5compat
-+  ];
-+
-+  meta = {
-+    license = lib.licenses.gpl2Only;
-     homepage = "https://github.com/tibirna/qgit";
-     description = "Graphical front-end to Git";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       peterhoeg
-       markuskowa
-     ];
-     inherit (qtbase.meta) platforms;
-     mainProgram = "qgit";
-   };
--}
-+})
+Disabled `test_query_progress` as flaky due to a race condition.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448914
+base-commit: 325345dfb6125335213fbb81585ffe0745d1d588
