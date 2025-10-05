@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] go_1_25: init at 1.25.1
-Date: Sun, 05 Oct 2025 15:50:58 +0000
-Message-ID: <448882.c3369144854@nixpkgs.nixlore.dev>
-In-Reply-To: <448882@nixpkgs.nixlore.dev>
-References: <448882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metaflow: 2.18.9 -> 2.18.10
+Date: Sun, 05 Oct 2025 15:52:17 +0000
+Message-ID: <448841.merged.1759679537@nixpkgs.nixlore.dev>
+In-Reply-To: <448841@nixpkgs.nixlore.dev>
+References: <448841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448882#issuecomment-3369144854
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448841
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixpkgs-vet failure is expected: the check [failed on master](https://github.com/NixOS/nixpkgs/actions/runs/16156832082/job/45600928009?pr=420392) as well.
-
-The cherry-pick failure is expected too due to the nixfmt 1.0.0 treewide.
+Merged into master as b7bae842b0a90caf201a8e112ebee6678b2cc726.
