@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nb: 7.21.3 -> 7.22.1
-Date: Sun, 05 Oct 2025 14:05:26 +0000
-Message-ID: <448862.patch.493cea014535@nixpkgs.nixlore.dev>
-In-Reply-To: <448862@nixpkgs.nixlore.dev>
-References: <448862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1299.0 -> 1.1299.1
+Date: Sun, 05 Oct 2025 14:05:40 +0000
+Message-ID: <448743.c3369081919@nixpkgs.nixlore.dev>
+In-Reply-To: <448743@nixpkgs.nixlore.dev>
+References: <448743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448862/commits/493cea014535c0c84284d50c313f3603f177e930
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448743#issuecomment-3369081919
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
-index e61fbc94b9e5..b8ad06aba369 100644
---- a/pkgs/by-name/nb/nb/package.nix
-+++ b/pkgs/by-name/nb/nb/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.21.3";
-+  version = "7.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    hash = "sha256-jvjAxXynLo19D5GdnEXtmcrxjXQRYQYOiZ6I1Wl47xA=";
-+    hash = "sha256-WYOU4ybcuZa45P68r6NlhMYii1YUvCTmYicpVuGg7BM=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448743`
+Commit: [`3a327aa4de5afbc55b4b9a0286fa873a6366f1fe`](https://github.com/NixOS/nixpkgs/commit/3a327aa4de5afbc55b4b9a0286fa873a6366f1fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a327aa4de5afbc55b4b9a0286fa873a6366f1fe..pull/448743/head))
+Merge: [`4ae0c626acce4f57c05c8a348c526082eb2cbbfe`](https://github.com/NixOS/nixpkgs/commit/4ae0c626acce4f57c05c8a348c526082eb2cbbfe)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259151457
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snyk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snyk
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- snyk
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- snyk
