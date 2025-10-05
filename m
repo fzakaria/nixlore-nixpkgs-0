@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: 0.1-unstable-2025-09-22 -> 0.1-unstable-2025-10-04
-Date: Sun, 05 Oct 2025 04:57:29 +0000
-Message-ID: <448733.patch.6f3e13ad1d4c@nixpkgs.nixlore.dev>
-In-Reply-To: <448733@nixpkgs.nixlore.dev>
-References: <448733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dafny: 4.10.0 -> 4.11.0
+Date: Sun, 05 Oct 2025 05:02:25 +0000
+Message-ID: <448610.c3368753541@nixpkgs.nixlore.dev>
+In-Reply-To: <448610@nixpkgs.nixlore.dev>
+References: <448610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448733/commits/6f3e13ad1d4c22f2d6c44f320c59fd66a8edcee0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448610#issuecomment-3368753541
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grimblast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> 
+> Command: `nixpkgs-review pr 448610` Commit: [`6d439d52b5e9d602617dd89735b40d1e08dbb6a7`](https://github.com/NixOS/nixpkgs/commit/6d439d52b5e9d602617dd89735b40d1e08dbb6a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d439d52b5e9d602617dd89735b40d1e08dbb6a7..pull/448610/head)) Merge: [`c543923b1d14f4ad444257e085f8eff8c454bcdb`](https://github.com/NixOS/nixpkgs/commit/c543923b1d14f4ad444257e085f8eff8c454bcdb)
+> 
+> Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250720812
+> ### `x86_64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `x86_64-darwin` (sandbox = true)
+> ❌ 1 package failed to build:
+> 
+>     * dafny
+> 
+> 
+> ### `aarch64-darwin` (sandbox = true)
+> ❌ 1 package failed to build:
+> 
+>     * dafny
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 8b67de42d3d2..4f2c9ea734b6 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grimblast";
--  version = "0.1-unstable-2025-09-22";
-+  version = "0.1-unstable-2025-10-04";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "de79078fd59140067e53cd00ebdf17f96ce27846";
--    hash = "sha256-iRv5afKzuu6SkwztqMwZ33161CzBJsyeRHp0uviN9TI=";
-+    rev = "32e1a75b65553daefb419f0906ce19e04815aa3a";
-+    hash = "sha256-PzgQJydp+RlKvwDi807pXPlURdIAVqLppZDga3DwPqg=";
-   };
- 
-   strictDeps = true;
+I actually tested this primarly on macOS.
