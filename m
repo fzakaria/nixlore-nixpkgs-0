@@ -1,249 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] go_1_25: init at 1.25rc2
-Date: Sun, 05 Oct 2025 15:21:25 +0000
-Message-ID: <448882.patch.e3a37279efc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] go_1_25: 1.25rc2 -> 1.25rc3
+Date: Sun, 05 Oct 2025 15:21:26 +0000
+Message-ID: <448882.patch.a093e4762e65@nixpkgs.nixlore.dev>
 In-Reply-To: <448882@nixpkgs.nixlore.dev>
 References: <448882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448882/commits/e3a37279efc8d714e48c02aec666128ff736d0bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448882/commits/a093e4762e65210bc3fa6ec18e9cf7c8844cdfc1
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9bbcfea275cb154aa753ff794d12cb5214bb8484)
+(cherry picked from commit b889ceecae59f7e4b5477607a9688f6706ddc788)
 ---
- pkgs/development/compilers/go/1.25.nix        | 172 ++++++++++++++++++
- .../compilers/go/iana-etc-1.25.patch          |  26 +++
- pkgs/top-level/all-packages.nix               |   5 +
- 3 files changed, 203 insertions(+)
- create mode 100644 pkgs/development/compilers/go/1.25.nix
- create mode 100644 pkgs/development/compilers/go/iana-etc-1.25.patch
+ pkgs/development/compilers/go/1.25.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-new file mode 100644
-index 000000000000..8cf65a243a09
---- /dev/null
+index 8cf65a243a09..7baa68f40409 100644
+--- a/pkgs/development/compilers/go/1.25.nix
 +++ b/pkgs/development/compilers/go/1.25.nix
-@@ -0,0 +1,172 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  apple-sdk_12,
-+  tzdata,
-+  replaceVars,
-+  iana-etc,
-+  mailcap,
-+  buildPackages,
-+  pkgsBuildTarget,
-+  targetPackages,
-+  testers,
-+  skopeo,
-+  buildGo125Module,
-+}:
-+
-+let
-+  goBootstrap = buildPackages.callPackage ./bootstrap122.nix { };
-+
-+  skopeoTest = skopeo.override { buildGoModule = buildGo125Module; };
-+
-+  # We need a target compiler which is still runnable at build time,
-+  # to handle the cross-building case where build != host == target
-+  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
-+
-+  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "go";
-+  version = "1.25rc2";
-+
-+  src = fetchurl {
-+    url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
-+    hash = "sha256-5jFKMjTEwDuNAGvNHRRZTZKBcNGES23/3V+lojM0SeE=";
-+  };
-+
-+  strictDeps = true;
-+  buildInputs =
-+    [ ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.libc.out ]
-+    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
-+
-+  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [
-+    apple-sdk_12
-+  ];
-+
-+  depsBuildTarget = lib.optional isCross targetCC;
-+
-+  depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows targetPackages.threads.package;
-+
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-+  patches = [
-+    (replaceVars ./iana-etc-1.25.patch {
-+      iana = iana-etc;
-+    })
-+    # Patch the mimetype database location which is missing on NixOS.
-+    # but also allow static binaries built with NixOS to run outside nix
-+    (replaceVars ./mailcap-1.17.patch {
-+      inherit mailcap;
-+    })
-+    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
-+    # that run outside a nix server
-+    (replaceVars ./tzdata-1.19.patch {
-+      inherit tzdata;
-+    })
-+    ./remove-tools-1.11.patch
-+    ./go_no_vendor_checks-1.23.patch
-+  ];
-+
-+  inherit (stdenv.targetPlatform.go) GOOS GOARCH GOARM;
-+  # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
-+  # Go will nevertheless build a for host system that we will copy over in
-+  # the install phase.
-+  GOHOSTOS = stdenv.buildPlatform.go.GOOS;
-+  GOHOSTARCH = stdenv.buildPlatform.go.GOARCH;
-+
-+  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
-+  # to be different from CC/CXX
-+  CC_FOR_TARGET = if isCross then "${targetCC}/bin/${targetCC.targetPrefix}cc" else null;
-+  CXX_FOR_TARGET = if isCross then "${targetCC}/bin/${targetCC.targetPrefix}c++" else null;
-+
-+  GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
-+  # Wasi does not support CGO
-+  CGO_ENABLED = if stdenv.targetPlatform.isWasi then 0 else 1;
-+
-+  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    export GOCACHE=$TMPDIR/go-cache
-+
-+    export PATH=$(pwd)/bin:$PATH
-+
-+    ${lib.optionalString isCross ''
-+      # Independent from host/target, CC should produce code for the building system.
-+      # We only set it when cross-compiling.
-+      export CC=${buildPackages.stdenv.cc}/bin/cc
-+    ''}
-+    ulimit -a
-+
-+    pushd src
-+    ./make.bash
-+    popd
-+    runHook postBuild
-+  '';
-+
-+  preInstall = ''
-+    # Contains the wrong perl shebang when cross compiling,
-+    # since it is not used for anything we can deleted as well.
-+    rm src/regexp/syntax/make_perl_groups.pl
-+  ''
-+  + (
-+    if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then
-+      ''
-+        mv bin/*_*/* bin
-+        rmdir bin/*_*
-+        ${lib.optionalString
-+          (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS))
-+          ''
-+            rm -rf pkg/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH} pkg/tool/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH}
-+          ''
-+        }
-+      ''
-+    else
-+      lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
-+        rm -rf bin/*_*
-+        ${lib.optionalString
-+          (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS))
-+          ''
-+            rm -rf pkg/${finalAttrs.GOOS}_${finalAttrs.GOARCH} pkg/tool/${finalAttrs.GOOS}_${finalAttrs.GOARCH}
-+          ''
-+        }
-+      ''
-+  );
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/go
-+    cp -a bin pkg src lib misc api doc go.env VERSION $out/share/go
-+    mkdir -p $out/bin
-+    ln -s $out/share/go/bin/* $out/bin
-+    runHook postInstall
-+  '';
-+
-+  disallowedReferences = [ goBootstrap ];
-+
-+  passthru = {
-+    inherit goBootstrap skopeoTest;
-+    tests = {
-+      skopeo = testers.testVersion { package = skopeoTest; };
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "go version";
-+        version = "go${finalAttrs.version}";
-+      };
-+    };
-+  };
-+
-+  meta = with lib; {
-+    changelog = "https://go.dev/doc/devel/release#go${lib.versions.majorMinor finalAttrs.version}";
-+    description = "Go Programming language";
-+    homepage = "https://go.dev/";
-+    license = licenses.bsd3;
-+    teams = [ teams.golang ];
-+    platforms = platforms.darwin ++ platforms.linux ++ platforms.wasi ++ platforms.freebsd;
-+    mainProgram = "go";
-+  };
-+})
-diff --git a/pkgs/development/compilers/go/iana-etc-1.25.patch b/pkgs/development/compilers/go/iana-etc-1.25.patch
-new file mode 100644
-index 000000000000..2922dadaea54
---- /dev/null
-+++ b/pkgs/development/compilers/go/iana-etc-1.25.patch
-@@ -0,0 +1,26 @@
-+diff --git a/src/net/lookup_unix.go b/src/net/lookup_unix.go
-+index 7416cb01f8..62722cab14 100644
-+--- a/src/net/lookup_unix.go
-++++ b/src/net/lookup_unix.go
-+@@ -15,7 +15,7 @@ import (
-+ // readProtocolsOnce loads contents of /etc/protocols into protocols map
-+ // for quick access.
-+ var readProtocolsOnce = sync.OnceFunc(func() {
-+-	file, err := open("/etc/protocols")
-++	file, err := open("@iana@/etc/protocols")
-+ 	if err != nil {
-+ 		return
-+ 	}
-+diff --git a/src/net/port_unix.go b/src/net/port_unix.go
-+index df73dbabb3..a5dcf2ca1c 100644
-+--- a/src/net/port_unix.go
-++++ b/src/net/port_unix.go
-+@@ -16,7 +16,7 @@ import (
-+ var onceReadServices sync.Once
-+ 
-+ func readServices() {
-+-	file, err := open("/etc/services")
-++	file, err := open("@iana@/etc/services")
-+ 	if err != nil {
-+ 		return
-+ 	}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4ce0f9f0605..e77444e5aa9e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10013,6 +10013,11 @@ with pkgs;
-     go = buildPackages.go_1_24;
+@@ -28,11 +28,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.25rc2";
++  version = "1.25rc3";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-5jFKMjTEwDuNAGvNHRRZTZKBcNGES23/3V+lojM0SeE=";
++    hash = "sha256-Rw4LjnCmjyhV59AJ8TXsgLPRgIXSxOU323Xmrkliv3Q=";
    };
  
-+  go_1_25 = callPackage ../development/compilers/go/1.25.nix { };
-+  buildGo125Module = callPackage ../build-support/go/module.nix {
-+    go = buildPackages.go_1_25;
-+  };
-+
-   ### DEVELOPMENT / HARE
- 
-   hareHook = callPackage ../by-name/ha/hare/hook.nix { };
+   strictDeps = true;
