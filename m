@@ -1,19 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isle-portable: 0-unstable-2025-09-13 -> 0-unstable-2025-09-24
-Date: Sun, 05 Oct 2025 15:22:15 +0000
-Message-ID: <448650.r3302434578@nixpkgs.nixlore.dev>
-In-Reply-To: <448650@nixpkgs.nixlore.dev>
-References: <448650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] consul: 1.21.4 -> 1.21.5
+Date: Sun, 05 Oct 2025 15:22:23 +0000
+Message-ID: <448728.c3369128913@nixpkgs.nixlore.dev>
+In-Reply-To: <448728@nixpkgs.nixlore.dev>
+References: <448728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448650#pullrequestreview-3302434578
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448728#issuecomment-3369128913
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Unfortunately, that doesn't seem to work: even when replacing the Go version across the 16 files they bumped it in, I get `go: github.com/hashicorp/consul/api in vendor/modules.txt requires go >= 1.25.0 (running go 1.24.6; GOTOOLCHAIN=local)`.
 
-Diff: https://github.com/isledecomp/isle-portable/compare/7eb16922908f69af9ab4451e8037b9f5ef4c01d2...d890e3db58a898dbcea9ae801f5346308b4b62ea
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I'm proposing to backport Go 1.25:
+* #448881
+* #448882
