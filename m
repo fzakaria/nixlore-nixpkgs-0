@@ -1,15 +1,20 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 1.3.28 -> 1.3.30
-Date: Sun, 05 Oct 2025 14:17:12 +0000
-Message-ID: <448850.merged.1759673832@nixpkgs.nixlore.dev>
-In-Reply-To: <448850@nixpkgs.nixlore.dev>
-References: <448850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] moonlight: 1.3.28 -> 1.3.30
+Date: Sun, 05 Oct 2025 14:17:55 +0000
+Message-ID: <448867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448850
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa58a30bdada329e704b6a8800de6f340f72cb23.
+Bot-based backport to `release-25.05`, triggered by a label in #448850.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448867
+base-commit: ffabe4258f8d02833315b084517c4eb0a6c0708a
