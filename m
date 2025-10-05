@@ -1,27 +1,15 @@
-From: "H3rmt" <H3rmt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshell: wrap program
-Date: Sun, 05 Oct 2025 12:44:49 +0000
-Message-ID: <448360.rc2404467690@nixpkgs.nixlore.dev>
-In-Reply-To: <448360.rc2403633064@nixpkgs.nixlore.dev>
-References: <448360@nixpkgs.nixlore.dev> <448360.rc2403633064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gerrit: Enable PrivateMounts hardening in service config
+Date: Sun, 05 Oct 2025 12:48:07 +0000
+Message-ID: <448492.c3369035803@nixpkgs.nixlore.dev>
+In-Reply-To: <448492@nixpkgs.nixlore.dev>
+References: <448492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448360#discussion_r2404467690
-X-GitHub-Login: H3rmt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448492#issuecomment-3369035803
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprshell/package.nix b/pkgs/by-name/hy/hyprshell/package.nix
-> @@ -32,6 +36,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +          hyprland.buildInputs
-> +          ++ [
-> +            hyprland
-> +            pixman
-> +          ]
-> +        )
-> +      }
-> +  '';
-
-I did not know that you could just set gappsWrapperArgs instead of directly wrapping
+Please add a PR mentioning the various hardening options. At least the private mount one might have the potential to break things if another storage location is used, no?
