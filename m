@@ -1,27 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tenshou170" <Tenshou170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] various: replace `systemd.services.<name>.{script,preStart}` with `ExecStart{,Pre}`
-Date: Sun, 05 Oct 2025 17:56:14 +0000
-Message-ID: <448763.rc2404593771@nixpkgs.nixlore.dev>
-In-Reply-To: <448763.patch.de4b07cb06b2@nixpkgs.nixlore.dev>
-References: <448763@nixpkgs.nixlore.dev> <448763.patch.de4b07cb06b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] openbangla-keyboard: unstable-2023-07-21 > unstable-2025-08-19
+Date: Sun, 05 Oct 2025 17:56:38 +0000
+Message-ID: <448917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763#discussion_r2404593771
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448917
+X-GitHub-Login: Tenshou170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/opengfw.nix b/nixos/modules/services/networking/opengfw.nix
-> @@ -379,16 +379,17 @@ in
-> [...]
-> -
->          serviceConfig = rec {
-> +          ExecStart =
-> +            let
-> +              args = lib.cli.toGNUCommandLineShell { } {
-> +                f = cfg.logFormat;
-> +                l = cfg.logLevel;
-> +                p = cfg.pcapReplay;
+This update is based on https://github.com/OpenBangla/OpenBangla-Keyboard/pull/424 PR + https://github.com/OpenBangla/OpenBangla-Keyboard/commit/723e348ad2cb0607684d907ce8a9457e12993f4f commit, which also fixes build failure for `fcitx5-openbangla-keyboard` module/standalone package, with the addition of an updated `cargo.lock`.
 
-Is p still filtered out if pcapReplay is null?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448917
+base-commit: b84f9c7939a94b01842c2d593a4c6778c4dfbf07
