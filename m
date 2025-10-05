@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rlottie: build with meson
-Date: Sun, 05 Oct 2025 18:00:39 +0000
-Message-ID: <448814.r3302484802@nixpkgs.nixlore.dev>
-In-Reply-To: <448814@nixpkgs.nixlore.dev>
-References: <448814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hygg: init at 0.1.19
+Date: Sun, 05 Oct 2025 18:00:51 +0000
+Message-ID: <448907.c3369221807@nixpkgs.nixlore.dev>
+In-Reply-To: <448907@nixpkgs.nixlore.dev>
+References: <448907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448814#pullrequestreview-3302484802
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448907#issuecomment-3369221807
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we also update to unstable/master? https://github.com/Samsung/rlottie/commits/master/ , it hasn't seen a release for a while, but development is pretty active.
+yeah thats fair enough, I could take a look at it a bit more if I cant get anything out of it I'll just add the platforms and call it a day lol
