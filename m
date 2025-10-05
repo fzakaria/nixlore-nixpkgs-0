@@ -1,130 +1,43 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] soapy{sdr,rtlsdr,uhd}: fix cmake 4 build
-Date: Sun, 05 Oct 2025 21:47:27 +0000
-Message-ID: <448959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soapysdr: 0.8.1-unstable-2025-03-30-03 -> 0.8.1-unstable-2025-10-05-03
+Date: Sun, 05 Oct 2025 21:47:28 +0000
+Message-ID: <448959.patch.21308a98015a@nixpkgs.nixlore.dev>
+In-Reply-To: <448959@nixpkgs.nixlore.dev>
+References: <448959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959/commits/21308a98015aa1efe9feef91cf9aef4303151eab
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated soapysdr and soapyuhd to the latest git commit on master which fixes cmake v4 build
-Added upstream patches to soapyrtlsdr to fix cmake 4 build
-Cmake 4 tracking issue: #445447
-Most failed builds from nixpkgs-review seem to be related to still missing cmake fixes
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/radio/soapysdr/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `b2eeb6bab79606982d641c1f0375b5a7fc87186c`
-
----
-### `x86_64-linux`
-
-  :x: 50 packages failed to build:
-
-- abracadabra
-- cubicsdr
-- dump1090-fa
-- dumphfdl
-- dumpvdl2
-- gnss-sdr
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.bladeRF
-- gnuradioPackages.fosphor
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.lora_sdr.dev
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- indi-3rdparty.indi-limesdr
-- indi-full
-- indi-full-nonfree
-- inspectrum
-- kstars
-- limesuite
-- limesuiteWithGui
-- openwebrx
-- openwebrx.dist
-- phd2
-- pothos
-- python312Packages.soapysdr-with-plugins
-- python313Packages.soapysdr-with-plugins
-- qradiolink
-- rtl_433
-- sdrangel
-- sdrpp
-- sigdigger
-- soapyairspy
-- soapyaudio
-- soapybladerf
-- soapyhackrf
-- soapyplutosdr
-- soapyremote
-- soapysdr-with-plugins
-- soapysdrplay
-- srsran
-- srsran.dev
-- suscan
-- trunk-recorder
-- urh
-- urh.dist
-- welle-io
-
-  :white_check_mark: 7 packages built:
-
-- fm-tune
-- python312Packages.soapysdr
-- python313Packages.soapysdr
-- soapyrtlsdr
-- soapysdr
-- soapyuhd
-- tests.pkg-config.defaultPkgConfigPackages.SoapySDR
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448959
-base-commit: f0a05ce889294b1c1e02377b086b9931554f5bf3
+diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
+index 4b28ee5cb398..b2c3592845fb 100644
+--- a/pkgs/applications/radio/soapysdr/default.nix
++++ b/pkgs/applications/radio/soapysdr/default.nix
+@@ -18,16 +18,15 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "soapysdr";
+   # Don't forget to change passthru.abiVersion
+-  version = "0.8.1-unstable-2025-03-30-03";
++  version = "0.8.1-unstable-2025-10-05-03";
+ 
+   src = fetchFromGitHub {
+     owner = "pothosware";
+     repo = "SoapySDR";
+ 
+-    # Instead of applying several patches for Python 3.12 compat, just take the latest, from:
+-    # use old get python lib for v2 (#437)
+-    rev = "fbf9f3c328868f46029284716df49095ab7b99a6";
+-    hash = "sha256-W4915c6hV/GR5PZRRXZJW3ERsZmQQQ08EA9wYp2tAVk=";
++    # update to include latest patch for newer cmake support
++    rev = "1667b4e6301d7ad47b340dcdcd6e9969bf57d843";
++    hash = "sha256-UCpYBUb2k1bHy1z2Mvmv+1ZX1BloSsPrTydFV3Ga3Os=";
+   };
+ 
+   nativeBuildInputs = [
