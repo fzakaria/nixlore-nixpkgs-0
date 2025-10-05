@@ -1,40 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smbcrawler: init at 1.2.0
-Date: Sun, 05 Oct 2025 00:03:00 +0000
-Message-ID: <448686.c3368614678@nixpkgs.nixlore.dev>
-In-Reply-To: <448686@nixpkgs.nixlore.dev>
-References: <448686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.49.1 -> 1.50.0
+Date: Sun, 05 Oct 2025 00:09:22 +0000
+Message-ID: <448689.c3368619122@nixpkgs.nixlore.dev>
+In-Reply-To: <448689@nixpkgs.nixlore.dev>
+References: <448689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448686#issuecomment-3368614678
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448689#issuecomment-3368619122
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## nixpkgs-review Results
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ran `nixpkgs-review pr 448689` successfully:
 
-Command: `nixpkgs-review pr 448686`
-Commit: `d78f8a5999f0fed81012af9a994478a8df585464`
+✅ **1 package built successfully**: `broot`  
+✅ **Platform tested**: x86_64-linux  
+✅ **Version verification**: `broot --version` reports `broot 1.50.0`  
+✅ **No build issues detected**
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.pytest-docker
-- python312Packages.pytest-docker.dist
-- python312Packages.pytest-pycodestyle
-- python312Packages.pytest-pycodestyle.dist
-- python312Packages.zundler
-- python312Packages.zundler.dist
-- python313Packages.pytest-docker
-- python313Packages.pytest-docker.dist
-- python313Packages.pytest-pycodestyle
-- python313Packages.pytest-pycodestyle.dist
-- python313Packages.zundler
-- python313Packages.zundler.dist
-- smbcrawler
-- smbcrawler.dist
+The package builds cleanly and the update from 1.49.1 to 1.50.0 is working correctly with the adjustments made for the removed `trash` feature.
