@@ -1,17 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.58.1 -> 0.59.2
-Date: Sun, 05 Oct 2025 11:59:09 +0000
-Message-ID: <448583.r3302367477@nixpkgs.nixlore.dev>
-In-Reply-To: <448583@nixpkgs.nixlore.dev>
-References: <448583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libserdes: 7.9.2 -> 8.0.1
+Date: Sun, 05 Oct 2025 12:42:08 +0000
+Message-ID: <448594.merged.1759668128@nixpkgs.nixlore.dev>
+In-Reply-To: <448594@nixpkgs.nixlore.dev>
+References: <448594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448583#pullrequestreview-3302367477
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448594
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nazarewk <nazarewk@users.noreply.github.com>
+Merged into master as 9dc2909aec437e9ddb5966b8ddff4f1209c842e2.
