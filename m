@@ -1,32 +1,34 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/68] nixos/oink: replace systemd `script` with `ExecStart`
-Date: Sun, 05 Oct 2025 08:02:46 +0000
-Message-ID: <448763.patch.a78dc8d25177@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/68] nixos/dkimproxy-out: replace systemd `script` with `ExecStart`
+Date: Sun, 05 Oct 2025 08:02:47 +0000
+Message-ID: <448763.patch.a708caed88ef@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/a78dc8d25177c7c7c39a6b360aa1d46425532a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/a708caed88ef731e954ae605fc3679654f71e3c0
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/oink.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/mail/dkimproxy-out.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/oink.nix b/nixos/modules/services/networking/oink.nix
-index 5c76a7de5036..bc255ffc6ba9 100644
---- a/nixos/modules/services/networking/oink.nix
-+++ b/nixos/modules/services/networking/oink.nix
-@@ -84,8 +84,8 @@ in
-       description = "Dynamic DNS client for Porkbun";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      script = "${cfg.package}/bin/oink -c ${oinkConfig}";
-       serviceConfig = {
-+        ExecStart = "${lib.getExe cfg.package} -c ${oinkConfig}";
-         Restart = "on-failure";
-         RestartSec = "10";
-       };
+diff --git a/nixos/modules/services/mail/dkimproxy-out.nix b/nixos/modules/services/mail/dkimproxy-out.nix
+index 2fefcd6b68a2..168bbdd5a1a9 100644
+--- a/nixos/modules/services/mail/dkimproxy-out.nix
++++ b/nixos/modules/services/mail/dkimproxy-out.nix
+@@ -109,10 +109,8 @@ in
+             chown -R dkimproxy-out:dkimproxy-out "${keydir}"
+           fi
+         '';
+-        script = ''
+-          exec ${pkgs.dkimproxy}/bin/dkimproxy.out --conf_file=${configfile}
+-        '';
+         serviceConfig = {
++          ExecStart = "${pkgs.dkimproxy}/bin/dkimproxy.out --conf_file=${configfile}";
+           User = "dkimproxy-out";
+           PermissionsStartOnly = true;
+         };
