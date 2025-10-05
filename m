@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acli: init at 1.3.7
-Date: Sun, 05 Oct 2025 22:23:53 +0000
-Message-ID: <446714.c3369380365@nixpkgs.nixlore.dev>
-In-Reply-To: <446714@nixpkgs.nixlore.dev>
-References: <446714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.12.0 -> 7.13.0
+Date: Sun, 05 Oct 2025 22:27:28 +0000
+Message-ID: <446713.c3369382347@nixpkgs.nixlore.dev>
+In-Reply-To: <446713@nixpkgs.nixlore.dev>
+References: <446713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446714#issuecomment-3369380365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446713#issuecomment-3369382347
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 446714`
-Commit: [`d596fb3fe3915d900e0a2f6d515cc7af6437f78a`](https://github.com/NixOS/nixpkgs/commit/d596fb3fe3915d900e0a2f6d515cc7af6437f78a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d596fb3fe3915d900e0a2f6d515cc7af6437f78a..pull/446714/head))
-Merge: [`5c14c3f2fcfa2b5e6997960b2ce0cf3b926c2d65`](https://github.com/NixOS/nixpkgs/commit/5c14c3f2fcfa2b5e6997960b2ce0cf3b926c2d65)
+Command: `nixpkgs-review pr 446713`
+Commit: [`cfab8c2a2bdf4471c6aa44cf3113d304b9f12bc9`](https://github.com/NixOS/nixpkgs/commit/cfab8c2a2bdf4471c6aa44cf3113d304b9f12bc9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cfab8c2a2bdf4471c6aa44cf3113d304b9f12bc9..pull/446713/head))
+Merge: [`c4ce0b9671d55ae90ada33f118bd50091088b42f`](https://github.com/NixOS/nixpkgs/commit/c4ce0b9671d55ae90ada33f118bd50091088b42f)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264065493
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264065852
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- acli
+- paratest
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- acli
+- paratest
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- acli
+- paratest
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- acli
+- paratest
