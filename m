@@ -1,17 +1,15 @@
-From: "JakeStanger" <JakeStanger@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironbar: 0.17.0 -> 0.17.1
-Date: Sun, 05 Oct 2025 14:12:14 +0000
-Message-ID: <448865.r3302411295@nixpkgs.nixlore.dev>
-In-Reply-To: <448865@nixpkgs.nixlore.dev>
-References: <448865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlementine: 1.2.2 -> 1.3.0
+Date: Sun, 05 Oct 2025 14:14:17 +0000
+Message-ID: <448848.merged.1759673657@nixpkgs.nixlore.dev>
+In-Reply-To: <448848@nixpkgs.nixlore.dev>
+References: <448848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448865#pullrequestreview-3302411295
-X-GitHub-Login: JakeStanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448848
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JakeStanger <JakeStanger@users.noreply.github.com>
+Merged into master as cfae051f3ddb4e68982a7649b67b4d9da6164af5.
