@@ -1,33 +1,72 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] homer: remove sample/demo files
-Date: Sun, 05 Oct 2025 21:12:45 +0000
-Message-ID: <448954.patch.caec41b92171@nixpkgs.nixlore.dev>
-In-Reply-To: <448954@nixpkgs.nixlore.dev>
-References: <448954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.38.0 -> 0.39.0
+Date: Sun, 05 Oct 2025 21:13:21 +0000
+Message-ID: <448933.c3369334443@nixpkgs.nixlore.dev>
+In-Reply-To: <448933@nixpkgs.nixlore.dev>
+References: <448933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448954/commits/caec41b921718041369350c7be0b5f95a68e6a3a
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448933#issuecomment-3369334443
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homer/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/homer/package.nix b/pkgs/by-name/ho/homer/package.nix
-index c73fbab75508..b1c8f9999a7b 100644
---- a/pkgs/by-name/ho/homer/package.nix
-+++ b/pkgs/by-name/ho/homer/package.nix
-@@ -53,6 +53,10 @@ stdenvNoCC.mkDerivation rec {
-     mkdir -p $out
-     cp -R dist/* $out/
- 
-+    # Remove sample/demo files from output
-+    rm -f $out/assets/*.yml.dist
-+    rm -f $out/assets/*.css.sample
-+
-     runHook postInstall
-   '';
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448933`
+Commit: `20193847cc1b8be0fb0e2fe900fe813752be8c29`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
