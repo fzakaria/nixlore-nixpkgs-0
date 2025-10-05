@@ -1,31 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyvicare: 2.51.0 -> 2.52.0
-Date: Sun, 05 Oct 2025 09:46:43 +0000
-Message-ID: <448788.c3368905736@nixpkgs.nixlore.dev>
-In-Reply-To: <448788@nixpkgs.nixlore.dev>
-References: <448788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vintagestory: 1.21.1 -> 1.21.2
+Date: Sun, 05 Oct 2025 09:47:11 +0000
+Message-ID: <448794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448788#issuecomment-3368905736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #448772.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448788`
-Commit: `64bf9f281eb4edb210ec38eafa1699ce327ce0a4`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.vicare
-- python312Packages.pyvicare
-- python312Packages.pyvicare.dist
-- python313Packages.pyvicare
-- python313Packages.pyvicare.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/448794
+base-commit: 06b2985f0cc9eb4318bf607168f4b15af1e5e81d
