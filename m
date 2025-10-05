@@ -1,28 +1,17 @@
-From: "sadorowo" <sadorowo@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] invidious: pass configuration in INVIDIOUS_CONFIG as YAML
-Date: Sun, 05 Oct 2025 17:35:12 +0000
-Message-ID: <448855.c3369206532@nixpkgs.nixlore.dev>
-In-Reply-To: <448855@nixpkgs.nixlore.dev>
-References: <448855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
+Date: Sun, 05 Oct 2025 17:36:19 +0000
+Message-ID: <448901.c3369207278@nixpkgs.nixlore.dev>
+In-Reply-To: <448901@nixpkgs.nixlore.dev>
+References: <448901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#issuecomment-3369206532
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3369207278
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+All right, then. Seems there are some issues with tests on Darwin. I will remove Darwin support for now, as I cannot sensibly debug this without a Darwin machine. If anyone can help, feel free to check and verify whether everything works on Darwin.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448855`
-Commit: `3e5de98fc82f319cccba2371f3647ea89e6cf98e`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Also, can someone check whether logging in to Atuin Hub works? I do not have keyring setup so I cannot log in. See Atuin forum [discussion](https://forum.atuin.sh/t/nixos-derivation/1054/24) for context on logging in to Atuin Hub.
