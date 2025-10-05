@@ -1,26 +1,31 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] industrializer: fix build
+Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
 Date: Sun, 05 Oct 2025 13:29:18 +0000
-Message-ID: <448765.rc2404486503@nixpkgs.nixlore.dev>
-In-Reply-To: <448765.rc2404482735@nixpkgs.nixlore.dev>
-References: <448765@nixpkgs.nixlore.dev> <448765.rc2404482735@nixpkgs.nixlore.dev>
+Message-ID: <448839.rc2404486504@nixpkgs.nixlore.dev>
+In-Reply-To: <448839.patch.948a89c96bdf@nixpkgs.nixlore.dev>
+References: <448839@nixpkgs.nixlore.dev> <448839.patch.948a89c96bdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448765#discussion_r2404486503
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#discussion_r2404486504
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/industrializer/package.nix b/pkgs/by-name/in/industrializer/package.nix
-> @@ -48,8 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    strictDeps = true;
-> -
-> -  preConfigure = "./autogen.sh";
-> +
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -1125,4 +1125,34 @@ optionalAttrs allowAliases aliases
+> [...]
+> +              float
+> +              str
+> +              path
+> +              (attrsOf valueType)
+> +              (listOf valueType)
+> +            ])
+> +            // {
+> +              description = "Proper list value";
 
-I ran ``nixfmt``, and the diff indicated something changed, but I'm still not sure what.
-A space got removed, I guess?
-Very subtle indeed!
+I'm sure you meant to write `Property list`, but most people are probably so used to calling it plist that it would be more quickly recognizable to just use the shorthand here.
+
+```suggestion
+              description = "Plist value";
+```
