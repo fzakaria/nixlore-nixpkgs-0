@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfpm: 2.43.1 -> 2.43.2
-Date: Sun, 05 Oct 2025 20:07:21 +0000
-Message-ID: <448945.patch.89ec0816f9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <448945@nixpkgs.nixlore.dev>
-References: <448945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigfetch: init at 0.23.0
+Date: Sun, 05 Oct 2025 20:08:18 +0000
+Message-ID: <448939.c3369294856@nixpkgs.nixlore.dev>
+In-Reply-To: <448939@nixpkgs.nixlore.dev>
+References: <448939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448945/commits/89ec0816f9a4aaaebaee81fba5957924c5a3530c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448939#issuecomment-3369294856
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nf/nfpm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nf/nfpm/package.nix b/pkgs/by-name/nf/nfpm/package.nix
-index d175301d73f1..ef67992ae0a5 100644
---- a/pkgs/by-name/nf/nfpm/package.nix
-+++ b/pkgs/by-name/nf/nfpm/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "nfpm";
--  version = "2.43.1";
-+  version = "2.43.2";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = "nfpm";
-     rev = "v${version}";
--    hash = "sha256-00PsRRY8HlfvkLoim1iKjsYH0ab2Bn0DeyEv44iCw5s=";
-+    hash = "sha256-RHYGVSR/hMekaNoIxBP2zw3RZi/SSj4RlSMJNvgbigw=";
-   };
- 
--  vendorHash = "sha256-AEnBrMv5e5JxuX9tNKf/Ee/vC4gN536zMLoVucaWdrI=";
-+  vendorHash = "sha256-7OhiaB0PpwvFj+yLyoN0+/qpF+p/c/Vw+7Tn2XVYYjg=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448939`
+Commit: `b715b9b81f31f78f4085aec11a08d6652d19fb95`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zigfetch
+
+---
+All seems well. Works as expected.
