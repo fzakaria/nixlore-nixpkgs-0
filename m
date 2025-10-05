@@ -1,40 +1,40 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/68] nixos/silverbullet: replace systemd `script` with `ExecStart`
-Date: Sun, 05 Oct 2025 08:03:01 +0000
-Message-ID: <448763.patch.d7a2c9e69fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/68] nixos/zigbee2mqtt: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:02 +0000
+Message-ID: <448763.patch.b58e464a7fff@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/d7a2c9e69fe0cbbe67979f7f6d3c93e5d0c0c237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/b58e464a7fffe913319ea4634835663f7c0c170d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/silverbullet.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/silverbullet.nix b/nixos/modules/services/web-apps/silverbullet.nix
-index 789fafb68f7f..6d14842ebebc 100644
---- a/nixos/modules/services/web-apps/silverbullet.nix
-+++ b/nixos/modules/services/web-apps/silverbullet.nix
-@@ -95,7 +95,6 @@ in
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index d02cc7484991..0bf3a636c18e 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -79,6 +79,7 @@ in
        after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
- 
--      preStart = lib.mkIf (!lib.hasPrefix "/var/lib/" cfg.spaceDir) "mkdir -p '${cfg.spaceDir}'";
+       environment.ZIGBEE2MQTT_DATA = cfg.dataDir;
        serviceConfig = {
-         Type = "simple";
-         User = "${cfg.user}";
-@@ -104,6 +103,9 @@ in
-         StateDirectory = lib.mkIf (lib.hasPrefix "/var/lib/" cfg.spaceDir) (
-           lib.last (lib.splitString "/" cfg.spaceDir)
-         );
-+        ExecStartPre = lib.mkIf (
-+          !lib.hasPrefix "/var/lib/" cfg.spaceDir
-+        ) "${lib.getExe' pkgs.coreutils "mkdir"} -p '${cfg.spaceDir}'";
-         ExecStart =
-           "${lib.getExe cfg.package} --port ${toString cfg.listenPort} --hostname '${cfg.listenAddress}' '${cfg.spaceDir}' "
-           + lib.concatStringsSep " " cfg.extraArgs;
++        ExecStartPre = "${lib.getExe' pkgs.coreutils "cp"} --no-preserve=mode ${configFile} '${cfg.dataDir}/configuration.yaml'";
+         ExecStart = "${cfg.package}/bin/zigbee2mqtt";
+         User = "zigbee2mqtt";
+         Group = "zigbee2mqtt";
+@@ -129,9 +130,6 @@ in
+         ];
+         UMask = "0077";
+       };
+-      preStart = ''
+-        cp --no-preserve=mode ${configFile} "${cfg.dataDir}/configuration.yaml"
+-      '';
+     };
+ 
+     users.users.zigbee2mqtt = {
