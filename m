@@ -1,89 +1,57 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyocr: disable cuneiform support, cuneiform: fix CMake 4 build and soft-deprecate
-Date: Sun, 05 Oct 2025 20:17:14 +0000
-Message-ID: <448868.c3369300198@nixpkgs.nixlore.dev>
-In-Reply-To: <448868@nixpkgs.nixlore.dev>
-References: <448868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brlaser: add patch for cmake minimum version
+Date: Sun, 05 Oct 2025 20:18:36 +0000
+Message-ID: <448946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448868#issuecomment-3369300198
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448946
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Closes #449475
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Related #445447
 
-Command: `nixpkgs-review pr 448868`
-Commit: [`e58353399bcbc966379f4e59f87f191ed65d7d7c`](https://github.com/NixOS/nixpkgs/commit/e58353399bcbc966379f4e59f87f191ed65d7d7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e58353399bcbc966379f4e59f87f191ed65d7d7c..pull/448868/head))
-Merge: [`da711911c8a981b587fa436a0384f9c6bbd16701`](https://github.com/NixOS/nixpkgs/commit/da711911c8a981b587fa436a0384f9c6bbd16701)
+## Things done
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260976539
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 16 packages built:
-
-- cuneiform
-- nixpkgs-manual
-- paperwork
-- paperwork.dist
-- python312Packages.paperwork-backend
-- python312Packages.paperwork-backend.dist
-- python312Packages.paperwork-shell
-- python312Packages.paperwork-shell.dist
-- python312Packages.pyocr
-- python312Packages.pyocr.dist
-- python313Packages.paperwork-backend
-- python313Packages.paperwork-backend.dist
-- python313Packages.paperwork-shell
-- python313Packages.paperwork-shell.dist
-- python313Packages.pyocr
-- python313Packages.pyocr.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 16 packages built:
-
-- cuneiform
-- nixpkgs-manual
-- paperwork
-- paperwork.dist
-- python312Packages.paperwork-backend
-- python312Packages.paperwork-backend.dist
-- python312Packages.paperwork-shell
-- python312Packages.paperwork-shell.dist
-- python312Packages.pyocr
-- python312Packages.pyocr.dist
-- python313Packages.paperwork-backend
-- python313Packages.paperwork-backend.dist
-- python313Packages.paperwork-shell
-- python313Packages.paperwork-shell.dist
-- python313Packages.pyocr
-- python313Packages.pyocr.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixpkgs-manual
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+GitHub: https://github.com/NixOS/nixpkgs/pull/448946
+base-commit: 58a119bddaef2133d179f20ba3fddcc33a4dab54
