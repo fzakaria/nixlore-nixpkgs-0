@@ -1,15 +1,15 @@
-From: "master-hax" <master-hax@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vnstat: allow overriding package
-Date: Sun, 05 Oct 2025 18:23:38 +0000
-Message-ID: <448922.c3369235659@nixpkgs.nixlore.dev>
-In-Reply-To: <448922@nixpkgs.nixlore.dev>
-References: <448922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.zeroconf: 0.147.2 -> 0.148.0
+Date: Sun, 05 Oct 2025 18:25:14 +0000
+Message-ID: <448802.merged.1759688714@nixpkgs.nixlore.dev>
+In-Reply-To: <448802@nixpkgs.nixlore.dev>
+References: <448802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448922#issuecomment-3369235659
-X-GitHub-Login: master-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @evils @azahi @nh2 please take a look when you get a chance, thank you!
+Merged into master as b0ec161e52af886b0c99c2ea7c2d74ce69baedbd.
