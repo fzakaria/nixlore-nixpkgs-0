@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "ieNcos" <ieNcos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equicord: 2025-09-12 -> 2025-10-05
-Date: Sun, 05 Oct 2025 11:23:30 +0000
-Message-ID: <448720.r3302347880@nixpkgs.nixlore.dev>
-In-Reply-To: <448720@nixpkgs.nixlore.dev>
-References: <448720@nixpkgs.nixlore.dev>
+Subject: Re: clash-verge-rev: service mode, installer not found
+Date: Sun, 05 Oct 2025 11:25:30 +0000
+Message-ID: <448749.c3368987543@nixpkgs.nixlore.dev>
+In-Reply-To: <448749@nixpkgs.nixlore.dev>
+References: <448749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448720#pullrequestreview-3302347880
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448749#issuecomment-3368987543
+X-GitHub-Login: ieNcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Sorry for disturbing you.
