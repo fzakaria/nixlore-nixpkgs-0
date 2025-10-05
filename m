@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] duckstation: revert removal and update to latest version
-Date: Sun, 05 Oct 2025 15:03:24 +0000
-Message-ID: <444821.rc2404525181@nixpkgs.nixlore.dev>
-In-Reply-To: <444821.patch.58d045414a13@nixpkgs.nixlore.dev>
-References: <444821@nixpkgs.nixlore.dev> <444821.patch.58d045414a13@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 15:10:43 +0000
+Message-ID: <444821.c3369121533@nixpkgs.nixlore.dev>
+In-Reply-To: <444821@nixpkgs.nixlore.dev>
+References: <444821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444821#discussion_r2404525181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444821#issuecomment-3369121533
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
-> @@ -0,0 +1,339 @@
-> [...]
-> +      pname = "chtdb-duckstation";
-> +      version = "0-unstable-${pkgSources.chtdb.date}";
-> +
-> +      src = fetchFromGitHub {
-> +        owner = "duckstation";
-> +        repo = "chtdb";
-> +        rev = pkgSources.chtdb.rev;
-> +        hash = pkgSources.chtdb.hash;
-
-```suggestion
-        inherit (pkgSources.chtdb) rev hash;
-```
+IANAL, but we're not distributing the software nor any derivative works right? The only thing we distribute is a "blueprint" text file of how you as the end user would go about making some changes if you were to download the software directly from the upstream distribution. It's up to the end user to actually realize those changes, and even then they are not breaking the license unless they go ahead and send someone their built binaries. As long as hydra does not build and distribute, I don't see any problem.
