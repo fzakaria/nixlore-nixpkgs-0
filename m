@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soci: 4.0.2 -> 4.1.2
-Date: Sun, 05 Oct 2025 23:34:45 +0000
-Message-ID: <446217.c3369515677@nixpkgs.nixlore.dev>
-In-Reply-To: <446217@nixpkgs.nixlore.dev>
-References: <446217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gol: 1.0.2 -> 1.2.0
+Date: Sun, 05 Oct 2025 23:38:39 +0000
+Message-ID: <446107.c3369518849@nixpkgs.nixlore.dev>
+In-Reply-To: <446107@nixpkgs.nixlore.dev>
+References: <446107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446217#issuecomment-3369515677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446107#issuecomment-3369518849
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 446217`
-Commit: [`11c2ea37a4d7b4b71c4c07387f7a005e75b858f7`](https://github.com/NixOS/nixpkgs/commit/11c2ea37a4d7b4b71c4c07387f7a005e75b858f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11c2ea37a4d7b4b71c4c07387f7a005e75b858f7..pull/446217/head))
-Merge: [`36abd5180dd60e58048fb27a1eae29f03f2f2ee1`](https://github.com/NixOS/nixpkgs/commit/36abd5180dd60e58048fb27a1eae29f03f2f2ee1)
+Command: `nixpkgs-review pr 446107`
+Commit: [`97f543a94a7e6239c2f5fe1ddbce252c3999f104`](https://github.com/NixOS/nixpkgs/commit/97f543a94a7e6239c2f5fe1ddbce252c3999f104) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97f543a94a7e6239c2f5fe1ddbce252c3999f104..pull/446107/head))
+Merge: [`f4fff12f759106475a9624b69121ce3f40030868`](https://github.com/NixOS/nixpkgs/commit/f4fff12f759106475a9624b69121ce3f40030868)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264067148
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264091998
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 1 package failed to build:
 
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- soci
+- gol
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 1 package failed to build:
 
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- soci
+- gol
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :x: 1 package failed to build:
 
-- rstudio
-- rstudioWrapper
-- soci
+- gol
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :x: 1 package failed to build:
 
-- rstudio
-- rstudioWrapper
-- soci
+- gol
