@@ -1,12 +1,12 @@
 From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Set ProtectControlGroups to `strict`
-Date: Sun, 05 Oct 2025 10:25:29 +0000
-Message-ID: <448637.c3368937670@nixpkgs.nixlore.dev>
-In-Reply-To: <448637@nixpkgs.nixlore.dev>
-References: <448637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gerrit: Set ProtectControlGroups to `strict`
+Date: Sun, 05 Oct 2025 10:26:05 +0000
+Message-ID: <448646.c3368938977@nixpkgs.nixlore.dev>
+In-Reply-To: <448646@nixpkgs.nixlore.dev>
+References: <448646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448637#issuecomment-3368937670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448646#issuecomment-3368938977
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
