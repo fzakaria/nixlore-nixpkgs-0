@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaysome: 2.3.1 -> 2.3.2
-Date: Sun, 05 Oct 2025 17:28:04 +0000
-Message-ID: <448909.patch.a8626091314d@nixpkgs.nixlore.dev>
-In-Reply-To: <448909@nixpkgs.nixlore.dev>
-References: <448909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2025-09-23 -> 0-unstable-2025-09-30
+Date: Sun, 05 Oct 2025 17:28:07 +0000
+Message-ID: <448735.r3302474273@nixpkgs.nixlore.dev>
+In-Reply-To: <448735@nixpkgs.nixlore.dev>
+References: <448735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448909/commits/a8626091314dd0a13f53be2970d648f20e95b451
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448735#pullrequestreview-3302474273
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swaysome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sw/swaysome/package.nix b/pkgs/by-name/sw/swaysome/package.nix
-index 270d8c782666..30a4a003359a 100644
---- a/pkgs/by-name/sw/swaysome/package.nix
-+++ b/pkgs/by-name/sw/swaysome/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "swaysome";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchFromGitLab {
-     owner = "hyask";
-     repo = "swaysome";
-     tag = finalAttrs.version;
--    hash = "sha256-/GJXZFa4HX98qJZw1CNM6PsP06EO8inIWDY6BWzQb8U=";
-+    hash = "sha256-YD+OYoUz4ydOGZTB5qPnqamV4xO6QoJiyf27qx1SuoU=";
-   };
- 
--  cargoHash = "sha256-+KjT5bako7l7lg2LW7Kxes7fIEnYQKUGGOMC56moO5g=";
-+  cargoHash = "sha256-cg8fCy2naqibuS5rGfgpFDBAr0EqOldQbejq4ctXJ/0=";
- 
-   # failed to execute sway: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-   doCheck = false;
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
