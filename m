@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _90secondportraits: build from source, add love 11 support, move to by-name
-Date: Sun, 05 Oct 2025 01:16:21 +0000
-Message-ID: <447789.c3368652383@nixpkgs.nixlore.dev>
-In-Reply-To: <447789@nixpkgs.nixlore.dev>
-References: <447789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 8.1.1
+Date: Sun, 05 Oct 2025 01:16:38 +0000
+Message-ID: <447776.c3368652498@nixpkgs.nixlore.dev>
+In-Reply-To: <447776@nixpkgs.nixlore.dev>
+References: <447776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447789#issuecomment-3368652383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447776#issuecomment-3368652498
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 447789`
-Commit: [`4bd61445beadeeed594107c73c3830ef604e340b`](https://github.com/NixOS/nixpkgs/commit/4bd61445beadeeed594107c73c3830ef604e340b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4bd61445beadeeed594107c73c3830ef604e340b..pull/447789/head))
-Merge: [`7c091aba55918ab052a22065cfb3da0f10d72958`](https://github.com/NixOS/nixpkgs/commit/7c091aba55918ab052a22065cfb3da0f10d72958)
+Command: `nixpkgs-review pr 447776`
+Commit: [`dafb225e78e14dcc897a5d3dd86d8d5acdbed15b`](https://github.com/NixOS/nixpkgs/commit/dafb225e78e14dcc897a5d3dd86d8d5acdbed15b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dafb225e78e14dcc897a5d3dd86d8d5acdbed15b..pull/447776/head))
+Merge: [`bd45e95f08107dd0b5dc9bf3e006f5fbc77e3bae`](https://github.com/NixOS/nixpkgs/commit/bd45e95f08107dd0b5dc9bf3e006f5fbc77e3bae)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251898080
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251900251
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- _90secondportraits
+- alpaca
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _90secondportraits
+:white_check_mark: *No rebuilds*
