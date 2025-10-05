@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clive: 0.12.12 -> 0.12.13
-Date: Sun, 05 Oct 2025 14:16:16 +0000
-Message-ID: <448737.c3369088684@nixpkgs.nixlore.dev>
-In-Reply-To: <448737@nixpkgs.nixlore.dev>
-References: <448737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.bump-my-version: 1.2.3 -> 1.2.4
+Date: Sun, 05 Oct 2025 14:17:02 +0000
+Message-ID: <448812.c3369089183@nixpkgs.nixlore.dev>
+In-Reply-To: <448812@nixpkgs.nixlore.dev>
+References: <448812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448737#issuecomment-3369088684
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448812#issuecomment-3369089183
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448737`
-Commit: [`5089c8563c5d31266f9edfac8d092b65cfe26efa`](https://github.com/NixOS/nixpkgs/commit/5089c8563c5d31266f9edfac8d092b65cfe26efa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5089c8563c5d31266f9edfac8d092b65cfe26efa..pull/448737/head))
-Merge: [`a5ace06e9798239c092515da5f944dd5180f2b75`](https://github.com/NixOS/nixpkgs/commit/a5ace06e9798239c092515da5f944dd5180f2b75)
+Command: `nixpkgs-review pr 448812`
+Commit: [`4bdb782846236443d7790d2f4609f6205b7b393d`](https://github.com/NixOS/nixpkgs/commit/4bdb782846236443d7790d2f4609f6205b7b393d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4bdb782846236443d7790d2f4609f6205b7b393d..pull/448812/head))
+Merge: [`4135950908bdd3bb02cf656c6176ce506c0b0ca6`](https://github.com/NixOS/nixpkgs/commit/4135950908bdd3bb02cf656c6176ce506c0b0ca6)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259152937
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/18259846563
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 4 packages failed to build:
 
-- clive
+- bump-my-version (python313Packages.bump-my-version)
+- bump-my-version.dist (python313Packages.bump-my-version.dist)
+- python312Packages.bump-my-version
+- python312Packages.bump-my-version.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 4 packages failed to build:
 
-- clive
+- bump-my-version (python313Packages.bump-my-version)
+- bump-my-version.dist (python313Packages.bump-my-version.dist)
+- python312Packages.bump-my-version
+- python312Packages.bump-my-version.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 4 packages failed to build:
 
-- clive
+- bump-my-version (python313Packages.bump-my-version)
+- bump-my-version.dist (python313Packages.bump-my-version.dist)
+- python312Packages.bump-my-version
+- python312Packages.bump-my-version.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 4 packages failed to build:
 
-- clive
+- bump-my-version (python313Packages.bump-my-version)
+- bump-my-version.dist (python313Packages.bump-my-version.dist)
+- python312Packages.bump-my-version
+- python312Packages.bump-my-version.dist
