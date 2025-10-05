@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thesecretlifeofabunny" <thesecretlifeofabunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] minimal-bootstrap: lots of updates
-Date: Sun, 05 Oct 2025 03:11:04 +0000
-Message-ID: <448701.c3368707757@nixpkgs.nixlore.dev>
-In-Reply-To: <448701@nixpkgs.nixlore.dev>
-References: <448701@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic-greeter: Flashing underscore, fails to load login screen after recent update
+Date: Sun, 05 Oct 2025 03:11:10 +0000
+Message-ID: <448617.c3368707809@nixpkgs.nixlore.dev>
+In-Reply-To: <448617@nixpkgs.nixlore.dev>
+References: <448617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448701#issuecomment-3368707757
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448617#issuecomment-3368707809
+X-GitHub-Login: thesecretlifeofabunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hello, I'd love to help verify this, I also believe this to be related to that commit as older generations before that hitting unstable worked for me.
 
-https://discourse.nixos.org/t/bootstrap-files-updates-amplifiy-exploit-of-any-package-into-exploit-of-every-package/50534/18
+I've only used nixos for a month and a bit so I'm unsure as to how to revert a commit myself locally in my configuration.nix
+
+If there's a manual entry or steps to follow is be more than happy to assist.
+
+Otherwise I can confirm my older generations that still exist with the old commit still work. I used them to be able to boot and remove the comic-greeter enable and test that an upgraded generation without it worked.
+
+Thanks, sorry for my knowledge gap 🙇
