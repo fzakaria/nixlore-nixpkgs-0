@@ -1,40 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-cms: 5.0.2 -> 5.0.4
-Date: Sun, 05 Oct 2025 12:57:17 +0000
-Message-ID: <448822.c3369040727@nixpkgs.nixlore.dev>
-In-Reply-To: <448822@nixpkgs.nixlore.dev>
-References: <448822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chow-kick: remove unneeded dependencies
+Date: Sun, 05 Oct 2025 13:00:50 +0000
+Message-ID: <448761.c3369042696@nixpkgs.nixlore.dev>
+In-Reply-To: <448761@nixpkgs.nixlore.dev>
+References: <448761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448822#issuecomment-3369040727
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448761#issuecomment-3369042696
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448822`
-Commit: `5259defc039269a658d1b569aa2e5fb23ba1cd4f`
+Command: `nixpkgs-review pr 448761`
+Commit: [`05433b2a47adc17c297c80703c0703801634a0f7`](https://github.com/NixOS/nixpkgs/commit/05433b2a47adc17c297c80703c0703801634a0f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05433b2a47adc17c297c80703c0703801634a0f7..pull/448761/head))
+Merge: [`995f6265b7931931f8c7713158de90c165a5a6d1`](https://github.com/NixOS/nixpkgs/commit/995f6265b7931931f8c7713158de90c165a5a6d1)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18258953501
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 1 package built:
 
-- froide-govplan
-- froide-govplan.dist
-- python312Packages.django-cms
-- python312Packages.django-cms.dist
-- python312Packages.djangocms-alias
-- python312Packages.djangocms-alias.dist
-- python312Packages.djangocms-text-ckeditor
-- python312Packages.djangocms-text-ckeditor.dist
-- python313Packages.django-cms
-- python313Packages.django-cms.dist
-- python313Packages.djangocms-alias
-- python313Packages.djangocms-alias.dist
-- python313Packages.djangocms-text-ckeditor
-- python313Packages.djangocms-text-ckeditor.dist
+- chow-kick
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chow-kick
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
