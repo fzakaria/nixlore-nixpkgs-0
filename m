@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switcheroo-control: 2.6 -> 3.0
-Date: Sun, 05 Oct 2025 21:38:33 +0000
-Message-ID: <443700.c3369348344@nixpkgs.nixlore.dev>
-In-Reply-To: <443700@nixpkgs.nixlore.dev>
-References: <443700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pidginPackages: updates
+Date: Sun, 05 Oct 2025 21:38:43 +0000
+Message-ID: <443942.c3369348428@nixpkgs.nixlore.dev>
+In-Reply-To: <443942@nixpkgs.nixlore.dev>
+References: <443942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443700#issuecomment-3369348344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443942#issuecomment-3369348428
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 443700`
-Commit: [`5429deb8880b6988b462bd20e2af77dd9a3e1b95`](https://github.com/NixOS/nixpkgs/commit/5429deb8880b6988b462bd20e2af77dd9a3e1b95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5429deb8880b6988b462bd20e2af77dd9a3e1b95..pull/443700/head))
-Merge: [`cf6d6b01c8b6d1c2722465aacea4d8809bf1fea9`](https://github.com/NixOS/nixpkgs/commit/cf6d6b01c8b6d1c2722465aacea4d8809bf1fea9)
+Command: `nixpkgs-review pr 443942`
+Commit: [`78ee119c0b4e7fd757f975976c46f68893156093`](https://github.com/NixOS/nixpkgs/commit/78ee119c0b4e7fd757f975976c46f68893156093) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78ee119c0b4e7fd757f975976c46f68893156093..pull/443942/head))
+Merge: [`d7a6b3c405cd92f79295669698bfafee89b92237`](https://github.com/NixOS/nixpkgs/commit/d7a6b3c405cd92f79295669698bfafee89b92237)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264122695
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264111011
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- switcheroo-control
+- pidginPackages.purple-discord
+- pidginPackages.purple-googlechat
+- pidginPackages.purple-slack
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- switcheroo-control
+- pidginPackages.purple-discord
+- pidginPackages.purple-googlechat
+- pidginPackages.purple-slack
