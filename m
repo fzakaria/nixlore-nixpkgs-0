@@ -1,43 +1,51 @@
 From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] soapysdr: 0.8.1-unstable-2025-03-30-03 -> 0.8.1-unstable-2025-10-05-03
-Date: Sun, 05 Oct 2025 21:47:28 +0000
-Message-ID: <448959.patch.21308a98015a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] soapyrtlsdr: fix cmake 4 compatibility
+Date: Sun, 05 Oct 2025 21:47:29 +0000
+Message-ID: <448959.patch.f2b67e028cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <448959@nixpkgs.nixlore.dev>
 References: <448959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959/commits/21308a98015aa1efe9feef91cf9aef4303151eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959/commits/f2b67e028cc46cee93be2d45068789a9e487d14f
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/soapysdr/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/so/soapyrtlsdr/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
-index 4b28ee5cb398..b2c3592845fb 100644
---- a/pkgs/applications/radio/soapysdr/default.nix
-+++ b/pkgs/applications/radio/soapysdr/default.nix
-@@ -18,16 +18,15 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soapysdr";
-   # Don't forget to change passthru.abiVersion
--  version = "0.8.1-unstable-2025-03-30-03";
-+  version = "0.8.1-unstable-2025-10-05-03";
+diff --git a/pkgs/by-name/so/soapyrtlsdr/package.nix b/pkgs/by-name/so/soapyrtlsdr/package.nix
+index 31154d62b863..2dbc572ae08f 100644
+--- a/pkgs/by-name/so/soapyrtlsdr/package.nix
++++ b/pkgs/by-name/so/soapyrtlsdr/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   pkg-config,
+   rtl-sdr,
+@@ -28,6 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
+     soapysdr
+   ];
  
-   src = fetchFromGitHub {
-     owner = "pothosware";
-     repo = "SoapySDR";
++  patches = [
++    (fetchpatch2 {
++      name = "cmake-update.patch";
++      url = "https://github.com/pothosware/SoapyRTLSDR/commit/448c9d0d326c2600905b7ce84222ff9d72ba2189.patch?full_index=1";
++      hash = "sha256-hWlNowkf9yZM6p+EGh+IiUm2JfG5mLe8Qq8gTVIdIak=";
++    })
++
++    (fetchpatch2 {
++      name = "fix-cmake4-build.patch";
++      url = "https://github.com/pothosware/SoapyRTLSDR/commit/bb2d1511b957138051764c9193a3d6971e912b85.patch?full_index=1";
++      hash = "sha256-C90B5WMjx1lJKiX0F/cAfGmz2WRc2BA84FTmVmnC+DI=";
++    })
++  ];
++
+   cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
  
--    # Instead of applying several patches for Python 3.12 compat, just take the latest, from:
--    # use old get python lib for v2 (#437)
--    rev = "fbf9f3c328868f46029284716df49095ab7b99a6";
--    hash = "sha256-W4915c6hV/GR5PZRRXZJW3ERsZmQQQ08EA9wYp2tAVk=";
-+    # update to include latest patch for newer cmake support
-+    rev = "1667b4e6301d7ad47b340dcdcd6e9969bf57d843";
-+    hash = "sha256-UCpYBUb2k1bHy1z2Mvmv+1ZX1BloSsPrTydFV3Ga3Os=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
