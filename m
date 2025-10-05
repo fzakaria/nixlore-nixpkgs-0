@@ -1,57 +1,37 @@
-From: =?utf-8?q?Andr=C3=A9_Schr=C3=B6der?= <andre.schroeder@andresco.de>
+From: "C4 Patino" <c4patino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warpinator: fix "Connect manually" not working
-Date: Sun, 05 Oct 2025 15:21:27 +0000
-Message-ID: <448883.patch.1cfea9657a31@nixpkgs.nixlore.dev>
-In-Reply-To: <448883@nixpkgs.nixlore.dev>
-References: <448883@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] go_1_25: 1.25.0 -> 1.25.1
+Date: Sun, 05 Oct 2025 15:21:28 +0000
+Message-ID: <448882.patch.e44e4f18b2dd@nixpkgs.nixlore.dev>
+In-Reply-To: <448882@nixpkgs.nixlore.dev>
+References: <448882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448883/commits/1cfea9657a3101a8ee7e794e268b3c52d11c1020
-X-GitHub-Login: schra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448882/commits/e44e4f18b2dd2c27c6c7f23b11c786d0800666c5
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you clicked on "Connect manually" in the menu, nothing will happen
-and in the console you see
-
-```
-  File "/nix/store/764ilfz0lhln19gx470fas661l9g7324-warpinator-1.8.10/libexec/warpinator/warpinator.py", line 839, in manual_connect
-    self.connect_dialog = ManualConnectDialog(self)
-                          ~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/nix/store/764ilfz0lhln19gx470fas661l9g7324-warpinator-1.8.10/libexec/warpinator/warpinator.py", line 1215, in __init__
-    img = qr.make_image()
-  File "/nix/store/8akrxjps12p9jgj3j26dd0av7iz04q3h-python3-3.13.7-env/lib/python3.13/site-packages/qrcode/main.py", line 364, in make_image
-    from qrcode.image.pil import Image, PilImage
-  File "/nix/store/8akrxjps12p9jgj3j26dd0av7iz04q3h-python3-3.13.7-env/lib/python3.13/site-packages/qrcode/image/pil.py", line 2, in <module>
-    from PIL import Image, ImageDraw
-ModuleNotFoundError: No module named 'PIL'
-
-```
+(cherry picked from commit f68798a02e30b181515eceef1dc867fad7a12ced)
 ---
- pkgs/by-name/wa/warpinator/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/go/1.25.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
-index 61e5c92ac7fa..effc1b047dde 100644
---- a/pkgs/by-name/wa/warpinator/package.nix
-+++ b/pkgs/by-name/wa/warpinator/package.nix
-@@ -19,7 +19,9 @@
- 
- let
-   pythonEnv = python3.withPackages (
--    pp: with pp; [
-+    pp:
-+    with pp;
-+    [
-       grpcio-tools
-       protobuf
-       pygobject3
-@@ -35,6 +37,7 @@ let
-       ifaddr
-       qrcode
-     ]
-+    ++ qrcode.optional-dependencies.pil
-   );
+diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
+index 6519a922bc6c..62c724f61f6d 100644
+--- a/pkgs/development/compilers/go/1.25.nix
++++ b/pkgs/development/compilers/go/1.25.nix
+@@ -28,11 +28,11 @@ let
  in
- stdenv.mkDerivation rec {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.25.0";
++  version = "1.25.1";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-S9AekSlyB7+kUOpA1NWpOxtTGl5DhHOyoG4Y4HciciU=";
++    hash = "sha256-0BDBCc7pTYDv5oHqtGvepJGskGv0ZYPDLp8NuwvRpZQ=";
+   };
+ 
+   strictDeps = true;
