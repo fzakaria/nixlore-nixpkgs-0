@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 4.5.2-unstable-2025-07-03 -> 4.6.0
-Date: Sun, 05 Oct 2025 20:51:10 +0000
-Message-ID: <448796.c3369321314@nixpkgs.nixlore.dev>
-In-Reply-To: <448796@nixpkgs.nixlore.dev>
-References: <448796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyocr: disable cuneiform support, cuneiform: fix CMake 4 build and soft-deprecate
+Date: Sun, 05 Oct 2025 20:51:23 +0000
+Message-ID: <448868.rc2404662545@nixpkgs.nixlore.dev>
+In-Reply-To: <448868.rc2404650014@nixpkgs.nixlore.dev>
+References: <448868@nixpkgs.nixlore.dev> <448868.rc2404650014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448796#issuecomment-3369321314
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448868#discussion_r2404662545
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I'm working on the x86_64-darwin failure.
+> diff --git a/pkgs/by-name/cu/cuneiform/package.nix b/pkgs/by-name/cu/cuneiform/package.nix
+> @@ -7,6 +7,7 @@
+>    testers,
+>  }:
+>  
+> +# Deprecated: unmaintained, no consumers in nixpkgs as of 2025-10-05, and doesn't compile with gcc 15.
+>  stdenv.mkDerivation (finalAttrs: {
+
+I understand, thank you
