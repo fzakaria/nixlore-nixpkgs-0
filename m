@@ -1,15 +1,15 @@
-From: "AndreiRegiani" <AndreiRegiani@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keet: 2.4.1 -> 2.5.2
-Date: Sun, 05 Oct 2025 03:49:42 +0000
-Message-ID: <447337.c3368723260@nixpkgs.nixlore.dev>
-In-Reply-To: <447337@nixpkgs.nixlore.dev>
-References: <447337@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vscode-extensions.ndonfris.fish-lsp_0.1.14_?= =?utf-8?q?=E2=86=92_0.1.15?=
+Date: Sun, 05 Oct 2025 10:09:01 +0000
+Message-ID: <447131.closed.1759658941@nixpkgs.nixlore.dev>
+In-Reply-To: <447131@nixpkgs.nixlore.dev>
+References: <447131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447337#issuecomment-3368723260
-X-GitHub-Login: AndreiRegiani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447131
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ready to merge
+Closed.
