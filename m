@@ -1,12 +1,12 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
-Date: Sun, 05 Oct 2025 21:21:39 +0000
-Message-ID: <448839.rc2404673293@nixpkgs.nixlore.dev>
-In-Reply-To: <448839.patch.948a89c96bdf@nixpkgs.nixlore.dev>
-References: <448839@nixpkgs.nixlore.dev> <448839.patch.948a89c96bdf@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 21:24:03 +0000
+Message-ID: <448839.rc2404674288@nixpkgs.nixlore.dev>
+In-Reply-To: <448839.rc2404673293@nixpkgs.nixlore.dev>
+References: <448839@nixpkgs.nixlore.dev> <448839.rc2404673293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#discussion_r2404673293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#discussion_r2404674288
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  plist =
 
-based on `plist` i fail to think of `PropertyList`. There are too many thinks that could us the `p` as a shortname. can we rename this to `propertyList` instead?
+or maybe its just my lack of knowledge... https://github.com/NixOS/nixpkgs/blob/5175ca40f3d5dfc972f8bbb16ec2a7f0195c3374/lib/generators.nix#L627
