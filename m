@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.traittypes: 0.2.1-unstable-2020-07-17 -> 0.2.1
-Date: Sun, 05 Oct 2025 20:34:07 +0000
-Message-ID: <448717.closed.1759696447@nixpkgs.nixlore.dev>
-In-Reply-To: <448717@nixpkgs.nixlore.dev>
-References: <448717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 3.4.0-unstable-2025-09-24 -> 3.4.0-unstable-2025-09-29
+Date: Sun, 05 Oct 2025 20:34:55 +0000
+Message-ID: <448869.c3369311474@nixpkgs.nixlore.dev>
+In-Reply-To: <448869@nixpkgs.nixlore.dev>
+References: <448869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448717
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448869#issuecomment-3369311474
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
