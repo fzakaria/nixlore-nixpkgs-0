@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasttext: fix build with cmake 4
-Date: Sun, 05 Oct 2025 13:37:26 +0000
-Message-ID: <448808.reopened.1759671446@nixpkgs.nixlore.dev>
-In-Reply-To: <448808@nixpkgs.nixlore.dev>
-References: <448808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cvelib: 1.7.1 -> 1.8.0
+Date: Sun, 05 Oct 2025 13:37:28 +0000
+Message-ID: <448809.c3369064383@nixpkgs.nixlore.dev>
+In-Reply-To: <448809@nixpkgs.nixlore.dev>
+References: <448809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448808
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448809#issuecomment-3369064383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448809`
+Commit: `f300319a389893390b845da1266b70dab36c0297`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cve (python313Packages.cvelib)
+- cve.dist (python313Packages.cvelib.dist)
+- python312Packages.cvelib
+- python312Packages.cvelib.dist
