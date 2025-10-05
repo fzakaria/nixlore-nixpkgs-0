@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruffle: drop openh264 override; add x11 argument; fix version
-Date: Sun, 05 Oct 2025 21:37:27 +0000
-Message-ID: <448931.c3369347839@nixpkgs.nixlore.dev>
-In-Reply-To: <448931@nixpkgs.nixlore.dev>
-References: <448931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clblast: fix build with CMake 4
+Date: Sun, 05 Oct 2025 21:38:04 +0000
+Message-ID: <448902.c3369348109@nixpkgs.nixlore.dev>
+In-Reply-To: <448902@nixpkgs.nixlore.dev>
+References: <448902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448931#issuecomment-3369347839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448902#issuecomment-3369348109
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448931`
-Commit: [`c9adfb28dcc2f12e8b76b9b3cd403405cc9b17a8`](https://github.com/NixOS/nixpkgs/commit/c9adfb28dcc2f12e8b76b9b3cd403405cc9b17a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9adfb28dcc2f12e8b76b9b3cd403405cc9b17a8..pull/448931/head))
-Merge: [`bff5a512e81f1ba6f1ab0635cda12f232ebd0dfd`](https://github.com/NixOS/nixpkgs/commit/bff5a512e81f1ba6f1ab0635cda12f232ebd0dfd)
+Command: `nixpkgs-review pr 448902`
+Commit: [`a1190a306959dc135cbb41119b65e5b8a57f3cc1`](https://github.com/NixOS/nixpkgs/commit/a1190a306959dc135cbb41119b65e5b8a57f3cc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1190a306959dc135cbb41119b65e5b8a57f3cc1..pull/448902/head))
+Merge: [`9dfcab14a66100fbe63719843073e07eebd0bbc4`](https://github.com/NixOS/nixpkgs/commit/9dfcab14a66100fbe63719843073e07eebd0bbc4)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18263922583
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18263926851
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- ruffle
+- ollama-rocm
+
+  :white_check_mark: 2 packages built:
+
+- clblast
+- koboldcpp
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- ruffle
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ruffle
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ruffle
+- clblast
+- koboldcpp
