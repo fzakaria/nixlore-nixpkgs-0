@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tpnote_1.25.12_=E2=86=92_1.25.13?=
-Date: Sat, 04 Oct 2025 14:46:44 +0000
-Message-ID: <427775.closed.1759589204@nixpkgs.nixlore.dev>
-In-Reply-To: <427775@nixpkgs.nixlore.dev>
-References: <427775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
+Date: Sun, 05 Oct 2025 05:50:02 +0000
+Message-ID: <428032.c3368775317@nixpkgs.nixlore.dev>
+In-Reply-To: <428032@nixpkgs.nixlore.dev>
+References: <428032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427775
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#issuecomment-3368775317
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2574
