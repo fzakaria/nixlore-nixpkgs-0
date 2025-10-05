@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tls-eio: 2.1.0 -> 2.1.2
+Subject: [PATCH 1/1] ocamlPackages.tls: 2.1.0 -> 2.1.2
 Date: Sun, 05 Oct 2025 17:36:23 +0000
-Message-ID: <448910.patch.912f697866f1@nixpkgs.nixlore.dev>
-In-Reply-To: <448910@nixpkgs.nixlore.dev>
-References: <448910@nixpkgs.nixlore.dev>
+Message-ID: <448911.patch.b40d30c85090@nixpkgs.nixlore.dev>
+In-Reply-To: <448911@nixpkgs.nixlore.dev>
+References: <448911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448910/commits/912f697866f18ad39d882f24941ccb42adac3548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448911/commits/b40d30c85090c0eac149f8adfea319b464b2e518
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
