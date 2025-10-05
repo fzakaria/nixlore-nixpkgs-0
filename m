@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-protocols: 0-unstable-2025-09-17 -> 0-unstable-2025-09-26
-Date: Sun, 05 Oct 2025 13:46:54 +0000
-Message-ID: <448854.patch.dc7cba244467@nixpkgs.nixlore.dev>
-In-Reply-To: <448854@nixpkgs.nixlore.dev>
-References: <448854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davmail: use default (not old) zulu and jdk
+Date: Sun, 05 Oct 2025 13:47:28 +0000
+Message-ID: <448755.c3369070804@nixpkgs.nixlore.dev>
+In-Reply-To: <448755@nixpkgs.nixlore.dev>
+References: <448755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448854/commits/dc7cba2444674198cd413578706150947c95b672
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448755#issuecomment-3369070804
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-protocols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-protocols/package.nix b/pkgs/by-name/co/cosmic-protocols/package.nix
-index 0cb9221a598b..44fc0a3fad81 100644
---- a/pkgs/by-name/co/cosmic-protocols/package.nix
-+++ b/pkgs/by-name/co/cosmic-protocols/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "cosmic-protocols";
--  version = "0-unstable-2025-09-17";
-+  version = "0-unstable-2025-09-26";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-protocols";
--    rev = "af1997b1827ad64aab46fa31c0b77fb20d7a537a";
--    hash = "sha256-gIfCk8FqZo1iFwTTtcLqnX14Jg3k6UXIBkpKsom43EU=";
-+    rev = "d0e95be25e423cfe523b11111a3666ed7aaf0dc4";
-+    hash = "sha256-KvXQJ/EIRyrlmi80WKl2T9Bn+j7GCfQlcjgcEVUxPkc=";
-   };
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448755`
+Commit: [`4ab512bafb69d3fd024d627a96c4a535dbe76a21`](https://github.com/NixOS/nixpkgs/commit/4ab512bafb69d3fd024d627a96c4a535dbe76a21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ab512bafb69d3fd024d627a96c4a535dbe76a21..pull/448755/head))
+Merge: [`73fce0c2d0e0a600e0143eba49663ab902016100`](https://github.com/NixOS/nixpkgs/commit/73fce0c2d0e0a600e0143eba49663ab902016100)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259150824
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- davmail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- davmail
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- davmail
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- davmail
