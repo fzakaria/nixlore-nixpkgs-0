@@ -1,27 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: init at 2.2.1, python3Packages.wgpu-py: 0.23.0 -> 0.25.0
-Date: Sun, 05 Oct 2025 14:41:18 +0000
-Message-ID: <448620.rc2404516135@nixpkgs.nixlore.dev>
-In-Reply-To: <448620.rc2404297956@nixpkgs.nixlore.dev>
-References: <448620@nixpkgs.nixlore.dev> <448620.rc2404297956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycoolmasternet-async: 0.2.3 -> 0.2.4
+Date: Sun, 05 Oct 2025 14:42:06 +0000
+Message-ID: <448833.merged.1759675326@nixpkgs.nixlore.dev>
+In-Reply-To: <448833@nixpkgs.nixlore.dev>
+References: <448833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448620#discussion_r2404516135
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448833
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    (wgpu-py.overrideAttrs { doInstallCheck = false; })
-> +  ];
-> +
-> +  # flaky timing and / or interrupt based tests
-> +  disabledTests = [ "test_offscreen_event_loop" ];
-> +  disabledTestPaths = [ "tests/test_loop.py" ];
-> +
-> +  pythonImportsCheck = [ "rendercanvas" ];
-
-o.o that's what I get for not initting new packages for a long time
+Merged into master as dd4607db63455a2797bff9a72df7ced129fd3e08.
