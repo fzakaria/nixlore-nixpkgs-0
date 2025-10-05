@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtdeclarative: Make "RegisterID" patch unconditional
-Date: Sun, 05 Oct 2025 17:01:56 +0000
-Message-ID: <448904.merged.1759683716@nixpkgs.nixlore.dev>
-In-Reply-To: <448904@nixpkgs.nixlore.dev>
-References: <448904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twscrape: fix build
+Date: Sun, 05 Oct 2025 17:05:09 +0000
+Message-ID: <448895.merged.1759683909@nixpkgs.nixlore.dev>
+In-Reply-To: <448895@nixpkgs.nixlore.dev>
+References: <448895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448904
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448895
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7c839d13cdfec3f8e6729715a43fc89c21a55842.
+Merged into master as 2e75bc87353a1a6b4ea9ecbf9fc85288346f16f7.
