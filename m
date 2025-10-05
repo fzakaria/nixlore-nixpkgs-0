@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquibase: 4.33.0 -> 5.0.1
-Date: Sun, 05 Oct 2025 16:26:40 +0000
-Message-ID: <448899.patch.721e2ad38967@nixpkgs.nixlore.dev>
-In-Reply-To: <448899@nixpkgs.nixlore.dev>
-References: <448899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgui-file-dialog: init at 0.6.8
+Date: Sun, 05 Oct 2025 16:28:07 +0000
+Message-ID: <448722.c3369166387@nixpkgs.nixlore.dev>
+In-Reply-To: <448722@nixpkgs.nixlore.dev>
+References: <448722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448899/commits/721e2ad389677632de003d2a1fd24cbb3e86b31b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448722#issuecomment-3369166387
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liquibase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liquibase/package.nix b/pkgs/by-name/li/liquibase/package.nix
-index aa01bb695842..b78ae4d23e72 100644
---- a/pkgs/by-name/li/liquibase/package.nix
-+++ b/pkgs/by-name/li/liquibase/package.nix
-@@ -26,11 +26,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liquibase";
--  version = "4.33.0";
-+  version = "5.0.1";
- 
-   src = fetchurl {
-     url = "https://github.com/liquibase/liquibase/releases/download/v${finalAttrs.version}/liquibase-${finalAttrs.version}.tar.gz";
--    hash = "sha256-aJrPzcl7rQ1MFQ0e+rnIUeJRs5jLPWMm916Kr+QO1Xg=";
-+    hash = "sha256-OuEczc1MCA5CHl/QQ729Yk1W/PybKU1dnYmMuLB05Ek=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448722`
+Commit: [`5488d98284db5200b6413f0534b0fd4d3dc50265`](https://github.com/NixOS/nixpkgs/commit/5488d98284db5200b6413f0534b0fd4d3dc50265) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5488d98284db5200b6413f0534b0fd4d3dc50265..pull/448722/head))
+Merge: [`9b5e100b487975418de51307226bb96ac065aba4`](https://github.com/NixOS/nixpkgs/commit/9b5e100b487975418de51307226bb96ac065aba4)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18261199727
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imgui-file-dialog
+- imgui-file-dialog.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imgui-file-dialog
+- imgui-file-dialog.dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- imgui-file-dialog
+- imgui-file-dialog.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- imgui-file-dialog
+- imgui-file-dialog.dev
