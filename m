@@ -1,15 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] zabbix70: 7.0.16 -> 7.0.19
-Date: Sun, 05 Oct 2025 01:20:29 +0000
-Message-ID: <448691.c3368654180@nixpkgs.nixlore.dev>
-In-Reply-To: <448691@nixpkgs.nixlore.dev>
-References: <448691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update jocalsend to latest version, 1.618033988.
+Date: Sun, 05 Oct 2025 01:20:48 +0000
+Message-ID: <448685.c3368654315@nixpkgs.nixlore.dev>
+In-Reply-To: <448685@nixpkgs.nixlore.dev>
+References: <448685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448691#issuecomment-3368654180
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448685#issuecomment-3368654315
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin agent2 support breaking seems to be a regression, and [seems to not be](https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18251654633/job/51966973513#step:7:1640) a sandboxing issue...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448685`
+Commit: [`dee568218e4f196661ab32fa5735ac8383a59928`](https://github.com/NixOS/nixpkgs/commit/dee568218e4f196661ab32fa5735ac8383a59928) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dee568218e4f196661ab32fa5735ac8383a59928..pull/448685/head))
+Merge: [`358cafb4930f0856a4d139b8f4ddb7ecd86627d7`](https://github.com/NixOS/nixpkgs/commit/358cafb4930f0856a4d139b8f4ddb7ecd86627d7)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251806254
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jocalsend
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jocalsend
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jocalsend
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jocalsend
