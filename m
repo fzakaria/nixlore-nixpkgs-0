@@ -1,35 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jicofo: 1.0-1153 -> 1.0-1189
-Date: Sun, 05 Oct 2025 09:00:47 +0000
-Message-ID: <448775.patch.e851cacee7e4@nixpkgs.nixlore.dev>
-In-Reply-To: <448775@nixpkgs.nixlore.dev>
-References: <448775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .git-blame-ignore-revs: add nixf-diagnose commits
+Date: Sun, 05 Oct 2025 09:04:31 +0000
+Message-ID: <448776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448775/commits/e851cacee7e4aff0adcddf51a47bcb63cd7bbb51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448776
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jicofo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Commits from #438559.
 
-diff --git a/pkgs/by-name/ji/jicofo/package.nix b/pkgs/by-name/ji/jicofo/package.nix
-index 5ccd3a39cf34..696e3cd023c4 100644
---- a/pkgs/by-name/ji/jicofo/package.nix
-+++ b/pkgs/by-name/ji/jicofo/package.nix
-@@ -9,10 +9,10 @@
- 
- let
-   pname = "jicofo";
--  version = "1.0-1153";
-+  version = "1.0-1189";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/jicofo_${version}-1_all.deb";
--    sha256 = "tBvaXyRqNg8VeIy3aI1HbrZNlelsYowLOVlsXyap+gA=";
-+    sha256 = "c6YQT/okrB/PZmD7jHPte+qWpevfKqnXm4oAtTVjm7s=";
-   };
- in
- stdenv.mkDerivation {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448776
+base-commit: 84ce193ebcd626d5adf27b35034db7679b0f65f9
