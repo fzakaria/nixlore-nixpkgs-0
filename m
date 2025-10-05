@@ -1,39 +1,66 @@
-From: "Aras14HD" <aras14k5@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] musescore: 4.5.2-unstable-2025-07-03 -> 4.6.0
-Date: Sun, 05 Oct 2025 09:53:55 +0000
-Message-ID: <448796.patch.6e30a256ae3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.musescore: adapt test to 4.6.0 and beyond
+Date: Sun, 05 Oct 2025 09:53:56 +0000
+Message-ID: <448796.patch.21008a6b5270@nixpkgs.nixlore.dev>
 In-Reply-To: <448796@nixpkgs.nixlore.dev>
 References: <448796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448796/commits/6e30a256ae3cff44b49e9982a7a584c6d32c83bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448796/commits/21008a6b5270ae4142741e9c0908a7596df67902
 X-GitHub-Login: Aras14HD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/musescore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/musescore.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index d0dc6f529558..ad4de2c9c7d3 100644
---- a/pkgs/applications/audio/musescore/default.nix
-+++ b/pkgs/applications/audio/musescore/default.nix
-@@ -36,13 +36,13 @@
+diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
+index 832fac93e7cb..a0497bd81f5d 100644
+--- a/nixos/tests/musescore.nix
++++ b/nixos/tests/musescore.nix
+@@ -5,9 +5,15 @@ let
+   customMuseScoreConfig = hostPkgs.writeText "MuseScore4.ini" ''
+     [application]
+     hasCompletedFirstLaunchSetup=true
++    welcomeDialogLastShownIndex=0
++    welcomeDialogLastShownVersion=${hostPkgs.musescore.version}
++    welcomeDialogShowOnStartup=false
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "musescore";
--  version = "4.5.2-unstable-2025-07-03";
-+  version = "4.6.0";
+     [project]
+     preferredScoreCreationMode=1
++
++    [tours]
++    lastShownTours=",project_opened/input-by-duration"
+   '';
+ in
+ {
+@@ -66,7 +72,7 @@ in
  
-   src = fetchFromGitHub {
-     owner = "musescore";
-     repo = "MuseScore";
--    rev = "0ff2476af4e16286ee9f7cf2322715273a0117e0";
--    sha256 = "sha256-0ixQfAyAyRmuIrlPosCV/VucKJYYvxjL2o4pkVb5Sd8=";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-+Kmx+jMbBaIzXdulj5tsusF0x9b6tZ6jOTjI+sLP1jU=";
-   };
+       machine.sleep(2)
  
-   cmakeFlags = [
+-      machine.send_key("tab")
++      machine.send_key("right")
+       # Type the beginning of https://de.wikipedia.org/wiki/Alle_meine_Entchen
+       machine.send_chars("cdef6gg5aaaa7g")
+       machine.sleep(1)
+@@ -79,15 +85,14 @@ in
+       # Wait until the Print dialogue appears.
+       machine.wait_for_window("Print")
+ 
+-      machine.screenshot("MuseScore4")
++      machine.screenshot("MuseScore3")
+       machine.send_key("alt-p")
+-      machine.sleep(1)
+-
+-      machine.screenshot("MuseScore5")
+ 
+       # Wait until PDF is exported
+       machine.wait_for_file('"/root/Untitled score.pdf"')
+ 
++      machine.screenshot("MuseScore4")
++
+       ## Check that it contains the title of the score
+       machine.succeed('pdfgrep "Untitled score" "/root/Untitled score.pdf"')
+       machine.copy_from_vm("/root/Untitled score.pdf")
