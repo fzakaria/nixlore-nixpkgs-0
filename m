@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.robotsuite: 2.3.2 -> 3.0.1
-Date: Sun, 05 Oct 2025 04:16:52 +0000
-Message-ID: <448730.patch.35cdbaf5ecec@nixpkgs.nixlore.dev>
-In-Reply-To: <448730@nixpkgs.nixlore.dev>
-References: <448730@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic-greeter: Flashing underscore, fails to load login screen after recent update
+Date: Sun, 05 Oct 2025 04:22:59 +0000
+Message-ID: <448617.c3368737123@nixpkgs.nixlore.dev>
+In-Reply-To: <448617@nixpkgs.nixlore.dev>
+References: <448617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448730/commits/35cdbaf5ececf7df86c0ddc864b999c5d9b9d18e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448617#issuecomment-3368737123
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/robotsuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No worries. 
 
-diff --git a/pkgs/development/python-modules/robotsuite/default.nix b/pkgs/development/python-modules/robotsuite/default.nix
-index dc19ae15154e..60990db88e55 100644
---- a/pkgs/development/python-modules/robotsuite/default.nix
-+++ b/pkgs/development/python-modules/robotsuite/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "robotsuite";
--  version = "2.3.2";
-+  version = "3.0.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sPmOoR5K+gMfyPk2QMbiDNmWPRcqKrsz6ZPBAKR/3XY=";
-+    hash = "sha256-3lKSPeZdq1z9umtiEAEQO7jVL6zRS/rCt76ildDe90U=";
-   };
- 
-   propagatedBuildInputs = [
+To revert a commit on Nixpkgs, I usually do this (you need to be using flakes for this).
+
+1. Fork Nixpkgs if you haven't already
+2. You can just checkout Nixpkgs `nixos-unstable` into a new branch
+3. Revert that commit using git revert 5dca5c28b4cd6ad678b4ed7f81a69d9011393e1a
+4. Push the commit to your Nixpkgs fork 
+5. Point Nixpkgs input of your configuration flake to your modified Nixpkgs branch.
