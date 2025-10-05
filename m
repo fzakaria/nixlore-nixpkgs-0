@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] matrix-continuwuity: 0.5.0-rc.6 -> 0.5.0-rc.8
-Date: Sun, 05 Oct 2025 06:39:09 +0000
-Message-ID: <448579.c3368797107@nixpkgs.nixlore.dev>
-In-Reply-To: <448579@nixpkgs.nixlore.dev>
-References: <448579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.50.12 -> 0.50.13
+Date: Sun, 05 Oct 2025 08:44:49 +0000
+Message-ID: <448568.c3368869509@nixpkgs.nixlore.dev>
+In-Reply-To: <448568@nixpkgs.nixlore.dev>
+References: <448568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448579#issuecomment-3368797107
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448568#issuecomment-3368869509
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my other PR, other people preferred if the commits weren’t squashed and actually cherry-picked from `master`, see https://github.com/NixOS/nixpkgs/pull/448558#issuecomment-3368386401
+@NixOS/nixpkgs-merge-bot merge
