@@ -1,17 +1,15 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] typora: 1.10.8 -> 1.11.5
-Date: Sun, 05 Oct 2025 06:49:10 +0000
-Message-ID: <448649.r3302231152@nixpkgs.nixlore.dev>
-In-Reply-To: <448649@nixpkgs.nixlore.dev>
-References: <448649@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic-greeter: Flashing underscore, fails to load login screen after recent update
+Date: Sun, 05 Oct 2025 06:50:49 +0000
+Message-ID: <448617.c3368802374@nixpkgs.nixlore.dev>
+In-Reply-To: <448617@nixpkgs.nixlore.dev>
+References: <448617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448649#pullrequestreview-3302231152
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448617#issuecomment-3368802374
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: npulidomateo <npulidomateo@users.noreply.github.com>
+The weird thing is this isn't fully reproducible even _with_ flakes; it's literally the same hardware (minus the drive) and basically the same config (minus the fstab changes), and one works, one doesn't. I'll maybe see if I can find some old piece of ewaste I can use to boot and further test the old drive. Maybe it _was_ actually a drive failure all along and I'm overreacting; certainly it remains a possibility. But SMART data from a couple months prior to the 'failure' showed it at over 98% writes remaining.
