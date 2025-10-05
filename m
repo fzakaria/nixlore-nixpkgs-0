@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.21.1 -> 1.21.2
-Date: Sun, 05 Oct 2025 09:41:40 +0000
-Message-ID: <448772.r3302307144@nixpkgs.nixlore.dev>
-In-Reply-To: <448772@nixpkgs.nixlore.dev>
-References: <448772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.5 -> 2.0.8
+Date: Sun, 05 Oct 2025 09:43:44 +0000
+Message-ID: <448778.merged.1759657424@nixpkgs.nixlore.dev>
+In-Reply-To: <448778@nixpkgs.nixlore.dev>
+References: <448778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448772#pullrequestreview-3302307144
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448778
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into master as 13c40bda0c18244e6a151e92a4e959b8fa9e8419.
