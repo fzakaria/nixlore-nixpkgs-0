@@ -1,34 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/68] nixos/xray: replace systemd `script` with `ExecStart`
-Date: Sun, 05 Oct 2025 08:02:35 +0000
-Message-ID: <448763.patch.2a7a145b9627@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/68] nixos/jboss: replace systemd `script` with `ExecStart`
+Date: Sun, 05 Oct 2025 08:02:36 +0000
+Message-ID: <448763.patch.3827112a1589@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/2a7a145b9627a6e00272a759a1fcf83758982507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/3827112a15891d70406e4c697c50f3d3dbe694e4
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xray.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/modules/services/web-servers/jboss/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-index 1d0d514d2e48..fc638f7ce766 100644
---- a/nixos/modules/services/networking/xray.nix
-+++ b/nixos/modules/services/networking/xray.nix
-@@ -93,10 +93,8 @@ with lib;
-         description = "xray Daemon";
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
--        script = ''
--          exec "${cfg.package}/bin/xray" -config "$CREDENTIALS_DIRECTORY/config.json"
--        '';
-         serviceConfig = {
-+          ExecStart = "${cfg.package}/bin/xray -config %d/config.json";
-           DynamicUser = true;
-           LoadCredential = "config.json:${settingsFile}";
-           CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
+diff --git a/nixos/modules/services/web-servers/jboss/default.nix b/nixos/modules/services/web-servers/jboss/default.nix
+index 88bd1071b35b..516f887022b8 100644
+--- a/nixos/modules/services/web-servers/jboss/default.nix
++++ b/nixos/modules/services/web-servers/jboss/default.nix
+@@ -93,7 +93,7 @@ in
+   config = mkIf config.services.jboss.enable {
+     systemd.services.jboss = {
+       description = "JBoss server";
+-      script = "${jbossService}/bin/control start";
++      serviceConfig.ExecStart = "${jbossService}/bin/control start";
+       wantedBy = [ "multi-user.target" ];
+     };
+   };
