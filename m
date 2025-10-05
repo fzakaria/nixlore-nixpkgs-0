@@ -1,30 +1,30 @@
 From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zigfetch: init at 0.23.0
-Date: Sun, 05 Oct 2025 20:08:18 +0000
-Message-ID: <448939.c3369294856@nixpkgs.nixlore.dev>
-In-Reply-To: <448939@nixpkgs.nixlore.dev>
-References: <448939@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 20:10:25 +0000
+Message-ID: <448939.rc2404646217@nixpkgs.nixlore.dev>
+In-Reply-To: <448939.patch.2dc3a4251e30@nixpkgs.nixlore.dev>
+References: <448939@nixpkgs.nixlore.dev> <448939.patch.2dc3a4251e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448939#issuecomment-3369294856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448939#discussion_r2404646217
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/zi/zigfetch/package.nix b/pkgs/by-name/zi/zigfetch/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    pciutils
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +
+> +  meta = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448939`
-Commit: `b715b9b81f31f78f4085aec11a08d6652d19fb95`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zigfetch
-
----
-All seems well. Works as expected.
+Suggestion (non-blocking): You could add `changelog` field:
+```nix
+    changelog = "https://github.com/utox39/zigfetch/releases/tag/v${finalAttrs.version}";
+```
