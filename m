@@ -1,40 +1,29 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] soapyuhd: fix cmake 4 compatibility
-Date: Sun, 05 Oct 2025 21:47:30 +0000
-Message-ID: <448959.patch.b2eeb6bab796@nixpkgs.nixlore.dev>
-In-Reply-To: <448959@nixpkgs.nixlore.dev>
-References: <448959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clblast: fix build with CMake 4
+Date: Sun, 05 Oct 2025 21:50:09 +0000
+Message-ID: <448902.c3369354170@nixpkgs.nixlore.dev>
+In-Reply-To: <448902@nixpkgs.nixlore.dev>
+References: <448902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448959/commits/b2eeb6bab79606982d641c1f0375b5a7fc87186c
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448902#issuecomment-3369354170
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soapyuhd/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/soapyuhd/package.nix b/pkgs/by-name/so/soapyuhd/package.nix
-index fba5ed77970d..444707bf320a 100644
---- a/pkgs/by-name/so/soapyuhd/package.nix
-+++ b/pkgs/by-name/so/soapyuhd/package.nix
-@@ -11,13 +11,14 @@
- 
- stdenv.mkDerivation {
-   pname = "soapyuhd";
--  version = "0.4.1-unstable-2025-02-13";
-+  version = "0.4.1-unstable-2025-10-05";
- 
-   src = fetchFromGitHub {
-     owner = "pothosware";
-     repo = "SoapyUHD";
--    rev = "6b521393cc45c66770f3d4bc69eac7dda982174c";
--    sha256 = "qg0mbw3S973cnok6tVx7Y38ijOQcJdHtPLi889uo7tI=";
-+    # version that supports cmake 4
-+    rev = "cf78b9ca3bddfc9263d2acb7e8afcb0036938163";
-+    hash = "sha256-/hJ78dUL477gX3c2kV8kUknIk01PUf+ie1Gl7Ujq1Ac=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448902`
+Commit: `a1190a306959dc135cbb41119b65e5b8a57f3cc1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- clblast
+- koboldcpp
+- ollama-rocm
