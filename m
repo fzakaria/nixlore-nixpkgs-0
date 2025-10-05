@@ -1,52 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxflow: fix build with CMake 4
-Date: Sun, 05 Oct 2025 13:18:46 +0000
-Message-ID: <448665.c3369053745@nixpkgs.nixlore.dev>
-In-Reply-To: <448665@nixpkgs.nixlore.dev>
-References: <448665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic-greeter: add cosmic-randr to PATH; nixos/cosmic-greeter: install cosmic-comp by default
+Date: Sun, 05 Oct 2025 13:20:05 +0000
+Message-ID: <448844.r3302393796@nixpkgs.nixlore.dev>
+In-Reply-To: <448844@nixpkgs.nixlore.dev>
+References: <448844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448665#issuecomment-3369053745
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448844#pullrequestreview-3302393796
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448665`
-Commit: `0ab968860f88e347186a4dea489a50c3d356a44c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimp3 (gimp3Plugins.gimp)
-- gimp3-with-plugins
-- gimp3.dev (gimp3Plugins.gimp.dev)
-- gimp3.devdoc (gimp3Plugins.gimp.devdoc)
-- gimp3Plugins.gmic
-- gimp3Plugins.lightning
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.resynthesizer
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gnome-photos
-- gnome-photos.installedTests
-- maxflow
-- toppler
+Reviewed-by: drakon64 <drakon64@users.noreply.github.com>
