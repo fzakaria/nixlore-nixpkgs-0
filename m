@@ -1,37 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scanservjs: 2.27.1 -> 3.0.4
-Date: Sun, 05 Oct 2025 01:07:43 +0000
-Message-ID: <448697.c3368648806@nixpkgs.nixlore.dev>
-In-Reply-To: <448697@nixpkgs.nixlore.dev>
-References: <448697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprspace: 0-unstable-2025-07-16 -> 0-unstable-2025-09-28
+Date: Sun, 05 Oct 2025 01:10:47 +0000
+Message-ID: <448705.c3368650144@nixpkgs.nixlore.dev>
+In-Reply-To: <448705@nixpkgs.nixlore.dev>
+References: <448705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448697#issuecomment-3368648806
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448705#issuecomment-3368650144
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 448697`
-Commit: [`7432e50d62f9cfa50e57b72becda220d378a98bd`](https://github.com/NixOS/nixpkgs/commit/7432e50d62f9cfa50e57b72becda220d378a98bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7432e50d62f9cfa50e57b72becda220d378a98bd..pull/448697/head))
-Merge: [`6005b5d1f645668cd4de0c1acf2ab7481ff5bab5`](https://github.com/NixOS/nixpkgs/commit/6005b5d1f645668cd4de0c1acf2ab7481ff5bab5)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251805582
+Command: `nixpkgs-review pr 448705`
+Commit: `64d275a5dc2a629a618d5301f2a2240fae269d08`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- scanservjs
+- hyprlandPlugins.hyprspace
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scanservjs
+**Summary**: ✅ Package builds successfully! The update resolves the hyprutils 0.10.0 compatibility issue and hyprspace now builds without errors.
