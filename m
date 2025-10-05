@@ -1,43 +1,31 @@
-From: "iamanaws" <78835633+Iamanaws@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-atlas-cli: 1.46.2 -> 1.48.0
-Date: Sun, 05 Oct 2025 06:06:49 +0000
-Message-ID: <448745.patch.09d00053f76b@nixpkgs.nixlore.dev>
-In-Reply-To: <448745@nixpkgs.nixlore.dev>
-References: <448745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgui-file-dialog: init at 0.6.8
+Date: Sun, 05 Oct 2025 06:07:01 +0000
+Message-ID: <448722.rc2404302877@nixpkgs.nixlore.dev>
+In-Reply-To: <448722.patch.19df1d9e7756@nixpkgs.nixlore.dev>
+References: <448722@nixpkgs.nixlore.dev> <448722.patch.19df1d9e7756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448745/commits/09d00053f76b60dfed3b41932e63597d1eb5fa64
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448722#discussion_r2404302877
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/im/imgui-file-dialog/package.nix b/pkgs/by-name/im/imgui-file-dialog/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    "dev"
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Full featured file dialog for Dear ImGui";
+> +    homepage = "https://github.com/aiekick/ImGuiFileDialog";
 
-diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-index faf0045737d3..d6edc7b1fada 100644
---- a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-+++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "mongodb-atlas-cli";
--  version = "1.46.2";
-+  version = "1.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongodb-atlas-cli";
--    tag = "refs/tags/atlascli/v${version}";
--    hash = "sha256-yg6GSG4TXPj4n8s4TK/i7NveJXMAQczONSrLn39PKVI=";
-+    tag = "atlascli/v${version}";
-+    hash = "sha256-xdsW1REvd6yIsFO9j4t7Ydb9eVt1a3I3TMBYw5eeYXI=";
-   };
- 
--  vendorHash = "sha256-z42tJJD/iK9GDnYxdeMYogaMviGABizxX9fdWL8vVik=";
-+  vendorHash = "sha256-Qwk4iVFvNGyam3QNJSuwCHD0BiqPIGV7qj3HfUzJNsQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+`meta.changelog` is useful, cuz the update bot includes it in its PR message
+```suggestion
+    homepage = "https://github.com/aiekick/ImGuiFileDialog";
+    changelog = "https://github.com/aiekick/ImGuiFileDialog/releases/tag/v${version}";
+```
