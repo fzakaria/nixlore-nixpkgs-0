@@ -1,15 +1,27 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docutils: fix source not fetchable from the UK
-Date: Sun, 05 Oct 2025 17:15:19 +0000
-Message-ID: <448906.closed.1759684519@nixpkgs.nixlore.dev>
-In-Reply-To: <448906@nixpkgs.nixlore.dev>
-References: <448906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2-nightly-2025-09-24 -> 0.2-nightly-2025-10-05
+Date: Sun, 05 Oct 2025 17:20:00 +0000
+Message-ID: <448886.c3369197665@nixpkgs.nixlore.dev>
+In-Reply-To: <448886@nixpkgs.nixlore.dev>
+References: <448886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448906
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448886#issuecomment-3369197665
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448886`
+Commit: `440580bcb0b7c770954a454cc6f36ddc898499b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ruffle
