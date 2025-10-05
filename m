@@ -1,18 +1,20 @@
 From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wordpress: 6.8.2 -> 6.8.3
-Date: Sun, 05 Oct 2025 22:49:14 +0000
-Message-ID: <448643.c3369395730@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 22:50:20 +0000
+Message-ID: <448643.r3302574750@nixpkgs.nixlore.dev>
 In-Reply-To: <448643@nixpkgs.nixlore.dev>
 References: <448643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448643#issuecomment-3369395730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448643#pullrequestreview-3302574750
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
+
+## `nixpkgs-review` result for [#448643](https://github.com/NixOS/nixpkgs/pull/448643)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
@@ -65,3 +67,5 @@ Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/182653033
   :white_check_mark: 1 package built:
 
 - wordpress
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
