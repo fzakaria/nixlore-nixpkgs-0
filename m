@@ -1,15 +1,15 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'staging' into gh-444342/docutils
-Date: Sun, 05 Oct 2025 16:57:52 +0000
-Message-ID: <448906.patch.0177fbb41ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <448906@nixpkgs.nixlore.dev>
-References: <448906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtdeclarative: Make "RegisterID" patch unconditional
+Date: Sun, 05 Oct 2025 17:01:56 +0000
+Message-ID: <448904.merged.1759683716@nixpkgs.nixlore.dev>
+In-Reply-To: <448904@nixpkgs.nixlore.dev>
+References: <448904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448906/commits/0177fbb41ef7aba03aba3911861b1bb47b9eed07
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448904
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0177fbb41ef7aba03aba3911861b1bb47b9eed07 is a merge and has no patch of its own.]
+Merged into staging as 7c839d13cdfec3f8e6729715a43fc89c21a55842.
