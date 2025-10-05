@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] source-meta-json-schema: 11.8.3 -> 11.9.0
-Date: Sun, 05 Oct 2025 05:29:25 +0000
-Message-ID: <448738.patch.9f214b778a59@nixpkgs.nixlore.dev>
-In-Reply-To: <448738@nixpkgs.nixlore.dev>
-References: <448738@nixpkgs.nixlore.dev>
+Subject: Update Request: uv 0.8.22 -> 0.8.23
+Date: Sun, 05 Oct 2025 05:30:26 +0000
+Message-ID: <448739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448738/commits/9f214b778a59e82c16c6314b603438932ce4d38d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448739
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/source-meta-json-schema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/so/source-meta-json-schema/package.nix b/pkgs/by-name/so/source-meta-json-schema/package.nix
-index 2cf05448288d..7c0f42fd610e 100644
---- a/pkgs/by-name/so/source-meta-json-schema/package.nix
-+++ b/pkgs/by-name/so/source-meta-json-schema/package.nix
-@@ -5,7 +5,7 @@
-   cmake,
- }:
- let
--  version = "11.8.3";
-+  version = "11.9.0";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "source-meta-json-schema";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "sourcemeta";
-     repo = "jsonschema";
-     rev = "v${version}";
--    hash = "sha256-eWMywuF3w0uEA1BpeOckjYLc6yvhbr3Mxb3L9HJJGAE=";
-+    hash = "sha256-POZRyex9eaa3F9ZlmIrVBDMBfvDM98drJdAvk2nkYSs=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Package name
+
+uv
+
+### Upstream version
+
+0.8.23
+
+### Nixpkgs version
+
+0.8.22 (on staging)
+
+### Changelog
+
+https://github.com/astral-sh/uv/releases/tag/0.8.23
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bengsparks @GaetanLepage @Prince213
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/448739
