@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaylink: 6.1.0 -> 6.2.0
-Date: Sun, 05 Oct 2025 17:50:48 +0000
-Message-ID: <447963.merged.1759686648@nixpkgs.nixlore.dev>
-In-Reply-To: <447963@nixpkgs.nixlore.dev>
-References: <447963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add an Agda team
+Date: Sun, 05 Oct 2025 19:46:41 +0000
+Message-ID: <447957.merged.1759693601@nixpkgs.nixlore.dev>
+In-Reply-To: <447957@nixpkgs.nixlore.dev>
+References: <447957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447963
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447957
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b837fa81a2be3f89f97a5a90975cbd2191af803.
+Merged into master as a871af02f1b36d22fadbc8ea5ad5f7fb22cc68e7.
