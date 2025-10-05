@@ -1,29 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ghidra-server: init
-Date: Sun, 05 Oct 2025 05:56:55 +0000
-Message-ID: <438984.rc2404300688@nixpkgs.nixlore.dev>
-In-Reply-To: <438984.patch.af252305760a@nixpkgs.nixlore.dev>
-References: <438984@nixpkgs.nixlore.dev> <438984.patch.af252305760a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/treefmt: add nixf-diagnose
+Date: Sun, 05 Oct 2025 08:59:46 +0000
+Message-ID: <438559.merged.1759654786@nixpkgs.nixlore.dev>
+In-Reply-To: <438559@nixpkgs.nixlore.dev>
+References: <438559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438984#discussion_r2404300688
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/ghidra-server.nix b/nixos/modules/services/databases/ghidra-server.nix
-> @@ -0,0 +1,264 @@
-> [...]
-> +in
-> +{
-> +  options.services.ghidra-server = {
-> +    enable = lib.mkEnableOption "Ghidra Server, a database server for its corresponding SRE suite";
-> +
-> +    package = lib.mkPackageOption pkgs "ghidra" { example = "ghidra-bin"; };
-> +
-> +    javaPackage = lib.mkPackageOption pkgs "jdk21" { example = "jdk21"; };
-
-```suggestion
-    javaPackage = lib.mkPackageOption pkgs "jdk21" { };
-```
+Merged into master as 84ce193ebcd626d5adf27b35034db7679b0f65f9.
