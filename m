@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: thunderbird-unwrapped
-Date: Sun, 05 Oct 2025 05:28:19 +0000
-Message-ID: <448498.c3368766563@nixpkgs.nixlore.dev>
-In-Reply-To: <448498@nixpkgs.nixlore.dev>
-References: <448498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glues: init at 0.8.1
+Date: Sun, 05 Oct 2025 05:48:05 +0000
+Message-ID: <448516.r3302218391@nixpkgs.nixlore.dev>
+In-Reply-To: <448516@nixpkgs.nixlore.dev>
+References: <448516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448498#issuecomment-3368766563
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448516#pullrequestreview-3302218391
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this and Hydra's log certainly looks like running out of RAM.  I'll retry the build on Hydra.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
