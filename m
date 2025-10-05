@@ -1,58 +1,60 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2025.8.4 -> 2025.9.3
-Date: Sun, 05 Oct 2025 00:17:32 +0000
-Message-ID: <448693.patch.7243aecfa2f4@nixpkgs.nixlore.dev>
-In-Reply-To: <448693@nixpkgs.nixlore.dev>
-References: <448693@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zerotierone_1.14.2_=E2=86=92_1.16.0?=
+Date: Sun, 05 Oct 2025 00:19:34 +0000
+Message-ID: <448694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448693/commits/7243aecfa2f4d18d6319193ddfc74356c5715c9f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448694
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.9.0
-https://github.com/esphome/esphome/releases/tag/2025.9.1
-https://github.com/esphome/esphome/releases/tag/2025.9.2
-https://github.com/esphome/esphome/releases/tag/2025.9.3
----
- pkgs/by-name/es/esphome/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index e32303ce5d03..5cc5a34e8202 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -34,14 +34,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.8.4";
-+  version = "2025.9.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-L3CKfZGPEaMv9nmKX0S9qRXtZrfleQqgN3KHJjIEZew=";
-+    hash = "sha256-9x4uf0gHCGYLq0gr0MoAp0sk9p82zdH41PaELph0fv0=";
-   };
- 
-   patches = [
-@@ -167,6 +167,14 @@ python.pkgs.buildPythonApplication rec {
- 
-   doInstallCheck = true;
- 
-+  disabledTests = [
-+    # tries to import platformio, which is wrapped in an fhsenv
-+    "test_clean_build"
-+    "test_clean_build_empty_cache_dir"
-+    # AssertionError: Expected 'run_external_command' to have been called once. Called 0 times.
-+    "test_run_platformio_cli_sets_environment_variables"
-+  ];
-+
-   versionCheckProgramArg = "--version";
- 
-   passthru = {
+- Unstable (25.11)
+
+### Package name
+
+zerotierone
+
+### Upstream version
+
+1.16.0
+
+### Nixpkgs version
+
+1.14.2
+
+### Changelog
+
+https://github.com/zerotier/ZeroTierOne/blob/dev/RELEASE-NOTES.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@sjmackenzie @zimbatm @obadz @danielfullmer @Mic92
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/448694
