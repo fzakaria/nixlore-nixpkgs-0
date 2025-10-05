@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.40 -> 0.41
-Date: Sun, 05 Oct 2025 12:39:54 +0000
-Message-ID: <446657.r3302380636@nixpkgs.nixlore.dev>
-In-Reply-To: <446657@nixpkgs.nixlore.dev>
-References: <446657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.autosave: init at 0-unstable-2020-10-22
+Date: Sun, 05 Oct 2025 13:49:45 +0000
+Message-ID: <446778.c3369072010@nixpkgs.nixlore.dev>
+In-Reply-To: <446778@nixpkgs.nixlore.dev>
+References: <446778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446657#pullrequestreview-3302380636
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446778#issuecomment-3369072010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Seems to be a [bugfix release](https://github.com/Ajatt-Tools/mpvacious/releases/tag/v0.41) for the most part.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5916
