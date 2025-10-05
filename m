@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
-Date: Sun, 05 Oct 2025 13:49:45 +0000
-Message-ID: <445311.c3369072019@nixpkgs.nixlore.dev>
-In-Reply-To: <445311@nixpkgs.nixlore.dev>
-References: <445311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.142.0 -> 1.145.0
+Date: Sun, 05 Oct 2025 14:50:19 +0000
+Message-ID: <445397.r3302424138@nixpkgs.nixlore.dev>
+In-Reply-To: <445397@nixpkgs.nixlore.dev>
+References: <445397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445311#issuecomment-3369072019
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445397#pullrequestreview-3302424138
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5916
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
