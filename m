@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.32.8 -> 0.33.0
-Date: Sun, 05 Oct 2025 21:29:11 +0000
-Message-ID: <448956.patch.e50dae33f86e@nixpkgs.nixlore.dev>
-In-Reply-To: <448956@nixpkgs.nixlore.dev>
-References: <448956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Sun, 05 Oct 2025 21:29:31 +0000
+Message-ID: <448942.rc2404676540@nixpkgs.nixlore.dev>
+In-Reply-To: <448942.patch.5674d3db89a0@nixpkgs.nixlore.dev>
+References: <448942@nixpkgs.nixlore.dev> <448942.patch.5674d3db89a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448956/commits/e50dae33f86ed0f62ae26cab3922908a689936b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#discussion_r2404676540
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-tarpaulin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
+> @@ -2,6 +2,7 @@
+>    lib,
+>    buildPythonPackage,
+>    fetchFromGitHub,
+> +  fetchpatch,
 
-diff --git a/pkgs/by-name/ca/cargo-tarpaulin/package.nix b/pkgs/by-name/ca/cargo-tarpaulin/package.nix
-index 84ec855da9a5..1ad4a52c7a0e 100644
---- a/pkgs/by-name/ca/cargo-tarpaulin/package.nix
-+++ b/pkgs/by-name/ca/cargo-tarpaulin/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.32.8";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    hash = "sha256-DdDYTMtiHFrTnUihhZlHB9ZuuyXwGL8eQ4mqgsgPnsQ=";
-+    hash = "sha256-yCuyeBL/7Dh9+V7fWvKkmj9OLGh88Jre7o0+TQXem9U=";
-   };
- 
--  cargoHash = "sha256-2VnQo+WSc/bMMnGXY+kyLh5P2a39S8KDirfqbLJRSu0=";
-+  cargoHash = "sha256-S3cIcw6ZDAn8DVbCM7T5t7R3t45iGuh5600KeKQNXS8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```suggestion
+```
+Apparently unused.
