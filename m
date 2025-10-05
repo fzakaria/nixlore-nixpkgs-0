@@ -1,35 +1,83 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/68] nixos/glitchtip: replace `preStart` with `ExecStartPre`
-Date: Sun, 05 Oct 2025 08:03:14 +0000
-Message-ID: <448763.patch.7227679c5147@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/68] nixos/mediagoblin: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:15 +0000
+Message-ID: <448763.patch.d075ef1ef3d7@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/7227679c5147e3b94cf321d1cea242d53ea03c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/d075ef1ef3d7bcc2118e9367595d996c916fc038
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/glitchtip.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .../modules/services/web-apps/mediagoblin.nix | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/glitchtip.nix b/nixos/modules/services/web-apps/glitchtip.nix
-index 6a74cda886a1..54ddf7f542b6 100644
---- a/nixos/modules/services/web-apps/glitchtip.nix
-+++ b/nixos/modules/services/web-apps/glitchtip.nix
-@@ -236,11 +236,8 @@ in
-         glitchtip = commonService // {
-           description = "GlitchTip";
- 
+diff --git a/nixos/modules/services/web-apps/mediagoblin.nix b/nixos/modules/services/web-apps/mediagoblin.nix
+index 081bfa763f9b..934afe082dae 100644
+--- a/nixos/modules/services/web-apps/mediagoblin.nix
++++ b/nixos/modules/services/web-apps/mediagoblin.nix
+@@ -310,19 +310,6 @@ in
+       in
+       {
+         mediagoblin-celeryd = lib.recursiveUpdate serviceDefaults {
+-          # we cannot change DEFAULT.data_dir inside mediagoblin.ini because of an annoying bug
+-          # https://todo.sr.ht/~mediagoblin/mediagoblin/57
 -          preStart = ''
--            ${lib.getExe pkg} migrate
+-            cp --remove-destination ${
+-              pkgs.writeText "mediagoblin.ini" (
+-                lib.generators.toINI { } (lib.filterAttrsRecursive (n: v: n != "plugins") cfg.settings)
+-                + "\n"
+-                + lib.generators.toINI { mkKeyValue = mkSubSectionKeyValue 2; } {
+-                  inherit (cfg.settings.mediagoblin) plugins;
+-                }
+-              )
+-            } /var/lib/mediagoblin/mediagoblin.ini
 -          '';
--
-           serviceConfig = commonServiceConfig // {
-+            ExecStartPre = "${lib.getExe pkg} migrate";
-             ExecStart = ''
-               ${lib.getExe python.pkgs.gunicorn} \
-                 --bind=${cfg.listenAddress}:${toString cfg.port} \
+           serviceConfig = {
+             Environment = [
+               "CELERY_CONFIG_MODULE=mediagoblin.init.celery.from_celery"
+@@ -331,6 +318,19 @@ in
+               "MEDIAGOBLIN_CONFIG=/var/lib/mediagoblin/mediagoblin.ini"
+               "PASTE_CONFIG=${pasteConfig}"
+             ];
++            # we cannot change DEFAULT.data_dir inside mediagoblin.ini because of an annoying bug
++            # https://todo.sr.ht/~mediagoblin/mediagoblin/57
++            ExecStartPre = ''
++              ${lib.getExe' pkgs.coreutils "cp"} --remove-destination ${
++                pkgs.writeText "mediagoblin.ini" (
++                  lib.generators.toINI { } (lib.filterAttrsRecursive (n: v: n != "plugins") cfg.settings)
++                  + "\n"
++                  + lib.generators.toINI { mkKeyValue = mkSubSectionKeyValue 2; } {
++                    inherit (cfg.settings.mediagoblin) plugins;
++                  }
++                )
++              } /var/lib/mediagoblin/mediagoblin.ini
++            '';
+             ExecStart = "${lib.getExe' finalPackage "celery"} worker --loglevel=INFO";
+           };
+           unitConfig.Description = "MediaGoblin Celery";
+@@ -345,16 +345,16 @@ in
+             "mediagoblin-celeryd.service"
+             "postgresql.target"
+           ];
+-          preStart = ''
+-            cp --remove-destination ${pasteConfig} /var/lib/mediagoblin/paste.ini
+-            ${lib.getExe' finalPackage "gmg"} dbupdate
+-          '';
+           serviceConfig = {
+             Environment = [
+               "CELERY_ALWAYS_EAGER=false"
+               "GI_TYPELIB_PATH=${GI_TYPELIB_PATH}"
+               "GST_PLUGIN_PATH=${GST_PLUGIN_PATH}"
+             ];
++            ExecStartPre = [
++              "${lib.getExe' pkgs.coreutils "cp"} --remove-destination ${pasteConfig} /var/lib/mediagoblin/paste.ini"
++              "${lib.getExe' finalPackage "gmg"} dbupdate"
++            ];
+             ExecStart = "${lib.getExe' finalPackage "paster"} serve /var/lib/mediagoblin/paste.ini";
+           };
+           unitConfig.Description = "Mediagoblin";
