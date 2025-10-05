@@ -1,45 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigfetch: init at 0.23.0
-Date: Sun, 05 Oct 2025 20:18:59 +0000
-Message-ID: <448939.c3369301160@nixpkgs.nixlore.dev>
-In-Reply-To: <448939@nixpkgs.nixlore.dev>
-References: <448939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyocr: disable cuneiform support, cuneiform: fix CMake 4 build and soft-deprecate
+Date: Sun, 05 Oct 2025 20:20:21 +0000
+Message-ID: <448868.rc2404650014@nixpkgs.nixlore.dev>
+In-Reply-To: <448868.patch.e58353399bcb@nixpkgs.nixlore.dev>
+References: <448868@nixpkgs.nixlore.dev> <448868.patch.e58353399bcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448939#issuecomment-3369301160
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448868#discussion_r2404650014
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-            ████████████████                 sigmanificient@Sigmachine
-      ██████░░░░░░░░░░░░░░░░██████           -------------------------
-    ██░░░░░░                ░░░░░░██         OS: NixOS 25.11 (Xantusia)
-  ██░░                            ░░██       Kernel: Linux 6.16.4
-██░░                                ░░██     Uptime: 0 days, 8 hours, 52 minutes
-██    ██████                ██████    ██     Packages: WIP
-██  ░░░░░░░░████        ████░░░░░░░░  ██     Shell: bash 5.3.
-██          ░░████    ████░░          ██     Cpu: 13th Gen Intel(R) Core(TM) i7-1370P (20) @ 5.00 GHz
-██            ░░░░    ░░░░            ██     Gpu: Intel Raptor Lake-P [Iris Xe Graphics]
-██░░  ░░██████░░░░    ░░░░██████░░  ░░██     Gpu: NVIDIA GA107GLM [RTX A500 Laptop GPU]
-██░░░░██████████░░    ░░██████████░░░░██     Ram: 9.26 / 62.46 GiB (14%)
-██░░  ░░░░░░░░  ░░    ░░  ░░░░░░░░  ░░██     Swap: 0.00 / 47.23 GiB (0%)
-██              ░░    ░░              ██     Disk (/): 474.96 / 965.92 GB (49%)
-██  ░░░░░░      ░░    ░░      ░░░░░░  ██     Local IP (wlp0s20f3): 192.168.1.181
-██  ░░░░░░    ░░        ░░    ░░░░░░  ██     Local IP (virbr0): 192.168.122.1
-██░░          ░░        ░░          ░░██     Local IP (br-301b320e171d): 192.168.49.1
-██░░░░██        ██░░░░██        ██░░░░██     Local IP (br-c3b4b1c66515): 172.18.0.1
-██░░  ██████░░████████████░░██████  ░░██     Local IP (docker0): 172.17.0.1
-██  ░░  ██████████    ██████████  ░░  ██     WM: Unknown
-  ██  ░░░░    ░░░░░░░░░░░░    ░░░░  ██       Terminal: Unknown
-  ██      ░░                ░░      ██       Locale: en_US.UTF-8
-    ██  ░░  ░░░░░░████░░░░░░  ░░  ██         
-    ██░░  ░░      ████      ░░  ░░██                         
-      ██░░      ░░████░░      ░░██                           
-        ██░░    ░░████░░    ░░██             
-          ██░░░░  ████  ░░░░██               
-            ████░░████░░████                 
-                ████████                     
-                                             
-```
+> diff --git a/pkgs/by-name/cu/cuneiform/package.nix b/pkgs/by-name/cu/cuneiform/package.nix
+> @@ -7,6 +7,7 @@
+>    testers,
+>  }:
+>  
+> +# Deprecated: unmaintained, no consumers in nixpkgs as of 2025-10-05, and doesn't compile with gcc 15.
+>  stdenv.mkDerivation (finalAttrs: {
+
+ift he issue is just gcc15 then you can fix cuneiform by replacing stdenv by gcc14Stdenv.
+
+You can still make cuneiform disabled by default, it's a good thing to eventually remove it.
