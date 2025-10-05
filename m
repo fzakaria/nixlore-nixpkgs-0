@@ -1,43 +1,45 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pynordpool: 0.3.0 -> 0.3.1
-Date: Sun, 05 Oct 2025 09:39:49 +0000
-Message-ID: <448790.patch.4e4cf9d204eb@nixpkgs.nixlore.dev>
-In-Reply-To: <448790@nixpkgs.nixlore.dev>
-References: <448790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.21.1 -> 1.21.2
+Date: Sun, 05 Oct 2025 09:40:25 +0000
+Message-ID: <448772.c3368902291@nixpkgs.nixlore.dev>
+In-Reply-To: <448772@nixpkgs.nixlore.dev>
+References: <448772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448790/commits/4e4cf9d204eb2ce5f47086cf299e0e74751bf2e9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448772#issuecomment-3368902291
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gjohansson-ST/pynordpool/compare/v0.3.0...v0.3.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/gjohansson-ST/pynordpool/releases/tag/v0.3.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448772`
+Commit: [`556c2dcc612fc3a81a469338ba4c6240b06602f6`](https://github.com/NixOS/nixpkgs/commit/556c2dcc612fc3a81a469338ba4c6240b06602f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/556c2dcc612fc3a81a469338ba4c6240b06602f6..pull/448772/head))
+Merge: [`c0f5b6445fcd5c92e87ecf165a80a8f47e0fd58a`](https://github.com/NixOS/nixpkgs/commit/c0f5b6445fcd5c92e87ecf165a80a8f47e0fd58a)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18256955134
+
 ---
- pkgs/development/python-modules/pynordpool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pynordpool/default.nix b/pkgs/development/python-modules/pynordpool/default.nix
-index ccd3ab44a5c9..605a6fc7c18a 100644
---- a/pkgs/development/python-modules/pynordpool/default.nix
-+++ b/pkgs/development/python-modules/pynordpool/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pynordpool";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "gjohansson-ST";
-     repo = "pynordpool";
-     tag = "v${version}";
--    hash = "sha256-K9rZ7PJhmG7PiNGpnAgC3tX6ZygQdQoae5DnboNgMcs=";
-+    hash = "sha256-4s43E3VUO0EOTte4c2ZnWY2fccyVAgqSOVPpxz0+L5s=";
-   };
- 
-   build-system = [ poetry-core ];
+  :white_check_mark: 1 package built:
+
+- vintagestory
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vintagestory
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
