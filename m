@@ -1,51 +1,52 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.8 -> 1.12.9
-Date: Sun, 05 Oct 2025 13:18:41 +0000
-Message-ID: <448830.c3369053697@nixpkgs.nixlore.dev>
-In-Reply-To: <448830@nixpkgs.nixlore.dev>
-References: <448830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maxflow: fix build with CMake 4
+Date: Sun, 05 Oct 2025 13:18:46 +0000
+Message-ID: <448665.c3369053745@nixpkgs.nixlore.dev>
+In-Reply-To: <448665@nixpkgs.nixlore.dev>
+References: <448665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448830#issuecomment-3369053697
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448665#issuecomment-3369053745
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 448830`
-Commit: [`98e468ae62658b0511e825e5ea3bd4efe2f0ca45`](https://github.com/NixOS/nixpkgs/commit/98e468ae62658b0511e825e5ea3bd4efe2f0ca45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98e468ae62658b0511e825e5ea3bd4efe2f0ca45..pull/448830/head))
-Merge: [`e67a7a36dd1b27ecb631da5a7df2a5fb5f2d608f`](https://github.com/NixOS/nixpkgs/commit/e67a7a36dd1b27ecb631da5a7df2a5fb5f2d608f)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259109933
+Command: `nixpkgs-review pr 448665`
+Commit: `0ab968860f88e347186a4dea489a50c3d356a44c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 26 packages built:
 
-- sing-box
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gimp (gimpPlugins.gimp)
+- gimp-with-plugins
+- gimp.dev (gimpPlugins.gimp.dev)
+- gimp3 (gimp3Plugins.gimp)
+- gimp3-with-plugins
+- gimp3.dev (gimp3Plugins.gimp.dev)
+- gimp3.devdoc (gimp3Plugins.gimp.devdoc)
+- gimp3Plugins.gmic
+- gimp3Plugins.lightning
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gnome-photos
+- gnome-photos.installedTests
+- maxflow
+- toppler
