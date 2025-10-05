@@ -1,53 +1,111 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ete: init at 0-unstable-2025-08-17
-Date: Sun, 05 Oct 2025 20:35:15 +0000
-Message-ID: <448949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ete-unwrapped: init at 0-unstable-2025-08-17
+Date: Sun, 05 Oct 2025 20:35:16 +0000
+Message-ID: <448949.patch.32277fd18674@nixpkgs.nixlore.dev>
+In-Reply-To: <448949@nixpkgs.nixlore.dev>
+References: <448949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448949/commits/32277fd18674bd9b9abd7add10ba3c19ad9548a5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/et/ete-unwrapped/package.nix | 86 +++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/et/ete-unwrapped/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448949
-base-commit: 72ebca824c83def5ff9e1ce64b7df096a7f6e645
+diff --git a/pkgs/by-name/et/ete-unwrapped/package.nix b/pkgs/by-name/et/ete-unwrapped/package.nix
+new file mode 100644
+index 000000000000..eaa19f97dabd
+--- /dev/null
++++ b/pkgs/by-name/et/ete-unwrapped/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cjson,
++  cmake,
++  curl,
++  freetype,
++  glew,
++  libjpeg,
++  libogg,
++  libpng,
++  libtheora,
++  libX11,
++  lua5_4,
++  minizip,
++  openal,
++  SDL2,
++  sqlite,
++  zlib,
++}:
++let
++  arch = if stdenv.hostPlatform.isi686 then "x86" else "x86_64";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ete-unwrapped";
++  version = "0-unstable-2025-08-17";
++
++  src = fetchFromGitHub {
++    owner = "etfdevs";
++    repo = "ETe";
++    rev = "f6a9fda3b82c1ca8fd4536ae928571e93ff91fcc";
++    hash = "sha256-oTFtUAgkDYtbcw66EFBBFMMUEYWSHYpTAFAv1izqsuo=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    cjson
++    curl
++    freetype
++    glew
++    libjpeg
++    libogg
++    libpng
++    libtheora
++    libX11
++    lua5_4
++    minizip
++    openal
++    SDL2
++    sqlite
++    zlib
++  ];
++
++  cmakeDir = "../src";
++  cmakeFlags = [
++    (lib.cmakeBool "CROSS_COMPILE32" false)
++    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
++    (lib.cmakeBool "BUILD_DEDSERVER" true)
++    (lib.cmakeBool "BUILD_CLIENT" true)
++    (lib.cmakeBool "BUILD_ETMAIN_MOD" true)
++    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}/lib/ete")
++  ];
++
++  postInstall = ''
++    mkdir -p $out/bin
++    for f in ete-ded.${arch} ete.${arch}; do
++      mv $out/lib/ete/''${f} $out/bin/''${f}
++    done
++  '';
++
++  meta = {
++    description = "Improved Wolfenstein: Enemy Territory Engine";
++    homepage = "https://github.com/etfdevs/ETe";
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [
++      ashleyghooper
++      drupol
++    ];
++  };
++})
