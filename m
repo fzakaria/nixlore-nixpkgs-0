@@ -1,93 +1,81 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ruffle: add `withX11` custom argument; clean-up arguments
-Date: Sun, 05 Oct 2025 18:55:22 +0000
-Message-ID: <448931.patch.3c023c2bbb7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ruffle: remove open264 override
+Date: Sun, 05 Oct 2025 18:55:23 +0000
+Message-ID: <448931.patch.5faf70b127ff@nixpkgs.nixlore.dev>
 In-Reply-To: <448931@nixpkgs.nixlore.dev>
 References: <448931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448931/commits/3c023c2bbb7ae076e7963d70322b626d8024c02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448931/commits/5faf70b127ff53565041b21854802b3905a32c53
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To allow for building ruffle without any X11 dependencie, create a
-custom pacakge attribute `withX`. This also substitutes the `xorg`
-attribute for flattened versions of each library listed separately for
-exactness.
+Cisco openh264 won't cut a 2.5.2 release for ruffle and so ruffle
+upstream has decided to hold back their openh264 dependency due to
+flatpak dropping it due to ABI breakage. Instead, patch ruffle to
+accept any openh264 version in nixpkgs.
 
-All custom package attributes are placed at the end of the
-argument list for readability.
+- https://github.com/cisco/openh264/issues/3837 (original issue)
+- https://github.com/cisco/openh264/pull/3868 (patch)
+- https://github.com/cisco/openh264/issues/3873 (reason for using 2.4.1)
+
+This removes the security vulnerability CVEs for 2.4.1.
 ---
- pkgs/by-name/ru/ruffle/package.nix | 36 +++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+ pkgs/by-name/ru/ruffle/package.nix | 30 ++++++++++++++----------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index 2e678bb7e129..83b8d0837682 100644
+index 83b8d0837682..6f4a11b8decf 100644
 --- a/pkgs/by-name/ru/ruffle/package.nix
 +++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -2,14 +2,17 @@
-   lib,
-   stdenv,
-   rustPlatform,
--  withRuffleTools ? false,
-   fetchFromGitHub,
-   jre_minimal,
-   pkg-config,
-   autoPatchelfHook,
-   alsa-lib,
-   wayland,
--  xorg,
-+  libXcursor,
-+  libXrandr,
-+  libXi,
-+  libX11,
-+  libxcb,
-   vulkan-loader,
-   udev,
-   libxkbcommon,
-@@ -18,7 +21,10 @@
-   curl,
-   jq,
-   nix-update,
-+  withX11 ? true,
-+  withRuffleTools ? false,
- }:
+@@ -36,6 +36,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-u12Qfc0fmcs7TU35/gqfRxjSpw9SDbc4+ebR7lGpvJI=";
+   };
+ 
++  postPatch =
++    let
++      versionList = lib.versions.splitVersion openh264.version;
++      major = lib.elemAt versionList 0;
++      minor = lib.elemAt versionList 1;
++      patch = lib.elemAt versionList 2;
++    in
++    ''
++      substituteInPlace video/external/src/decoder/openh264.rs \
++        --replace-fail "OpenH264Version(2, 4, 1)" \
++                       "OpenH264Version(${major}, ${minor}, ${patch})"
++    '';
 +
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
-   version = "0.2.0-nightly-2025-10-05";
-@@ -75,17 +81,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     else
-       null;
+   cargoHash = "sha256-v/3vf7YYJiz+PMBsznvOJsNLtv6bEQ9pffAI33rLVuw=";
+   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
  
--  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
--    wayland
--    xorg.libXcursor
--    xorg.libXrandr
--    xorg.libXi
--    xorg.libX11
--    xorg.libxcb
--    libxkbcommon
--    vulkan-loader
--    finalAttrs.openh264-241
--  ];
-+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux (
-+    [
-+      wayland
-+      libxkbcommon
-+      vulkan-loader
-+      finalAttrs.openh264-241
-+    ]
-+    ++ lib.optionals withX11 [
-+      libXcursor
-+      libXrandr
-+      libXi
-+      libX11
-+      libxcb
-+    ]
-+  );
+@@ -66,27 +79,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     (lib.getLib stdenv.cc.cc)
+   ];
  
-   postInstall = ''
-     mv $out/bin/ruffle_desktop $out/bin/ruffle
+-  # Prevents ruffle from downloading openh264 at runtime for Linux
+-  openh264-241 =
+-    if stdenv.hostPlatform.isLinux then
+-      openh264.overrideAttrs (_: rec {
+-        version = "2.4.1";
+-        src = fetchFromGitHub {
+-          owner = "cisco";
+-          repo = "openh264";
+-          tag = "v${version}";
+-          hash = "sha256-ai7lcGcQQqpsLGSwHkSs7YAoEfGCIbxdClO6JpGA+MI=";
+-        };
+-      })
+-    else
+-      null;
+-
+   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux (
+     [
+       wayland
+       libxkbcommon
+       vulkan-loader
+-      finalAttrs.openh264-241
++      openh264
+     ]
+     ++ lib.optionals withX11 [
+       libXcursor
