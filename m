@@ -1,17 +1,15 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] music-assistant: build librespot fork
-Date: Sun, 05 Oct 2025 18:19:19 +0000
-Message-ID: <447147.r3302477525@nixpkgs.nixlore.dev>
-In-Reply-To: <447147@nixpkgs.nixlore.dev>
-References: <447147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pgpy-dtc: fix building with current cryptography library version
+Date: Sun, 05 Oct 2025 18:25:14 +0000
+Message-ID: <447198.merged.1759688714@nixpkgs.nixlore.dev>
+In-Reply-To: <447198@nixpkgs.nixlore.dev>
+References: <447198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447147#pullrequestreview-3302477525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447198
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-If you have any questions about this, especially the suggested module change, please let me know, and I will try to explain it in more detail :)
+Merged into master as 4a1335c68409bec5a22c226e1ba47a49699f536e.
