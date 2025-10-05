@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pvlib: 0.13.0 -> 0.13.1
-Date: Sun, 05 Oct 2025 10:28:36 +0000
-Message-ID: <448698.r3302323151@nixpkgs.nixlore.dev>
-In-Reply-To: <448698@nixpkgs.nixlore.dev>
-References: <448698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gegl: 0.4.62 -> 0.4.64
+Date: Sun, 05 Oct 2025 10:30:07 +0000
+Message-ID: <448806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448698#pullrequestreview-3302323151
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #448535.
 
-Change looks good to me.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448806
+base-commit: 7f4afe7388d58989d42a3a160153083105e336b5
