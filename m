@@ -1,39 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/68] nixos/smokeping: replace `preStart` with `ExecStartPre`
-Date: Sun, 05 Oct 2025 08:03:10 +0000
-Message-ID: <448763.patch.a12e0d41ceea@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/68] nixos/twingate: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:11 +0000
+Message-ID: <448763.patch.0148fd3f5e97@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/a12e0d41ceea7dc776801674c52b2a790dccb2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/0148fd3f5e976f9898347582a88cb53595f5a68b
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/smokeping.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/twingate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-index d15f8689dd73..5990c0d4fa2e 100644
---- a/nixos/modules/services/networking/smokeping.nix
-+++ b/nixos/modules/services/networking/smokeping.nix
-@@ -337,12 +337,12 @@ in
-       serviceConfig = {
-         User = cfg.user;
-         Restart = "on-failure";
-+        ExecStartPre = [
-+          "${cfg.package}/bin/smokeping --check --config=${configPath}"
-+          "${cfg.package}/bin/smokeping --static --config=${configPath}"
-+        ];
-         ExecStart = "${cfg.package}/bin/smokeping --config=/etc/smokeping.conf --nodaemon";
-       };
--      preStart = ''
--        ${cfg.package}/bin/smokeping --check --config=${configPath}
--        ${cfg.package}/bin/smokeping --static --config=${configPath}
--      '';
+diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
+index 4e9edf6bb23d..14baae06bc89 100644
+--- a/nixos/modules/services/networking/twingate.nix
++++ b/nixos/modules/services/networking/twingate.nix
+@@ -17,7 +17,7 @@ in
+   config = lib.mkIf cfg.enable {
+     systemd.packages = [ cfg.package ];
+     systemd.services.twingate = {
+-      preStart = "cp -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
++      serviceConfig.ExecStartPre = "${lib.getExe' pkgs.coreutils "cp"} -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
+       wantedBy = [ "multi-user.target" ];
      };
  
-     systemd.tmpfiles.rules = [
