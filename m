@@ -1,17 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 4.1.1 -> 4.1.2
-Date: Sun, 05 Oct 2025 14:49:40 +0000
-Message-ID: <446919.c3369109031@nixpkgs.nixlore.dev>
-In-Reply-To: <446919@nixpkgs.nixlore.dev>
-References: <446919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halftone: 0.7.0 -> 0.7.2
+Date: Sun, 05 Oct 2025 16:53:04 +0000
+Message-ID: <446646.merged.1759683184@nixpkgs.nixlore.dev>
+In-Reply-To: <446646@nixpkgs.nixlore.dev>
+References: <446646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446919#issuecomment-3369109031
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446646
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/geospatial ready for review, but please note that after digging a bit, I decided to mark python-mapnik as broken: apparently [some patches need to be applied](https://github.com/mapnik/python-mapnik/issues/279#issuecomment-2525056436) and the build doesn't even work with them. There are PRs associated with each patch, some of them sitting there since 2023...
-
-If it was only me, I'd remove this package from nixpkgs without blinking 😄 What do you think?
+Merged into master as 8642a310a87438ba08ce5cfa97ff34230640b78e.
