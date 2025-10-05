@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivercarro: 0.6.0-unstable-2025-03-19 -> 0.6.0
-Date: Sun, 05 Oct 2025 15:56:51 +0000
-Message-ID: <448864.c3369147968@nixpkgs.nixlore.dev>
-In-Reply-To: <448864@nixpkgs.nixlore.dev>
-References: <448864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitbox: 4.48.1 -> 4.48.6
+Date: Sun, 05 Oct 2025 16:00:26 +0000
+Message-ID: <448853.c3369149858@nixpkgs.nixlore.dev>
+In-Reply-To: <448853@nixpkgs.nixlore.dev>
+References: <448853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448864#issuecomment-3369147968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448853#issuecomment-3369149858
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448864`
-Commit: [`29697195300ed551aca89b690889262e1a7b21f1`](https://github.com/NixOS/nixpkgs/commit/29697195300ed551aca89b690889262e1a7b21f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29697195300ed551aca89b690889262e1a7b21f1..pull/448864/head))
-Merge: [`ecbbe78d39425cfeeabf0be06b51a31cf4ea37c2`](https://github.com/NixOS/nixpkgs/commit/ecbbe78d39425cfeeabf0be06b51a31cf4ea37c2)
+Command: `nixpkgs-review pr 448853`
+Commit: [`110be74cc14ae73aca734d4d38b5612079ed10fd`](https://github.com/NixOS/nixpkgs/commit/110be74cc14ae73aca734d4d38b5612079ed10fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/110be74cc14ae73aca734d4d38b5612079ed10fd..pull/448853/head))
+Merge: [`a8eef0585c87dfe80cc361c6ebd82e8f27bcad71`](https://github.com/NixOS/nixpkgs/commit/a8eef0585c87dfe80cc361c6ebd82e8f27bcad71)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260976935
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260979490
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rivercarro
+- bitbox
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rivercarro
+:white_check_mark: *No rebuilds*
