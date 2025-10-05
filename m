@@ -1,27 +1,67 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openlinkhub: init
-Date: Sun, 05 Oct 2025 15:42:34 +0000
-Message-ID: <447973.rc2404540751@nixpkgs.nixlore.dev>
-In-Reply-To: <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
-References: <447973@nixpkgs.nixlore.dev> <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] symengine: modernize; fix downstream build with cmake v4
+Date: Sun, 05 Oct 2025 16:04:19 +0000
+Message-ID: <447644.c3369152290@nixpkgs.nixlore.dev>
+In-Reply-To: <447644@nixpkgs.nixlore.dev>
+References: <447644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973#discussion_r2404540751
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447644#issuecomment-3369152290
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/openlinkhub.nix b/nixos/modules/programs/openlinkhub.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +let
-> +  cfg = config.programs.openlinkhub;
-> +  pkg = config.programs.openlinkhub.package;
-> +in
-> +{
-> +  options.programs.openlinkhub = {
-> +    enable = lib.mkEnableOption "openlinkhub";
-> +    package = lib.mkPackageOption pkgs [ "delta" "openlinkhub" ] { };
+## `nixpkgs-review` result
 
-There seems to be a bunch of configurable stuff at https://github.com/jurkovic-nikola/OpenLinkHub/blob/cee9c84553021f014bd3465eb3a2b2be75a52b03/src/config/config.go#L10-L40. Could you add a freeform json `settings` option?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447644`
+Commit: [`8fc576329f9bbe0a04937e31a0f9b5945392fd78`](https://github.com/NixOS/nixpkgs/commit/8fc576329f9bbe0a04937e31a0f9b5945392fd78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fc576329f9bbe0a04937e31a0f9b5945392fd78..pull/447644/head))
+Merge: [`e00fa61df71296a3756891f5bb0dbbe8a6518a00`](https://github.com/NixOS/nixpkgs/commit/e00fa61df71296a3756891f5bb0dbbe8a6518a00)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18260901474
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- haskellPackages.symengine-hs
+- haskellPackages.symengine-hs.doc
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python312Packages.symengine
+- python312Packages.symengine.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+- python313Packages.symengine
+- python313Packages.symengine.dist
+- symengine
+- symengine.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- haskellPackages.symengine-hs
+- haskellPackages.symengine-hs.doc
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python312Packages.symengine
+- python312Packages.symengine.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+- python313Packages.symengine
+- python313Packages.symengine.dist
+- symengine
+- symengine.dev
