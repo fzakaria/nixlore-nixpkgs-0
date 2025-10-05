@@ -1,57 +1,54 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh-dash: 4.16.2 -> 4.17.0
-Date: Sun, 05 Oct 2025 15:44:23 +0000
-Message-ID: <448891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh-dash: 4.16.2 -> 4.17.0
+Date: Sun, 05 Oct 2025 15:44:24 +0000
+Message-ID: <448891.patch.8d4e97cd35f6@nixpkgs.nixlore.dev>
+In-Reply-To: <448891@nixpkgs.nixlore.dev>
+References: <448891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448891/commits/8d4e97cd35f6a9375c727c51ed48049f9e271958
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dlvhdr/gh-dash/releases/tag/v4.17.0
-
-A new test is disabled because it requires network access, and I don't see an easy way to mock it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gh/gh-dash/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448891
-base-commit: 9a26ef88438b3572d79fe0ac99e086af8ad07c07
+diff --git a/pkgs/by-name/gh/gh-dash/package.nix b/pkgs/by-name/gh/gh-dash/package.nix
+index e56a7c2f369c..40dbd6c8c9c3 100644
+--- a/pkgs/by-name/gh/gh-dash/package.nix
++++ b/pkgs/by-name/gh/gh-dash/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "gh-dash";
+-  version = "4.16.2";
++  version = "4.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dlvhdr";
+     repo = "gh-dash";
+     rev = "v${version}";
+-    hash = "sha256-LMKY7UpJtCrlMaui+fllc6mwVYQyVkuIM8bb6fop1Bc=";
++    hash = "sha256-uQc5s5CLR5uKieD1+YMzahKNBqsddLwX+CTThzWPnwY=";
+   };
+ 
+-  vendorHash = "sha256-AeDGtEh+8sAczm0hBebvMdK/vTDzQsSXcB0xIYcQd8o=";
++  vendorHash = "sha256-IsEz6hA8jnWP+2ELkZ6V5Y0/rpTz1tAzaYJvzgPQQCo=";
+ 
+   ldflags = [
+     "-s"
+@@ -25,6 +25,11 @@ buildGoModule rec {
+     "-X github.com/dlvhdr/gh-dash/v4/cmd.Version=${version}"
+   ];
+ 
++  checkFlags = [
++    # requires network
++    "-skip=TestFullOutput"
++  ];
++
+   passthru.tests = {
+     version = testers.testVersion { package = gh-dash; };
+   };
