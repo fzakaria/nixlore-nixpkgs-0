@@ -1,50 +1,15 @@
-From: "techknowlogick" <git@tklk.dev>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jh2: 5.0.9 -> 5.0.10
-Date: Sun, 05 Oct 2025 18:21:40 +0000
-Message-ID: <448923.patch.feaf4e83586f@nixpkgs.nixlore.dev>
-In-Reply-To: <448923@nixpkgs.nixlore.dev>
-References: <448923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vnstat: allow overriding package
+Date: Sun, 05 Oct 2025 18:23:38 +0000
+Message-ID: <448922.c3369235659@nixpkgs.nixlore.dev>
+In-Reply-To: <448922@nixpkgs.nixlore.dev>
+References: <448922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448923/commits/feaf4e83586fd734914b3df9da91769b63a9de00
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448922#issuecomment-3369235659
+X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jawah/h2/compare/v5.0.9...v5.0.10
-
-Changelog: https://github.com/jawah/h2/blob/refs/tags/v5.0.10/CHANGELOG.rst
----
- pkgs/development/python-modules/jh2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jh2/default.nix b/pkgs/development/python-modules/jh2/default.nix
-index 613fed741dd5..343becca7c63 100644
---- a/pkgs/development/python-modules/jh2/default.nix
-+++ b/pkgs/development/python-modules/jh2/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "jh2";
--  version = "5.0.9";
-+  version = "5.0.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -21,13 +21,13 @@ buildPythonPackage rec {
-     owner = "jawah";
-     repo = "h2";
-     tag = "v${version}";
--    hash = "sha256-PA2hv+PIqcsvAIh8yIoQjol+Iaa3qsNRE8rBnR4UOzY=";
-+    hash = "sha256-zytQ6UFNeIaF7cftp7C/RnXhuRbQxc1jhwVmFwUDF1Y=";
-     fetchSubmodules = true;
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-CW95omstpWm76TTSKsb04iChU0EW1Vl+OA3QXxfZAX0=";
-+    hash = "sha256-W2BfuOhYL56gPd+j9YuJ7Ee3e+jT5m47h8qXihoMu1M=";
-   };
- 
-   build-system = [
+cc @evils @azahi @nh2 please take a look when you get a chance, thank you!
