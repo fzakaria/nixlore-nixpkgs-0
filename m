@@ -1,60 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tiler: modernize
-Date: Sun, 05 Oct 2025 16:02:53 +0000
-Message-ID: <448896.patch.ab104bfa7551@nixpkgs.nixlore.dev>
-In-Reply-To: <448896@nixpkgs.nixlore.dev>
-References: <448896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: 0.10.2 -> 0.10.3
+Date: Sun, 05 Oct 2025 16:07:44 +0000
+Message-ID: <448859.c3369154688@nixpkgs.nixlore.dev>
+In-Reply-To: <448859@nixpkgs.nixlore.dev>
+References: <448859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448896/commits/ab104bfa7551cabdf3b8c54fa923a30840a2c27f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448859#issuecomment-3369154688
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tiler/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tiler/default.nix b/pkgs/development/python-modules/tiler/default.nix
-index 8e4a1c7cea40..5ab9aa6288fa 100644
---- a/pkgs/development/python-modules/tiler/default.nix
-+++ b/pkgs/development/python-modules/tiler/default.nix
-@@ -13,20 +13,20 @@
- buildPythonPackage rec {
-   pname = "tiler";
-   version = "0.6.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-ps0uHgzPa+ZoXXrB+0gfuVIEBUNmym/ym6xCxiyHhxA=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-     wheel
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     tqdm
-   ];
-@@ -35,10 +35,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "tiler" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "N-dimensional NumPy array tiling and merging with overlapping, padding and tapering";
-     homepage = "https://the-lay.github.io/tiler/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ atila ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ atila ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448859`
+Commit: [`094570e1526fa62da95ccf1a15f4bb95086ee229`](https://github.com/NixOS/nixpkgs/commit/094570e1526fa62da95ccf1a15f4bb95086ee229) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/094570e1526fa62da95ccf1a15f4bb95086ee229..pull/448859/head))
+Merge: [`08a9eae2c092053357cbf25d6a9a8084bd1872b2`](https://github.com/NixOS/nixpkgs/commit/08a9eae2c092053357cbf25d6a9a8084bd1872b2)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18260977405
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zf
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zf
