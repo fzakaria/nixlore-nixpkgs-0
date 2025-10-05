@@ -1,57 +1,94 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] oneDNN_2: reintroduce and unbreak, rocmPackages.migraphx: use oneDNN_2
-Date: Sun, 05 Oct 2025 22:31:50 +0000
-Message-ID: <448964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "oneDNN_2: drop"
+Date: Sun, 05 Oct 2025 22:31:51 +0000
+Message-ID: <448964.patch.69c633ef1e52@nixpkgs.nixlore.dev>
+In-Reply-To: <448964@nixpkgs.nixlore.dev>
+References: <448964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448964/commits/69c633ef1e52ae64e105082c0beb0be3063f8205
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reintroducing oneDNN_2 for compliance with #421201 and fixing its build with CMake 4 (#445447).
+This reverts commit f596809779fa6d31ff24909d743ddfc8a3675cfb.
 
-Upstream issue for oneDNN 3 compat in migraphx: https://github.com/ROCm/AMDMIGraphX/issues/4351
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+let's revert to reduce risk of future oneDNN_2 breakage in migraphx.
 ---
+ pkgs/by-name/on/oneDNN_2/package.nix | 53 ++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix           |  1 -
+ 2 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/on/oneDNN_2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448964
-base-commit: 6e6b6377294e03b96a165845b70b6e50719eec38
+diff --git a/pkgs/by-name/on/oneDNN_2/package.nix b/pkgs/by-name/on/oneDNN_2/package.nix
+new file mode 100644
+index 000000000000..5bd3c88a75ea
+--- /dev/null
++++ b/pkgs/by-name/on/oneDNN_2/package.nix
+@@ -0,0 +1,53 @@
++{
++  cmake,
++  fetchFromGitHub,
++  lib,
++  stdenv,
++}:
++
++# This was originally called mkl-dnn, then it was renamed to dnnl, and it has
++# just recently been renamed again to oneDNN. See here for details:
++# https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
++stdenv.mkDerivation (finalAttrs: {
++  pname = "oneDNN";
++  version = "2.7.5";
++
++  src = fetchFromGitHub {
++    owner = "oneapi-src";
++    repo = "oneDNN";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-oMPBORAdL2rk2ewyUrInYVHYBRvuvNX4p4rwykO3Rhs=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  # Tests fail on some Hydra builders, because they do not support SSE4.2.
++  doCheck = false;
++
++  # Fixup bad cmake paths
++  postInstall = ''
++    substituteInPlace $out/lib/cmake/dnnl/dnnl-config.cmake \
++      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
++
++    substituteInPlace $out/lib/cmake/dnnl/dnnl-targets.cmake \
++      --replace "\''${_IMPORT_PREFIX}/" ""
++  '';
++
++  meta = {
++    changelog = "https://github.com/oneapi-src/oneDNN/releases/tag/v${finalAttrs.version}";
++    description = "oneAPI Deep Neural Network Library (oneDNN)";
++    homepage = "https://01.org/oneDNN";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      alexarice
++      bhipple
++    ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6fa74f0f033d..38166424cd44 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1928,7 +1928,6 @@ mapAliases {
+   odoo15 = throw "odoo15 has been removed from nixpkgs as it is unsupported; migrate to a newer version of odoo"; # Added 2025-05-06
+   offrss = throw "offrss has been removed due to lack of upstream maintenance; consider using another rss reader"; # Added 2025-06-01
+   oil = lib.warnOnInstantiate "Oil has been replaced with the faster native C++ version and renamed to 'oils-for-unix'. See also https://github.com/oils-for-unix/oils/wiki/Oils-Deployments" oils-for-unix; # Added 2024-10-22
+-  oneDNN_2 = throw "oneDNN_2 has been removed as it was only used by rocmPackages.migraphx"; # added 2025-07-18
+   onevpl-intel-gpu = lib.warnOnInstantiate "onevpl-intel-gpu has been renamed to vpl-gpu-rt" vpl-gpu-rt; # Added 2024-06-04
+   openai-triton-llvm = triton-llvm; # added 2024-07-18
+   openai-whisper-cpp = whisper-cpp; # Added 2024-12-13
