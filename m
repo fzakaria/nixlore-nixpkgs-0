@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libsForQt5.rlottie-qml,lomiri.teleports}: Fix dependency on rlottie being built via CMake
-Date: Sun, 05 Oct 2025 13:18:18 +0000
-Message-ID: <448838.c3369053492@nixpkgs.nixlore.dev>
-In-Reply-To: <448838@nixpkgs.nixlore.dev>
-References: <448838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.27.4 -> 0.3.28.2
+Date: Sun, 05 Oct 2025 13:18:28 +0000
+Message-ID: <448780.c3369053587@nixpkgs.nixlore.dev>
+In-Reply-To: <448780@nixpkgs.nixlore.dev>
+References: <448780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448838#issuecomment-3369053492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448780#issuecomment-3369053587
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,42 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448838`
-Commit: [`0c64416e151010fee077362c3b2b77ce2bae6305`](https://github.com/NixOS/nixpkgs/commit/0c64416e151010fee077362c3b2b77ce2bae6305) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c64416e151010fee077362c3b2b77ce2bae6305..pull/448838/head))
-Merge: [`424cef893e8b3eb4317d92a6e0aa3e2b560c1f93`](https://github.com/NixOS/nixpkgs/commit/424cef893e8b3eb4317d92a6e0aa3e2b560c1f93)
+Command: `nixpkgs-review pr 448780`
+Commit: [`4386aefe998c0eee8b0f06a321fc7ff7844c5085`](https://github.com/NixOS/nixpkgs/commit/4386aefe998c0eee8b0f06a321fc7ff7844c5085) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4386aefe998c0eee8b0f06a321fc7ff7844c5085..pull/448780/head))
+Merge: [`5c04d00fadac5554feb91d7f37749f1602abb03b`](https://github.com/NixOS/nixpkgs/commit/5c04d00fadac5554feb91d7f37749f1602abb03b)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259108010
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259120925
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- libsForQt5.rlottie-qml (plasma5Packages.rlottie-qml)
-- libsForQt5.rlottie-qml.dev (plasma5Packages.rlottie-qml.dev)
-- lomiri.teleports
+- lmstudio
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libsForQt5.rlottie-qml (plasma5Packages.rlottie-qml)
-- libsForQt5.rlottie-qml.dev (plasma5Packages.rlottie-qml.dev)
-- lomiri.teleports
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- libsForQt5.rlottie-qml (plasma5Packages.rlottie-qml)
-- libsForQt5.rlottie-qml.dev (plasma5Packages.rlottie-qml.dev)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- libsForQt5.rlottie-qml (plasma5Packages.rlottie-qml)
-- libsForQt5.rlottie-qml.dev (plasma5Packages.rlottie-qml.dev)
+:white_check_mark: *No rebuilds*
