@@ -1,41 +1,41 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adaptivecpp: unpin rocmPackages_6
-Date: Sun, 05 Oct 2025 01:49:27 +0000
-Message-ID: <448712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adaptivecpp: unpin rocmPackages_6
+Date: Sun, 05 Oct 2025 01:49:28 +0000
+Message-ID: <448712.patch.d1666ad15554@nixpkgs.nixlore.dev>
+In-Reply-To: <448712@nixpkgs.nixlore.dev>
+References: <448712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448712/commits/d1666ad1555418c93da362cdf9089710a2f61703
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to pin any more, adaptive-cpp will work fine with ROCm 7 (tested in [WIP upgrade branch](https://github.com/LunNova/nixpkgs/tree/lunnova/rocm-7-inplace)), this pin was a holdover from when rocmPackages_5/6 coexisted.
-
-## Things done
-
-No rebuilds.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+adaptivecpp will work fine with ROCm 7, this pin was a holdover from
+when rocmPackages_5/6 coexisted.
 ---
+ pkgs/by-name/ad/adaptivecpp/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/448712
-base-commit: 5135bf5203993a17f29822d7ad5e07d3128c1616
+diff --git a/pkgs/by-name/ad/adaptivecpp/package.nix b/pkgs/by-name/ad/adaptivecpp/package.nix
+index a59389109be1..3c17cb88edbf 100644
+--- a/pkgs/by-name/ad/adaptivecpp/package.nix
++++ b/pkgs/by-name/ad/adaptivecpp/package.nix
+@@ -10,7 +10,7 @@
+   makeWrapper,
+   config,
+   cudaPackages,
+-  rocmPackages_6,
++  rocmPackages,
+   ompSupport ? true,
+   openclSupport ? false,
+   rocmSupport ? config.rocmSupport,
+@@ -23,7 +23,6 @@
+ }:
+ let
+   inherit (llvmPackages) stdenv;
+-  rocmPackages = rocmPackages_6;
+   llvmPackages = llvmPackages_18;
+ in
+ stdenv.mkDerivation (finalAttrs: {
