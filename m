@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3007.7 -> 3007.8
-Date: Tue, 30 Sep 2025 20:49:28 +0000
-Message-ID: <446518.merged.1759265368@nixpkgs.nixlore.dev>
-In-Reply-To: <446518@nixpkgs.nixlore.dev>
-References: <446518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] netbird-dashboard: 2.9.0 -> 2.17.0
+Date: Sun, 05 Oct 2025 15:57:02 +0000
+Message-ID: <446533.c3369148048@nixpkgs.nixlore.dev>
+In-Reply-To: <446533@nixpkgs.nixlore.dev>
+References: <446533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446518
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446533#issuecomment-3369148048
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d5bc17822ce5de8c09e5d4bd210e8960b18cf39.
+Hmmm. I think it should work like that. Maybe they do need a newer version but have forgotten to mention?
+
+Either way I would probably just leave it. Next release is next month anyway, so I don't think we have to backport it now.
