@@ -1,39 +1,37 @@
-From: "Diego" <diego@strebel.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitbox: 4.48.1 -> 4.48.6
-Date: Sun, 05 Oct 2025 13:45:53 +0000
-Message-ID: <448853.patch.110be74cc14a@nixpkgs.nixlore.dev>
-In-Reply-To: <448853@nixpkgs.nixlore.dev>
-References: <448853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: 3.7.8 -> 3.7.9, fix Qt 6.10 build
+Date: Sun, 05 Oct 2025 13:46:04 +0000
+Message-ID: <448815.c3369069820@nixpkgs.nixlore.dev>
+In-Reply-To: <448815@nixpkgs.nixlore.dev>
+References: <448815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448853/commits/110be74cc14ae73aca734d4d38b5612079ed10fd
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448815#issuecomment-3369069820
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bitbox/package.nix b/pkgs/by-name/bi/bitbox/package.nix
-index 70d2a9bc4bb3..938bb3b458ee 100644
---- a/pkgs/by-name/bi/bitbox/package.nix
-+++ b/pkgs/by-name/bi/bitbox/package.nix
-@@ -21,14 +21,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bitbox";
--  version = "4.48.1";
-+  version = "4.48.6";
- 
-   src = fetchFromGitHub {
-     owner = "BitBoxSwiss";
-     repo = "bitbox-wallet-app";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-zpkjYnGsmPKjxUpp2H1qSzqthOO1mTmki3bPqo35sBo=";
-+    hash = "sha256-qNcwBaJywWMo/Bb1QkOM9FQ76Sf2DqULUr+W583ufAk=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448815`
+Commit: [`1169ae8acb4c74378f3e7a2b1cfe7ee47f66a9b3`](https://github.com/NixOS/nixpkgs/commit/1169ae8acb4c74378f3e7a2b1cfe7ee47f66a9b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1169ae8acb4c74378f3e7a2b1cfe7ee47f66a9b3..pull/448815/head))
+Merge: [`45cdb814fd0719e4ef1673b8ea29e4320b3a66cd`](https://github.com/NixOS/nixpkgs/commit/45cdb814fd0719e4ef1673b8ea29e4320b3a66cd)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18259115559
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kstars
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kstars
