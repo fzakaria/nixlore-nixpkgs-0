@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.38.0 -> 0.39.0
-Date: Sun, 05 Oct 2025 21:38:20 +0000
-Message-ID: <448933.c3369348243@nixpkgs.nixlore.dev>
-In-Reply-To: <448933@nixpkgs.nixlore.dev>
-References: <448933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gokrazy: 0-unstable-2024-09-27 -> 0-unstable-2026-01-09
+Date: Sun, 05 Oct 2025 21:38:32 +0000
+Message-ID: <448912.c3369348334@nixpkgs.nixlore.dev>
+In-Reply-To: <448912@nixpkgs.nixlore.dev>
+References: <448912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448933#issuecomment-3369348243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448912#issuecomment-3369348334
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,60 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448933`
-Commit: [`20193847cc1b8be0fb0e2fe900fe813752be8c29`](https://github.com/NixOS/nixpkgs/commit/20193847cc1b8be0fb0e2fe900fe813752be8c29) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20193847cc1b8be0fb0e2fe900fe813752be8c29..pull/448933/head))
-Merge: [`64455669464b7de0a5d9c1d58d829af9328afc05`](https://github.com/NixOS/nixpkgs/commit/64455669464b7de0a5d9c1d58d829af9328afc05)
+Command: `nixpkgs-review pr 448912`
+Commit: [`baf4ef0683c40130a6935de25a5cf02ee63883db`](https://github.com/NixOS/nixpkgs/commit/baf4ef0683c40130a6935de25a5cf02ee63883db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baf4ef0683c40130a6935de25a5cf02ee63883db..pull/448912/head))
+Merge: [`aad761319aa716d932dc33b43ffd268e6d6ddd9c`](https://github.com/NixOS/nixpkgs/commit/aad761319aa716d932dc33b43ffd268e6d6ddd9c)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18263923807
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18263925952
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
+- gokrazy
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
+- gokrazy
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
+- gokrazy
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
+- gokrazy
