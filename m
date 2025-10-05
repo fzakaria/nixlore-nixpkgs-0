@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin-desktop: init at 0.1.3
-Date: Sun, 05 Oct 2025 14:58:48 +0000
-Message-ID: <448422.rc2404523523@nixpkgs.nixlore.dev>
-In-Reply-To: <448422.patch.d34bcc2b5891@nixpkgs.nixlore.dev>
-References: <448422@nixpkgs.nixlore.dev> <448422.patch.d34bcc2b5891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.10.1 -> 1.10.2
+Date: Sun, 05 Oct 2025 14:59:21 +0000
+Message-ID: <448442.merged.1759676361@nixpkgs.nixlore.dev>
+In-Reply-To: <448442@nixpkgs.nixlore.dev>
+References: <448442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448422#discussion_r2404523523
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448442
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +    fi
-> +    runHook postInstall
-> +  '';
-> +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      # Ensure the binary can find all required libraries
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}
-
-Does the patchelf stuff not fix this already?
+Merged into master as 1ca3329c68654634cfbc5421a50635d926ef4ffa.
