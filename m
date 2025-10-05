@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: disable update check
-Date: Sun, 05 Oct 2025 01:18:19 +0000
-Message-ID: <447305.c3368653291@nixpkgs.nixlore.dev>
-In-Reply-To: <447305@nixpkgs.nixlore.dev>
-References: <447305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] orthorobot: move to by-name; modernize
+Date: Sun, 05 Oct 2025 01:19:39 +0000
+Message-ID: <447230.c3368653834@nixpkgs.nixlore.dev>
+In-Reply-To: <447230@nixpkgs.nixlore.dev>
+References: <447230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447305#issuecomment-3368653291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447230#issuecomment-3368653834
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 447305`
-Commit: [`31d7fc92f8ddbb1efebe6d2e787f01b0bd8e3f70`](https://github.com/NixOS/nixpkgs/commit/31d7fc92f8ddbb1efebe6d2e787f01b0bd8e3f70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31d7fc92f8ddbb1efebe6d2e787f01b0bd8e3f70..pull/447305/head))
-Merge: [`2685f6d75ea204600076bb9ed06f4b9861fe91a0`](https://github.com/NixOS/nixpkgs/commit/2685f6d75ea204600076bb9ed06f4b9861fe91a0)
+Command: `nixpkgs-review pr 447230`
+Commit: [`8a05f47ac3c83ba8063a5c548b8069df9d66fb48`](https://github.com/NixOS/nixpkgs/commit/8a05f47ac3c83ba8063a5c548b8069df9d66fb48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a05f47ac3c83ba8063a5c548b8069df9d66fb48..pull/447230/head))
+Merge: [`32680ad6f63317966c5e3813c7631731e25f383d`](https://github.com/NixOS/nixpkgs/commit/32680ad6f63317966c5e3813c7631731e25f383d)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251904212
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18251918347
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- onedrive
-- onedrive.doc
-- onedrive.man
-- onedrivegui
-- onedrivegui.dist
+- orthorobot
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- onedrive
-- onedrive.doc
-- onedrive.man
-- onedrivegui
-- onedrivegui.dist
+- orthorobot
