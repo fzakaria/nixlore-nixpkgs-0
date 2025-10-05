@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 6.8.2 -> 6.8.3
-Date: Sun, 05 Oct 2025 22:55:50 +0000
-Message-ID: <448972.patch.3537e1d097e2@nixpkgs.nixlore.dev>
-In-Reply-To: <448972@nixpkgs.nixlore.dev>
-References: <448972@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_immich_1.144.1_=E2=86=92_2.0.1?=
+Date: Sun, 05 Oct 2025 22:56:00 +0000
+Message-ID: <448920.closed.1759704960@nixpkgs.nixlore.dev>
+In-Reply-To: <448920@nixpkgs.nixlore.dev>
+References: <448920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448972/commits/3537e1d097e21a5ceecb3dd07b3e1927df5d1524
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11e960c73d89396f5fc49311006a5339e05469ad)
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index fc3422913324..744243f19793 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -6,7 +6,7 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
-     hash = "sha256-z9nIPPqd2gNRiY6ptz9YmVyBeZSlQkvhh3f4PohqPPY=";
-   };
-   wordpress_6_8 = {
--    version = "6.8.2";
--    hash = "sha256-2Fpy45K/6GaBazwuvGpEaZByqlDMOmIPHE7S8TtkXis=";
-+    version = "6.8.3";
-+    hash = "sha256-kto0yZYOZNElhlLB73PFF/fkasbf0t/HVDbThVr0aww=";
-   };
- }
+Closed.
