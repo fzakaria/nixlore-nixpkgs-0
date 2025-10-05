@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clblast: fix build with CMake 4
-Date: Sun, 05 Oct 2025 21:38:04 +0000
-Message-ID: <448902.c3369348109@nixpkgs.nixlore.dev>
-In-Reply-To: <448902@nixpkgs.nixlore.dev>
-References: <448902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jh2: 5.0.9 -> 5.0.10
+Date: Sun, 05 Oct 2025 21:38:08 +0000
+Message-ID: <448923.c3369348134@nixpkgs.nixlore.dev>
+In-Reply-To: <448923@nixpkgs.nixlore.dev>
+References: <448923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448902#issuecomment-3369348109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448923#issuecomment-3369348134
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,80 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448902`
-Commit: [`a1190a306959dc135cbb41119b65e5b8a57f3cc1`](https://github.com/NixOS/nixpkgs/commit/a1190a306959dc135cbb41119b65e5b8a57f3cc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1190a306959dc135cbb41119b65e5b8a57f3cc1..pull/448902/head))
-Merge: [`9dfcab14a66100fbe63719843073e07eebd0bbc4`](https://github.com/NixOS/nixpkgs/commit/9dfcab14a66100fbe63719843073e07eebd0bbc4)
+Command: `nixpkgs-review pr 448923`
+Commit: [`feaf4e83586fd734914b3df9da91769b63a9de00`](https://github.com/NixOS/nixpkgs/commit/feaf4e83586fd734914b3df9da91769b63a9de00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/feaf4e83586fd734914b3df9da91769b63a9de00..pull/448923/head))
+Merge: [`20e51f644390485bc1beae3b1c88f352daa16a00`](https://github.com/NixOS/nixpkgs/commit/20e51f644390485bc1beae3b1c88f352daa16a00)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18263926851
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18263925415
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 12 packages built:
 
-- ollama-rocm
-
-  :white_check_mark: 2 packages built:
-
-- clblast
-- koboldcpp
+- python312Packages.jh2
+- python312Packages.jh2.dist
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.jh2
+- python313Packages.jh2.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 12 packages built:
 
-- clblast
-- koboldcpp
+- python312Packages.jh2
+- python312Packages.jh2.dist
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.jh2
+- python313Packages.jh2.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jh2
+- python312Packages.jh2.dist
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.jh2
+- python313Packages.jh2.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jh2
+- python312Packages.jh2.dist
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.jh2
+- python313Packages.jh2.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
