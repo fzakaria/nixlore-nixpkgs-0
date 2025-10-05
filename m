@@ -1,31 +1,41 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/68] nixos/twingate: replace `preStart` with `ExecStartPre`
-Date: Sun, 05 Oct 2025 08:03:11 +0000
-Message-ID: <448763.patch.0148fd3f5e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/68] nixos/zerobin: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:12 +0000
+Message-ID: <448763.patch.05fe126c8f8d@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/0148fd3f5e976f9898347582a88cb53595f5a68b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/05fe126c8f8d553e91654775d4a15f8db410a989
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/twingate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/zerobin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
-index 4e9edf6bb23d..14baae06bc89 100644
---- a/nixos/modules/services/networking/twingate.nix
-+++ b/nixos/modules/services/networking/twingate.nix
-@@ -17,7 +17,7 @@ in
-   config = lib.mkIf cfg.enable {
-     systemd.packages = [ cfg.package ];
-     systemd.services.twingate = {
--      preStart = "cp -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
-+      serviceConfig.ExecStartPre = "${lib.getExe' pkgs.coreutils "cp"} -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
+diff --git a/nixos/modules/services/networking/zerobin.nix b/nixos/modules/services/networking/zerobin.nix
+index 96cf4cc7148d..0673070d1ee6 100644
+--- a/nixos/modules/services/networking/zerobin.nix
++++ b/nixos/modules/services/networking/zerobin.nix
+@@ -91,14 +91,14 @@ in
+       enable = true;
+       after = [ "network.target" ];
        wantedBy = [ "multi-user.target" ];
++      serviceConfig.ExecStartPre = [
++        "${lib.getExe' pkgs.coreutils "mkdir"} -p ${cfg.dataDir}"
++        "${lib.getExe' pkgs.coreutils "chown"} ${cfg.user} ${cfg.dataDir}"
++      ];
+       serviceConfig.ExecStart = "${pkgs.zerobin}/bin/zerobin ${cfg.listenAddress} ${toString cfg.listenPort} false ${cfg.user} ${cfg.group} ${zerobin_config}";
+       serviceConfig.PrivateTmp = "yes";
+       serviceConfig.User = cfg.user;
+       serviceConfig.Group = cfg.group;
+-      preStart = ''
+-        mkdir -p ${cfg.dataDir}
+-        chown ${cfg.user} ${cfg.dataDir}
+-      '';
      };
- 
+   };
+ }
