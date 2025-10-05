@@ -1,41 +1,39 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/68] nixos/pdnsd: replace `preStart` with `ExecStartPre`
-Date: Sun, 05 Oct 2025 08:03:09 +0000
-Message-ID: <448763.patch.32ee33f5a06f@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/68] nixos/smokeping: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:10 +0000
+Message-ID: <448763.patch.a12e0d41ceea@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/32ee33f5a06f701cd0d668c6acc5b5c6a0069894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/a12e0d41ceea7dc776801674c52b2a790dccb2f1
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/pdnsd.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/smokeping.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/pdnsd.nix b/nixos/modules/services/networking/pdnsd.nix
-index cda55cc2a7e8..abc78b5d569b 100644
---- a/nixos/modules/services/networking/pdnsd.nix
-+++ b/nixos/modules/services/networking/pdnsd.nix
-@@ -80,13 +80,13 @@ in
-     systemd.services.pdnsd = {
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--      preStart = ''
--        mkdir -p "${cfg.cacheDir}"
--        touch "${cfg.cacheDir}/pdnsd.cache"
--        chown -R ${pdnsdUser}:${pdnsdGroup} "${cfg.cacheDir}"
--      '';
-       description = "pdnsd";
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index d15f8689dd73..5990c0d4fa2e 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -337,12 +337,12 @@ in
        serviceConfig = {
+         User = cfg.user;
+         Restart = "on-failure";
 +        ExecStartPre = [
-+          "${lib.getExe' pkgs.coreutils "mkdir"} -p '${cfg.cacheDir}'"
-+          "${lib.getExe' pkgs.coreutils "touch"} '${cfg.cacheDir}/pdnsd.cache'"
-+          "${lib.getExe' pkgs.coreutils "chown"} -R ${pdnsdUser}:${pdnsdGroup} '${cfg.cacheDir}'"
++          "${cfg.package}/bin/smokeping --check --config=${configPath}"
++          "${cfg.package}/bin/smokeping --static --config=${configPath}"
 +        ];
-         ExecStart = "${pdnsd}/bin/pdnsd -c ${pdnsdConf}";
+         ExecStart = "${cfg.package}/bin/smokeping --config=/etc/smokeping.conf --nodaemon";
        };
+-      preStart = ''
+-        ${cfg.package}/bin/smokeping --check --config=${configPath}
+-        ${cfg.package}/bin/smokeping --static --config=${configPath}
+-      '';
      };
+ 
+     systemd.tmpfiles.rules = [
