@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: build from source
-Date: Sun, 05 Oct 2025 09:11:06 +0000
-Message-ID: <442910.c3368885157@nixpkgs.nixlore.dev>
-In-Reply-To: <442910@nixpkgs.nixlore.dev>
-References: <442910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripplerx: init at 1.5.18
+Date: Sun, 05 Oct 2025 09:48:40 +0000
+Message-ID: <442930.r3302308988@nixpkgs.nixlore.dev>
+In-Reply-To: <442930@nixpkgs.nixlore.dev>
+References: <442930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#issuecomment-3368885157
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442930#pullrequestreview-3302308988
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some apps ship a .nextcloudignore, it should be used here to remove additional unwanted files.
+Approved.
+
+Reviewed-by: liff <liff@users.noreply.github.com>
