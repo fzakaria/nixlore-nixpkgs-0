@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taktuk: 3.7.7 -> 3.7.8
-Date: Sun, 05 Oct 2025 21:38:18 +0000
-Message-ID: <445251.c3369348222@nixpkgs.nixlore.dev>
-In-Reply-To: <445251@nixpkgs.nixlore.dev>
-References: <445251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprgrass: 0.8.2-unstable-2025-05-08 > 0.8.2-unstable-2025-09-02
+Date: Sun, 05 Oct 2025 21:38:24 +0000
+Message-ID: <445371.c3369348274@nixpkgs.nixlore.dev>
+In-Reply-To: <445371@nixpkgs.nixlore.dev>
+References: <445371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445251#issuecomment-3369348222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445371#issuecomment-3369348274
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 445251`
-Commit: [`3bb1f627f8e6a2ed975b135247307cca8cbe1608`](https://github.com/NixOS/nixpkgs/commit/3bb1f627f8e6a2ed975b135247307cca8cbe1608) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bb1f627f8e6a2ed975b135247307cca8cbe1608..pull/445251/head))
-Merge: [`85b98b154ab22439c21f2356eccb9ba08adf77f6`](https://github.com/NixOS/nixpkgs/commit/85b98b154ab22439c21f2356eccb9ba08adf77f6)
+Command: `nixpkgs-review pr 445371`
+Commit: [`7a74e61f003202ff3d93a02e0875563358c2cbbd`](https://github.com/NixOS/nixpkgs/commit/7a74e61f003202ff3d93a02e0875563358c2cbbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a74e61f003202ff3d93a02e0875563358c2cbbd..pull/445371/head))
+Merge: [`8078adf425c4741e2ba62687c137f2f42bf84910`](https://github.com/NixOS/nixpkgs/commit/8078adf425c4741e2ba62687c137f2f42bf84910)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264104065
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264102724
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- kanif
-- taktuk
+- hyprlandPlugins.hyprgrass
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- kanif
-- taktuk
+- hyprlandPlugins.hyprgrass
