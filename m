@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
-Date: Sun, 05 Oct 2025 14:08:29 +0000
-Message-ID: <448839.c3369083867@nixpkgs.nixlore.dev>
-In-Reply-To: <448839@nixpkgs.nixlore.dev>
-References: <448839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlementine: 1.2.2 -> 1.3.0
+Date: Sun, 05 Oct 2025 14:09:01 +0000
+Message-ID: <448848.c3369084224@nixpkgs.nixlore.dev>
+In-Reply-To: <448848@nixpkgs.nixlore.dev>
+References: <448848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#issuecomment-3369083867
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448848#issuecomment-3369084224
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like `lib.generators.toPlist` is doing something weird with paths:
-
-https://github.com/NixOS/nixpkgs/blob/7c0c45eb77ff6233305ed54ac592ef66d7c973c2/lib/generators.nix#L647-L648
-
-Not sure if it should be doing that?
+Changelog: https://github.com/oclero/qlementine/compare/v1.2.2...v1.3.0
