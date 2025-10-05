@@ -1,38 +1,38 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/68] nixos/promtail: replace `preStart` with `ExecStartPre`
-Date: Sun, 05 Oct 2025 08:03:18 +0000
-Message-ID: <448763.patch.872a7e987608@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/68] nixos/syslog-ng: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:19 +0000
+Message-ID: <448763.patch.74605cd61186@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/872a7e98760818462ee8bd5271acd8f7c4b2a749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/74605cd61186bc4556b0b3ad9fc6f988f782402a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/logging/promtail.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ nixos/modules/services/logging/syslog-ng.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/logging/promtail.nix b/nixos/modules/services/logging/promtail.nix
-index f346070441b3..4bf59a783df1 100644
---- a/nixos/modules/services/logging/promtail.nix
-+++ b/nixos/modules/services/logging/promtail.nix
-@@ -66,14 +66,11 @@ in
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+index 4c04d1f1f5dd..6b3e7c3e599d 100644
+--- a/nixos/modules/services/logging/syslog-ng.nix
++++ b/nixos/modules/services/logging/syslog-ng.nix
+@@ -79,7 +79,6 @@ in
+   config = lib.mkIf cfg.enable {
+     systemd.services.syslog-ng = {
+       description = "syslog-ng daemon";
+-      preStart = "mkdir -p /{var,run}/syslog-ng";
        wantedBy = [ "multi-user.target" ];
-       stopIfChanged = false;
- 
--      preStart = ''
--        ${lib.getExe pkgs.promtail} -config.file=${configFile} -check-syntax
--      '';
--
+       after = [ "multi-user.target" ]; # makes sure hostname etc is set
        serviceConfig = {
+@@ -87,6 +86,7 @@ in
+         PIDFile = pidFile;
+         StandardOutput = "null";
          Restart = "on-failure";
-         TimeoutStopSec = 10;
- 
-+        ExecStartPre = "${lib.getExe pkgs.promtail} -config.file=${configFile} -check-syntax";
-         ExecStart = "${pkgs.promtail}/bin/promtail -config.file=${configFile} ${escapeShellArgs cfg.extraFlags}";
- 
-         ProtectSystem = "strict";
++        ExecStartPre = "${lib.getExe' pkgs.coreutils "mkdir"} -p /var/syslog-ng /run/syslog-ng";
+         ExecStart = "${cfg.package}/sbin/syslog-ng ${lib.concatStringsSep " " syslogngOptions}";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+       };
