@@ -1,42 +1,48 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/68] nixos/healthchecks: replace `preStart` with `ExecStartPre`
-Date: Sun, 05 Oct 2025 08:03:32 +0000
-Message-ID: <448763.patch.b6e8ec65a448@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/68] nixos/miniflux: replace `preStart` with `ExecStartPre`
+Date: Sun, 05 Oct 2025 08:03:33 +0000
+Message-ID: <448763.patch.6302adedb336@nixpkgs.nixlore.dev>
 In-Reply-To: <448763@nixpkgs.nixlore.dev>
 References: <448763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/b6e8ec65a448386e8c05e229866ce650d71cc666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763/commits/6302adedb336306bbc69b4da9f62e022f156212d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/healthchecks.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ nixos/modules/services/web-apps/miniflux.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-index eec40a8a07f9..ea97222f25e0 100644
---- a/nixos/modules/services/web-apps/healthchecks.nix
-+++ b/nixos/modules/services/web-apps/healthchecks.nix
-@@ -237,14 +237,13 @@ in
-           wantedBy = [ "healthchecks.target" ];
-           after = [ "healthchecks-migration.service" ];
+diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+index dac5f508aa70..3a94f943b426 100644
+--- a/nixos/modules/services/web-apps/miniflux.nix
++++ b/nixos/modules/services/web-apps/miniflux.nix
+@@ -18,14 +18,6 @@ let
+   cfg = config.services.miniflux;
  
--          preStart = ''
--            ${pkg}/opt/healthchecks/manage.py collectstatic --no-input
--            ${pkg}/opt/healthchecks/manage.py remove_stale_contenttypes --no-input
--          ''
--          + lib.optionalString (cfg.settings.DEBUG != "True") "${pkg}/opt/healthchecks/manage.py compress";
+   boolToInt = b: if b then 1 else 0;
 -
-           serviceConfig = commonConfig // {
-             Restart = "always";
-+            ExecStartPre = [
-+              "${pkg}/opt/healthchecks/manage.py collectstatic --no-input"
-+              "${pkg}/opt/healthchecks/manage.py remove_stale_contenttypes --no-input"
-+            ]
-+            ++ lib.optionals (cfg.settings.DEBUG != "True") [ "${pkg}/opt/healthchecks/manage.py compress" ];
-             ExecStart = ''
-               ${pkgs.python3Packages.gunicorn}/bin/gunicorn hc.wsgi \
-                 --bind ${cfg.listenAddress}:${toString cfg.port} \
+-  pgbin = "${config.services.postgresql.package}/bin";
+-  # The hstore extension is no longer needed as of v2.2.14
+-  # and would prevent Miniflux from starting.
+-  preStart = pkgs.writeScript "miniflux-pre-start" ''
+-    #!${pkgs.runtimeShell}
+-    ${pgbin}/psql "miniflux" -c "DROP EXTENSION IF EXISTS hstore"
+-  '';
+ in
+ 
+ {
+@@ -141,7 +133,9 @@ in
+       serviceConfig = {
+         Type = "oneshot";
+         User = config.services.postgresql.superUser;
+-        ExecStart = preStart;
++        # The hstore extension is no longer needed as of v2.2.14
++        # and would prevent Miniflux from starting.
++        ExecStart = ''${config.services.postgresql.package}/bin/psql "miniflux" -c "DROP EXTENSION IF EXISTS hstore"'';
+       };
+     };
+ 
