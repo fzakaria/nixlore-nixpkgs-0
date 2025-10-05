@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postprocessd: add missing libjpeg dependency
-Date: Sun, 05 Oct 2025 09:12:21 +0000
-Message-ID: <444654.c3368885789@nixpkgs.nixlore.dev>
-In-Reply-To: <444654@nixpkgs.nixlore.dev>
-References: <444654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
+Date: Sun, 05 Oct 2025 10:55:02 +0000
+Message-ID: <444973.rc2404415845@nixpkgs.nixlore.dev>
+In-Reply-To: <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
+References: <444973@nixpkgs.nixlore.dev> <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444654#issuecomment-3368885789
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2404415845
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+> @@ -35,6 +35,8 @@ jobs:
+>              into: staging-next
+>            - from: staging-next
+>              into: staging
+> +          - from: master
+> +            into: batch-with-kernel-updates
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2575
+See https://github.com/NixOS/org/pull/172, the branch is created with the name `staging-nixos` now.
+
+
+```suggestion
+            into: staging-nixos
+```
