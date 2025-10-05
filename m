@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-webring: init at 2024-12-18, nixos/go-webring: init module
-Date: Sat, 04 Oct 2025 23:43:42 +0000
-Message-ID: <448026.c3368607439@nixpkgs.nixlore.dev>
-In-Reply-To: <448026@nixpkgs.nixlore.dev>
-References: <448026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.7.0 -> 0.7.2
+Date: Sun, 05 Oct 2025 00:05:24 +0000
+Message-ID: <447692.c3368616311@nixpkgs.nixlore.dev>
+In-Reply-To: <447692@nixpkgs.nixlore.dev>
+References: <447692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448026#issuecomment-3368607439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447692#issuecomment-3368616311
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,46 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448026`
-Commit: [`dbc77edd6aa478849593a01742d7c5c994d56aeb`](https://github.com/NixOS/nixpkgs/commit/dbc77edd6aa478849593a01742d7c5c994d56aeb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbc77edd6aa478849593a01742d7c5c994d56aeb..pull/448026/head))
-Merge: [`5dad10948f77a55b50b4f26a66375ddc5706821d`](https://github.com/NixOS/nixpkgs/commit/5dad10948f77a55b50b4f26a66375ddc5706821d)
+Command: `nixpkgs-review pr 447692`
+Commit: [`ef4ceefe09214ecc0b8a7e80372b601c1abfae18`](https://github.com/NixOS/nixpkgs/commit/ef4ceefe09214ecc0b8a7e80372b601c1abfae18) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef4ceefe09214ecc0b8a7e80372b601c1abfae18..pull/447692/head))
+Merge: [`22d6ba5a855f4c6e04f8a63328f62ab8028f26f3`](https://github.com/NixOS/nixpkgs/commit/22d6ba5a855f4c6e04f8a63328f62ab8028f26f3)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250726114
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18250744174
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
   :white_check_mark: 1 package built:
 
-- go-webring
+- mcp-grafana
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
   :white_check_mark: 1 package built:
 
-- go-webring
+- mcp-grafana
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- go-webring
+- mcp-grafana
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- go-webring
+- mcp-grafana
