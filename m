@@ -1,24 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.locust-cloud: 1.27.0 -> 1.27.2
-Date: Mon, 06 Oct 2025 01:20:14 +0000
-Message-ID: <448754.r3302652115@nixpkgs.nixlore.dev>
-In-Reply-To: <448754@nixpkgs.nixlore.dev>
-References: <448754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.27.4 -> 0.3.28.2
+Date: Mon, 06 Oct 2025 01:20:38 +0000
+Message-ID: <448780.c3369625514@nixpkgs.nixlore.dev>
+In-Reply-To: <448780@nixpkgs.nixlore.dev>
+References: <448780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448754#pullrequestreview-3302652115
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448780#issuecomment-3369625514
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-##### Reviewed points
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`
-- [x] all depending packages build
+Command: `nixpkgs-review pr 448780`
+Commit: `4386aefe998c0eee8b0f06a321fc7ff7844c5085`
 
-Reviewed-by: magicquark <magicquark@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmstudio
