@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gallery-dl: 1.30.8 -> 1.30.9
-Date: Mon, 06 Oct 2025 12:40:02 +0000
-Message-ID: <448283.merged.1759754402@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 12:40:43 +0000
+Message-ID: <448283.c3371440154@nixpkgs.nixlore.dev>
 In-Reply-To: <448283@nixpkgs.nixlore.dev>
 References: <448283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448283#issuecomment-3371440154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d43f044e381daa6e9dcd4129d21f4806a1717f.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-448283-to-release-25.05 origin/release-25.05
+cd .worktree/backport-448283-to-release-25.05
+git switch --create backport-448283-to-release-25.05
+git cherry-pick -x e57aba5313de0f682108a9c78947c0b61b922745
+```
