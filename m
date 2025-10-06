@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] zabbix70: 7.0.16 -> 7.0.19
-Date: Mon, 06 Oct 2025 21:08:03 +0000
-Message-ID: <448691.c3374144813@nixpkgs.nixlore.dev>
-In-Reply-To: <448691@nixpkgs.nixlore.dev>
-References: <448691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-09-22 -> 0.4.0-unstable-2025-10-02
+Date: Mon, 06 Oct 2025 21:08:42 +0000
+Message-ID: <448926.merged.1759784922@nixpkgs.nixlore.dev>
+In-Reply-To: <448926@nixpkgs.nixlore.dev>
+References: <448926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448691#issuecomment-3374144813
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448926
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's give it a try! Building now.
+Merged into master as 43c7ca3360f3ebc6db03a120c68823c5be049e8f.
