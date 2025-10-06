@@ -1,15 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2025-09-17 -> 0-unstable-2025-10-05
-Date: Mon, 06 Oct 2025 16:21:01 +0000
-Message-ID: <448977.merged.1759767661@nixpkgs.nixlore.dev>
-In-Reply-To: <448977@nixpkgs.nixlore.dev>
-References: <448977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oneDNN_2: reintroduce and unbreak, rocmPackages.migraphx: use oneDNN_2
+Date: Mon, 06 Oct 2025 16:23:37 +0000
+Message-ID: <448964.rc2407298988@nixpkgs.nixlore.dev>
+In-Reply-To: <448964.rc2407093265@nixpkgs.nixlore.dev>
+References: <448964@nixpkgs.nixlore.dev> <448964.rc2407093265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448977
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448964#discussion_r2407298988
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e6b6377294e03b96a165845b70b6e50719eec38.
+> diff --git a/pkgs/development/rocm-modules/6/migraphx/default.nix b/pkgs/development/rocm-modules/6/migraphx/default.nix
+> @@ -53,15 +53,22 @@ let
+>        ]
+>      )
+>    );
+> -  oneDNN' = oneDNN.overrideAttrs rec {
+> +  # TODO(@LunNova): stop overriding here once oneDNN 3 is supported
+> +  # Upstream issue: https://github.com/ROCm/AMDMIGraphX/issues/4351
+> +  oneDNN' = oneDNN.overrideAttrs (old: rec {
+
+Sorry about that! I definitely like that it's the ROCm team who's responsible for oneDNN_2 now.
