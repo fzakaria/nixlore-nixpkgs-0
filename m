@@ -1,82 +1,58 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.sasdata: init at 0.11.0
-Date: Mon, 06 Oct 2025 10:24:16 +0000
-Message-ID: <449089.patch.8dec332cd96a@nixpkgs.nixlore.dev>
-In-Reply-To: <449089@nixpkgs.nixlore.dev>
-References: <449089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcec_platform: add cmake 4 support
+Date: Mon, 06 Oct 2025 10:25:35 +0000
+Message-ID: <449090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449089/commits/8dec332cd96adfdb4abebbe6eae2169e305e0a99
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449090
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sasdata/default.nix        | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/sasdata/default.nix
+Add cmake 4 support by taking latest master commit
 
-diff --git a/pkgs/development/python-modules/sasdata/default.nix b/pkgs/development/python-modules/sasdata/default.nix
-new file mode 100644
-index 000000000000..1a358248db4e
---- /dev/null
-+++ b/pkgs/development/python-modules/sasdata/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  hatch-requirements-txt,
-+  hatch-sphinx,
-+  hatch-vcs,
-+  h5py,
-+  lxml,
-+  numpy,
-+  columnize,
-+  pytestCheckHook,
-+}:
-+
-+let
-+  pname = "sasdata";
-+  version = "0.11.0";
-+in
-+buildPythonPackage {
-+  inherit pname version;
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-HIqEFN0Y+A4C6oF8NcI1puBt4SmyoNoAFobHQcYepnI=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-requirements-txt
-+    hatch-sphinx
-+    hatch-vcs
-+    h5py
-+    lxml
-+    numpy
-+  ];
-+
-+  dependencies = [ columnize ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  # need network
-+  disabledTestPaths = [
-+    "test/sasdataloader/utest_extension_registry.py::ExtensionRegistryTests::test_compare_remote_file_to_local"
-+    "test/sasdataloader/utest_sesans.py::sesans_reader::test_full_load"
-+  ];
-+
-+  pythonImportsCheck = [ "sasdata" ];
-+
-+  meta = {
-+    description = "Package for loading and handling SAS data";
-+    homepage = "https://github.com/SasView/sasdata";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ kyehn ];
-+  };
-+}
+Found while building https://github.com/NixOS/nixpkgs/pull/445903.
+
+Broken in https://github.com/NixOS/nixpkgs/pull/394444.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449090
+base-commit: 120e6fd0a1bfc076294c8e096d2a3d6192229c98
