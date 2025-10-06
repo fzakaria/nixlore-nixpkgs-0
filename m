@@ -1,57 +1,43 @@
-From: "haterdotdev" <haterdotdev@users.noreply.github.com>
+From: "albertvala" <hater@hater.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libvdpau-va-gl: update to latest git
-Date: Mon, 06 Oct 2025 19:33:11 +0000
-Message-ID: <449230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libvdpau-va-gl: update to a845e87
+Date: Mon, 06 Oct 2025 19:33:12 +0000
+Message-ID: <449230.patch.e48bcdfd3f07@nixpkgs.nixlore.dev>
+In-Reply-To: <449230@nixpkgs.nixlore.dev>
+References: <449230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449230/commits/e48bcdfd3f07342f068597fe8c9dd2ff3f8cd947
 X-GitHub-Login: haterdotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old version fails to build with modern CMake versions.  This update bumps the package to the latest upstream commit, which updates the CMakeFiles to fix the build.
-
-Closes https://github.com/NixOS/nixpkgs/issues/448918
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Update to the latest commit. Fixes CMake incompatibility.
 ---
+ pkgs/by-name/li/libvdpau-va-gl/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449230
-base-commit: 3980d56ea2aa3e4209ba372c804399b1139dd5cb
+diff --git a/pkgs/by-name/li/libvdpau-va-gl/package.nix b/pkgs/by-name/li/libvdpau-va-gl/package.nix
+index 7741308d9dc1..3701ebfe05bd 100644
+--- a/pkgs/by-name/li/libvdpau-va-gl/package.nix
++++ b/pkgs/by-name/li/libvdpau-va-gl/package.nix
+@@ -15,15 +15,15 @@
+   libGLU,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "libvdpau-va-gl";
+-  version = "0.4.2";
++  version = "0.4.2-unstable-2025-5-18";
+ 
+   src = fetchFromGitHub {
+     owner = "i-rinat";
+     repo = "libvdpau-va-gl";
+-    rev = "v${version}";
+-    sha256 = "0asndybfv8xb0fx73sjjw5kydqrahqkm6n04lh589pbf18s5qlld";
++    rev = "a845e8720d900e4bcc89e7ee16106ce63b44af0d";
++    hash = "sha256-CtpyWod+blqC3u12MaQyqFOXurCP5Rb2PYq7PoaoASA=";
+   };
+ 
+   nativeBuildInputs = [
