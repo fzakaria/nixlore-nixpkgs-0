@@ -1,30 +1,31 @@
 From: "Marius DAVID" <git@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.explorerscript: Relax pybind11 version (fix compilation)
-Date: Mon, 06 Oct 2025 16:31:57 +0000
-Message-ID: <449192.patch.9561eb6ddf33@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maintainers: update marius851000 mail
+Date: Mon, 06 Oct 2025 16:31:58 +0000
+Message-ID: <449192.patch.d4ffcfe8eea4@nixpkgs.nixlore.dev>
 In-Reply-To: <449192@nixpkgs.nixlore.dev>
 References: <449192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192/commits/9561eb6ddf33fead23563fb3aa29c3ad538c4a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192/commits/d4ffcfe8eea43a10c5c60a7d56e4c87d00964d53
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/explorerscript/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
-index e612e1fe1d9b..9ea011866ca0 100644
---- a/pkgs/development/python-modules/explorerscript/default.nix
-+++ b/pkgs/development/python-modules/explorerscript/default.nix
-@@ -28,6 +28,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace-fail "pybind11>=2.13.6, < 2.14" "pybind11" \
-       --replace-fail "scikit-build-core>=0.10.7, < 0.11" "scikit-build-core"
-   '';
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f55f28805d45..2809aed6688f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15826,7 +15826,7 @@
+     githubId = 13599169;
+   };
+   marius851000 = {
+-    email = "mariusdavid@laposte.net";
++    email = "nix@mariusdavid.fr";
+     name = "Marius David";
+     github = "marius851000";
+     githubId = 22586596;
