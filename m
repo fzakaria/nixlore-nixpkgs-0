@@ -1,39 +1,55 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.14.0 -> 0.14.3
-Date: Mon, 06 Oct 2025 10:32:20 +0000
-Message-ID: <449071.c3370948271@nixpkgs.nixlore.dev>
-In-Reply-To: <449071@nixpkgs.nixlore.dev>
-References: <449071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.haxl: work around broken Setup.hs
+Date: Mon, 06 Oct 2025 10:34:16 +0000
+Message-ID: <449093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449071#issuecomment-3370948271
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449093
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha?rgh-link-date=2025-10-06T10%3A27%3A41Z)
-> 
-> Command: `nixpkgs-review pr 449071` Commit: [`0dde2726488bbbab181882bd5802fdfbaf1b3a42`](https://github.com/NixOS/nixpkgs/commit/0dde2726488bbbab181882bd5802fdfbaf1b3a42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0dde2726488bbbab181882bd5802fdfbaf1b3a42..pull/449071/head)) Merge: [`c8f1afbe66ad6508840acfd34fdd6adb2fbf8a9e`](https://github.com/NixOS/nixpkgs/commit/c8f1afbe66ad6508840acfd34fdd6adb2fbf8a9e)
-> 
-> Logs: [delafthi/nixpkgs-review-gha/actions/runs/18277519964](https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18277519964)
-> ### `x86_64-linux`
-> ❌ 1 package failed to build:
-> 
-> 
-> ### `aarch64-linux`
-> ❌ 1 package failed to build:
-> 
->     * opencode
-> 
-> 
-> ### `x86_64-darwin` (sandbox = true)
-> ❌ 1 package failed to build:
-> 
-> 
-> ### `aarch64-darwin` (sandbox = true)
-> ❌ 1 package failed to build:
+pkgs.codd depends on this package which wasn't previously apparent since it is not part of our haskell-updates jobset.
 
-It seems the opencode updater didn't update the other hashes.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449093
+base-commit: d7448200ec534e5f4566d25aa57cb19a24b2dffa
