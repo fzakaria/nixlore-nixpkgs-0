@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: allow backports of the latest Go version to the stable release
-Date: Mon, 06 Oct 2025 13:39:35 +0000
-Message-ID: <448881.c3371718101@nixpkgs.nixlore.dev>
-In-Reply-To: <448881@nixpkgs.nixlore.dev>
-References: <448881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 25.8.7.3-lts -> 25.8.8.26-lts
+Date: Mon, 06 Oct 2025 13:40:12 +0000
+Message-ID: <449052.r3304731518@nixpkgs.nixlore.dev>
+In-Reply-To: <449052@nixpkgs.nixlore.dev>
+References: <449052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448881#issuecomment-3371718101
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449052#pullrequestreview-3304731518
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #449142
+Approved.
+
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
