@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libversion: 3.0.3 -> 3.0.4
-Date: Mon, 06 Oct 2025 22:06:59 +0000
-Message-ID: <449270.patch.8f2f7371fdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <449270@nixpkgs.nixlore.dev>
-References: <449270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-language-tools: 0.6.0 -> 0.6.1
+Date: Mon, 06 Oct 2025 22:07:15 +0000
+Message-ID: <449234.merged.1759788435@nixpkgs.nixlore.dev>
+In-Reply-To: <449234@nixpkgs.nixlore.dev>
+References: <449234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449270/commits/8f2f7371fdb16250b5371cf4b17a85fd45a27200
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449234
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libversion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libversion/package.nix b/pkgs/by-name/li/libversion/package.nix
-index c1f1af764b0d..844ec4889c4c 100644
---- a/pkgs/by-name/li/libversion/package.nix
-+++ b/pkgs/by-name/li/libversion/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libversion";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "repology";
-     repo = "libversion";
-     rev = version;
--    hash = "sha256-REmXD0NFd7Af01EU/f2IGoTKiju6ErTI7WUinvrAzaA=";
-+    hash = "sha256-USgSwAdRHEepq9ZTDHVWkPsZjljfh9sEWOZRfu0H7Go=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as a58b19d5c371f8703c23992ab43048314c0d675e.
