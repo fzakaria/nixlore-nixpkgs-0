@@ -1,27 +1,33 @@
 From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 8.1.1
-Date: Mon, 06 Oct 2025 18:00:46 +0000
-Message-ID: <447776.c3373127605@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 18:01:31 +0000
+Message-ID: <447776.r3306356451@nixpkgs.nixlore.dev>
 In-Reply-To: <447776@nixpkgs.nixlore.dev>
 References: <447776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447776#issuecomment-3373127605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447776#pullrequestreview-3306356451
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I reviewed the [7.7.5->8.1.1](https://github.com/Jeffser/Alpaca/compare/7.7.5...8.1.1) diff and tested the newly added features, LGTM.
 
-Command: `nixpkgs-review pr 447776`
-Commit: `a33603a30728fc7faf38c0f7ff621bb674abc57c`
+~~It currently fail to build on `master`, but this is due to `ctranslate2` being broken.~~
 
----
-### `x86_64-linux`
+  nix log
+CMake Error at third_party/cpu_features/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 has been removed from CMake.
 
-  :x: 1 package failed to build:
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
 
-- alpaca
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+
+EDIT: For clarity, I compared the diff against version `7.7.5`, as that was the version of `alpaca` in my (now closed) PR, which I had already tested and reviewed against `6.1.7`.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
