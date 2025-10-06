@@ -1,26 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop myself
-Date: Mon, 06 Oct 2025 17:59:25 +0000
-Message-ID: <449200.rc2407731999@nixpkgs.nixlore.dev>
-In-Reply-To: <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
-References: <449200@nixpkgs.nixlore.dev> <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pysmartthings: 3.3.0 -> 3.3.1
+Date: Mon, 06 Oct 2025 17:59:33 +0000
+Message-ID: <449158.c3373122584@nixpkgs.nixlore.dev>
+In-Reply-To: <449158@nixpkgs.nixlore.dev>
+References: <449158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449200#discussion_r2407731999
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449158#issuecomment-3373122584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alliance/package.nix b/pkgs/by-name/al/alliance/package.nix
-> @@ -74,7 +74,7 @@ stdenv.mkDerivation {
->      description = "(deprecated) Complete set of free CAD tools and portable libraries for VLSI design";
->      homepage = "http://coriolis.lip6.fr/";
->      license = with licenses; gpl2Plus;
-> -    maintainers = with maintainers; [ l-as ];
-> +    maintainers = [];
+## `nixpkgs-review` result
 
-```suggestion
-    maintainers = [ ];
-```
-same for other packages, needs the space to fix lint error. or just `nix fmt`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449158`
+Commit: `cfcaf23a8ff6497804ab4fbf9ec47a4e0169bae1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.smartthings
+- python312Packages.pysmartthings
+- python312Packages.pysmartthings.dist
+- python313Packages.pysmartthings
+- python313Packages.pysmartthings.dist
