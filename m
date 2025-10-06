@@ -1,24 +1,27 @@
-From: "cmdorexe" <cmdorexe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1c enterprise client: init at (8.3.27.1606)
-Date: Mon, 06 Oct 2025 15:53:32 +0000
-Message-ID: <447739.c3372440238@nixpkgs.nixlore.dev>
-In-Reply-To: <447739@nixpkgs.nixlore.dev>
-References: <447739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] guile: Clean up derivations, make a generic guile builder
+Date: Mon, 06 Oct 2025 16:47:50 +0000
+Message-ID: <447898.rc2407411698@nixpkgs.nixlore.dev>
+In-Reply-To: <447898@nixpkgs.nixlore.dev>
+References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447739#issuecomment-3372440238
-X-GitHub-Login: cmdorexe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#discussion_r2407411698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acid-bong, thank you very much for your time and effort in reviewing our changes.
+> diff --git a/pkgs/development/interpreters/guile/3.0/default.nix b/pkgs/development/interpreters/guile/3.0/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  postInstall = ''
+> +    sed -i "$out/lib/pkgconfig/guile"-*.pc    \
+> +        -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+> +            s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
+> +            s|-lcrypt|-L${libxcrypt}/lib -lcrypt|g ;
+> +            s|^Cflags:\(.*\)$|Cflags: -I${libunistring.dev}/include \1|g ;
+> +            s|includedir=$out|includedir=$dev|g
+> +            "
 
-Initially, this PR was about only one package, but during the work it was splited now for includes 3(4) packages(Client depends  Server and Common; Server depends common).  So I tried to format all changes according to the community practices.
-
-Could you please check if correct formatted?
-1c-enterprise-client working well, package is stable now. The 1c-enterprise-server needs additional configuration (systemd, usr1cv8, grp1c8, etc.).
-
-This PR primarily focuses on the 1c-enterprise-client.
-
-My best regards.
+I think we should use substituteInPlace here
