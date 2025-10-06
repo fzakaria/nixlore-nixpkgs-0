@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilite: 3.5.25 -> 3.5.26
-Date: Mon, 06 Oct 2025 00:57:10 +0000
-Message-ID: <445048.c3369598397@nixpkgs.nixlore.dev>
-In-Reply-To: <445048@nixpkgs.nixlore.dev>
-References: <445048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jugglinglab: add desktop entry
+Date: Mon, 06 Oct 2025 01:01:47 +0000
+Message-ID: <444855.c3369602736@nixpkgs.nixlore.dev>
+In-Reply-To: <444855@nixpkgs.nixlore.dev>
+References: <444855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445048#issuecomment-3369598397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444855#issuecomment-3369602736
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,56 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 445048`
-Commit: [`3fef34abf5c0620e9968aed4b62d577214c60099`](https://github.com/NixOS/nixpkgs/commit/3fef34abf5c0620e9968aed4b62d577214c60099) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fef34abf5c0620e9968aed4b62d577214c60099..pull/445048/head))
-Merge: [`e023cd9f495eac66851f18352dee31f18f14b289`](https://github.com/NixOS/nixpkgs/commit/e023cd9f495eac66851f18352dee31f18f14b289)
+Command: `nixpkgs-review pr 444855`
+Commit: [`e15e771f4408569dff4469980d0b5e7c0243e0b2`](https://github.com/NixOS/nixpkgs/commit/e15e771f4408569dff4469980d0b5e7c0243e0b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e15e771f4408569dff4469980d0b5e7c0243e0b2..pull/444855/head))
+Merge: [`15607b61a5cb43fc099faa5bd09069417033eeef`](https://github.com/NixOS/nixpkgs/commit/15607b61a5cb43fc099faa5bd09069417033eeef)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264105423
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264106944
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- reposilite
-- reposilitePlugins.checksum
-- reposilitePlugins.groovy
-- reposilitePlugins.migration
-- reposilitePlugins.prometheus
-- reposilitePlugins.swagger
+- jugglinglab
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- reposilite
-- reposilitePlugins.checksum
-- reposilitePlugins.groovy
-- reposilitePlugins.migration
-- reposilitePlugins.prometheus
-- reposilitePlugins.swagger
+- jugglinglab
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- reposilite
-- reposilitePlugins.checksum
-- reposilitePlugins.groovy
-- reposilitePlugins.migration
-- reposilitePlugins.prometheus
-- reposilitePlugins.swagger
+- jugglinglab
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- reposilite
-- reposilitePlugins.checksum
-- reposilitePlugins.groovy
-- reposilitePlugins.migration
-- reposilitePlugins.prometheus
-- reposilitePlugins.swagger
+- jugglinglab
