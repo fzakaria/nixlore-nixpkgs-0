@@ -1,40 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: use release config
-Date: Mon, 06 Oct 2025 05:10:48 +0000
-Message-ID: <443142.c3369948805@nixpkgs.nixlore.dev>
-In-Reply-To: <443142@nixpkgs.nixlore.dev>
-References: <443142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dumpyara: init at 1.1.0
+Date: Mon, 06 Oct 2025 18:04:36 +0000
+Message-ID: <443108.rc2407754856@nixpkgs.nixlore.dev>
+In-Reply-To: <443108.rc2386776743@nixpkgs.nixlore.dev>
+References: <443108@nixpkgs.nixlore.dev> <443108.rc2386776743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443142#issuecomment-3369948805
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108#discussion_r2407754856
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/du/dumpyara-unwrapped/package.nix b/pkgs/by-name/du/dumpyara-unwrapped/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  nix-update-script,
+> +  _7zz,
+> +  android-tools,
+> +  erofs-utils,
+> +}:
+> +python3Packages.buildPythonApplication {
+> +  pname = "dumpyara-unwrapped";
+> +  version = "1.0.10-unstable-2025-09-15";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 443142`
-Commit: [`47e55f4c37e3aedda218d76cf4d9ad99b260e849`](https://github.com/NixOS/nixpkgs/commit/47e55f4c37e3aedda218d76cf4d9ad99b260e849) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47e55f4c37e3aedda218d76cf4d9ad99b260e849..pull/443142/head))
-Merge: [`75028c240cd4ceaeb9f1fd3e8631612c958d71c8`](https://github.com/NixOS/nixpkgs/commit/75028c240cd4ceaeb9f1fd3e8631612c958d71c8)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18268028951
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- blender
-- blender-hip
-- blendfarm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- blender
-- blendfarm
+Thanks, fixed.
