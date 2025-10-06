@@ -1,19 +1,15 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oneDNN_2: reintroduce and unbreak, rocmPackages.migraphx: use oneDNN_2
-Date: Mon, 06 Oct 2025 13:09:10 +0000
-Message-ID: <448964.c3371559899@nixpkgs.nixlore.dev>
-In-Reply-To: <448964@nixpkgs.nixlore.dev>
-References: <448964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samira: init at 0.5.1
+Date: Mon, 06 Oct 2025 13:09:36 +0000
+Message-ID: <448968.merged.1759756176@nixpkgs.nixlore.dev>
+In-Reply-To: <448968@nixpkgs.nixlore.dev>
+References: <448968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448964#issuecomment-3371559899
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448968
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> hipblaslt> Subprocess killed
-> ```
-
-Least resource-intensive ROCm package
+Merged into master as 029b4824cbfc2007f1c5834fc717d4ff3b1d6636.
