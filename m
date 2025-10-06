@@ -1,46 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-q-cli: 1.14.1 -> 1.17.1
-Date: Mon, 06 Oct 2025 06:13:50 +0000
-Message-ID: <449034.patch.98dc7af1ab8f@nixpkgs.nixlore.dev>
-In-Reply-To: <449034@nixpkgs.nixlore.dev>
-References: <449034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
+Date: Mon, 06 Oct 2025 06:17:20 +0000
+Message-ID: <448901.rc2405023648@nixpkgs.nixlore.dev>
+In-Reply-To: <448901.rc2405011153@nixpkgs.nixlore.dev>
+References: <448901@nixpkgs.nixlore.dev> <448901.rc2405011153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449034/commits/98dc7af1ab8fb38be111168625e013e29e059419
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#discussion_r2405023648
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-q-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [
+> +      adda
+> +      dzervas
+> +      randoneering
+> +    ];
+> +    mainProgram = "atuin-desktop";
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/by-name/am/amazon-q-cli/package.nix b/pkgs/by-name/am/amazon-q-cli/package.nix
-index e861befe2f92..8690a64d5509 100644
---- a/pkgs/by-name/am/amazon-q-cli/package.nix
-+++ b/pkgs/by-name/am/amazon-q-cli/package.nix
-@@ -7,20 +7,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "amazon-q-cli";
--  version = "1.14.1";
-+  version = "1.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "amazon-q-developer-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RZUe08hPcfPuovfDqndytjz+OVwd3SGvAhWp5XMm+jU=";
-+    hash = "sha256-bRin4JKnBsWLvk+dIwHWAf4KKD1n6FOf2wICYNZpHd4=";
-   };
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
-   ];
- 
--  cargoHash = "sha256-qcuxJf038260hr/1Mi5hgWC4Nwmj2xkt4XFkdfgs4QQ=";
-+  cargoHash = "sha256-Isa7kxnov4D+Sd7b4LJW52TIR864CDFkAjAHJoVQRcA=";
- 
-   cargoBuildFlags = [
-     "-p"
+I did not want to mark Darwin as broken just yet (it should work), but maybe it is better to do it now before forgetting. Will do. Did you try running this derivation on Windows? I do not want to suggest we support that when no one is actually testing it.
