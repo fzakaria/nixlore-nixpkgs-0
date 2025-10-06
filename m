@@ -1,27 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librespeed: init
-Date: Mon, 06 Oct 2025 01:02:01 +0000
-Message-ID: <448889.rc2404763644@nixpkgs.nixlore.dev>
-In-Reply-To: <448889.patch.75895d79b2b1@nixpkgs.nixlore.dev>
-References: <448889@nixpkgs.nixlore.dev> <448889.patch.75895d79b2b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.locust-cloud: 1.27.0 -> 1.27.2
+Date: Mon, 06 Oct 2025 01:04:51 +0000
+Message-ID: <448754.rc2404765081@nixpkgs.nixlore.dev>
+In-Reply-To: <448754.patch.6d084df2e3fc@nixpkgs.nixlore.dev>
+References: <448754@nixpkgs.nixlore.dev> <448754.patch.6d084df2e3fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2404763644
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448754#discussion_r2404765081
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librespeed-rust/package.nix b/pkgs/by-name/li/librespeed-rust/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/python-modules/locust-cloud/default.nix b/pkgs/development/python-modules/locust-cloud/default.nix
+> @@ -40,9 +44,37 @@ buildPythonPackage rec {
 > [...]
-> +
-> +  postPatch = ''
-> +    # error: linker `aarch64-linux-gnu-gcc` not found
-> +    # rm .cargo/config.toml
-> +    ln -s ${./Cargo.lock} Cargo.lock
+> +    export LOCUSTCLOUD_PASSWORD=dummy
 > +  '';
 > +
-> +  cargoLock.lockFile = ./Cargo.lock;
+> +  disabledTests = [
+> +    # AssertionError
+> +    "test_recursive_imports"
+> +    "test_from_import_file"
+> +  ];
 
-I might not be entirely up to date here, but I thought that vendoring lockfiles was something we didn't do in nixpkgs anymore? Would it work to just set `cargoHash` instead?
+Thank you for adding the tests.
+
+These two tests pass on my machine (x86_64-linux, built with Python 313 and 312). Do you have more details about the failures?
