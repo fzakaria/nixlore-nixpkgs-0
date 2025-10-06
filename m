@@ -1,35 +1,25 @@
-From: "Albin" <albin@mullvad.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-grpc-java: fix macos builds
-Date: Mon, 06 Oct 2025 12:26:43 +0000
-Message-ID: <449117.patch.50695cb5e635@nixpkgs.nixlore.dev>
-In-Reply-To: <449117@nixpkgs.nixlore.dev>
-References: <449117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcec_platform: add cmake 4 support
+Date: Mon, 06 Oct 2025 12:29:01 +0000
+Message-ID: <449090.rc2406016918@nixpkgs.nixlore.dev>
+In-Reply-To: <449090.patch.81a06528427e@nixpkgs.nixlore.dev>
+References: <449090@nixpkgs.nixlore.dev> <449090.patch.81a06528427e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449117/commits/50695cb5e6356f9b3fcd70aa6ac5398444d29e3d
-X-GitHub-Login: albin-mullvad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449090#discussion_r2406016918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix macos builds of protoc-gen-grpc-java by only using
-autoPatchelfHook on linux systems.
----
- pkgs/by-name/pr/protoc-gen-grpc-java/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libcec/platform.nix b/pkgs/development/libraries/libcec/platform.nix
+> @@ -5,15 +5,15 @@
+>    cmake,
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation {
+>    pname = "p8-platform";
+>    version = "2.1.0.1";
 
-diff --git a/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-index 5d2dbdf68d18..a988d9bcc4e0 100644
---- a/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-@@ -46,9 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
-   dontConfigure = true;
-   dontBuild = true;
- 
--  nativeBuildInputs = [
-+  nativeBuildInputs = (lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]) ++ [
-     makeWrapper
--    autoPatchelfHook
-   ];
-   buildInputs = [ stdenv.cc.cc ];
- 
+This must be updated with the unstable pattern
