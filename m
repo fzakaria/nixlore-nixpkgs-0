@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] harfbuzz: 11.5.0 -> 12.1.0
-Date: Mon, 06 Oct 2025 16:32:40 +0000
-Message-ID: <449194.closed.1759768360@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 16:32:41 +0000
+Message-ID: <449194.reopened.1759768361@nixpkgs.nixlore.dev>
 In-Reply-To: <449194@nixpkgs.nixlore.dev>
 References: <449194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
