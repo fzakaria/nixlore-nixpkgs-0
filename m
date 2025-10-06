@@ -1,12 +1,12 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] futility: init at 0-release-R144-16503.B
-Date: Mon, 06 Oct 2025 13:21:52 +0000
-Message-ID: <449137.patch.3fe7909d82a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] loki-tool: init at 0-unstable-2016-06-27
+Date: Mon, 06 Oct 2025 13:21:53 +0000
+Message-ID: <449137.patch.da751d8fbd64@nixpkgs.nixlore.dev>
 In-Reply-To: <449137@nixpkgs.nixlore.dev>
 References: <449137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449137/commits/3fe7909d82a66215b5899c4cea2f9614064e7b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449137/commits/da751d8fbd642192597abfa162b6f8457060afd1
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,68 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/fu/futility/package.nix | 55 ++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/fu/futility/package.nix
+ pkgs/by-name/lo/loki-tool/package.nix | 47 +++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/lo/loki-tool/package.nix
 
-diff --git a/pkgs/by-name/fu/futility/package.nix b/pkgs/by-name/fu/futility/package.nix
+diff --git a/pkgs/by-name/lo/loki-tool/package.nix b/pkgs/by-name/lo/loki-tool/package.nix
 new file mode 100644
-index 000000000000..0736278838a2
+index 000000000000..2d66138e1d2d
 --- /dev/null
-+++ b/pkgs/by-name/fu/futility/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/lo/loki-tool/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchgit,
-+  openssl,
-+  pkg-config,
-+  nss,
++  fetchFromGitHub,
 +}:
-+let
-+  url = "https://chromium.googlesource.com/chromiumos/platform/vboot_reference";
-+  branch = "release-R145-16552.B";
-+in
 +stdenv.mkDerivation {
-+  pname = "futility";
-+  version = "0-${branch}";
++  pname = "loki-tool";
++  version = "0-unstable-2016-06-27";
 +
-+  src = fetchgit {
-+    inherit url;
-+    rev = "refs/heads/${branch}";
-+    hash = "sha256-LctTKkf8nTVcrErMiAkvSCYkZnBoTYjqxWj0xADi0Q4=";
++  src = fetchFromGitHub {
++    owner = "djrbliss";
++    repo = "loki";
++    rev = "784e86f981b7b1c30bd0d6b401f071e47e738eb8";
++    hash = "sha256-yeLTQP8TYDkaMmynRxmATPi2/5VxkUZsYd44UQwz4PY=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  strictDeps = true;
 +
-+  buildInputs = [
-+    openssl
-+    nss
-+  ];
-+
++  # Static build does not work on darwin due to linker issues
 +  postPatch = ''
-+    patchShebangs ./scripts
-+    substituteInPlace ./scripts/getversion.sh \
-+      --replace-fail "unknown" "${branch}"
++    substituteInPlace Makefile --replace-fail \
++      "CFLAGS += -g -static -Wall" "CFLAGS += -g -Wall"
 +  '';
 +
-+  makeFlags = [
-+    "UB_DIR=$(out)/bin"
-+    "USE_FLASHROM=0"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "HAVE_MACOS=1" ];
++  # Default build target tries to compile binary for Android
++  buildPhase = ''
++    runHook preBuild
++    make CC=cc loki_tool
++    runHook postBuild
++  '';
 +
-+  buildFlags = "futil";
-+
-+  installTargets = "futil_install";
++  # Upstream has no install target
++  installPhase = ''
++    runHook preInstall
++    install -Dm555 loki_tool -t $out/bin
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    homepage = url;
-+    description = "ChromeOS firmware utility";
-+    license = lib.licenses.bsd3;
++    homepage = "https://github.com/djrbliss/loki";
++    description = "Tool for custom firmware on AT&T/Verizon Samsung and LG devices";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +    teams = [ lib.teams.android ];
-+    mainProgram = "futility";
-+    badPlatforms = lib.platforms.darwin;
++    mainProgram = "loki_tool";
 +  };
 +}
