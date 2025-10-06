@@ -1,42 +1,27 @@
-From: "sadorowo" <sadorowo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] invidious: pass configuration in INVIDIOUS_CONFIG as YAML
-Date: Mon, 06 Oct 2025 17:31:00 +0000
-Message-ID: <448855.c3372992805@nixpkgs.nixlore.dev>
-In-Reply-To: <448855@nixpkgs.nixlore.dev>
-References: <448855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] minimal-bootstrap: lots of updates
+Date: Mon, 06 Oct 2025 17:53:32 +0000
+Message-ID: <448701.rc2407702564@nixpkgs.nixlore.dev>
+In-Reply-To: <448701.patch.5d6cff8d64af@nixpkgs.nixlore.dev>
+References: <448701@nixpkgs.nixlore.dev> <448701.patch.5d6cff8d64af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#issuecomment-3372992805
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448701#discussion_r2407702564
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I realized that I am a little dumb, from the beginning I have had `invidious_companion` in wrong format. It should be ARRAY, not a single object:
-```diff
-settings = {
--  invidious_companion.private_url = "http://127.0.0.1:8282";
-+  invidious_companion = [
-+    { private_url = "http://127.0.0.1:8282/companion"; }
-+  ];
-};
-```
-It must be like that because that's how Invidious expect these values in the config:
-```diff
-invidious_companion:
--  private_url: https://1.2.3.4:1234
-+  - private_url: https://1.2.3.4:1234/companion
-```
-I've tested my PR, and with these changes everything is still working fine.
-I think we can go ahead and merge it especially since Invidious uses YAML as its native configuration format, and I couldn't find a single example on GitHub where `INVIDIOUS_CONFIG` is provided in JSON.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
+> @@ -40,15 +40,6 @@ fetchFromGitHub {
+> [...]
+> -    # aarch64: syscall: mkdir -> mkdirat
+> -    # https://github.com/oriansj/M2libc/pull/17
+> -    patch -Np1 -d $out/M2libc -i ${
+> -      (fetchpatch {
+> -        url = "https://github.com/oriansj/M2libc/commit/ff7c3023b3ab6cfcffc5364620b25f8d0279e96b.patch";
+> -        hash = "sha256-QAKddv4TixIQHpFa9SVu9fAkeKbzhQaxjaWzW2yJy7A=";
+> -      })
+> -    }
 
-I've kept the settings and other merged files in JSON for simplicity. Changing that would either require users to rewrite their entire configs in YAML (very bad), or force us to duplicate code - using `jq` for `<25.11` and `yq-go` for `>=25.11`
-
-It's up to you to decide.
-
-Edit: and by the way, I could have simplified this entire PR into changing one line + typo (`invidous` -> `invidious`):
-```diff
-- export INVIDIOUS_CONFIG="$(${pkgs.jq}/bin/jq -s 'reduce .[] as $item ({}; . * $item)' <<<"''${configParts[*]}")"
-+ mergedConfig="$(${pkgs.jq}/bin/jq -s 'reduce .[] as $item ({}; . * $item)' <<<"''${configParts[*]}")"
-+ export INVIDIOUS_CONFIG=$(echo "$mergedConfig" | ${pkgs.yq-go}/bin/yq -P)
-```
+Cool!
