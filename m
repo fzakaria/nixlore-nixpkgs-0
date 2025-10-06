@@ -1,68 +1,93 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.tccbox: init at 0-unstable-2025-08-26
-Date: Mon, 06 Oct 2025 10:24:13 +0000
-Message-ID: <449089.patch.124f225546d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.hatch-build-scripts: init at 1.0.0
+Date: Mon, 06 Oct 2025 10:24:14 +0000
+Message-ID: <449089.patch.00690cf37482@nixpkgs.nixlore.dev>
 In-Reply-To: <449089@nixpkgs.nixlore.dev>
 References: <449089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449089/commits/124f225546d7150b33c4f52d38ba62ab2974a5fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449089/commits/00690cf374823d0aef5d527b33e4d7c8e9870dfe
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tccbox/default.nix         | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/tccbox/default.nix
+ .../hatch-build-scripts/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hatch-build-scripts/default.nix
 
-diff --git a/pkgs/development/python-modules/tccbox/default.nix b/pkgs/development/python-modules/tccbox/default.nix
+diff --git a/pkgs/development/python-modules/hatch-build-scripts/default.nix b/pkgs/development/python-modules/hatch-build-scripts/default.nix
 new file mode 100644
-index 000000000000..30d8bff69bd8
+index 000000000000..79b3b5650d8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/tccbox/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/hatch-build-scripts/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  tinycc,
-+  setuptools,
-+  pytestCheckHook,
++  hatchling,
++  hatch-vcs,
 +}:
 +
++let
++  version = "1.0.0";
++in
 +buildPythonPackage {
-+  pname = "tccbox";
-+  version = "0-unstable-2025-08-26";
++  pname = "hatch-build-scripts";
++  inherit version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "metab0t";
-+    repo = "tccbox";
-+    rev = "c46dd0587b70fae9b0be2bf76a2ba13e3f293d3a";
-+    hash = "sha256-cCaDbFDiQmmKY+MhALT5FY7e5929qzyvVJhhnmo6BIY=";
++    owner = "rmorshea";
++    repo = "hatch-build-scripts";
++    tag = "v${version}";
++    hash = "sha256-umqtfUGmmZ/j/E8JY+s6REmDeTYwbcE1jZ7w4nczazs=";
 +  };
 +
-+  postPatch = ''
-+    mkdir tinycc
-+    cp --recursive ${tinycc.out} tinycc/tcc_dist
-+    sed -i '/^[[:space:]]*build_tinycc()[[:space:]]*$/d' setup.py
-+  '';
++  build-system = [ hatchling ];
 +
-+  build-system = [ setuptools ];
++  dependencies = [ hatch-vcs ];
 +
-+  postCheck = ''
-+    tinycc/tcc_dist/bin/tcc test/fib.c -o test/fib
-+    test/fib
-+  '';
-+
-+  pythonImportsCheck = [ "tccbox" ];
++  pythonImportsCheck = [ "hatch_build_scripts" ];
 +
 +  meta = {
-+    description = "PyPI package of tiny c compiler";
-+    homepage = "https://github.com/metab0t/tccbox";
-+    license = lib.licenses.lgpl2Only;
++    description = "Plugin for Hatch that runs build scripts and saves their artifacts";
++    homepage = "https://github.com/rmorshea/hatch-build-scripts";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ kyehn ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e8ef24a53722..91ab6256234f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6685,6 +6685,8 @@ self: super: with self; {
+ 
+   hatch-babel = callPackage ../development/python-modules/hatch-babel { };
+ 
++  hatch-build-scripts = callPackage ../development/python-modules/hatch-build-scripts { };
++
+   hatch-deps-selector = callPackage ../development/python-modules/hatch-deps-selector { };
+ 
+   hatch-docstring-description =
+@@ -16709,6 +16711,8 @@ self: super: with self; {
+ 
+   sarif-tools = callPackage ../development/python-modules/sarif-tools { };
+ 
++  sasdata = callPackage ../development/python-modules/sasdata { };
++
+   sasmodels = callPackage ../development/python-modules/sasmodels { };
+ 
+   sat-tmp = callPackage ../development/python-modules/sat-tmp { };
+@@ -18407,6 +18411,8 @@ self: super: with self; {
+ 
+   tbm-utils = callPackage ../development/python-modules/tbm-utils { };
+ 
++  tccbox = callPackage ../development/python-modules/tccbox { };
++
+   tcolorpy = callPackage ../development/python-modules/tcolorpy { };
+ 
+   tcxfile = callPackage ../development/python-modules/tcxfile { };
