@@ -1,24 +1,60 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/*: fix docs to use "returns" instead of "return"
-Date: Mon, 06 Oct 2025 12:30:16 +0000
-Message-ID: <442388.c3371402777@nixpkgs.nixlore.dev>
-In-Reply-To: <442388@nixpkgs.nixlore.dev>
-References: <442388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 7.5.0 -> 8.0.0
+Date: Mon, 06 Oct 2025 13:32:08 +0000
+Message-ID: <442236.c3371678846@nixpkgs.nixlore.dev>
+In-Reply-To: <442236@nixpkgs.nixlore.dev>
+References: <442236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442388#issuecomment-3371402777
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442236#issuecomment-3371678846
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Stunkymonkey] if you're down for it. It happily accept more PRs to improve docs consistency regarding this (or other) topics 😃 this is very valuable 👍
+## `nixpkgs-review` result
 
-Any way to semi-automate this? What about the following procedure:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-1. Extract first word from each function documentation.
-2. Keep only unique words.
-3. Manually or somehow semi-automatically define word mappings, like `return -> returns`.
-4. Apply word mapping to function documentations.
+Command: `nixpkgs-review pr 442236`
+Commit: [`e372494a0a9dee81b6cf19f426e3a7233d0c56b9`](https://github.com/NixOS/nixpkgs/commit/e372494a0a9dee81b6cf19f426e3a7233d0c56b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e372494a0a9dee81b6cf19f426e3a7233d0c56b9..pull/442236/head))
+Merge: [`bdcfa47d614793bc432733548bee48390eb408fc`](https://github.com/NixOS/nixpkgs/commit/bdcfa47d614793bc432733548bee48390eb408fc)
 
-Assuming the word collection from (3) should be fairly low, this sounds possible.
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18282242981
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- streamlink
+- streamlink-twitch-gui-bin
+- streamlink.dist
+- wtwitch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- streamlink
+- streamlink.dist
+- wtwitch
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- streamlink
+- streamlink.dist
+- wtwitch
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- streamlink
+- streamlink.dist
+- wtwitch
