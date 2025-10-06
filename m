@@ -1,51 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jugglinglab: add desktop entry
-Date: Mon, 06 Oct 2025 01:01:47 +0000
-Message-ID: <444855.c3369602736@nixpkgs.nixlore.dev>
-In-Reply-To: <444855@nixpkgs.nixlore.dev>
-References: <444855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OWNERS: add `rocm` team to rocm-modules
+Date: Mon, 06 Oct 2025 01:03:52 +0000
+Message-ID: <444734.rc2404764571@nixpkgs.nixlore.dev>
+In-Reply-To: <444734.rc2404634722@nixpkgs.nixlore.dev>
+References: <444734@nixpkgs.nixlore.dev> <444734.rc2404634722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444855#issuecomment-3369602736
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444734#discussion_r2404764571
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -190,6 +190,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+>  /pkgs/top-level/release-cuda.nix              @NixOS/cuda-maintainers
+>  /pkgs/development/cuda-modules                @NixOS/cuda-maintainers
+>  
+> +# ROCm
+> +/pkgs/development/rocm-modules                @NixOS/rocm-maintainers
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Happy to make the change. Looks like I am able to do it. The UI warns me that this will break mentions with the old team name on GitHub.
 
-Command: `nixpkgs-review pr 444855`
-Commit: [`e15e771f4408569dff4469980d0b5e7c0243e0b2`](https://github.com/NixOS/nixpkgs/commit/e15e771f4408569dff4469980d0b5e7c0243e0b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e15e771f4408569dff4469980d0b5e7c0243e0b2..pull/444855/head))
-Merge: [`15607b61a5cb43fc099faa5bd09069417033eeef`](https://github.com/NixOS/nixpkgs/commit/15607b61a5cb43fc099faa5bd09069417033eeef)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264106944
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jugglinglab
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jugglinglab
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jugglinglab
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jugglinglab
+@wolfgangwalther @LunNova is that really what we want? The team has existed since 2022, it's now new:
+https://github.com/NixOS/nixpkgs/commit/5cb74a90292cc3c4c5e764f498791dd61253312c
