@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
-Date: Mon, 06 Oct 2025 06:46:02 +0000
-Message-ID: <444973.c3370138718@nixpkgs.nixlore.dev>
-In-Reply-To: <444973@nixpkgs.nixlore.dev>
-References: <444973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OWNERS: add `rocm` team to rocm-modules
+Date: Mon, 06 Oct 2025 15:27:22 +0000
+Message-ID: <444734.rc2407016932@nixpkgs.nixlore.dev>
+In-Reply-To: <444734.rc2404634722@nixpkgs.nixlore.dev>
+References: <444734@nixpkgs.nixlore.dev> <444734.rc2404634722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#issuecomment-3370138718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444734#discussion_r2407016932
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #449042
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -190,6 +190,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+>  /pkgs/top-level/release-cuda.nix              @NixOS/cuda-maintainers
+>  /pkgs/development/cuda-modules                @NixOS/cuda-maintainers
+>  
+> +# ROCm
+> +/pkgs/development/rocm-modules                @NixOS/rocm-maintainers
+
+Notifications seem to have worked in the past, I was notified by email for #411736's first message with a `Team mention <team_mention@noreply.github.com>` CC.
