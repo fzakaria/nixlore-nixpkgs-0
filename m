@@ -1,168 +1,218 @@
 From: "Ali Rizvi" <contact@frontear.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/networkmanager: move backwards compat modules to separate file
-Date: Mon, 06 Oct 2025 19:59:49 +0000
-Message-ID: <449238.patch.0628e74dee45@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/networkmanager: commonify mac address module options
+Date: Mon, 06 Oct 2025 19:59:50 +0000
+Message-ID: <449238.patch.785500748231@nixpkgs.nixlore.dev>
 In-Reply-To: <449238@nixpkgs.nixlore.dev>
 References: <449238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449238/commits/0628e74dee45dbd774a24442ca57565d10205855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449238/commits/78550074823171ca9b3eced2695717fe673f6085
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networkmanager/backwards-compat.nix       | 63 +++++++++++++++++++
- .../networking/networkmanager/default.nix     | 61 +-----------------
- 2 files changed, 66 insertions(+), 58 deletions(-)
- create mode 100644 nixos/modules/services/networking/networkmanager/backwards-compat.nix
+ .../networking/networkmanager/default.nix     | 64 +--------------
+ .../networking/networkmanager/mac-address.nix | 81 +++++++++++++++++++
+ 2 files changed, 83 insertions(+), 62 deletions(-)
+ create mode 100644 nixos/modules/services/networking/networkmanager/mac-address.nix
 
-diff --git a/nixos/modules/services/networking/networkmanager/backwards-compat.nix b/nixos/modules/services/networking/networkmanager/backwards-compat.nix
+diff --git a/nixos/modules/services/networking/networkmanager/default.nix b/nixos/modules/services/networking/networkmanager/default.nix
+index 12218362adcc..c00255df7cf3 100644
+--- a/nixos/modules/services/networking/networkmanager/default.nix
++++ b/nixos/modules/services/networking/networkmanager/default.nix
+@@ -28,7 +28,6 @@ let
+     };
+     connection = cfg.connectionConfig;
+     device = {
+-      "wifi.scan-rand-mac-address" = cfg.wifi.scanRandMacAddress;
+       "wifi.backend" = cfg.wifi.backend;
+     };
+   } cfg.settings;
+@@ -77,52 +76,6 @@ let
+     pre-down = "pre-down.d/";
+   };
+ 
+-  macAddressOptWifi = lib.mkOption {
+-    type = lib.types.either lib.types.str (
+-      lib.types.enum [
+-        "permanent"
+-        "preserve"
+-        "random"
+-        "stable"
+-        "stable-ssid"
+-      ]
+-    );
+-    default = "preserve";
+-    example = "00:11:22:33:44:55";
+-    description = ''
+-      Set the MAC address of the interface.
+-
+-      - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
+-      - `"permanent"`: Use the permanent MAC address of the device
+-      - `"preserve"`: Don’t change the MAC address of the device upon activation
+-      - `"random"`: Generate a randomized value upon each connect
+-      - `"stable"`: Generate a stable, hashed MAC address
+-      - `"stable-ssid"`: Generate a stable MAC addressed based on Wi-Fi network
+-    '';
+-  };
+-
+-  macAddressOptEth = lib.mkOption {
+-    type = lib.types.either lib.types.str (
+-      lib.types.enum [
+-        "permanent"
+-        "preserve"
+-        "random"
+-        "stable"
+-      ]
+-    );
+-    default = "preserve";
+-    example = "00:11:22:33:44:55";
+-    description = ''
+-      Set the MAC address of the interface.
+-
+-      - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
+-      - `"permanent"`: Use the permanent MAC address of the device
+-      - `"preserve"`: Don’t change the MAC address of the device upon activation
+-      - `"random"`: Generate a randomized value upon each connect
+-      - `"stable"`: Generate a stable, hashed MAC address
+-    '';
+-  };
+-
+   concatPluginAttrs = attr: lib.concatMap (plugin: plugin.${attr} or [ ]) cfg.plugins;
+   pluginRuntimeDeps = concatPluginAttrs "networkManagerRuntimeDeps";
+   pluginDbusDeps = concatPluginAttrs "networkManagerDbusDeps";
+@@ -140,6 +93,8 @@ in
+ {
+   imports = [
+     ./backwards-compat.nix
++
++    ./mac-address.nix
+   ];
+ 
+   meta = {
+@@ -303,11 +258,7 @@ in
+         '';
+       };
+ 
+-      ethernet.macAddress = macAddressOptEth;
+-
+       wifi = {
+-        macAddress = macAddressOptWifi;
+-
+         backend = lib.mkOption {
+           type = lib.types.enum [
+             "wpa_supplicant"
+@@ -327,15 +278,6 @@ in
+             Whether to enable Wi-Fi power saving.
+           '';
+         };
+-
+-        scanRandMacAddress = lib.mkOption {
+-          type = lib.types.bool;
+-          default = true;
+-          description = ''
+-            Whether to enable MAC address randomization of a Wi-Fi device
+-            during scanning.
+-          '';
+-        };
+       };
+ 
+       dns = lib.mkOption {
+@@ -625,8 +567,6 @@ in
+         modemmanager.enable = lib.mkDefault true;
+ 
+         networkmanager.connectionConfig = {
+-          "ethernet.cloned-mac-address" = cfg.ethernet.macAddress;
+-          "wifi.cloned-mac-address" = cfg.wifi.macAddress;
+           "wifi.powersave" = lib.mkIf (cfg.wifi.powersave != null) (if cfg.wifi.powersave then 3 else 2);
+         };
+       }
+diff --git a/nixos/modules/services/networking/networkmanager/mac-address.nix b/nixos/modules/services/networking/networkmanager/mac-address.nix
 new file mode 100644
-index 000000000000..2a22ca4c3990
+index 000000000000..63753311efc2
 --- /dev/null
-+++ b/nixos/modules/services/networking/networkmanager/backwards-compat.nix
-@@ -0,0 +1,63 @@
++++ b/nixos/modules/services/networking/networkmanager/mac-address.nix
+@@ -0,0 +1,81 @@
 +{
++  config,
 +  lib,
 +  ...
 +}:
++let
++  cfg = config.networking.networkmanager;
++
++  mkMacAddressOption =
++    {
++      forWifi ? false,
++    }:
++    lib.mkOption {
++      default = "preserve";
++      example = "00:11:22:33:44:55";
++
++      description = ''
++        Set the MAC address of the interface.
++
++        - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
++        - `"permanent"`: Use the permanent MAC address of the device
++        - `"preserve"`: Don't change the MAC address of the device upon activation
++        - `"random"`: Generate a randomized value upon each connect
++        - `"stable"`: Generate a stable, hashed MAC address
++      ''
++      ++ lib.optionals forWifi ''
++        - `"stable-ssid"`: Generate a stable MAC addressed based on Wi-Fi network
++      '';
++
++      type = lib.types.either lib.types.str (
++        lib.types.enum [
++          "permanent"
++          "preserve"
++          "random"
++          "stable"
++        ]
++        ++ lib.optionals forWifi [
++          "stable-ssid"
++        ]
++      );
++
++    };
++in
 +{
-+  imports = [
-+    (lib.mkRenamedOptionModule
-+      [ "networking" "networkmanager" "packages" ]
-+      [ "networking" "networkmanager" "plugins" ]
-+    )
-+    (lib.mkRenamedOptionModule
-+      [ "networking" "networkmanager" "useDnsmasq" ]
-+      [ "networking" "networkmanager" "dns" ]
-+    )
-+    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
-+      This option was removed in favour of `networking.networkmanager.settings`,
-+      which accepts structured nix-code equivalent to the ini
-+      and allows for overriding settings.
-+      Example patch:
-+      ```patch
-+         networking.networkmanager = {
-+      -    extraConfig = '''
-+      -      [main]
-+      -      no-auto-default=*
-+      -    '''
-+      +    settings.main.no-auto-default = "*";
-+         };
-+      ```
-+    '')
-+    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "enableFccUnlock" ] ''
-+      This option was removed, because using bundled FCC unlock scripts is risky,
-+      might conflict with vendor-provided unlock scripts, and should
-+      be a conscious decision on a per-device basis.
-+      Instead it's recommended to use the
-+      `networking.modemmanager.fccUnlockScripts` option.
-+    '')
-+    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "dynamicHosts" ] ''
-+      This option was removed because allowing (multiple) regular users to
-+      override host entries affecting the whole system opens up a huge attack
-+      vector. There seem to be very rare cases where this might be useful.
-+      Consider setting system-wide host entries using networking.hosts, provide
-+      them via the DNS server in your network, or use environment.etc
-+      to add a file into /etc/NetworkManager/dnsmasq.d reconfiguring hostsdir.
-+    '')
-+    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "firewallBackend" ] ''
-+      This option was removed as NixOS is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
-+    '')
-+    (lib.mkRenamedOptionModule
-+      [ "networking" "networkmanager" "fccUnlockScripts" ]
-+      [ "networking" "modemmanager" "fccUnlockScripts" ]
-+    )
-+    (lib.mkRemovedOptionModule [
-+      "networking"
-+      "networkmanager"
-+      "enableStrongSwan"
-+    ] "Pass `pkgs.networkmanager-strongswan` into `networking.networkmanager.plugins` instead.")
-+    (lib.mkRemovedOptionModule [
-+      "networking"
-+      "networkmanager"
-+      "enableDefaultPlugins"
-+    ] "Configure the required plugins explicitly in `networking.networkmanager.plugins`.")
-+  ];
++  options = {
++    networking.networkmanager = {
++      ethernet.macAddress = mkMacAddressOption {
++        forWifi = false;
++      };
++
++      wifi = {
++        macAddress = mkMacAddressOption {
++          forWifi = true;
++        };
++
++        scanRandMacAddress = lib.mkOption {
++          default = true;
++          description = ''
++            Whether to enable MAC address randomization of a Wi-Fi device
++            during scanning.
++          '';
++
++          type = lib.types.bool;
++        };
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    networking.networkmanager = {
++      connectionConfig = {
++        "ethernet.cloned-mac-address" = cfg.ethernet.macAddress;
++        "wifi.cloned-mac-address" = cfg.wifi.macAddress;
++      };
++
++      settings = {
++        device."wifi.scan-rand-mac-address" = cfg.wifi.scanRandMacAddress;
++      };
++    };
++  };
 +}
-diff --git a/nixos/modules/services/networking/networkmanager/default.nix b/nixos/modules/services/networking/networkmanager/default.nix
-index 4ca957ad0507..12218362adcc 100644
---- a/nixos/modules/services/networking/networkmanager/default.nix
-+++ b/nixos/modules/services/networking/networkmanager/default.nix
-@@ -138,6 +138,9 @@ let
-   ];
- in
- {
-+  imports = [
-+    ./backwards-compat.nix
-+  ];
- 
-   meta = {
-     maintainers = lib.teams.freedesktop.members ++ [
-@@ -473,64 +476,6 @@ in
-     };
-   };
- 
--  imports = [
--    (lib.mkRenamedOptionModule
--      [ "networking" "networkmanager" "packages" ]
--      [ "networking" "networkmanager" "plugins" ]
--    )
--    (lib.mkRenamedOptionModule
--      [ "networking" "networkmanager" "useDnsmasq" ]
--      [ "networking" "networkmanager" "dns" ]
--    )
--    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
--      This option was removed in favour of `networking.networkmanager.settings`,
--      which accepts structured nix-code equivalent to the ini
--      and allows for overriding settings.
--      Example patch:
--      ```patch
--         networking.networkmanager = {
--      -    extraConfig = '''
--      -      [main]
--      -      no-auto-default=*
--      -    '''
--      +    settings.main.no-auto-default = "*";
--         };
--      ```
--    '')
--    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "enableFccUnlock" ] ''
--      This option was removed, because using bundled FCC unlock scripts is risky,
--      might conflict with vendor-provided unlock scripts, and should
--      be a conscious decision on a per-device basis.
--      Instead it's recommended to use the
--      `networking.modemmanager.fccUnlockScripts` option.
--    '')
--    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "dynamicHosts" ] ''
--      This option was removed because allowing (multiple) regular users to
--      override host entries affecting the whole system opens up a huge attack
--      vector. There seem to be very rare cases where this might be useful.
--      Consider setting system-wide host entries using networking.hosts, provide
--      them via the DNS server in your network, or use environment.etc
--      to add a file into /etc/NetworkManager/dnsmasq.d reconfiguring hostsdir.
--    '')
--    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "firewallBackend" ] ''
--      This option was removed as NixOS is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
--    '')
--    (lib.mkRenamedOptionModule
--      [ "networking" "networkmanager" "fccUnlockScripts" ]
--      [ "networking" "modemmanager" "fccUnlockScripts" ]
--    )
--    (lib.mkRemovedOptionModule [
--      "networking"
--      "networkmanager"
--      "enableStrongSwan"
--    ] "Pass `pkgs.networkmanager-strongswan` into `networking.networkmanager.plugins` instead.")
--    (lib.mkRemovedOptionModule [
--      "networking"
--      "networkmanager"
--      "enableDefaultPlugins"
--    ] "Configure the required plugins explicitly in `networking.networkmanager.plugins`.")
--  ];
--
-   ###### implementation
- 
-   config = lib.mkIf cfg.enable {
