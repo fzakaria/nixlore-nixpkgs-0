@@ -1,57 +1,52 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pingtcp: modernize
-Date: Mon, 06 Oct 2025 13:20:56 +0000
-Message-ID: <449136.patch.466a9d2487cf@nixpkgs.nixlore.dev>
-In-Reply-To: <449136@nixpkgs.nixlore.dev>
-References: <449136@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] android-image-kitchen: init at 0-unstable-2025-10-17
+Date: Mon, 06 Oct 2025 13:21:47 +0000
+Message-ID: <449137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449136/commits/466a9d2487cfc55a1097333992f7bae9d542e04a
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449137
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pingtcp/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-diff --git a/pkgs/by-name/pi/pingtcp/package.nix b/pkgs/by-name/pi/pingtcp/package.nix
-index 0fa922483fcc..61b20202b463 100644
---- a/pkgs/by-name/pi/pingtcp/package.nix
-+++ b/pkgs/by-name/pi/pingtcp/package.nix
-@@ -5,15 +5,15 @@
-   cmake,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pingtcp";
-   version = "0.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "LanetNetwork";
-     repo = "pingtcp";
--    sha256 = "1cv84n30y03s1b83apxxyn2jv5ss1pywsahrfrpkb6zcgzzrcqn8";
--    tag = "v${version}";
-+    hash = "sha256-yGKW/3/smzVvdhkqzf0NWpcthfW9XzXQCnoAD4YlaLM=";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-   };
- 
-@@ -30,11 +30,11 @@ stdenv.mkDerivation rec {
-     install -Dm644 {..,$out/share/doc/pingtcp}/README.md
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Measure TCP handshake time";
-     homepage = "https://github.com/LanetNetwork/pingtcp";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-     mainProgram = "pingtcp";
-   };
--}
-+})
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449137
+base-commit: c7673e9a9a58dde446a5fe1d089d6cc12aa41238
