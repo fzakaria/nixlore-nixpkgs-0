@@ -1,43 +1,51 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskellPackages.streaming-commons: fix build on windows
-Date: Mon, 06 Oct 2025 02:24:56 +0000
-Message-ID: <449004.patch.34db4e48b710@nixpkgs.nixlore.dev>
-In-Reply-To: <449004@nixpkgs.nixlore.dev>
-References: <449004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-fmt: init at 0.3.1
+Date: Mon, 06 Oct 2025 02:32:12 +0000
+Message-ID: <448953.c3369726956@nixpkgs.nixlore.dev>
+In-Reply-To: <448953@nixpkgs.nixlore.dev>
+References: <448953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004/commits/34db4e48b710c5e388cce26801274f434d4a0204
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448953#issuecomment-3369726956
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-windows.nix            | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-index aeb73a95649c..bef866162481 100644
---- a/pkgs/development/haskell-modules/configuration-windows.nix
-+++ b/pkgs/development/haskell-modules/configuration-windows.nix
-@@ -1,7 +1,7 @@
- { pkgs, haskellLib }:
- 
- let
--  inherit (pkgs) lib;
-+  inherit (pkgs) fetchpatch lib;
- in
- 
- with haskellLib;
-@@ -13,4 +13,11 @@ with haskellLib;
-       addBuildDepends [ self.temporary ] super.network
-     else
-       super.network;
-+
-+  # https://github.com/fpco/streaming-commons/pull/84
-+  streaming-commons = appendPatch (fetchpatch {
-+    name = "fix-headers-case.patch";
-+    url = "https://github.com/fpco/streaming-commons/commit/6da611f63e9e862523ce6ee53262ddbc9681ae24.patch";
-+    sha256 = "sha256-giEQqXZfoiAvtCFohdgOoYna2Tnu5aSYAOUH8YVldi0=";
-+  }) super.streaming-commons;
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448953`
+Commit: [`a46c47b5404cc330d0dcd95e6d20fd08b7141fab`](https://github.com/NixOS/nixpkgs/commit/a46c47b5404cc330d0dcd95e6d20fd08b7141fab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a46c47b5404cc330d0dcd95e6d20fd08b7141fab..pull/448953/head))
+Merge: [`53914a71fde3f160a5217ceaae023238d2029712`](https://github.com/NixOS/nixpkgs/commit/53914a71fde3f160a5217ceaae023238d2029712)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18268022598
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hledger-fmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hledger-fmt
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hledger-fmt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hledger-fmt
