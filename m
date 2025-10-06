@@ -1,51 +1,69 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] terraform-providers.vra7: remove
-Date: Mon, 06 Oct 2025 06:29:27 +0000
-Message-ID: <449036.patch.72bea3de686c@nixpkgs.nixlore.dev>
-In-Reply-To: <449036@nixpkgs.nixlore.dev>
-References: <449036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gradle: use official Gradle wrapper
+Date: Mon, 06 Oct 2025 06:30:20 +0000
+Message-ID: <449037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449036/commits/72bea3de686c7b716fda481052061688c876fe7b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449037
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/default.nix   | 1 +
- .../cluster/terraform-providers/providers.json           | 9 ---------
- 2 files changed, 1 insertion(+), 9 deletions(-)
+Not using the official Gradle wrapper causes papercuts like GRADLE_OPTS
+and JAVA_HOME not working or misbehaving. Use the default wrapper script
+and allow override of JAVA_HOME so we preserve the default Gradle wrapper
+behavior.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 882f7737de59..188fe76b500f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -123,6 +123,7 @@ let
-       huaweicloudstack = archived "huaweicloudstack" "2025/10";
-       metal = archived "metal" "2025/10";
-       stackpath = archived "stackpath" "2025/10";
-+      vra7 = archived "vra7" "2025/10";
-     };
- 
-   # excluding aliases, used by terraform-full
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8b6b07bffa2e..57dac16c82c1 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1443,15 +1443,6 @@
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-rUYHapEVqRupLOPVbcAH8YP0cuXclMmYTQUkqeOwCN0="
-   },
--  "vra7": {
--    "hash": "sha256-KzxthTn3z0kZTUTKO8zq6DaNMTnfb7gFlbuWgxZtqwo=",
--    "homepage": "https://registry.terraform.io/providers/vmware/vra7",
--    "owner": "vmware",
--    "repo": "terraform-provider-vra7",
--    "rev": "v3.0.15",
--    "spdx": "MPL-2.0",
--    "vendorHash": null
--  },
-   "vsphere": {
-     "hash": "sha256-vRO6vxzi4d0hNc0MmQLhN7roONnsjxPBtFt0fyvxWd8=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/vsphere",
+Move the Gradle jars and bin to $out/libexec while we're at it so we
+don't have to make any modifications to the wrapper ourselves
+except for patching the shebang on install.
+
+Tested with `gradle_{7,8,9}.tests` and a `nixpkgs-review rev HEAD`
+to check reverse dependencies.
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/72220
+Fixes: https://github.com/NixOS/nixpkgs/issues/402297
+Fixes: https://github.com/NixOS/nixpkgs/issues/453296
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449037
+base-commit: 245a15fa7bdd00e280a31faff39e39ef5ab060fb
