@@ -1,56 +1,52 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] podman-tui: 1.8.1 -> 1.9.0, add maintainer
-Date: Mon, 06 Oct 2025 17:54:01 +0000
-Message-ID: <449209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] podman-tui: 1.8.1 -> 1.9.0
+Date: Mon, 06 Oct 2025 17:54:02 +0000
+Message-ID: <449209.patch.83977c632795@nixpkgs.nixlore.dev>
+In-Reply-To: <449209@nixpkgs.nixlore.dev>
+References: <449209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449209/commits/83977c6327955be474628d59f98a08f21d493c48
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for `podman-tui` to `1.9.0` and added nix-update-script.
-Added myself to maintainers since I use it daily now and it have a solo maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/po/podman-tui/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449209
-base-commit: 2b78ecc45e163d655c08c9a4cffb4a91c66d0493
+diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
+index 73ddb2e0a951..e69336dcd2b7 100644
+--- a/pkgs/by-name/po/podman-tui/package.nix
++++ b/pkgs/by-name/po/podman-tui/package.nix
+@@ -4,17 +4,18 @@
+   fetchFromGitHub,
+   buildGoModule,
+   testers,
++  nix-update-script,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "podman-tui";
+-  version = "1.8.1";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman-tui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lvqitz4H10ILg2b6Mlw1DoWoByFKJaDiCo5zTlzTBQ4=";
++    hash = "sha256-vE2GG7lDGORTuziNSoKJWNKGhskcGuEh6U2KHrGu0JQ=";
+   };
+ 
+   vendorHash = null;
+@@ -48,6 +49,8 @@ buildGoModule (finalAttrs: {
+     version = "v${finalAttrs.version}";
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://github.com/containers/podman-tui";
+     description = "Podman Terminal UI";
