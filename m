@@ -1,19 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ntrviewer-hr: init at 0.3.5.6
-Date: Mon, 06 Oct 2025 19:47:45 +0000
-Message-ID: <440787.c3373694838@nixpkgs.nixlore.dev>
-In-Reply-To: <440787@nixpkgs.nixlore.dev>
-References: <440787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_25: 1.25.0 -> 1.25.1
+Date: Mon, 06 Oct 2025 20:41:41 +0000
+Message-ID: <441005.c3374009108@nixpkgs.nixlore.dev>
+In-Reply-To: <441005@nixpkgs.nixlore.dev>
+References: <441005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440787#issuecomment-3373694838
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441005#issuecomment-3374009108
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Posted the review before adding a main comment to it, whoops...~~
-
-Few minor things, everything except `maintainers: add alejoheu` should also be squashed into a single `ntrviewer-hr: init at 0.3.5.6` commit to comply with the [conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
-
-Upstream also updated since this PR was made, should be at 0.3.5.7 now.
+Hey guys :) I'm really wondering when this change will get included in `unstable`. It's been a month already since this was merged, yet even after https://github.com/NixOS/nixpkgs/pull/444862 got merged yesterday, the `unstable` still runs Go 1.25.0. Thanks for helping!
