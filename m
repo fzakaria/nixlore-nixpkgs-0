@@ -1,17 +1,34 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stremio
-Date: Sun, 05 Oct 2025 21:39:53 +0000
-Message-ID: <437992.c3369348979@nixpkgs.nixlore.dev>
-In-Reply-To: <437992@nixpkgs.nixlore.dev>
-References: <437992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprqt6engine: init at 0.1.0
+Date: Mon, 06 Oct 2025 01:29:42 +0000
+Message-ID: <437798.c3369636048@nixpkgs.nixlore.dev>
+In-Reply-To: <437798@nixpkgs.nixlore.dev>
+References: <437798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3369348979
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437798#issuecomment-3369636048
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my build logs, it seems that enabling the insecure package override resulted in my pc building qtwebengine itself rather than downloading a binary cache. My guess is that since the package is insecure, hydra wouldnt build it, hence no cache is available. 
+## `nixpkgs-review` result
 
-Try building it again, maybe close all other apps and free up system resources. Just do so with the understanding that the package *is* insecure and there may be vulnerabilities that could be exploited on your system
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437798`
+Commit: `27808d66006078cc1d8c66937665f78d28d737bd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprqt6engine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprqt6engine
