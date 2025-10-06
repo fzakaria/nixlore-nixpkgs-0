@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aws: 6.14.1 -> 6.15.0
-Date: Mon, 06 Oct 2025 04:26:41 +0000
-Message-ID: <449017.patch.03fd6c71c77a@nixpkgs.nixlore.dev>
-In-Reply-To: <449017@nixpkgs.nixlore.dev>
-References: <449017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.0.1 -> 10.1.0
+Date: Mon, 06 Oct 2025 04:32:51 +0000
+Message-ID: <448993.c3369890658@nixpkgs.nixlore.dev>
+In-Reply-To: <448993@nixpkgs.nixlore.dev>
+References: <448993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449017/commits/03fd6c71c77a710e9b74ea8a14c6d95c113acd57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448993#issuecomment-3369890658
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 238d0928c0a8..c4a6a11c00ef 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -126,13 +126,13 @@
-     "vendorHash": null
-   },
-   "aws": {
--    "hash": "sha256-k2lbdaDt/jpkoF5jKll7ZxU+3zkspGvGx/kToqYipAo=",
-+    "hash": "sha256-6ZBQ2AFZBwyEUylCqHn4pn6hmYLIpjMzv5L2pvmCT5Q=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v6.14.1",
-+    "rev": "v6.15.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-hG1XnJtN95+jW6AGnV4+EkKaVZwG0PPTMLyHFQ3nXtc="
-+    "vendorHash": "sha256-j4tAFLBdQR35EvQNd12XwQ0kD5wSSVi9/f/N1YbI6IM="
-   },
-   "awscc": {
-     "hash": "sha256-wAQLtx+eVtKucdokQLfq1zTAOdMPI2Frio5ILxLGyt8=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448993 -p limine -p nixosTests.limine.bios -p nixosTests.limine.checksum -p nixosTests.limine.secureBoot -p nixosTests.limine.specialisations -p nixosTests.limine.uefi`
+Commit: [`d8a9b1dca86c388f7d96f75d7de08752a31085d4`](https://github.com/NixOS/nixpkgs/commit/d8a9b1dca86c388f7d96f75d7de08752a31085d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8a9b1dca86c388f7d96f75d7de08752a31085d4..pull/448993/head))
+Merge: [`2917603db4eb4c4cf23babf3661cf8c01dbe35d0`](https://github.com/NixOS/nixpkgs/commit/2917603db4eb4c4cf23babf3661cf8c01dbe35d0)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/18269985749
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 tests built:
+
+- nixosTests.limine.bios
+- nixosTests.limine.checksum
+- nixosTests.limine.secureBoot
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- nixosTests.limine.checksum
+- nixosTests.limine.secureBoot
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
