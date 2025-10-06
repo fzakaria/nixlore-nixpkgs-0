@@ -1,49 +1,15 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fossil: 2.26 -> 2.27
-Date: Mon, 06 Oct 2025 14:10:38 +0000
-Message-ID: <449151.patch.53b5ebc64fb0@nixpkgs.nixlore.dev>
-In-Reply-To: <449151@nixpkgs.nixlore.dev>
-References: <449151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] go_1_24: remove
+Date: Mon, 06 Oct 2025 14:12:54 +0000
+Message-ID: <449147.c3371896250@nixpkgs.nixlore.dev>
+In-Reply-To: <449147@nixpkgs.nixlore.dev>
+References: <449147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449151/commits/53b5ebc64fb0720c18751beb8d621fe13735a527
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449147#issuecomment-3371896250
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://fossil-scm.org/home/doc/trunk/www/changes.wiki#v2_27
----
- pkgs/applications/version-management/fossil/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index 01395975b149..cc7369fd0fbf 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fossil";
--  version = "2.26";
-+  version = "2.27";
- 
-   src = fetchurl {
-     url = "https://www.fossil-scm.org/home/tarball/version-${finalAttrs.version}/fossil-${finalAttrs.version}.tar.gz";
--    hash = "sha256-uzT3iOGB1MRQXWmtQNZWazOYiGH4kdtt/KJ6uVQrcqo=";
-+    hash = "sha256-1YVOgyNBDy/CeuVfrhE/D4LfQwv5uFfykoYwiZ3eFFY=";
-   };
- 
-   # required for build time tool `./tools/translate.c`
-@@ -55,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
-     export USER=nonexistent-but-specified-user
-   '';
- 
-+  # see https://fossil-scm.org/home/vinfo/4619d2efab946460?diff=1
-+  preCheck = ''
-+    mv test/settings.test test/settings.test.off
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     INSTALLDIR=$out/bin make install
+Ahh, never mind, I don't think I have the energy to get this through in the ~week until freeze for breaking changes, to many consumers. We will mark Go insecure on the release branch instead when the time comes.
