@@ -1,45 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "I-like-stuff" <I-like-stuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump peter-evans/create-or-update-comment
-Date: Mon, 06 Oct 2025 21:12:32 +0000
-Message-ID: <449258.patch.14915cb040d1@nixpkgs.nixlore.dev>
-In-Reply-To: <449258@nixpkgs.nixlore.dev>
-References: <449258@nixpkgs.nixlore.dev>
+Subject: Re: nixos/resolvconf: Start script empty
+Date: Mon, 06 Oct 2025 21:14:13 +0000
+Message-ID: <449232.c3374177836@nixpkgs.nixlore.dev>
+In-Reply-To: <449232@nixpkgs.nixlore.dev>
+References: <449232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449258/commits/14915cb040d131882803de6047cf61693bf46597
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449232#issuecomment-3374177836
+X-GitHub-Login: I-like-stuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-or-update-comment](https://github.com/peter-evans/create-or-update-comment) from 4.0.0 to 5.0.0.
-- [Release notes](https://github.com/peter-evans/create-or-update-comment/releases)
-- [Commits](https://github.com/peter-evans/create-or-update-comment/compare/71345be0265236311c031f5c7866368bd1eff043...e8674b075228eee787fea43ef493e45ece1004c9)
+> Doesn't [look](https://github.com/NixOS/nixpkgs/blob/c875cac618a18036f32869826757c09edbb9f23a/nixos/modules/config/resolvconf.nix#L189-L197) empty to me, so more info needed. Please provide a reproducer flake.
 
----
-updated-dependencies:
-- dependency-name: peter-evans/create-or-update-comment
-  dependency-version: 5.0.0
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
+this is my flake
+```
+{
+ description = "NixOS configuration";
 
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 15a3f2d58155ab1ab36a9e27e39f98e12a9fb14c)
----
- .github/workflows/periodic-merge.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+inputs = {
+   nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+   home-manager = {
+   url = "github:nix-community/home-manager";
+   inputs.nixpkgs.follows = "nixpkgs";
+};
+   swww.url = "github:LGFae/swww";
+   spicetify-nix = { 
+    url = "github:Gerg-L/spicetify-nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+};
+   aagl = {
+    url= "github:ezKEa/aagl-gtk-on-nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+};  
+   mcmojave-hyprcursor.url = "github:libadoxon/mcmojave-hyprcursor";
+   fjordlauncher.url = "github:hero-persson/FjordLauncherUnlocked";
+}; 
+outputs = inputs@{ self, nixpkgs, home-manager, aagl, ... }: 
 
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 1677b05c506c..04c80ae9735c 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -55,7 +55,7 @@ jobs:
-           github_token: ${{ steps.app-token.outputs.token }}
- 
-       - name: Comment on failure
--        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
-+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
-         if: ${{ failure() }}
-         with:
-           issue-number: 105153
+ {
+     nixosConfigurations = {
+      nixos = nixpkgs.lib.nixosSystem rec {
+        specialArgs = { inherit self system inputs; };
+        system = "x86_64-linux";
+        modules = [
+	{
+          imports = [ aagl.nixosModules.default ];
+          nix.settings = aagl.nixConfig;
+          programs.anime-game-launcher.enable = true;
+ } 
+	  ./configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            users.ash18 =  import ./home.nix; 
+            extraSpecialArgs = { inherit inputs; };
+           };
+          }
+        ];
+      };
+    };
+  };
+}  
+```
