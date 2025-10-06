@@ -1,17 +1,24 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic-greeter: add cosmic-randr to PATH; nixos/cosmic-greeter: install cosmic-comp by default
-Date: Mon, 06 Oct 2025 14:39:17 +0000
-Message-ID: <448844.r3305126148@nixpkgs.nixlore.dev>
-In-Reply-To: <448844@nixpkgs.nixlore.dev>
-References: <448844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.eaf-*: fix dependencies issue
+Date: Mon, 06 Oct 2025 14:46:26 +0000
+Message-ID: <449026.rc2406765806@nixpkgs.nixlore.dev>
+In-Reply-To: <449026.patch.76c50f54769a@nixpkgs.nixlore.dev>
+References: <449026@nixpkgs.nixlore.dev> <449026.patch.76c50f54769a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448844#pullrequestreview-3305126148
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449026#discussion_r2406765806
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-git/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-git/default.nix
+> @@ -37,6 +37,16 @@ melpaBuild (finalAttrs: {
+>      npmHooks.npmConfigHook
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace eaf-git.el \
+> +      --replace-fail "\"delta\"" \
 
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+These strings seems too generic to me.  I would use more specific strings.
