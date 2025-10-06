@@ -1,29 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
-Date: Mon, 06 Oct 2025 19:14:26 +0000
-Message-ID: <439314.c3373483053@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 20:47:33 +0000
+Message-ID: <439314.c3374035888@nixpkgs.nixlore.dev>
 In-Reply-To: <439314@nixpkgs.nixlore.dev>
 References: <439314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3373483053
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3374035888
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says this change broke `ltrace` testsuite in `master`:
-
-```
-$ nix build --no-link -f. -L ltrace
-...
-ltrace> Running /build/ltrace-0.7.91/testsuite/ltrace.minor/print-instruction-pointer.exp ...
-ltrace> FAIL: 1161.*printf in /build/ltrace-0.7.91/testsuite/ltrace.minor/print-instruction-pointer.ltrace for 0 times, should be 1
-ltrace> FAIL: 1181.*printf in /build/ltrace-0.7.91/testsuite/ltrace.minor/print-instruction-pointer.ltrace for 0 times, should be 1
-ltrace>                 ===  Summary ===
-ltrace>
-ltrace> # of expected passes            242
-ltrace> # of unexpected failures        2
-ltrace> # of unsupported tests          1
-ltrace> make[4]: *** [Makefile:498: check-DEJAGNU] Error 1
-```
+Test is assuming non-ASLRed instruction pointers, https://github.com/gentoo/gentoo/blob/master/dev-debug/ltrace/files/ltrace-0.7.3-print-test-pie.patch fixes it. I can put up a PR later.
