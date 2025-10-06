@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] staruml: 6.3.4 -> 7.0.0
-Date: Mon, 06 Oct 2025 03:48:30 +0000
-Message-ID: <443785.merged.1759722510@nixpkgs.nixlore.dev>
-In-Reply-To: <443785@nixpkgs.nixlore.dev>
-References: <443785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Mon, 06 Oct 2025 16:14:38 +0000
+Message-ID: <443679.merged.1759767278@nixpkgs.nixlore.dev>
+In-Reply-To: <443679@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443785
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebd28aff92d66808d7b93a3dd38d68b5fe0e36cd.
+Merged into master as 8628263274917dfb985a2dbe460b0c1028930a52.
