@@ -1,17 +1,15 @@
-From: "sadorowo" <sadorowo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] invidious: pass configuration in INVIDIOUS_CONFIG as YAML
-Date: Mon, 06 Oct 2025 13:56:26 +0000
-Message-ID: <448855.c3371805026@nixpkgs.nixlore.dev>
-In-Reply-To: <448855@nixpkgs.nixlore.dev>
-References: <448855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoenixd: 0.6.2 -> 0.6.3
+Date: Mon, 06 Oct 2025 13:59:52 +0000
+Message-ID: <448991.merged.1759759192@nixpkgs.nixlore.dev>
+In-Reply-To: <448991@nixpkgs.nixlore.dev>
+References: <448991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#issuecomment-3371805026
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448991
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Was this able to fix your invidious instance?
-
-I haven't tested it on my real setup yet, but I think this should fix the issue as Invidious is clearly reporting errors related to config parsing. I will test this in my free time
+Merged into master as 200683a1339e86b7024f2f5fb8dfe3818526f201.
