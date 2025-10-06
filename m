@@ -1,36 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: 2.41.1 -> 2.41.2
-Date: Mon, 06 Oct 2025 05:56:49 +0000
-Message-ID: <449030.patch.6fe0bb189ff7@nixpkgs.nixlore.dev>
-In-Reply-To: <449030@nixpkgs.nixlore.dev>
-References: <449030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.104 -> 0.9.105
+Date: Mon, 06 Oct 2025 05:57:08 +0000
+Message-ID: <448951.merged.1759730228@nixpkgs.nixlore.dev>
+In-Reply-To: <448951@nixpkgs.nixlore.dev>
+References: <448951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449030/commits/6fe0bb189ff708e5bff9c3d7964d8dcebbe119c7
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448951
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ut/util-linux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 70303a99050e..ac034405d500 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -41,11 +41,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
--  version = "2.41.1";
-+  version = "2.41.2";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
--    hash = "sha256-vprZonb0MFq33S9SJci+H/VDUvVl/03t6WKMGqp97Fc=";
-+    hash = "sha256-YGKh2JtXGmGTLm/AIR82BgxBg1aLge6GbPNjvOn2WD4=";
-   };
- 
-   patches = [
+Merged into master as c7bd5ee54ce0a0eca2f8fac9b6e976fbb1021be8.
