@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: util-linux 2.41.1 -> 2.41.2
-Date: Mon, 06 Oct 2025 00:06:50 +0000
-Message-ID: <447466.c3369536568@nixpkgs.nixlore.dev>
-In-Reply-To: <447466@nixpkgs.nixlore.dev>
-References: <447466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: 1645 -> 1648
+Date: Mon, 06 Oct 2025 00:29:32 +0000
+Message-ID: <447361.r3302632728@nixpkgs.nixlore.dev>
+In-Reply-To: <447361@nixpkgs.nixlore.dev>
+References: <447361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447466#issuecomment-3369536568
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447361#pullrequestreview-3302632728
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, taking this today.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
