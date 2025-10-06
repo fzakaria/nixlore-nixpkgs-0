@@ -1,55 +1,42 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autopanosiftc: drop
-Date: Mon, 06 Oct 2025 05:19:08 +0000
-Message-ID: <449025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hugin: drop autopanosiftc dependency
+Date: Mon, 06 Oct 2025 05:19:09 +0000
+Message-ID: <449025.patch.60672c7f00b9@nixpkgs.nixlore.dev>
+In-Reply-To: <449025@nixpkgs.nixlore.dev>
+References: <449025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449025/commits/60672c7f00b9ad985a85a524027ce5f379aae9c6
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unmaintained upstream, with the last release being from 2009, and fails to build with CMake 4. Drop the package, along with its only known usage in hugin, where it has been considered deprecated upstream since 2011.
+Usage of autopanosiftc is considered deprecated by upstream since 2011 [1] in
+favour of a built-in tool. Remove the dependency.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://hugin.sourceforge.io/releases/2011.0.0/en.shtml#:~:text=Control%20point%20generators
 ---
+ pkgs/applications/graphics/hugin/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449025
-base-commit: 44f72561476113d8d049c0e296ef9bbe3c4f0581
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+index 8ecd6eb98a25..f5b4d5509a23 100644
+--- a/pkgs/applications/graphics/hugin/default.nix
++++ b/pkgs/applications/graphics/hugin/default.nix
+@@ -6,7 +6,6 @@
+   gnumake,
+   makeWrapper,
+   pkg-config,
+-  autopanosiftc,
+   boost,
+   cairo,
+   enblend-enfuse,
+@@ -86,7 +85,6 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     for p in $out/bin/*; do
+       wrapProgram "$p" \
+-        --suffix PATH : ${autopanosiftc}/bin \
+         --suffix PATH : ${enblend-enfuse}/bin \
+         --suffix PATH : ${gnumake}/bin \
+         --suffix PATH : ${perlPackages.ImageExifTool}/bin
