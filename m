@@ -1,25 +1,23 @@
 From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildGraalvm: fix native-image on darwin
-Date: Mon, 06 Oct 2025 18:42:04 +0000
-Message-ID: <448389.rc2407929976@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 18:42:38 +0000
+Message-ID: <448389.rc2407932895@nixpkgs.nixlore.dev>
 In-Reply-To: <448389.patch.006ab01d64a7@nixpkgs.nixlore.dev>
 References: <448389@nixpkgs.nixlore.dev> <448389.patch.006ab01d64a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448389#discussion_r2407929976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448389#discussion_r2407932895
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-> @@ -182,7 +187,7 @@ let
+> @@ -217,14 +222,14 @@ let
+>          $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld | fgrep 'Hello World'
 >  
->            wrapProgram $out/bin/native-image \
->              --prefix PATH : ${binPath} \
-> -            ${toString (cLibsAsFlags ++ preservedNixVariablesAsFlags)}
-> +            --add-flags "${toString (cLibsFlags ++ preservedNixVarFlags ++ checkToolchainFlags)}"
+>          echo "Ahead-Of-Time compilation"
+> -        $out/bin/native-image -H:+UnlockExperimentalVMOptions -H:-CheckToolchain -H:+ReportExceptionStackTraces -march=compatibility HelloWorld
+> +        $out/bin/native-image -H:+ReportExceptionStackTraces -march=compatibility HelloWorld
 
-this is concatenating these with spaces, impl makes sense to me.
-
-fyi: this is *probably*, for cases where these aren't statically known to be shell safe (i.e. not here) best done with `lib.escapeShellArg` *on the result of* `lib.escapeShellArgs` for the actual individual flags https://github.com/nixos/nixpkgs/blob/b3b0fd266bbed6b1a5a12a0825c53d1aa9f02755/lib/strings.nix#L1179-L1206. This is because I believe that `--add-flags` takes a single arg for a string which is then treated in shell syntax itself to get the actual final args, but I might be mistaken on whether this is fully expanded vs dequoted/shell-split.
+reviewed in person; this was only here in the first place because it was written as a hack to fix the macOS build but not the actual *usability* of the tool.
