@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gpu-screen-recorder: Use getExe instead of building paths
-Date: Mon, 06 Oct 2025 22:29:39 +0000
-Message-ID: <448499.merged.1759789779@nixpkgs.nixlore.dev>
-In-Reply-To: <448499@nixpkgs.nixlore.dev>
-References: <448499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Mon, 06 Oct 2025 23:11:08 +0000
+Message-ID: <448189.c3374599035@nixpkgs.nixlore.dev>
+In-Reply-To: <448189@nixpkgs.nixlore.dev>
+References: <448189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448499
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3374599035
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3af3007b86fa43d8f604849c0b4ef38d8b93597e.
+`todoman` also encounters the error from `test_sane_config` when starting the resulting executable with no arguments/subcommand (with my config at least). I don't have the time to fix this right now though, sorry.
