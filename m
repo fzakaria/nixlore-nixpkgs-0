@@ -1,49 +1,35 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "Tawsif Hossain Shafi" <thshafi170@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] victoriametrics: 1.126.0 -> 1.127.0
-Date: Mon, 06 Oct 2025 06:22:43 +0000
-Message-ID: <449035.patch.1cf2ed1d9bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add thshafi170
+Date: Mon, 06 Oct 2025 06:22:44 +0000
+Message-ID: <449035.patch.e542b311bce0@nixpkgs.nixlore.dev>
 In-Reply-To: <449035@nixpkgs.nixlore.dev>
 References: <449035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449035/commits/1cf2ed1d9bc1acfee9c049f18a2191474100bece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449035/commits/e542b311bce0a17a242fa7675aa8be32b4d74c21
 X-GitHub-Login: Tenshou170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.127.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.126.0...v1.127.0
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 692fcc486f16..2ceb5c9ace3c 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.126.0";
-+  version = "1.127.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QVeg/F7oPPgSRTi5jcfTj15bD/7fQoPopahpUP9b0UA=";
-+    hash = "sha256-j0PikCV0VWSfp2rvwssXwvkRGQzFNd6hidZv3bufUuI=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f55f28805d45..fa568902dcef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25987,6 +25987,12 @@
+     githubId = 1761259;
+     name = "Eric Roberts";
    };
- 
-   vendorHash = null;
-@@ -53,7 +53,7 @@ buildGoModule (finalAttrs: {
- 
-     # Allow older go versions
-     substituteInPlace go.mod \
--      --replace-fail "go 1.25.0" "go ${finalAttrs.passthru.go.version}"
-+      --replace-fail "go 1.25.1" "go ${finalAttrs.passthru.go.version}"
- 
-     # Increase timeouts in tests to prevent failure on heavily loaded builders
-     substituteInPlace lib/storage/storage_test.go \
++  thshafi170 = {
++    email = "thshafi170@gmail.com";
++    github = "thshafi170";
++    githubId = 41439127;
++    name = "Tawsif Hossain Shafi";
++  };
+   thtrf = {
+     email = "thtrf@proton.me";
+     github = "thtrf";
