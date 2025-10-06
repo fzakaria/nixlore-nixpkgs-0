@@ -1,21 +1,58 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: establish builtins prefix convention for prelude
-Date: Mon, 06 Oct 2025 13:56:30 +0000
-Message-ID: <449123.c3371805303@nixpkgs.nixlore.dev>
-In-Reply-To: <449123@nixpkgs.nixlore.dev>
-References: <449123@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_h2o:_2.3.0-rolling-2025-09-24_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2025-10-17?=
+Date: Mon, 06 Oct 2025 13:56:44 +0000
+Message-ID: <449146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449123#issuecomment-3371805303
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449146
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Personally, I'd like to avoid introducing trivial style rules that need to be enforced manually by authors and reviews.* [...]
->
-> *Of course, with enough effort this _could_ be enforced by a linter. I'm not opposed to discussing what the ideal style should be, assuming there is one; that way someone can go off and implement linting rules for that ideal style.
 
-Agreed.
+## Things done
 
-Implementing this in statix has already been proposed in https://github.com/oppiliappan/statix/issues/140. IIUC, https://github.com/oppiliappan/statix/milestone/1 would allow enforcing this in CI with statix.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449146
+base-commit: 29caa33ac6fccd47393079e9e73f1a0663d52520
