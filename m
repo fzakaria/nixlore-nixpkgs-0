@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sc-controller: 0.5.3 -> 0.5.4
-Date: Mon, 06 Oct 2025 23:41:23 +0000
-Message-ID: <449287.patch.e1e1cdb1b94c@nixpkgs.nixlore.dev>
-In-Reply-To: <449287@nixpkgs.nixlore.dev>
-References: <449287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 143.0-1 -> 143.0.4-1
+Date: Mon, 06 Oct 2025 23:43:31 +0000
+Message-ID: <449122.merged.1759794211@nixpkgs.nixlore.dev>
+In-Reply-To: <449122@nixpkgs.nixlore.dev>
+References: <449122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449287/commits/e1e1cdb1b94c45b00d094561337590251523fb72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449122
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sc-controller/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sc/sc-controller/package.nix b/pkgs/by-name/sc/sc-controller/package.nix
-index 66d6c38984f8..59a13582aabc 100644
---- a/pkgs/by-name/sc/sc-controller/package.nix
-+++ b/pkgs/by-name/sc/sc-controller/package.nix
-@@ -20,14 +20,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sc-controller";
--  version = "0.5.3";
-+  version = "0.5.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "C0rn3j";
-     repo = "sc-controller";
-     tag = "v${version}";
--    hash = "sha256-iieSKUTZwb1cInh/hz2cDvUFHf3p9Y5E4kR+YyZoNxI=";
-+    hash = "sha256-7rSsRoxFCXSHSIIoBrIPPY+4/+M99Hdop8+EeryJues=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 09c221b2f0726da85b124efb60a1d123971dfa08.
