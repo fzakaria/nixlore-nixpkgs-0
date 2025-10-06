@@ -1,72 +1,80 @@
-From: "nathanscully" <nathan@adora.so>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nail-parquet: init at 1.6.5
-Date: Mon, 06 Oct 2025 09:38:59 +0000
-Message-ID: <449066.patch.daf134463735@nixpkgs.nixlore.dev>
-In-Reply-To: <449066@nixpkgs.nixlore.dev>
-References: <449066@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.mitmproxy
+Date: Mon, 06 Oct 2025 09:39:28 +0000
+Message-ID: <449067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449066/commits/daf1344637353d1157445824bd13561f5943f781
-X-GitHub-Login: nathanscully
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449067
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nail-parquet/package.nix | 47 ++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/na/nail-parquet/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/na/nail-parquet/package.nix b/pkgs/by-name/na/nail-parquet/package.nix
-new file mode 100644
-index 000000000000..c0e2a035c5e0
---- /dev/null
-+++ b/pkgs/by-name/na/nail-parquet/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  testers,
-+  nail-parquet,
-+  stdenv,
-+  pkg-config,
-+  openssl,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nail-parquet";
-+  version = "1.6.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "Vitruves";
-+    repo = "nail-parquet";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-CPiOeaESerQj+nV0hQIGv06/MFP8s7p9olpmhnWpAAg=";
-+  };
-+
-+  cargoHash = "sha256-x4BJZcQkisw9hA/TBzSSdkxh7oUNL0OD3H/v67otYj8=";
-+
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    openssl
-+  ];
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = nail-parquet;
-+      command = "nail --version";
-+    };
-+  };
-+
-+  meta = {
-+    description = "High-performance command-line utility for working with Parquet files";
-+    homepage = "https://github.com/Vitruves/nail-parquet";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nathanscully ];
-+    mainProgram = "nail";
-+  };
-+})
+- Unstable (25.11)
+
+### Steps to reproduce
+
+- build *python3Packages.mitmproxy*
+
+### Can Hydra reproduce this build failure?
+
+The last build job was manually cancelled.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/309139977
+
+### Relevant log output
+```console
+> Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for mitmproxy-12.1.2-py3-none-any.whl
+       >   - pyperclip<=1.9.0,>=1.9.0 not satisfied by version 1.10.0
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.50, NixOS, 25.11 (Xantusia), 25.11.20251005.d7f52a7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/misile/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/misile/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/misile/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/misile/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/nk1i09ppsgs803sy63dx86m4c4kpsfph-lix-2.93.3/share`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ybmnblw90230yl4p0l18ghwx9ry597bz-source`
+
+### Notify maintainers
+
+@SuperSandro2000
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449067
