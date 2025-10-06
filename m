@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boost-histogram: 1.6.1 -> 1.7.2
-Date: Mon, 06 Oct 2025 06:33:30 +0000
-Message-ID: <449039.patch.f1e7b442dea4@nixpkgs.nixlore.dev>
-In-Reply-To: <449039@nixpkgs.nixlore.dev>
-References: <449039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librespeed: init
+Date: Mon, 06 Oct 2025 06:35:45 +0000
+Message-ID: <448889.rc2405052794@nixpkgs.nixlore.dev>
+In-Reply-To: <448889.rc2404763644@nixpkgs.nixlore.dev>
+References: <448889@nixpkgs.nixlore.dev> <448889.rc2404763644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449039/commits/f1e7b442dea4fe898c3a975166086eaec8d5f635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2405052794
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boost-histogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/librespeed-rust/package.nix b/pkgs/by-name/li/librespeed-rust/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    # error: linker `aarch64-linux-gnu-gcc` not found
+> +    # rm .cargo/config.toml
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
 
-diff --git a/pkgs/development/python-modules/boost-histogram/default.nix b/pkgs/development/python-modules/boost-histogram/default.nix
-index d31d9ed10d97..bc57ed4a927d 100644
---- a/pkgs/development/python-modules/boost-histogram/default.nix
-+++ b/pkgs/development/python-modules/boost-histogram/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "boost-histogram";
--  version = "1.6.1";
-+  version = "1.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "boost-histogram";
-     tag = "v${version}";
--    hash = "sha256-c2zREASzWfXhNTyygGxj3354l58pT/9zygmRou2bUNE=";
-+    hash = "sha256-nDNSLpmQ3YOo/nEkHfvsE0l9yATzQnrlunX1qWupbLQ=";
-     fetchSubmodules = true;
-   };
- 
+The problem is that there isn't an upstream lock file to begin with. I've created an upstream pr which could be fetched with fetchPatch.
