@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] invidious: pass configuration in INVIDIOUS_CONFIG as YAML
-Date: Mon, 06 Oct 2025 13:14:34 +0000
-Message-ID: <448855.c3371585448@nixpkgs.nixlore.dev>
-In-Reply-To: <448855@nixpkgs.nixlore.dev>
-References: <448855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.27.4 -> 0.3.28.2
+Date: Mon, 06 Oct 2025 13:20:38 +0000
+Message-ID: <449002.merged.1759756838@nixpkgs.nixlore.dev>
+In-Reply-To: <449002@nixpkgs.nixlore.dev>
+References: <449002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#issuecomment-3371585448
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449002
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-Was this able to fix your invidious instance?
+Merged into release-25.05 as 3e11ecf21022b7e855c5c496aa9c1235d2f2cd3a.
