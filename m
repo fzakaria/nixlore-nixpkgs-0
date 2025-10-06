@@ -1,19 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.59 -> 0.16.60
-Date: Mon, 06 Oct 2025 10:02:32 +0000
-Message-ID: <448979.r3303689790@nixpkgs.nixlore.dev>
-In-Reply-To: <448979@nixpkgs.nixlore.dev>
-References: <448979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.24.0 -> 0.25.0
+Date: Mon, 06 Oct 2025 10:07:50 +0000
+Message-ID: <449051.r3303706147@nixpkgs.nixlore.dev>
+In-Reply-To: <449051@nixpkgs.nixlore.dev>
+References: <449051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448979#pullrequestreview-3303689790
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449051#pullrequestreview-3303706147
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+LGTM 🐯
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
