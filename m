@@ -1,28 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvdpau-va-gl: update to latest git
-Date: Mon, 06 Oct 2025 19:55:00 +0000
-Message-ID: <449230.rc2408241690@nixpkgs.nixlore.dev>
-In-Reply-To: <449230.patch.69be2cd8d001@nixpkgs.nixlore.dev>
-References: <449230@nixpkgs.nixlore.dev> <449230.patch.69be2cd8d001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.sun2: 3.4.0b0 -> 3.4.1
+Date: Mon, 06 Oct 2025 19:56:01 +0000
+Message-ID: <449063.c3373748786@nixpkgs.nixlore.dev>
+In-Reply-To: <449063@nixpkgs.nixlore.dev>
+References: <449063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449230#discussion_r2408241690
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449063#issuecomment-3373748786
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvdpau-va-gl/package.nix b/pkgs/by-name/li/libvdpau-va-gl/package.nix
-> @@ -15,15 +15,15 @@
->    libGLU,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
->    pname = "libvdpau-va-gl";
-> -  version = "0.4.2";
-> +  version = "git-a845e87";
+## `nixpkgs-review` result
 
-Please review our versioning guidelines. https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This should be `0.4.2-unstable-[whatever]`
+Command: `nixpkgs-review pr 449063`
+Commit: [`a5d81c9f612024c8e2337fe6c46091f2aee2d9ca`](https://github.com/NixOS/nixpkgs/commit/a5d81c9f612024c8e2337fe6c46091f2aee2d9ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5d81c9f612024c8e2337fe6c46091f2aee2d9ca..pull/449063/head))
+Merge: [`8573ee812759cc172076224dde97838eabc17906`](https://github.com/NixOS/nixpkgs/commit/8573ee812759cc172076224dde97838eabc17906)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18292687519
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.sun2
