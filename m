@@ -1,39 +1,36 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce: fix gyp build error of keytar
+Subject: [PATCH 1/1] python3Packages.pyorc: relax pybind11 to fix build
 Date: Mon, 06 Oct 2025 12:36:09 +0000
-Message-ID: <449120.c3371424444@nixpkgs.nixlore.dev>
-In-Reply-To: <449120@nixpkgs.nixlore.dev>
-References: <449120@nixpkgs.nixlore.dev>
+Message-ID: <449121.patch.5dac2c0b5578@nixpkgs.nixlore.dev>
+In-Reply-To: <449121@nixpkgs.nixlore.dev>
+References: <449121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449120#issuecomment-3371424444
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449121/commits/5dac2c0b5578e328697c3d691270ebd056aae2e1
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In macOS
-```
-npm error gyp info spawn args '-Dnode_gyp_dir=/nix/store/k1wbwbv4ay5p0dfkmm2qz3chg3c23f42-nodejs-20.19.5/lib/node_modules/npm/node_modules/node-gyp',
-npm error gyp info spawn args '-Dnode_lib_file=/nix/store/qjvcnlnxp7d2grgxwwl6z95ysafc5xq3-nodejs-20.19.5-source/$(Configuration)/node.lib',
-npm error gyp info spawn args '-Dmodule_root_dir=/private/tmp/nix-build-vsce-3.6.2.drv-0/source/node_modules/keytar',
-npm error gyp info spawn args '-Dnode_engine=v8',
-npm error gyp info spawn args '--depth=.',
-npm error gyp info spawn args '--no-parallel',
-npm error gyp info spawn args '--generator-output',
-npm error gyp info spawn args 'build',
-npm error gyp info spawn args '-Goutput_dir=.'
-npm error gyp info spawn args ]
-npm error gyp info spawn make
-npm error gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
-npm error In file included from ../src/async.cc:4:
-npm error ../../node-addon-api/napi.h:1147:39: error: in-class initializer for static data member is not a constant expression
-npm error  1147 |     static const napi_typedarray_type unknown_array_type = static_cast<napi_typedarray_type>(-1);
-npm error       |                                       ^                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-npm error ../../node-addon-api/napi.h:1147:60: note: integer value -1 is outside the valid range of values [0, 15] for the enumeration type 'napi_typedarray_type'
-npm error  1147 |     static const napi_typedarray_type unknown_array_type = static_cast<napi_typedarray_type>(-1);
-npm error       |                                                            ^
-npm error 1 error generated.
-npm error make: *** [keytar.target.mk:126：Release/obj.target/keytar/src/async.o]
-```
-So I change downgrade clang_21 to clang_20
+---
+ pkgs/development/python-modules/pyorc/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyorc/default.nix b/pkgs/development/python-modules/pyorc/default.nix
+index 6bf2936eb817..efbf3f9cdce9 100644
+--- a/pkgs/development/python-modules/pyorc/default.nix
++++ b/pkgs/development/python-modules/pyorc/default.nix
+@@ -22,6 +22,13 @@ buildPythonPackage rec {
+     hash = "sha256-2w3Qh6g+Yg+D10kTow9YR6B6FhQ+z2DvgDy5GtYxH4g=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        '"pybind11>2.6.0,<3.0"' \
++        '"pybind11>2.6.0"'
++  '';
++
+   build-system = [
+     pybind11
+     setuptools
