@@ -1,21 +1,17 @@
-From: "barsikus007" <barsikus007@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcompare: 4.4.7.28397 -> 5.2.0.31950
-Date: Mon, 06 Oct 2025 07:27:13 +0000
-Message-ID: <435513.c3370272005@nixpkgs.nixlore.dev>
-In-Reply-To: <435513@nixpkgs.nixlore.dev>
-References: <435513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrasect: init at 2025-08-27
+Date: Mon, 06 Oct 2025 17:08:16 +0000
+Message-ID: <435093.c3372886941@nixpkgs.nixlore.dev>
+In-Reply-To: <435093@nixpkgs.nixlore.dev>
+References: <435093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435513#issuecomment-3370272005
-X-GitHub-Login: barsikus007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435093#issuecomment-3372886941
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * `license = licenses.free;` ; license must stay `unfree`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-ye I made it for local tests convenience 
-
-> Can you open a new PR when this one will be merged?
-
-yes, but I also can commit to your fork instead
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5920
