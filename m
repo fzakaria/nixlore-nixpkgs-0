@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: radare2 6.0.2 -> 6.0.4
-Date: Mon, 06 Oct 2025 10:07:24 +0000
-Message-ID: <449081@nixpkgs.nixlore.dev>
+Subject: Update Request: harfbuzz 11.5.0 -> 12.1.0
+Date: Mon, 06 Oct 2025 10:09:50 +0000
+Message-ID: <449082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449082
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-radare2
+harfbuzz
 
 ### Upstream version
 
-6.0.4
+12.1.0
 
 ### Nixpkgs version
 
-6.0.2
+11.5.0
 
 ### Changelog
 
-https://github.com/radareorg/radare2/compare/6.0.2...6.0.4
+https://github.com/harfbuzz/harfbuzz/releases/tag/11.5.1
+https://github.com/harfbuzz/harfbuzz/releases/tag/12.0.0
+https://github.com/harfbuzz/harfbuzz/releases/tag/12.1.0
 
 ### Additional context
 
@@ -36,7 +38,7 @@ _No response_
 
 ### Notify maintainers
 
-@arkivm @azahi @makefu @Mic92 @7c6f434c
+
 
 ---
 
@@ -57,4 +59,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/449081
+GitHub: https://github.com/NixOS/nixpkgs/issues/449082
