@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejsonkms: 0.2.7 -> 0.2.8
-Date: Mon, 06 Oct 2025 21:31:16 +0000
-Message-ID: <448990.merged.1759786276@nixpkgs.nixlore.dev>
-In-Reply-To: <448990@nixpkgs.nixlore.dev>
-References: <448990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holos: 0.105.0 -> 0.105.1
+Date: Mon, 06 Oct 2025 21:31:51 +0000
+Message-ID: <448992.merged.1759786311@nixpkgs.nixlore.dev>
+In-Reply-To: <448992@nixpkgs.nixlore.dev>
+References: <448992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448992
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68d9690ed7b5d08b43b2059eceabe5a6d99b10b6.
+Merged into master as 7fd8f8a42fc542ffa57ade4aad8203debd6b4861.
