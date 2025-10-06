@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchFromBitbucket: expand and add `fetchgit` backend
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.121.0 -> 1.124.0
 Date: Mon, 06 Oct 2025 23:04:32 +0000
-Message-ID: <448621.merged.1759791872@nixpkgs.nixlore.dev>
-In-Reply-To: <448621@nixpkgs.nixlore.dev>
-References: <448621@nixpkgs.nixlore.dev>
+Message-ID: <448770.merged.1759791872@nixpkgs.nixlore.dev>
+In-Reply-To: <448770@nixpkgs.nixlore.dev>
+References: <448770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448621
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448770
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 947724b4aab37ddfad09b9f9d6329e28df19ab32.
+Merged into master as 3aedc70920c3881601b615f28e0d43fe270bc70a.
