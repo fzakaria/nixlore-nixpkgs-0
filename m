@@ -1,51 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hledger-fmt: init at 0.3.1
-Date: Mon, 06 Oct 2025 02:32:12 +0000
-Message-ID: <448953.c3369726956@nixpkgs.nixlore.dev>
-In-Reply-To: <448953@nixpkgs.nixlore.dev>
-References: <448953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: more pkgsCross.ucrt64 fixes
+Date: Mon, 06 Oct 2025 02:33:00 +0000
+Message-ID: <449004.rc2404821701@nixpkgs.nixlore.dev>
+In-Reply-To: <449004.patch.b4de5e37147e@nixpkgs.nixlore.dev>
+References: <449004@nixpkgs.nixlore.dev> <449004.patch.b4de5e37147e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448953#issuecomment-3369726956
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004#discussion_r2404821701
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -355,7 +355,9 @@ let
+>      # documentation) makes the GHC RTS able to load static libraries, which may
+>      # be needed for TemplateHaskell. This solution was described in
+>      # https://www.tweag.io/blog/2020-09-30-bazel-static-haskell
+> -    lib.optionals enableRelocatedStaticLibs [
+> +    #
+> +    # Note `-fexternal-dynamic-refs` causes `undefined reference` errors when building GHC cross compiler for windows
+> +    lib.optionals (enableRelocatedStaticLibs && !targetPlatform.isWindows) [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Taken from https://github.com/input-output-hk/haskell.nix/commit/16361e60723028f2e9c9839521ccab3f95f4a9cb#diff-46e7446cb5d647c0a0019e76d3a22acc891d1137e19ac7cd88c41fac6c6e39a5R316
 
-Command: `nixpkgs-review pr 448953`
-Commit: [`a46c47b5404cc330d0dcd95e6d20fd08b7141fab`](https://github.com/NixOS/nixpkgs/commit/a46c47b5404cc330d0dcd95e6d20fd08b7141fab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a46c47b5404cc330d0dcd95e6d20fd08b7141fab..pull/448953/head))
-Merge: [`53914a71fde3f160a5217ceaae023238d2029712`](https://github.com/NixOS/nixpkgs/commit/53914a71fde3f160a5217ceaae023238d2029712)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18268022598
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- hledger-fmt
+I'm not sure what the x86_64 part there is about, should I cargo-cult?
