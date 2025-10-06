@@ -1,17 +1,60 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
-Date: Mon, 06 Oct 2025 22:55:03 +0000
-Message-ID: <448942.c3374560845@nixpkgs.nixlore.dev>
-In-Reply-To: <448942@nixpkgs.nixlore.dev>
-References: <448942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.121.0 -> 1.124.0
+Date: Mon, 06 Oct 2025 23:00:26 +0000
+Message-ID: <448770.c3374570118@nixpkgs.nixlore.dev>
+In-Reply-To: <448770@nixpkgs.nixlore.dev>
+References: <448770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3374560845
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448770#issuecomment-3374570118
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage yes, I've covered most of the failures in other PRs and working on the rest of docling.
+## `nixpkgs-review` result
 
-I'll take this to draft while the rest of the patches land and will then rebase and confirm we have a clean ecosystem.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448770`
+Commit: `9f5701eb6d317bfd413273f5dd971c083235bcb1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
