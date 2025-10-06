@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: 3.66.2 -> 3.67.0
-Date: Mon, 06 Oct 2025 00:27:00 +0000
-Message-ID: <448980.patch.9c5287189987@nixpkgs.nixlore.dev>
-In-Reply-To: <448980@nixpkgs.nixlore.dev>
-References: <448980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ripser: disable failing tests on Darwin
+Date: Mon, 06 Oct 2025 00:28:50 +0000
+Message-ID: <448967.c3369563966@nixpkgs.nixlore.dev>
+In-Reply-To: <448967@nixpkgs.nixlore.dev>
+References: <448967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448980/commits/9c528718998755a8130a261737691b959bc77bf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448967#issuecomment-3369563966
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/oci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index c0bc621ae638..603bf7637670 100644
---- a/pkgs/by-name/oc/oci-cli/package.nix
-+++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -25,14 +25,14 @@ in
- 
- py.pkgs.buildPythonApplication rec {
-   pname = "oci-cli";
--  version = "3.66.2";
-+  version = "3.67.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "oci-cli";
-     tag = "v${version}";
--    hash = "sha256-aU7rVbmKWkB119oy2sbEMe3nNXrWcpTa4hPHGil8HFg=";
-+    hash = "sha256-sdd0/kUUqxMzmoeY0QZHSSQF+XVNWnzZRI5GIhR3W5s=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448967`
+Commit: `da3afd6648fb7f7c9a1de60f4c09737a967ebdbf`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ripser
+- python312Packages.ripser.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python313Packages.ripser
+- python313Packages.ripser.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
