@@ -1,15 +1,16 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.59 -> 0.16.60
-Date: Mon, 06 Oct 2025 10:12:36 +0000
-Message-ID: <448979.merged.1759745556@nixpkgs.nixlore.dev>
-In-Reply-To: <448979@nixpkgs.nixlore.dev>
-References: <448979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpinator: fix "Connect manually" not working
+Date: Mon, 06 Oct 2025 10:23:45 +0000
+Message-ID: <448883.c3370916627@nixpkgs.nixlore.dev>
+In-Reply-To: <448883@nixpkgs.nixlore.dev>
+References: <448883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448979
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448883#issuecomment-3370916627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e6584df7c9ba291acb9bb04a5bfc17fa1b9eb26.
+Successfully created backport PR for `release-25.05`:
+- #449088
