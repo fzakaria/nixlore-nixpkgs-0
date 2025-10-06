@@ -1,17 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/grub: add support for loading deviceTree
-Date: Mon, 06 Oct 2025 21:36:28 +0000
-Message-ID: <446563.r3307528430@nixpkgs.nixlore.dev>
-In-Reply-To: <446563@nixpkgs.nixlore.dev>
-References: <446563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{smtlib-backends-tests,smtlib-backends-process,liquid-fixpoint}: unbreak
+Date: Mon, 06 Oct 2025 23:48:48 +0000
+Message-ID: <447010.c3374665468@nixpkgs.nixlore.dev>
+In-Reply-To: <447010@nixpkgs.nixlore.dev>
+References: <447010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446563#pullrequestreview-3307528430
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447010#issuecomment-3374665468
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not my area of expertise, sorry. I'll leave it to @jmbaur to give a proper review.
-
-One high level question: how does this PR relate to https://github.com/NixOS/nixpkgs/pull/439700 and https://github.com/NixOS/nixpkgs/pull/403746?
+Duplicate of the already-merged #433722
