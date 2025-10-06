@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-09-18 -> 0.0.27-unstable-2025-10-06
-Date: Mon, 06 Oct 2025 13:09:52 +0000
-Message-ID: <449132.patch.c68cce871241@nixpkgs.nixlore.dev>
-In-Reply-To: <449132@nixpkgs.nixlore.dev>
-References: <449132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmusic: 1.1.14 -> 1.3.0
+Date: Mon, 06 Oct 2025 13:11:06 +0000
+Message-ID: <449100.c3371568722@nixpkgs.nixlore.dev>
+In-Reply-To: <449100@nixpkgs.nixlore.dev>
+References: <449100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449132/commits/c68cce871241453761065a917c418f29a7224aad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449100#issuecomment-3371568722
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/avante-nvim/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-index 2f41b843c3f5..3306f40022b8 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-@@ -12,12 +12,12 @@
-   pkgs,
- }:
- let
--  version = "0.0.27-unstable-2025-09-18";
-+  version = "0.0.27-unstable-2025-10-06";
-   src = fetchFromGitHub {
-     owner = "yetone";
-     repo = "avante.nvim";
--    rev = "44db8eba870f6c123da5efa70384b2889f3e3495";
--    hash = "sha256-x2lb7k/qfERXYMdM+Upf6kmsYS3Qp9iz2KEvzvgb8P4=";
-+    rev = "a7052aca0bdfb93e524f0536ac80e6c542962f47";
-+    hash = "sha256-crtzBzRcpuqQdqymUJMAxky1Lfk+6YY0YifThHXz7Rw=";
-   };
-   avante-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "avante-nvim-lib";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449100`
+Commit: [`792017a982ed79fc6ea22d3fb6a251129dcb492c`](https://github.com/NixOS/nixpkgs/commit/792017a982ed79fc6ea22d3fb6a251129dcb492c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/792017a982ed79fc6ea22d3fb6a251129dcb492c..pull/449100/head))
+Merge: [`cd1a742669f0832a323462ca01c55d68817b460f`](https://github.com/NixOS/nixpkgs/commit/cd1a742669f0832a323462ca01c55d68817b460f)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18281304209
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- gzdoom
+- zmusic
+- zmusic.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- gzdoom
+- zmusic
+- zmusic.dev
