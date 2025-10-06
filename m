@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] terraform-providers: cleanup and updates
-Date: Mon, 06 Oct 2025 22:11:00 +0000
-Message-ID: <449036.merged.1759788660@nixpkgs.nixlore.dev>
-In-Reply-To: <449036@nixpkgs.nixlore.dev>
-References: <449036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Mon, 06 Oct 2025 22:16:35 +0000
+Message-ID: <448942.c3374454563@nixpkgs.nixlore.dev>
+In-Reply-To: <448942@nixpkgs.nixlore.dev>
+References: <448942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449036
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3374454563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f5542343de795e7da6ef4274599b648ffa4fd7d.
+Could you please handle the failures, maybe in separate PRs? (I.e. marking the packages as broken, or fixing them when possible).
+I think that it would be valuable to merge this with a clean review report.
+
+Thanks so much for your contribution to the python ecosystem!
