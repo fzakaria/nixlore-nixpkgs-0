@@ -1,38 +1,27 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Th0ught09" <Th0ught09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `llama-swap` on `x86_64-darwin` (failing test)
-Date: Mon, 06 Oct 2025 20:24:39 +0000
-Message-ID: <449171.c3373916908@nixpkgs.nixlore.dev>
-In-Reply-To: <449171@nixpkgs.nixlore.dev>
-References: <449171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libp11: 0.4.13 -> 0.4.16
+Date: Mon, 06 Oct 2025 20:31:01 +0000
+Message-ID: <449069.rc2408422560@nixpkgs.nixlore.dev>
+In-Reply-To: <449069.patch.8941d341952a@nixpkgs.nixlore.dev>
+References: <449069@nixpkgs.nixlore.dev> <449069.patch.8941d341952a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449171#issuecomment-3373916908
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449069#discussion_r2408422560
+X-GitHub-Login: Th0ught09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(from <https://github.com/mostlygeek/llama-swap/issues/320#issuecomment-3371631980>)
-> I'll adjust our build to skip that test but it'll be worth conforming that it works properly on x86_64-darwin when ran "for real".
+> diff --git a/pkgs/by-name/li/libp11/package.nix b/pkgs/by-name/li/libp11/package.nix
+> @@ -10,17 +10,18 @@
+> [...]
+>      rev = "${pname}-${version}";
+> -    sha256 = "sha256-teYXlPtCt6ifQDArbCJWGrYl9pdr6V7HVpU4HXTPIco=";
+> +    sha256 = "sha256-uuFHchf5skoNtyXTmyGHB67hcuI1N2ILasFcf7scTWo=";
+>    };
+>  
+>    configureFlags = [
+>      "--with-enginesdir=${placeholder "out"}/lib/engines"
+> +    "--with-modulesdir=${placeholder "out"}/lib/ossl-modules"
 
-For what it's worth, I've been building it with:
-```nix
-llama-swap.overrideAttrs {
-    doCheck = false;
-}
-```
-and the resulting binary has been working okay for me so far.
-
-(I also tried building v163 with the tests enabled:
-```nix
-llama-swap.overrideAttrs (old: {
-    version = "163";
-    src = old.src.override {
-        hash = "sha256-PHWfnAMnxB5vBzvkNxWgCNUWd174K44GT0PLU/I8EJ0=";
-    };
-    passthru = (old.passthru or {}) // {
-        npmDepsHash = "sha256-F6izMZY4554M6PqPYjKcjNol3A6BZHHYA0CIcNrU5JA=";
-    };
-})
-```
-but it still encounters the same error.)
+Out of curiosity, how did you figure this out that it needed new modules?
