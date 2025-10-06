@@ -1,18 +1,15 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_immich_1.144.1_=E2=86=92_2.0.1?=
-Date: Mon, 06 Oct 2025 18:55:55 +0000
-Message-ID: <448920.c3373398436@nixpkgs.nixlore.dev>
-In-Reply-To: <448920@nixpkgs.nixlore.dev>
-References: <448920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.14.2 -> 1.16.0
+Date: Mon, 06 Oct 2025 19:06:27 +0000
+Message-ID: <448725.c3373448023@nixpkgs.nixlore.dev>
+In-Reply-To: <448725@nixpkgs.nixlore.dev>
+References: <448725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448920#issuecomment-3373398436
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448725#issuecomment-3373448023
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade PRs:
-
-* https://github.com/NixOS/nixpkgs/pull/447842
-* https://github.com/NixOS/nixpkgs/pull/448299
+I have seen this macOS build error before, the sandbox doesn't allow binding localhost, which breaks the tests. Nothing I am particular worried about.
