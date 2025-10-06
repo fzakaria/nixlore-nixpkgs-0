@@ -1,33 +1,127 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 8.1.1
-Date: Mon, 06 Oct 2025 18:01:31 +0000
-Message-ID: <447776.r3306356451@nixpkgs.nixlore.dev>
-In-Reply-To: <447776@nixpkgs.nixlore.dev>
-References: <447776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reel: init at 0.7.5
+Date: Mon, 06 Oct 2025 21:11:19 +0000
+Message-ID: <447956.c3374161804@nixpkgs.nixlore.dev>
+In-Reply-To: <447956@nixpkgs.nixlore.dev>
+References: <447956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447776#pullrequestreview-3306356451
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447956#issuecomment-3374161804
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I reviewed the [7.7.5->8.1.1](https://github.com/Jeffser/Alpaca/compare/7.7.5...8.1.1) diff and tested the newly added features, LGTM.
-
-~~It currently fail to build on `master`, but this is due to `ctranslate2` being broken.~~
-
-  nix log
-CMake Error at third_party/cpu_features/CMakeLists.txt:1 (cmake_minimum_required):
-  Compatibility with CMake < 3.5 has been removed from CMake.
-
-  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-  to tell CMake that the project requires at least <min> but has been updated
-  to work with policies introduced by <max> or earlier.
-
-  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
-
-EDIT: For clarity, I compared the diff against version `7.7.5`, as that was the version of `alpaca` in my (now closed) PR, which I had already tested and reviewed against `6.1.7`.
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+@arsfeld build fails with
+```
+reel>    Compiling reel v0.7.0 (/build/source)
+reel> error[E0412]: cannot find type `DateTime` in this scope
+reel>   --> src/backends/traits.rs:87:23
+reel>    |
+reel> 87 |         scheduled_at: DateTime<Utc>,
+reel>    |                       ^^^^^^^^ not found in this scope
+reel>    |
+reel>    = note: struct `crate::cache::metadata::tests::DateTime` exists but is inaccessible
+reel> help: consider importing one of these items
+reel>    |
+reel> 68 +     use crate::db::migrations::sea_orm::prelude::DateTime;
+reel>    |
+reel> 68 +     use chrono::DateTime;
+reel>    |
+reel> 68 +     use gstreamer::DateTime;
+reel>    |
+reel> 68 +     use gstreamer::tags::DateTime;
+reel>    |
+reel>      and 3 other candidates
+reel> 
+reel> error[E0422]: cannot find struct, variant or union type `SearchResults` in this scope
+reel>   --> src/backends/traits.rs:92:23
+reel>    |
+reel> 92 |         let results = SearchResults {
+reel>    |                       ^^^^^^^^^^^^^ not found in this scope
+reel>    |
+reel> help: consider importing this variant
+reel>    |
+reel> 68 +     use crate::workers::search_worker::SearchWorkerOutput::SearchResults;
+reel>    |
+reel> 
+reel> error[E0422]: cannot find struct, variant or union type `WatchStatus` in this scope
+reel>    --> src/backends/traits.rs:105:22
+reel>     |
+reel> 105 |         let status = WatchStatus {
+reel>     |                      ^^^^^^^^^^^ not found in this scope
+reel> 
+reel> error[E0422]: cannot find struct, variant or union type `WatchStatus` in this scope
+reel>    --> src/backends/traits.rs:123:22
+reel>     |
+reel> 123 |         let status = WatchStatus {
+reel>     |                      ^^^^^^^^^^^ not found in this scope
+reel> 
+reel> error[E0422]: cannot find struct, variant or union type `SyncResult` in this scope
+reel>    --> src/backends/traits.rs:138:22
+reel>     |
+reel> 138 |         let result = SyncResult {
+reel>     |                      ^^^^^^^^^^ not found in this scope
+reel>     |
+reel> help: consider importing this struct
+reel>     |
+reel> 68  +     use crate::services::core::sync::SyncResult;
+reel>     |
+reel> 
+reel> error[E0433]: failed to resolve: use of undeclared type `BackendId`
+reel>    --> src/backends/traits.rs:139:25
+reel>     |
+reel> 139 |             backend_id: BackendId::from("test_backend"),
+reel>     |                         ^^^^^^^^^ use of undeclared type `BackendId`
+reel>     |
+reel> note: struct `crate::models::identifiers::BackendId` exists but is inaccessible
+reel>    --> src/models/identifiers.rs:9:9
+reel>     |
+reel> 9   |         pub struct $name(String);
+reel>     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+reel> ...
+reel> 70  | impl_id_type!(BackendId);
+reel>     | ------------------------ in this macro invocation
+reel>     = note: this error originates in the macro `impl_id_type` (in Nightly builds, run with -Z macro-backtrace for more info)
+reel> 
+reel> error[E0433]: failed to resolve: use of undeclared type `BackendType`
+reel>    --> src/backends/traits.rs:268:20
+reel>     |
+reel> 268 |         assert_eq!(BackendType::Plex.to_string(), "Plex");
+reel>     |                    ^^^^^^^^^^^ use of undeclared type `BackendType`
+reel>     |
+reel> help: consider importing this enum
+reel>     |
+reel> 68  +     use crate::ui::dialogs::auth_dialog::BackendType;
+reel>     |
+reel> 
+reel> error[E0433]: failed to resolve: use of undeclared type `BackendType`
+reel>    --> src/backends/traits.rs:269:20
+reel>     |
+reel> 269 |         assert_eq!(BackendType::Jellyfin.to_string(), "Jellyfin");
+reel>     |                    ^^^^^^^^^^^ use of undeclared type `BackendType`
+reel>     |
+reel> help: consider importing this enum
+reel>     |
+reel> 68  +     use crate::ui::dialogs::auth_dialog::BackendType;
+reel>     |
+reel> 
+reel> error[E0433]: failed to resolve: use of undeclared type `BackendType`
+reel>    --> src/backends/traits.rs:270:20
+reel>     |
+reel> 270 |         assert_eq!(BackendType::Local.to_string(), "Local Files");
+reel>     |                    ^^^^^^^^^^^ use of undeclared type `BackendType`
+reel>     |
+reel> help: consider importing this enum
+reel>     |
+reel> 68  +     use crate::ui::dialogs::auth_dialog::BackendType;
+reel>     |
+reel> 
+reel> error[E0433]: failed to resolve: use of undeclared type `BackendType`
+reel>    --> src/backends/traits.rs:271:20
+reel>     |
+reel> 271 |         assert_eq!(BackendType::Generic.to_string(), "Generic");
+reel>     |                    ^^^^^^^^^^^ use of undeclared type `BackendType`
+reel>     |
+```
+is it possible to fix this with nixpkgs rust version?
