@@ -1,17 +1,26 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rlottie: build with meson
-Date: Mon, 06 Oct 2025 08:39:07 +0000
-Message-ID: <448814.c3370510531@nixpkgs.nixlore.dev>
-In-Reply-To: <448814@nixpkgs.nixlore.dev>
-References: <448814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: disable Blackwell GPU support to fix CUDA build
+Date: Mon, 06 Oct 2025 08:41:52 +0000
+Message-ID: <448965.rc2405356197@nixpkgs.nixlore.dev>
+In-Reply-To: <448965.rc2404708748@nixpkgs.nixlore.dev>
+References: <448965@nixpkgs.nixlore.dev> <448965.rc2404708748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448814#issuecomment-3370510531
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448965#discussion_r2405356197
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we also update to unstable/master? https://github.com/Samsung/rlottie/commits/master/ , it hasn't seen a release for a while, but development is pretty active.
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -438,6 +438,11 @@ buildPythonPackage rec {
+>      (lib.cmakeFeature "CAFFE2_USE_CUDNN" "ON")
+>      (lib.cmakeFeature "CAFFE2_USE_CUFILE" "ON")
+>      (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
+> +    # Disable SM100 kernels - requires CUTLASS v4.2.1+ but v0.11.0 uses v4.0.0
+> +    # See: https://github.com/vllm-project/vllm/pull/24673
+> +    (lib.cmakeFeature "ENABLE_SCALED_MM_SM100" "OFF")
+> +    (lib.cmakeFeature "ENABLE_NVFP4_SM100" "OFF")
+> +    (lib.cmakeFeature "ENABLE_CUTLASS_MOE_SM100" "OFF")
 
-Done
+Abandoning this approach
