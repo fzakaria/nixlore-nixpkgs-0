@@ -1,21 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: remove unused definitions and let bindings with nixf-diagnose
-Date: Mon, 06 Oct 2025 16:07:10 +0000
-Message-ID: <448958.c3372517082@nixpkgs.nixlore.dev>
-In-Reply-To: <448958@nixpkgs.nixlore.dev>
-References: <448958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2025-09-17 -> 0-unstable-2025-10-05
+Date: Mon, 06 Oct 2025 16:17:40 +0000
+Message-ID: <448977.r3305787550@nixpkgs.nixlore.dev>
+In-Reply-To: <448977@nixpkgs.nixlore.dev>
+References: <448977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448958#issuecomment-3372517082
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448977#pullrequestreview-3305787550
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I am not going to review PRs that are either:
-- incomplete, thus not enabling any new nixf-diagnose rules, or
-- not auto-generated and reproducible so, aka in this case via `--auto-fix` of nixf-diagnose.
+Approved.
 
-To be clear: A PR should be both.
+@NixOS/nixpkgs-merge-bot merge
 
-Refactor PRs like these are a waste of time for everybody involved, imho.
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>
