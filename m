@@ -1,15 +1,52 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: v2025.09.0+387 -> v2025.09.1+401
-Date: Mon, 06 Oct 2025 00:52:35 +0000
-Message-ID: <448170.merged.1759711955@nixpkgs.nixlore.dev>
-In-Reply-To: <448170@nixpkgs.nixlore.dev>
-References: <448170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.12.2 -> 0.12.3
+Date: Mon, 06 Oct 2025 01:26:20 +0000
+Message-ID: <448219.c3369631723@nixpkgs.nixlore.dev>
+In-Reply-To: <448219@nixpkgs.nixlore.dev>
+References: <448219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448170
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448219#issuecomment-3369631723
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8245d5a743164ba3daf7d665ca938b7e770e0e78.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448219`
+Commit: `79847f67b982038a2a8cc8989da764e197f54298`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
