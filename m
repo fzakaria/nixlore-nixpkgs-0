@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vintagestory: 1.21.1 -> 1.21.2
-Date: Mon, 06 Oct 2025 09:00:10 +0000
-Message-ID: <448794.r3303473242@nixpkgs.nixlore.dev>
-In-Reply-To: <448794@nixpkgs.nixlore.dev>
-References: <448794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.primp: mark as broken (requires outdated and unsecure version of boringssl)
+Date: Mon, 06 Oct 2025 09:00:18 +0000
+Message-ID: <448952.c3370592174@nixpkgs.nixlore.dev>
+In-Reply-To: <448952@nixpkgs.nixlore.dev>
+References: <448952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448794#pullrequestreview-3303473242
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448952#issuecomment-3370592174
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+https://github.com/cloudflare/boring/issues/340 makes it sound like we could use any version of boringssl as long as we set the correct environment variables. Afaict we don't need special features that require patching boringssl, do we?
