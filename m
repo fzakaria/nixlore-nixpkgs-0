@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.30.8 -> 1.30.9
-Date: Mon, 06 Oct 2025 12:40:43 +0000
-Message-ID: <448283.c3371440154@nixpkgs.nixlore.dev>
-In-Reply-To: <448283@nixpkgs.nixlore.dev>
-References: <448283@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: intel-graphics-compiler
+Date: Mon, 06 Oct 2025 12:53:25 +0000
+Message-ID: <448304.c3371489997@nixpkgs.nixlore.dev>
+In-Reply-To: <448304@nixpkgs.nixlore.dev>
+References: <448304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448283#issuecomment-3371440154
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448304#issuecomment-3371489997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-448283-to-release-25.05 origin/release-25.05
-cd .worktree/backport-448283-to-release-25.05
-git switch --create backport-448283-to-release-25.05
-git cherry-pick -x e57aba5313de0f682108a9c78947c0b61b922745
-```
+If you take a closer look at the logs, you will notice that intel-graphics-compiler fails to build which is a dependency of intel-compute-runtime. Luckily I maintain both.
