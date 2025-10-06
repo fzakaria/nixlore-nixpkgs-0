@@ -1,59 +1,241 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openmvg: move to by-name, cleanup, fix cmake compatibility
-Date: Mon, 06 Oct 2025 12:19:57 +0000
-Message-ID: <449115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openmvg: move to by-name
+Date: Mon, 06 Oct 2025 12:19:58 +0000
+Message-ID: <449115.patch.3fe3a4a47a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <449115@nixpkgs.nixlore.dev>
+References: <449115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449115/commits/3fe3a4a47a3a55be4795e0513937ee27f7fc998f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **openmvg: move to by-name**
-- **openmvg: cleanup**
-- **openmvg: fix cmake compatibility**
-
-cc @mdaiter @bouk @flokli
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../science/misc/openmvg/default.nix          | 96 -------------------
+ pkgs/by-name/op/openmvg/package.nix           | 96 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 96 insertions(+), 100 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/openmvg/default.nix
+ create mode 100644 pkgs/by-name/op/openmvg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449115
-base-commit: 82154aeb1e460ddc0bbc5ced4d3295dc1b57190e
+diff --git a/pkgs/applications/science/misc/openmvg/default.nix b/pkgs/applications/science/misc/openmvg/default.nix
+deleted file mode 100644
+index 8f757c3ae865..000000000000
+--- a/pkgs/applications/science/misc/openmvg/default.nix
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  cmake,
+-  cereal,
+-  ceres-solver,
+-  clp,
+-  coin-utils,
+-  eigen,
+-  lemon-graph,
+-  libjpeg,
+-  libpng,
+-  libtiff,
+-  nix-update-script,
+-  openmp,
+-  osi,
+-  zlib,
+-  enableShared ? !stdenv.hostPlatform.isStatic,
+-  enableExamples ? false,
+-  enableDocs ? false,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  version = "2.1";
+-  pname = "openmvg";
+-
+-  src = fetchFromGitHub {
+-    owner = "openmvg";
+-    repo = "openmvg";
+-    rev = "v${version}";
+-    hash = "sha256-vG+tW9Gl/DAUL8DeY+rJVDJH/oMPH3XyZMUgzjtwFv0=";
+-  };
+-
+-  # Pretend we checked out the dependency submodules
+-  postPatch = ''
+-    mkdir src/dependencies/cereal/include
+-  '';
+-
+-  buildInputs = [
+-    cereal
+-    ceres-solver
+-    clp
+-    coin-utils
+-    eigen
+-    lemon-graph
+-    libjpeg
+-    libpng
+-    libtiff
+-    openmp
+-    osi
+-    zlib
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  # flann is missing because the lz4 dependency isn't propagated: https://github.com/openMVG/openMVG/issues/1265
+-  cmakeFlags = [
+-    "-DOpenMVG_BUILD_EXAMPLES=${if enableExamples then "ON" else "OFF"}"
+-    "-DOpenMVG_BUILD_DOC=${if enableDocs then "ON" else "OFF"}"
+-    "-DTARGET_ARCHITECTURE=generic"
+-    "-DCLP_INCLUDE_DIR_HINTS=${lib.getDev clp}/include"
+-    "-DCOINUTILS_INCLUDE_DIR_HINTS=${lib.getDev coin-utils}/include"
+-    "-DLEMON_INCLUDE_DIR_HINTS=${lib.getDev lemon-graph}/include"
+-    "-DOSI_INCLUDE_DIR_HINTS=${lib.getDev osi}/include"
+-  ]
+-  ++ lib.optional enableShared "-DOpenMVG_BUILD_SHARED=ON";
+-
+-  cmakeDir = "./src";
+-
+-  dontUseCmakeBuildDir = true;
+-
+-  # This can be enabled, but it will exhause virtual memory on most machines.
+-  enableParallelBuilding = false;
+-
+-  # Without hardeningDisable, certain flags are passed to the compile that break the build (primarily string format errors)
+-  hardeningDisable = [ "all" ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
+-    description = "Library for computer-vision scientists and targeted for the Multiple View Geometry community";
+-    homepage = "https://openmvg.readthedocs.io/en/latest/";
+-    license = lib.licenses.mpl20;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [
+-      mdaiter
+-      bouk
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/op/openmvg/package.nix b/pkgs/by-name/op/openmvg/package.nix
+new file mode 100644
+index 000000000000..c4cf862a4730
+--- /dev/null
++++ b/pkgs/by-name/op/openmvg/package.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  cereal,
++  ceres-solver,
++  clp,
++  coin-utils,
++  eigen,
++  lemon-graph,
++  libjpeg,
++  libpng,
++  libtiff,
++  nix-update-script,
++  llvmPackages,
++  osi,
++  zlib,
++  enableShared ? !stdenv.hostPlatform.isStatic,
++  enableExamples ? false,
++  enableDocs ? false,
++}:
++
++stdenv.mkDerivation rec {
++  version = "2.1";
++  pname = "openmvg";
++
++  src = fetchFromGitHub {
++    owner = "openmvg";
++    repo = "openmvg";
++    rev = "v${version}";
++    hash = "sha256-vG+tW9Gl/DAUL8DeY+rJVDJH/oMPH3XyZMUgzjtwFv0=";
++  };
++
++  # Pretend we checked out the dependency submodules
++  postPatch = ''
++    mkdir src/dependencies/cereal/include
++  '';
++
++  buildInputs = [
++    cereal
++    ceres-solver
++    clp
++    coin-utils
++    eigen
++    lemon-graph
++    libjpeg
++    libpng
++    libtiff
++    llvmPackages.openmp
++    osi
++    zlib
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  # flann is missing because the lz4 dependency isn't propagated: https://github.com/openMVG/openMVG/issues/1265
++  cmakeFlags = [
++    "-DOpenMVG_BUILD_EXAMPLES=${if enableExamples then "ON" else "OFF"}"
++    "-DOpenMVG_BUILD_DOC=${if enableDocs then "ON" else "OFF"}"
++    "-DTARGET_ARCHITECTURE=generic"
++    "-DCLP_INCLUDE_DIR_HINTS=${lib.getDev clp}/include"
++    "-DCOINUTILS_INCLUDE_DIR_HINTS=${lib.getDev coin-utils}/include"
++    "-DLEMON_INCLUDE_DIR_HINTS=${lib.getDev lemon-graph}/include"
++    "-DOSI_INCLUDE_DIR_HINTS=${lib.getDev osi}/include"
++  ]
++  ++ lib.optional enableShared "-DOpenMVG_BUILD_SHARED=ON";
++
++  cmakeDir = "./src";
++
++  dontUseCmakeBuildDir = true;
++
++  # This can be enabled, but it will exhause virtual memory on most machines.
++  enableParallelBuilding = false;
++
++  # Without hardeningDisable, certain flags are passed to the compile that break the build (primarily string format errors)
++  hardeningDisable = [ "all" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
++    description = "Library for computer-vision scientists and targeted for the Multiple View Geometry community";
++    homepage = "https://openmvg.readthedocs.io/en/latest/";
++    license = lib.licenses.mpl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      mdaiter
++      bouk
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61842614a10b..764e7985b0ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3636,10 +3636,6 @@ with pkgs;
+ 
+   openhantek6022 = libsForQt5.callPackage ../applications/science/electronics/openhantek6022 { };
+ 
+-  openmvg = callPackage ../applications/science/misc/openmvg {
+-    inherit (llvmPackages) openmp;
+-  };
+-
+   openmvs = callPackage ../applications/science/misc/openmvs {
+     inherit (llvmPackages) openmp;
+   };
