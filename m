@@ -1,21 +1,18 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haxl: work around broken Setup.hs
-Date: Mon, 06 Oct 2025 15:48:56 +0000
-Message-ID: <449093.r3305606580@nixpkgs.nixlore.dev>
-In-Reply-To: <449093@nixpkgs.nixlore.dev>
-References: <449093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.199.0 -> 3.201.0
+Date: Mon, 06 Oct 2025 15:51:02 +0000
+Message-ID: <449116.c3372426894@nixpkgs.nixlore.dev>
+In-Reply-To: <449116@nixpkgs.nixlore.dev>
+References: <449116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449093#pullrequestreview-3305606580
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449116#issuecomment-3372426894
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah. My bad
 
-yup this jank is required. i also have a working build up to glean at work but it's achieved via utter atrocities and i would love to slowly upstream doing it correctly at some point. an older version of my full horrible overlay is on the macOS support issue on glean. 
-
-we've been having issues with libglog not shipping pkgconfig yet if we replace it with libfolly which contains the necessary cflags, cabal doesn't actually use them for some unknown reason. this is just an fyi for the process of getting glean working; can discuss further elsewhere.
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+I've fixed it in PR title, but forgot to do the same in commit message
+Force pushed to fix commit message
