@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just-lsp: 0.2.6 -> 0.2.7
-Date: Mon, 06 Oct 2025 16:16:07 +0000
-Message-ID: <449187.patch.3a64062d66a2@nixpkgs.nixlore.dev>
-In-Reply-To: <449187@nixpkgs.nixlore.dev>
-References: <449187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 11.5.0 -> 12.1.0
+Date: Mon, 06 Oct 2025 16:16:18 +0000
+Message-ID: <449188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449187/commits/3a64062d66a28d45f62ca6fdf792f25a7aaeafad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449188
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/just-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Please refer to the upstream [NEWS](https://github.com/harfbuzz/harfbuzz/blob/12.1.0/NEWS), should resolve #449082
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-index eea54bd07b22..dfc8d6de3428 100644
---- a/pkgs/by-name/ju/just-lsp/package.nix
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "just-lsp";
--  version = "0.2.6";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "terror";
-     repo = "just-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-IcNPtyYXNLWtZDeVPWfLzKeVv6PGHYTb/mvVQ5uAiTE=";
-+    hash = "sha256-lsVd4CUH1DD6tDYNwfAxOACI0zPvUUaen26GJG6THHc=";
-   };
- 
--  cargoHash = "sha256-epFrVie97VUGGlr4cNKzZCbUpxCgG/kmJPd1JWen6j0=";
-+  cargoHash = "sha256-DRJ+TtGMduU3dDy+BKA9XauzYZMGPDS19DB5VvOIBjI=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+---
+
+Please note, I can't build on/for darwin, but the derivation has some darwin-specific adjustments. At least the release notes for 1.12.0 mention a casting-related fix that might be relevant here.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449188
+base-commit: b975d23fa20774e3667812e3ee7bd17eb0905e35
