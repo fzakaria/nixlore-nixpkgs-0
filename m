@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] guile: Clean up derivations, make a generic guile builder
-Date: Mon, 06 Oct 2025 16:48:30 +0000
-Message-ID: <447898.rc2407414691@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 16:48:38 +0000
+Message-ID: <447898.rc2407415296@nixpkgs.nixlore.dev>
 In-Reply-To: <447898@nixpkgs.nixlore.dev>
 References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#discussion_r2407414691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#discussion_r2407415296
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/2.2/default.nix b/pkgs/development/interpreters/guile/2.2/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/interpreters/guile/2.0/default.nix b/pkgs/development/interpreters/guile/2.0/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +  buildGuile,
-> +}:
+> +  env = lib.optionalAttrs (!stdenv.hostPlatform.isLinux) {
+> +    # Work around <https://bugs.gnu.org/14201>.
+> +    SHELL = stdenv.shell;
+> +    CONFIG_SHELL = stdenv.shell;
+> +  };
 > +
-> +buildGuile {
-> +  version = "2.2.7";
-> +  srcHash = "sha256-RLTF+74lfM3r6hhCAhLJs+kMPIalSSDYVUA5/GdpoAc=";
-> +
-> +  patches = lib.optional stdenv.hostPlatform.isDarwin (fetchpatch {
+> +  postInstall = ''
+> +    sed -i "$out/lib/pkgconfig/guile"-*.pc    \
 
-Would be nice to make this unconditional
+same here
