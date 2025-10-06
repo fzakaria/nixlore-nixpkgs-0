@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmrig-cuda{,-mo}: init at 6.22.1{,-mo1}
-Date: Thu, 02 Oct 2025 18:12:47 +0000
-Message-ID: <441494.merged.1759428767@nixpkgs.nixlore.dev>
-In-Reply-To: <441494@nixpkgs.nixlore.dev>
-References: <441494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy-bin: 1.35.2 -> 1.35.3
+Date: Mon, 06 Oct 2025 13:57:51 +0000
+Message-ID: <441391.c3371812447@nixpkgs.nixlore.dev>
+In-Reply-To: <441391@nixpkgs.nixlore.dev>
+References: <441391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441494
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441391#issuecomment-3371812447
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60f34a2c73887c34fa57fa2766ff7b4b418ab88d.
+Not sure why the test is failing on ofborg aarch-linux, it works when executed manually on that arch.
