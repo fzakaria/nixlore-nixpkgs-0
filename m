@@ -1,17 +1,36 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd: 257.7 -> 257.8 update fails to start `systemd-hostnamed.socket`; breaking hostname resolution over varlink
-Date: Mon, 06 Oct 2025 10:37:51 +0000
-Message-ID: <449092.c3370968414@nixpkgs.nixlore.dev>
-In-Reply-To: <449092@nixpkgs.nixlore.dev>
-References: <449092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510031 -> 0.1.202510061
+Date: Mon, 06 Oct 2025 10:46:15 +0000
+Message-ID: <449085.c3370997913@nixpkgs.nixlore.dev>
+In-Reply-To: <449085@nixpkgs.nixlore.dev>
+References: <449085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449092#issuecomment-3370968414
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449085#issuecomment-3370997913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible fix is to mark the service as `notSocketActivated` https://github.com/NixOS/nixpkgs/pull/359724
+## `nixpkgs-review` result
 
-but I feel like we need something better here.  I feel like maybe we should just stop restarting socket units on `nixos-rebuild switch` altogether and just tell people to reboot when we see a socket changed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449085`
+Commit: `33fb528095e0b23cd6844853e6f9cd2585bef11a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
