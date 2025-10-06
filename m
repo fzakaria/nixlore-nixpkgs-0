@@ -1,19 +1,20 @@
-From: "libracoder" <libracoder@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiri: init at 0.2.1
-Date: Fri, 11 Dec 2026 06:57:19 +0000
-Message-ID: <589012.c7612733591@nixpkgs.nixlore.dev>
-In-Reply-To: <589012@nixpkgs.nixlore.dev>
-References: <589012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] slack: 4.46.96 -> 4.46.99
+Date: Mon, 06 Oct 2025 08:55:19 +0000
+Message-ID: <449056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589012#issuecomment-7612733591
-X-GitHub-Login: libracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @imcvampire, I maintain Kiri upstream. Thanks for packaging it, and for the update script and the care taken with the signed macOS bundle.
+Bot-based backport to `release-25.05`, triggered by a label in #446501.
 
-Are you still working on this? The latest release is now [0.3.2](https://github.com/libracoder/kiri/releases/tag/v0.3.2), so it would be good to init at that. I'm happy to help with the bump and test the build, or to be added as a co-maintainer so updates don't rest on one person.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewers: this is ready for a look whenever someone has time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449056
+base-commit: 20c4598c84a671783f741e02bf05cbfaf4907cff
