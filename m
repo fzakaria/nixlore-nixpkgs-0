@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gildas: 20250901_a -> 20251001_a
-Date: Mon, 06 Oct 2025 16:22:19 +0000
-Message-ID: <449191.patch.b1aa7a552106@nixpkgs.nixlore.dev>
-In-Reply-To: <449191@nixpkgs.nixlore.dev>
-References: <449191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.21.2 -> 1.21.4
+Date: Mon, 06 Oct 2025 16:22:39 +0000
+Message-ID: <449177.c3372623063@nixpkgs.nixlore.dev>
+In-Reply-To: <449177@nixpkgs.nixlore.dev>
+References: <449177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449191/commits/b1aa7a5521060ee03d73dad91ba719930a85e008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449177#issuecomment-3372623063
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gildas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gildas/package.nix b/pkgs/by-name/gi/gildas/package.nix
-index b228e67460c4..f3aab87e1997 100644
---- a/pkgs/by-name/gi/gildas/package.nix
-+++ b/pkgs/by-name/gi/gildas/package.nix
-@@ -24,8 +24,8 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  srcVersion = "sep25a";
--  version = "20250901_a";
-+  srcVersion = "oct25a";
-+  version = "20251001_a";
-   pname = "gildas";
- 
-   src = fetchurl {
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-       "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz"
-     ];
--    hash = "sha256-W2l2n6W8L5Gr7taw9ZUvVVp9sZvjne56sjtUU91U0oE=";
-+    hash = "sha256-n1IQajRXIHWkaFpLOtctlm4P+2vrxTWdyQiD3caQd3A=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449177`
+Commit: [`0645bd7a1f8209fd2473a2a96d6d43c08a8f5f0a`](https://github.com/NixOS/nixpkgs/commit/0645bd7a1f8209fd2473a2a96d6d43c08a8f5f0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0645bd7a1f8209fd2473a2a96d6d43c08a8f5f0a..pull/449177/head))
+Merge: [`984f1399d624cbea5596ae1ab260fca46d2c47fa`](https://github.com/NixOS/nixpkgs/commit/984f1399d624cbea5596ae1ab260fca46d2c47fa)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18287238066
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vintagestory
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vintagestory
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
