@@ -1,19 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] podman-tui: 1.5.0 -> 1.8.1
-Date: Mon, 06 Oct 2025 18:17:21 +0000
-Message-ID: <448673.r3306439543@nixpkgs.nixlore.dev>
-In-Reply-To: <448673@nixpkgs.nixlore.dev>
-References: <448673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openbangla-keyboard: unstable-2023-07-21 > unstable-2025-08-19
+Date: Mon, 06 Oct 2025 18:18:05 +0000
+Message-ID: <449035.c3373214973@nixpkgs.nixlore.dev>
+In-Reply-To: <449035@nixpkgs.nixlore.dev>
+References: <449035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448673#pullrequestreview-3306439543
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449035#issuecomment-3373214973
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5921
