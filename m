@@ -1,469 +1,319 @@
 From: "Ali Rizvi" <contact@frontear.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/networkmanager: move module file to its own folder
-Date: Mon, 06 Oct 2025 19:59:47 +0000
-Message-ID: <449238.patch.97e6b12c2da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/networkmanager: drop various usages of `with`
+Date: Mon, 06 Oct 2025 19:59:48 +0000
+Message-ID: <449238.patch.863373bed280@nixpkgs.nixlore.dev>
 In-Reply-To: <449238@nixpkgs.nixlore.dev>
 References: <449238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449238/commits/97e6b12c2da29a5bf5023e4e2f6072092df5521f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449238/commits/863373bed2809cd6a3d0a436003332e293590dea
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   2 +-
- .../services/networking/networkmanager.nix    | 705 ------------------
- .../networking/networkmanager/default.nix     | 705 ++++++++++++++++++
- 3 files changed, 706 insertions(+), 706 deletions(-)
- delete mode 100644 nixos/modules/services/networking/networkmanager.nix
- create mode 100644 nixos/modules/services/networking/networkmanager/default.nix
+ .../networking/networkmanager/default.nix     | 231 +++++++++---------
+ 1 file changed, 114 insertions(+), 117 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d17ae2acafe2..f8783bd1c1d8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1260,7 +1260,7 @@
-   ./services/networking/netbird/server.nix
-   ./services/networking/netclient.nix
-   ./services/networking/networkd-dispatcher.nix
--  ./services/networking/networkmanager.nix
-+  ./services/networking/networkmanager/default.nix
-   ./services/networking/newt.nix
-   ./services/networking/nextdns.nix
-   ./services/networking/nftables.nix
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-deleted file mode 100644
-index b6253a129e80..000000000000
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ /dev/null
-@@ -1,705 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
+diff --git a/nixos/modules/services/networking/networkmanager/default.nix b/nixos/modules/services/networking/networkmanager/default.nix
+index b6253a129e80..4ca957ad0507 100644
+--- a/nixos/modules/services/networking/networkmanager/default.nix
++++ b/nixos/modules/services/networking/networkmanager/default.nix
+@@ -4,9 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
 -
--let
--  cfg = config.networking.networkmanager;
--  ini = pkgs.formats.ini { };
--
--  delegateWireless = config.networking.wireless.enable == true && cfg.unmanaged != [ ];
--
--  enableIwd = cfg.wifi.backend == "iwd";
--
--  configAttrs = lib.recursiveUpdate {
--    main = {
--      plugins = "keyfile";
--      inherit (cfg) dhcp dns;
--      # If resolvconf is disabled that means that resolv.conf is managed by some other module.
--      rc-manager = if config.networking.resolvconf.enable then "resolvconf" else "unmanaged";
--    };
--    keyfile = {
--      unmanaged-devices = if cfg.unmanaged == [ ] then null else lib.concatStringsSep ";" cfg.unmanaged;
--    };
--    logging = {
--      audit = config.security.audit.enable;
--      level = cfg.logLevel;
--    };
--    connection = cfg.connectionConfig;
--    device = {
--      "wifi.scan-rand-mac-address" = cfg.wifi.scanRandMacAddress;
--      "wifi.backend" = cfg.wifi.backend;
--    };
--  } cfg.settings;
--  configFile = ini.generate "NetworkManager.conf" configAttrs;
--
--  /*
--    [network-manager]
--    Identity=unix-group:networkmanager
--    Action=org.freedesktop.NetworkManager.*
--    ResultAny=yes
--    ResultInactive=no
--    ResultActive=yes
--  */
--  polkitConf = ''
--    polkit.addRule(function(action, subject) {
--      if (
--        subject.isInGroup("networkmanager")
--        && action.id.indexOf("org.freedesktop.NetworkManager.") == 0
--        )
--          { return polkit.Result.YES; }
--    });
--  '';
--
+ let
+   cfg = config.networking.networkmanager;
+   ini = pkgs.formats.ini { };
+@@ -55,16 +52,15 @@ let
+     });
+   '';
+ 
 -  ns = xs: pkgs.writeText "nameservers" (concatStrings (map (s: "nameserver ${s}\n") xs));
--
--  overrideNameserversScript = pkgs.writeScript "02overridedns" ''
--    #!/bin/sh
--    PATH=${
++  ns = xs: pkgs.writeText "nameservers" (lib.concatStrings (map (s: "nameserver ${s}\n") xs));
+ 
+   overrideNameserversScript = pkgs.writeScript "02overridedns" ''
+     #!/bin/sh
+     PATH=${
 -      with pkgs;
 -      makeBinPath [
 -        gnused
 -        gnugrep
 -        coreutils
--      ]
--    }
--    tmp=$(mktemp)
--    sed '/nameserver /d' /etc/resolv.conf > $tmp
--    grep 'nameserver ' /etc/resolv.conf | \
--      grep -vf ${ns (cfg.appendNameservers ++ cfg.insertNameservers)} > $tmp.ns
--    cat $tmp ${ns cfg.insertNameservers} $tmp.ns ${ns cfg.appendNameservers} > /etc/resolv.conf
--    rm -f $tmp $tmp.ns
--  '';
--
--  dispatcherTypesSubdirMap = {
--    basic = "";
--    pre-up = "pre-up.d/";
--    pre-down = "pre-down.d/";
--  };
--
++      lib.makeBinPath [
++        pkgs.gnused
++        pkgs.gnugrep
++        pkgs.coreutils
+       ]
+     }
+     tmp=$(mktemp)
+@@ -81,9 +77,9 @@ let
+     pre-down = "pre-down.d/";
+   };
+ 
 -  macAddressOptWifi = mkOption {
 -    type = types.either types.str (
 -      types.enum [
--        "permanent"
--        "preserve"
--        "random"
--        "stable"
--        "stable-ssid"
--      ]
--    );
--    default = "preserve";
--    example = "00:11:22:33:44:55";
--    description = ''
--      Set the MAC address of the interface.
--
--      - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
--      - `"permanent"`: Use the permanent MAC address of the device
--      - `"preserve"`: Don’t change the MAC address of the device upon activation
--      - `"random"`: Generate a randomized value upon each connect
--      - `"stable"`: Generate a stable, hashed MAC address
--      - `"stable-ssid"`: Generate a stable MAC addressed based on Wi-Fi network
--    '';
--  };
--
++  macAddressOptWifi = lib.mkOption {
++    type = lib.types.either lib.types.str (
++      lib.types.enum [
+         "permanent"
+         "preserve"
+         "random"
+@@ -105,9 +101,9 @@ let
+     '';
+   };
+ 
 -  macAddressOptEth = mkOption {
 -    type = types.either types.str (
 -      types.enum [
--        "permanent"
--        "preserve"
--        "random"
--        "stable"
--      ]
--    );
--    default = "preserve";
--    example = "00:11:22:33:44:55";
--    description = ''
--      Set the MAC address of the interface.
--
--      - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
--      - `"permanent"`: Use the permanent MAC address of the device
--      - `"preserve"`: Don’t change the MAC address of the device upon activation
--      - `"random"`: Generate a randomized value upon each connect
--      - `"stable"`: Generate a stable, hashed MAC address
--    '';
--  };
--
--  concatPluginAttrs = attr: lib.concatMap (plugin: plugin.${attr} or [ ]) cfg.plugins;
--  pluginRuntimeDeps = concatPluginAttrs "networkManagerRuntimeDeps";
--  pluginDbusDeps = concatPluginAttrs "networkManagerDbusDeps";
--  pluginTmpfilesRules = concatPluginAttrs "networkManagerTmpfilesRules";
--
--  packages = [
--    cfg.package
--  ]
--  ++ cfg.plugins
--  ++ pluginRuntimeDeps
--  ++ lib.optionals (!delegateWireless && !enableIwd) [
--    pkgs.wpa_supplicant
--  ];
--in
--{
--
--  meta = {
++  macAddressOptEth = lib.mkOption {
++    type = lib.types.either lib.types.str (
++      lib.types.enum [
+         "permanent"
+         "preserve"
+         "random"
+@@ -144,7 +140,7 @@ in
+ {
+ 
+   meta = {
 -    maintainers = teams.freedesktop.members ++ [
--      lib.maintainers.frontear
--    ];
--  };
--
--  ###### interface
--
--  options = {
--
--    networking.networkmanager = {
--
++    maintainers = lib.teams.freedesktop.members ++ [
+       lib.maintainers.frontear
+     ];
+   };
+@@ -155,8 +151,8 @@ in
+ 
+     networking.networkmanager = {
+ 
 -      enable = mkOption {
 -        type = types.bool;
--        default = false;
--        description = ''
--          Whether to use NetworkManager to obtain an IP address and other
--          configuration for all network interfaces that are not manually
--          configured. If enabled, a group `networkmanager`
--          will be created. Add all users that should have permission
--          to change network settings to this group.
--        '';
--      };
--
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to use NetworkManager to obtain an IP address and other
+@@ -167,11 +163,11 @@ in
+         '';
+       };
+ 
 -      package = mkPackageOption pkgs "networkmanager" { };
--
++      package = lib.mkPackageOption pkgs "networkmanager" { };
+ 
 -      connectionConfig = mkOption {
--        type =
++      connectionConfig = lib.mkOption {
+         type =
 -          with types;
--          attrsOf (
--            nullOr (oneOf [
--              bool
--              int
--              str
--            ])
--          );
--        default = { };
--        description = ''
--          Configuration for the [connection] section of NetworkManager.conf.
--          Refer to
--          [
--            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#id-1.2.3.11
--          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
--          or
--          {manpage}`NetworkManager.conf(5)`
--          for more information.
--        '';
--      };
--
++          with lib.types;
+           attrsOf (
+             nullOr (oneOf [
+               bool
+@@ -192,7 +188,7 @@ in
+         '';
+       };
+ 
 -      settings = mkOption {
--        type = ini.type;
--        default = { };
--        description = ''
--          Configuration added to the generated NetworkManager.conf, note that you can overwrite settings with this.
--          Refer to
--          [
--            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
--          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
--          or
--          {manpage}`NetworkManager.conf(5)`
--          for more information.
--        '';
--      };
--
++      settings = lib.mkOption {
+         type = ini.type;
+         default = { };
+         description = ''
+@@ -207,8 +203,8 @@ in
+         '';
+       };
+ 
 -      unmanaged = mkOption {
 -        type = types.listOf types.str;
--        default = [ ];
--        description = ''
--          List of interfaces that will not be managed by NetworkManager.
--          Interface name can be specified here, but if you need more fidelity,
--          refer to
--          [
--            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec
--          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec)
--          or the "Device List Format" Appendix of
--          {manpage}`NetworkManager.conf(5)`.
--        '';
--      };
--
++      unmanaged = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         description = ''
+           List of interfaces that will not be managed by NetworkManager.
+@@ -222,24 +218,24 @@ in
+         '';
+       };
+ 
 -      plugins = mkOption {
--        type =
--          let
++      plugins = lib.mkOption {
+         type =
+           let
 -            networkManagerPluginPackage = types.package // {
--              description = "NetworkManager plugin package";
--              check =
--                p:
--                lib.assertMsg
++            networkManagerPluginPackage = lib.types.package // {
+               description = "NetworkManager plugin package";
+               check =
+                 p:
+                 lib.assertMsg
 -                  (types.package.check p && p ? networkManagerPlugin && lib.isString p.networkManagerPlugin)
--                  ''
--                    Package ‘${p.name}’, is not a NetworkManager plugin.
--                    Those need to have a ‘networkManagerPlugin’ attribute.
--                  '';
--            };
--          in
++                  (lib.types.package.check p && p ? networkManagerPlugin && lib.isString p.networkManagerPlugin)
+                   ''
+                     Package ‘${p.name}’, is not a NetworkManager plugin.
+                     Those need to have a ‘networkManagerPlugin’ attribute.
+                   '';
+             };
+           in
 -          types.listOf networkManagerPluginPackage;
--        default = [ ];
++          lib.types.listOf networkManagerPluginPackage;
+         default = [ ];
 -        example = literalExpression ''
--          [
--            networkmanager-fortisslvpn
--            networkmanager-iodine
--            networkmanager-l2tp
--            networkmanager-openconnect
--            networkmanager-openvpn
--            networkmanager-sstp
--            networkmanager-strongswan
--            networkmanager-vpnc
--          ]
--        '';
--        description = ''
--          List of plugin packages to install.
--
--          See <https://search.nixos.org/packages?query=networkmanager-> for available plugin packages.
--          and <https://networkmanager.dev/docs/vpn/> for an overview over builtin and external plugins
--          and their support status.
--        '';
--      };
--
++        example = lib.literalExpression ''
+           [
+             networkmanager-fortisslvpn
+             networkmanager-iodine
+@@ -260,8 +256,8 @@ in
+         '';
+       };
+ 
 -      dhcp = mkOption {
 -        type = types.enum [
--          "dhcpcd"
--          "internal"
--        ];
--        default = "internal";
--        description = ''
--          Which program (or internal library) should be used for DHCP.
--        '';
--      };
--
++      dhcp = lib.mkOption {
++        type = lib.types.enum [
+           "dhcpcd"
+           "internal"
+         ];
+@@ -271,8 +267,8 @@ in
+         '';
+       };
+ 
 -      logLevel = mkOption {
 -        type = types.enum [
--          "OFF"
--          "ERR"
--          "WARN"
--          "INFO"
--          "DEBUG"
--          "TRACE"
--        ];
--        default = "WARN";
--        description = ''
--          Set the default logging verbosity level.
--        '';
--      };
--
++      logLevel = lib.mkOption {
++        type = lib.types.enum [
+           "OFF"
+           "ERR"
+           "WARN"
+@@ -286,8 +282,8 @@ in
+         '';
+       };
+ 
 -      appendNameservers = mkOption {
 -        type = types.listOf types.str;
--        default = [ ];
--        description = ''
--          A list of name servers that should be appended
--          to the ones configured in NetworkManager or received by DHCP.
--        '';
--      };
--
++      appendNameservers = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         description = ''
+           A list of name servers that should be appended
+@@ -295,8 +291,8 @@ in
+         '';
+       };
+ 
 -      insertNameservers = mkOption {
 -        type = types.listOf types.str;
--        default = [ ];
--        description = ''
--          A list of name servers that should be inserted before
--          the ones configured in NetworkManager or received by DHCP.
--        '';
--      };
--
--      ethernet.macAddress = macAddressOptEth;
--
--      wifi = {
--        macAddress = macAddressOptWifi;
--
++      insertNameservers = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         description = ''
+           A list of name servers that should be inserted before
+@@ -309,8 +305,8 @@ in
+       wifi = {
+         macAddress = macAddressOptWifi;
+ 
 -        backend = mkOption {
 -          type = types.enum [
--            "wpa_supplicant"
--            "iwd"
--          ];
--          default = "wpa_supplicant";
--          description = ''
--            Specify the Wi-Fi backend used for the device.
--            Currently supported are {option}`wpa_supplicant` or {option}`iwd` (experimental).
--          '';
--        };
--
++        backend = lib.mkOption {
++          type = lib.types.enum [
+             "wpa_supplicant"
+             "iwd"
+           ];
+@@ -321,16 +317,16 @@ in
+           '';
+         };
+ 
 -        powersave = mkOption {
 -          type = types.nullOr types.bool;
--          default = null;
--          description = ''
--            Whether to enable Wi-Fi power saving.
--          '';
--        };
--
++        powersave = lib.mkOption {
++          type = lib.types.nullOr lib.types.bool;
+           default = null;
+           description = ''
+             Whether to enable Wi-Fi power saving.
+           '';
+         };
+ 
 -        scanRandMacAddress = mkOption {
 -          type = types.bool;
--          default = true;
--          description = ''
--            Whether to enable MAC address randomization of a Wi-Fi device
--            during scanning.
--          '';
--        };
--      };
--
++        scanRandMacAddress = lib.mkOption {
++          type = lib.types.bool;
+           default = true;
+           description = ''
+             Whether to enable MAC address randomization of a Wi-Fi device
+@@ -339,8 +335,8 @@ in
+         };
+       };
+ 
 -      dns = mkOption {
 -        type = types.enum [
--          "default"
--          "dnsmasq"
--          "systemd-resolved"
--          "none"
--        ];
--        default = "default";
--        description = ''
--          Set the DNS (`resolv.conf`) processing mode.
--
--          A description of these modes can be found in the main section of
--          [
--            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
--          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
--          or in
--          {manpage}`NetworkManager.conf(5)`.
--        '';
--      };
--
++      dns = lib.mkOption {
++        type = lib.types.enum [
+           "default"
+           "dnsmasq"
+           "systemd-resolved"
+@@ -359,19 +355,19 @@ in
+         '';
+       };
+ 
 -      dispatcherScripts = mkOption {
 -        type = types.listOf (
 -          types.submodule {
--            options = {
++      dispatcherScripts = lib.mkOption {
++        type = lib.types.listOf (
++          lib.types.submodule {
+             options = {
 -              source = mkOption {
 -                type = types.path;
--                description = ''
--                  Path to the hook script.
--                '';
--              };
--
++              source = lib.mkOption {
++                type = lib.types.path;
+                 description = ''
+                   Path to the hook script.
+                 '';
+               };
+ 
 -              type = mkOption {
 -                type = types.enum (attrNames dispatcherTypesSubdirMap);
--                default = "basic";
--                description = ''
--                  Dispatcher hook type. Look up the hooks described at
--                  [https://developer.gnome.org/NetworkManager/stable/NetworkManager.html](https://developer.gnome.org/NetworkManager/stable/NetworkManager.html)
--                  and choose the type depending on the output folder.
--                  You should then filter the event type (e.g., "up"/"down") from within your script.
--                '';
--              };
--            };
--          }
--        );
--        default = [ ];
++              type = lib.mkOption {
++                type = lib.types.enum (lib.attrNames dispatcherTypesSubdirMap);
+                 default = "basic";
+                 description = ''
+                   Dispatcher hook type. Look up the hooks described at
+@@ -384,7 +380,7 @@ in
+           }
+         );
+         default = [ ];
 -        example = literalExpression ''
--          [ {
--            source = pkgs.writeText "upHook" '''
--              if [ "$2" != "up" ]; then
--                logger "exit: event $2 != up"
--                exit
--              fi
--
--              # coreutils and iproute are in PATH too
--              logger "Device $DEVICE_IFACE coming up"
--            ''';
--            type = "basic";
--          } ]
--        '';
--        description = ''
--          A list of scripts which will be executed in response to network events.
--        '';
--      };
--
--      ensureProfiles = {
++        example = lib.literalExpression ''
+           [ {
+             source = pkgs.writeText "upHook" '''
+               if [ "$2" != "up" ]; then
+@@ -404,69 +400,69 @@ in
+       };
+ 
+       ensureProfiles = {
 -        profiles =
 -          with lib.types;
 -          mkOption {
 -            type = attrsOf (submodule {
--              freeformType = ini.type;
--
--              options = {
--                connection = {
--                  id = lib.mkOption {
++        profiles = lib.mkOption {
++          type = lib.types.attrsOf (
++            lib.types.submodule {
+               freeformType = ini.type;
+ 
+               options = {
+                 connection = {
+                   id = lib.mkOption {
 -                    type = str;
--                    description = "This is the name that will be displayed by NetworkManager and GUIs.";
--                  };
--                  type = lib.mkOption {
++                    type = lib.types.str;
+                     description = "This is the name that will be displayed by NetworkManager and GUIs.";
+                   };
+                   type = lib.mkOption {
 -                    type = str;
--                    description = "The connection type defines the connection kind, like vpn, wireguard, gsm, wifi and more.";
--                    example = "vpn";
--                  };
--                };
--              };
++                    type = lib.types.str;
+                     description = "The connection type defines the connection kind, like vpn, wireguard, gsm, wifi and more.";
+                     example = "vpn";
+                   };
+                 };
+               };
 -            });
 -            apply = (lib.filterAttrsRecursive (n: v: v != { }));
 -            default = { };
@@ -493,8 +343,37 @@ index b6253a129e80..000000000000
 -                  dns-search = "";
 -                  method = "auto";
 -                };
--              };
--            };
++            }
++          );
++          apply = (lib.filterAttrsRecursive (n: v: v != { }));
++          default = { };
++          example = {
++            home-wifi = {
++              connection = {
++                id = "home-wifi";
++                type = "wifi";
++                permissions = "";
++              };
++              wifi = {
++                mac-address-blacklist = "";
++                mode = "infrastructure";
++                ssid = "Home Wi-Fi";
++              };
++              wifi-security = {
++                auth-alg = "open";
++                key-mgmt = "wpa-psk";
++                psk = "$HOME_WIFI_PASSWORD";
++              };
++              ipv4 = {
++                dns-search = "";
++                method = "auto";
++              };
++              ipv6 = {
++                addr-gen-mode = "stable-privacy";
++                dns-search = "";
++                method = "auto";
+               };
+             };
 -            description = ''
 -              Declaratively define NetworkManager profiles. You can find information about the generated file format [here](https://networkmanager.dev/docs/api/latest/nm-settings-keyfile.html) and [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/assembly_networkmanager-connection-profiles-in-keyfile-format_configuring-and-managing-networking).
 -              You current profiles which are most likely stored in `/etc/NetworkManager/system-connections` and there is [a tool](https://github.com/janik-haag/nm2nix) to convert them to the needed nix code.
@@ -504,954 +383,145 @@ index b6253a129e80..000000000000
 -              A profile won't be deleted even if it's removed from the config until the system reboots because that's when NetworkManager clears it's temp directory.
 -              If `networking.resolvconf.enable` is true, attributes affecting the name resolution (such as `ignore-auto-dns`) may not end up changing `/etc/resolv.conf` as expected when other name services (for example `networking.dhcpcd`) are enabled. Run `resolvconf -l` in the terminal to see what each service produces.
 -            '';
--          };
+           };
 -        environmentFiles = mkOption {
--          default = [ ];
++          description = ''
++            Declaratively define NetworkManager profiles. You can find information about the generated file format [here](https://networkmanager.dev/docs/api/latest/nm-settings-keyfile.html) and [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/assembly_networkmanager-connection-profiles-in-keyfile-format_configuring-and-managing-networking).
++            You current profiles which are most likely stored in `/etc/NetworkManager/system-connections` and there is [a tool](https://github.com/janik-haag/nm2nix) to convert them to the needed nix code.
++            If you add a new ad-hoc connection via a GUI or nmtui or anything similar it should just work together with the declarative ones.
++            And if you edit a declarative profile NetworkManager will move it to the persistent storage and treat it like a ad-hoc one,
++            but there will be two profiles as soon as the systemd unit from this option runs again which can be confusing since NetworkManager tools will start displaying two profiles with the same name and probably a bit different settings depending on what you edited.
++            A profile won't be deleted even if it's removed from the config until the system reboots because that's when NetworkManager clears it's temp directory.
++            If `networking.resolvconf.enable` is true, attributes affecting the name resolution (such as `ignore-auto-dns`) may not end up changing `/etc/resolv.conf` as expected when other name services (for example `networking.dhcpcd`) are enabled. Run `resolvconf -l` in the terminal to see what each service produces.
++          '';
++        };
++        environmentFiles = lib.mkOption {
+           default = [ ];
 -          type = types.listOf types.path;
--          example = [ "/run/secrets/network-manager.env" ];
--          description = ''
--            Files to load as environment file. Environment variables from this file
--            will be substituted into the static configuration file using [envsubst](https://github.com/a8m/envsubst).
--          '';
--        };
--      };
--    };
--  };
--
--  imports = [
++          type = lib.types.listOf lib.types.path;
+           example = [ "/run/secrets/network-manager.env" ];
+           description = ''
+             Files to load as environment file. Environment variables from this file
+@@ -478,15 +474,15 @@ in
+   };
+ 
+   imports = [
 -    (mkRenamedOptionModule
--      [ "networking" "networkmanager" "packages" ]
--      [ "networking" "networkmanager" "plugins" ]
--    )
++    (lib.mkRenamedOptionModule
+       [ "networking" "networkmanager" "packages" ]
+       [ "networking" "networkmanager" "plugins" ]
+     )
 -    (mkRenamedOptionModule
--      [ "networking" "networkmanager" "useDnsmasq" ]
--      [ "networking" "networkmanager" "dns" ]
--    )
++    (lib.mkRenamedOptionModule
+       [ "networking" "networkmanager" "useDnsmasq" ]
+       [ "networking" "networkmanager" "dns" ]
+     )
 -    (mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
--      This option was removed in favour of `networking.networkmanager.settings`,
--      which accepts structured nix-code equivalent to the ini
--      and allows for overriding settings.
--      Example patch:
--      ```patch
--         networking.networkmanager = {
--      -    extraConfig = '''
--      -      [main]
--      -      no-auto-default=*
--      -    '''
--      +    settings.main.no-auto-default = "*";
--         };
--      ```
--    '')
++    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
+       This option was removed in favour of `networking.networkmanager.settings`,
+       which accepts structured nix-code equivalent to the ini
+       and allows for overriding settings.
+@@ -501,14 +497,14 @@ in
+          };
+       ```
+     '')
 -    (mkRemovedOptionModule [ "networking" "networkmanager" "enableFccUnlock" ] ''
--      This option was removed, because using bundled FCC unlock scripts is risky,
--      might conflict with vendor-provided unlock scripts, and should
--      be a conscious decision on a per-device basis.
--      Instead it's recommended to use the
--      `networking.modemmanager.fccUnlockScripts` option.
--    '')
++    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "enableFccUnlock" ] ''
+       This option was removed, because using bundled FCC unlock scripts is risky,
+       might conflict with vendor-provided unlock scripts, and should
+       be a conscious decision on a per-device basis.
+       Instead it's recommended to use the
+       `networking.modemmanager.fccUnlockScripts` option.
+     '')
 -    (mkRemovedOptionModule [ "networking" "networkmanager" "dynamicHosts" ] ''
--      This option was removed because allowing (multiple) regular users to
--      override host entries affecting the whole system opens up a huge attack
--      vector. There seem to be very rare cases where this might be useful.
--      Consider setting system-wide host entries using networking.hosts, provide
--      them via the DNS server in your network, or use environment.etc
--      to add a file into /etc/NetworkManager/dnsmasq.d reconfiguring hostsdir.
--    '')
++    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "dynamicHosts" ] ''
+       This option was removed because allowing (multiple) regular users to
+       override host entries affecting the whole system opens up a huge attack
+       vector. There seem to be very rare cases where this might be useful.
+@@ -516,19 +512,19 @@ in
+       them via the DNS server in your network, or use environment.etc
+       to add a file into /etc/NetworkManager/dnsmasq.d reconfiguring hostsdir.
+     '')
 -    (mkRemovedOptionModule [ "networking" "networkmanager" "firewallBackend" ] ''
--      This option was removed as NixOS is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
--    '')
++    (lib.mkRemovedOptionModule [ "networking" "networkmanager" "firewallBackend" ] ''
+       This option was removed as NixOS is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
+     '')
 -    (mkRenamedOptionModule
--      [ "networking" "networkmanager" "fccUnlockScripts" ]
--      [ "networking" "modemmanager" "fccUnlockScripts" ]
--    )
++    (lib.mkRenamedOptionModule
+       [ "networking" "networkmanager" "fccUnlockScripts" ]
+       [ "networking" "modemmanager" "fccUnlockScripts" ]
+     )
 -    (mkRemovedOptionModule [
--      "networking"
--      "networkmanager"
--      "enableStrongSwan"
--    ] "Pass `pkgs.networkmanager-strongswan` into `networking.networkmanager.plugins` instead.")
++    (lib.mkRemovedOptionModule [
+       "networking"
+       "networkmanager"
+       "enableStrongSwan"
+     ] "Pass `pkgs.networkmanager-strongswan` into `networking.networkmanager.plugins` instead.")
 -    (mkRemovedOptionModule [
--      "networking"
--      "networkmanager"
--      "enableDefaultPlugins"
--    ] "Configure the required plugins explicitly in `networking.networkmanager.plugins`.")
--  ];
--
--  ###### implementation
--
++    (lib.mkRemovedOptionModule [
+       "networking"
+       "networkmanager"
+       "enableDefaultPlugins"
+@@ -537,7 +533,7 @@ in
+ 
+   ###### implementation
+ 
 -  config = mkIf cfg.enable {
--
--    assertions = [
--      {
--        assertion = config.networking.wireless.enable == true -> cfg.unmanaged != [ ];
--        message = ''
--          You can not use networking.networkmanager with networking.wireless.
--          Except if you mark some interfaces as <literal>unmanaged</literal> by NetworkManager.
--        '';
--      }
--    ];
--
--    hardware.wirelessRegulatoryDatabase = true;
--
--    environment.etc = {
--      "NetworkManager/NetworkManager.conf".source = configFile;
--
--      # The networkmanager-l2tp plugin expects /etc/ipsec.secrets to include /etc/ipsec.d/ipsec.nm-l2tp.secrets;
--      # see https://github.com/NixOS/nixpkgs/issues/64965
--      "ipsec.secrets".text = ''
--        include ipsec.d/ipsec.nm-l2tp.secrets
--      '';
--    }
--    // builtins.listToAttrs (
--      map (
--        pkg:
++  config = lib.mkIf cfg.enable {
+ 
+     assertions = [
+       {
+@@ -563,15 +559,15 @@ in
+     // builtins.listToAttrs (
+       map (
+         pkg:
 -        nameValuePair "NetworkManager/${pkg.networkManagerPlugin}" {
--          source = "${pkg}/lib/NetworkManager/${pkg.networkManagerPlugin}";
--        }
--      ) cfg.plugins
--    )
++        lib.nameValuePair "NetworkManager/${pkg.networkManagerPlugin}" {
+           source = "${pkg}/lib/NetworkManager/${pkg.networkManagerPlugin}";
+         }
+       ) cfg.plugins
+     )
 -    // optionalAttrs (cfg.appendNameservers != [ ] || cfg.insertNameservers != [ ]) {
--      "NetworkManager/dispatcher.d/02overridedns".source = overrideNameserversScript;
--    }
++    // lib.optionalAttrs (cfg.appendNameservers != [ ] || cfg.insertNameservers != [ ]) {
+       "NetworkManager/dispatcher.d/02overridedns".source = overrideNameserversScript;
+     }
 -    // listToAttrs (
--      lib.imap1 (i: s: {
--        name = "NetworkManager/dispatcher.d/${
--          dispatcherTypesSubdirMap.${s.type}
--        }03userscript${lib.fixedWidthNumber 4 i}";
--        value = {
--          mode = "0544";
--          inherit (s) source;
--        };
--      }) cfg.dispatcherScripts
--    );
--
--    environment.systemPackages = packages;
--
--    users.groups = {
--      networkmanager.gid = config.ids.gids.networkmanager;
--      nm-openvpn.gid = config.ids.gids.nm-openvpn;
--    };
--
--    users.users = {
--      nm-openvpn = {
--        uid = config.ids.uids.nm-openvpn;
--        group = "nm-openvpn";
--        extraGroups = [ "networkmanager" ];
--      };
--      nm-iodine = {
--        isSystemUser = true;
--        group = "networkmanager";
--      };
--    };
--
--    systemd.packages = packages;
--
--    systemd.tmpfiles.rules = [
--      "d /etc/NetworkManager/system-connections 0700 root root -"
--      "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
--      # ppp isn't able to mkdir that directory at runtime
--      "d /run/pppd/lock 0700 root root -"
--    ]
--    ++ pluginTmpfilesRules;
--
--    systemd.services.NetworkManager = {
--      wantedBy = [ "multi-user.target" ];
--      restartTriggers = [ configFile ];
--
--      aliases = [ "dbus-org.freedesktop.NetworkManager.service" ];
--
--      serviceConfig = {
--        StateDirectory = "NetworkManager";
--        StateDirectoryMode = 755; # not sure if this really needs to be 755
--      };
--    };
--
--    systemd.services.NetworkManager-wait-online = {
--      wantedBy = [ "network-online.target" ];
--    };
--
--    systemd.services.NetworkManager-dispatcher = {
--      wantedBy = [ "multi-user.target" ];
--      restartTriggers = [
--        configFile
--        overrideNameserversScript
--      ];
--
--      # useful binaries for user-specified hooks
--      path = [
--        pkgs.iproute2
--        pkgs.util-linux
--        pkgs.coreutils
--      ];
--      aliases = [ "dbus-org.freedesktop.nm-dispatcher.service" ];
--    };
--
++    // lib.listToAttrs (
+       lib.imap1 (i: s: {
+         name = "NetworkManager/dispatcher.d/${
+           dispatcherTypesSubdirMap.${s.type}
+@@ -644,7 +640,7 @@ in
+       aliases = [ "dbus-org.freedesktop.nm-dispatcher.service" ];
+     };
+ 
 -    systemd.services.NetworkManager-ensure-profiles = mkIf (cfg.ensureProfiles.profiles != { }) {
--      description = "Ensure that NetworkManager declarative profiles are created";
--      wantedBy = [ "multi-user.target" ];
--      before = [ "network-online.target" ];
--      after = [ "NetworkManager.service" ];
--      path = pluginRuntimeDeps;
--      script =
--        let
--          path = id: "/run/NetworkManager/system-connections/${id}.nmconnection";
--        in
--        ''
--          mkdir -p /run/NetworkManager/system-connections
--        ''
--        + lib.concatMapStringsSep "\n" (profile: ''
--          ${pkgs.envsubst}/bin/envsubst -i ${ini.generate (lib.escapeShellArg profile.n) profile.v} > ${path (lib.escapeShellArg profile.n)}
--        '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.ensureProfiles.profiles)
--        + ''
--          ${cfg.package}/bin/nmcli connection reload
--        '';
--      serviceConfig = {
--        EnvironmentFile = cfg.ensureProfiles.environmentFiles;
--        UMask = "0177";
--        Type = "oneshot";
--      };
--    };
--
--    # Turn off NixOS' network management when networking is managed entirely by NetworkManager
++    systemd.services.NetworkManager-ensure-profiles = lib.mkIf (cfg.ensureProfiles.profiles != { }) {
+       description = "Ensure that NetworkManager declarative profiles are created";
+       wantedBy = [ "multi-user.target" ];
+       before = [ "network-online.target" ];
+@@ -671,12 +667,12 @@ in
+     };
+ 
+     # Turn off NixOS' network management when networking is managed entirely by NetworkManager
 -    networking = mkMerge [
 -      (mkIf (!delegateWireless) {
--        useDHCP = false;
--      })
--
++    networking = lib.mkMerge [
++      (lib.mkIf (!delegateWireless) {
+         useDHCP = false;
+       })
+ 
 -      (mkIf enableIwd {
--        wireless.iwd.enable = true;
--      })
--
--      {
--        modemmanager.enable = lib.mkDefault true;
--
--        networkmanager.connectionConfig = {
--          "ethernet.cloned-mac-address" = cfg.ethernet.macAddress;
--          "wifi.cloned-mac-address" = cfg.wifi.macAddress;
--          "wifi.powersave" = lib.mkIf (cfg.wifi.powersave != null) (if cfg.wifi.powersave then 3 else 2);
--        };
--      }
--    ];
--
--    boot.kernelModules = [ "ctr" ];
--
--    security.polkit.enable = true;
--    security.polkit.extraConfig = polkitConf;
--
++      (lib.mkIf enableIwd {
+         wireless.iwd.enable = true;
+       })
+ 
+@@ -696,7 +692,8 @@ in
+     security.polkit.enable = true;
+     security.polkit.extraConfig = polkitConf;
+ 
 -    services.dbus.packages = packages ++ pluginDbusDeps ++ optional (cfg.dns == "dnsmasq") pkgs.dnsmasq;
--
--    services.udev.packages = packages;
--
--    systemd.services.NetworkManager.path = pluginRuntimeDeps;
--  };
--}
-diff --git a/nixos/modules/services/networking/networkmanager/default.nix b/nixos/modules/services/networking/networkmanager/default.nix
-new file mode 100644
-index 000000000000..b6253a129e80
---- /dev/null
-+++ b/nixos/modules/services/networking/networkmanager/default.nix
-@@ -0,0 +1,705 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+with lib;
-+
-+let
-+  cfg = config.networking.networkmanager;
-+  ini = pkgs.formats.ini { };
-+
-+  delegateWireless = config.networking.wireless.enable == true && cfg.unmanaged != [ ];
-+
-+  enableIwd = cfg.wifi.backend == "iwd";
-+
-+  configAttrs = lib.recursiveUpdate {
-+    main = {
-+      plugins = "keyfile";
-+      inherit (cfg) dhcp dns;
-+      # If resolvconf is disabled that means that resolv.conf is managed by some other module.
-+      rc-manager = if config.networking.resolvconf.enable then "resolvconf" else "unmanaged";
-+    };
-+    keyfile = {
-+      unmanaged-devices = if cfg.unmanaged == [ ] then null else lib.concatStringsSep ";" cfg.unmanaged;
-+    };
-+    logging = {
-+      audit = config.security.audit.enable;
-+      level = cfg.logLevel;
-+    };
-+    connection = cfg.connectionConfig;
-+    device = {
-+      "wifi.scan-rand-mac-address" = cfg.wifi.scanRandMacAddress;
-+      "wifi.backend" = cfg.wifi.backend;
-+    };
-+  } cfg.settings;
-+  configFile = ini.generate "NetworkManager.conf" configAttrs;
-+
-+  /*
-+    [network-manager]
-+    Identity=unix-group:networkmanager
-+    Action=org.freedesktop.NetworkManager.*
-+    ResultAny=yes
-+    ResultInactive=no
-+    ResultActive=yes
-+  */
-+  polkitConf = ''
-+    polkit.addRule(function(action, subject) {
-+      if (
-+        subject.isInGroup("networkmanager")
-+        && action.id.indexOf("org.freedesktop.NetworkManager.") == 0
-+        )
-+          { return polkit.Result.YES; }
-+    });
-+  '';
-+
-+  ns = xs: pkgs.writeText "nameservers" (concatStrings (map (s: "nameserver ${s}\n") xs));
-+
-+  overrideNameserversScript = pkgs.writeScript "02overridedns" ''
-+    #!/bin/sh
-+    PATH=${
-+      with pkgs;
-+      makeBinPath [
-+        gnused
-+        gnugrep
-+        coreutils
-+      ]
-+    }
-+    tmp=$(mktemp)
-+    sed '/nameserver /d' /etc/resolv.conf > $tmp
-+    grep 'nameserver ' /etc/resolv.conf | \
-+      grep -vf ${ns (cfg.appendNameservers ++ cfg.insertNameservers)} > $tmp.ns
-+    cat $tmp ${ns cfg.insertNameservers} $tmp.ns ${ns cfg.appendNameservers} > /etc/resolv.conf
-+    rm -f $tmp $tmp.ns
-+  '';
-+
-+  dispatcherTypesSubdirMap = {
-+    basic = "";
-+    pre-up = "pre-up.d/";
-+    pre-down = "pre-down.d/";
-+  };
-+
-+  macAddressOptWifi = mkOption {
-+    type = types.either types.str (
-+      types.enum [
-+        "permanent"
-+        "preserve"
-+        "random"
-+        "stable"
-+        "stable-ssid"
-+      ]
-+    );
-+    default = "preserve";
-+    example = "00:11:22:33:44:55";
-+    description = ''
-+      Set the MAC address of the interface.
-+
-+      - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
-+      - `"permanent"`: Use the permanent MAC address of the device
-+      - `"preserve"`: Don’t change the MAC address of the device upon activation
-+      - `"random"`: Generate a randomized value upon each connect
-+      - `"stable"`: Generate a stable, hashed MAC address
-+      - `"stable-ssid"`: Generate a stable MAC addressed based on Wi-Fi network
-+    '';
-+  };
-+
-+  macAddressOptEth = mkOption {
-+    type = types.either types.str (
-+      types.enum [
-+        "permanent"
-+        "preserve"
-+        "random"
-+        "stable"
-+      ]
-+    );
-+    default = "preserve";
-+    example = "00:11:22:33:44:55";
-+    description = ''
-+      Set the MAC address of the interface.
-+
-+      - `"XX:XX:XX:XX:XX:XX"`: MAC address of the interface
-+      - `"permanent"`: Use the permanent MAC address of the device
-+      - `"preserve"`: Don’t change the MAC address of the device upon activation
-+      - `"random"`: Generate a randomized value upon each connect
-+      - `"stable"`: Generate a stable, hashed MAC address
-+    '';
-+  };
-+
-+  concatPluginAttrs = attr: lib.concatMap (plugin: plugin.${attr} or [ ]) cfg.plugins;
-+  pluginRuntimeDeps = concatPluginAttrs "networkManagerRuntimeDeps";
-+  pluginDbusDeps = concatPluginAttrs "networkManagerDbusDeps";
-+  pluginTmpfilesRules = concatPluginAttrs "networkManagerTmpfilesRules";
-+
-+  packages = [
-+    cfg.package
-+  ]
-+  ++ cfg.plugins
-+  ++ pluginRuntimeDeps
-+  ++ lib.optionals (!delegateWireless && !enableIwd) [
-+    pkgs.wpa_supplicant
-+  ];
-+in
-+{
-+
-+  meta = {
-+    maintainers = teams.freedesktop.members ++ [
-+      lib.maintainers.frontear
-+    ];
-+  };
-+
-+  ###### interface
-+
-+  options = {
-+
-+    networking.networkmanager = {
-+
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to use NetworkManager to obtain an IP address and other
-+          configuration for all network interfaces that are not manually
-+          configured. If enabled, a group `networkmanager`
-+          will be created. Add all users that should have permission
-+          to change network settings to this group.
-+        '';
-+      };
-+
-+      package = mkPackageOption pkgs "networkmanager" { };
-+
-+      connectionConfig = mkOption {
-+        type =
-+          with types;
-+          attrsOf (
-+            nullOr (oneOf [
-+              bool
-+              int
-+              str
-+            ])
-+          );
-+        default = { };
-+        description = ''
-+          Configuration for the [connection] section of NetworkManager.conf.
-+          Refer to
-+          [
-+            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#id-1.2.3.11
-+          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
-+          or
-+          {manpage}`NetworkManager.conf(5)`
-+          for more information.
-+        '';
-+      };
-+
-+      settings = mkOption {
-+        type = ini.type;
-+        default = { };
-+        description = ''
-+          Configuration added to the generated NetworkManager.conf, note that you can overwrite settings with this.
-+          Refer to
-+          [
-+            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
-+          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
-+          or
-+          {manpage}`NetworkManager.conf(5)`
-+          for more information.
-+        '';
-+      };
-+
-+      unmanaged = mkOption {
-+        type = types.listOf types.str;
-+        default = [ ];
-+        description = ''
-+          List of interfaces that will not be managed by NetworkManager.
-+          Interface name can be specified here, but if you need more fidelity,
-+          refer to
-+          [
-+            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec
-+          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html#device-spec)
-+          or the "Device List Format" Appendix of
-+          {manpage}`NetworkManager.conf(5)`.
-+        '';
-+      };
-+
-+      plugins = mkOption {
-+        type =
-+          let
-+            networkManagerPluginPackage = types.package // {
-+              description = "NetworkManager plugin package";
-+              check =
-+                p:
-+                lib.assertMsg
-+                  (types.package.check p && p ? networkManagerPlugin && lib.isString p.networkManagerPlugin)
-+                  ''
-+                    Package ‘${p.name}’, is not a NetworkManager plugin.
-+                    Those need to have a ‘networkManagerPlugin’ attribute.
-+                  '';
-+            };
-+          in
-+          types.listOf networkManagerPluginPackage;
-+        default = [ ];
-+        example = literalExpression ''
-+          [
-+            networkmanager-fortisslvpn
-+            networkmanager-iodine
-+            networkmanager-l2tp
-+            networkmanager-openconnect
-+            networkmanager-openvpn
-+            networkmanager-sstp
-+            networkmanager-strongswan
-+            networkmanager-vpnc
-+          ]
-+        '';
-+        description = ''
-+          List of plugin packages to install.
-+
-+          See <https://search.nixos.org/packages?query=networkmanager-> for available plugin packages.
-+          and <https://networkmanager.dev/docs/vpn/> for an overview over builtin and external plugins
-+          and their support status.
-+        '';
-+      };
-+
-+      dhcp = mkOption {
-+        type = types.enum [
-+          "dhcpcd"
-+          "internal"
-+        ];
-+        default = "internal";
-+        description = ''
-+          Which program (or internal library) should be used for DHCP.
-+        '';
-+      };
-+
-+      logLevel = mkOption {
-+        type = types.enum [
-+          "OFF"
-+          "ERR"
-+          "WARN"
-+          "INFO"
-+          "DEBUG"
-+          "TRACE"
-+        ];
-+        default = "WARN";
-+        description = ''
-+          Set the default logging verbosity level.
-+        '';
-+      };
-+
-+      appendNameservers = mkOption {
-+        type = types.listOf types.str;
-+        default = [ ];
-+        description = ''
-+          A list of name servers that should be appended
-+          to the ones configured in NetworkManager or received by DHCP.
-+        '';
-+      };
-+
-+      insertNameservers = mkOption {
-+        type = types.listOf types.str;
-+        default = [ ];
-+        description = ''
-+          A list of name servers that should be inserted before
-+          the ones configured in NetworkManager or received by DHCP.
-+        '';
-+      };
-+
-+      ethernet.macAddress = macAddressOptEth;
-+
-+      wifi = {
-+        macAddress = macAddressOptWifi;
-+
-+        backend = mkOption {
-+          type = types.enum [
-+            "wpa_supplicant"
-+            "iwd"
-+          ];
-+          default = "wpa_supplicant";
-+          description = ''
-+            Specify the Wi-Fi backend used for the device.
-+            Currently supported are {option}`wpa_supplicant` or {option}`iwd` (experimental).
-+          '';
-+        };
-+
-+        powersave = mkOption {
-+          type = types.nullOr types.bool;
-+          default = null;
-+          description = ''
-+            Whether to enable Wi-Fi power saving.
-+          '';
-+        };
-+
-+        scanRandMacAddress = mkOption {
-+          type = types.bool;
-+          default = true;
-+          description = ''
-+            Whether to enable MAC address randomization of a Wi-Fi device
-+            during scanning.
-+          '';
-+        };
-+      };
-+
-+      dns = mkOption {
-+        type = types.enum [
-+          "default"
-+          "dnsmasq"
-+          "systemd-resolved"
-+          "none"
-+        ];
-+        default = "default";
-+        description = ''
-+          Set the DNS (`resolv.conf`) processing mode.
-+
-+          A description of these modes can be found in the main section of
-+          [
-+            https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
-+          ](https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html)
-+          or in
-+          {manpage}`NetworkManager.conf(5)`.
-+        '';
-+      };
-+
-+      dispatcherScripts = mkOption {
-+        type = types.listOf (
-+          types.submodule {
-+            options = {
-+              source = mkOption {
-+                type = types.path;
-+                description = ''
-+                  Path to the hook script.
-+                '';
-+              };
-+
-+              type = mkOption {
-+                type = types.enum (attrNames dispatcherTypesSubdirMap);
-+                default = "basic";
-+                description = ''
-+                  Dispatcher hook type. Look up the hooks described at
-+                  [https://developer.gnome.org/NetworkManager/stable/NetworkManager.html](https://developer.gnome.org/NetworkManager/stable/NetworkManager.html)
-+                  and choose the type depending on the output folder.
-+                  You should then filter the event type (e.g., "up"/"down") from within your script.
-+                '';
-+              };
-+            };
-+          }
-+        );
-+        default = [ ];
-+        example = literalExpression ''
-+          [ {
-+            source = pkgs.writeText "upHook" '''
-+              if [ "$2" != "up" ]; then
-+                logger "exit: event $2 != up"
-+                exit
-+              fi
-+
-+              # coreutils and iproute are in PATH too
-+              logger "Device $DEVICE_IFACE coming up"
-+            ''';
-+            type = "basic";
-+          } ]
-+        '';
-+        description = ''
-+          A list of scripts which will be executed in response to network events.
-+        '';
-+      };
-+
-+      ensureProfiles = {
-+        profiles =
-+          with lib.types;
-+          mkOption {
-+            type = attrsOf (submodule {
-+              freeformType = ini.type;
-+
-+              options = {
-+                connection = {
-+                  id = lib.mkOption {
-+                    type = str;
-+                    description = "This is the name that will be displayed by NetworkManager and GUIs.";
-+                  };
-+                  type = lib.mkOption {
-+                    type = str;
-+                    description = "The connection type defines the connection kind, like vpn, wireguard, gsm, wifi and more.";
-+                    example = "vpn";
-+                  };
-+                };
-+              };
-+            });
-+            apply = (lib.filterAttrsRecursive (n: v: v != { }));
-+            default = { };
-+            example = {
-+              home-wifi = {
-+                connection = {
-+                  id = "home-wifi";
-+                  type = "wifi";
-+                  permissions = "";
-+                };
-+                wifi = {
-+                  mac-address-blacklist = "";
-+                  mode = "infrastructure";
-+                  ssid = "Home Wi-Fi";
-+                };
-+                wifi-security = {
-+                  auth-alg = "open";
-+                  key-mgmt = "wpa-psk";
-+                  psk = "$HOME_WIFI_PASSWORD";
-+                };
-+                ipv4 = {
-+                  dns-search = "";
-+                  method = "auto";
-+                };
-+                ipv6 = {
-+                  addr-gen-mode = "stable-privacy";
-+                  dns-search = "";
-+                  method = "auto";
-+                };
-+              };
-+            };
-+            description = ''
-+              Declaratively define NetworkManager profiles. You can find information about the generated file format [here](https://networkmanager.dev/docs/api/latest/nm-settings-keyfile.html) and [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/assembly_networkmanager-connection-profiles-in-keyfile-format_configuring-and-managing-networking).
-+              You current profiles which are most likely stored in `/etc/NetworkManager/system-connections` and there is [a tool](https://github.com/janik-haag/nm2nix) to convert them to the needed nix code.
-+              If you add a new ad-hoc connection via a GUI or nmtui or anything similar it should just work together with the declarative ones.
-+              And if you edit a declarative profile NetworkManager will move it to the persistent storage and treat it like a ad-hoc one,
-+              but there will be two profiles as soon as the systemd unit from this option runs again which can be confusing since NetworkManager tools will start displaying two profiles with the same name and probably a bit different settings depending on what you edited.
-+              A profile won't be deleted even if it's removed from the config until the system reboots because that's when NetworkManager clears it's temp directory.
-+              If `networking.resolvconf.enable` is true, attributes affecting the name resolution (such as `ignore-auto-dns`) may not end up changing `/etc/resolv.conf` as expected when other name services (for example `networking.dhcpcd`) are enabled. Run `resolvconf -l` in the terminal to see what each service produces.
-+            '';
-+          };
-+        environmentFiles = mkOption {
-+          default = [ ];
-+          type = types.listOf types.path;
-+          example = [ "/run/secrets/network-manager.env" ];
-+          description = ''
-+            Files to load as environment file. Environment variables from this file
-+            will be substituted into the static configuration file using [envsubst](https://github.com/a8m/envsubst).
-+          '';
-+        };
-+      };
-+    };
-+  };
-+
-+  imports = [
-+    (mkRenamedOptionModule
-+      [ "networking" "networkmanager" "packages" ]
-+      [ "networking" "networkmanager" "plugins" ]
-+    )
-+    (mkRenamedOptionModule
-+      [ "networking" "networkmanager" "useDnsmasq" ]
-+      [ "networking" "networkmanager" "dns" ]
-+    )
-+    (mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
-+      This option was removed in favour of `networking.networkmanager.settings`,
-+      which accepts structured nix-code equivalent to the ini
-+      and allows for overriding settings.
-+      Example patch:
-+      ```patch
-+         networking.networkmanager = {
-+      -    extraConfig = '''
-+      -      [main]
-+      -      no-auto-default=*
-+      -    '''
-+      +    settings.main.no-auto-default = "*";
-+         };
-+      ```
-+    '')
-+    (mkRemovedOptionModule [ "networking" "networkmanager" "enableFccUnlock" ] ''
-+      This option was removed, because using bundled FCC unlock scripts is risky,
-+      might conflict with vendor-provided unlock scripts, and should
-+      be a conscious decision on a per-device basis.
-+      Instead it's recommended to use the
-+      `networking.modemmanager.fccUnlockScripts` option.
-+    '')
-+    (mkRemovedOptionModule [ "networking" "networkmanager" "dynamicHosts" ] ''
-+      This option was removed because allowing (multiple) regular users to
-+      override host entries affecting the whole system opens up a huge attack
-+      vector. There seem to be very rare cases where this might be useful.
-+      Consider setting system-wide host entries using networking.hosts, provide
-+      them via the DNS server in your network, or use environment.etc
-+      to add a file into /etc/NetworkManager/dnsmasq.d reconfiguring hostsdir.
-+    '')
-+    (mkRemovedOptionModule [ "networking" "networkmanager" "firewallBackend" ] ''
-+      This option was removed as NixOS is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
-+    '')
-+    (mkRenamedOptionModule
-+      [ "networking" "networkmanager" "fccUnlockScripts" ]
-+      [ "networking" "modemmanager" "fccUnlockScripts" ]
-+    )
-+    (mkRemovedOptionModule [
-+      "networking"
-+      "networkmanager"
-+      "enableStrongSwan"
-+    ] "Pass `pkgs.networkmanager-strongswan` into `networking.networkmanager.plugins` instead.")
-+    (mkRemovedOptionModule [
-+      "networking"
-+      "networkmanager"
-+      "enableDefaultPlugins"
-+    ] "Configure the required plugins explicitly in `networking.networkmanager.plugins`.")
-+  ];
-+
-+  ###### implementation
-+
-+  config = mkIf cfg.enable {
-+
-+    assertions = [
-+      {
-+        assertion = config.networking.wireless.enable == true -> cfg.unmanaged != [ ];
-+        message = ''
-+          You can not use networking.networkmanager with networking.wireless.
-+          Except if you mark some interfaces as <literal>unmanaged</literal> by NetworkManager.
-+        '';
-+      }
-+    ];
-+
-+    hardware.wirelessRegulatoryDatabase = true;
-+
-+    environment.etc = {
-+      "NetworkManager/NetworkManager.conf".source = configFile;
-+
-+      # The networkmanager-l2tp plugin expects /etc/ipsec.secrets to include /etc/ipsec.d/ipsec.nm-l2tp.secrets;
-+      # see https://github.com/NixOS/nixpkgs/issues/64965
-+      "ipsec.secrets".text = ''
-+        include ipsec.d/ipsec.nm-l2tp.secrets
-+      '';
-+    }
-+    // builtins.listToAttrs (
-+      map (
-+        pkg:
-+        nameValuePair "NetworkManager/${pkg.networkManagerPlugin}" {
-+          source = "${pkg}/lib/NetworkManager/${pkg.networkManagerPlugin}";
-+        }
-+      ) cfg.plugins
-+    )
-+    // optionalAttrs (cfg.appendNameservers != [ ] || cfg.insertNameservers != [ ]) {
-+      "NetworkManager/dispatcher.d/02overridedns".source = overrideNameserversScript;
-+    }
-+    // listToAttrs (
-+      lib.imap1 (i: s: {
-+        name = "NetworkManager/dispatcher.d/${
-+          dispatcherTypesSubdirMap.${s.type}
-+        }03userscript${lib.fixedWidthNumber 4 i}";
-+        value = {
-+          mode = "0544";
-+          inherit (s) source;
-+        };
-+      }) cfg.dispatcherScripts
-+    );
-+
-+    environment.systemPackages = packages;
-+
-+    users.groups = {
-+      networkmanager.gid = config.ids.gids.networkmanager;
-+      nm-openvpn.gid = config.ids.gids.nm-openvpn;
-+    };
-+
-+    users.users = {
-+      nm-openvpn = {
-+        uid = config.ids.uids.nm-openvpn;
-+        group = "nm-openvpn";
-+        extraGroups = [ "networkmanager" ];
-+      };
-+      nm-iodine = {
-+        isSystemUser = true;
-+        group = "networkmanager";
-+      };
-+    };
-+
-+    systemd.packages = packages;
-+
-+    systemd.tmpfiles.rules = [
-+      "d /etc/NetworkManager/system-connections 0700 root root -"
-+      "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
-+      # ppp isn't able to mkdir that directory at runtime
-+      "d /run/pppd/lock 0700 root root -"
-+    ]
-+    ++ pluginTmpfilesRules;
-+
-+    systemd.services.NetworkManager = {
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ configFile ];
-+
-+      aliases = [ "dbus-org.freedesktop.NetworkManager.service" ];
-+
-+      serviceConfig = {
-+        StateDirectory = "NetworkManager";
-+        StateDirectoryMode = 755; # not sure if this really needs to be 755
-+      };
-+    };
-+
-+    systemd.services.NetworkManager-wait-online = {
-+      wantedBy = [ "network-online.target" ];
-+    };
-+
-+    systemd.services.NetworkManager-dispatcher = {
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [
-+        configFile
-+        overrideNameserversScript
-+      ];
-+
-+      # useful binaries for user-specified hooks
-+      path = [
-+        pkgs.iproute2
-+        pkgs.util-linux
-+        pkgs.coreutils
-+      ];
-+      aliases = [ "dbus-org.freedesktop.nm-dispatcher.service" ];
-+    };
-+
-+    systemd.services.NetworkManager-ensure-profiles = mkIf (cfg.ensureProfiles.profiles != { }) {
-+      description = "Ensure that NetworkManager declarative profiles are created";
-+      wantedBy = [ "multi-user.target" ];
-+      before = [ "network-online.target" ];
-+      after = [ "NetworkManager.service" ];
-+      path = pluginRuntimeDeps;
-+      script =
-+        let
-+          path = id: "/run/NetworkManager/system-connections/${id}.nmconnection";
-+        in
-+        ''
-+          mkdir -p /run/NetworkManager/system-connections
-+        ''
-+        + lib.concatMapStringsSep "\n" (profile: ''
-+          ${pkgs.envsubst}/bin/envsubst -i ${ini.generate (lib.escapeShellArg profile.n) profile.v} > ${path (lib.escapeShellArg profile.n)}
-+        '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.ensureProfiles.profiles)
-+        + ''
-+          ${cfg.package}/bin/nmcli connection reload
-+        '';
-+      serviceConfig = {
-+        EnvironmentFile = cfg.ensureProfiles.environmentFiles;
-+        UMask = "0177";
-+        Type = "oneshot";
-+      };
-+    };
-+
-+    # Turn off NixOS' network management when networking is managed entirely by NetworkManager
-+    networking = mkMerge [
-+      (mkIf (!delegateWireless) {
-+        useDHCP = false;
-+      })
-+
-+      (mkIf enableIwd {
-+        wireless.iwd.enable = true;
-+      })
-+
-+      {
-+        modemmanager.enable = lib.mkDefault true;
-+
-+        networkmanager.connectionConfig = {
-+          "ethernet.cloned-mac-address" = cfg.ethernet.macAddress;
-+          "wifi.cloned-mac-address" = cfg.wifi.macAddress;
-+          "wifi.powersave" = lib.mkIf (cfg.wifi.powersave != null) (if cfg.wifi.powersave then 3 else 2);
-+        };
-+      }
-+    ];
-+
-+    boot.kernelModules = [ "ctr" ];
-+
-+    security.polkit.enable = true;
-+    security.polkit.extraConfig = polkitConf;
-+
-+    services.dbus.packages = packages ++ pluginDbusDeps ++ optional (cfg.dns == "dnsmasq") pkgs.dnsmasq;
-+
-+    services.udev.packages = packages;
-+
-+    systemd.services.NetworkManager.path = pluginRuntimeDeps;
-+  };
-+}
++    services.dbus.packages =
++      packages ++ pluginDbusDeps ++ lib.optional (cfg.dns == "dnsmasq") pkgs.dnsmasq;
+ 
+     services.udev.packages = packages;
+ 
