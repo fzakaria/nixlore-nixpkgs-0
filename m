@@ -1,17 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pattypan: unbreak
-Date: Mon, 06 Oct 2025 21:52:27 +0000
-Message-ID: <449257.c3374368006@nixpkgs.nixlore.dev>
-In-Reply-To: <449257@nixpkgs.nixlore.dev>
-References: <449257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] samira: init at 0.5.1
+Date: Mon, 06 Oct 2025 21:52:47 +0000
+Message-ID: <449163.c3374369783@nixpkgs.nixlore.dev>
+In-Reply-To: <449163@nixpkgs.nixlore.dev>
+References: <449163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449257#issuecomment-3374368006
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449163#issuecomment-3374369783
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly enough, I just happened to notice it when trying to backport #443954. I don't bulk upload, so I don't use this myself.
+## `nixpkgs-review` result
 
-Also: hi! Small world :).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449163`
+Commit: `77e0f8e3bff4f2d5abf155ff26f84c911ba2e780`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- samira
