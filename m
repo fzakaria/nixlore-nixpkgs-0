@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Mon, 06 Oct 2025 06:45:40 +0000
-Message-ID: <449041.patch.5f9e972bf06b@nixpkgs.nixlore.dev>
-In-Reply-To: <449041@nixpkgs.nixlore.dev>
-References: <449041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linux: new workflow for kernel changes
+Date: Mon, 06 Oct 2025 06:46:01 +0000
+Message-ID: <449042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449041/commits/5f9e972bf06b941e2cf78d702dc489a99061a242
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tmdbsimple/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #444973.
 
-diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
-index d629e66ac1ce..62bc15089725 100644
---- a/pkgs/development/python-modules/tmdbsimple/default.nix
-+++ b/pkgs/development/python-modules/tmdbsimple/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "tmdbsimple";
--  version = "2.9.2-unstable-2025-01-07";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449042
+base-commit: 7ba68e6c4e9ee333744b03240d6efbea02088cb1
