@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scooter: 0.6.0 -> 0.8.0
-Date: Mon, 06 Oct 2025 00:54:01 +0000
-Message-ID: <448987.patch.52cacd038854@nixpkgs.nixlore.dev>
-In-Reply-To: <448987@nixpkgs.nixlore.dev>
-References: <448987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librespeed: init
+Date: Mon, 06 Oct 2025 00:54:16 +0000
+Message-ID: <448889.rc2404759412@nixpkgs.nixlore.dev>
+In-Reply-To: <448889.patch.b17ca19e8fc1@nixpkgs.nixlore.dev>
+References: <448889@nixpkgs.nixlore.dev> <448889.patch.b17ca19e8fc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448987/commits/52cacd038854257c63783556d86bcd938ce8f7ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2404759412
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scooter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
+> @@ -0,0 +1,452 @@
+> [...]
+> +        Attribute set of filesystem paths.
+> +        The contents of the specified paths will be read at service start time and merged with the attributes provided in `settings`.
+> +      '';
+> +      default = { };
+> +      type = with lib.types; nullOr (attrsOf path);
+> +    };
+> +
+> +    settings = lib.mkOption {
 
-diff --git a/pkgs/by-name/sc/scooter/package.nix b/pkgs/by-name/sc/scooter/package.nix
-index f2a139a85361..67328cdbd2e1 100644
---- a/pkgs/by-name/sc/scooter/package.nix
-+++ b/pkgs/by-name/sc/scooter/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "scooter";
--  version = "0.6.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "thomasschafer";
-     repo = "scooter";
-     rev = "v${version}";
--    hash = "sha256-9pdw7QGa+KRMlMIPrdCVIroXKNwzTl5FiP0W20Axkhk=";
-+    hash = "sha256-JADZR1imtl2vPq+n1Ese565qZ1S0J4tuGCx+N2VTlLs=";
-   };
- 
--  cargoHash = "sha256-juLzW3gsJ/HD04ErLc9ctAhL7L7fkSzEaEedf5YFvvo=";
-+  cargoHash = "sha256-5FmKKfR7m9++ft8tUGtQnDQydfbMBAHi6i5XANG1duQ=";
- 
-   # Ensure that only the `scooter` package is built (excluding `xtask`)
-   cargoBuildFlags = [
+I think it would be better to use a freeform submodule here. AFAIK, setting the defaults in a single field like this will make it so that all defaults are cleared the moment you set any option in `settings`. Consider combining it with `pkgs.formats.toml`.
