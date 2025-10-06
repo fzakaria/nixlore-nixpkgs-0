@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinx-sitemap: fix build; sphinx-last-updated-by-git: init at 0.3.8-unstable-2025-08-26
-Date: Mon, 06 Oct 2025 13:07:45 +0000
-Message-ID: <442623.merged.1759756065@nixpkgs.nixlore.dev>
-In-Reply-To: <442623@nixpkgs.nixlore.dev>
-References: <442623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadoop: 3.4.1 -> 3.4.2, use jdk21
+Date: Mon, 06 Oct 2025 14:41:06 +0000
+Message-ID: <442660.c3372051129@nixpkgs.nixlore.dev>
+In-Reply-To: <442660@nixpkgs.nixlore.dev>
+References: <442660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442660#issuecomment-3372051129
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb8c9ea5894c5f9eca89b13afdf6b4023cf3682b.
+> The package build works, but the NixOS test on aarch64-linux is still failing. I'm not sure why the CI is showing it as neutral rather than failed. I'll look into this today.
+
+You end up finding anything here?
