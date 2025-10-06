@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.41.0 -> 2.42.0
-Date: Mon, 06 Oct 2025 00:29:46 +0000
-Message-ID: <445385.c3369565360@nixpkgs.nixlore.dev>
-In-Reply-To: <445385@nixpkgs.nixlore.dev>
-References: <445385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spigot: 20220606.eb585f8 -> 20240909.f158e08
+Date: Mon, 06 Oct 2025 00:32:32 +0000
+Message-ID: <445384.c3369569196@nixpkgs.nixlore.dev>
+In-Reply-To: <445384@nixpkgs.nixlore.dev>
+References: <445384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445385#issuecomment-3369565360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445384#issuecomment-3369569196
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 445385`
-Commit: [`cc8ade27ab28da5c23c1ce5ea25f4b200b9f37cf`](https://github.com/NixOS/nixpkgs/commit/cc8ade27ab28da5c23c1ce5ea25f4b200b9f37cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc8ade27ab28da5c23c1ce5ea25f4b200b9f37cf..pull/445385/head))
-Merge: [`cd8ba8387d10f718d014c3f9db402979b7277d15`](https://github.com/NixOS/nixpkgs/commit/cd8ba8387d10f718d014c3f9db402979b7277d15)
+Command: `nixpkgs-review pr 445384`
+Commit: [`cdc4e0ea1454d2a5bede25ccbd5c717229ac2e2b`](https://github.com/NixOS/nixpkgs/commit/cdc4e0ea1454d2a5bede25ccbd5c717229ac2e2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdc4e0ea1454d2a5bede25ccbd5c717229ac2e2b..pull/445384/head))
+Merge: [`9aeb66e2838aa140b4b7ae03ea9c942dc24309fc`](https://github.com/NixOS/nixpkgs/commit/9aeb66e2838aa140b4b7ae03ea9c942dc24309fc)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264102078
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264102554
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- spicetify-cli
+- spigot
+- spigot.man
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- spicetify-cli
+- spigot
+- spigot.man
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- spicetify-cli
+- spigot
+- spigot.man
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- spicetify-cli
+- spigot
+- spigot.man
