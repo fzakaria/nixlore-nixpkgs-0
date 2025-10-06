@@ -1,53 +1,118 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "L-as" <22075344+L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop myself
-Date: Mon, 06 Oct 2025 17:02:52 +0000
-Message-ID: <449200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop l-as
+Date: Mon, 06 Oct 2025 17:02:53 +0000
+Message-ID: <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
+In-Reply-To: <449200@nixpkgs.nixlore.dev>
+References: <449200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449200/commits/26c9934eb78a676d21b8c27c51266dcb75c96982
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                   | 8 --------
+ pkgs/by-name/al/alliance/package.nix              | 2 +-
+ pkgs/by-name/al/alsa-firmware/package.nix         | 2 +-
+ pkgs/by-name/al/alsa-lib/package.nix              | 2 +-
+ pkgs/by-name/ch/chez-racket/shared.nix            | 2 +-
+ pkgs/by-name/fr/freeimage/package.nix             | 2 +-
+ pkgs/development/python-modules/migen/default.nix | 2 +-
+ 7 files changed, 6 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449200
-base-commit: 2b78ecc45e163d655c08c9a4cffb4a91c66d0493
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index abdcc8560077..0cff0255031f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14158,14 +14158,6 @@
+ 
+     keys = [ { fingerprint = "5A9A 1C9B 2369 8049 3B48  CF5B 81A1 5409 4816 2372"; } ];
+   };
+-  l-as = {
+-    email = "las@protonmail.ch";
+-    matrix = "@Las:matrix.org";
+-    github = "L-as";
+-    githubId = 22075344;
+-    keys = [ { fingerprint = "A093 EA17 F450 D4D1 60A0  1194 AC45 8A7D 1087 D025"; } ];
+-    name = "Las Safin";
+-  };
+   l0b0 = {
+     email = "victor@engmark.name";
+     github = "l0b0";
+diff --git a/pkgs/by-name/al/alliance/package.nix b/pkgs/by-name/al/alliance/package.nix
+index 1b6ab31d2318..fe56e205ed8f 100644
+--- a/pkgs/by-name/al/alliance/package.nix
++++ b/pkgs/by-name/al/alliance/package.nix
+@@ -74,7 +74,7 @@ stdenv.mkDerivation {
+     description = "(deprecated) Complete set of free CAD tools and portable libraries for VLSI design";
+     homepage = "http://coriolis.lip6.fr/";
+     license = with licenses; gpl2Plus;
+-    maintainers = with maintainers; [ l-as ];
++    maintainers = [ ];
+     platforms = with platforms; linux;
+   };
+ }
+diff --git a/pkgs/by-name/al/alsa-firmware/package.nix b/pkgs/by-name/al/alsa-firmware/package.nix
+index f9b04d0c0a5d..9950b4933b0e 100644
+--- a/pkgs/by-name/al/alsa-firmware/package.nix
++++ b/pkgs/by-name/al/alsa-firmware/package.nix
+@@ -57,6 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Soundcard firmwares from the alsa project";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ l-as ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
+index 8f564b7e6b59..d0768cf443e3 100644
+--- a/pkgs/by-name/al/alsa-lib/package.nix
++++ b/pkgs/by-name/al/alsa-lib/package.nix
+@@ -60,6 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "alsa-topology"
+     ];
+     platforms = with lib.platforms; linux ++ freebsd;
+-    maintainers = with lib.maintainers; [ l-as ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/ch/chez-racket/shared.nix b/pkgs/by-name/ch/chez-racket/shared.nix
+index 5e80c2ff7a5d..752dde048323 100644
+--- a/pkgs/by-name/ch/chez-racket/shared.nix
++++ b/pkgs/by-name/ch/chez-racket/shared.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (
+       description = "Fork of Chez Scheme for Racket";
+       homepage = "https://github.com/racket/ChezScheme";
+       license = lib.licenses.asl20;
+-      maintainers = with lib.maintainers; [ l-as ];
++      maintainers = [ ];
+       platforms = lib.platforms.unix;
+     };
+   }
+diff --git a/pkgs/by-name/fr/freeimage/package.nix b/pkgs/by-name/fr/freeimage/package.nix
+index 62206be74b30..e541840df2b5 100644
+--- a/pkgs/by-name/fr/freeimage/package.nix
++++ b/pkgs/by-name/fr/freeimage/package.nix
+@@ -164,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "CVE-2019-12214"
+       "CVE-2019-12212"
+     ];
+-    maintainers = with lib.maintainers; [ l-as ];
++    maintainers = [ ];
+     platforms = with lib.platforms; unix;
+   };
+ })
+diff --git a/pkgs/development/python-modules/migen/default.nix b/pkgs/development/python-modules/migen/default.nix
+index a4b1b1ed233c..8a1bd653342b 100644
+--- a/pkgs/development/python-modules/migen/default.nix
++++ b/pkgs/development/python-modules/migen/default.nix
+@@ -34,6 +34,6 @@ buildPythonPackage {
+     description = "Python toolbox for building complex digital hardware";
+     homepage = "https://m-labs.hk/migen";
+     license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ l-as ];
++    maintainers = [ ];
+   };
+ }
