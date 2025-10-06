@@ -1,61 +1,44 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] simple-dftd3 and dftd4 fixes and python bindings
-Date: Mon, 06 Oct 2025 13:50:35 +0000
-Message-ID: <449145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.simple-dftd3: fix installation of parameter file
+Date: Mon, 06 Oct 2025 13:50:36 +0000
+Message-ID: <449145.patch.9f622b733518@nixpkgs.nixlore.dev>
+In-Reply-To: <449145@nixpkgs.nixlore.dev>
+References: <449145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449145/commits/9f622b7335181002deee8ca65f19158bfe163c7a
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR
-
-  * fixes a subtle bug in the Python bindings of simple-dftd3: the D3 parameter file is not installed in the python site packages directory, but only in the original fortran library. The Python module assumes it's existence in the siute packages directory, however, and crashes on import otherwise.
-  * Enables the Simple-DFTD3 test suite
-  * Adds the DFTD4 python bindings
-  * Adds a Cmake policy argument to LibXC to allow building with the new CMake versions. This is required to make Simple-DFTD3 tests working, as they require PySCF and PySCF requires LibXC.
-  * Adds the CMake policy argument to PCMSolver to allow building with newer CMake versions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../science/chemistry/simple-dftd3/python.nix         | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449145
-base-commit: 87dcec121dc79683b43c35269e867a3d035c4e79
+diff --git a/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix b/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
+index 9d10d8e2649e..eb8b5a43d68c 100644
+--- a/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
++++ b/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
+@@ -1,5 +1,6 @@
+ {
+   buildPythonPackage,
++  python,
+   simple-dftd3,
+   cffi,
+   numpy,
+@@ -44,4 +45,14 @@ buildPythonPackage {
+   preCheck = ''
+     find . -name "_libdftd3*" -exec cp {} ./dftd3/. \;
+   '';
++
++  pythonImportsCheck = [ "dftd3" ];
++  doCheck = true;
++
++  # Parameters need to be present in the python site packages directory, but they
++  # are originally only present in the fortran package. This is a consequence of
++  # building the python bindings separately from the fortran library.
++  postInstall = ''
++    ln -s ${simple-dftd3}/share/s-dftd3/parameters.toml $out/${python.sitePackages}/dftd3/.
++  '';
+ }
