@@ -1,23 +1,60 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mattsawyer77" <mattsawyer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: establish builtins prefix convention for prelude
-Date: Mon, 06 Oct 2025 19:06:28 +0000
-Message-ID: <449123.rc2408042462@nixpkgs.nixlore.dev>
-In-Reply-To: <449123.rc2406048439@nixpkgs.nixlore.dev>
-References: <449123@nixpkgs.nixlore.dev> <449123.rc2406048439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_natscli_0.2.2_=E2=86=92_0.3.0?=
+Date: Mon, 06 Oct 2025 19:06:37 +0000
+Message-ID: <449226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449123#discussion_r2408042462
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449226
+X-GitHub-Login: mattsawyer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -683,6 +661,15 @@ If you have any problems with formatting, please ping the [formatting team](http
->    As an exception, an explicit conditional expression with null can be used when fixing a important bug without triggering a mass rebuild.
->    If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
->  
-> +- Certain [prelude
-> +  attributes](https://nix.dev/manual/nix/latest/language/builtins.html) should
+### Nixpkgs version
 
-It'll be part of the next release of Nix.
+- Unstable (25.11)
+
+### Package name
+
+natscli
+
+### Upstream version
+
+0.3.0
+
+### Nixpkgs version
+
+0.2.2
+
+### Changelog
+
+https://github.com/nats-io/natscli/releases/tag/v0.3.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449226
