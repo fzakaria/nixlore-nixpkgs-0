@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop myself
-Date: Mon, 06 Oct 2025 17:59:13 +0000
-Message-ID: <449200.rc2407730985@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 17:59:25 +0000
+Message-ID: <449200.rc2407731999@nixpkgs.nixlore.dev>
 In-Reply-To: <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
 References: <449200@nixpkgs.nixlore.dev> <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449200#discussion_r2407730985
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449200#discussion_r2407731999
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ l-as ];
 > +    maintainers = [];
 
-needs a Nixfmt polish
+```suggestion
+    maintainers = [ ];
+```
+same for other packages, needs the space to fix lint error. or just `nix fmt`
