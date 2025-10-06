@@ -1,26 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: disable Blackwell GPU support to fix CUDA build
-Date: Mon, 06 Oct 2025 08:41:52 +0000
-Message-ID: <448965.rc2405356197@nixpkgs.nixlore.dev>
-In-Reply-To: <448965.rc2404708748@nixpkgs.nixlore.dev>
-References: <448965@nixpkgs.nixlore.dev> <448965.rc2404708748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.18.1 -> 1.19.0
+Date: Mon, 06 Oct 2025 08:41:58 +0000
+Message-ID: <449049.merged.1759740118@nixpkgs.nixlore.dev>
+In-Reply-To: <449049@nixpkgs.nixlore.dev>
+References: <449049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448965#discussion_r2405356197
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449049
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -438,6 +438,11 @@ buildPythonPackage rec {
->      (lib.cmakeFeature "CAFFE2_USE_CUDNN" "ON")
->      (lib.cmakeFeature "CAFFE2_USE_CUFILE" "ON")
->      (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
-> +    # Disable SM100 kernels - requires CUTLASS v4.2.1+ but v0.11.0 uses v4.0.0
-> +    # See: https://github.com/vllm-project/vllm/pull/24673
-> +    (lib.cmakeFeature "ENABLE_SCALED_MM_SM100" "OFF")
-> +    (lib.cmakeFeature "ENABLE_NVFP4_SM100" "OFF")
-> +    (lib.cmakeFeature "ENABLE_CUTLASS_MOE_SM100" "OFF")
-
-Abandoning this approach
+Merged into master as 50a73ba93a8a24121837bf0409bef1fcda7ba968.
