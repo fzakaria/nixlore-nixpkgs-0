@@ -1,19 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel xe video card driver: probe with driver xe failed with error -105
-Date: Mon, 06 Oct 2025 04:11:14 +0000
-Message-ID: <448998.c3369854713@nixpkgs.nixlore.dev>
-In-Reply-To: <448998@nixpkgs.nixlore.dev>
-References: <448998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.83.5 -> 2.83.13
+Date: Mon, 06 Oct 2025 04:12:22 +0000
+Message-ID: <448905.c3369856431@nixpkgs.nixlore.dev>
+In-Reply-To: <448905@nixpkgs.nixlore.dev>
+References: <448905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448998#issuecomment-3369854713
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448905#issuecomment-3369856431
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd explicitly specify the device to probe for Arc cards.
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/unable-to-start-steam/70152/6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://wiki.archlinux.org/title/Intel_graphics#Testing_the_new_experimental_Xe_driver seems to agree with me here.
+Command: `nixpkgs-review pr 448905`
+Commit: `9c56de86e081ab3efbe4a1946a0d7483a23e9fe0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trealla
