@@ -1,23 +1,51 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: establish builtins prefix convention for prelude
-Date: Mon, 06 Oct 2025 12:41:00 +0000
-Message-ID: <449123.rc2406048439@nixpkgs.nixlore.dev>
-In-Reply-To: <449123.patch.abc82de435ee@nixpkgs.nixlore.dev>
-References: <449123@nixpkgs.nixlore.dev> <449123.patch.abc82de435ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: fix macos builds
+Date: Mon, 06 Oct 2025 12:42:01 +0000
+Message-ID: <449117.c3371444784@nixpkgs.nixlore.dev>
+In-Reply-To: <449117@nixpkgs.nixlore.dev>
+References: <449117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449123#discussion_r2406048439
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449117#issuecomment-3371444784
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -683,6 +661,15 @@ If you have any problems with formatting, please ping the [formatting team](http
->    As an exception, an explicit conditional expression with null can be used when fixing a important bug without triggering a mass rebuild.
->    If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
->  
-> +- Certain [prelude
-> +  attributes](https://nix.dev/manual/nix/latest/language/builtins.html) should
+## `nixpkgs-review` result
 
-The https://github.com/NixOS/nix/pull/14015 change is not yet visible on this link. Is this the correct one?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449117`
+Commit: [`50695cb5e6356f9b3fcd70aa6ac5398444d29e3d`](https://github.com/NixOS/nixpkgs/commit/50695cb5e6356f9b3fcd70aa6ac5398444d29e3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50695cb5e6356f9b3fcd70aa6ac5398444d29e3d..pull/449117/head))
+Merge: [`a344e6c3d2fd014bbffb717194b67c992913ceeb`](https://github.com/NixOS/nixpkgs/commit/a344e6c3d2fd014bbffb717194b67c992913ceeb)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18280924564
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-grpc-java
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-grpc-java
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-grpc-java
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-grpc-java
