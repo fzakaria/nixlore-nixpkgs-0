@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2raya: 2.2.7.1 -> 2.2.7.3
-Date: Mon, 06 Oct 2025 13:33:46 +0000
-Message-ID: <449141.patch.19815be96024@nixpkgs.nixlore.dev>
-In-Reply-To: <449141@nixpkgs.nixlore.dev>
-References: <449141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-ls: 0.38.0 -> 0.38.1
+Date: Mon, 06 Oct 2025 13:33:50 +0000
+Message-ID: <449127.c3371688786@nixpkgs.nixlore.dev>
+In-Reply-To: <449127@nixpkgs.nixlore.dev>
+References: <449127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449141/commits/19815be96024310837e7fcafaf43bc22264a9f0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449127#issuecomment-3371688786
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2raya/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/v2/v2raya/package.nix b/pkgs/by-name/v2/v2raya/package.nix
-index 42f4d34710d6..a56633d319eb 100644
---- a/pkgs/by-name/v2/v2raya/package.nix
-+++ b/pkgs/by-name/v2/v2raya/package.nix
-@@ -18,13 +18,13 @@
- }:
- let
-   pname = "v2raya";
--  version = "2.2.7.1";
-+  version = "2.2.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "v2rayA";
-     repo = "v2rayA";
-     tag = "v${version}";
--    hash = "sha256-yKXtohZVmeeIaHIjdGIGQ7aIREIjup/bOpozjw9cmEw=";
-+    hash = "sha256-tgSZJGHkpQGhja5C62w6QpflYBBtt3rPCCPT+3yTzm4=";
-     postFetch = "sed -i -e 's/npmmirror/yarnpkg/g' $out/gui/yarn.lock";
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449127`
+Commit: [`7ee14613d8d88abc3ad1039baf21d649368e04b5`](https://github.com/NixOS/nixpkgs/commit/7ee14613d8d88abc3ad1039baf21d649368e04b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ee14613d8d88abc3ad1039baf21d649368e04b5..pull/449127/head))
+Merge: [`82d627b5bb20f43153602ae72882a18ba1ceeb4e`](https://github.com/NixOS/nixpkgs/commit/82d627b5bb20f43153602ae72882a18ba1ceeb4e)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/18282145076
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- terraform-ls
+- vscode-extensions.hashicorp.terraform
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- terraform-ls
+- vscode-extensions.hashicorp.terraform
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- terraform-ls
+- vscode-extensions.hashicorp.terraform
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- terraform-ls
+- vscode-extensions.hashicorp.terraform
