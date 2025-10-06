@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 143.0-1 -> 143.0.4-1
-Date: Mon, 06 Oct 2025 23:40:03 +0000
-Message-ID: <449122.r3307857745@nixpkgs.nixlore.dev>
-In-Reply-To: <449122@nixpkgs.nixlore.dev>
-References: <449122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2025-09-19 -> 0-unstable-2025-10-03
+Date: Mon, 06 Oct 2025 23:40:47 +0000
+Message-ID: <449065.merged.1759794047@nixpkgs.nixlore.dev>
+In-Reply-To: <449065@nixpkgs.nixlore.dev>
+References: <449065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449122#pullrequestreview-3307857745
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449065
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Merged into master as a554cd5521bff731f1ac5d6b6f4e706063ea1d89.
