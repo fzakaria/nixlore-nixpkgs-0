@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages.buildLuarocksPackages: build package BEFORE testing package
-Date: Mon, 06 Oct 2025 05:57:11 +0000
-Message-ID: <448444.rc2404997660@nixpkgs.nixlore.dev>
-In-Reply-To: <448444.patch.9b3423523a42@nixpkgs.nixlore.dev>
-References: <448444@nixpkgs.nixlore.dev> <448444.patch.9b3423523a42@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 05:59:44 +0000
+Message-ID: <448444.rc2405000963@nixpkgs.nixlore.dev>
+In-Reply-To: <448444.rc2404997660@nixpkgs.nixlore.dev>
+References: <448444@nixpkgs.nixlore.dev> <448444.rc2404997660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2404997660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2405000963
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +        postFixup =
 
-wait, why is this showing up in the diff now that I removed the install phase?
+https://github.com/NixOS/nixpkgs/blob/c7bd5ee54ce0a0eca2f8fac9b6e976fbb1021be8/pkgs/development/interpreters/lua-5/build-luarocks-package.nix#L204-L208
+
+For the record, this is not new code, not sure why it is displaying like this now that I removed the rest of the installPhase
