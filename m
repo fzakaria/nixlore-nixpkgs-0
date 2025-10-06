@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flrig: 2.0.08 -> 2.0.09
-Date: Mon, 06 Oct 2025 12:40:30 +0000
-Message-ID: <449124.patch.58ad4b43211b@nixpkgs.nixlore.dev>
-In-Reply-To: <449124@nixpkgs.nixlore.dev>
-References: <449124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: establish builtins prefix convention for prelude
+Date: Mon, 06 Oct 2025 12:41:00 +0000
+Message-ID: <449123.rc2406048439@nixpkgs.nixlore.dev>
+In-Reply-To: <449123.patch.abc82de435ee@nixpkgs.nixlore.dev>
+References: <449123@nixpkgs.nixlore.dev> <449123.patch.abc82de435ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449124/commits/58ad4b43211b114c2c4812ca6ed8dfe7802ab51b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449123#discussion_r2406048439
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flrig/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -683,6 +661,15 @@ If you have any problems with formatting, please ping the [formatting team](http
+>    As an exception, an explicit conditional expression with null can be used when fixing a important bug without triggering a mass rebuild.
+>    If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
+>  
+> +- Certain [prelude
+> +  attributes](https://nix.dev/manual/nix/latest/language/builtins.html) should
 
-diff --git a/pkgs/by-name/fl/flrig/package.nix b/pkgs/by-name/fl/flrig/package.nix
-index 84db6d5f18ac..de57d3647394 100644
---- a/pkgs/by-name/fl/flrig/package.nix
-+++ b/pkgs/by-name/fl/flrig/package.nix
-@@ -9,12 +9,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.08";
-+  version = "2.0.09";
-   pname = "flrig";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
--    sha256 = "sha256-+erxQBZKHzMOQPM/VAk+Iw9ItPZnW9Ndiu0HQ08Szm8=";
-+    sha256 = "sha256-dvUh7PEGKvJ21aw4BFBLKDosE4RVtZPWb9XVHJRk9Z0=";
-   };
- 
-   buildInputs = [
+The https://github.com/NixOS/nix/pull/14015 change is not yet visible on this link. Is this the correct one?
