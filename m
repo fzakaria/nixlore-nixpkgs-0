@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samira: init at 0.5.1
-Date: Mon, 06 Oct 2025 13:06:12 +0000
-Message-ID: <448968.c3371547573@nixpkgs.nixlore.dev>
-In-Reply-To: <448968@nixpkgs.nixlore.dev>
-References: <448968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oneDNN_2: reintroduce and unbreak, rocmPackages.migraphx: use oneDNN_2
+Date: Mon, 06 Oct 2025 13:09:10 +0000
+Message-ID: <448964.c3371559899@nixpkgs.nixlore.dev>
+In-Reply-To: <448964@nixpkgs.nixlore.dev>
+References: <448964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448968#issuecomment-3371547573
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448964#issuecomment-3371559899
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak shall we backport this?
+> ```
+> hipblaslt> Subprocess killed
+> ```
+
+Least resource-intensive ROCm package
