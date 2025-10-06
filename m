@@ -1,15 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] simple-dftd3 and dftd4 fixes and python bindings
-Date: Mon, 06 Oct 2025 14:00:12 +0000
-Message-ID: <449145.c3371824865@nixpkgs.nixlore.dev>
-In-Reply-To: <449145@nixpkgs.nixlore.dev>
-References: <449145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyorc: relax pybind11 to fix build
+Date: Mon, 06 Oct 2025 14:03:40 +0000
+Message-ID: <449121.merged.1759759420@nixpkgs.nixlore.dev>
+In-Reply-To: <449121@nixpkgs.nixlore.dev>
+References: <449121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449145#issuecomment-3371824865
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449121
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.simple-dftd3 python3Packages.dftd4 libxc
+Merged into master as 7a43d383fcb5023557287195178c9eb3c82b61b1.
