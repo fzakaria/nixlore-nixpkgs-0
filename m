@@ -1,53 +1,78 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cloudflare-warp: add meta.changelog
-Date: Mon, 06 Oct 2025 18:10:11 +0000
-Message-ID: <449215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cloudflare-warp: modernize
+Date: Mon, 06 Oct 2025 18:10:12 +0000
+Message-ID: <449215.patch.7f434211a192@nixpkgs.nixlore.dev>
+In-Reply-To: <449215@nixpkgs.nixlore.dev>
+References: <449215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449215/commits/7f434211a192bd9850a1981d1fc9dedc0e484a2f
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+* Drop `with lib;`
+* Prefer `finalAttrs` over `rec`
+  As part of this refactoring, I dropped versionCheckProgram.
+  It is the same as the default setting since befb2beebd2382aa9a6274b0fd609fbd872d8cc8.
 ---
+ pkgs/by-name/cl/cloudflare-warp/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449215
-base-commit: 2b78ecc45e163d655c08c9a4cffb4a91c66d0493
+diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
+index 4e2644b37018..1b325a4b427c 100644
+--- a/pkgs/by-name/cl/cloudflare-warp/package.nix
++++ b/pkgs/by-name/cl/cloudflare-warp/package.nix
+@@ -36,7 +36,7 @@ let
+     };
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   inherit version;
+ 
+   pname = "cloudflare-warp" + lib.optionalString headless "-headless";
+@@ -130,7 +130,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   doInstallCheck = true;
+-  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+   versionCheckProgramArg = "--version";
+ 
+   passthru = {
+@@ -156,22 +155,22 @@ stdenv.mkDerivation rec {
+             rg '([^/]+)\.0\.yaml\b' --only-matching --replace '$1'
+         )"
+ 
+-        for platform in ${lib.escapeShellArgs meta.platforms}; do
+-          update-source-version "${pname}" "$new_version" --ignore-same-version --source-key="sources.$platform"
++        for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
++          update-source-version "${finalAttrs.pname}" "$new_version" --ignore-same-version --source-key="sources.$platform"
+         done
+       '';
+     });
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description =
+       "Replaces the connection between your device and the Internet with a modern, optimized, protocol"
+       + lib.optionalString headless " (headless version)";
+     homepage = "https://pkg.cloudflareclient.com/";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
+     mainProgram = "warp-cli";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       marcusramberg
+     ];
+     platforms = [
+@@ -179,4 +178,4 @@ stdenv.mkDerivation rec {
+       "aarch64-linux"
+     ];
+   };
+-}
++})
