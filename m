@@ -1,41 +1,55 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assimp: disable check on darwin
-Date: Mon, 06 Oct 2025 07:05:05 +0000
-Message-ID: <449045.patch.32fdb8fc1884@nixpkgs.nixlore.dev>
-In-Reply-To: <449045@nixpkgs.nixlore.dev>
-References: <449045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nanomsg, libcsptr, lemon-graph: CMake 4.0 fixes
+Date: Mon, 06 Oct 2025 07:08:09 +0000
+Message-ID: <449046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449045/commits/32fdb8fc1884322ff43c68c1708e7770a95eb000
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449046
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/assimp/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Cherry-picked the CMake 4.0 fixes from https://github.com/NixOS/nixpkgs/pull/435899, which can land separately from the rest.
 
-diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
-index 183254f19388..a28053da6644 100644
---- a/pkgs/by-name/as/assimp/package.nix
-+++ b/pkgs/by-name/as/assimp/package.nix
-@@ -34,12 +34,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "ASSIMP_BUILD_ASSIMP_TOOLS" true)
-+    (lib.cmakeBool "ASSIMP_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
- 
-   # Some matrix tests fail on non-86_64-linux:
-   # https://github.com/assimp/assimp/issues/6246
-   # https://github.com/assimp/assimp/issues/6247
--  doCheck = !(stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isx86_64);
-+  # On Darwin, the bundled googletest is not compatible with Clang 21.
-+  #  contrib/googletest/googletest/include/gtest/gtest-printers.h:498:35:
-+  #  error: implicit conversion from 'char16_t' to 'char32_t' may change the meaning of the represented code unit
-+  #  [-Werror,-Wcharacter-conversion]
-+  doCheck = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64;
-   checkPhase = ''
-     runHook preCheck
-     bin/unit
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449046
+base-commit: 8804656751cafea21ace41f115aa1bf1ae710aab
