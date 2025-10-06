@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.buildkite: 1.24.0 -> 1.26.0
-Date: Mon, 06 Oct 2025 00:24:37 +0000
-Message-ID: <448973.merged.1759710277@nixpkgs.nixlore.dev>
-In-Reply-To: <448973@nixpkgs.nixlore.dev>
-References: <448973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-geometric: disable tests that fail on Darwin
+Date: Mon, 06 Oct 2025 00:26:50 +0000
+Message-ID: <448961.c3369561093@nixpkgs.nixlore.dev>
+In-Reply-To: <448961@nixpkgs.nixlore.dev>
+References: <448961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448973
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448961#issuecomment-3369561093
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a43cdb1134901897dfcbabb78eee9fb88213aa4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448961`
+Commit: `6417b7a0887ca85d3a6a298f11bf0af45a31fc88`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.torch-geometric
+- python312Packages.torch-geometric.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+- python313Packages.torch-geometric
+- python313Packages.torch-geometric.dist
