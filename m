@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebeat8: 8.19.3 -> 8.19.4
-Date: Mon, 06 Oct 2025 07:57:03 +0000
-Message-ID: <447088.merged.1759737423@nixpkgs.nixlore.dev>
-In-Reply-To: <447088@nixpkgs.nixlore.dev>
-References: <447088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pycparser: 2.22 -> 2.23, adopt
+Date: Mon, 06 Oct 2025 09:20:47 +0000
+Message-ID: <447497.merged.1759742447@nixpkgs.nixlore.dev>
+In-Reply-To: <447497@nixpkgs.nixlore.dev>
+References: <447497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447088
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447497
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a50e98eb50e330b154a9b86c619016dd66b2e37b.
+Merged into staging as f1c6c728cee6cd485bf0f74fffac98f29be028c8.
