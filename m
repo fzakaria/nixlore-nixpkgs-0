@@ -1,22 +1,16 @@
-From: "mgrrx" <mgrrx@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow disabling the sudoers rule of SSM
-Date: Mon, 06 Oct 2025 09:23:31 +0000
-Message-ID: <447125.rc2405467229@nixpkgs.nixlore.dev>
-In-Reply-To: <447125.rc2387353908@nixpkgs.nixlore.dev>
-References: <447125@nixpkgs.nixlore.dev> <447125.rc2387353908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] music-assistant: build librespot fork
+Date: Mon, 06 Oct 2025 09:34:49 +0000
+Message-ID: <447147.c3370719549@nixpkgs.nixlore.dev>
+In-Reply-To: <447147@nixpkgs.nixlore.dev>
+References: <447147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447125#discussion_r2405467229
-X-GitHub-Login: mgrrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447147#issuecomment-3370719549
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/amazon-ssm-agent.nix b/nixos/modules/services/misc/amazon-ssm-agent.nix
-> @@ -43,6 +43,7 @@ in
->  
->    options.services.amazon-ssm-agent = {
->      enable = lib.mkEnableOption "Amazon SSM agent";
-> +    disableSudoersRule = lib.mkEnableOption "Whether to disable automatic generation of sudoers entry";
-
-Friendly ping @SuperSandro2000. I'm fine with whichever version you recommend.
+@emilylange Thank you for the review!
+Fixed it all and tested: works fine.
