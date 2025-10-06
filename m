@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-devices-udev-rules: 1.0.0.61-unstable-2024-05-22 -> 1.0.0.61-unstable-2025-09-26
-Date: Mon, 06 Oct 2025 02:01:12 +0000
-Message-ID: <448999.patch.61e617498bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <448999@nixpkgs.nixlore.dev>
-References: <448999@nixpkgs.nixlore.dev>
+Subject: Re: lib-tests is flaky (?)
+Date: Mon, 06 Oct 2025 02:02:47 +0000
+Message-ID: <448756.c3369685502@nixpkgs.nixlore.dev>
+In-Reply-To: <448756@nixpkgs.nixlore.dev>
+References: <448756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448999/commits/61e617498bc95a5b4e717e04e8e06851896daa12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448756#issuecomment-3369685502
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Maybe running out of inotify watches? `sysctl fs.inotify.max_user_watches` on the runner? Not that I know how to fix it...
 
-diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-index b6bc54e2da11..a276442ea802 100644
---- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-+++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-@@ -9,13 +9,13 @@
+This should actually show the error message
+
+```diff
+diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
+index 78170ebc8391..ca66ee66c656 100755
+--- a/lib/fileset/tests.sh
++++ b/lib/fileset/tests.sh
+@@ -199,7 +199,7 @@ withFileMonitor() {
  
- stdenvNoCC.mkDerivation {
-   pname = "steam-devices-udev-rules";
--  version = "1.0.0.61-unstable-2024-05-22";
-+  version = "1.0.0.61-unstable-2025-09-26";
+             # Synchronously wait until inotifywait is ready
+             while read -r -u "${watcher[0]}" line && [[ "$line" != "Watches established." ]]; do
+-                :
++                [[ $line != "Setting up watches." ]] && echo "$line" >&2
+             done
  
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "steam-devices";
--    rev = "e2971e45063f6b327ccedbf18e168bda6749155c";
--    hash = "sha256-kBqWw3TlCSWS7gJXgza2ghemypQ0AEg7NhWqAFnal04=";
-+    rev = "d3f7cd6a955d2191800f01d6d2efb2ee196127c5";
-+    hash = "sha256-IMrKU6zyR+oTc4Wqca8JBvxoslKUuz8peHMudfwewf0=";
-   };
- 
-   nativeBuildInputs = [
+             # Call the function that should not read the given paths and delete them afterwards
+```
