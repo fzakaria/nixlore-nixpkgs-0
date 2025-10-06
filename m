@@ -1,85 +1,57 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "thattemperature" <thattemperature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autopanosiftc: drop
-Date: Mon, 06 Oct 2025 05:19:10 +0000
-Message-ID: <449025.patch.b98fb4b5563c@nixpkgs.nixlore.dev>
-In-Reply-To: <449025@nixpkgs.nixlore.dev>
-References: <449025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.eaf-*: fix dependencies issue
+Date: Mon, 06 Oct 2025 05:28:41 +0000
+Message-ID: <449026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449025/commits/b98fb4b5563c6ac2b81878f64a21c196059ae1e0
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449026
+X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unmaintained upstream, with the last release being from 2009, and fails
-to build with CMake 4. Its only known usage (in hugin, where it has been
-considered deprecated upstream since 2011) has been removed. Drop the package.
----
- pkgs/by-name/au/autopanosiftc/package.nix | 44 -----------------------
- pkgs/top-level/aliases.nix                |  1 +
- 2 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/by-name/au/autopanosiftc/package.nix
+I finally found that if we put binary files into the $out/bin/ directory, then the `executable-find` command in Emacs can find those binary, but the `shell-command` or `shell-command-to-string` cannot use them, and the Python side calling like `subprocess.Popen` also cannot. That means our binary dependency mechanism does not work, in fact. The reason why we did not find this issue is that EAF basic functions can run without those binaries.
 
-diff --git a/pkgs/by-name/au/autopanosiftc/package.nix b/pkgs/by-name/au/autopanosiftc/package.nix
-deleted file mode 100644
-index 358bce7edefd..000000000000
---- a/pkgs/by-name/au/autopanosiftc/package.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  cmake,
--  libpng,
--  libtiff,
--  libjpeg,
--  panotools,
--  libxml2,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "autopano-sift-C";
--  version = "2.5.1";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/hugin/autopano-sift-C-${version}.tar.gz";
--    sha256 = "0dqk8ff82gmy4v5ns5nr9gpzkc1p7c2y8c8fkid102r47wsjk44s";
--  };
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [
--    libpng
--    libtiff
--    libjpeg
--    panotools
--    libxml2
--  ];
--
--  patches = [
--    (fetchurl {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/autopano-sift-C/files/autopano-sift-C-2.5.1-lm.patch?id=dec60bb6900d6ebdaaa6aa1dcb845b30b739f9b5";
--      sha256 = "1bfcr5sps0ip9gl4jprji5jgf9wkczz6d2clsjjlbsy8r3ixi3lv";
--    })
--  ];
--
--  meta = {
--    homepage = "http://hugin.sourceforge.net/";
--    description = "Implementation in C of the autopano-sift algorithm for automatically stitching panoramas";
--    license = lib.licenses.gpl2;
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6fa74f0f033d..6443643c441e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -486,6 +486,7 @@ mapAliases {
-   autoconf213 = throw "'autoconf213' has been removed in favor of 'autoconf'"; # Added 2025-07-21
-   autoconf264 = throw "'autoconf264' has been removed in favor of 'autoconf'"; # Added 2025-07-21
-   automake111x = throw "'automake111x' has been removed in favor of 'automake'"; # Added 2025-07-21
-+  autopanosiftc = throw "'autopanosiftc' has been removed, as it is unmaintained upstream"; # Added 2025-10-07
-   autoReconfHook = throw "You meant 'autoreconfHook', with a lowercase 'r'."; # preserve, reason: common typo
-   autoreconfHook264 = throw "'autoreconfHook264' has been removed in favor of 'autoreconfHook'"; # Added 2025-07-21
-   aumix = throw "'aumix' has been removed due to lack of maintenance upstream. Consider using 'pamixer' for CLI or 'pavucontrol' for GUI"; # Added 2024-09-14
+To solve that issue, I remove the `eafOtherDeps` interface, and just do patch on the source code.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449026
+base-commit: ea839424d592075b11eadde501fd43f843b1664e
