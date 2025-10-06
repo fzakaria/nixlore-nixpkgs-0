@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
-Date: Sun, 05 Oct 2025 21:22:19 +0000
-Message-ID: <439559.rc2404673554@nixpkgs.nixlore.dev>
-In-Reply-To: <439559.rc2373314747@nixpkgs.nixlore.dev>
-References: <439559@nixpkgs.nixlore.dev> <439559.rc2373314747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
+Date: Mon, 06 Oct 2025 06:37:15 +0000
+Message-ID: <440033.c3370109265@nixpkgs.nixlore.dev>
+In-Reply-To: <440033@nixpkgs.nixlore.dev>
+References: <440033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2404673554
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#issuecomment-3370109265
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Launcher for the BeamMP mod for BeamNG.drive";
-> +    homepage = "https://github.com/BeamMP/BeamMP-Launcher";
-> +    license = lib.licenses.agpl3Only;
-> +    mainProgram = "BeamMP-Launcher";
-
-Ok, thanks for checking.
+Good effort! There's some more moving parts involved into adding a prometheus exporter. Maybe it's easier if we get the package ready first. After that I can open a PR for the module and we can combine our efforts again, just like we're doing now for the package?
