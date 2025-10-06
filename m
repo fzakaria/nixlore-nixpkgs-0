@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.svg-py: remove disabled
-Date: Mon, 06 Oct 2025 20:35:14 +0000
-Message-ID: <449246.patch.d697c5dc7d10@nixpkgs.nixlore.dev>
-In-Reply-To: <449246@nixpkgs.nixlore.dev>
-References: <449246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.enaml: 0.18.0 -> 0.19.0
+Date: Mon, 06 Oct 2025 20:37:38 +0000
+Message-ID: <449243.r3307213937@nixpkgs.nixlore.dev>
+In-Reply-To: <449243@nixpkgs.nixlore.dev>
+References: <449243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449246/commits/d697c5dc7d10b82b7f2590833a89719d592da0b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449243#pullrequestreview-3307213937
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed restriction on Python version for svg-py package.
----
- pkgs/development/python-modules/svg-py/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
-index f42192822566..f596899bdf75 100644
---- a/pkgs/development/python-modules/svg-py/default.nix
-+++ b/pkgs/development/python-modules/svg-py/default.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   flit-core,
-   pytestCheckHook,
--  pythonOlder,
-   pyyaml,
- }:
- 
-@@ -13,8 +12,6 @@ buildPythonPackage rec {
-   version = "1.9.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "orsinium-labs";
-     repo = "svg.py";
+verified inkcut still starts
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>
