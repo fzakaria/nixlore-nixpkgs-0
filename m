@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.primp: mark as broken (requires outdated and unsecure version of boringssl)
-Date: Mon, 06 Oct 2025 08:37:22 +0000
-Message-ID: <448952.rc2405345075@nixpkgs.nixlore.dev>
-In-Reply-To: <448952.patch.1de042b5ff5c@nixpkgs.nixlore.dev>
-References: <448952@nixpkgs.nixlore.dev> <448952.patch.1de042b5ff5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.18.1 -> 1.19.0
+Date: Mon, 06 Oct 2025 08:38:40 +0000
+Message-ID: <449049.c3370508975@nixpkgs.nixlore.dev>
+In-Reply-To: <449049@nixpkgs.nixlore.dev>
+References: <449049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448952#discussion_r2405345075
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449049#issuecomment-3370508975
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/primp/default.nix b/pkgs/development/python-modules/primp/default.nix
-> @@ -5,79 +5,11 @@
-> [...]
-> -
-> -      cp -r ../include $dev
-> -
-> -      runHook postInstall
-> -    '';
-> -  });
-> -  # boring-sys expects the static libraries in build/ instead of lib/
-> -  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
-
-We can keep this around but use `boringssl` instead of `boringsslPatched`.
+@NixOS/nixpkgs-merge-bot merge
