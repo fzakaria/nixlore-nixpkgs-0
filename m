@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonoid: init at 0.3.10
-Date: Mon, 06 Oct 2025 01:51:53 +0000
-Message-ID: <445392.merged.1759715513@nixpkgs.nixlore.dev>
-In-Reply-To: <445392@nixpkgs.nixlore.dev>
-References: <445392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.5.11 -> 1.6.42
+Date: Mon, 06 Oct 2025 04:24:30 +0000
+Message-ID: <445315.c3369878265@nixpkgs.nixlore.dev>
+In-Reply-To: <445315@nixpkgs.nixlore.dev>
+References: <445315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445392
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445315#issuecomment-3369878265
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0958ff464c2206083d838848de5c32dfc5f2ad2.
+This PR is closed.  Please open a new issue.
