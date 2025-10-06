@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdb-pt-dump: 0-unstable-2024-04-01 -> test_binary_images_v1
-Date: Mon, 06 Oct 2025 04:00:38 +0000
-Message-ID: <449016.patch.5bb83b1554c4@nixpkgs.nixlore.dev>
-In-Reply-To: <449016@nixpkgs.nixlore.dev>
-References: <449016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate to by-name
+Date: Mon, 06 Oct 2025 04:01:01 +0000
+Message-ID: <448721.c3369836917@nixpkgs.nixlore.dev>
+In-Reply-To: <448721@nixpkgs.nixlore.dev>
+References: <448721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449016/commits/5bb83b1554c46dd8cc3e61e6ccaabf80efb677db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448721#issuecomment-3369836917
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdb-pt-dump/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gdb-pt-dump/default.nix b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-index 26bcc50a1c9f..04a6a4bf60f6 100644
---- a/pkgs/development/python-modules/gdb-pt-dump/default.nix
-+++ b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage {
-   pname = "gdb-pt-dump";
--  version = "0-unstable-2024-04-01";
-+  version = "test_binary_images_v1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448721`
+Commit: `e0d5027e8873eaa5e8f74fba39072fcb231f4b4b`
