@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.questionary, python3Packages.kantoku, commitizen: fixes
-Date: Mon, 06 Oct 2025 18:26:44 +0000
-Message-ID: <448944.c3373258290@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 18:27:37 +0000
+Message-ID: <448944.c3373262550@nixpkgs.nixlore.dev>
 In-Reply-To: <448944@nixpkgs.nixlore.dev>
 References: <448944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448944#issuecomment-3373258290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448944#issuecomment-3373262550
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 448944`
 Commit: `81dc74d8f239310f2305780408dd876034a809e5`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :fast_forward: 6 packages marked as broken and skipped:
 
@@ -38,10 +38,8 @@ Commit: `81dc74d8f239310f2305780408dd876034a809e5`
 - python313Packages.qiling
 - python313Packages.qiling.dist
 
-  :white_check_mark: 52 packages built:
+  :white_check_mark: 50 packages built:
 
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
 - audible-cli
 - audible-cli.dist
 - beatprints
@@ -54,8 +52,6 @@ Commit: `81dc74d8f239310f2305780408dd876034a809e5`
 - copier.dist (python313Packages.copier.dist)
 - harlequin
 - harlequin.dist
-- myjwt (python313Packages.myjwt)
-- myjwt.dist (python313Packages.myjwt.dist)
 - phase-cli
 - phase-cli.dist
 - python312Packages.bentoml
@@ -68,8 +64,8 @@ Commit: `81dc74d8f239310f2305780408dd876034a809e5`
 - python312Packages.copier.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
-- python312Packages.myjwt
-- python312Packages.myjwt.dist
+- python312Packages.kantoku
+- python312Packages.kantoku.dist
 - python312Packages.mypy-boto3-builder
 - python312Packages.mypy-boto3-builder.dist
 - python312Packages.questionary
@@ -82,6 +78,8 @@ Commit: `81dc74d8f239310f2305780408dd876034a809e5`
 - python313Packages.copier-template-tester.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
+- python313Packages.kantoku
+- python313Packages.kantoku.dist
 - python313Packages.mypy-boto3-builder
 - python313Packages.mypy-boto3-builder.dist
 - python313Packages.questionary
