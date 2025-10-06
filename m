@@ -1,36 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.pagerduty: 3.29.0 -> 3.30.1
-Date: Mon, 06 Oct 2025 16:32:17 +0000
-Message-ID: <449193.patch.3aaa1879b5e4@nixpkgs.nixlore.dev>
-In-Reply-To: <449193@nixpkgs.nixlore.dev>
-References: <449193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 11.5.0 -> 12.1.0
+Date: Mon, 06 Oct 2025 16:32:18 +0000
+Message-ID: <449194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449193/commits/3aaa1879b5e4ba16be14ae4e005ff2fa3bec544b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449194
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please refer to the upstream [NEWS](https://github.com/harfbuzz/harfbuzz/blob/12.1.0/NEWS), should resolve https://github.com/NixOS/nixpkgs/issues/449082
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 238d0928c0a8..62c30ad2a344 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1030,11 +1030,11 @@
-     "vendorHash": null
-   },
-   "pagerduty": {
--    "hash": "sha256-PkDugN/y3WmsNdl8+3/3l2tEWilJSEnJPdfkTzCm5mE=",
-+    "hash": "sha256-oVv0y+49hUOkEU4/N7RvepSYNlgwGz8M8/11tGemAV0=",
-     "homepage": "https://registry.terraform.io/providers/PagerDuty/pagerduty",
-     "owner": "PagerDuty",
-     "repo": "terraform-provider-pagerduty",
--    "rev": "v3.29.0",
-+    "rev": "v3.30.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+---
+
+Please note, I can't build on/for darwin, but the derivation has some darwin-specific adjustments. At least the release notes for 1.12.0 mention a casting-related fix that might be relevant here.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449194
+base-commit: bb79cd51bb8084ba646b84ac8626f59e51954918
