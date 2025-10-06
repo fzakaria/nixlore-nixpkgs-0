@@ -1,31 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiocomelit: 1.1.0 -> 1.1.1
-Date: Mon, 06 Oct 2025 17:58:12 +0000
-Message-ID: <449156.c3373116749@nixpkgs.nixlore.dev>
-In-Reply-To: <449156@nixpkgs.nixlore.dev>
-References: <449156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop myself
+Date: Mon, 06 Oct 2025 17:59:13 +0000
+Message-ID: <449200.rc2407730985@nixpkgs.nixlore.dev>
+In-Reply-To: <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
+References: <449200@nixpkgs.nixlore.dev> <449200.patch.26c9934eb78a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449156#issuecomment-3373116749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449200#discussion_r2407730985
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/al/alliance/package.nix b/pkgs/by-name/al/alliance/package.nix
+> @@ -74,7 +74,7 @@ stdenv.mkDerivation {
+>      description = "(deprecated) Complete set of free CAD tools and portable libraries for VLSI design";
+>      homepage = "http://coriolis.lip6.fr/";
+>      license = with licenses; gpl2Plus;
+> -    maintainers = with maintainers; [ l-as ];
+> +    maintainers = [];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449156`
-Commit: `7d45ebbffa070367dee6b0b4d8a8b6ce23cc141e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.comelit
-- python312Packages.aiocomelit
-- python312Packages.aiocomelit.dist
-- python313Packages.aiocomelit
-- python313Packages.aiocomelit.dist
+needs a Nixfmt polish
