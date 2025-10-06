@@ -1,35 +1,37 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gerrit: Enable RemoveIPC hardening in service config
-Date: Mon, 06 Oct 2025 17:56:11 +0000
-Message-ID: <449210.patch.f311aba518a4@nixpkgs.nixlore.dev>
-In-Reply-To: <449210@nixpkgs.nixlore.dev>
-References: <449210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vintagestory: 1.21.2 -> 1.21.4
+Date: Mon, 06 Oct 2025 17:57:33 +0000
+Message-ID: <449208.c3373114164@nixpkgs.nixlore.dev>
+In-Reply-To: <449208@nixpkgs.nixlore.dev>
+References: <449208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449210/commits/f311aba518a49cbc5e63a61cbc45a5c854319a25
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449208#issuecomment-3373114164
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This setting is already implied by others, but add it for completeness
-as well. For documentation see
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RemoveIPC=
+## `nixpkgs-review` result
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449208`
+Commit: [`1da39ce0ff19aafd832f95884acae7a899e6f68a`](https://github.com/NixOS/nixpkgs/commit/1da39ce0ff19aafd832f95884acae7a899e6f68a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1da39ce0ff19aafd832f95884acae7a899e6f68a..pull/449208/head))
+Merge: [`af9db699c99f12f8218efcf9122c3a37c3126dfa`](https://github.com/NixOS/nixpkgs/commit/af9db699c99f12f8218efcf9122c3a37c3126dfa)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18289773197
+
 ---
- nixos/modules/services/web-apps/gerrit.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
-index 92464bb49a75..b2fcbf72d5f4 100644
---- a/nixos/modules/services/web-apps/gerrit.nix
-+++ b/nixos/modules/services/web-apps/gerrit.nix
-@@ -247,6 +247,7 @@ in
-         ProtectKernelTunables = true;
-         ProtectProc = "invisible";
-         ProtectSystem = "full";
-+        RemoveIPC = true;
-         RestrictAddressFamilies = [
-           "AF_UNIX"
-           "AF_INET"
+  :white_check_mark: 1 package built:
+
+- vintagestory
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vintagestory
