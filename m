@@ -1,41 +1,50 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.firedrake-fiat: 2025.4.2 -> 2025.10.0
-Date: Mon, 06 Oct 2025 03:41:23 +0000
-Message-ID: <449013.patch.d0b1cf078b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyadjoint-ad: 2025.4.1 -> 2025.10.0
+Date: Mon, 06 Oct 2025 03:41:24 +0000
+Message-ID: <449013.patch.45e29d998e5e@nixpkgs.nixlore.dev>
 In-Reply-To: <449013@nixpkgs.nixlore.dev>
 References: <449013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449013/commits/d0b1cf078b6aa1d3feec21bd61e424e06fae28e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449013/commits/45e29d998e5e61ef0d776c8a166525df06d44e04
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firedrakeproject/fiat/compare/2025.4.2...2025.10.0
-ChangeLog: https://github.com/firedrakeproject/fiat/releases/tag/2025.10.0
+Diff: https://github.com/dolfin-adjoint/pyadjoint/compare/2025.04.1...2025.10.0
+ChangeLog: https://github.com/dolfin-adjoint/pyadjoint/releases/tag/2025.10.0
 ---
- pkgs/development/python-modules/firedrake-fiat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyadjoint-ad/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/firedrake-fiat/default.nix b/pkgs/development/python-modules/firedrake-fiat/default.nix
-index 5255fa695da8..015a3fd91b15 100644
---- a/pkgs/development/python-modules/firedrake-fiat/default.nix
-+++ b/pkgs/development/python-modules/firedrake-fiat/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/pyadjoint-ad/default.nix b/pkgs/development/python-modules/pyadjoint-ad/default.nix
+index 5b91b9dcb6aa..6a6ad8d50eab 100644
+--- a/pkgs/development/python-modules/pyadjoint-ad/default.nix
++++ b/pkgs/development/python-modules/pyadjoint-ad/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "firedrake-fiat";
--  version = "2025.4.2";
+   pname = "pyadjoint-ad";
+-  version = "2025.04.1";
 +  version = "2025.10.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "fiat";
+     owner = "dolfin-adjoint";
+     repo = "pyadjoint";
      tag = version;
--    hash = "sha256-SIi/4JW9L4kyFxEmbG9pqe0QtY80UMOh7LSFLmrHhZY=";
-+    hash = "sha256-kyQe4VFzcK1idMt/NNND2cytGUryyhh5+ZP292zxT7c=";
+-    hash = "sha256-S9A0qCatnnLuOkqWsEC4tjVY1HZqqi2T5iXu+WUoN24=";
++    hash = "sha256-caW2X4q0mHnD8CEh5jjelD4xBth/R/8/P3m0tTeO/LQ=";
    };
  
-   postPatch =
+   build-system = [
+@@ -30,8 +30,6 @@ buildPythonPackage rec {
+   ];
+ 
+   pythonImportsCheck = [
+-    # The firedrake_adjoint module is deprecated and requires a cyclic dependency of firedrake
+-    # "firedrake_adjoint"
+     "numpy_adjoint"
+     "pyadjoint"
+     "pyadjoint.optimization"
