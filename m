@@ -1,54 +1,52 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_tootik:_0.18.0_=E2=86=92_0.19.6?=
-Date: Mon, 06 Oct 2025 16:18:49 +0000
-Message-ID: <449190@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_tootik:_0.18.0_=E2=86=92_0.19.6?=
+Date: Mon, 06 Oct 2025 16:18:50 +0000
+Message-ID: <449190.patch.e7dd06d86bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <449190@nixpkgs.nixlore.dev>
+References: <449190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449190/commits/e7dd06d86bf8a3fb71c92077ed75fc049e155423
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dimkr/tootik/compare/0.18.0...v0.19.6
-
-## Things done
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/to/tootik/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449190
-base-commit: 8628263274917dfb985a2dbe460b0c1028930a52
+diff --git a/pkgs/by-name/to/tootik/package.nix b/pkgs/by-name/to/tootik/package.nix
+index 6083d60a618c..28a0a066ea02 100644
+--- a/pkgs/by-name/to/tootik/package.nix
++++ b/pkgs/by-name/to/tootik/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "tootik";
+-  version = "0.18.0";
++  version = "0.19.6";
+ 
+   src = fetchFromGitHub {
+     owner = "dimkr";
+     repo = "tootik";
+-    tag = version;
+-    hash = "sha256-j+1oMfeuE4gZjhWsDORsDhF+EUcNeCv0EDz6Q7DNPzQ=";
++    tag = "v${version}";
++    hash = "sha256-xbYmIH3dsZg2mL4coUwIAyQA5EhnTUOXs6Vu6ThfwUg=";
+   };
+ 
+-  vendorHash = "sha256-dQcmpYaSWvgF3B/rMs36+Snxh24JTPmkKGamkzcqqeM=";
++  vendorHash = "sha256-hVhAtKW6O2wpmQS4l/O8ltt+aHxW6nDVpegOIip545c=";
+ 
+   nativeBuildInputs = [ openssl ];
+ 
+@@ -31,6 +31,8 @@ buildGoModule rec {
+ 
+   doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Federated nanoblogging service with a Gemini frontend";
+     homepage = "https://github.com/dimkr/tootik";
