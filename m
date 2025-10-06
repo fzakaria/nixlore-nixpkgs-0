@@ -1,53 +1,69 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stag-id3: init at 1.0
-Date: Mon, 06 Oct 2025 11:31:59 +0000
-Message-ID: <449102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stag-id3: init at 1.0
+Date: Mon, 06 Oct 2025 11:32:00 +0000
+Message-ID: <449102.patch.a6568482d61c@nixpkgs.nixlore.dev>
+In-Reply-To: <449102@nixpkgs.nixlore.dev>
+References: <449102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449102/commits/a6568482d61cea34f04ad1161fe188024d04059e
 X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/stag-id3/package.nix | 44 ++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/st/stag-id3/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449102
-base-commit: f16815c7683f77a7cd8f204d9d1aca84f5908f6f
+diff --git a/pkgs/by-name/st/stag-id3/package.nix b/pkgs/by-name/st/stag-id3/package.nix
+new file mode 100644
+index 000000000000..aefaba5a91a2
+--- /dev/null
++++ b/pkgs/by-name/st/stag-id3/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  ncurses,
++  taglib,
++  zlib,
++  installShellFiles,
++}:
++stdenv.mkDerivation rec {
++  pname = "stag";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "smabie";
++    repo = "stag";
++    tag = "v${version}";
++    hash = "sha256-IWb6ZbPlFfEvZogPh8nMqXatrg206BTV2DYg7BMm7R4=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++  buildInputs = [
++    ncurses
++    taglib
++    zlib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -D stag $out/bin/stag-id3
++    installManPage stag.1
++    runHook postInstall
++  '';
++  meta = {
++    mainProgram = "stag-id3";
++    description = "public domain utf8 curses based audio file tagger";
++    homepage = "https://github.com/smabie/stag";
++    license = lib.licenses.publicDomain;
++    maintainers = [ lib.maintainers.kmein ];
++    platforms = lib.platforms.unix;
++  };
++}
