@@ -1,37 +1,22 @@
-From: "Albin" <albin@mullvad.net>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-grpc-java: fix macos builds
-Date: Mon, 06 Oct 2025 13:24:55 +0000
-Message-ID: <449139.patch.d1347dcea1f4@nixpkgs.nixlore.dev>
-In-Reply-To: <449139@nixpkgs.nixlore.dev>
-References: <449139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nail-parquet: init at 1.6.5
+Date: Mon, 06 Oct 2025 13:28:22 +0000
+Message-ID: <449066.rc2406314208@nixpkgs.nixlore.dev>
+In-Reply-To: <449066.r3304574305@nixpkgs.nixlore.dev>
+References: <449066@nixpkgs.nixlore.dev> <449066.r3304574305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449139/commits/d1347dcea1f4ff75a49e6b044dc08fd9104c8559
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449066#discussion_r2406314208
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix macos builds of protoc-gen-grpc-java by only using
-autoPatchelfHook on linux systems.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3695,6 +3695,7 @@ with pkgs;
+>  
+>    namespaced-openvpn = python3Packages.callPackage ../tools/networking/namespaced-openvpn { };
+>  
+> +
 
-(cherry picked from commit 50695cb5e6356f9b3fcd70aa6ac5398444d29e3d)
----
- pkgs/by-name/pr/protoc-gen-grpc-java/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-index 277a914bfc7b..33df8e3059ad 100644
---- a/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-@@ -45,9 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
-   dontConfigure = true;
-   dontBuild = true;
- 
--  nativeBuildInputs = [
-+  nativeBuildInputs = (lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]) ++ [
-     makeWrapper
--    autoPatchelfHook
-   ];
-   buildInputs = [ stdenv.cc.cc ];
- 
+a bit unnecessary
