@@ -1,27 +1,30 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] various: replace `systemd.services.<name>.{script,preStart}` with `ExecStart{,Pre}`
-Date: Sun, 05 Oct 2025 23:57:12 +0000
-Message-ID: <448763.rc2404733703@nixpkgs.nixlore.dev>
-In-Reply-To: <448763.rc2404593771@nixpkgs.nixlore.dev>
-References: <448763@nixpkgs.nixlore.dev> <448763.rc2404593771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librespeed: init
+Date: Mon, 06 Oct 2025 00:03:40 +0000
+Message-ID: <448889.rc2404736254@nixpkgs.nixlore.dev>
+In-Reply-To: <448889.patch.b17ca19e8fc1@nixpkgs.nixlore.dev>
+References: <448889@nixpkgs.nixlore.dev> <448889.patch.b17ca19e8fc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448763#discussion_r2404733703
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2404736254
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/opengfw.nix b/nixos/modules/services/networking/opengfw.nix
-> @@ -379,16 +379,17 @@ in
+> diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
+> @@ -0,0 +1,454 @@
 > [...]
-> -
->          serviceConfig = rec {
-> +          ExecStart =
-> +            let
-> +              args = lib.cli.toGNUCommandLineShell { } {
-> +                f = cfg.logFormat;
-> +                l = cfg.logLevel;
-> +                p = cfg.pcapReplay;
+> +                float
+> +              ]);
+> +          }
+> +        );
+> +      };
+> +
+> +      servers = lib.mkOption {
+> +        description = "LibreSpeed servers that should apper in the server list.";
 
-Yes
+Corrected spelling of 'apper' to 'appear'.
+```suggestion
+        description = "LibreSpeed servers that should appear in the server list.";
+```
