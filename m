@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.mongodbatlas: 2.0.0 -> 2.0.1
-Date: Mon, 06 Oct 2025 16:18:40 +0000
-Message-ID: <449189.patch.8a8f9604698f@nixpkgs.nixlore.dev>
-In-Reply-To: <449189@nixpkgs.nixlore.dev>
-References: <449189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: forceMbr -> force
+Date: Mon, 06 Oct 2025 16:18:41 +0000
+Message-ID: <449144.c3372596038@nixpkgs.nixlore.dev>
+In-Reply-To: <449144@nixpkgs.nixlore.dev>
+References: <449144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449189/commits/8a8f9604698f5219dbfb6fa95d3f37db743c3afe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449144#issuecomment-3372596038
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 238d0928c0a8..058963de0f2d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -849,13 +849,13 @@
-     "vendorHash": "sha256-QWBzQXx/dzWZr9dn3LHy8RIvZL1EA9xYqi7Ppzvju7g="
-   },
-   "mongodbatlas": {
--    "hash": "sha256-yBccJeD25hQiwqjMpaYIJM2DhoKzehppjR8NG/IOrQo=",
-+    "hash": "sha256-evMjL6I9q80olTkuigJLbAHTDU4nYXNaMVf8cq6yZsM=",
-     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
-     "owner": "mongodb",
-     "repo": "terraform-provider-mongodbatlas",
--    "rev": "v2.0.0",
-+    "rev": "v2.0.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-EvTuVhJfNrwAto9+6oi6iYQfgbCnHupkD+dk57vrT/c="
-+    "vendorHash": "sha256-BWItAEI+ST5wN/CyTHljFJvutJiDHYjV4HEeLtmhC2o="
-   },
-   "namecheap": {
-     "hash": "sha256-fHH9sHI1mqQ9q9nX9DHJ0qfEfmDB4/2uzyVvUuIAF18=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449144 -p limine -p nixosTests.limine.bios -p nixosTests.limine.checksum -p nixosTests.limine.secureBoot -p nixosTests.limine.specialisations -p nixosTests.limine.uefi`
+Commit: [`3fbc40c0ace5094b74d60cf267008fe35b5e0f0f`](https://github.com/NixOS/nixpkgs/commit/3fbc40c0ace5094b74d60cf267008fe35b5e0f0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fbc40c0ace5094b74d60cf267008fe35b5e0f0f..pull/449144/head))
+Merge: [`abd8b82a816190bbac7d297fbaa78f55af2765c5`](https://github.com/NixOS/nixpkgs/commit/abd8b82a816190bbac7d297fbaa78f55af2765c5)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/18283320329
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 tests built:
+
+- nixosTests.limine.bios
+- nixosTests.limine.checksum
+- nixosTests.limine.secureBoot
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- nixosTests.limine.checksum
+- nixosTests.limine.secureBoot
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
