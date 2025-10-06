@@ -1,12 +1,12 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] elftool: init at 0-unstable-2022-11-10
-Date: Mon, 06 Oct 2025 13:21:51 +0000
-Message-ID: <449137.patch.b2bb4607400e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] futility: init at 0-release-R144-16503.B
+Date: Mon, 06 Oct 2025 13:21:52 +0000
+Message-ID: <449137.patch.3fe7909d82a6@nixpkgs.nixlore.dev>
 In-Reply-To: <449137@nixpkgs.nixlore.dev>
 References: <449137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449137/commits/b2bb4607400e1b14ffcb586b0eddc33dda89c6a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449137/commits/3fe7909d82a66215b5899c4cea2f9614064e7b6d
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,68 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/el/elftool/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/el/elftool/package.nix
+ pkgs/by-name/fu/futility/package.nix | 55 ++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/fu/futility/package.nix
 
-diff --git a/pkgs/by-name/el/elftool/package.nix b/pkgs/by-name/el/elftool/package.nix
+diff --git a/pkgs/by-name/fu/futility/package.nix b/pkgs/by-name/fu/futility/package.nix
 new file mode 100644
-index 000000000000..50808853d60f
+index 000000000000..0736278838a2
 --- /dev/null
-+++ b/pkgs/by-name/el/elftool/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/fu/futility/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
++  fetchgit,
++  openssl,
++  pkg-config,
++  nss,
 +}:
++let
++  url = "https://chromium.googlesource.com/chromiumos/platform/vboot_reference";
++  branch = "release-R145-16552.B";
++in
 +stdenv.mkDerivation {
-+  pname = "elftool";
-+  version = "0-unstable-2022-11-10";
++  pname = "futility";
++  version = "0-${branch}";
 +
-+  src = fetchFromGitHub {
-+    owner = "osm0sis";
-+    repo = "elftool";
-+    rev = "363653ee89d7b4e1cd5e1f2c878d71acd75fc072";
-+    hash = "sha256-nMJhMzzvXtrezZbKdsBq24/El2n7ubiBd5XEYFg3C00=";
++  src = fetchgit {
++    inherit url;
++    rev = "refs/heads/${branch}";
++    hash = "sha256-LctTKkf8nTVcrErMiAkvSCYkZnBoTYjqxWj0xADi0Q4=";
 +  };
 +
-+  strictDeps = true;
++  nativeBuildInputs = [ pkg-config ];
 +
-+  # Needed to fix `collect2: error: ld returned 1 exit status`
-+  env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
++  buildInputs = [
++    openssl
++    nss
++  ];
 +
-+  makeFlags = [ "CC=c++" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 elftool -t $out/bin
-+    runHook postInstall
++  postPatch = ''
++    patchShebangs ./scripts
++    substituteInPlace ./scripts/getversion.sh \
++      --replace-fail "unknown" "${branch}"
 +  '';
 +
++  makeFlags = [
++    "UB_DIR=$(out)/bin"
++    "USE_FLASHROM=0"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "HAVE_MACOS=1" ];
++
++  buildFlags = "futil";
++
++  installTargets = "futil_install";
++
 +  meta = {
-+    homepage = "https://github.com/osm0sis/elftool";
-+    description = "Program for packing and unpacking boot images from Sony mobile devices";
-+    # No license specified in the repository
-+    license = lib.licenses.free;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    homepage = url;
++    description = "ChromeOS firmware utility";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +    teams = [ lib.teams.android ];
-+    mainProgram = "elftool";
++    mainProgram = "futility";
++    badPlatforms = lib.platforms.darwin;
 +  };
 +}
