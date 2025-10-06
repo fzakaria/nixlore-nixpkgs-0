@@ -1,27 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] homer: 25.08.1 -> 25.09.1 & simplify patching
-Date: Mon, 06 Oct 2025 20:05:09 +0000
-Message-ID: <448954.c3373802399@nixpkgs.nixlore.dev>
-In-Reply-To: <448954@nixpkgs.nixlore.dev>
-References: <448954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibcLocales: re-enable parallelism, refactor
+Date: Mon, 06 Oct 2025 20:13:02 +0000
+Message-ID: <448829.r3307065531@nixpkgs.nixlore.dev>
+In-Reply-To: <448829@nixpkgs.nixlore.dev>
+References: <448829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448954#issuecomment-3373802399
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448829#pullrequestreview-3307065531
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nice, and thanks for [bringing this upstream](https://sourceware.org/pipermail/libc-alpha/2025-October/170803.html).
 
-Command: `nixpkgs-review pr 448954`
-Commit: `caec41b921718041369350c7be0b5f95a68e6a3a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- homer
+Reviewed-by: raboof <raboof@users.noreply.github.com>
