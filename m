@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "I-like-stuff" <I-like-stuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mxnet: fix build with CMake 4.0
-Date: Mon, 06 Oct 2025 22:22:48 +0000
-Message-ID: <449273.patch.624360da9365@nixpkgs.nixlore.dev>
-In-Reply-To: <449273@nixpkgs.nixlore.dev>
-References: <449273@nixpkgs.nixlore.dev>
+Subject: Re: nixos/resolvconf: Start script empty
+Date: Mon, 06 Oct 2025 22:22:58 +0000
+Message-ID: <449232.c3374467953@nixpkgs.nixlore.dev>
+In-Reply-To: <449232@nixpkgs.nixlore.dev>
+References: <449232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449273/commits/624360da9365bb5170f601bf128f39c13cdbc666
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449232#issuecomment-3374467953
+X-GitHub-Login: I-like-stuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mx/mxnet/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+this issue's been fixed, for anyone wondering ``nix-store --verify --check-contents --repair`` did it for me
 
-diff --git a/pkgs/by-name/mx/mxnet/package.nix b/pkgs/by-name/mx/mxnet/package.nix
-index 47941595a72a..28635ac2745c 100644
---- a/pkgs/by-name/mx/mxnet/package.nix
-+++ b/pkgs/by-name/mx/mxnet/package.nix
-@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
-     "-DUSE_MKL_IF_AVAILABLE=OFF"
-     "-DUSE_CUDA=OFF"
-     "-DUSE_CUDNN=OFF"
+I will close this issue now.
