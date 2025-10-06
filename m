@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] discord-rpc: fix build with CMake 4
-Date: Mon, 06 Oct 2025 18:04:40 +0000
-Message-ID: <449212.patch.d64d73464321@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mudlet: disable discord-rpc
+Date: Mon, 06 Oct 2025 18:04:41 +0000
+Message-ID: <449212.patch.e904194d8c11@nixpkgs.nixlore.dev>
 In-Reply-To: <449212@nixpkgs.nixlore.dev>
 References: <449212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449212/commits/d64d734643218e879a07999c0cac5447874143a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449212/commits/e904194d8c115d6d1cdd6652c1f2bef58635d973
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/di/discord-rpc/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/games/mudlet/default.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/di/discord-rpc/package.nix b/pkgs/by-name/di/discord-rpc/package.nix
-index d17df5b33080..97fe94cb559e 100644
---- a/pkgs/by-name/di/discord-rpc/package.nix
-+++ b/pkgs/by-name/di/discord-rpc/package.nix
-@@ -41,6 +41,12 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
+index 673d41d92da3..70beede3d01f 100644
+--- a/pkgs/games/mudlet/default.nix
++++ b/pkgs/games/mudlet/default.nix
+@@ -22,6 +22,7 @@
+   qtmultimedia,
+   discord-rpc,
+   yajl,
++  withDiscordRpc ? false,
+ }:
  
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "cmake_minimum_required (VERSION 3.2.0)" \
-+      "cmake_minimum_required (VERSION 3.10.0)"
-+  '';
-+
-   meta = with lib; {
-     description = "Official library to interface with the Discord client";
-     homepage = "https://github.com/discordapp/discord-rpc";
+ let
+@@ -98,8 +99,8 @@ stdenv.mkDerivation rec {
+     qtbase
+     qtmultimedia
+     yajl
+-    discord-rpc
+-  ];
++  ]
++  ++ lib.optional withDiscordRpc discord-rpc;
+ 
+   cmakeFlags = [
+     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+@@ -131,10 +132,12 @@ stdenv.mkDerivation rec {
+       --set LUA_CPATH "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
+       --prefix LUA_PATH : "$NIX_LUA_PATH" \
+       --prefix DYLD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath [
+-          libsForQt5.qtkeychain
+-          discord-rpc
+-        ]
++        lib.makeLibraryPath (
++          [
++            libsForQt5.qtkeychain
++          ]
++          ++ lib.optional withDiscordRpc discord-rpc
++        )
+       }:$out/lib" \
+       --chdir "$out";
+ 
+@@ -146,10 +149,12 @@ stdenv.mkDerivation rec {
+       --set LUA_CPATH "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
+       --prefix LUA_PATH : "$NIX_LUA_PATH" \
+       --prefix LD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath [
+-          libsForQt5.qtkeychain
+-          discord-rpc
+-        ]
++        lib.makeLibraryPath (
++          [
++            libsForQt5.qtkeychain
++          ]
++          ++ lib.optional withDiscordRpc discord-rpc
++        )
+       }" \
+       --chdir "$out";
+ 
