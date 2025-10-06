@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
-Date: Mon, 06 Oct 2025 10:41:36 +0000
-Message-ID: <448189.c3370982196@nixpkgs.nixlore.dev>
-In-Reply-To: <448189@nixpkgs.nixlore.dev>
-References: <448189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linyaps-web-store-installer: init at 1.6.8
+Date: Mon, 06 Oct 2025 10:46:23 +0000
+Message-ID: <448147.r3303826216@nixpkgs.nixlore.dev>
+In-Reply-To: <448147@nixpkgs.nixlore.dev>
+References: <448147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3370982196
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448147#pullrequestreview-3303826216
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also don't like the number of packages that have to be rebuilt just to build `celery`. Maybe we shouldn't add the top-level attribute and let our users override click if they need the AMQP REPL?
+Approved.
 
-I went for that. We can always add back 44c514f2161a00d256c783beafa0c35f28d9515b if we need a top-level celery.
+Reviewed-by: wineee <wineee@users.noreply.github.com>
