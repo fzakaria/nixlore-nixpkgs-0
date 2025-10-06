@@ -1,24 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.eaf-*: fix dependencies issue
-Date: Mon, 06 Oct 2025 14:46:26 +0000
-Message-ID: <449026.rc2406765806@nixpkgs.nixlore.dev>
-In-Reply-To: <449026.patch.76c50f54769a@nixpkgs.nixlore.dev>
-References: <449026@nixpkgs.nixlore.dev> <449026.patch.76c50f54769a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic-greeter: add cosmic-randr to PATH; nixos/cosmic-greeter: install cosmic-comp by default
+Date: Mon, 06 Oct 2025 14:59:26 +0000
+Message-ID: <448844.r3305273422@nixpkgs.nixlore.dev>
+In-Reply-To: <448844@nixpkgs.nixlore.dev>
+References: <448844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449026#discussion_r2406765806
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448844#pullrequestreview-3305273422
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-git/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-git/default.nix
-> @@ -37,6 +37,16 @@ melpaBuild (finalAttrs: {
->      npmHooks.npmConfigHook
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace eaf-git.el \
-> +      --replace-fail "\"delta\"" \
+Approved.
 
-These strings seems too generic to me.  I would use more specific strings.
+I am seeing a screen now and not a blinking cursor. Can move the cursor around but still no login screen. 
+
+This change is itself valid, but I wonder what else is left to do. 
+
+
+https://github.com/user-attachments/assets/50bd6e3f-9a85-4882-ba6a-7e74ac4bf5da
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
