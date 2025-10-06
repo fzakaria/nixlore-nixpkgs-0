@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theLoungePlugins: drop
-Date: Mon, 06 Oct 2025 08:33:13 +0000
-Message-ID: <446123.c3370490157@nixpkgs.nixlore.dev>
-In-Reply-To: <446123@nixpkgs.nixlore.dev>
-References: <446123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.46.96 -> 4.46.99
+Date: Mon, 06 Oct 2025 08:55:20 +0000
+Message-ID: <446501.c3370569675@nixpkgs.nixlore.dev>
+In-Reply-To: <446501@nixpkgs.nixlore.dev>
+References: <446501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446123#issuecomment-3370490157
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446501#issuecomment-3370569675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:heart:
+Successfully created backport PR for `release-25.05`:
+- #449056
