@@ -1,17 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_graphql: init at 1.5.12-unstable-2025-09-01
-Date: Mon, 06 Oct 2025 13:43:15 +0000
-Message-ID: <449134.r3304752846@nixpkgs.nixlore.dev>
-In-Reply-To: <449134@nixpkgs.nixlore.dev>
-References: <449134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyorc: relax pybind11 to fix build
+Date: Mon, 06 Oct 2025 13:43:53 +0000
+Message-ID: <449121.r3304756785@nixpkgs.nixlore.dev>
+In-Reply-To: <449121@nixpkgs.nixlore.dev>
+References: <449121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449134#pullrequestreview-3304752846
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449121#pullrequestreview-3304756785
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-the title prefix (in both commit and PR) must be the entire attrpath to the package, in this case: `postgresqlPackages.NAME` (probably, can't check without a repl). this way, reviewers and CI will know exactly what to review and build respectively
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
