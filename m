@@ -1,16 +1,30 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
-Date: Mon, 06 Oct 2025 19:08:24 +0000
-Message-ID: <448901.c3373456702@nixpkgs.nixlore.dev>
-In-Reply-To: <448901@nixpkgs.nixlore.dev>
-References: <448901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librespeed: init
+Date: Mon, 06 Oct 2025 19:14:31 +0000
+Message-ID: <448889.rc2408069751@nixpkgs.nixlore.dev>
+In-Reply-To: <448889.patch.75895d79b2b1@nixpkgs.nixlore.dev>
+References: <448889@nixpkgs.nixlore.dev> <448889.patch.75895d79b2b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3373456702
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2408069751
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Adda0  I was able to login to Atuin Hub on NixOS, but only through the auth token method. When I click on login to Atuin Hub
- and I am brought to the webpage, clicking the "Open Atuin Desktop" button on the webpage does not login to Atuin Hub on the app itself.
+> diff --git a/pkgs/by-name/li/librespeed-rust/package.nix b/pkgs/by-name/li/librespeed-rust/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    # error: linker `aarch64-linux-gnu-gcc` not found
+> +    # rm .cargo/config.toml
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
+
+```suggestion
+  # Remove vendored lockfile once <https://github.com/librespeed/speedtest-rust/pull/29> lands.
+  cargoLock.lockFile = ./Cargo.lock;
+```
