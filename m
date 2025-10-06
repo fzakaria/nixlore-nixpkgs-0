@@ -1,27 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] aspell: Move to by-name, refactor, add withDicts helper
-Date: Mon, 06 Oct 2025 16:58:53 +0000
-Message-ID: <444755.rc2407464115@nixpkgs.nixlore.dev>
-In-Reply-To: <444755.rc2407402613@nixpkgs.nixlore.dev>
-References: <444755@nixpkgs.nixlore.dev> <444755.rc2407402613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] rocmPackages: clean up, reduce closure sizes
+Date: Mon, 06 Oct 2025 18:32:43 +0000
+Message-ID: <444860.r3306523045@nixpkgs.nixlore.dev>
+In-Reply-To: <444860@nixpkgs.nixlore.dev>
+References: <444860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755#discussion_r2407464115
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860#pullrequestreview-3306523045
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/aspell/package.nix b/pkgs/by-name/as/aspell/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +  ncurses,
-> +  bash,
-> +
-> +  # for tests
-> +  glibc,
-> +  testers,
-> +
-> +  searchNixProfiles ? true,
+Approved.
 
-I'm not sure, it's mainly here for compatibility
+Still looking good to me
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
