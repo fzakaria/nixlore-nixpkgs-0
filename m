@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zf: 0.10.2 -> 0.10.3
-Date: Mon, 06 Oct 2025 19:57:50 +0000
-Message-ID: <448859.merged.1759780670@nixpkgs.nixlore.dev>
-In-Reply-To: <448859@nixpkgs.nixlore.dev>
-References: <448859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
+Date: Mon, 06 Oct 2025 20:01:21 +0000
+Message-ID: <448901.c3373781317@nixpkgs.nixlore.dev>
+In-Reply-To: <448901@nixpkgs.nixlore.dev>
+References: <448901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448859
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3373781317
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11a41137cc02ef9fb6bff3534ecf7f70fb65e6b1.
+Hey. Wonderful. Thank you for trying it out. Are there any error logs for Atuin Desktop?
