@@ -1,27 +1,27 @@
 From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dumpyara: init at 1.1.0
-Date: Mon, 06 Oct 2025 18:05:26 +0000
-Message-ID: <443108.rc2407758591@nixpkgs.nixlore.dev>
-In-Reply-To: <443108.rc2386799870@nixpkgs.nixlore.dev>
-References: <443108@nixpkgs.nixlore.dev> <443108.rc2386799870@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 18:06:07 +0000
+Message-ID: <443108.rc2407761648@nixpkgs.nixlore.dev>
+In-Reply-To: <443108.rc2386804393@nixpkgs.nixlore.dev>
+References: <443108@nixpkgs.nixlore.dev> <443108.rc2386804393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108#discussion_r2407758591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108#discussion_r2407761648
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/dumpyara/package.nix b/pkgs/by-name/du/dumpyara/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/sebaubuntu-libs/default.nix b/pkgs/development/python-modules/sebaubuntu-libs/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +  buildFHSEnv,
-> +  dumpyara-unwrapped,
-> +  runCommand,
-> +  dumpyara,
-> +  squashfsTools,
-> +  zip,
-> +}:
-> +buildFHSEnv {
+> +
+> +  pythonImportsCheck = [ "sebaubuntu_libs" ];
+> +
+> +  meta = {
+> +    description = "SebaUbuntu's shared libs";
+> +    homepage = "https://github.com/sebaubuntu-python/sebaubuntu_libs";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.linux;
 
-Wrapped package no longer needed.
+I don't have any darwin systems to test dumpyara on, in case something breaks.
