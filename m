@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nixos/,}.tt-rss: drop
-Date: Mon, 06 Oct 2025 14:22:02 +0000
-Message-ID: <448401.c3371942896@nixpkgs.nixlore.dev>
-In-Reply-To: <448401@nixpkgs.nixlore.dev>
-References: <448401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
+Date: Mon, 06 Oct 2025 14:29:52 +0000
+Message-ID: <448244.c3371989247@nixpkgs.nixlore.dev>
+In-Reply-To: <448244@nixpkgs.nixlore.dev>
+References: <448244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448401#issuecomment-3371942896
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#issuecomment-3371989247
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/102
+I also got it working on darwin but I guess it may be better to wait for this to be merged then start a new PR for darwin support.
