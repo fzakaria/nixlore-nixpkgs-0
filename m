@@ -1,62 +1,41 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages: more pkgsCross.ucrt64 fixes
-Date: Mon, 06 Oct 2025 02:24:52 +0000
-Message-ID: <449004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages: fix executable builds on pkgsCross.ucrt64
+Date: Mon, 06 Oct 2025 02:24:53 +0000
+Message-ID: <449004.patch.b4de5e37147e@nixpkgs.nixlore.dev>
+In-Reply-To: <449004@nixpkgs.nixlore.dev>
+References: <449004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004/commits/b4de5e37147ec43e5e6e8cceaf9e08e56b100044
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Long delayed follow-up to #357744
-```
-$ uname -mo
-x86_64 GNU/Linux
-
-$(nix-build -A wine64)/bin/wine64 $(nix-build -A pkgsCross.ucrt64.haskell.packages.ghc912.hello)/bin/hello.exe
-0024:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
-Hello, World!
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/ghc/common-hadrian.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449004
-base-commit: be6d38e0740004012d82791b907112f2564bd926
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 6538bbfe3608..5412b8fb1325 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -55,7 +55,8 @@
+   gmp,
+ 
+   # If enabled, use -fPIC when compiling static libs.
+-  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform,
++  enableRelocatedStaticLibs ?
++    stdenv.targetPlatform != stdenv.hostPlatform && !stdenv.targetPlatform.isWindows,
+ 
+   # Exceeds Hydra output limit (at the time of writing ~3GB) when cross compiled to riscv64.
+   # A riscv64 cross-compiler fits into the limit comfortably.
+@@ -332,6 +333,8 @@ let
+     # documentation) makes the GHC RTS able to load static libraries, which may
+     # be needed for TemplateHaskell. This solution was described in
+     # https://www.tweag.io/blog/2020-09-30-bazel-static-haskell
++    #
++    # Note `-fexternal-dynamic-refs` causes `undefined reference` errors when building GHC cross compiler for windows
+     lib.optionals enableRelocatedStaticLibs [
+       "*.*.ghc.*.opts += -fPIC -fexternal-dynamic-refs"
+     ]
