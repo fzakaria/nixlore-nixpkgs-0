@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-06-11 -> 0-unstable-2025-10-04
-Date: Mon, 06 Oct 2025 07:21:34 +0000
-Message-ID: <448727.c3370254760@nixpkgs.nixlore.dev>
-In-Reply-To: <448727@nixpkgs.nixlore.dev>
-References: <448727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
+Date: Mon, 06 Oct 2025 07:22:36 +0000
+Message-ID: <448901.rc2405163063@nixpkgs.nixlore.dev>
+In-Reply-To: <448901.rc2405147207@nixpkgs.nixlore.dev>
+References: <448901@nixpkgs.nixlore.dev> <448901.rc2405147207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448727#issuecomment-3370254760
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#discussion_r2405163063
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+> diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  env = {
+> +    # Used upstream: https://github.com/atuinsh/desktop/blob/2f9a90963c4a6299bf35d8a49b0a2ffb8a28ee32/.envrc.
+> +    NODE_OPTIONS = "--max-old-space-size=5120";
+> +  };
+> +
+> +  preBuild = ''
+> +    npm rebuild ts-tiny-activerecord
+> +  '';
+
+If it actually works, sounds good.
