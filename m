@@ -1,27 +1,63 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/uptimed: add `settings`, systemd-notify, `DynamicUser`, add nixos test
-Date: Fri, 03 Oct 2025 23:09:07 +0000
-Message-ID: <440650.rc2403542351@nixpkgs.nixlore.dev>
-In-Reply-To: <440650.rc2402621104@nixpkgs.nixlore.dev>
-References: <440650@nixpkgs.nixlore.dev> <440650.rc2402621104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-powershell: init at 0.5.0
+Date: Mon, 06 Oct 2025 00:18:16 +0000
+Message-ID: <440603.c3369550144@nixpkgs.nixlore.dev>
+In-Reply-To: <440603@nixpkgs.nixlore.dev>
+References: <440603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440650#discussion_r2403542351
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440603#issuecomment-3369550144
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/uptimed.nix b/nixos/modules/services/system/uptimed.nix
-> @@ -19,37 +20,101 @@ in
-> [...]
->        description = "uptimed service";
->        wantedBy = [ "multi-user.target" ];
-> 
->        serviceConfig = {
-> +        Type = "notify";
->          Restart = "on-failure";
->          User = "uptimed";
-> +        DynamicUser = true;
+## `nixpkgs-review` result
 
-That's interesting, it doesn't make inherently sense to me why this would be the case. I imagined the setuid sendmail binary just switch user to the system user that owns the MTA, and not care too much about the calling user? Do you have any more details or links I could follow? Else, I could try to test it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440603`
+Commit: [`e7bf635daf0868660fd8a4ffa2ceaee79ab23a36`](https://github.com/NixOS/nixpkgs/commit/e7bf635daf0868660fd8a4ffa2ceaee79ab23a36) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7bf635daf0868660fd8a4ffa2ceaee79ab23a36..pull/440603/head))
+Merge: [`0d5a4bf2debcada4c64648be8b3351542b9b0178`](https://github.com/NixOS/nixpkgs/commit/0d5a4bf2debcada4c64648be8b3351542b9b0178)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264101697
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon-powershell
+- python312Packages.colcon-powershell.dist
+- python313Packages.colcon-powershell
+- python313Packages.colcon-powershell.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon-powershell
+- python312Packages.colcon-powershell.dist
+- python313Packages.colcon-powershell
+- python313Packages.colcon-powershell.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon-powershell
+- python312Packages.colcon-powershell.dist
+- python313Packages.colcon-powershell
+- python313Packages.colcon-powershell.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon-powershell
+- python312Packages.colcon-powershell.dist
+- python313Packages.colcon-powershell
+- python313Packages.colcon-powershell.dist
