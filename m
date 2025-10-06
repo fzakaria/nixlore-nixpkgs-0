@@ -1,55 +1,31 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop.libsignal-node: fix cross compilation
-Date: Mon, 06 Oct 2025 05:02:58 +0000
-Message-ID: <449022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop.libsignal-node: fix cross compilation
+Date: Mon, 06 Oct 2025 05:02:59 +0000
+Message-ID: <449022.patch.25c69d58b44e@nixpkgs.nixlore.dev>
+In-Reply-To: <449022@nixpkgs.nixlore.dev>
+References: <449022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449022/commits/25c69d58b44ebfaa96d620238cc65700c799671f
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fixes `nix-build -A pkgsCross.aarch64-multiplatform.signal-desktop.libsignal-node`. with this, its dependent `signal-desktop` is also able to cross compile.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/signal-desktop/libsignal-node.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449022
-base-commit: 3e2d4ace2c201d85c20ae4adeab04de663bea33e
+diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+index cb5190abb930..4a4592b5757e 100644
+--- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
++++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     runHook preBuild
+ 
+     pushd node
+-    npm run build -- --copy-to-prebuilds
++    npm run build -- --copy-to-prebuilds --node-arch ${stdenv.hostPlatform.node.arch}
+     popd
+ 
+     runHook postBuild
