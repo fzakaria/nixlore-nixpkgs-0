@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Encourage use of python3Packages rather than python3.pkgs
-Date: Mon, 06 Oct 2025 16:43:04 +0000
-Message-ID: <439689.c3372765077@nixpkgs.nixlore.dev>
-In-Reply-To: <439689@nixpkgs.nixlore.dev>
-References: <439689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcb-cursor: 0.1.5 -> 0.1.6
+Date: Mon, 06 Oct 2025 20:33:52 +0000
+Message-ID: <439703.c3373969875@nixpkgs.nixlore.dev>
+In-Reply-To: <439703@nixpkgs.nixlore.dev>
+References: <439703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439689#issuecomment-3372765077
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439703#issuecomment-3373969875
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt can you plz take a look?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5922
