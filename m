@@ -1,12 +1,12 @@
 From: "Slendi" <slendi@socopon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pyside2: Fix CMake build
-Date: Mon, 06 Oct 2025 14:52:33 +0000
-Message-ID: <449160.patch.44b702e8b44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] shiboken2: Fix CMake build
+Date: Mon, 06 Oct 2025 14:52:34 +0000
+Message-ID: <449160.patch.21120692bf19@nixpkgs.nixlore.dev>
 In-Reply-To: <449160@nixpkgs.nixlore.dev>
 References: <449160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449160/commits/44b702e8b44dbcef0f4df4c8a40e60b35007b11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449160/commits/21120692bf1992569fcf4b9d4fc5b6ecc174199e
 X-GitHub-Login: slendidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Slendi <slendi@socopon.com>
 ---
- pkgs/development/python-modules/pyside2-tools/default.nix | 3 +++
- pkgs/development/python-modules/pyside2/default.nix       | 8 ++++++++
- 2 files changed, 11 insertions(+)
+ .../development/python-modules/shiboken2/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyside2-tools/default.nix b/pkgs/development/python-modules/pyside2-tools/default.nix
-index 367b44f48208..568877012ac2 100644
---- a/pkgs/development/python-modules/pyside2-tools/default.nix
-+++ b/pkgs/development/python-modules/pyside2-tools/default.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
+index f8d1eb12fb21..2721ecb36329 100644
+--- a/pkgs/development/python-modules/shiboken2/default.nix
++++ b/pkgs/development/python-modules/shiboken2/default.nix
+@@ -16,6 +16,18 @@ stdenv.mkDerivation {
  
    postPatch = ''
-     cd sources/pyside2-tools
-+    substituteInPlace CMakeLists.txt --replace-fail \
+     cd sources/shiboken2
++    substituteInPlace doc/CMakeLists.txt --replace-fail \
 +      "cmake_minimum_required(VERSION 3.1)" \
 +      "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-index ae6d1b373c52..bd3182d1202d 100644
---- a/pkgs/development/python-modules/pyside2/default.nix
-+++ b/pkgs/development/python-modules/pyside2/default.nix
-@@ -37,6 +37,14 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     cd sources/pyside2
-+    for i in {.,doc}/CMakeLists.txt; do
++    for i in {.,ApiExtractor}/CMakeLists.txt; do
 +      substituteInPlace $i --replace-fail \
 +        "cmake_minimum_required(VERSION 3.1)" \
 +        "cmake_minimum_required(VERSION 3.10)"
@@ -48,6 +36,7 @@ index ae6d1b373c52..bd3182d1202d 100644
 +        "cmake_policy(VERSION 3.1)" \
 +        "cmake_policy(VERSION 3.10)"
 +    done
++    head CMakeLists.txt
    '';
  
-   cmakeFlags = [
+   CLANG_INSTALL_DIR = llvmPackages.libclang.out;
