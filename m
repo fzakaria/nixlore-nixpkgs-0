@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.enaml: 0.18.0 -> 0.19.0
-Date: Mon, 06 Oct 2025 20:24:25 +0000
-Message-ID: <449243.patch.22857a9b216f@nixpkgs.nixlore.dev>
-In-Reply-To: <449243@nixpkgs.nixlore.dev>
-References: <449243@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `llama-swap` on `x86_64-darwin` (failing test)
+Date: Mon, 06 Oct 2025 20:24:39 +0000
+Message-ID: <449171.c3373916908@nixpkgs.nixlore.dev>
+In-Reply-To: <449171@nixpkgs.nixlore.dev>
+References: <449171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449243/commits/22857a9b216fb171ce15856ae7dbc040622e6bd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449171#issuecomment-3373916908
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/enaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(from <https://github.com/mostlygeek/llama-swap/issues/320#issuecomment-3371631980>)
+> I'll adjust our build to skip that test but it'll be worth conforming that it works properly on x86_64-darwin when ran "for real".
 
-diff --git a/pkgs/development/python-modules/enaml/default.nix b/pkgs/development/python-modules/enaml/default.nix
-index 29514f25f826..1c18e464787c 100644
---- a/pkgs/development/python-modules/enaml/default.nix
-+++ b/pkgs/development/python-modules/enaml/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "enaml";
--  version = "0.18.0";
-+  version = "0.19.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "nucleic";
-     repo = "enaml";
-     tag = version;
--    hash = "sha256-XwBvPABg4DomI5JNuqaRTINsPgjn8h67rO/ZkSRQ39o=";
-+    hash = "sha256-gsNJSK9QcavsiRx2n/S2bbf9ZVsqJXxBiUyBWVIZzj8=";
-   };
- 
-   nativeBuildInputs = [
+For what it's worth, I've been building it with:
+```nix
+llama-swap.overrideAttrs {
+    doCheck = false;
+}
+```
+and the resulting binary has been working okay for me so far.
+
+(I also tried building v163 with the tests enabled:
+```nix
+llama-swap.overrideAttrs (old: {
+    version = "163";
+    src = old.src.override {
+        hash = "sha256-PHWfnAMnxB5vBzvkNxWgCNUWd174K44GT0PLU/I8EJ0=";
+    };
+    passthru = (old.passthru or {}) // {
+        npmDepsHash = "sha256-F6izMZY4554M6PqPYjKcjNol3A6BZHHYA0CIcNrU5JA=";
+    };
+})
+```
+but it still encounters the same error.)
