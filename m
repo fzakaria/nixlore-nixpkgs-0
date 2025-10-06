@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.3.203 -> 8.3.205
-Date: Mon, 06 Oct 2025 16:02:43 +0000
-Message-ID: <449154.merged.1759766563@nixpkgs.nixlore.dev>
-In-Reply-To: <449154@nixpkgs.nixlore.dev>
-References: <449154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vintagestory_1.21.1_=E2=86=92_1.21.4?=
+Date: Mon, 06 Oct 2025 16:03:04 +0000
+Message-ID: <449182.c3372490739@nixpkgs.nixlore.dev>
+In-Reply-To: <449182@nixpkgs.nixlore.dev>
+References: <449182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449154
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449182#issuecomment-3372490739
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f7648f3d6ebb8c0ef51c1ddace19718a4c1a635.
+Beat you to it 😅 https://github.com/NixOS/nixpkgs/pull/449177
