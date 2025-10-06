@@ -1,19 +1,22 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel xe video card driver: probe with driver xe failed with error -105
-Date: Mon, 06 Oct 2025 03:12:10 +0000
-Message-ID: <448998.c3369776363@nixpkgs.nixlore.dev>
-In-Reply-To: <448998@nixpkgs.nixlore.dev>
-References: <448998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruffle: drop openh264 override; add x11 argument; fix version
+Date: Mon, 06 Oct 2025 03:12:29 +0000
+Message-ID: <448931.rc2404849637@nixpkgs.nixlore.dev>
+In-Reply-To: <448931.rc2404775404@nixpkgs.nixlore.dev>
+References: <448931@nixpkgs.nixlore.dev> <448931.rc2404775404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448998#issuecomment-3369776363
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448931#discussion_r2404849637
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Share your kernel and graphics config
+> diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
+> @@ -18,25 +21,41 @@
+>    curl,
+>    jq,
+>    nix-update,
+> +  withX11 ? true,
 
-https://github.com/oluceps/nixos-config/blob/c7200e41a3d5aecaab84e4bf11057fd024ec7c84/hosts/hastur/hardware.nix#L48
-
-https://github.com/oluceps/nixos-config/blob/c7200e41a3d5aecaab84e4bf11057fd024ec7c84/hosts/hastur/hardware.nix#L188-L194
+Okay I've made it a little more clear that `runtimeDependencies` is an optional attribute for Linux by adding parens around the list concatenation.
