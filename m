@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ete: init at 0-unstable-2025-08-17
-Date: Mon, 06 Oct 2025 09:08:44 +0000
-Message-ID: <448949.rc2405429104@nixpkgs.nixlore.dev>
-In-Reply-To: <448949.rc2405425132@nixpkgs.nixlore.dev>
-References: <448949@nixpkgs.nixlore.dev> <448949.rc2405425132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hygg: init at 0.1.19
+Date: Mon, 06 Oct 2025 09:11:50 +0000
+Message-ID: <448907.merged.1759741910@nixpkgs.nixlore.dev>
+In-Reply-To: <448907@nixpkgs.nixlore.dev>
+References: <448907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448949#discussion_r2405429104
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448907
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/etevolved-assets/package.nix b/pkgs/by-name/et/etevolved-assets/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "etevolved-assets";
-> +  version = "0-unstable-2025-08-17";
-> +
-> +  srcs = fetchzip {
-> +    url = "https://github.com/etfdevs/ETe/releases/download/latest/ete-etmain-mod-replacement-allplatform.zip";
-
-Good catch, I forgot that, thanks !
+Merged into master as 23ccd8912cc7de7df9025cd847d4ce4a98312c98.
