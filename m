@@ -1,26 +1,63 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] OWNERS: add `rocm` team to rocm-modules
-Date: Mon, 06 Oct 2025 01:03:52 +0000
-Message-ID: <444734.rc2404764571@nixpkgs.nixlore.dev>
-In-Reply-To: <444734.rc2404634722@nixpkgs.nixlore.dev>
-References: <444734@nixpkgs.nixlore.dev> <444734.rc2404634722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tt-burnin: init at 0.2.4
+Date: Mon, 06 Oct 2025 01:04:01 +0000
+Message-ID: <444750.c3369605407@nixpkgs.nixlore.dev>
+In-Reply-To: <444750@nixpkgs.nixlore.dev>
+References: <444750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444734#discussion_r2404764571
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444750#issuecomment-3369605407
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/OWNERS b/ci/OWNERS
-> @@ -190,6 +190,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
->  /pkgs/top-level/release-cuda.nix              @NixOS/cuda-maintainers
->  /pkgs/development/cuda-modules                @NixOS/cuda-maintainers
->  
-> +# ROCm
-> +/pkgs/development/rocm-modules                @NixOS/rocm-maintainers
+## `nixpkgs-review` result
 
-Happy to make the change. Looks like I am able to do it. The UI warns me that this will break mentions with the old team name on GitHub.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-@wolfgangwalther @LunNova is that really what we want? The team has existed since 2022, it's now new:
-https://github.com/NixOS/nixpkgs/commit/5cb74a90292cc3c4c5e764f498791dd61253312c
+Command: `nixpkgs-review pr 444750`
+Commit: [`9a1d35228908a6875b8ce155a81f981695b9e0cc`](https://github.com/NixOS/nixpkgs/commit/9a1d35228908a6875b8ce155a81f981695b9e0cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a1d35228908a6875b8ce155a81f981695b9e0cc..pull/444750/head))
+Merge: [`16d5ac8ac59c44c685c7fda59d044e242c9a12eb`](https://github.com/NixOS/nixpkgs/commit/16d5ac8ac59c44c685c7fda59d044e242c9a12eb)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264107321
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tt-burnin
+- python312Packages.tt-burnin.dist
+- python313Packages.tt-burnin
+- python313Packages.tt-burnin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tt-burnin
+- python312Packages.tt-burnin.dist
+- python313Packages.tt-burnin
+- python313Packages.tt-burnin.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tt-burnin
+- python312Packages.tt-burnin.dist
+- python313Packages.tt-burnin
+- python313Packages.tt-burnin.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tt-burnin
+- python312Packages.tt-burnin.dist
+- python313Packages.tt-burnin
+- python313Packages.tt-burnin.dist
