@@ -1,70 +1,34 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oggvideotools: fix build against CMake >= 4.0
-Date: Mon, 06 Oct 2025 12:32:11 +0000
-Message-ID: <449118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oggvideotools: fix build against CMake >= 4.0
+Date: Mon, 06 Oct 2025 12:32:12 +0000
+Message-ID: <449118.patch.469520e23d98@nixpkgs.nixlore.dev>
+In-Reply-To: <449118@nixpkgs.nixlore.dev>
+References: <449118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449118/commits/469520e23d9875c4b41e15635a78bc7a554b4305
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `ef4c045c0353cd25487e95525547816bb30374e1`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/og/oggvideotools/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-  :white_check_mark: 4 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- oggvideotools
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449118
-base-commit: a5bd48696a06e5ddbd9277f8dbd437b6a727cb07
+diff --git a/pkgs/by-name/og/oggvideotools/package.nix b/pkgs/by-name/og/oggvideotools/package.nix
+index 11916fc4a790..7b8c476294a9 100644
+--- a/pkgs/by-name/og/oggvideotools/package.nix
++++ b/pkgs/by-name/og/oggvideotools/package.nix
+@@ -59,6 +59,11 @@ stdenv.mkDerivation rec {
+     libvorbis
+   ];
+ 
++  cmakeFlags = [
++    # fix compatibility with CMake (https://cmake.org/cmake/help/v4.0/command/cmake_minimum_required.html)
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "4.0")
++  ];
++
+   meta = with lib; {
+     description = "Toolbox for manipulating and creating Ogg video files";
+     homepage = "http://www.streamnik.de/oggvideotools.html";
