@@ -1,79 +1,55 @@
-From: "Morgan Jones" <me@numin.it>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gradle: check GRADLE_OPTS in tests
-Date: Mon, 06 Oct 2025 06:30:23 +0000
-Message-ID: <449037.patch.dd421437cea9@nixpkgs.nixlore.dev>
-In-Reply-To: <449037@nixpkgs.nixlore.dev>
-References: <449037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lagrange: 1.19.2 -> 1.19.3
+Date: Mon, 06 Oct 2025 06:30:55 +0000
+Message-ID: <448976.c3370094269@nixpkgs.nixlore.dev>
+In-Reply-To: <448976@nixpkgs.nixlore.dev>
+References: <448976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449037/commits/dd421437cea9b2e5b83e87d73618a3a43d36b407
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448976#issuecomment-3370094269
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can replace the org.gradle.native.dir environment variable with
-GRADLE_OPTS and -D which seems like the "nice" way to do the same thing
-now.
----
- .../tools/build-managers/gradle/default.nix          | 12 ++++++++----
- .../gradle/tests/java-application/build.gradle       | 10 +++++++++-
- 2 files changed, 17 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index d673c0b9f533..efb0253e4c65 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -68,8 +68,8 @@ let
-               ''
-                 cp -a $src/* .
-                 substituteInPlace ./build.gradle --replace-fail '@JAVA_VERSION@' '${javaMajorVersion}'
--                env GRADLE_USER_HOME=$TMPDIR/gradle org.gradle.native.dir=$TMPDIR/native \
--                gradle run --no-daemon --quiet --console plain > $out
-+                env GRADLE_USER_HOME=$TMPDIR/gradle GRADLE_OPTS=-Dorg.gradle.native.dir=$TMPDIR/native \
-+                  gradle run --no-daemon --quiet --console plain > $out
-                 actual="$(<$out)"
-                 if [[ "${javaVersion}" != "$actual"* ]]; then
-                   echo "Error: Expected '${javaVersion}', to start with '$actual'" >&2
-@@ -275,7 +275,7 @@ let
-         version = testers.testVersion {
-           package = finalAttrs.finalPackage;
-           command = ''
--            env GRADLE_USER_HOME=$TMPDIR/gradle org.gradle.native.dir=$TMPDIR/native \
-+            env GRADLE_USER_HOME=$TMPDIR/gradle GRADLE_OPTS=-Dorg.gradle.native.dir=$TMPDIR/native \
-               gradle --version
-           '';
-         };
-@@ -291,7 +291,11 @@ let
-               }
-               ''
-                 cp -a $src/* .
--                env GRADLE_USER_HOME=$TMPDIR/gradle org.gradle.native.dir=$TMPDIR/native \
-+
-+                # Make sure GRADLE_OPTS works.
-+                env \
-+                  GRADLE_USER_HOME=$TMPDIR/gradle \
-+                  GRADLE_OPTS="-Dorg.gradle.native.dir=$TMPDIR/native -Dnix.test.mainClass=Main" \
-                   gradle run --no-daemon --quiet --console plain > $out
-               '';
-         };
-diff --git a/pkgs/development/tools/build-managers/gradle/tests/java-application/build.gradle b/pkgs/development/tools/build-managers/gradle/tests/java-application/build.gradle
-index adfea7d6a2d2..555f587596ad 100644
---- a/pkgs/development/tools/build-managers/gradle/tests/java-application/build.gradle
-+++ b/pkgs/development/tools/build-managers/gradle/tests/java-application/build.gradle
-@@ -2,6 +2,14 @@ plugins {
-     id('application')
- }
- 
-+String getPropOrDie(String prop, String message) {
-+    def ret = System.getProperty(prop)
-+    if (!ret) {
-+        throw new RuntimeException(message)
-+    }
-+    return ret
-+}
-+
- application {
--    mainClass = 'Main'
-+    mainClass = getPropOrDie('nix.test.mainClass', 'No main class defined, perhaps GRADLE_OPTS broke?')
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 448976`
+Commit: [`1f92dec494e51a72c7b3eaae44e289645da68e50`](https://github.com/NixOS/nixpkgs/commit/1f92dec494e51a72c7b3eaae44e289645da68e50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f92dec494e51a72c7b3eaae44e289645da68e50..pull/448976/head))
+Merge: [`669559b7c959307109ca39b25736e88b9d149963`](https://github.com/NixOS/nixpkgs/commit/669559b7c959307109ca39b25736e88b9d149963)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18271944261
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lagrange
+- lagrange-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lagrange
+- lagrange-tui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- lagrange
+- lagrange-tui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- lagrange
+- lagrange-tui
