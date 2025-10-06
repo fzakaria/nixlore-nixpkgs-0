@@ -1,10 +1,12 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mitmproxy: fix build error by relaxing pyperclip
-Date: Mon, 06 Oct 2025 10:03:49 +0000
-Message-ID: <449079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mitmproxy: fix build error by relaxing pyperclip
+Date: Mon, 06 Oct 2025 10:03:50 +0000
+Message-ID: <449079.patch.3505c41ba5ba@nixpkgs.nixlore.dev>
+In-Reply-To: <449079@nixpkgs.nixlore.dev>
+References: <449079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449079/commits/3505c41ba5baed4c99295dcf893485430ca02957
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 fix https://github.com/NixOS/nixpkgs/issues/449067
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/development/python-modules/mitmproxy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449079
-base-commit: 02707622ec009c83ea5d7c4a456b71766a6181ee
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 79ebd184290e..b3cf3b85849b 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -55,6 +55,7 @@ buildPythonPackage rec {
+     "kaitaistruct"
+     "passlib"
+     "pyopenssl"
++    "pyperclip"
+     "tornado"
+     "typing-extensions"
+     "urwid"
