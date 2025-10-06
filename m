@@ -1,58 +1,54 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: forceMbr -> force
-Date: Mon, 06 Oct 2025 16:18:41 +0000
-Message-ID: <449144.c3372596038@nixpkgs.nixlore.dev>
-In-Reply-To: <449144@nixpkgs.nixlore.dev>
-References: <449144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tootik:_0.18.0_=E2=86=92_0.19.6?=
+Date: Mon, 06 Oct 2025 16:18:49 +0000
+Message-ID: <449190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449144#issuecomment-3372596038
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449190
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/dimkr/tootik/compare/0.18.0...v0.19.6
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 449144 -p limine -p nixosTests.limine.bios -p nixosTests.limine.checksum -p nixosTests.limine.secureBoot -p nixosTests.limine.specialisations -p nixosTests.limine.uefi`
-Commit: [`3fbc40c0ace5094b74d60cf267008fe35b5e0f0f`](https://github.com/NixOS/nixpkgs/commit/3fbc40c0ace5094b74d60cf267008fe35b5e0f0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fbc40c0ace5094b74d60cf267008fe35b5e0f0f..pull/449144/head))
-Merge: [`abd8b82a816190bbac7d297fbaa78f55af2765c5`](https://github.com/NixOS/nixpkgs/commit/abd8b82a816190bbac7d297fbaa78f55af2765c5)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/18283320329
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 tests built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixosTests.limine.bios
-- nixosTests.limine.checksum
-- nixosTests.limine.secureBoot
-- nixosTests.limine.specialisations
-- nixosTests.limine.uefi
-
-  :white_check_mark: 4 packages built:
-
-- limine
-- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
-- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
-- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- nixosTests.limine.checksum
-- nixosTests.limine.secureBoot
-- nixosTests.limine.specialisations
-- nixosTests.limine.uefi
-
-  :white_check_mark: 4 packages built:
-
-- limine
-- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
-- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
-- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+GitHub: https://github.com/NixOS/nixpkgs/pull/449190
+base-commit: 8628263274917dfb985a2dbe460b0c1028930a52
