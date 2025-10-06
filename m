@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.binsync: 5.5.1 -> 5.7.10
-Date: Mon, 06 Oct 2025 18:32:43 +0000
-Message-ID: <449223.patch.6efc7c29a932@nixpkgs.nixlore.dev>
-In-Reply-To: <449223@nixpkgs.nixlore.dev>
-References: <449223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tootik:_0.18.0_=E2=86=92_0.19.6?=
+Date: Mon, 06 Oct 2025 18:33:43 +0000
+Message-ID: <449190.c3373292736@nixpkgs.nixlore.dev>
+In-Reply-To: <449190@nixpkgs.nixlore.dev>
+References: <449190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449223/commits/6efc7c29a932ad679f560ad49292fd5ee1374288
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449190#issuecomment-3373292736
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/binsync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/binsync/default.nix b/pkgs/development/python-modules/binsync/default.nix
-index 3f6c999a6668..d52a0eac53e5 100644
---- a/pkgs/development/python-modules/binsync/default.nix
-+++ b/pkgs/development/python-modules/binsync/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "binsync";
--  version = "5.5.1";
-+  version = "5.7.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "binsync";
-     repo = "binsync";
-     tag = "v${version}";
--    hash = "sha256-C9yIb//h1pAJnlWT4+VgeVzeSjd0sfn8o4yfePNF/YM=";
-+    hash = "sha256-QDOfbo2yjfjLsLILMhl/ckKwXDusXfE8+YmFpW5djN0=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449190`
+Commit: [`e7dd06d86bf8a3fb71c92077ed75fc049e155423`](https://github.com/NixOS/nixpkgs/commit/e7dd06d86bf8a3fb71c92077ed75fc049e155423) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7dd06d86bf8a3fb71c92077ed75fc049e155423..pull/449190/head))
+Merge: [`a4704103a2b892cb8237fcf466068953c0ca4355`](https://github.com/NixOS/nixpkgs/commit/a4704103a2b892cb8237fcf466068953c0ca4355)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18290294892
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tootik
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tootik
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tootik
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tootik
