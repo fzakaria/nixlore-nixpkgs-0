@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcb-cursor: 0.1.5 -> 0.1.6
-Date: Mon, 06 Oct 2025 21:10:50 +0000
-Message-ID: <439703.r3307406995@nixpkgs.nixlore.dev>
-In-Reply-To: <439703@nixpkgs.nixlore.dev>
-References: <439703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
+Date: Mon, 06 Oct 2025 21:34:59 +0000
+Message-ID: <439700.r3307522765@nixpkgs.nixlore.dev>
+In-Reply-To: <439700@nixpkgs.nixlore.dev>
+References: <439700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439703#pullrequestreview-3307406995
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#pullrequestreview-3307522765
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Edit, ignore. Meant to post this on https://github.com/NixOS/nixpkgs/pull/446563
