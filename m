@@ -1,30 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic-greeter: add cosmic-randr to PATH; nixos/cosmic-greeter: install cosmic-comp by default
-Date: Mon, 06 Oct 2025 17:15:57 +0000
-Message-ID: <448844.c3372924977@nixpkgs.nixlore.dev>
-In-Reply-To: <448844@nixpkgs.nixlore.dev>
-References: <448844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.121.0 -> 1.124.0
+Date: Mon, 06 Oct 2025 17:18:05 +0000
+Message-ID: <448770.c3372934811@nixpkgs.nixlore.dev>
+In-Reply-To: <448770@nixpkgs.nixlore.dev>
+References: <448770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448844#issuecomment-3372924977
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448770#issuecomment-3372934811
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: failed to read system shortcuts config 'system_actions': GetKey("system_actions", Os { code: 2, kind: NotFound, message: "No such file or directory" })
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: failed to read local shortcuts config 'system_actions': GetKey("system_actions", Os { code: 2, kind: NotFound, message: "No such file or directory" })
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: shortcuts custom config error: GetKey("custom", Os { code: 2, kind: NotFound, message: "No such file or directory" })
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: Unable to become drm master, assuming unprivileged mode
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: Unable to become drm master, assuming unprivileged mode
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: Unable to load xcursor, using fallback cursor
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: Unable to load xcursor, using fallback cursor
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: Error running kiosk child.
-Oct 06 22:43:09 Ainz-NIX .cosmic-comp-wrapped[2608]: Unable to load xcursor, using fallback cursor
-Oct 06 22:43:35 Ainz-NIX .cosmic-comp-wrapped[2608]: Failed to set xwayland primary output: The provided output wasn't known to Xwayland
-```
+The package seems to fail to build [x86_64-linux, aarch64-linux](https://github.com/NixOS/nixpkgs/pull/448770#issuecomment-3371254765) on CI, but builds fine for `x86_64-linux` locally.
 
-Still the same gray screen I am afraid.
-
-I wonder what is causing "no such file and directory". Could you post output of your system `journalctl |grep cosmic` so we can compare?
+```
+Successfully managed to find version 1.124.0 in the output of the command /nix/store/156gimlixaw44kgvh1inr6bphmc217ay-python3.13-coiled-1.124.0/bin/coiled --version
+1.124.0
+Finished versionCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: coiled
+/nix/store/156gimlixaw44kgvh1inr6bphmc217ay-python3.13-coiled-1.124.0
+```
