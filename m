@@ -1,31 +1,57 @@
-From: "Justin Buchanan" <justbuchanan@gmail.com>
+From: "haterdotdev" <haterdotdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualgl-lib: fix build against CMake >= 4.0
-Date: Mon, 06 Oct 2025 19:30:00 +0000
-Message-ID: <449229.patch.4e448b4d6b88@nixpkgs.nixlore.dev>
-In-Reply-To: <449229@nixpkgs.nixlore.dev>
-References: <449229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libvdpau-va-gl: update to latest git
+Date: Mon, 06 Oct 2025 19:33:11 +0000
+Message-ID: <449230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449229/commits/4e448b4d6b88f3b36b8e2c5e0e746405028cb19c
-X-GitHub-Login: justbuchanan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449230
+X-GitHub-Login: haterdotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #449216
----
- pkgs/tools/X11/virtualgl/lib.nix | 1 +
- 1 file changed, 1 insertion(+)
+The old version fails to build with modern CMake versions.  This update bumps the package to the latest upstream commit, which updates the CMakeFiles to fix the build.
 
-diff --git a/pkgs/tools/X11/virtualgl/lib.nix b/pkgs/tools/X11/virtualgl/lib.nix
-index de9df296f208..65433208c155 100644
---- a/pkgs/tools/X11/virtualgl/lib.nix
-+++ b/pkgs/tools/X11/virtualgl/lib.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DVGL_SYSTEMFLTK=1"
-     "-DTJPEG_LIBRARY=${libjpeg_turbo.out}/lib/libturbojpeg.so"
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "4.0")
-   ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Closes https://github.com/NixOS/nixpkgs/issues/448918
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449230
+base-commit: 3980d56ea2aa3e4209ba372c804399b1139dd5cb
