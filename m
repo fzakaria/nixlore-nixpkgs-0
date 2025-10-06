@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/immich: fix eval with `settings == null`
-Date: Mon, 06 Oct 2025 22:07:47 +0000
-Message-ID: <449271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/immich: fix eval with `settings == null`
+Date: Mon, 06 Oct 2025 22:07:48 +0000
+Message-ID: <449271.patch.f1e52abf0d36@nixpkgs.nixlore.dev>
+In-Reply-To: <449271@nixpkgs.nixlore.dev>
+References: <449271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449271/commits/f1e52abf0d364f44d6351dc824d29271a29ae254
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,20 @@ Content-Transfer-Encoding: 8bit
 Using the module without declarative settings previously failed with
 
     error: attribute 'settingsFile' missing
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/immich.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449271
-base-commit: 52dd0f165d61ecb37b3fb21510ba166ec11d8f91
+diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+index c1958ffffd2e..5d89a2757863 100644
+--- a/nixos/modules/services/web-apps/immich.nix
++++ b/nixos/modules/services/web-apps/immich.nix
+@@ -377,7 +377,7 @@ in
+         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
+         IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
+       }
+-      // lib.optionalAttrs (cfg.settings != null || cfg.settingsFile != null) {
++      // lib.optionalAttrs (cfg.settings != null) {
+         IMMICH_CONFIG_FILE = "/run/immich/config.json";
+       };
+ 
