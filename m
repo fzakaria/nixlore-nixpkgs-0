@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-olm: 1.1.2 -> 1.1.3
-Date: Mon, 06 Oct 2025 22:21:55 +0000
-Message-ID: <449272.patch.ea252eeda7fc@nixpkgs.nixlore.dev>
-In-Reply-To: <449272@nixpkgs.nixlore.dev>
-References: <449272@nixpkgs.nixlore.dev>
+Subject: Re: nixos/resolvconf: Start script empty
+Date: Mon, 06 Oct 2025 22:22:09 +0000
+Message-ID: <449232.c3374466272@nixpkgs.nixlore.dev>
+In-Reply-To: <449232@nixpkgs.nixlore.dev>
+References: <449232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449272/commits/ea252eeda7fc4a096b90abac6fe9a1bd92d55ba9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449232#issuecomment-3374466272
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-olm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`/nix/store/ld071g5kj8qj08b81icg1mb27vfkpx77-unit-script-resolvconf-start/bin/resolvconf-start` should contain the following:
 
-diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-index 2ea4efd1c053..f27e7d50aed8 100644
---- a/pkgs/by-name/fo/fosrl-olm/package.nix
-+++ b/pkgs/by-name/fo/fosrl-olm/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "olm";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "olm";
-     tag = version;
--    hash = "sha256-9QqVfq7tYOtPsKMgH0YAhpiwMHh+yJT4npF0f9yl5wU=";
-+    hash = "sha256-Lv04rPZUz2thSs6/CgIj16YNKgRzeb4M4uGKGhAS4Kc=";
-   };
- 
-   vendorHash = "sha256-4j7l1vvorcdbHE4XXOUH2MaOSIwS70l8w7ZBmp3a/XQ=";
+```sh
+#!/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/bash
+set -e
+
+/nix/store/jvl7v9sc4hzl2wjf9jf7ax4zmx5z7rad-openresolv-3.16.5/bin/resolvconf -u
+chgrp resolvconf /etc/resolv.conf
+chmod g=u /etc/resolv.conf
+/nix/store/03xyz7ls27b2nlnp8bpn7l5c0nbvzj3k-acl-2.3.2-bin/bin/setfacl -R \
+  -m group:resolvconf:rwx \
+  -m default:group:resolvconf:rwx \
+  /run/resolvconf
+
+
+```
+
+Can you confirm that the file is empty on your system? If so, you might have a corrupted Nix store. In any case, I don't see a resolvconf-related issue here.
