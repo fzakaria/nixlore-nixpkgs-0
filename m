@@ -1,51 +1,37 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icingaweb2: wrap icingacli to include dependencies in ICINGAWEB_LIBDIR
-Date: Mon, 06 Oct 2025 01:14:14 +0000
-Message-ID: <444387.c3369618457@nixpkgs.nixlore.dev>
-In-Reply-To: <444387@nixpkgs.nixlore.dev>
-References: <444387@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware regression: MediaTek mt7921e WiFi broken
+Date: Mon, 06 Oct 2025 04:41:57 +0000
+Message-ID: <444538.c3369904584@nixpkgs.nixlore.dev>
+In-Reply-To: <444538@nixpkgs.nixlore.dev>
+References: <444538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444387#issuecomment-3369618457
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444538#issuecomment-3369904584
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The last known good commit for NixOS unstable is
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```nix
+let
+   pkgs_old_fw_src = builtins.fetchTarball {
+      url = "https://github.com/NixOS/nixpkgs/archive/c23193b943c6c689d70ee98ce3128239ed9e32d1.tar.gz";
+      sha256 = "sha256-hLEO2TPj55KcUFUU1vgtHE9UEIOjRcH/4QbmfHNF820=";
+   };
 
-Command: `nixpkgs-review pr 444387`
-Commit: [`8b9641c165616ed6a5ad88a95fee0b8c9c3e511f`](https://github.com/NixOS/nixpkgs/commit/8b9641c165616ed6a5ad88a95fee0b8c9c3e511f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b9641c165616ed6a5ad88a95fee0b8c9c3e511f..pull/444387/head))
-Merge: [`426fabf50570a263c7bcc91047892e18bd20aad7`](https://github.com/NixOS/nixpkgs/commit/426fabf50570a263c7bcc91047892e18bd20aad7)
+   pkgs_old_fw = import pkgs_old_fw_src {
+      # … if configuration is needed
+   };
+```
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18264109007
+You could also do this with any of the many pinning options… then you can overlay it into your current Nixpkgs with
 
----
-### `x86_64-linux`
+```nix
+final: prev: {
+   inherit (pkgs_old_fw) linux-firmware;
+}
+```
 
-  :white_check_mark: 1 package built:
-
-- icingaweb2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- icingaweb2
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- icingaweb2
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- icingaweb2
+Or you could find the old `src` in that commit using `overrideAttrs` & not download all of Nixpkgs, but I was lazy (but sometimes you need to `override` old input versions too when using old packages so pinning an old Nixpkgs can be useful when trying to overlay old stuff).
