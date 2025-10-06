@@ -1,37 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gn: 0-unstable-2025-07-29 -> 0-unstable-2025-08-29
-Date: Mon, 06 Oct 2025 09:58:39 +0000
-Message-ID: <449075.patch.3117d6599873@nixpkgs.nixlore.dev>
-In-Reply-To: <449075@nixpkgs.nixlore.dev>
-References: <449075@nixpkgs.nixlore.dev>
+Subject: Update Request: cmake 4.1.1 -> 4.1.2
+Date: Mon, 06 Oct 2025 09:59:42 +0000
+Message-ID: <449076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449075/commits/3117d65998736cbf465d908673bb5b2081cf1ae5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449076
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
-index 17f0b7daea27..286cb5d53af6 100644
---- a/pkgs/by-name/gn/gn/package.nix
-+++ b/pkgs/by-name/gn/gn/package.nix
-@@ -11,11 +11,11 @@
-   version ?
-     # This is a workaround for update-source-version to be able to update this
-     let
--      _version = "0-unstable-2025-07-29";
-+      _version = "0-unstable-2025-08-29";
-     in
-     _version,
--  rev ? "3a4f5cea73eca32e9586e8145f97b04cbd4a1aee",
--  hash ? "sha256-Z7bTto8BHnJzjvmKmcVAZ0/BrXimcAETV6YGKNTorQw=",
-+  rev ? "5d0a4153b0bcc86c5a23310d5b648a587be3c56d",
-+  hash ? "sha256-WERLGrReUATmn3RhxtmyZcJBxdIY/WZqBDranCLDYEg=",
- }:
- 
- stdenv.mkDerivation {
+- Unstable (25.11)
+
+### Package name
+
+cmake
+
+### Upstream version
+
+4.1.2
+
+### Nixpkgs version
+
+4.1.1
+
+### Changelog
+
+https://cmake.org/cmake/help/latest/release/4.1.html#id2
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ttuegel @LnL7
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449076
