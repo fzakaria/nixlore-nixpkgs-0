@@ -1,27 +1,17 @@
-From: "Peritia-System" <Peritia-System@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nbtexplorer: init at 2.8.0
-Date: Mon, 06 Oct 2025 06:57:08 +0000
-Message-ID: <447651.rc2405101679@nixpkgs.nixlore.dev>
-In-Reply-To: <447651.rc2405094883@nixpkgs.nixlore.dev>
-References: <447651@nixpkgs.nixlore.dev> <447651.rc2405094883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] segger-jlink: drop
+Date: Mon, 06 Oct 2025 07:20:43 +0000
+Message-ID: <447868.c3370251223@nixpkgs.nixlore.dev>
+In-Reply-To: <447868@nixpkgs.nixlore.dev>
+References: <447868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447651#discussion_r2405101679
-X-GitHub-Login: Peritia-System
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447868#issuecomment-3370251223
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nb/nbtexplorer/package.nix b/pkgs/by-name/nb/nbtexplorer/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "NBT editor for Minecraft game data";
-> +    homepage = "https://github.com/jaquadro/NBTExplorer";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
-> +    maintainers = with maintainers; [peritia];
-> +  };
+> Command line binaries should be added to the headless package
 
-Thanks for the tip again :) really appreciate
+`segger-jlink-headless` was created specifically to provide `libjlinkarm.so`. I'd be happy to have the non-gui tools in nixpkgs as well, but I'd rather readd them in a separate output or derivation in another PR.
