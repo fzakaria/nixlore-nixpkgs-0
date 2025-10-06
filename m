@@ -1,45 +1,50 @@
 From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.prefect: init at 3.4.22
-Date: Mon, 06 Oct 2025 07:27:20 +0000
-Message-ID: <449048.patch.55dc9cfe7e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prefect: 3.4.5 -> 3.4.24
+Date: Mon, 06 Oct 2025 07:27:21 +0000
+Message-ID: <449048.patch.47482f3ed167@nixpkgs.nixlore.dev>
 In-Reply-To: <449048@nixpkgs.nixlore.dev>
 References: <449048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048/commits/55dc9cfe7e78b6b147903ba66d0dd33ad086e306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048/commits/47482f3ed1672492b764338362dcc07bac435533
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prefect: use toPythonModule for client library access
 ---
- pkgs/by-name/pr/prefect/package.nix | 1 +
- pkgs/top-level/python-packages.nix  | 2 ++
- 2 files changed, 3 insertions(+)
+ pkgs/by-name/pr/prefect/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pr/prefect/package.nix b/pkgs/by-name/pr/prefect/package.nix
-index 2b56f9875b0a..93016880f11f 100644
+index 93016880f11f..18a6ca071b44 100644
 --- a/pkgs/by-name/pr/prefect/package.nix
 +++ b/pkgs/by-name/pr/prefect/package.nix
-@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "websockets"
-+    "typer"
-   ];
- 
-   build-system = with python3Packages; [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fb31006dc940..6afe23857268 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12144,6 +12144,8 @@ self: super: with self; {
- 
-   precisely = callPackage ../development/python-modules/precisely { };
- 
-+  prefect = toPythonModule pkgs.prefect;
-+
-   prefixed = callPackage ../development/python-modules/prefixed { };
- 
-   preggy = callPackage ../development/python-modules/preggy { };
+@@ -69,6 +69,7 @@ python3Packages.buildPythonApplication rec {
+       packaging
+       pathspec
+       pendulum
++      pluggy
+       prometheus-client
+       pydantic
+       pydantic-core
+@@ -90,6 +91,7 @@ python3Packages.buildPythonApplication rec {
+       websockets
+       whenever
+       uv
++      semver
+     ]
+     ++ sqlalchemy.optional-dependencies.asyncio
+     ++ httpx.optional-dependencies.http2
+@@ -197,7 +199,10 @@ python3Packages.buildPythonApplication rec {
+     description = "Workflow orchestration framework for building resilient data pipelines in Python";
+     homepage = "https://github.com/PrefectHQ/prefect";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ happysalada ];
++    maintainers = with lib.maintainers; [
++      happysalada
++      mrmebelman
++    ];
+     mainProgram = "prefect";
+   };
+ }
