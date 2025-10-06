@@ -1,15 +1,23 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] structorizer: using freedesktop files from src
-Date: Mon, 06 Oct 2025 10:57:30 +0000
-Message-ID: <447711.c3371035067@nixpkgs.nixlore.dev>
-In-Reply-To: <447711@nixpkgs.nixlore.dev>
-References: <447711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: add externalPath
+Date: Mon, 06 Oct 2025 11:22:02 +0000
+Message-ID: <447832.rc2405793186@nixpkgs.nixlore.dev>
+In-Reply-To: <447832.patch.3106949fd710@nixpkgs.nixlore.dev>
+References: <447832@nixpkgs.nixlore.dev> <447832.patch.3106949fd710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447711#issuecomment-3371035067
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447832#discussion_r2405793186
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient what is the point of your comment? the CI already builds it. i would like to see an actual review…
+> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+> @@ -223,6 +223,15 @@ checkConfigError 'A definition for option .* is not of type .path in the Nix sto
+>  checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: ".*/store/.links"' config.pathInStore.bad4 ./types.nix
+>  checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: "/foo/bar"' config.pathInStore.bad5 ./types.nix
+>  
+> +# types.externalPath
+> +checkConfigOutput '".*/foo/bar"' config.externalPath.ok1 ./types.nix
+
+I think these checks are a bit too vague probably? Would we notice a breakage?
