@@ -1,107 +1,58 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/users-groups: unify home directory creation
-Date: Mon, 06 Oct 2025 20:53:46 +0000
-Message-ID: <449251.patch.d0263bd9f8d7@nixpkgs.nixlore.dev>
-In-Reply-To: <449251@nixpkgs.nixlore.dev>
-References: <449251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] innoextract: 1.9 -> 1.9-unstable-2025-02-06 (cmake-4 compatible)
+Date: Mon, 06 Oct 2025 20:54:37 +0000
+Message-ID: <449252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449251/commits/d0263bd9f8d7b038d30ab79da03f563bccf09444
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449252
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The logic for creating user home directories was duplicated across the
-users-groups, userborn, and sysusers modules.
+Without the change the build fails on` master as:
 
-This commit centralizes the logic into the users-groups module,
-removing redundancy and improving maintainability. The implementation
-now uses the structured `systemd.tmpfiles.settings` format.
+    innoextract> CMake Error at /build/innoextract-1.9/cmake/VersionScript.cmake:20 (cmake_minimum_required):
+    innoextract>   Compatibility with CMake < 3.5 has been removed from CMake.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/config/users-groups.nix         | 14 ++++++++++---
- nixos/modules/services/system/userborn.nix    | 20 -------------------
- .../modules/system/boot/systemd/sysusers.nix  | 14 -------------
- 3 files changed, 11 insertions(+), 37 deletions(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 9ad59f2afad8..af021f573cd1 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -891,9 +891,17 @@ in
-         else
-           ""; # keep around for backwards compatibility
- 
--      systemd.tmpfiles.rules = lib.mapAttrsToList (
--        _: user: "d '${user.home}' ${user.homeMode} ${user.name} ${user.group} - -"
--      ) (lib.filterAttrs (_: user: user.createHome && user.enable) cfg.users);
-+      systemd.tmpfiles.settings."10-nixos-homedirs" =
-+        lib.mapAttrs'
-+          (_: user: {
-+            name = user.home;
-+            value.d = {
-+              inherit (user) group;
-+              mode = user.homeMode;
-+              user = user.name;
-+            };
-+          })
-+          (lib.filterAttrs (_: user: user.createHome && user.enable && user.home != "/var/empty") cfg.users);
- 
-       systemd.services.linger-users = lib.mkIf ((length lingeringUsers) > 0) {
-         wantedBy = [ "multi-user.target" ];
-diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
-index 96c0e6f65ae7..d6d38ed0fa58 100644
---- a/nixos/modules/services/system/userborn.nix
-+++ b/nixos/modules/services/system/userborn.nix
-@@ -93,26 +93,6 @@ in
- 
-     systemd = {
- 
--      # Create home directories, do not create /var/empty even if that's a user's
--      # home.
--      tmpfiles.settings.home-directories =
--        lib.mapAttrs'
--          (
--            username: opts:
--            lib.nameValuePair (toString opts.home) {
--              d = {
--                mode = opts.homeMode;
--                user = opts.name;
--                inherit (opts) group;
--              };
--            }
--          )
--          (
--            lib.filterAttrs (
--              _username: opts: opts.enable && opts.createHome && opts.home != "/var/empty"
--            ) userCfg.users
--          );
--
-       services.userborn = {
-         wantedBy = [ "sysinit.target" ];
-         requiredBy = [ "sysinit-reactivation.target" ];
-diff --git a/nixos/modules/system/boot/systemd/sysusers.nix b/nixos/modules/system/boot/systemd/sysusers.nix
-index c2d8b7cc373e..289486763235 100644
---- a/nixos/modules/system/boot/systemd/sysusers.nix
-+++ b/nixos/modules/system/boot/systemd/sysusers.nix
-@@ -99,20 +99,6 @@ in
-     }) systemUsers;
- 
-     systemd = {
--
--      # Create home directories, do not create /var/empty even if that's a user's
--      # home.
--      tmpfiles.settings.home-directories = lib.mapAttrs' (
--        username: opts:
--        lib.nameValuePair opts.home {
--          d = {
--            mode = opts.homeMode;
--            user = username;
--            group = opts.group;
--          };
--        }
--      ) (lib.filterAttrs (_username: opts: opts.home != "/var/empty") systemUsers);
--
-       # Create uid/gid marker files for those without an explicit id
-       tmpfiles.settings.nixos-uid = lib.mapAttrs' (
-         username: opts:
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449252
+base-commit: c875cac618a18036f32869826757c09edbb9f23a
