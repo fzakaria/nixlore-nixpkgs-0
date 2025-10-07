@@ -1,15 +1,15 @@
-From: "Vazgen005" <Vazgen005@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: brlaser
-Date: Tue, 07 Oct 2025 16:33:14 +0000
-Message-ID: <449475.c3377678240@nixpkgs.nixlore.dev>
-In-Reply-To: <449475@nixpkgs.nixlore.dev>
-References: <449475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygmt: 0.16.0 -> 0.17.0
+Date: Tue, 07 Oct 2025 16:35:07 +0000
+Message-ID: <449478.merged.1759854907@nixpkgs.nixlore.dev>
+In-Reply-To: <449478@nixpkgs.nixlore.dev>
+References: <449478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449475#issuecomment-3377678240
-X-GitHub-Login: Vazgen005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449478
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem...
+Merged into master as df0393e9608c0d85d3b01243d87f77c4bdcee553.
