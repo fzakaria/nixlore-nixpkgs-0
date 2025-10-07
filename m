@@ -1,88 +1,138 @@
 From: "Yernar Tursynali" <dev@zxc.sx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] services.xray: add settingsExtension option for YAML and TOML config support
-Date: Tue, 07 Oct 2025 16:30:20 +0000
-Message-ID: <449561.patch.da39dad20e46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/xray: init
+Date: Tue, 07 Oct 2025 16:30:21 +0000
+Message-ID: <449561.patch.c9e16886fbc0@nixpkgs.nixlore.dev>
 In-Reply-To: <449561@nixpkgs.nixlore.dev>
 References: <449561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449561/commits/da39dad20e46bb155badd7786bfee0b1d6afd702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449561/commits/c9e16886fbc03672fe1c90ff487d49079053e520
 X-GitHub-Login: merura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Serialise settings with pkgs.formats and keep the build-time `xray -test` check.
 ---
- nixos/modules/services/networking/xray.nix | 43 +++++++++++++++-------
- 1 file changed, 30 insertions(+), 13 deletions(-)
+ nixos/tests/all-tests.nix |   1 +
+ nixos/tests/xray.nix      | 100 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 101 insertions(+)
+ create mode 100644 nixos/tests/xray.nix
 
-diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-index 8b55b24b008e..e8454afdbb8e 100644
---- a/nixos/modules/services/networking/xray.nix
-+++ b/nixos/modules/services/networking/xray.nix
-@@ -23,6 +23,24 @@ with lib;
- 
-       package = mkPackageOption pkgs "xray" { };
- 
-+      settingsExtension = mkOption {
-+        type = types.enum [
-+          "json"
-+          "yaml"
-+          "toml"
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e7276e362108..15a8ac8c1e07 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -2038,6 +2038,7 @@ in
+   xmonad = runTest ./xmonad.nix;
+   xmonad-xdg-autostart = runTest ./xmonad-xdg-autostart.nix;
+   xpadneo = runTest ./xpadneo.nix;
++  xray = import ./xray.nix { inherit runTest; };
+   xrdp = runTest ./xrdp.nix;
+   xrdp-with-audio-pulseaudio = runTest ./xrdp-with-audio-pulseaudio.nix;
+   xscreensaver = runTest ./xscreensaver.nix;
+diff --git a/nixos/tests/xray.nix b/nixos/tests/xray.nix
+new file mode 100644
+index 000000000000..fe7fff8b6eaa
+--- /dev/null
++++ b/nixos/tests/xray.nix
+@@ -0,0 +1,100 @@
++{ runTest }:
++let
++  xrayUser.id = "a6a46834-2150-45f8-8364-0f6f6ab32384";
++
++  # 1080 [http proxy] -> 1081 [vless] -> direct
++  xraySettings = {
++    inbounds = [
++      {
++        tag = "http_in";
++        port = 1080;
++        listen = "127.0.0.1";
++        protocol = "http";
++      }
++      {
++        tag = "vless_in";
++        port = 1081;
++        listen = "127.0.0.1";
++        protocol = "vless";
++        settings.decryption = "none";
++        settings.clients = [ xrayUser ];
++      }
++    ];
++    outbounds = [
++      {
++        tag = "vless_out";
++        protocol = "vless";
++        settings.decryption = "none";
++        settings.vnext = [
++          {
++            address = "127.0.0.1";
++            port = 1081;
++            users = [ (xrayUser // { encryption = "none"; }) ];
++          }
 +        ];
-+        default = "json";
-+        description = ''
-+          The config file format, and therefore the parser xray uses to read it.
++      }
++      {
++        tag = "direct";
++        protocol = "freedom";
++      }
++    ];
++    routing.rules = [
++      {
++        type = "field";
++        inboundTag = "http_in";
++        outboundTag = "vless_out";
++      }
++      {
++        type = "field";
++        inboundTag = "vless_in";
++        outboundTag = "direct";
++      }
 +
-+          This controls how `settings` is serialised. When `settingsFile` is
-+          used instead, its contents must be written in this format, as xray
-+          selects the parser from the config file extension.
++      # Assert assets "geoip" and "geosite" are accessible.
++      {
++        type = "field";
++        ip = [ "geoip:private" ];
++        domain = [ "geosite:category-ads" ];
++        outboundTag = "direct";
++      }
++    ];
++  };
 +
-+          Note that TOML cannot represent null values.
-+        '';
-+      };
++  makeTest =
++    settingsExtension:
++    runTest {
++      name = "xray-${settingsExtension}";
 +
-       settingsFile = mkOption {
-         type = types.nullOr types.path;
-         default = null;
-@@ -68,17 +86,16 @@ with lib;
-   config =
-     let
-       cfg = config.services.xray;
--      settingsFile =
--        if cfg.settingsFile != null then
--          cfg.settingsFile
--        else
--          pkgs.writeTextFile {
--            name = "xray.json";
--            text = builtins.toJSON cfg.settings;
--            checkPhase = ''
--              ${cfg.package}/bin/xray -test -config $out
--            '';
--          };
-+      extension = cfg.settingsExtension;
++      nodes.machine =
++        { pkgs, ... }:
++        {
++          environment.systemPackages = [ pkgs.curl ];
++          services.xray = {
++            enable = true;
++            inherit settingsExtension;
++            settings = xraySettings;
++          };
++          services.httpd = {
++            enable = true;
++            adminAddr = "foo@example.org";
++          };
++        };
 +
-+      settingsFormat = pkgs.formats.${extension} { };
++      testScript = ''
++        start_all()
 +
-+      generatedSettingsFile = pkgs.runCommandLocal "xray-config.${extension}" { } ''
-+        ln -s ${settingsFormat.generate "xray.${extension}" cfg.settings} "$out"
-+        ${cfg.package}/bin/xray -test -config "$out"
++        machine.wait_for_unit("httpd.service")
++        machine.wait_for_unit("xray.service")
++        machine.wait_for_open_port(80)
++        machine.wait_for_open_port(1080)
++        machine.succeed(
++            "curl --fail --max-time 10 --proxy http://localhost:1080 http://localhost"
++        )
 +      '';
-+
-+      settingsFile = if cfg.settingsFile != null then cfg.settingsFile else generatedSettingsFile;
- 
-     in
-     mkIf cfg.enable {
-@@ -94,9 +111,9 @@ with lib;
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
--          ExecStart = "${cfg.package}/bin/xray -config \"\${CREDENTIALS_DIRECTORY}\"/config.json";
-+          ExecStart = "${cfg.package}/bin/xray -config \"\${CREDENTIALS_DIRECTORY}\"/config.${extension}";
-           DynamicUser = true;
--          LoadCredential = "config.json:${settingsFile}";
-+          LoadCredential = "config.${extension}:${settingsFile}";
-           CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
-           AmbientCapabilities = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
-           NoNewPrivileges = true;
++    };
++in
++{
++  json = makeTest "json";
++  yaml = makeTest "yaml";
++  toml = makeTest "toml";
++}
