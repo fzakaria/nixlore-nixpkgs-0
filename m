@@ -1,27 +1,19 @@
-From: "namebee" <namebee@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 2.8 -> 2.11
-Date: Tue, 07 Oct 2025 22:49:50 +0000
-Message-ID: <449669.rc2412103936@nixpkgs.nixlore.dev>
-In-Reply-To: <449669.rc2412025884@nixpkgs.nixlore.dev>
-References: <449669@nixpkgs.nixlore.dev> <449669.rc2412025884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.1.186 -> 4.1.253
+Date: Tue, 07 Oct 2025 22:51:28 +0000
+Message-ID: <449684.r3312165288@nixpkgs.nixlore.dev>
+In-Reply-To: <449684@nixpkgs.nixlore.dev>
+References: <449684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449669#discussion_r2412103936
-X-GitHub-Login: namebee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449684#pullrequestreview-3312165288
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fop/package.nix b/pkgs/by-name/fo/fop/package.nix
-> @@ -1,61 +1,43 @@
-> [...]
-> -    hash = "sha256-b7Av17wu6Ar/npKOiwYqzlvBFSIuXTpqTacM1sxtBvc=";
-> +    url = "https://dlcdn.apache.org/xmlgraphics/fop/source/fop-${version}-src.tar.gz";
-> +    hash = "sha256-uY6cUjmyuenfK3jAWvugsYa5qg8rbnvRZZ6qA/g2fZM=";
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
-> -      name = "CVE-2024-28168.patch";
+Approved.
 
-I amended the commit body to include it, and wrapped the text as best I could.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
