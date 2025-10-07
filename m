@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
-Date: Tue, 07 Oct 2025 13:32:38 +0000
-Message-ID: <448901.rc2410656712@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 14:04:41 +0000
+Message-ID: <448901.rc2410761853@nixpkgs.nixlore.dev>
 In-Reply-To: <448901.rc2405147207@nixpkgs.nixlore.dev>
 References: <448901@nixpkgs.nixlore.dev> <448901.rc2405147207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#discussion_r2410656712
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#discussion_r2410761853
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    npm rebuild ts-tiny-activerecord
 > +  '';
 
-> `passAsFile` is necessary, apparently.
-
-This is very weird, the current implementation never references the passed file at all. When using `passAsFile`, the contents of the variable ends up in a file named something like `/tmp/<hash>` and the only way to find this file is by referencing `$variablePath` (which the current implementation does not do). I wonder what's up with that.
-
-> And moving `tauriBuildFlags` into the `preBuild` does not work, no? That would mean *executing* the command `tauriBuildFlags`, which would give `tauriBuildFlags: command not found`. Or am I missing something?
-
-Nono, it does work. I tested the patch before I wrote the comment. If you look closely at `preBuild` you'll see that we're not executing anything, just creating a bash array named `tauriBuildFlags` with the desired contents. By writing bash directly we can easily decide whether or not variables should be escaped (unlike the nix attribute where it gets escaped no matter what for some reason).
+Hah, sorry for the confusion. You are right. I must have copy-pasted your changes wrong the first time around. I remember the build trying to execute the array name as a command, and since I have conveniently forgotten all about the Bash arrays, I just went along with it. Anyway, when I tried it now, it indeed works. Thank you for the additional explanation :heart:
