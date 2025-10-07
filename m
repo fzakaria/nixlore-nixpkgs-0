@@ -1,59 +1,29 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: 8.3.2 -> 8.3.3
-Date: Tue, 07 Oct 2025 11:14:07 +0000
-Message-ID: <449470.patch.4315f265bf10@nixpkgs.nixlore.dev>
-In-Reply-To: <449470@nixpkgs.nixlore.dev>
-References: <449470@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fw-ectool
+Date: Tue, 07 Oct 2025 11:15:03 +0000
+Message-ID: <449449.c3376429824@nixpkgs.nixlore.dev>
+In-Reply-To: <449449@nixpkgs.nixlore.dev>
+References: <449449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449470/commits/4315f265bf10ffdb779f1df3050726a259126256
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449449#issuecomment-3376429824
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.3.3
-Full changelog: https://github.com/grokability/snipe-it/compare/v8.3.2...v8.3.3
----
- pkgs/by-name/sn/snipe-it/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+This overlay will fix the issue:
 
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 16209a071298..fe875de0d6a9 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -7,18 +7,21 @@
-   php84,
- }:
- 
--php84.buildComposerProject2 (finalAttrs: {
-+let
-+  php = php84;
-+in
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "8.3.2";
-+  version = "8.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "grokability";
-     repo = "snipe-it";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZmOij8oDaMtLKbNEbzufvXy5fmLrGqwiDXzIpDVQ93o=";
-+    hash = "sha256-Ttvq5KXTLtl3ZCRQACtVj4jC2cVGfDd+hUdRO3CbQjU=";
-   };
- 
--  vendorHash = "sha256-13Mw2sjeSk4AmELjuD6Z7SgxLBgIeqzolq+rR992sEs=";
-+  vendorHash = "sha256-Y5Jf9x0YIFHkuRwMR9X2D0b5/ULr6sTjmPHnQRXbF/s=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
-@@ -42,7 +45,7 @@ php84.buildComposerProject2 (finalAttrs: {
- 
-   passthru = {
-     tests = nixosTests.snipe-it;
--    phpPackage = php84;
-+    phpPackage = php;
-   };
- 
-   meta = {
+```nix
+  nixpkgs.overlays = [
+    (final: prev: {
+      fw-ectool = prev.fw-ectool.overrideAttrs (oldAttrs: {
+        postPatch = ''
+          substituteInPlace CMakeLists.txt --replace-fail \
+            'cmake_minimum_required(VERSION 3.1)' \
+            'cmake_minimum_required(VERSION 4.0)'
+        '';
+      });
+    })
+  ];
+```
