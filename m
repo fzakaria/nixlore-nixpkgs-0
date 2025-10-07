@@ -1,39 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] vulkan-utility-libraries: 1.4.321.0 -> 1.4.328.0
-Date: Tue, 07 Oct 2025 17:33:41 +0000
-Message-ID: <449577.patch.7d5c22627991@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] vulkan-volk: 1.4.321.0 -> 1.4.328.0
+Date: Tue, 07 Oct 2025 17:33:42 +0000
+Message-ID: <449577.patch.dd0412bdf340@nixpkgs.nixlore.dev>
 In-Reply-To: <449577@nixpkgs.nixlore.dev>
 References: <449577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449577/commits/7d5c22627991ac40c61ec8ec33f3001420e49e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449577/commits/dd0412bdf34094dae5b06a0398401e7a844fc3e8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-Utility-Libraries/compare/vulkan-sdk-1.4.321.0...vulkan-sdk-1.4.328.0
+Diff: https://github.com/zeux/volk/compare/vulkan-sdk-1.4.321.0...vulkan-sdk-1.4.328.0
 ---
- pkgs/by-name/vu/vulkan-utility-libraries/package.nix | 4 ++--
+ pkgs/by-name/vu/vulkan-volk/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vulkan-utility-libraries/package.nix b/pkgs/by-name/vu/vulkan-utility-libraries/package.nix
-index 71601060ee97..03066b567ef5 100644
---- a/pkgs/by-name/vu/vulkan-utility-libraries/package.nix
-+++ b/pkgs/by-name/vu/vulkan-utility-libraries/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/vu/vulkan-volk/package.nix b/pkgs/by-name/vu/vulkan-volk/package.nix
+index 22be9032106e..5168ba77f452 100644
+--- a/pkgs/by-name/vu/vulkan-volk/package.nix
++++ b/pkgs/by-name/vu/vulkan-volk/package.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-utility-libraries";
+   pname = "volk";
 -  version = "1.4.321.0";
 +  version = "1.4.328.0";
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Utility-Libraries";
+     owner = "zeux";
+     repo = "volk";
      rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-MaEn0qVTnhp5kKCbyMhFXysIcAnZF+ba4+KaVD4wSPY=";
-+    hash = "sha256-qcCATZWM0YJ02Dl5VxjvbFYoE2b0r7Ku+ELr2is2VIg=";
+-    hash = "sha256-Revi0OVvLI23yh1R6mNfcUCo1DXlACLjIw+k6EZQb/U=";
++    hash = "sha256-7JhTLhCqdn/zDIYdIb2xJnjJVk57i+6M5OXk0KvfpDk=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake ];
