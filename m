@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx-prompt: relax unnecessary deps
-Date: Tue, 07 Oct 2025 23:29:34 +0000
-Message-ID: <449558.c3379028156@nixpkgs.nixlore.dev>
-In-Reply-To: <449558@nixpkgs.nixlore.dev>
-References: <449558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.firsttris.vscode-jest-runner: 0.4.82 -> 0.4.84
+Date: Tue, 07 Oct 2025 23:29:50 +0000
+Message-ID: <449706.r3312234944@nixpkgs.nixlore.dev>
+In-Reply-To: <449706@nixpkgs.nixlore.dev>
+References: <449706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449558#issuecomment-3379028156
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449706#pullrequestreview-3312234944
+X-GitHub-Login: TheMaxMur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit prefix should be the attr path, so dot instead of slash.
+Approved.
+
+Reviewed-by: TheMaxMur <TheMaxMur@users.noreply.github.com>
