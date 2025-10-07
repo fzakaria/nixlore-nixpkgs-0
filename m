@@ -1,43 +1,37 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] shogihome: fix sandbox build on darwin
-Date: Tue, 07 Oct 2025 16:54:32 +0000
-Message-ID: <449567.patch.c342ba871972@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] shogihome: fix broken resource path on darwin
+Date: Tue, 07 Oct 2025 16:54:33 +0000
+Message-ID: <449567.patch.b6cbae329933@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/c342ba87197270ed6ff29d2de8ac7cba6c443f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/b6cbae329933bca65c9abe8568d51c53874016d6
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin build only fails on sandbox mode.
-This patch is taken from podman-desktop package.
-See a1fcfb6d83b30d987bd727013def82cdf9f27976 for detail
+d2358d770d1718d8b18752f72bd5dea96f6df9ed was regression for darwin
 
-(cherry picked from commit 540c54a66f9a5b4e2bb2d6de9ba8054af93f5209)
+(cherry picked from commit 3a6dd565eda940ab85274675f62be27df48eb188)
 ---
- pkgs/by-name/sh/shogihome/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/sh/shogihome/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index 44678aa2232d..29350606a492 100644
+index 29350606a492..c31fb8ac2cb5 100644
 --- a/pkgs/by-name/sh/shogihome/package.nix
 +++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -66,12 +66,15 @@ buildNpmPackage (finalAttrs: {
-     rm electron-dist/libvulkan.so.1
-     cp '${lib.getLib vulkan-loader}/lib/libvulkan.so.1' electron-dist
-   ''
-+  # Explicitly set identity to null to avoid signing on arm64 macs with newer electron-builder.
-+  # See: https://github.com/electron-userland/electron-builder/pull/9007
-   + ''
-     npm run electron:pack
+@@ -35,8 +35,9 @@ buildNpmPackage (finalAttrs: {
  
-     ./node_modules/.bin/electron-builder \
-         --dir \
-         --config .electron-builder.config.mjs \
-+        -c.mac.identity=null \
-         -c.electronDist=electron-dist \
-         -c.electronVersion=${electron.version}
- 
+     substituteInPlace .electron-builder.config.mjs \
+       --replace-fail 'AppImage' 'dir'
+-
+-    # Workaround for https://github.com/electron/electron/issues/31121
++  ''
++  # Workaround for https://github.com/electron/electron/issues/31121
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace src/background/window/path.ts \
+       --replace-fail 'process.resourcesPath' "'$out/share/lib/shogihome/resources'"
+   '';
