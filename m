@@ -1,38 +1,55 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "dudeofawesome" <dudeofawesome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlx-overlay-s: add desktop file
-Date: Tue, 07 Oct 2025 22:29:28 +0000
-Message-ID: <449686.patch.85b7543b4ef3@nixpkgs.nixlore.dev>
-In-Reply-To: <449686@nixpkgs.nixlore.dev>
-References: <449686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-fork: init at 2.57.1
+Date: Tue, 07 Oct 2025 22:29:56 +0000
+Message-ID: <449687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449686/commits/85b7543b4ef331560fc4f31277f912df651f7ff5
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449687
+X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlx-overlay-s/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Init [git-fork](https://git-fork.com/) at 2.57.1
 
-diff --git a/pkgs/by-name/wl/wlx-overlay-s/package.nix b/pkgs/by-name/wl/wlx-overlay-s/package.nix
-index 7eb8aa5c7ea7..0b380a30e1ff 100644
---- a/pkgs/by-name/wl/wlx-overlay-s/package.nix
-+++ b/pkgs/by-name/wl/wlx-overlay-s/package.nix
-@@ -78,9 +78,15 @@ rustPlatform.buildRustPackage rec {
-   postPatch = ''
-     substituteAllInPlace src/res/watch.yaml \
-       --replace '"pactl"' '"${lib.getExe' pulseaudio "pactl"}"'
-+    substituteInPlace wlx-overlay-s.desktop \
-+      --replace 'Categories=Utility;' 'Categories=Utility;X-WiVRn-VR;'
- 
-     # TODO: src/res/keyboard.yaml references 'whisper_stt'
-   '';
-+  postInstall = ''
-+    install -Dm644 wlx-overlay-s.desktop $out/share/applications/wlx-overlay-s.desktop
-+    install -Dm644 wlx-overlay-s.svg $out/share/icons/hicolor/scalable/apps/wlx-overlay-s.svg
-+  '';
- 
-   passthru = {
-     tests.testVersion = testers.testVersion { package = wlx-overlay-s; };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449687
+base-commit: 5bfb1819302c94e6bef8d1c3bf86866b31d4a3c4
