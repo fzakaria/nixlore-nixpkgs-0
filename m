@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libopenglrecorder: fix build against cmake 4
-Date: Tue, 07 Oct 2025 08:31:12 +0000
-Message-ID: <449352.rc2409840648@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 08:31:23 +0000
+Message-ID: <449352.rc2409841199@nixpkgs.nixlore.dev>
 In-Reply-To: <449352.patch.339e21ce779f@nixpkgs.nixlore.dev>
 References: <449352@nixpkgs.nixlore.dev> <449352.patch.339e21ce779f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449352#discussion_r2409840648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449352#discussion_r2409841199
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [
 > +    (fetchpatch2 {
+> +      name = "support building against cmake 4";
+> +      url = "https://github.com/Benau/libopenglrecorder/pull/14/commits/6101627e9952ec1a835dad38475f281878526052.patch?full_index=1";
+> +      includes = [ "CMakeLists.txt" ];
 
-P sure the """rule""" is to only use `fetchpatch2` when there's a legitimate reason why `fetchpatch` wouldn't work, i.e. a patch that does renames. Don't see why `fetchpatch2` would be necessary here.
+This is the only file that gets changed by the patch, so this is unnecessary.
