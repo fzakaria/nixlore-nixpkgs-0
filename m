@@ -1,33 +1,27 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] catppuccin: add SchweGELBin as maintainer
-Date: Tue, 07 Oct 2025 12:49:05 +0000
-Message-ID: <449495.patch.1eb755cbef9f@nixpkgs.nixlore.dev>
-In-Reply-To: <449495@nixpkgs.nixlore.dev>
-References: <449495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxml2: fix attribute normalization regression
+Date: Tue, 07 Oct 2025 12:49:59 +0000
+Message-ID: <449464.rc2410522863@nixpkgs.nixlore.dev>
+In-Reply-To: <449464.patch.dedd3c3f5344@nixpkgs.nixlore.dev>
+References: <449464@nixpkgs.nixlore.dev> <449464.patch.dedd3c3f5344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449495/commits/1eb755cbef9f630c48b0703176be43ffd6b1f8d3
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449464#discussion_r2410522863
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catppuccin/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -58,6 +58,15 @@ let
+> [...]
+>          hash = "sha256-jumHSiIMDzqG2hvPUdcBP8LsszcU+loOY+vqEh/0Yqo=";
+>        };
+> +      extraPatches = [
+> +        # Fixes a regression in attribute normalization.
+> +        # Also see https://www.postgresql.org/message-id/flat/0756AC61-FBA3-46E2-B3C2-19B58B65EBDC%2540yesql.se
+> +        # To be removed with 2.15.1.
+> +        (fetchpatch2 {
+> +          url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/da45a190f718e8e2f0e3d2a6325ffa23abc8b90c.patch";
 
-diff --git a/pkgs/by-name/ca/catppuccin/package.nix b/pkgs/by-name/ca/catppuccin/package.nix
-index 00b3d0b3477e..d6ae9a5e091a 100644
---- a/pkgs/by-name/ca/catppuccin/package.nix
-+++ b/pkgs/by-name/ca/catppuccin/package.nix
-@@ -334,6 +334,9 @@ lib.checkListOfEnum "${pname}: variant" validVariants [ variant ] lib.checkListO
-       homepage = "https://catppuccin.com";
-       license = lib.licenses.mit;
-       platforms = lib.platforms.all;
--      maintainers = [ lib.maintainers.khaneliman ];
-+      maintainers = with lib.maintainers; [
-+        khaneliman
-+        SchweGELBin
-+      ];
-     };
-   }
+Nit: I think it's risky to use `fetchpatch2` without some `?full_index` thing?  More reliable to have `fetchpatch` otherwise IIRC.
