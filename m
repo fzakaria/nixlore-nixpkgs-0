@@ -1,34 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nixos/immich: fix eval with `settings == null`
-Date: Tue, 07 Oct 2025 17:44:30 +0000
-Message-ID: <449581.patch.205e8ae42e84@nixpkgs.nixlore.dev>
-In-Reply-To: <449581@nixpkgs.nixlore.dev>
-References: <449581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop drewrisinger
+Date: Tue, 07 Oct 2025 17:45:11 +0000
+Message-ID: <449583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/205e8ae42e843605daadb28e59b8304103f1d4d3
-X-GitHub-Login: Sander-Mirck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449583
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the module without declarative settings previously failed with
+Hasn't been active in Nixpkgs since 2023 ([authorship](https://github.com/NixOS/nixpkgs/issues?q=author%3Adrewrisinger), [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Adrewrisinger)), which is longer than what's described in [maintainers/README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), making them eligible to removal from Nixpkgs.
 
-    error: attribute 'settingsFile' missing
+Drew, you have 1 (one) week (until 18:00 GMT on Oct 14) to object this, or you can approve this PR and make it merge earlier. Even if you don't make it, you're still welcome back.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/web-apps/immich.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index c1958ffffd2e..5d89a2757863 100644
---- a/nixos/modules/services/web-apps/immich.nix
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -377,7 +377,7 @@ in
-         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
-         IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
-       }
--      // lib.optionalAttrs (cfg.settings != null || cfg.settingsFile != null) {
-+      // lib.optionalAttrs (cfg.settings != null) {
-         IMMICH_CONFIG_FILE = "/run/immich/config.json";
-       };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449583
+base-commit: ec4d63deb222b65b475150097da36822ea573b62
