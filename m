@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syshud: 0-unstable-2025-08-18 -> 0-unstable-2025-10-06
-Date: Tue, 07 Oct 2025 16:38:07 +0000
-Message-ID: <449534.merged.1759855087@nixpkgs.nixlore.dev>
-In-Reply-To: <449534@nixpkgs.nixlore.dev>
-References: <449534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] fetchedMavenDeps: support proxy and custom cacerts #420608
+Date: Tue, 07 Oct 2025 16:41:35 +0000
+Message-ID: <449542.merged.1759855295@nixpkgs.nixlore.dev>
+In-Reply-To: <449542@nixpkgs.nixlore.dev>
+References: <449542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449534
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449542
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a5b5b0606d4c7b7d20bdb6ea7fb6f2d8955973b.
+Merged into release-25.05 as 7a2cae0de567fd8408f5423624a6b15fe6278d7d.
