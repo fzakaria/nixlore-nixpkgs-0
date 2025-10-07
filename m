@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.torch:_ensure_torch_compile_can?= =?utf-8?q?_find_and_use_gcc_from=E2=80=A6?=
-Date: Tue, 07 Oct 2025 16:04:09 +0000
-Message-ID: <446105.merged.1759853049@nixpkgs.nixlore.dev>
-In-Reply-To: <446105@nixpkgs.nixlore.dev>
-References: <446105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
+Date: Tue, 07 Oct 2025 20:17:49 +0000
+Message-ID: <446211.c3378568077@nixpkgs.nixlore.dev>
+In-Reply-To: <446211@nixpkgs.nixlore.dev>
+References: <446211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446105
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211#issuecomment-3378568077
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c4a4c2a492de2b33acdf3b7020b4cdd9813cb1.
+@sikmir, could you take another look when you get a chance? Thanks :)
