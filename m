@@ -1,39 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IntangibleW" <IntangibleW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airwindows: 0-unstable-2025-09-20 -> 0-unstable-2025-10-05
-Date: Tue, 07 Oct 2025 12:12:44 +0000
-Message-ID: <449486.patch.eef6e8a81b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <449486@nixpkgs.nixlore.dev>
-References: <449486@nixpkgs.nixlore.dev>
+Subject: rime-ice: input schema not displayed
+Date: Tue, 07 Oct 2025 12:13:22 +0000
+Message-ID: <449487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449486/commits/eef6e8a81b6cce94f88f78eaa97ecdb5152dab27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449487
+X-GitHub-Login: IntangibleW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/airwindows/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ai/airwindows/package.nix b/pkgs/by-name/ai/airwindows/package.nix
-index 4b318e98d64b..767d6522c18d 100644
---- a/pkgs/by-name/ai/airwindows/package.nix
-+++ b/pkgs/by-name/ai/airwindows/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation {
-   pname = "airwindows";
--  version = "0-unstable-2025-09-20";
-+  version = "0-unstable-2025-10-05";
- 
-   src = fetchFromGitHub {
-     owner = "airwindows";
-     repo = "airwindows";
--    rev = "3381f94bfef51551e3b060f45057ab613129fb35";
--    hash = "sha256-6CUAAxuqfEMb4zhrkBLHccFfaSHhP/PTiBFJAZmFMnE=";
-+    rev = "5889ed48beefd556adca76ed3e4b1b4982531dbd";
-+    hash = "sha256-zpuzKpuYGe0xpUrBeWpaCYEBy9mGOX5R3LAeiWPCQ3s=";
-   };
- 
-   # we patch helpers because honestly im spooked out by where those variables
+- Unstable (25.11)
+
+### Describe the bug
+
+I want to use `rime-ice` as my rime input schema and followed longDescription of the package but it didn't work.
+
+### Steps to reproduce
+
+1. Add following to 'configuration.nix'.
+```nix
+i18n.inputMethod = {
+  enable = true;
+    type = "fcitx5";
+    fcitx5 = {
+      addons = with pkgs; [
+        fcitx5-rime
+        rime-ice
+      ];
+      waylandFrontend = true;
+  };
+};
+```
+2. Add following to '$HOME/.local/share/fcitx5/rime/default.custom.yaml'.
+```
+patch:
+  __include: rime_ice_suggestion:/
+```
+3. Redeploy rime.
+
+### Expected behaviour
+
+"雾凇拼音" should be displayed in rime's input schemas but it didn't.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/4d74da8d-fa8d-4dfe-b7b2-59b7c2031d1a
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.49, NixOS, 25.11 (Xantusia), 25.11.20251002.7df7ff7`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/9v6qa656sq3xc58vkxslqy646p0ajj61-source`
+```
+### Notify maintainers
+
+@Moraxyc
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449487
