@@ -1,51 +1,29 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.14.0 -> 0.14.5
-Date: Tue, 07 Oct 2025 10:05:13 +0000
-Message-ID: <449443.c3376109158@nixpkgs.nixlore.dev>
-In-Reply-To: <449443@nixpkgs.nixlore.dev>
-References: <449443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
+Date: Tue, 07 Oct 2025 10:08:05 +0000
+Message-ID: <449426.c3376119194@nixpkgs.nixlore.dev>
+In-Reply-To: <449426@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449443#issuecomment-3376109158
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#issuecomment-3376119194
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**networkmanagerapplet** package installs its own autostart entry at `etc/xdg/autostart/nm-applet.desktop`, which will then be linked if [xdg.autostart.enable](https://search.nixos.org/options?channel=unstable&show=xdg.autostart.enable&query=xdg.autostart) is set to true (the default)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is slightly problematic - COSMIC already provides its own network applet by default, meaning two network applets will be running at the same time.
 
-Command: `nixpkgs-review pr 449443`
-Commit: [`9a414754ecebe2de6b020194c663e445624fc870`](https://github.com/NixOS/nixpkgs/commit/9a414754ecebe2de6b020194c663e445624fc870) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a414754ecebe2de6b020194c663e445624fc870..pull/449443/head))
-Merge: [`b2a4e1ee5a21963bc2574178914f285528f29b7b`](https://github.com/NixOS/nixpkgs/commit/b2a4e1ee5a21963bc2574178914f285528f29b7b)
+We could address this by explicitly disabling the **nm-applet** autostart service via
+```
+"app-nm\\x2dapplet@autostart" = {
+  enable = false;
+};
+```
+but this approach is a little hacky
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18308916775
+Another alternative is to patch **networkmanagerapplet** by adding `NotShowIn=COSMIC` to the `nm-applet.desktop`, but I'm not fully certain how this works.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- opencode
+I'm open to ideas and discussion here 🙂
