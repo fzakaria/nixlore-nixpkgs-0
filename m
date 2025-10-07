@@ -1,20 +1,31 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: fix build against cmake 4
-Date: Tue, 07 Oct 2025 19:54:08 +0000
-Message-ID: <449358.r3311648917@nixpkgs.nixlore.dev>
-In-Reply-To: <449358@nixpkgs.nixlore.dev>
-References: <449358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] animatch: fix build with cmake 4
+Date: Tue, 07 Oct 2025 19:54:36 +0000
+Message-ID: <449327.rc2411741735@nixpkgs.nixlore.dev>
+In-Reply-To: <449327.rc2411698373@nixpkgs.nixlore.dev>
+References: <449327@nixpkgs.nixlore.dev> <449327.rc2411698373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449358#pullrequestreview-3311648917
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449327#discussion_r2411741735
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/animatch/package.nix b/pkgs/by-name/an/animatch/package.nix
+> @@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-zBV45WMAXtCpPPbDpr04K/a9UtZ4KLP9nUauBlbhrFo=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace libsuperderpy/src/3rdparty/cimgui/CMakeLists.txt --replace-fail \
+> +      'cmake_minimum_required(VERSION 3.1)' \
+> +      'cmake_minimum_required(VERSION 4.0)'
 
-depends on https://github.com/NixOS/nixpkgs/pull/449352, but picking both of these to a shared branch, the build does indeed succeed.
-https://github.com/user-attachments/assets/f67230e7-ff7e-4fae-9bf7-57b312c81e45
+> Shouldn't this be 3.10? 4.0 seems excessively high of a requirement...
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+isn't the idea that, if we're fixing this by patching instead of working with upstream (inactive), i should bump this as high as i can so that we aren't doing the same thing once (e.g.) cmake 5 drops compat with cmake 3.x? (maybe `cmake_minimum_required(VERSION 3.1...4.0)` expresses that better).
+
+> There is also a 1.0.3 tag
+
+our animatch is using that tag: this is for a vendored (via git submodule) dependency (libsuperderpy/.../cimgui).
