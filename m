@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] kirsch: 0.7.0 -> 0.7.1
-Date: Tue, 07 Oct 2025 17:43:37 +0000
-Message-ID: <449581.patch.c230e64aa30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] terraform-providers: drop outdated aliases and overrides
+Date: Tue, 07 Oct 2025 17:43:38 +0000
+Message-ID: <449581.patch.5c96cc7a1595@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/c230e64aa30a3a1c40057d8d22aa645325890b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/5c96cc7a15956eea8ccd0a67f72756c480d6a78a
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kirsch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/default.nix   | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kirsch/package.nix b/pkgs/by-name/ki/kirsch/package.nix
-index def9b6a38753..7549cb972203 100644
---- a/pkgs/by-name/ki/kirsch/package.nix
-+++ b/pkgs/by-name/ki/kirsch/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kirsch";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchzip {
-     url = "https://github.com/molarmanful/kirsch/releases/download/v${finalAttrs.version}/kirsch-release_v${finalAttrs.version}.zip";
--    hash = "sha256-VGkZ4pWR83SpDd3osLEmmsSecGpAaHiQ5apRcxa8EhA=";
-+    hash = "sha256-10GuvGeiJAdMRnvBdyRojQwJ36CnlJ6cdj2jxcIQbZw=";
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index a861f464e45b..505366734d04 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   buildGoModule,
+-  buildGo125Module,
+   fetchFromGitHub,
+   fetchFromGitLab,
+   callPackage,
+@@ -103,15 +102,11 @@ let
+       mkProviderFetcher = fetchFromGitLab;
+       owner = "gitlab-org";
+     };
+-    # actions update always fails but can't reproduce the failure.
+-    heroku = automated-providers.heroku.override { spdx = "MPL-2.0"; };
+     # mkisofs needed to create ISOs holding cloud-init data and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
+     libvirt = automated-providers.libvirt.overrideAttrs (_: {
+       propagatedBuildInputs = [ cdrtools ];
+     });
+     minio = automated-providers.minio.override { spdx = "AGPL-3.0-only"; };
+-    # requires go >= 1.25.0
+-    talos = automated-providers.talos.override { mkProviderGoModule = buildGo125Module; };
    };
  
-   nativeBuildInputs = [ xorg.mkfontscale ];
+   # Put all the providers we not longer support in this list.
+@@ -121,9 +116,7 @@ let
+         name: date: throw "the ${name} terraform provider has been archived by upstream on ${date}";
+       removed = name: date: throw "the ${name} terraform provider removed from nixpkgs on ${date}";
+     in
+-    lib.optionalAttrs config.allowAliases {
+-      fly = archived "fly" "2023/10";
+-    };
++    lib.optionalAttrs config.allowAliases { };
+ 
+   # excluding aliases, used by terraform-full
+   actualProviders = automated-providers // special-providers;
