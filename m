@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages.buildLuarocksPackages: build package BEFORE testing package
-Date: Tue, 07 Oct 2025 18:17:51 +0000
-Message-ID: <448444.rc2411509377@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 18:20:47 +0000
+Message-ID: <448444.rc2411518635@nixpkgs.nixlore.dev>
 In-Reply-To: <448444.rc2403881606@nixpkgs.nixlore.dev>
 References: <448444@nixpkgs.nixlore.dev> <448444.rc2403881606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411509377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411518635
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          nix_debug "ROCKSPEC $rockspecFilename"
 > +          luarocks $LUAROCKS_EXTRA_ARGS make --deps-mode=all --tree=$out ''${rockspecFilename}
 
-yeah... That would have been helpful...
+I... I have no clue whatsoever how luarocks finds where the built package is for tests anymore?
 
-Thanks...
+Why does this work without doing --tree
+
+I'm a little confused by that. It does work tho? I think its auto caching where it built that rock to last to for luarocks test
