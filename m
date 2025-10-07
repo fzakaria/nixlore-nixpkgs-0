@@ -1,15 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.7.2 -> 2.7.3
-Date: Tue, 07 Oct 2025 07:40:47 +0000
-Message-ID: <446686.merged.1759822847@nixpkgs.nixlore.dev>
-In-Reply-To: <446686@nixpkgs.nixlore.dev>
-References: <446686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud32: init at 32.0.0
+Date: Tue, 07 Oct 2025 08:52:12 +0000
+Message-ID: <446632.c3375852338@nixpkgs.nixlore.dev>
+In-Reply-To: <446632@nixpkgs.nixlore.dev>
+References: <446632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446686
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446632#issuecomment-3375852338
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fc80abab7bb421eb6116cbbb8ddfeced3afe90c5.
+> Same here, but is it specifically about this new major version? I don't really get what you are asking for.
+
+I'm mostly asking because it was a red X in the setup check in the admin panel after deploying nc32.
+And last time I kept something red in there it resulted in a bunch of support questions from people after that.
