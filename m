@@ -1,37 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: fix build against CMake >= 3.5
-Date: Tue, 07 Oct 2025 19:36:06 +0000
-Message-ID: <449510.c3378445087@nixpkgs.nixlore.dev>
-In-Reply-To: <449510@nixpkgs.nixlore.dev>
-References: <449510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] animatch: fix build with cmake 4
+Date: Tue, 07 Oct 2025 19:36:28 +0000
+Message-ID: <449327.rc2411698373@nixpkgs.nixlore.dev>
+In-Reply-To: <449327.patch.f3868b2591b1@nixpkgs.nixlore.dev>
+References: <449327@nixpkgs.nixlore.dev> <449327.patch.f3868b2591b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449510#issuecomment-3378445087
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449327#discussion_r2411698373
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/an/animatch/package.nix b/pkgs/by-name/an/animatch/package.nix
+> @@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-zBV45WMAXtCpPPbDpr04K/a9UtZ4KLP9nUauBlbhrFo=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace libsuperderpy/src/3rdparty/cimgui/CMakeLists.txt --replace-fail \
+> +      'cmake_minimum_required(VERSION 3.1)' \
+> +      'cmake_minimum_required(VERSION 4.0)'
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 449510`
-Commit: [`e09fece840827cc5ac2e61fcde97d4acbcd0b1d6`](https://github.com/NixOS/nixpkgs/commit/e09fece840827cc5ac2e61fcde97d4acbcd0b1d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e09fece840827cc5ac2e61fcde97d4acbcd0b1d6..pull/449510/head))
-Merge: [`2548b5d8efcc834965f920caa409f86ddde000ea`](https://github.com/NixOS/nixpkgs/commit/2548b5d8efcc834965f920caa409f86ddde000ea)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323143513
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolphin-emu
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolphin-emu
+Shouldn't this be `3.10`? 4.0 seems excessively high of a requirement...
+There is also a 1.0.3 tag: https://gitlab.com/HolyPangolin/animatch/-/tags/v1.0.3, though it is not marked as release. That updates the cmake min version to 3.7 (which builds for now, but will be deprecated later). Still it may make sense to do that update too, not sure.
