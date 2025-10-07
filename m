@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipu6-camera-hal: fix build with cmake4
-Date: Tue, 07 Oct 2025 09:27:54 +0000
-Message-ID: <449406.c3375980706@nixpkgs.nixlore.dev>
-In-Reply-To: <449406@nixpkgs.nixlore.dev>
-References: <449406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] skytemple, armips: fix compilation and remove indirectly vulnerable webkitgtk_4_0
+Date: Tue, 07 Oct 2025 09:27:58 +0000
+Message-ID: <449192.c3375980951@nixpkgs.nixlore.dev>
+In-Reply-To: <449192@nixpkgs.nixlore.dev>
+References: <449192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449406#issuecomment-3375980706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192#issuecomment-3375980951
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449406`
-Commit: [`aa338e337bebbee21f86586b64cdd6b41d041ac8`](https://github.com/NixOS/nixpkgs/commit/aa338e337bebbee21f86586b64cdd6b41d041ac8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa338e337bebbee21f86586b64cdd6b41d041ac8..pull/449406/head))
-Merge: [`30206650415c3efb27d0d1fa2709d89f37c07f82`](https://github.com/NixOS/nixpkgs/commit/30206650415c3efb27d0d1fa2709d89f37c07f82)
+Command: `nixpkgs-review pr 449192`
+Commit: [`b71ac1c6c4f1f833a5fc9f7f99ea1af91a18b71d`](https://github.com/NixOS/nixpkgs/commit/b71ac1c6c4f1f833a5fc9f7f99ea1af91a18b71d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b71ac1c6c4f1f833a5fc9f7f99ea1af91a18b71d..pull/449192/head))
+Merge: [`1cd7a9be9112d5f199fed418e3d09dd7c7581d50`](https://github.com/NixOS/nixpkgs/commit/1cd7a9be9112d5f199fed418e3d09dd7c7581d50)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307620576
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307653211
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :x: 2 packages failed to build:
 
-- gst_all_1.icamerasrc-ipu6
-- gst_all_1.icamerasrc-ipu6ep
-- gst_all_1.icamerasrc-ipu6epmtl
-- ipu6-camera-hal
-- ipu6ep-camera-hal
-- ipu6epmtl-camera-hal
+- skytemple
+- skytemple.dist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :x: 2 packages failed to build:
+
+- skytemple
+- skytemple.dist
