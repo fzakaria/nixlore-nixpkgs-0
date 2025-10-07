@@ -1,57 +1,58 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixVersions.nix_2_32: init at 2.32.0
-Date: Tue, 07 Oct 2025 21:52:15 +0000
-Message-ID: <449668.patch.46a5936eecef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] packaging: Build without symbolic interposition on GCC
+Date: Tue, 07 Oct 2025 21:52:16 +0000
+Message-ID: <449668.patch.c1e3ab069ccb@nixpkgs.nixlore.dev>
 In-Reply-To: <449668@nixpkgs.nixlore.dev>
 References: <449668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449668/commits/46a5936eecefd6eb8bdd67f9dace188f3d84993c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449668/commits/c1e3ab069ccb4d4ca645c3fff0dc95f4ec26c54e
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.31.2...2.32.0
+This turns out to be a big problem for performance of Bison
+generated code, that for whatever reason cannot be made internal
+to the shared library. This causes GCC to make a bunch of function
+calls go through PLT. Ideally these hot functions (like move/copy ctor) could become
+inline in upstream Bison. That will make sure that GCC can do interprocedular
+optimizations without -fno-semantic-interposition [^]. Considering that
+LLVM already does inlining and whatnot is a good motivation for this change.
+I don't know of any case where Nix relies on LD_PRELOAD tricks for the shared
+libraries in production use-cases.
 
-Changelog: https://discourse.nixos.org/t/nix-2-32-0-released/70528
-
-The `nixVersions.latest` link is updated as well.
+[^]: https://maskray.me/blog/2021-05-09-fno-semantic-interposition
 ---
- pkgs/tools/package-management/nix/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../nix/modular/packaging/components.nix       | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 72f93b261e61..ee010b6a3e04 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -179,6 +179,20 @@ lib.makeExtensible (
+diff --git a/pkgs/tools/package-management/nix/modular/packaging/components.nix b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+index bbca2d7e7d44..f140fb4a9f49 100644
+--- a/pkgs/tools/package-management/nix/modular/packaging/components.nix
++++ b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+@@ -154,6 +154,24 @@ let
+   };
  
-       nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
+   mesonLibraryLayer = finalAttrs: prevAttrs: {
++    preConfigure =
++      let
++        interpositionFlags = [
++          "-fno-semantic-interposition"
++          "-Wl,-Bsymbolic-functions"
++        ];
++      in
++      # NOTE: By default GCC disables interprocedular optimizations (in particular inlining) for
++      # position-independent code and thus shared libraries.
++      # Since LD_PRELOAD tricks aren't worth losing out on optimizations, we disable it for good.
++      # This is not the case for Clang, where inlining is done by default even without -fno-semantic-interposition.
++      # https://reviews.llvm.org/D102453
++      # https://fedoraproject.org/wiki/Changes/PythonNoSemanticInterpositionSpeedup
++      prevAttrs.preConfigure or ""
++      + lib.optionalString stdenv.cc.isGNU ''
++        export CFLAGS="''${CFLAGS:-} ${toString interpositionFlags}"
++        export CXXFLAGS="''${CXXFLAGS:-} ${toString interpositionFlags}"
++      '';
+     outputs = prevAttrs.outputs or [ "out" ] ++ [ "dev" ];
+   };
  
-+      nixComponents_2_32 = nixDependencies.callPackage ./modular/packages.nix rec {
-+        version = "2.32.0";
-+        inherit (self.nix_2_31.meta) maintainers teams;
-+        otherSplices = generateSplicesForNixComponents "nixComponents_2_32";
-+        src = fetchFromGitHub {
-+          owner = "NixOS";
-+          repo = "nix";
-+          tag = version;
-+          hash = "sha256-OOd7dFe0tX0CVPygR7U6cqs5fiJAvFO1el1QmjDG1GM=";
-+        };
-+      };
-+
-+      nix_2_32 = addTests "nix_2_32" self.nixComponents_2_32.nix-everything;
-+
-       nixComponents_git = nixDependencies.callPackage ./modular/packages.nix rec {
-         version = "2.32pre20250919_${lib.substring 0 8 src.rev}";
-         inherit maintainers teams;
-@@ -193,7 +207,7 @@ lib.makeExtensible (
- 
-       git = addTests "git" self.nixComponents_git.nix-everything;
- 
--      latest = self.nix_2_31;
-+      latest = self.nix_2_32;
- 
-       # Read ./README.md before bumping a major release
-       stable = addFallbackPathsCheck self.nix_2_31;
