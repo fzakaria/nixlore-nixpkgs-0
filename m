@@ -1,15 +1,15 @@
-From: "Soup-64" <Soup-64@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: piper-tts
-Date: Tue, 07 Oct 2025 18:20:56 +0000
-Message-ID: <449596.c3378058037@nixpkgs.nixlore.dev>
-In-Reply-To: <449596@nixpkgs.nixlore.dev>
-References: <449596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: 2.1.6 -> 2.1.7
+Date: Tue, 07 Oct 2025 18:21:15 +0000
+Message-ID: <449579.merged.1759861275@nixpkgs.nixlore.dev>
+In-Reply-To: <449579@nixpkgs.nixlore.dev>
+References: <449579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449596#issuecomment-3378058037
-X-GitHub-Login: Soup-64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449579
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ucd-tools` is the one that breaks the job, I think it's pulled in by espeak-ng though there may be more broken deps.
+Merged into master as ffb6e27258dc4631dad539fa3429bb1a7e137752.
