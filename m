@@ -1,57 +1,83 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/crashdump: implement automatic kernel panic log dumps
-Date: Tue, 07 Oct 2025 16:34:45 +0000
-Message-ID: <449565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makedumpfile: init at 1.7.8
+Date: Tue, 07 Oct 2025 16:34:46 +0000
+Message-ID: <449565.patch.6d2b8bb8deb8@nixpkgs.nixlore.dev>
+In-Reply-To: <449565@nixpkgs.nixlore.dev>
+References: <449565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449565/commits/6d2b8bb8deb8019b42b351237665b2c2fda11d0d
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my initial implementation of automatic kernel panic dumping. There are multiple way to achieve this. Some distros choose to use `pstore` instead of crashkernel. Perhaps we can do the same.
-
-Some other to-dos include making the log path configurable and allowing additional parameters to makedumpfile.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/ma/makedumpfile/package.nix | 57 ++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ma/makedumpfile/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449565
-base-commit: e72805e84ddfbf85a281cfbe9808d6edefd360a3
+diff --git a/pkgs/by-name/ma/makedumpfile/package.nix b/pkgs/by-name/ma/makedumpfile/package.nix
+new file mode 100644
+index 000000000000..f5fbd33f183f
+--- /dev/null
++++ b/pkgs/by-name/ma/makedumpfile/package.nix
+@@ -0,0 +1,57 @@
++{
++  bzip2,
++  elfutils,
++  fetchFromGitHub,
++  lib,
++  stdenv,
++  zlib,
++  zstd,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "makedumpfile";
++  version = "1.7.8";
++
++  src = fetchFromGitHub {
++    owner = "makedumpfile";
++    repo = "makedumpfile";
++    tag = finalAttrs.version;
++    hash = "sha256-xUYIvNf7Td/PJreuadMTUwy0XaSQVes/9ltrJNiAwVw=";
++  };
++
++  buildInputs = [
++    bzip2
++    zstd
++    elfutils
++    zlib
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace '/usr/share' "/share"
++  '';
++
++  makeFlags = [
++    "USEZSTD=on"
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
++    "LINKTYPE=dynamic"
++  ];
++
++  installFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "SBINDIR=bin"
++  ];
++
++  postInstall = ''
++    ln -s bin $out/sbin
++  '';
++
++  meta = {
++    homepage = "https://github.com/makedumpfile/makedumpfile";
++    description = "Make Linux crash dump small by filtering and compressing pages";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ Scrumplex ];
++    mainProgram = "makedumpfile";
++    platforms = lib.platforms.linux;
++  };
++})
