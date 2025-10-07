@@ -1,26 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.9.1 -> 1.10
-Date: Tue, 07 Oct 2025 18:06:26 +0000
-Message-ID: <449555.rc2411483465@nixpkgs.nixlore.dev>
-In-Reply-To: <449555.patch.e3413884e6fb@nixpkgs.nixlore.dev>
-References: <449555@nixpkgs.nixlore.dev> <449555.patch.e3413884e6fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playball: init at 3.2.0
+Date: Tue, 07 Oct 2025 18:12:25 +0000
+Message-ID: <449374.c3378030351@nixpkgs.nixlore.dev>
+In-Reply-To: <449374@nixpkgs.nixlore.dev>
+References: <449374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449555#discussion_r2411483465
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449374#issuecomment-3378030351
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-> @@ -60,6 +61,16 @@ rustPlatform.buildRustPackage {
->      dbus
->    ];
->  
-> +  nativeCheckInputs = [
-> +    gitMinimal
-> +  ];
-> +
-> +  preCheck = ''
+> A `nix run .#playball` didn't reveal any issues.
 
-You could use `gitSetupHook` instead too ! https://github.com/NixOS/nixpkgs/pull/402320
+yeah, all my suggestions were zero-rebuild
+
+also a general tip: build packages from a local Nixpkgs clone with flakeless `nix-build -A PACKAGE`, which doesn't waste time (and your drive's longevity) to copy the entire Git tree of Nixpkgs into the store
