@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
-Date: Tue, 07 Oct 2025 18:18:45 +0000
-Message-ID: <443183.c3378051345@nixpkgs.nixlore.dev>
-In-Reply-To: <443183@nixpkgs.nixlore.dev>
-References: <443183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: disable more flaky tests
+Date: Tue, 07 Oct 2025 19:33:45 +0000
+Message-ID: <443250.merged.1759865625@nixpkgs.nixlore.dev>
+In-Reply-To: <443250@nixpkgs.nixlore.dev>
+References: <443250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3378051345
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443250
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone, this makes a lot of headache disappear for me :)
+Merged into staging as 20c5f5e3199eaea98eb7c015bfcaa67ba5ec48b9.
