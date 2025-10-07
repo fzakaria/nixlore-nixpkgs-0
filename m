@@ -1,73 +1,51 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.slack-bolt: 1.23.0 -> 1.26.0
-Date: Tue, 07 Oct 2025 19:35:37 +0000
-Message-ID: <449621.patch.934753c69144@nixpkgs.nixlore.dev>
-In-Reply-To: <449621@nixpkgs.nixlore.dev>
-References: <449621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocover-cobertura: 1.3.0 -> 1.4.0
+Date: Tue, 07 Oct 2025 19:36:38 +0000
+Message-ID: <449586.c3378446686@nixpkgs.nixlore.dev>
+In-Reply-To: <449586@nixpkgs.nixlore.dev>
+References: <449586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449621/commits/934753c691447aa70a66563b56da68b5e4029abf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449586#issuecomment-3378446686
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/slackapi/bolt-python/releases/tag/v1.26.0
----
- .../python-modules/slack-bolt/default.nix     | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
-index 34b47d9bd157..8cae5fd6f945 100644
---- a/pkgs/development/python-modules/slack-bolt/default.nix
-+++ b/pkgs/development/python-modules/slack-bolt/default.nix
-@@ -34,27 +34,23 @@
- 
-   # tests
-   docker,
--  pytest-asyncio,
-+  pytest-asyncio_0,
-   pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "slack-bolt";
--  version = "1.23.0";
-+  version = "1.26.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "bolt-python";
-     tag = "v${version}";
--    hash = "sha256-Aq7vLkrTeBVsY+xVwQhFmSqq8ik0yHEmPANtKyJZKTw=";
-+    hash = "sha256-5VbljuIYuPNPVZ6OwK9GV0ZyCNtMH7aPogOoBaaVb5A=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail '"pytest-runner==6.0.1",' ""
--  '';
--
-   build-system = [ setuptools ];
- 
-   dependencies = [ slack-sdk ];
-@@ -89,15 +85,12 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     docker
--    pytest-asyncio
-+    pytest-asyncio_0
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
-   ]
-   ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
--  preCheck = ''
--    export HOME="$(mktemp -d)"
--  '';
--
-   __darwinAllowLocalNetworking = true;
- 
-   disabledTestPaths = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449586`
+Commit: [`452c67e7537e4f33ab990832b68d3be36027db71`](https://github.com/NixOS/nixpkgs/commit/452c67e7537e4f33ab990832b68d3be36027db71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/452c67e7537e4f33ab990832b68d3be36027db71..pull/449586/head))
+Merge: [`d1d38aefd1b8f57581d775dfc228d9626f03e840`](https://github.com/NixOS/nixpkgs/commit/d1d38aefd1b8f57581d775dfc228d9626f03e840)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323138170
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gocover-cobertura
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gocover-cobertura
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gocover-cobertura
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gocover-cobertura
