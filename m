@@ -1,57 +1,55 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.pystd:_0.17.0_=E2=86=92_0.18.0?=
-Date: Tue, 07 Oct 2025 16:20:43 +0000
-Message-ID: <449557.patch.60a5dfd9529b@nixpkgs.nixlore.dev>
-In-Reply-To: <449557@nixpkgs.nixlore.dev>
-References: <449557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.sphinx-prompt: relax unnecessary deps
+Date: Tue, 07 Oct 2025 16:23:34 +0000
+Message-ID: <449558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449557/commits/60a5dfd9529b764daec4769757ef9b11c1616aa7
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449558
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- Support for Python 3.14
-- Deprecate the `read_size` and `write_size` parameters of `ZstdFile` and `SeekableZstdFile`
-- Deprecate `richmem_compress` and `RichMemZstdCompressor`
-- Rework documentation to suggest using `compression.zstd` from Python stdlib, and provide a migration guide
-- Include the `zstd` library license in package distributions
+Loosens the remaining unnecessary deps to avoid failing on them.
 
-https://github.com/Rogdham/pyzstd/blob/0.18.0/CHANGELOG.md
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pyzstd/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
-index fac7f269a108..6f5393fa7a7b 100644
---- a/pkgs/development/python-modules/pyzstd/default.nix
-+++ b/pkgs/development/python-modules/pyzstd/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyzstd";
--  version = "0.17.0";
-+  version = "0.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Rogdham";
-     repo = "pyzstd";
-     tag = version;
--    hash = "sha256-PICYdB/xu/q2wjbkF2nziZt8z8PmzJ5eM+Yq0rpLfEU=";
-+    hash = "sha256-15+GqJ/AMYs1R9ywo+muNVVbPkkzTMj//Zn/PPI+MCI=";
-   };
- 
-   postPatch = ''
-@@ -26,6 +26,9 @@ buildPythonPackage rec {
-     # required for Python 3.9 under Windows
-     substituteInPlace pyproject.toml \
-         --replace-fail '"setuptools>=64,<74"' '"setuptools"'
-+
-+    # pyzst needs a copy of upstream zstd's license
-+    ln -s ${zstd-c.src}/LICENSE zstd
-   '';
- 
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449558
+base-commit: a3ba392ca5116519dddcd98716b33d6e24bb2c97
