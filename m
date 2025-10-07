@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-hyprland: 0-unstable-2025-08-21 -> 0-unstable-2025-10-06
-Date: Tue, 07 Oct 2025 02:13:53 +0000
-Message-ID: <449323.patch.58dafa63001e@nixpkgs.nixlore.dev>
-In-Reply-To: <449323@nixpkgs.nixlore.dev>
-References: <449323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] allegro5: fix build with cmake 4
+Date: Tue, 07 Oct 2025 02:14:03 +0000
+Message-ID: <449324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449323/commits/58dafa63001e26917046914a687ba92cc7789d4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449324
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ii/iio-hyprland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+tracking issue for cmake 4 build failures: https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/pkgs/by-name/ii/iio-hyprland/package.nix b/pkgs/by-name/ii/iio-hyprland/package.nix
-index 137dff309b13..95f364565ceb 100644
---- a/pkgs/by-name/ii/iio-hyprland/package.nix
-+++ b/pkgs/by-name/ii/iio-hyprland/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation {
-   pname = "iio-hyprland";
--  version = "0-unstable-2025-08-21";
-+  version = "0-unstable-2025-10-06";
- 
-   src = fetchFromGitHub {
-     owner = "JeanSchoeller";
-     repo = "iio-hyprland";
--    rev = "282f38c700ebf0b69df5aae40134d56e4cd67775";
--    hash = "sha256-mzp2KV9SAsZL/exXSZHFPArcTV8uh3LXufADKX4ppEU=";
-+    rev = "801c4722ea678ddf103fc0ff4c3c0211d13ad046";
-+    hash = "sha256-asLtzpUbwr+Wq2uQvITORBnrxh/mIZneYyfhdsElTeI=";
-   };
- 
-   buildInputs = [ dbus ];
+also enabled strictDeps. diffed the package with and without it -- looks the same. i've been using `pkgsCross.aarch64-multiplatform.allegro5` where `strictDeps` is implicitly set true, and that's been fine.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449324
+base-commit: 1702ea612d5a13c9f7e328ea405bd08bd1747177
