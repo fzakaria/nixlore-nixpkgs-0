@@ -1,57 +1,40 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tensorflow-bin: fix cuda routines that require jit
-Date: Tue, 07 Oct 2025 21:31:51 +0000
-Message-ID: <449662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tensorflow-bin: fix cuda routines that require jit
+Date: Tue, 07 Oct 2025 21:31:52 +0000
+Message-ID: <449662.patch.98ad6ca1174a@nixpkgs.nixlore.dev>
+In-Reply-To: <449662@nixpkgs.nixlore.dev>
+References: <449662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449662/commits/98ad6ca1174a8fd78e53c1d99769b7fbc8017d99
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change (or $XLA_FLAGS set properly), errors like this would crop up, resulting in JIT compilation failures:
-```
+Without this change (or $XLA_FLAGS set properly), errors like this would
+crop up, resulting in JIT compilation failures:
+
 2025-10-07 17:29:56.600986: W external/local_xla/xla/service/gpu/llvm_gpu_backend/default/nvptx_libdevice_path.cc:40] Can't find libdevice directory ${CUDA_DIR}/nvvm/libdevice. This may result in compilation or runtime failures, if the program we try to run uses routines from libdevice.
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/tensorflow/bin.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449662
-base-commit: 032d5795345c8684a6fed8fa4c2b48e40340ffd3
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index ddbdedd266e1..f15160a2c31c 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -205,7 +205,12 @@ buildPythonPackage rec {
+           ''}
+         done
+       ''
+-    );
++    )
++    # Symlink nvcc besides TensorFlow so that routines that require JIT can work
++    # properly.
++    + lib.optionalString cudaSupport ''
++      ln -s ${cudaPackages.cuda_nvcc} "$out/${python.sitePackages}/tensorflow/cuda"
++    '';
+ 
+   # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
+   # and the propagated input tensorboard, which causes environment collisions.
