@@ -1,24 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] jetbrains-toolbox: jetbrains-toolbox: 2.6.1.40902 -> 2.9.1.58121
-Date: Tue, 07 Oct 2025 16:54:29 +0000
-Message-ID: <449567.r3311019030@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] shogihome: 1.24.0 -> 1.24.1
+Date: Tue, 07 Oct 2025 16:54:30 +0000
+Message-ID: <449567.patch.1eb11c24fef8@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567#pullrequestreview-3311019030
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/1eb11c24fef84bb754e5de88e12f5793b6269f1b
+X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(cherry picked from commit 75079ff0ee02db14356f7c6b0f97a780f19a390c)
+---
+ pkgs/by-name/sh/shogihome/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The PR's base branch is set to `master`, but 9329 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
-  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 20c4598c84a671783f741e02bf05cbfaf4907cff
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+index 5f50710fd270..5c0a9d84c986 100644
+--- a/pkgs/by-name/sh/shogihome/package.nix
++++ b/pkgs/by-name/sh/shogihome/package.nix
+@@ -17,16 +17,16 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "shogihome";
+-  version = "1.24.0";
++  version = "1.24.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sunfish-shogi";
+     repo = "shogihome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8tHKU/6jEyt3o7kbYyhYfQY7luLbX01U7EtK4eEHh+M=";
++    hash = "sha256-BVc/aQ9q+VfWWOJQgNEBNYpvYLsX6eiIwiKRhVkxmZ8=";
+   };
+ 
+-  npmDepsHash = "sha256-QARCfpeC19iCpnllHlzAS3Ey9Sj35QQCsPA+/JdzLjM=";
++  npmDepsHash = "sha256-9BsEEcdFYs9SSgL749Zhau34uieyOQry/g3wo/oW0DA=";
+ 
+   postPatch = ''
+     substituteInPlace package.json \
