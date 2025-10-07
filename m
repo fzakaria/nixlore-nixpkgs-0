@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] skytemple, armips: fix compilation and remove indirectly vulnerable webkitgtk_4_0
+Subject: Re: [PATCH 0/1] maim: 5.8.0 -> 5.8.1
 Date: Tue, 07 Oct 2025 09:27:58 +0000
-Message-ID: <449192.c3375980951@nixpkgs.nixlore.dev>
-In-Reply-To: <449192@nixpkgs.nixlore.dev>
-References: <449192@nixpkgs.nixlore.dev>
+Message-ID: <449283.c3375980940@nixpkgs.nixlore.dev>
+In-Reply-To: <449283@nixpkgs.nixlore.dev>
+References: <449283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192#issuecomment-3375980951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449283#issuecomment-3375980940
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449192`
-Commit: [`b71ac1c6c4f1f833a5fc9f7f99ea1af91a18b71d`](https://github.com/NixOS/nixpkgs/commit/b71ac1c6c4f1f833a5fc9f7f99ea1af91a18b71d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b71ac1c6c4f1f833a5fc9f7f99ea1af91a18b71d..pull/449192/head))
-Merge: [`1cd7a9be9112d5f199fed418e3d09dd7c7581d50`](https://github.com/NixOS/nixpkgs/commit/1cd7a9be9112d5f199fed418e3d09dd7c7581d50)
+Command: `nixpkgs-review pr 449283`
+Commit: [`cd67dd4238cea61fe4a86599465fde357a08996b`](https://github.com/NixOS/nixpkgs/commit/cd67dd4238cea61fe4a86599465fde357a08996b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd67dd4238cea61fe4a86599465fde357a08996b..pull/449283/head))
+Merge: [`6c3aaefd08b4d2d5bf4fbc6a7116e4ea774a2809`](https://github.com/NixOS/nixpkgs/commit/6c3aaefd08b4d2d5bf4fbc6a7116e4ea774a2809)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307653211
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307642219
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- skytemple
-- skytemple.dist
+- maim
+- pb_cli
+- yaxg
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- skytemple
-- skytemple.dist
+- maim
+- pb_cli
+- yaxg
