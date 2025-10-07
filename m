@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clblast: fix build with CMake 4
-Date: Tue, 07 Oct 2025 15:08:06 +0000
-Message-ID: <448902.merged.1759849686@nixpkgs.nixlore.dev>
-In-Reply-To: <448902@nixpkgs.nixlore.dev>
-References: <448902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autopanosiftc: drop
+Date: Tue, 07 Oct 2025 15:21:30 +0000
+Message-ID: <449025.r3310665080@nixpkgs.nixlore.dev>
+In-Reply-To: <449025@nixpkgs.nixlore.dev>
+References: <449025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448902
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449025#pullrequestreview-3310665080
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bbf7ca8df3a0244b5b980059c4f62ec5e5f8edc.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
