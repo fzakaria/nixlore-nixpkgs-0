@@ -1,23 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] Enable Virtualbox guest additions for AARCH64
-Date: Sun, 05 Oct 2025 04:00:43 +0000
-Message-ID: <434952.r3302160939@nixpkgs.nixlore.dev>
-In-Reply-To: <434952@nixpkgs.nixlore.dev>
-References: <434952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Add tests.withChecks passthru to run tests
+Date: Tue, 07 Oct 2025 22:37:59 +0000
+Message-ID: <435033.c3378943102@nixpkgs.nixlore.dev>
+In-Reply-To: <435033@nixpkgs.nixlore.dev>
+References: <435033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434952#pullrequestreview-3302160939
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435033#issuecomment-3378943102
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please disregard my earlier approval.
-
-Shouldn't the two jobs that succeeded on x86_64-linux not fail, if we're enabling this?
-```
-linuxPackages_5_10_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions)
-linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
-```
-
-(The four jobs failing on x86_64-linux already fail on Hydra.)
+@trofi Could you have another look? We now also submitted two of the patches upstream to improve test support: https://lists.gnu.org/archive/html/bug-bash/2025-10/msg00054.html and https://lists.gnu.org/archive/html/bug-bash/2025-10/msg00055.html
