@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speedcrunch: unstable-2021-10-09 -> 0.12-unstable-2024-12-02
-Date: Sun, 05 Oct 2025 21:16:09 +0000
-Message-ID: <441107.merged.1759698969@nixpkgs.nixlore.dev>
-In-Reply-To: <441107@nixpkgs.nixlore.dev>
-References: <441107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spark: initialize 4.0.1 as spark_4_0 and update default vers.
+Date: Tue, 07 Oct 2025 23:19:18 +0000
+Message-ID: <441064.c3379012815@nixpkgs.nixlore.dev>
+In-Reply-To: <441064@nixpkgs.nixlore.dev>
+References: <441064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441064#issuecomment-3379012815
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ede29403b0573788bd8c7daee32a4f9f3d072bef.
+@illustris could you take a look at this PR? I believe since #442660 was merged we should be able to merge this one as well...
