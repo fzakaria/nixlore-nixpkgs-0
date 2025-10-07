@@ -1,17 +1,17 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.unisim_archisec: 0.0.12 -> 0.0.13
-Date: Tue, 07 Oct 2025 21:35:28 +0000
-Message-ID: <447818.r3312015037@nixpkgs.nixlore.dev>
-In-Reply-To: <447818@nixpkgs.nixlore.dev>
-References: <447818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncall: drop
+Date: Tue, 07 Oct 2025 21:43:56 +0000
+Message-ID: <447864.r3312032877@nixpkgs.nixlore.dev>
+In-Reply-To: <447864@nixpkgs.nixlore.dev>
+References: <447864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447818#pullrequestreview-3312015037
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447864#pullrequestreview-3312032877
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: redianthus <redianthus@users.noreply.github.com>
+Reviewed-by: qweered <qweered@users.noreply.github.com>
