@@ -1,61 +1,68 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_082/100]_ocamlPackages.tuntap:_2.0.0_=E2=86=92_2.0.1?=
-Date: Tue, 07 Oct 2025 17:44:12 +0000
-Message-ID: <449581.patch.8e66a6a4933b@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] linyaps-web-store-installer: init at 1.6.8
+Date: Tue, 07 Oct 2025 17:44:13 +0000
+Message-ID: <449581.patch.db6294f4faed@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/8e66a6a4933bc26921824ef435dd93e3f3d70ffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/db6294f4faedc447c165a970a072ef2a1cdb96d9
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/tuntap/default.nix            | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ .../linyaps-web-store-installer/package.nix   | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/li/linyaps-web-store-installer/package.nix
 
-diff --git a/pkgs/development/ocaml-modules/tuntap/default.nix b/pkgs/development/ocaml-modules/tuntap/default.nix
-index d1d2579e39df..3f07f7794e93 100644
---- a/pkgs/development/ocaml-modules/tuntap/default.nix
-+++ b/pkgs/development/ocaml-modules/tuntap/default.nix
-@@ -4,26 +4,20 @@
-   fetchurl,
-   ipaddr,
-   macaddr,
--  cmdliner,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "tuntap";
--  version = "2.0.0";
--
--  duneVersion = "3";
--
--  minimalOCamlVersion = "4.04.2";
-+  version = "2.0.1";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/ocaml-tuntap/releases/download/v${version}/tuntap-v${version}.tbz";
--    sha256 = "12wmls28h3jzikwyfw08d5f7ycsc9njwzbhd3qk2l8jnf5rakfsa";
-+    url = "https://github.com/mirage/ocaml-tuntap/releases/download/v${finalAttrs.version}/tuntap-${finalAttrs.version}.tbz";
-+    hash = "sha256-J8YBl8w7xFloDqt/Xiz03KCIls5BR72VT8X/LYZMDN0=";
-   };
- 
-   propagatedBuildInputs = [
-     ipaddr
-     macaddr
--    cmdliner
-   ];
- 
-   # tests manipulate network devices and use network
-@@ -34,6 +28,5 @@ buildDunePackage rec {
-     description = "Bindings to the UNIX tuntap facility";
-     homepage = "https://github.com/mirage/ocaml-tuntap";
-     license = lib.licenses.isc;
--    mainProgram = "otunctl";
-   };
--}
+diff --git a/pkgs/by-name/li/linyaps-web-store-installer/package.nix b/pkgs/by-name/li/linyaps-web-store-installer/package.nix
+new file mode 100644
+index 000000000000..649e9002c5f2
+--- /dev/null
++++ b/pkgs/by-name/li/linyaps-web-store-installer/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  qt6,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "linyaps-web-store-installer";
++  version = "1.6.8";
++
++  src = fetchFromGitHub {
++    owner = "OpenAtom-Linyaps";
++    repo = "linyaps-web-store-installer";
++    rev = finalAttrs.version;
++    hash = "sha256-KbtGoXzxZmo6x1bvzDZbwp/wl+dBojB6E+K87CAkI7g=";
++  };
++
++  postPatch = ''
++    substituteInPlace ll-installer/space.linglong.Installer.desktop \
++      --replace-fail "Exec=/usr/bin/ll-installer" "Exec=$out/bin/ll-installer"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++  ];
++
++  meta = {
++    description = "URI Handler for Linyaps Web Store";
++    homepage = "https://github.com/OpenAtom-Linyaps/linyaps-web-store-installer";
++    changelog = "https://github.com/OpenAtom-Linyaps/linyaps-web-store-installer/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ hhr2020 ];
++    mainProgram = "ll-installer";
++    platforms = lib.platforms.linux;
++  };
 +})
