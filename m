@@ -1,27 +1,21 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusty-bash: 0.8.5 -> 1.2.2
-Date: Tue, 07 Oct 2025 06:49:02 +0000
-Message-ID: <449375.c3375449660@nixpkgs.nixlore.dev>
-In-Reply-To: <449375@nixpkgs.nixlore.dev>
-References: <449375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pattypan: unbreak
+Date: Tue, 07 Oct 2025 06:50:30 +0000
+Message-ID: <449257.r3308660692@nixpkgs.nixlore.dev>
+In-Reply-To: <449257@nixpkgs.nixlore.dev>
+References: <449257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449375#issuecomment-3375449660
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449257#pullrequestreview-3308660692
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Oops! Good catch, that's embarassing. Thank you for investigating and backporting things!
 
-Command: `nixpkgs-review pr 449375`
-Commit: `552bc0da3492d14706cbfa5a0ed12503c3aa9cbf`
+(PS. if you're backporting #443954, please see #447873.)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rusty-bash
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
