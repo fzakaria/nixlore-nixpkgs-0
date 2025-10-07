@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "r0chd" <r0chd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oci: 2.160.2 -> 2.160.3
-Date: Tue, 07 Oct 2025 10:15:29 +0000
-Message-ID: <448575.merged.1759832129@nixpkgs.nixlore.dev>
-In-Reply-To: <448575@nixpkgs.nixlore.dev>
-References: <448575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pince: fix hash
+Date: Tue, 07 Oct 2025 11:12:28 +0000
+Message-ID: <448563.closed.1759835548@nixpkgs.nixlore.dev>
+In-Reply-To: <448563@nixpkgs.nixlore.dev>
+References: <448563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448575
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448563
+X-GitHub-Login: r0chd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 897b84738cdffd5a2f276c47096ff4efde0f673f.
+Closed without merging.
