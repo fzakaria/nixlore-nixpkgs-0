@@ -1,17 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime-lite-dark: init at 24.1std.0.1077
-Date: Tue, 07 Oct 2025 21:12:12 +0000
-Message-ID: <448668.c3378739067@nixpkgs.nixlore.dev>
-In-Reply-To: <448668@nixpkgs.nixlore.dev>
-References: <448668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] mu: 1.12.9 -> 1.12.13
+Date: Tue, 07 Oct 2025 21:36:16 +0000
+Message-ID: <448695.c3378798396@nixpkgs.nixlore.dev>
+In-Reply-To: <448695@nixpkgs.nixlore.dev>
+References: <448695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448668#issuecomment-3378739067
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448695#issuecomment-3378798396
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is really what I just wanted to add tbh. Lmk what you think
+## `nixpkgs-review` result
 
-I think that might be best handled in a user config and not nixpkgs. I guess we _could_ add it as an option to the existing expression, but my personal opinion is that we should not.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448695`
+Commit: `7154737e6badeae651d366c12eb4f90413aba5fa`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- lbdb
+- mu
+- mu.mu4e
