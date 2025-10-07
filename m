@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-neoxihei: 1.223 -> 1.224
-Date: Tue, 07 Oct 2025 19:43:46 +0000
-Message-ID: <449624.patch.526d28ad83ae@nixpkgs.nixlore.dev>
-In-Reply-To: <449624@nixpkgs.nixlore.dev>
-References: <449624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] natscli: 0.2.2 -> 0.3.0
+Date: Tue, 07 Oct 2025 19:44:33 +0000
+Message-ID: <449585.c3378469787@nixpkgs.nixlore.dev>
+In-Reply-To: <449585@nixpkgs.nixlore.dev>
+References: <449585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449624/commits/526d28ad83aed6045994b17de21ea2a0f48ab331
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449585#issuecomment-3378469787
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-neoxihei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lx/lxgw-neoxihei/package.nix b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-index 7ef5b8b632a7..c428bb8f8757 100644
---- a/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-+++ b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.223";
-+  version = "1.224";
- 
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-mTfA4gHGtCKP7diimj9YzzEEQpXVdyYAXBezBEWiWHE=";
-+    hash = "sha256-Wib8zZsdw9K5dmVYPymzv4hkAhrOWyEjflzEX8tv0zc=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449585`
+Commit: [`ca76c44592b861dc98d9f29276cfb0627b228f28`](https://github.com/NixOS/nixpkgs/commit/ca76c44592b861dc98d9f29276cfb0627b228f28) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca76c44592b861dc98d9f29276cfb0627b228f28..pull/449585/head))
+Merge: [`ec5a9935372920f6ee8c0464217b9fef70d63082`](https://github.com/NixOS/nixpkgs/commit/ec5a9935372920f6ee8c0464217b9fef70d63082)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323137801
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- natscli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- natscli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- natscli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- natscli
