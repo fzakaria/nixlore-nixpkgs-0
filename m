@@ -1,17 +1,17 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: add update.py
-Date: Tue, 07 Oct 2025 15:41:54 +0000
-Message-ID: <448828.c3377491979@nixpkgs.nixlore.dev>
-In-Reply-To: <448828@nixpkgs.nixlore.dev>
-References: <448828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autopanosiftc: drop
+Date: Tue, 07 Oct 2025 15:53:57 +0000
+Message-ID: <449025.r3310795272@nixpkgs.nixlore.dev>
+In-Reply-To: <449025@nixpkgs.nixlore.dev>
+References: <449025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448828#issuecomment-3377491979
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449025#pullrequestreview-3310795272
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rewrote it in Python.
+Changes requested.
 
-https://imgs.xkcd.com/comics/automation.png
+Please add a throw to aliases indicating reason for removal
