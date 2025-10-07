@@ -1,36 +1,19 @@
 From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.vmr: cherry-pick AVX-512 crash fix
-Date: Tue, 07 Oct 2025 16:15:20 +0000
-Message-ID: <449237.c3377610181@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 16:18:00 +0000
+Message-ID: <449237.r3310883739@nixpkgs.nixlore.dev>
 In-Reply-To: <449237@nixpkgs.nixlore.dev>
 References: <449237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449237#issuecomment-3377610181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449237#pullrequestreview-3310883739
 X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This now finally builds on my machines.
 
-Command: `nixpkgs-review pr 449237`
-Commit: `ec95e68a73e1862997f5e23a6c9103378c3ebda2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
-- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
-- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
-- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
-- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
-- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
-- dotnetCorePackages.dotnet_10.vmr
-- dotnetCorePackages.dotnet_10.vmr.debug
-- dotnetCorePackages.dotnet_10.vmr.man
-- roslyn-ls
+Reviewed-by: meenzen <meenzen@users.noreply.github.com>
