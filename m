@@ -1,30 +1,26 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
-Date: Tue, 07 Oct 2025 15:29:50 +0000
-Message-ID: <440033.rc2411048295@nixpkgs.nixlore.dev>
-In-Reply-To: <440033.rc2387435667@nixpkgs.nixlore.dev>
-References: <440033@nixpkgs.nixlore.dev> <440033.rc2387435667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: Encourage use of python3Packages rather than python3.pkgs
+Date: Tue, 07 Oct 2025 23:46:55 +0000
+Message-ID: <439689.rc2412181313@nixpkgs.nixlore.dev>
+In-Reply-To: <439689.patch.f37a177e1f73@nixpkgs.nixlore.dev>
+References: <439689@nixpkgs.nixlore.dev> <439689.patch.f37a177e1f73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2411048295
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439689#discussion_r2412181313
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGo125Module,
-> +  nix-update-script,
-> +}:
-> +buildGo125Module rec {
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -230,34 +230,28 @@ because their behaviour is different:
+>  The `buildPythonPackage` function has a `overridePythonAttrs` method that can be
+>  used to override the package. In the following example we create an environment
+>  where we have the `blaze` package using an older version of `pandas`. We
+> -override first the Python interpreter and pass `packageOverrides` which contains
+> -the overrides for packages in the package set.
+> +override first the Python package set, then instance an interpreter with
 
-`buildGoModule` uses `go = 1.24.6`
-And the package requires `go >= 1.25.0`
-
-Output: `go: go.mod requires go >= 1.25 (running go 1.24.6; GOTOOLCHAIN=local)`
-
-So at the time, no choice but to use this
+```suggestion
+override first the Python package set, then instantiate an interpreter with
+```
