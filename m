@@ -1,15 +1,40 @@
-From: "stuct" <stuct@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_005/100]_[Backport_release-25.05]_aider-chat:_fix_aider-?= =?utf-8?q?chat's_flake8_lint_inv=E2=80=A6?=
-Date: Tue, 07 Oct 2025 16:54:12 +0000
-Message-ID: <449567.patch.0c168a1ad77d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] smtp4dev: 3.10.2 -> 3.10.3
+Date: Tue, 07 Oct 2025 16:54:13 +0000
+Message-ID: <449567.patch.1287b306971e@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/0c168a1ad77d74b45849459a3d051e7756b9dc5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/1287b306971e96d23f8d7886307f786ba476ffdc
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0c168a1ad77d74b45849459a3d051e7756b9dc5a is a merge and has no patch of its own.]
+Diff: https://github.com/rnwood/smtp4dev/compare/3.10.2...3.10.3
+(cherry picked from commit 0460e43b1e2ec542cb8213eec488eecb96458746)
+---
+ pkgs/by-name/sm/smtp4dev/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+index d2e6ebe89ba0..56b5bdcede9c 100644
+--- a/pkgs/by-name/sm/smtp4dev/package.nix
++++ b/pkgs/by-name/sm/smtp4dev/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "smtp4dev";
+-  version = "3.10.2";
++  version = "3.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rnwood";
+     repo = "smtp4dev";
+     tag = finalAttrs.version;
+-    hash = "sha256-0j5r5YO1wHg3N/OX81UE2YCqhqIaQuSGZa2uh2y+zqs=";
++    hash = "sha256-bbo4kke0deZQoD08dbUKsLUhjg/z7TaIr5qmU4SETNg=";
+   };
+ 
+   patches = [ ./smtp4dev-npm-packages.patch ];
