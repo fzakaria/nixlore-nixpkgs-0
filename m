@@ -1,46 +1,45 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] jj-pre-push: fix build with uv_build 0.9.0
-Date: Tue, 07 Oct 2025 16:57:15 +0000
-Message-ID: <449568.patch.ca4492361ff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.construct-classes: fix build with uv_build 0.9.0
+Date: Tue, 07 Oct 2025 16:57:16 +0000
+Message-ID: <449568.patch.1cb13614d99a@nixpkgs.nixlore.dev>
 In-Reply-To: <449568@nixpkgs.nixlore.dev>
 References: <449568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568/commits/ca4492361ff94ce41249848df589575bee397a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568/commits/1cb13614d99aa6f75870486446a63f33967c9160
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jj/jj-pre-push/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/construct-classes/default.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-index 9b01ece64361..582e28f3aba2 100644
---- a/pkgs/by-name/jj/jj-pre-push/package.nix
-+++ b/pkgs/by-name/jj/jj-pre-push/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
+diff --git a/pkgs/development/python-modules/construct-classes/default.nix b/pkgs/development/python-modules/construct-classes/default.nix
+index 189729fb9bd7..bcfa798f614d 100644
+--- a/pkgs/development/python-modules/construct-classes/default.nix
++++ b/pkgs/development/python-modules/construct-classes/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   construct,
    fetchFromGitHub,
 +  fetchpatch2,
+   pytestCheckHook,
+   uv-build,
  }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -16,6 +17,15 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-9HyVWxYmemF/K3ttQ0L1lZF/XFkSeqwli/Mm+FFI8lQ=";
+@@ -19,6 +20,14 @@ buildPythonPackage rec {
+     hash = "sha256-goOQMt/nVjWXYltpnKHtJaLOhR+gRTmtoUh7zVb7go4=";
    };
  
 +  patches = [
-+    # https://github.com/acarapetis/jj-pre-push/pull/2
 +    (fetchpatch2 {
 +      name = "uv-build.patch";
-+      url = "https://github.com/Prince213/jj-pre-push/commit/aa2d917ec9560318178fbc1040281228db7b7ec1.patch?full_index=1";
-+      hash = "sha256-uNqOO0yVHShcXxYMPFcPCDM5YlL4IcmpUAfClmDlJ4Q=";
++      url = "https://github.com/matejcik/construct-classes/commit/d1ecacc0cf5cb332ffe6ed85ce9dfc552f77231f.patch?full_index=1";
++      hash = "sha256-VeifL8bER0mIRNXKTA+/cje8AxWJKg/q8ipmf3gTeiw=";
 +    })
 +  ];
 +
-   build-system = [
-     python3Packages.uv-build
-   ];
+   build-system = [ uv-build ];
+ 
+   dependencies = [ construct ];
