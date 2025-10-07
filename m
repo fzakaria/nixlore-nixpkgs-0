@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mod-upgrade: 0.11.0 -> 0.12.0
-Date: Tue, 07 Oct 2025 11:38:44 +0000
-Message-ID: <449476.c3376500410@nixpkgs.nixlore.dev>
-In-Reply-To: <449476@nixpkgs.nixlore.dev>
-References: <449476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2025-09-26 -> 0-unstable-2025-10-06
+Date: Tue, 07 Oct 2025 11:40:15 +0000
+Message-ID: <449241.merged.1759837215@nixpkgs.nixlore.dev>
+In-Reply-To: <449241@nixpkgs.nixlore.dev>
+References: <449241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449476#issuecomment-3376500410
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449241
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Merged into master as ff5872a92a25126dee5a32b8506a40876c0ffab7.
