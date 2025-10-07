@@ -1,47 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equibop: 2.1.6 -> 2.1.7
-Date: Tue, 07 Oct 2025 17:42:06 +0000
-Message-ID: <449579.patch.364873e4a84d@nixpkgs.nixlore.dev>
-In-Reply-To: <449579@nixpkgs.nixlore.dev>
-References: <449579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop pandaman
+Date: Tue, 07 Oct 2025 17:42:16 +0000
+Message-ID: <449580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449579/commits/364873e4a84d88abb0fa53ca6894b40e3229b606
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449580
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eq/equibop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hasn't been active in Nixpkgs since 2021 ([authorship](https://github.com/NixOS/nixpkgs/issues?q=author%3Apandaman64), [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Apandaman64)), which is _muuuuch_ longer than what's described in [maintainers/README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), making them eligible to removal from Nixpkgs.
 
-diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
-index 0a083416cbea..932a3174d7b5 100644
---- a/pkgs/by-name/eq/equibop/package.nix
-+++ b/pkgs/by-name/eq/equibop/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "equibop";
--  version = "2.1.6";
-+  version = "2.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "Equicord";
-     repo = "Equibop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0OtCxz7g1xMmnkDke34deaS3dx5b8bGOC0Vbq6BIObg=";
-+    hash = "sha256-wvg06YSQOZvP/NHl3WPfnI9F0+KN0cJ2CBwaZD8Xpfk=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-       patches
-       ;
-     fetcherVersion = 1;
--    hash = "sha256-MDqAncWdU2rIQAGF/wx2gWxDf74P3fp3w4nA8b6AITw=";
-+    hash = "sha256-HQxQIMbj2xsxD1jwj/itfAW6KHxX81Eu60ouzxQDu44=";
-   };
- 
-   nativeBuildInputs = [
+Pandaman, you have 1 (one) week (until 18:00 GMT on Oct 14) to object this, or you can approve this PR and make it merge earlier. Even if you don't make it, you're still welcome back.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449580
+base-commit: dd9009ff3df96df417e91253944cf761ca335f35
