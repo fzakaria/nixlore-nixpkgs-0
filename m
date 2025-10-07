@@ -1,27 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.9.1 -> 1.10
-Date: Tue, 07 Oct 2025 17:25:41 +0000
-Message-ID: <449555.rc2411361093@nixpkgs.nixlore.dev>
-In-Reply-To: <449555.rc2411347645@nixpkgs.nixlore.dev>
-References: <449555@nixpkgs.nixlore.dev> <449555.rc2411347645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coqutil: 0.0.6 -> 0.0.7
+Date: Tue, 07 Oct 2025 17:30:26 +0000
+Message-ID: <449500.rc2411379955@nixpkgs.nixlore.dev>
+In-Reply-To: <449500.patch.2a77d405ce81@nixpkgs.nixlore.dev>
+References: <449500@nixpkgs.nixlore.dev> <449500.patch.2a77d405ce81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449555#discussion_r2411361093
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449500#discussion_r2411379955
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-> @@ -42,14 +43,15 @@ rustPlatform.buildRustPackage {
+> diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
+> @@ -25,14 +30,23 @@ mkCoqDerivation {
 > [...]
->  
-> -  cargoHash = "sha256-41VmzZvoRd2pL5/o6apHztpS2XrL4HGPIJPBkUbPL1I=";
-> +  cargoHash = "sha256-Wt47YdBEtFXQACk1ByDwQyXzHU4/nGVQKY7gaZeQrQ4=";
->  
->    buildAndTestSubdir = "devenv";
->  
->    nativeBuildInputs = [
-> +    gitMinimal
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ stepbrobd ];
+>    };
+> -}
+> +}).overrideAttrs
+> +  (
+> +    o:
+> +    lib.optionalAttrs (lib.versionAtLeast o.version "0.0.7") {
 
-You're absolutely right!
+I guess you also want to cover the cases where there is no `version` attribute, and when the version is `"dev"`.
