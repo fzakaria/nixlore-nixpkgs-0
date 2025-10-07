@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.debian-inspector: 31.1.0 -> 31.1.1
-Date: Tue, 07 Oct 2025 23:00:04 +0000
-Message-ID: <449695.patch.27ddd868ab4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.debian-inspector: removed disabled
+Date: Tue, 07 Oct 2025 23:00:05 +0000
+Message-ID: <449695.patch.1606e2bb6fea@nixpkgs.nixlore.dev>
 In-Reply-To: <449695@nixpkgs.nixlore.dev>
 References: <449695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449695/commits/27ddd868ab4a643f8057fc0ab9791dd83ce537db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449695/commits/1606e2bb6fea8fceffdca10fe2b512190475f38e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed the restriction on Python version 3.7.
 ---
- pkgs/development/python-modules/debian-inspector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/debian-inspector/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/debian-inspector/default.nix b/pkgs/development/python-modules/debian-inspector/default.nix
-index b5785b93132f..cf16c3bb5fd3 100644
+index cf16c3bb5fd3..8f42ca639d68 100644
 --- a/pkgs/development/python-modules/debian-inspector/default.nix
 +++ b/pkgs/development/python-modules/debian-inspector/default.nix
-@@ -12,7 +12,7 @@
+@@ -7,7 +7,6 @@
+   commoncode,
+   pytestCheckHook,
+   setuptools-scm,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "debian-inspector";
--  version = "31.1.0";
-+  version = "31.1.1";
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "31.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      pname = "debian_inspector";
      inherit version;
--    hash = "sha256-68+8FwZPEL07bSEizbyXtxpJSvDruvr5qM6t/osWT5k=";
-+    hash = "sha256-uyFsYrb7D9cM1OQzkIERX0oV711uI/TEKF6t67z8egU=";
-   };
- 
-   dontConfigure = true;
