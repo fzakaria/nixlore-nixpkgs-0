@@ -1,24 +1,25 @@
-From: "Tuco106" <Tuco106@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix build with cmake 4
-Date: Tue, 07 Oct 2025 20:02:13 +0000
-Message-ID: <449437.c3378522488@nixpkgs.nixlore.dev>
-In-Reply-To: <449437@nixpkgs.nixlore.dev>
-References: <449437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenglrecorder: fix build against cmake 4
+Date: Tue, 07 Oct 2025 20:03:26 +0000
+Message-ID: <449352.rc2411762389@nixpkgs.nixlore.dev>
+In-Reply-To: <449352.rc2409835398@nixpkgs.nixlore.dev>
+References: <449352@nixpkgs.nixlore.dev> <449352.rc2409835398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449437#issuecomment-3378522488
-X-GitHub-Login: Tuco106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449352#discussion_r2411762389
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following error since I switched the source from nixos-unstable to master in the build phase of jcef-jetbrains-1014 for idea-ultimate-2025.2.2. on x86_64-linux
-@liff do you have any ideas if this problem is caused by this commit?
-```
-jcef-jetbrains>     [javac] /build/source/java/com/jetbrains/cef/remote/thrift_codegen/ClientHandlers.java:4972: error: wrong number of type arguments; required 2
-jcef-jetbrains>     [javac]     protected Processor(I iface, java.util.Map<java.lang.String, com.jetbrains.cef.remote.thrift.ProcessFunction<I, ? extends com.jetbrains.cef.remote.thrift.TBase, ? extends com.jetbrains.cef.remote.thrift.TBase>> processMap) {
-jcef-jetbrains>     [javac]                                                                                                                 ^
-jcef-jetbrains>     [javac] /build/source/java/com/jetbrains/cef/remote/thrift_codegen/ClientHandlers.java:4976: error: wrong number of type arguments; required 2
-jcef-jetbrains>     [javac]     private static <I extends Iface> java.util.Map<java.lang.String, com.jetbrains.cef.remote.thrift.ProcessFunction<I, ? extends com.jetbrains.cef.remote.thrift.TBase, ? extends com.jetbrains.cef.remote.thrift.TBase>> getProcessMap(java.util.Map<java.lang.String, com.jetbrains.cef.remote.thrift.ProcessFunction<I, ? extends  com.jetbrains.cef.remote.thrift.TBase, ? extends com.jetbrains.cef.remote.thrift.TBase>> processMap) {
-jcef-jetbrains>     [javac]     
-```
+> diff --git a/pkgs/by-name/li/libopenglrecorder/package.nix b/pkgs/by-name/li/libopenglrecorder/package.nix
+> @@ -23,6 +24,15 @@ stdenv.mkDerivation {
+>      sha256 = "13s2d7qs8z4w0gb3hx03n97xmwl07d4s473m4gw90qcvmz217kiz";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "support building against cmake 4";
+> +      url = "https://github.com/Benau/libopenglrecorder/pull/14/commits/6101627e9952ec1a835dad38475f281878526052.patch?full_index=1";
+
+^^ this. If the PR is unmerged, vendor the patch.
