@@ -1,34 +1,33 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
-Date: Tue, 07 Oct 2025 02:18:04 +0000
-Message-ID: <448901.rc2409146710@nixpkgs.nixlore.dev>
-In-Reply-To: <448901.rc2405147207@nixpkgs.nixlore.dev>
-References: <448901@nixpkgs.nixlore.dev> <448901.rc2405147207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librespeed: init
+Date: Tue, 07 Oct 2025 02:47:20 +0000
+Message-ID: <448889.rc2409189088@nixpkgs.nixlore.dev>
+In-Reply-To: <448889.patch.b17ca19e8fc1@nixpkgs.nixlore.dev>
+References: <448889@nixpkgs.nixlore.dev> <448889.patch.b17ca19e8fc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#discussion_r2409146710
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2409189088
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
-> @@ -0,0 +1,99 @@
+> diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
+> @@ -0,0 +1,446 @@
 > [...]
-> +  env = {
-> +    # Used upstream: https://github.com/atuinsh/desktop/blob/2f9a90963c4a6299bf35d8a49b0a2ffb8a28ee32/.envrc.
-> +    NODE_OPTIONS = "--max-old-space-size=5120";
-> +  };
-> +
-> +  preBuild = ''
-> +    npm rebuild ts-tiny-activerecord
-> +  '';
+> +          locations = {
+> +            "/".root = librespeedAssets;
+> +            "= /servers.json".return = "200 '${builtins.toJSON cfg.frontend.servers}'";
+> +            "/backend/" = {
+> +              proxyPass = "http://127.0.0.1:${toString cfg.settings.listen_port}/backend/";
+> +              extraConfig = # nginx
+> +                ''
+> +                  brotli off;
 
-The reason I moved `tauriBuildFlags` inside `preBuild` is because passing it through an attribute would escape the variable. The current implementation does not pass in the file path, rather the json literal:
+This causes nginx to crash for me with:
 
-```console
-# from log
-cargo-tauri.hook tauriFlags: --bundles deb --target x86_64-unknown-linux-gnu --config \{\"bundle\":\{\"createUpdaterArtifacts\":false\}\}
+```
+nginx: [emerg] unknown directive "brotli" in /nix/store/gh27849ccnmai77vd20iyp6hsb4fzmaz-nginx.conf:715
 ```
 
-It seems to be working though, so you can probably just remove `passAsFile`?
+This problem goes away if I enable `services.nginx.recommendedBrotliSettings`.
