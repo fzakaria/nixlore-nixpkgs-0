@@ -1,40 +1,33 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sphinx-prompt: relax unnecessary deps
-Date: Tue, 07 Oct 2025 16:23:35 +0000
-Message-ID: <449558.patch.762b3798caec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sphinx-prompt: fix version in metadata
+Date: Tue, 07 Oct 2025 16:23:36 +0000
+Message-ID: <449558.patch.915902b8d585@nixpkgs.nixlore.dev>
 In-Reply-To: <449558@nixpkgs.nixlore.dev>
 References: <449558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449558/commits/762b3798caec5ecfbf8e1a734877f6713a5e85bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449558/commits/915902b8d58569156e12241540b0930e401a67a8
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-prompt/default.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sphinx-prompt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/sphinx-prompt/default.nix b/pkgs/development/python-modules/sphinx-prompt/default.nix
-index 40bcd6d0603a..d1c483aacd3a 100644
+index d1c483aacd3a..46c13eadfca1 100644
 --- a/pkgs/development/python-modules/sphinx-prompt/default.nix
 +++ b/pkgs/development/python-modules/sphinx-prompt/default.nix
-@@ -39,9 +39,15 @@ buildPythonPackage rec {
-     sphinx
-   ];
+@@ -28,6 +28,10 @@ buildPythonPackage rec {
+     hash = "sha256-JKCTn2YkdyGLvchMT9C61PxjYxuQFzt3SjCE9JvgtVc=";
+   };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  # upstream pins these unnecessarily in their requirements.txt
-+  pythonRelaxDeps = [
-+    "certifi"
-+    "requests"
-+    "urllib3"
-+    "zipp"
-+  ];
- 
--  pythonRelaxDeps = [ "requests" ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "Sphinx extension for creating unselectable prompt";
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace-fail 'version = "0.0.0"' 'version = "${version}"'
++  '';
++
+   build-system = [
+     poetry-core
+     poetry-dynamic-versioning
