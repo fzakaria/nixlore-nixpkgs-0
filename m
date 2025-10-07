@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] sttr: 0.2.27 -> 0.2.28
-Date: Tue, 07 Oct 2025 17:43:09 +0000
-Message-ID: <449581.patch.0d047de93a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] plantuml-server: 1.2025.7 -> 1.2025.8
+Date: Tue, 07 Oct 2025 17:43:10 +0000
+Message-ID: <449581.patch.0d6b2fb46866@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/0d047de93a872a996082ae9ea529c9a1e64f43d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/0d6b2fb46866e1b6ea8ac6ad1f861a275bce5b6c
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/sttr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pl/plantuml-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/sttr/package.nix b/pkgs/by-name/st/sttr/package.nix
-index edd6bd3c2a24..8fd11400f129 100644
---- a/pkgs/by-name/st/sttr/package.nix
-+++ b/pkgs/by-name/st/sttr/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/pl/plantuml-server/package.nix b/pkgs/by-name/pl/plantuml-server/package.nix
+index 4133cdf78258..e2fc1900f9c1 100644
+--- a/pkgs/by-name/pl/plantuml-server/package.nix
++++ b/pkgs/by-name/pl/plantuml-server/package.nix
+@@ -7,11 +7,11 @@
  
- buildGoModule rec {
-   pname = "sttr";
--  version = "0.2.27";
-+  version = "0.2.28";
+ stdenv.mkDerivation rec {
+   pname = "plantuml-server";
+-  version = "1.2025.7";
++  version = "1.2025.8";
  
-   src = fetchFromGitHub {
-     owner = "abhimanyu003";
-     repo = "sttr";
-     rev = "v${version}";
--    hash = "sha256-tJljVXyTIYFsjPTzmlzJ/jC9rm8DC2SA1eU6GTyXnG8=";
-+    hash = "sha256-5nofm5LQRQCQNNpqK8jwBpIguuh1/UTEQy1u5sYDx6A=";
+   src = fetchurl {
+     url = "https://github.com/plantuml/plantuml-server/releases/download/v${version}/plantuml-v${version}.war";
+-    hash = "sha256-K6AUng/WAc/AG1+h+PJRvFCpWEyv+AaiifAsc5ogBtQ=";
++    hash = "sha256-O0hH2cWf8V5RwcdUlzNO8HLSghhTbdC/1mAenxrXB6s=";
    };
  
--  vendorHash = "sha256-QVLOcFRZ7Ovft7Tzn47+mstSikpqRVZAqyMEVgemwA8=";
-+  vendorHash = "sha256-3UDaVWeNCxA9jjQg9/JVheZijERtFJ7RYnk9h7qV12U=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   dontUnpack = true;
