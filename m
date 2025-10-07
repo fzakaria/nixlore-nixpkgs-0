@@ -1,46 +1,45 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python3Packages.django-bootstrap5: fix build with uv_build 0.9.0
-Date: Tue, 07 Oct 2025 16:57:19 +0000
-Message-ID: <449568.patch.555d58793034@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python3Packages.ffmpy: fix build with uv_build 0.9.0
+Date: Tue, 07 Oct 2025 16:57:20 +0000
+Message-ID: <449568.patch.e4ed1873a68a@nixpkgs.nixlore.dev>
 In-Reply-To: <449568@nixpkgs.nixlore.dev>
 References: <449568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568/commits/555d58793034729fe2cd9aa28fdb9210f0bf8738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568/commits/e4ed1873a68a1f22dd7ebb3c2a12a9427f3bd267
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-bootstrap5/default.nix       | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/ffmpy/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django-bootstrap5/default.nix b/pkgs/development/python-modules/django-bootstrap5/default.nix
-index a3a67ada4c95..9327c112676e 100644
---- a/pkgs/development/python-modules/django-bootstrap5/default.nix
-+++ b/pkgs/development/python-modules/django-bootstrap5/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
+index a576b37cd48f..a07ad53dd1cb 100644
+--- a/pkgs/development/python-modules/ffmpy/default.nix
++++ b/pkgs/development/python-modules/ffmpy/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    buildPythonPackage,
-   django,
    fetchFromGitHub,
 +  fetchpatch2,
-   jinja2,
-   pillow,
-   pytest-django,
-@@ -23,6 +24,15 @@ buildPythonPackage rec {
-     hash = "sha256-aqP2IkAkZsw5vbQxhiy9L3giSgb0seub9gsxPTajiXo=";
+   pythonOlder,
+   uv-build,
+   pytestCheckHook,
+@@ -24,6 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-u//L2vxucFlWmk1+pdp+iCrpzzMZUonDAn1LELgX86E=";
    };
  
 +  patches = [
-+    # https://github.com/zostera/django-bootstrap5/pull/769
 +    (fetchpatch2 {
 +      name = "uv-build.patch";
-+      url = "https://github.com/Prince213/django-bootstrap5/commit/e588b25e0c81d9133ca2b9391c125b41d485aefc.patch?full_index=1";
-+      hash = "sha256-cFOY+pu2TAZXpAipSIQh1nPPC0ipfncvpObcH667+ac=";
++      url = "https://github.com/Ch00k/ffmpy/commit/11a053d11939b488ce7ac362589372904218a798.patch?full_index=1";
++      hash = "sha256-78D64uSX03zp2VM7h3hg493Vtow8fh+tQWXkzVgokDA=";
 +    })
 +  ];
 +
-   build-system = [ uv-build ];
- 
-   dependencies = [ django ];
+   postPatch =
+     # Default to store ffmpeg.
+     ''
