@@ -1,78 +1,34 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] cloudflare-warp: modernize
-Date: Tue, 07 Oct 2025 17:44:27 +0000
-Message-ID: <449581.patch.2956f642173d@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] cloudflare-warp: add meta.changelog
+Date: Tue, 07 Oct 2025 17:44:28 +0000
+Message-ID: <449581.patch.61ca4eb2153f@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/2956f642173d1d086a316c13fc0eb8c8d3f16deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/61ca4eb2153fdd05576fefa3a79487c39fbf2b30
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Drop `with lib;`
-* Prefer `finalAttrs` over `rec`
-  As part of this refactoring, I dropped versionCheckProgram.
-  It is the same as the default setting since befb2beebd2382aa9a6274b0fd609fbd872d8cc8.
+This URL is suitable for the changelog because the updateScript uses
+this document as its source.
+
+Follow-up to 50d0fb94715763ad5ac809a04e1cf92c10bd3b28
 ---
- pkgs/by-name/cl/cloudflare-warp/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/cl/cloudflare-warp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
-index 4e2644b37018..1b325a4b427c 100644
+index 1b325a4b427c..03748090ae21 100644
 --- a/pkgs/by-name/cl/cloudflare-warp/package.nix
 +++ b/pkgs/by-name/cl/cloudflare-warp/package.nix
-@@ -36,7 +36,7 @@ let
-     };
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   inherit version;
- 
-   pname = "cloudflare-warp" + lib.optionalString headless "-headless";
-@@ -130,7 +130,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   doInstallCheck = true;
--  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-   versionCheckProgramArg = "--version";
- 
-   passthru = {
-@@ -156,22 +155,22 @@ stdenv.mkDerivation rec {
-             rg '([^/]+)\.0\.yaml\b' --only-matching --replace '$1'
-         )"
- 
--        for platform in ${lib.escapeShellArgs meta.platforms}; do
--          update-source-version "${pname}" "$new_version" --ignore-same-version --source-key="sources.$platform"
-+        for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
-+          update-source-version "${finalAttrs.pname}" "$new_version" --ignore-same-version --source-key="sources.$platform"
-         done
-       '';
-     });
+@@ -163,6 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
--  meta = with lib; {
-+  meta = {
+   meta = {
++    changelog = "https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/warp-releases/linux/ga/${finalAttrs.version}.0.yaml";
      description =
        "Replaces the connection between your device and the Internet with a modern, optimized, protocol"
        + lib.optionalString headless " (headless version)";
-     homepage = "https://pkg.cloudflareclient.com/";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-     mainProgram = "warp-cli";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       marcusramberg
-     ];
-     platforms = [
-@@ -179,4 +178,4 @@ stdenv.mkDerivation rec {
-       "aarch64-linux"
-     ];
-   };
--}
-+})
