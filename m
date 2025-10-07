@@ -1,28 +1,28 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kuba-zip: init at 0.3.5
-Date: Tue, 07 Oct 2025 16:18:29 +0000
-Message-ID: <449554.patch.08a4a7f8f038@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] openddl-parser: init at 0.5.2
+Date: Tue, 07 Oct 2025 16:18:30 +0000
+Message-ID: <449554.patch.8085b896b5f1@nixpkgs.nixlore.dev>
 In-Reply-To: <449554@nixpkgs.nixlore.dev>
 References: <449554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449554/commits/08a4a7f8f038ab4fea8feaeee135971bd559701d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449554/commits/8085b896b5f148ba38e26387a1644946176f5f78
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kuba-zip/package.nix | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ku/kuba-zip/package.nix
+ pkgs/by-name/op/openddl-parser/package.nix | 36 ++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/op/openddl-parser/package.nix
 
-diff --git a/pkgs/by-name/ku/kuba-zip/package.nix b/pkgs/by-name/ku/kuba-zip/package.nix
+diff --git a/pkgs/by-name/op/openddl-parser/package.nix b/pkgs/by-name/op/openddl-parser/package.nix
 new file mode 100644
-index 000000000000..f0065d474943
+index 000000000000..2535336dab89
 --- /dev/null
-+++ b/pkgs/by-name/ku/kuba-zip/package.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/by-name/op/openddl-parser/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  stdenv,
@@ -31,28 +31,31 @@ index 000000000000..f0065d474943
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "zip";
-+  version = "0.3.5";
++  pname = "openddl-parser";
++  version = "0.5.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "kuba--";
-+    repo = "zip";
++    owner = "kimkulling";
++    repo = "openddl-parser";
 +    rev = "v${version}";
-+    hash = "sha256-wNkIYuwwXo7v3vNaOnRZt1tcd0RGjDvCUqDGdvJzVdo=";
++    hash = "sha256-0tiguBuOJe4NSM9jf4+u+W+nfq55ZCjrGvQ4SGNJLpE=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +  ];
 +
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++  ];
++
 +  doCheck = true;
 +
 +  meta = {
-+    description = "A portable, simple zip library written in C";
-+    homepage = "https://github.com/kuba--/zip";
++    description = "Cimple and fast OpenDDL Parser";
++    homepage = "https://github.com/kimkulling/openddl-parser";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ nim65s ];
-+    # OSX/Linux/Windows/Android/iOS
-+    platforms = lib.platforms.all;
++    platforms = lib.platforms.unix;
 +  };
 +}
