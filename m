@@ -1,46 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] todoman: make click-repl an optional dependency
-Date: Tue, 07 Oct 2025 15:18:34 +0000
-Message-ID: <449539.patch.c4bfb3f7d7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.pytest-celery: fix typo
+Date: Tue, 07 Oct 2025 15:18:35 +0000
+Message-ID: <449539.patch.86b774ab394d@nixpkgs.nixlore.dev>
 In-Reply-To: <449539@nixpkgs.nixlore.dev>
 References: <449539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/c4bfb3f7d7f46a15daf50c44ce8bb01d82954656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/86b774ab394d71f066f7245154ece57fffa38a2c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/todoman/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest-celery/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/todoman/package.nix b/pkgs/by-name/to/todoman/package.nix
-index 49c38c8b9210..6460fdd606a8 100644
---- a/pkgs/by-name/to/todoman/package.nix
-+++ b/pkgs/by-name/to/todoman/package.nix
-@@ -32,18 +32,20 @@ python3.pkgs.buildPythonApplication rec {
-   ];
+diff --git a/pkgs/development/python-modules/pytest-celery/default.nix b/pkgs/development/python-modules/pytest-celery/default.nix
+index 568159010c9d..0249bc8dbfe8 100644
+--- a/pkgs/development/python-modules/pytest-celery/default.nix
++++ b/pkgs/development/python-modules/pytest-celery/default.nix
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
  
-   dependencies = with python3.pkgs; [
--    atomicwrites
-     click
-     click-log
--    click-repl
-     humanize
-     icalendar
-     parsedatetime
-+    python-dateutil
-     pyxdg
--    tabulate
-     urwid
-   ];
+   build-system = [ poetry-core ];
  
-+  optional-dependencies = with python3.pkgs; {
-+    repl = [ click-repl ];
-+  };
-+
-   nativeCheckInputs = with python3.pkgs; [
-     freezegun
-     hypothesis
+-  buildInput = [ pytest ];
++  buildInputs = [ pytest ];
+ 
+   dependencies = [
+     (celery.overridePythonAttrs { doCheck = false; })
