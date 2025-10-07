@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] linuxPackages.xone: 0.4.5 -> 0.4.8
-Date: Tue, 07 Oct 2025 17:43:15 +0000
-Message-ID: <449581.patch.da828c705e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] auth0-cli: 1.20.1 -> 1.21.0
+Date: Tue, 07 Oct 2025 17:43:16 +0000
+Message-ID: <449581.patch.135e9c20128f@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/da828c705e5d1b38d346a6ddf7378d6f7c216204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/135e9c20128ff6cb027f3ef0e36305d740c32167
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/xone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/auth0-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
-index 6b776e27828d..94fcd55918e2 100644
---- a/pkgs/os-specific/linux/xone/default.nix
-+++ b/pkgs/os-specific/linux/xone/default.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xone";
--  version = "0.4.5";
-+  version = "0.4.8";
+diff --git a/pkgs/by-name/au/auth0-cli/package.nix b/pkgs/by-name/au/auth0-cli/package.nix
+index f401e9664214..f2d34eb7490d 100644
+--- a/pkgs/by-name/au/auth0-cli/package.nix
++++ b/pkgs/by-name/au/auth0-cli/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "auth0-cli";
+-  version = "1.20.1";
++  version = "1.21.0";
  
    src = fetchFromGitHub {
-     owner = "dlundqvist";
-     repo = "xone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pM4Csmikh8NV0bjl0pz99yxDLDmebIxKCiC4rMeAf3k=";
-+    hash = "sha256-EXJBqzO4e2SJGrPvB0VYzIQf09uo5OfNdBQw5UqskYg=";
+     owner = "auth0";
+     repo = "auth0-cli";
+     tag = "v${version}";
+-    hash = "sha256-puRrqghNyzui4wnvCPcTRvFrdzLQWtkIds9xvAjkvMQ=";
++    hash = "sha256-HII1qRJ4or5gncSVUA41DmkC8EQ9w6fdmMM15JTUFsw=";
    };
  
-   setSourceRoot = ''
+-  vendorHash = "sha256-VTHdtcSw2yHsNNx+4zR62i0c8iDOTPumb2l+HqI1GLI=";
++  vendorHash = "sha256-g/vpUbtWFKyoPObpd9yOdsbzD/8d0SjAUZzL7A92bio=";
+ 
+   ldflags = [
+     "-s"
