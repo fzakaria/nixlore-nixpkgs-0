@@ -1,17 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
-Date: Mon, 06 Oct 2025 23:26:21 +0000
-Message-ID: <440033.r3307840421@nixpkgs.nixlore.dev>
-In-Reply-To: <440033@nixpkgs.nixlore.dev>
-References: <440033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pytest-rerunfailures: 15.1 -> 16.0.1
+Date: Tue, 07 Oct 2025 10:04:30 +0000
+Message-ID: <439716.merged.1759831470@nixpkgs.nixlore.dev>
+In-Reply-To: <439716@nixpkgs.nixlore.dev>
+References: <439716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#pullrequestreview-3307840421
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439716
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+Merged into staging as 82bd2736bc8de6a54702fcca88aa980a9a212f48.
