@@ -1,35 +1,15 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod: 6.12.50 -> 6.12.51
-Date: Tue, 07 Oct 2025 05:25:46 +0000
-Message-ID: <449360.patch.6873ebe703a0@nixpkgs.nixlore.dev>
-In-Reply-To: <449360@nixpkgs.nixlore.dev>
-References: <449360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.polaris-mqtt: init at 1.0.10
+Date: Tue, 07 Oct 2025 05:25:47 +0000
+Message-ID: <449205.merged.1759814747@nixpkgs.nixlore.dev>
+In-Reply-To: <449205@nixpkgs.nixlore.dev>
+References: <449205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449360/commits/6873ebe703a05e193541ecdf90cbe741c455a22a
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449205
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.12/ChangeLog-6.12.51-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.12.50-xanmod1..6.12.51-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 0f071ff58330..6c325e8fce5c 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -15,8 +15,8 @@ let
-   variants = {
-     # ./update-xanmod.sh lts
-     lts = {
--      version = "6.12.50";
--      hash = "sha256-I3D862tWW+MYDTd5C6iGB8ZLH8nDOsXzlrOYch55K2g=";
-+      version = "6.12.51";
-+      hash = "sha256-7fIOQ7VctDhueoOnZA8/7Dc7gxAl+vKgO/X5Oa4Z8kE=";
-       isLTS = true;
-     };
-     # ./update-xanmod.sh main
+Merged into master as b6775ee153a28780f23ceec07c140342f0a12505.
