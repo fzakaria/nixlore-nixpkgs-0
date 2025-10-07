@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] bom: 0.6.0 -> 0.7.1
-Date: Tue, 07 Oct 2025 17:43:02 +0000
-Message-ID: <449581.patch.30a5b588fc34@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] signal-export: 3.8.0 -> 3.8.1
+Date: Tue, 07 Oct 2025 17:43:03 +0000
+Message-ID: <449581.patch.bf0ea729e8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/30a5b588fc346637645ac8d6d2e54fbc61d54d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/bf0ea729e8c859dc60d3f2f00b1a5275269ab8ca
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/signal-export/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bom/package.nix b/pkgs/by-name/bo/bom/package.nix
-index 760be97f557a..63c855f3b696 100644
---- a/pkgs/by-name/bo/bom/package.nix
-+++ b/pkgs/by-name/bo/bom/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/si/signal-export/package.nix b/pkgs/by-name/si/signal-export/package.nix
+index e843dfe83cb4..e6d39fd7223a 100644
+--- a/pkgs/by-name/si/signal-export/package.nix
++++ b/pkgs/by-name/si/signal-export/package.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "bom";
--  version = "0.6.0";
-+  version = "0.7.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "signal-export";
+-  version = "3.8.0";
++  version = "3.8.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "bom";
-     tag = "v${version}";
--    hash = "sha256-nYzBaFtOJhqO0O6MJsxTw/mxsIOa+cnU27nOFRe2/uI=";
-+    hash = "sha256-OLbzk1Ix8N2R+od3NQg0JviEcnw6Sw1+wrak26ZWYFw=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildGoModule rec {
-     '';
+   src = fetchPypi {
+     inherit version;
+     pname = "signal_export";
+-    hash = "sha256-bl5rl6zRn4K/CXjS/5OCfngzNeUzXsXjhd2fTFHsHbg=";
++    hash = "sha256-o+Z4vSqu2avQyzf93o5s2hKmCK2I8aoF4JGlLzM/9xI=";
    };
  
--  vendorHash = "sha256-q2dK1hO3ruvts4BtQ1VGgTH3qNMzmS22CUuA52t5OvE=";
-+  vendorHash = "sha256-gHlrpseovxAv+YdHipUwuIhUDoK05oizMfUpQTHqi6M=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   build-system = with python3.pkgs; [
