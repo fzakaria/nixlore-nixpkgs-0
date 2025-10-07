@@ -1,15 +1,20 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libversion: 3.0.3 -> 3.0.4
-Date: Tue, 07 Oct 2025 07:07:01 +0000
-Message-ID: <449270.merged.1759820821@nixpkgs.nixlore.dev>
-In-Reply-To: <449270@nixpkgs.nixlore.dev>
-References: <449270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] libversion: 3.0.3 -> 3.0.4
+Date: Tue, 07 Oct 2025 07:07:40 +0000
+Message-ID: <449384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449270
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c71c51ab6a2ce4928cb62ab5cc0a5e7d4ef960e1.
+Bot-based backport to `release-25.05`, triggered by a label in #449270.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449384
+base-commit: d9d3a14bab79ffedff8dfed54dcf70db5afbf5f3
