@@ -1,29 +1,28 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix_2_29: drop
-Date: Tue, 07 Oct 2025 13:32:39 +0000
-Message-ID: <445335.rc2410656745@nixpkgs.nixlore.dev>
-In-Reply-To: <445335.patch.713d48c1db8a@nixpkgs.nixlore.dev>
-References: <445335@nixpkgs.nixlore.dev> <445335.patch.713d48c1db8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/n8n: use env vars instead of config file
+Date: Tue, 07 Oct 2025 13:47:37 +0000
+Message-ID: <445176.rc2410704620@nixpkgs.nixlore.dev>
+In-Reply-To: <445176.patch.f6a4509bfb47@nixpkgs.nixlore.dev>
+References: <445176@nixpkgs.nixlore.dev> <445176.patch.f6a4509bfb47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445335#discussion_r2410656745
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445176#discussion_r2410704620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -209,11 +195,13 @@ lib.makeExtensible (
+> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
+> @@ -19,47 +26,66 @@ in
 > [...]
->        // {
-> -        nixComponents_2_27 = throw "nixComponents_2_27 has been removed. use nixComponents_git.";
-> -        nix_2_24 = throw "nix_2_24 has been removed. use nix_2_28.";
-> -        nix_2_26 = throw "nix_2_26 has been removed. use nix_2_28.";
-> -        nix_2_27 = throw "nix_2_27 has been removed. use nix_2_28.";
-> -        nix_2_25 = throw "nix_2_25 has been removed. use nix_2_28.";
-> +        nixComponents_2_27 = throw "nixComponents_2_27 has been removed. use nixComponents_2_31.";
-> +        nixComponents_2_29 = throw "nixComponents_2_27 has been removed. use nixComponents_2_31.";
+> +        Environment variables to pass to the n8n service.
+> +        See <https://docs.n8n.io/hosting/configuration/environment-variables/> for available options.
+>        '';
+> +      type = lib.types.submodule {
+> +        freeformType = with lib.types; attrsOf str;
+> +        options = {
+> +          GENERIC_TIMEZONE = lib.mkOption {
+> +            type = with lib.types; nullOr str;
 
-```suggestion
-        nixComponents_2_29 = throw "nixComponents_2_29 has been removed. use nixComponents_2_31.";
-```
+So an environment variable is simply not passed to systemd if it's set to `null`?
+We should probably document this: https://search.nixos.org/options?channel=unstable&show=systemd.services.%3Cname%3E.environment
