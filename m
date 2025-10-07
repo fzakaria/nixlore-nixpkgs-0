@@ -1,13 +1,13 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msgpack-tools: unbreak
-Date: Tue, 07 Oct 2025 18:51:24 +0000
-Message-ID: <436281.rc2411587510@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 21:14:01 +0000
+Message-ID: <436281.rc2411945816@nixpkgs.nixlore.dev>
 In-Reply-To: <436281.rc2402583879@nixpkgs.nixlore.dev>
 References: <436281@nixpkgs.nixlore.dev> <436281.rc2402583879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2411587510
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2411945816
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-hyiXygbAHnNgF4TIg+DemBvtdBnSgJ7fAhknVuL+T/c=";
 > +  };
 
-This PR was opened by @petrzjunior so I don't think I can push to his branch. If he wants to commit the changes from my gist (and add me as a coauthor on the commit), then that would work. Otherwise I think I'd need to raise a new one.
+Thank you for the comments. I'll have a look at it in a few days.
