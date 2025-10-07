@@ -1,57 +1,66 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pxa-mkbootimg: init at 2022.11.09
-Date: Tue, 07 Oct 2025 18:39:04 +0000
-Message-ID: <449607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pxa-mkbootimg: init at 2022.11.09
+Date: Tue, 07 Oct 2025 18:39:05 +0000
+Message-ID: <449607.patch.374c2c9a12e8@nixpkgs.nixlore.dev>
+In-Reply-To: <449607@nixpkgs.nixlore.dev>
+References: <449607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449607/commits/374c2c9a12e82ee5b8971ac159a475b637735c7b
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add pxa-mkbootimg, a collection of tools to create and modify firmware for Marvell-based Android devices
-
-The goal of this PR is to replace the prebuilt binaries in #449137
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
+ pkgs/by-name/px/pxa-mkbootimg/package.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/px/pxa-mkbootimg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449607
-base-commit: 72afd3b811f48014794837dcb02baf6d7aaf5be1
+diff --git a/pkgs/by-name/px/pxa-mkbootimg/package.nix b/pkgs/by-name/px/pxa-mkbootimg/package.nix
+new file mode 100644
+index 000000000000..5d0f032a7274
+--- /dev/null
++++ b/pkgs/by-name/px/pxa-mkbootimg/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pxa-mkbootimg";
++  version = "2022.11.09";
++
++  src = fetchFromGitHub {
++    owner = "osm0sis";
++    repo = "pxa-mkbootimg";
++    rev = finalAttrs.version;
++    hash = "sha256-CZxtTPUlbUNsYTdNK0UYhlU45rYy4ToODE00MGlOPb0=";
++  };
++
++  strictDeps = true;
++
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optional stdenv.cc.isGNU [
++      # Required with newer GCC
++      "-Wno-error=stringop-overflow"
++    ]
++  );
++
++  # Upstream has an install target, but doesn't install all required binaries
++  installPhase = ''
++    runHook preInstall
++    install -Dm555 -t $out/bin {pxa-mkbootimg,pxa-unpackbootimg,pxa1088-dtbtool,pxa1908-dtbtool}
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/osm0sis/pxa-mkbootimg";
++    description = "Boot image tool variants for the Marvell PXA1088 and PXA1908 boards";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ungeskriptet ];
++    mainProgram = "pxa-mkbootimg";
++  };
++})
