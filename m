@@ -1,19 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] playball: init at 3.2.0
-Date: Tue, 07 Oct 2025 18:22:43 +0000
-Message-ID: <449374.r3311381777@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 18:29:55 +0000
+Message-ID: <449374.r3311403416@nixpkgs.nixlore.dev>
 In-Reply-To: <449374@nixpkgs.nixlore.dev>
 References: <449374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449374#pullrequestreview-3311381777
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449374#pullrequestreview-3311403416
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks simple enough to me. welcome to the ~~cult~~ ~~club, buddy~~ team and good luck nixing
+Diff looks fine. Tested the basic functionality of the binary and it works.
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+It seems that the resultant package has many `.ts` files that I suppose are not useful at runtime. Maybe it can be debloated a bit?
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
