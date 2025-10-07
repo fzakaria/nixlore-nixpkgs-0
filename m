@@ -1,229 +1,118 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] frog: move to by-name
-Date: Tue, 07 Oct 2025 19:29:38 +0000
-Message-ID: <449618.patch.0a81759d2cb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] frog: move test into it
+Date: Tue, 07 Oct 2025 19:29:39 +0000
+Message-ID: <449618.patch.f30f10c058c0@nixpkgs.nixlore.dev>
 In-Reply-To: <449618@nixpkgs.nixlore.dev>
 References: <449618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/0a81759d2cb08e409506d81c2045303b16feaca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/f30f10c058c0d8caace9509e814ccd43c22ac254
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frog/package.nix              | 80 +++++++++++++++++++
- .../libraries/languagemachines/frog.nix       | 75 -----------------
+ pkgs/by-name/fr/frog/package.nix              |  2 ++
+ pkgs/by-name/fr/frog/test.nix                 | 26 +++++++++++++++++++
  .../libraries/languagemachines/packages.nix   |  2 +-
- .../release-info/LanguageMachines-frog.json   |  5 --
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 81 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/by-name/fr/frog/package.nix
- delete mode 100644 pkgs/development/libraries/languagemachines/frog.nix
- delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-frog.json
+ .../libraries/languagemachines/test.nix       | 26 -------------------
+ 4 files changed, 29 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/by-name/fr/frog/test.nix
+ delete mode 100644 pkgs/development/libraries/languagemachines/test.nix
 
 diff --git a/pkgs/by-name/fr/frog/package.nix b/pkgs/by-name/fr/frog/package.nix
-new file mode 100644
-index 000000000000..6c8b52841c9b
---- /dev/null
+index 6c8b52841c9b..fe7369dd71d3 100644
+--- a/pkgs/by-name/fr/frog/package.nix
 +++ b/pkgs/by-name/fr/frog/package.nix
-@@ -0,0 +1,80 @@
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   gitUpdater,
++  callPackage,
+   autoreconfHook,
+   bzip2,
+   libtar,
+@@ -61,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     updateScript = gitUpdater { rev-prefix = "v"; };
++    tests.simple = callPackage ./test.nix { };
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/by-name/fr/frog/test.nix b/pkgs/by-name/fr/frog/test.nix
+new file mode 100644
+index 000000000000..7b624e85f306
+--- /dev/null
++++ b/pkgs/by-name/fr/frog/test.nix
+@@ -0,0 +1,26 @@
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  autoreconfHook,
-+  bzip2,
-+  libtar,
-+  libtool,
-+  pkg-config,
-+  autoconf-archive,
-+  libxml2,
-+  icu60,
-+  ticcutils,
-+  timbl,
-+  mbt,
-+  libfolia,
-+  ucto,
-+  frogdata,
++  runCommand,
++  frog,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "frog";
-+  version = "0.13.7";
++runCommand "frog-test" { } ''
++  ${frog}/bin/frog >$out <<EOF
++  Dit is een test
 +
-+  src = fetchFromGitHub {
-+    owner = "LanguageMachines";
-+    repo = "frog";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-khc2uZ/dOtWPTnt/ZD6ILxD386MaZt6fsvNTWTCbs+c=";
-+  };
++  EOF
++  echo "Frog output:"
++  cat $out
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    autoreconfHook
-+  ];
-+  buildInputs = [
-+    bzip2
-+    libtar
-+    libtool
-+    autoconf-archive
-+    libxml2
-+    icu60
-+    ticcutils
-+    timbl
-+    mbt
-+    libfolia
-+    ucto
-+    frogdata
-+  ];
++  expected () {
++    echo "Test expectation failed: $@"
++    exit 1
++  }
 +
-+  postInstall = ''
-+    # frog expects the data files installed in the same prefix
-+    mkdir -p $out/share/frog/;
-+    for f in ${frogdata}/share/frog/*; do
-+      ln -s $f $out/share/frog/;
-+    done;
++  lines="$(wc -l $out | awk '{print $1}')"
++  test 5 = $lines || expected "Five lines of output"
++  grep "is" $out | grep "zijn" >/dev/null || expected "Stemming works"
++  grep "een" $out | grep "onbep" >/dev/null || expected "Tagging works"
 +
-+    make check
-+  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-+  meta = with lib; {
-+    description = "Tagger-Lemmatizer-Morphological-Analyzer-Dependency-Parser for Dutch";
-+    homepage = "https://languagemachines.github.io/frog";
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ roberth ];
-+
-+    longDescription = ''
-+      Frog is an integration of memory-based natural language processing (NLP) modules developed for Dutch. All NLP modules are based on Timbl, the Tilburg memory-based learning software package. Most modules were created in the 1990s at the ILK Research Group (Tilburg University, the Netherlands) and the CLiPS Research Centre (University of Antwerp, Belgium). Over the years they have been integrated into a single text processing tool, which is currently maintained and developed by the Language Machines Research Group and the Centre for Language and Speech Technology at Radboud University Nijmegen. A dependency parser, a base phrase chunker, and a named-entity recognizer module were added more recently. Where possible, Frog makes use of multi-processor support to run subtasks in parallel.
-+
-+      Various (re)programming rounds have been made possible through funding by NWO, the Netherlands Organisation for Scientific Research, particularly under the CGN project, the IMIX programme, the Implicit Linguistics project, the CLARIN-NL programme and the CLARIAH programme.
-+    '';
-+  };
-+
-+})
-diff --git a/pkgs/development/libraries/languagemachines/frog.nix b/pkgs/development/libraries/languagemachines/frog.nix
++  deps="$(echo $(awk 'BEGIN { FS = "\t*" } ; {print $1 " -> " $9 "; "}' <$out))"
++  test "1 -> 2; 2 -> 0; 3 -> 4; 4 -> 2; -> ;" = "$deps" || expected "Dependency parsing works"
++''
+diff --git a/pkgs/development/libraries/languagemachines/packages.nix b/pkgs/development/libraries/languagemachines/packages.nix
+index afd9d5c2f1fd..9fccc23f1eee 100644
+--- a/pkgs/development/libraries/languagemachines/packages.nix
++++ b/pkgs/development/libraries/languagemachines/packages.nix
+@@ -14,5 +14,5 @@ in
+   frog = pkgs.frog;
+   frogdata = pkgs.frogdata;
+ 
+-  test = callPackage ./test.nix { };
++  test = pkgs.frog.tests.simple;
+ }
+diff --git a/pkgs/development/libraries/languagemachines/test.nix b/pkgs/development/libraries/languagemachines/test.nix
 deleted file mode 100644
-index d9864573c3b5..000000000000
---- a/pkgs/development/libraries/languagemachines/frog.nix
+index 57965a758311..000000000000
+--- a/pkgs/development/libraries/languagemachines/test.nix
 +++ /dev/null
-@@ -1,75 +0,0 @@
+@@ -1,26 +0,0 @@
 -{
--  lib,
--  stdenv,
--  fetchurl,
--  automake,
--  autoconf,
--  bzip2,
--  libtar,
--  libtool,
--  pkg-config,
--  autoconf-archive,
--  libxml2,
--  icu,
+-  runCommand,
 -  languageMachines,
 -}:
 -
--let
--  release = lib.importJSON ./release-info/LanguageMachines-frog.json;
--in
+-runCommand "frog-test" { } ''
+-  ${languageMachines.frog}/bin/frog >$out <<EOF
+-  Dit is een test
 -
--stdenv.mkDerivation {
--  pname = "frog";
--  version = release.version;
--  src = fetchurl {
--    inherit (release) url sha256;
--    name = "frog-v${release.version}.tar.gz";
--  };
--  nativeBuildInputs = [
--    pkg-config
--    automake
--    autoconf
--  ];
--  buildInputs = [
--    bzip2
--    libtar
--    libtool
--    autoconf-archive
--    libxml2
--    icu
--    languageMachines.ticcutils
--    languageMachines.timbl
--    languageMachines.mbt
--    languageMachines.libfolia
--    languageMachines.ucto
--    languageMachines.frogdata
--  ];
+-  EOF
+-  echo "Frog output:"
+-  cat $out
 -
--  preConfigure = ''
--    sh bootstrap.sh
--  '';
--  postInstall = ''
--    # frog expects the data files installed in the same prefix
--    mkdir -p $out/share/frog/;
--    for f in ${languageMachines.frogdata}/share/frog/*; do
--      ln -s $f $out/share/frog/;
--    done;
+-  expected () {
+-    echo "Test expectation failed: $@"
+-    exit 1
+-  }
 -
--    make check
--  '';
+-  lines="$(wc -l $out | awk '{print $1}')"
+-  test 5 = $lines || expected "Five lines of output"
+-  grep "is" $out | grep "zijn" >/dev/null || expected "Stemming works"
+-  grep "een" $out | grep "onbep" >/dev/null || expected "Tagging works"
 -
--  meta = with lib; {
--    description = "Tagger-Lemmatizer-Morphological-Analyzer-Dependency-Parser for Dutch";
--    homepage = "https://languagemachines.github.io/frog";
--    license = licenses.gpl3;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ roberth ];
--
--    longDescription = ''
--      Frog is an integration of memory-based natural language processing (NLP) modules developed for Dutch. All NLP modules are based on Timbl, the Tilburg memory-based learning software package. Most modules were created in the 1990s at the ILK Research Group (Tilburg University, the Netherlands) and the CLiPS Research Centre (University of Antwerp, Belgium). Over the years they have been integrated into a single text processing tool, which is currently maintained and developed by the Language Machines Research Group and the Centre for Language and Speech Technology at Radboud University Nijmegen. A dependency parser, a base phrase chunker, and a named-entity recognizer module were added more recently. Where possible, Frog makes use of multi-processor support to run subtasks in parallel.
--
--      Various (re)programming rounds have been made possible through funding by NWO, the Netherlands Organisation for Scientific Research, particularly under the CGN project, the IMIX programme, the Implicit Linguistics project, the CLARIN-NL programme and the CLARIAH programme.
--    '';
--  };
--
--}
-diff --git a/pkgs/development/libraries/languagemachines/packages.nix b/pkgs/development/libraries/languagemachines/packages.nix
-index 6d369dc78f04..afd9d5c2f1fd 100644
---- a/pkgs/development/libraries/languagemachines/packages.nix
-+++ b/pkgs/development/libraries/languagemachines/packages.nix
-@@ -11,7 +11,7 @@ in
-   timbl = pkgs.timbl;
-   timblserver = pkgs.timblserver;
-   mbt = pkgs.mbt;
--  frog = callPackage ./frog.nix { inherit icu; };
-+  frog = pkgs.frog;
-   frogdata = pkgs.frogdata;
- 
-   test = callPackage ./test.nix { };
-diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-frog.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-frog.json
-deleted file mode 100644
-index 55c2ec20a312..000000000000
---- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-frog.json
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  "version": "v0.13.7",
--  "url": "https://api.github.com/repos/LanguageMachines/frog/tarball/v0.13.7",
--  "sha256": "0swyfi3g862n888qj8v8kd18745hasy0vnc70i9qlv0ji0321bnf"
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7095a4494e79..48e2ab540f29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7286,8 +7286,6 @@ with pkgs;
-     };
-   };
- 
--  frog = res.languageMachines.frog;
--
-   fontconfig = callPackage ../development/libraries/fontconfig { };
- 
-   makeFontsConf = callPackage ../development/libraries/fontconfig/make-fonts-conf.nix { };
+-  deps="$(echo $(awk 'BEGIN { FS = "\t*" } ; {print $1 " -> " $9 "; "}' <$out))"
+-  test "1 -> 2; 2 -> 0; 3 -> 4; 4 -> 2; -> ;" = "$deps" || expected "Dependency parsing works"
+-''
