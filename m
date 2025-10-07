@@ -1,15 +1,17 @@
-From: "cristhalt" <cristhalt@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colloid-icon-theme: 2025-02-09 -> 2025-07-19
-Date: Mon, 06 Oct 2025 13:20:14 +0000
-Message-ID: <448072.c3371617069@nixpkgs.nixlore.dev>
-In-Reply-To: <448072@nixpkgs.nixlore.dev>
-References: <448072@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.domainslib:_0.5.1_=E2=86=92_0.5.2?=
+Date: Tue, 07 Oct 2025 07:29:55 +0000
+Message-ID: <448071.r3308779775@nixpkgs.nixlore.dev>
+In-Reply-To: <448071@nixpkgs.nixlore.dev>
+References: <448071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448072#issuecomment-3371617069
-X-GitHub-Login: cristhalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448071#pullrequestreview-3308779775
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jdupes does not seem to build on darwin targets. I replaced it by `rmlint`.
+Approved.
+
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
