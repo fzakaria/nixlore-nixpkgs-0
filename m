@@ -1,31 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex-mpv-shim: 1.11.0-unstable-2025-03-17 -> 1.11.0
-Date: Tue, 07 Oct 2025 11:44:04 +0000
-Message-ID: <449479.patch.b4abebfa3cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <449479@nixpkgs.nixlore.dev>
-References: <449479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.105 -> 0.8.106
+Date: Tue, 07 Oct 2025 11:44:47 +0000
+Message-ID: <449461.c3376521045@nixpkgs.nixlore.dev>
+In-Reply-To: <449461@nixpkgs.nixlore.dev>
+References: <449461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449479/commits/b4abebfa3cbcb0ba9adc7d9cb9a74ab12ec67d0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449461#issuecomment-3376521045
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/plex-mpv-shim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/plex-mpv-shim/default.nix b/pkgs/applications/video/plex-mpv-shim/default.nix
-index 9d0b91b6fd02..9029c75ba3ca 100644
---- a/pkgs/applications/video/plex-mpv-shim/default.nix
-+++ b/pkgs/applications/video/plex-mpv-shim/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonApplication {
-   pname = "plex-mpv-shim";
--  version = "1.11.0-unstable-2025-03-17";
-+  version = "1.11.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449461`
+Commit: [`cd68160d25f2fbe72f6cd16721bab5163c1620d0`](https://github.com/NixOS/nixpkgs/commit/cd68160d25f2fbe72f6cd16721bab5163c1620d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd68160d25f2fbe72f6cd16721bab5163c1620d0..pull/449461/head))
+Merge: [`629d2b4f1cc37b1daadd26348d271a7a2f9765af`](https://github.com/NixOS/nixpkgs/commit/629d2b4f1cc37b1daadd26348d271a7a2f9765af)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18311250759
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
