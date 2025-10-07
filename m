@@ -1,31 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] net-snmp: update homepage to https
+Subject: [PATCH 1/1] wasmtime: 37.0.1 -> 37.0.2
 Date: Tue, 07 Oct 2025 17:44:18 +0000
-Message-ID: <449581.patch.b4d6810ea145@nixpkgs.nixlore.dev>
-In-Reply-To: <449581@nixpkgs.nixlore.dev>
-References: <449581@nixpkgs.nixlore.dev>
+Message-ID: <449582.patch.04b4309fe65e@nixpkgs.nixlore.dev>
+In-Reply-To: <449582@nixpkgs.nixlore.dev>
+References: <449582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/b4d6810ea145c550d536f368eaa489b2c516c0f4
-X-GitHub-Login: Sander-Mirck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449582/commits/04b4309fe65ec7a8824ebcf666043a97b3a226ed
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/net-snmp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/net-snmp/package.nix b/pkgs/by-name/ne/net-snmp/package.nix
-index 9a909316de25..7129bb8c008c 100644
---- a/pkgs/by-name/ne/net-snmp/package.nix
-+++ b/pkgs/by-name/ne/net-snmp/package.nix
-@@ -102,7 +102,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
+index 5ff193745fc7..c17c58286024 100644
+--- a/pkgs/by-name/wa/wasmtime/package.nix
++++ b/pkgs/by-name/wa/wasmtime/package.nix
+@@ -13,20 +13,20 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wasmtime";
+-  version = "37.0.1";
++  version = "37.0.2";
  
-   meta = with lib; {
-     description = "Clients and server for the SNMP network monitoring protocol";
--    homepage = "http://www.net-snmp.org/";
-+    homepage = "https://www.net-snmp.org/";
-     license = licenses.bsd3;
-     platforms = platforms.unix;
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasmtime";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IVnKZJyNyKd/+x/VhlRo9zaPppFuEXo7jUKC5+Cg8+g=";
++    hash = "sha256-OQyGcxWMOxxzBHyOg2LUVsFuBEow6NIJCfrnsYWZtzk=";
+     fetchSubmodules = true;
    };
+ 
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+ 
+-  cargoHash = "sha256-4Kxt1QauD6P5yJj+R/jPUR6itXvYubCukGMk7iij75w=";
++  cargoHash = "sha256-PXvhwnfGvGF4D6U+2dKp3wg6cbk/i+0bWRAMSkyd6i8=";
+   cargoBuildFlags = [
+     "--package"
+     "wasmtime-cli"
