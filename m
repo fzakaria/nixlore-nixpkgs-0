@@ -1,62 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] podman-desktop: 1.18.1 -> 1.19.1
-Date: Tue, 07 Oct 2025 16:54:25 +0000
-Message-ID: <449567.patch.96eec2cd4577@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] shogihome: 1.22.1 -> 1.23.0
+Date: Tue, 07 Oct 2025 16:54:26 +0000
+Message-ID: <449567.patch.3bc80be92e38@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/96eec2cd4577ea0f1a5abdc31b674232546e1c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/3bc80be92e389f24a8f6e84a8f66edfd4ec6637c
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e0fbca30ee61f679ac75aaa8a9caa09e1d56b5f)
----
- pkgs/by-name/po/podman-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/sunfish-shogi/shogihome/compare/v1.22.1...v1.23.0
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 7f6b9f8bf4aa..92a673f11ed8 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -4,7 +4,7 @@
+This patch was created using the following steps:
+
+1. Removed outdated patch that was released in 1.23.0.
+2. `nix-shell --pure maintainers/scripts/update.nix --argstr package shogihome`
+3. Added a workaround to replace `process.resourcesPath`, it is required since this version:
+  https://github.com/sunfish-shogi/shogihome/commit/161891d7ecaae32ab38744751b9528fb465429b5
+  Without this replacement, the shogi board background image will not be displayed.
+
+(cherry picked from commit d2358d770d1718d8b18752f72bd5dea96f6df9ed)
+---
+ pkgs/by-name/sh/shogihome/package.nix | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+index ba32dac3b260..90eb49f2abe7 100644
+--- a/pkgs/by-name/sh/shogihome/package.nix
++++ b/pkgs/by-name/sh/shogihome/package.nix
+@@ -3,9 +3,8 @@
+   stdenv,
+   buildNpmPackage,
    fetchFromGitHub,
+-  fetchpatch,
    makeWrapper,
-   copyDesktopItems,
 -  electron_35,
 +  electron_36,
-   nodejs,
-   pnpm_10,
+   vulkan-loader,
    makeDesktopItem,
-@@ -18,11 +18,11 @@
+   copyDesktopItems,
+@@ -14,30 +13,20 @@
  }:
  
  let
 -  electron = electron_35;
 +  electron = electron_36;
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.18.1";
-+  version = "1.19.1";
+ buildNpmPackage (finalAttrs: {
+   pname = "shogihome";
+-  version = "1.22.1";
++  version = "1.23.0";
  
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -55,13 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
+   src = fetchFromGitHub {
+     owner = "sunfish-shogi";
+     repo = "shogihome";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-GYdetO/WiEQAvVSvu81tKqkOH7YUgkB7RVW0Crd/2ww=";
-+    hash = "sha256-HTfrbMwXw+GGseVzJR2eagBJ7AmuPeFMuy/lO7EADmY=";
+-    hash = "sha256-vVKdaFKOx4xm4BK+AjVr4cEDOHpOjOe58k2wUAhB9XA=";
++    hash = "sha256-uJ3cCwGp2cZ/6uCi0YmRZ+0Q9X7KuPfJRDbIUZqmdmU=";
    };
  
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-IjCO2mLDHhb1fB92plBAFcH1RpmOtiUGlFHEEAAHOJ8=";
-+    hash = "sha256-6xXTzqEeWpDKhZN6z4dSHrU7qWK9AAlD2DXnr7ac0So=";
-   };
+-  npmDepsHash = "sha256-OS5DR+24F98ICgQ6zL4VD231Rd5JB/gJKl+qNfnP3PE=";
+-
+-  patches = [
+-    # Make it possible to load the electron-builder config without sideeffects.
+-    # PR at https://github.com/sunfish-shogi/shogihome/pull/1184
+-    # Should be removed next 1.22.X ShogiHome update or possibly 1.23.X.
+-    (fetchpatch {
+-      url = "https://github.com/sunfish-shogi/shogihome/commit/a075571a3bf4f536487e1212a2e7a13802dc7ec7.patch";
+-      sha256 = "sha256-dJyaoWOC+fEufzpYenmfnblgd2C9Ymv4Cl8Y/hljY6c=";
+-    })
+-  ];
++  npmDepsHash = "sha256-QYTnOZ9eSE6H3iXbWCQG6FUlNR6LLQdsmsfayawolBQ=";
  
-   patches = [
+   postPatch = ''
+     substituteInPlace package.json \
+@@ -46,6 +35,10 @@ buildNpmPackage (finalAttrs: {
+ 
+     substituteInPlace .electron-builder.config.mjs \
+       --replace-fail 'AppImage' 'dir'
++
++    # Workaround for https://github.com/electron/electron/issues/31121
++    substituteInPlace src/background/window/path.ts \
++      --replace-fail 'process.resourcesPath' "'$out/share/lib/shogihome/resources'"
+   '';
+ 
+   env = {
