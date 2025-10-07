@@ -1,15 +1,17 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: intel-graphics-compiler
-Date: Tue, 07 Oct 2025 22:35:55 +0000
-Message-ID: <448304.c3378939343@nixpkgs.nixlore.dev>
-In-Reply-To: <448304@nixpkgs.nixlore.dev>
-References: <448304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.amazon-kclpy: drop
+Date: Tue, 07 Oct 2025 23:05:21 +0000
+Message-ID: <448226.c3378989443@nixpkgs.nixlore.dev>
+In-Reply-To: <448226@nixpkgs.nixlore.dev>
+References: <448226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448304#issuecomment-3378939343
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448226#issuecomment-3378989443
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems that this has not made it to unstable yet. As I just updated my nixpkgs input and it still fails(am on nixos-unstable)
+Sure, but that's not a reason to keep it, given that clearly no one uses this package (as no one filed an issue about this package having never built for the entire 25.05 release cycle).
+
+Maintaining software for no one (not even a nixpkgs maintainer) is just a waste of maintainer/committer time and cpu cycles.
