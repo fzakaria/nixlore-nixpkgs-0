@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiocomelit: 1.1.0 -> 1.1.1
+Subject: Re: [PATCH 0/1] pattypan: unbreak
 Date: Tue, 07 Oct 2025 06:54:08 +0000
-Message-ID: <449156.merged.1759820048@nixpkgs.nixlore.dev>
-In-Reply-To: <449156@nixpkgs.nixlore.dev>
-References: <449156@nixpkgs.nixlore.dev>
+Message-ID: <449257.merged.1759820048@nixpkgs.nixlore.dev>
+In-Reply-To: <449257@nixpkgs.nixlore.dev>
+References: <449257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449156
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449257
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46f51f7bc9ec305f61e4e347c76c1cdf07ad2cac.
+Merged into master as bbbd441a0e6334761f859ed6313c12ae10825eb1.
