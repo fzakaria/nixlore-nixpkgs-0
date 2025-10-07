@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.minio: 7.2.17 -> 7.2.18
-Date: Tue, 07 Oct 2025 10:26:13 +0000
-Message-ID: <449456.patch.086fee0c9f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.minio: remove disabled
+Date: Tue, 07 Oct 2025 10:26:14 +0000
+Message-ID: <449456.patch.69e3de4d1950@nixpkgs.nixlore.dev>
 In-Reply-To: <449456@nixpkgs.nixlore.dev>
 References: <449456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449456/commits/086fee0c9f2e556911e20d3674c128f2b9a561b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449456/commits/69e3de4d19508f7c9c28fba289bff593d82f9892
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed the condition to disable support for Python 3.8.
 ---
- pkgs/development/python-modules/minio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/minio/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
-index 77141d5675fb..15fdde2589a5 100644
+index 15fdde2589a5..4f84eaea2641 100644
 --- a/pkgs/development/python-modules/minio/default.nix
 +++ b/pkgs/development/python-modules/minio/default.nix
-@@ -22,7 +22,7 @@
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
  
- buildPythonPackage rec {
-   pname = "minio";
--  version = "7.2.17";
-+  version = "7.2.18";
+   # build-system
+   setuptools,
+@@ -25,8 +24,6 @@ buildPythonPackage rec {
+   version = "7.2.18";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
      owner = "minio";
      repo = "minio-py";
-     tag = version;
--    hash = "sha256-SP681EBKSyLl9V1TaI/7jsQOLPKKI+XwkR6hpoaSG/Y=";
-+    hash = "sha256-2SmqtCWOwmSxi9vsBvH2bhYiUwc2LyZ/zO2jJpnhPDw=";
-   };
- 
-   postPatch = ''
