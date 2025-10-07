@@ -1,27 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: 2.2.3 -> 2.3.0
-Date: Tue, 07 Oct 2025 15:58:30 +0000
-Message-ID: <449169.c3377548528@nixpkgs.nixlore.dev>
-In-Reply-To: <449169@nixpkgs.nixlore.dev>
-References: <449169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltrace: fix test failure with PIE
+Date: Tue, 07 Oct 2025 15:59:03 +0000
+Message-ID: <449551.r3310813281@nixpkgs.nixlore.dev>
+In-Reply-To: <449551@nixpkgs.nixlore.dev>
+References: <449551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449169#issuecomment-3377548528
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449551#pullrequestreview-3310813281
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449169`
-Commit: `ffcbb7ff095a2e536249ce9fbb4f368fd6710857`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sparrow
+Reviewed-by: trofi <trofi@users.noreply.github.com>
