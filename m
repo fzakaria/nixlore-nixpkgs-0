@@ -1,57 +1,66 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "commiterate" <111539270+commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gocover-cobertura: 1.3.0 -> 1.4.0
-Date: Tue, 07 Oct 2025 17:58:15 +0000
-Message-ID: <449586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gocover-cobertura: 1.3.0 -> 1.4.0
+Date: Tue, 07 Oct 2025 17:58:16 +0000
+Message-ID: <449586.patch.452c67e7537e@nixpkgs.nixlore.dev>
+In-Reply-To: <449586@nixpkgs.nixlore.dev>
+References: <449586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449586/commits/452c67e7537e4f33ab990832b68d3be36027db71
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update gocover-cobertura from 1.3.0 to 1.4.0.
-
-Also switch from `rec` to `finalAttrs` and narrow `with lib` scope in `meta`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/gocover-cobertura/package.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449586
-base-commit: 7fa24990639ce6d6c5788c8626e0c9873d404b10
+diff --git a/pkgs/by-name/go/gocover-cobertura/package.nix b/pkgs/by-name/go/gocover-cobertura/package.nix
+index 42510a5ee28b..69fec2106052 100644
+--- a/pkgs/by-name/go/gocover-cobertura/package.nix
++++ b/pkgs/by-name/go/gocover-cobertura/package.nix
+@@ -4,33 +4,33 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "gocover-cobertura";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "boumenot";
+     repo = "gocover-cobertura";
+-    rev = "v${version}";
+-    sha256 = "sha256-Cxv1iuCYHSI0BFR1OLbeDIQfVLlMDxlTgU7ljpXWHjU=";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-9KYNK6YV+iYB5Mmporzzw0aYTPCanvX7JALoP72dMtU=";
+   };
+ 
+   deleteVendor = true;
+-  vendorHash = "sha256-b1fUikmBnc+q0KsRhK9p4VJjVnt6XFjmX9AE48TAxXg=";
++  vendorHash = "sha256-tPCiU7UVltYaHM1JVRje6EeG6Thn+3qm5I3MjKvD1/o=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+   ];
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/boumenot/gocover-cobertura";
++  meta = {
+     description = "Simple helper tool for generating XML output in Cobertura format for CIs like Jenkins and others from go tool cover output";
++    homepage = "https://github.com/boumenot/gocover-cobertura";
++    license = lib.licenses.mit;
+     mainProgram = "gocover-cobertura";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       gabyx
+       hmajid2301
+     ];
+   };
+-}
++})
