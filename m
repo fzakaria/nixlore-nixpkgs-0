@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] securefs: 0.13.1 -> 2.0.0
-Date: Tue, 07 Oct 2025 11:45:36 +0000
-Message-ID: <447057.rc2410349201@nixpkgs.nixlore.dev>
-In-Reply-To: <447057.patch.fb77b0ee8f42@nixpkgs.nixlore.dev>
-References: <447057@nixpkgs.nixlore.dev> <447057.patch.fb77b0ee8f42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunsetr: 0.9.0 -> 0.10.0
+Date: Tue, 07 Oct 2025 11:55:42 +0000
+Message-ID: <447152.rc2410375638@nixpkgs.nixlore.dev>
+In-Reply-To: <447152.patch.9bdd14436d95@nixpkgs.nixlore.dev>
+References: <447152@nixpkgs.nixlore.dev> <447152.patch.9bdd14436d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447057#discussion_r2410349201
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447152#discussion_r2410375638
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/securefs/package.nix b/pkgs/by-name/se/securefs/package.nix
-> @@ -3,26 +3,115 @@
+> diff --git a/pkgs/by-name/su/sunsetr/package.nix b/pkgs/by-name/su/sunsetr/package.nix
+> @@ -6,16 +6,16 @@
 > [...]
-> +  tclap,
-> +  _experimental-update-script-combinators,
-> +  nix-update-script,
->  }:
+> +    hash = "sha256-ds5z/Um7NaewS4f5n2xVpr+EFile6Nz6P6sVW+XcnRo=";
+>    };
 >  
-> -stdenv.mkDerivation rec {
-> +let
-> +  fruit = stdenv.mkDerivation (finalAttrs: {
+> -  cargoHash = "sha256-jRDa7wSJLXP+jv0lbCiVzgAhdh9eJfq314Gpw0npRos=";
+> +  cargoHash = "sha256-fbSN52WOIxxISaP90UQ6YGSqPqFqEcUSH88xDkvLGlM=";
+>  
+>    checkFlags = [
+>      "--skip=config::tests::test_geo_toml_exists_before_config_creation"
 
-Why not make this a proper package?
+Can be removed. Otherwise, LGTM.
