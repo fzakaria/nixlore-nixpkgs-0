@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare: backport upstream cmake-4 fixes
-Date: Tue, 07 Oct 2025 15:33:12 +0000
-Message-ID: <449265.merged.1759851192@nixpkgs.nixlore.dev>
-In-Reply-To: <449265@nixpkgs.nixlore.dev>
-References: <449265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coqutil: 0.0.6 -> 0.0.7
+Date: Tue, 07 Oct 2025 15:35:01 +0000
+Message-ID: <449500.rc2411062256@nixpkgs.nixlore.dev>
+In-Reply-To: <449500.rc2410791772@nixpkgs.nixlore.dev>
+References: <449500@nixpkgs.nixlore.dev> <449500.rc2410791772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449265
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449500#discussion_r2411062256
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d391ace65381513de4d9d248d92dadf9cd82c5b.
+> diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
+> @@ -25,11 +30,14 @@ mkCoqDerivation {
+> [...]
+>    releaseRev = v: "v${v}";
+> +  release."0.0.7".sha256 = "sha256-A5QDQscZ9BUxxcGTI2RDYOKTZoCYexJQuGNl9i+Wt/g=";
+>    release."0.0.6".sha256 = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
+>    release."0.0.5".sha256 = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
+>  
+>    nativeBuildInputs = [ findutils ];
+>  
+> +  propagatedBuildInputs = lib.optionals (lib.versionAtLeast "0.0.7" defaultVersion) [ stdlib ];
+
+i see, thanks!
