@@ -1,22 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic-greeter: add cosmic-randr to PATH; nixos/cosmic-greeter: install cosmic-comp by default
-Date: Tue, 07 Oct 2025 07:22:29 +0000
-Message-ID: <448844.rc2409648222@nixpkgs.nixlore.dev>
-In-Reply-To: <448844.patch.7462f05a96a2@nixpkgs.nixlore.dev>
-References: <448844@nixpkgs.nixlore.dev> <448844.patch.7462f05a96a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
+Date: Tue, 07 Oct 2025 07:23:13 +0000
+Message-ID: <449048.c3375539835@nixpkgs.nixlore.dev>
+In-Reply-To: <449048@nixpkgs.nixlore.dev>
+References: <449048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448844#discussion_r2409648222
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#issuecomment-3375539835
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-> @@ -63,6 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    postPatch = ''
->      substituteInPlace src/greeter.rs --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
-> +    substituteInPlace src/greeter.rs --replace-fail '/usr/bin/orca' '${lib.getExe orca}'
-
-:+1:
+Looks like a duplicate (https://search.nixos.org/packages?channel=unstable&show=prefect&query=prefect).
