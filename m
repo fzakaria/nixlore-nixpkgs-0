@@ -1,56 +1,56 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cxxopts: fix broken pkgconfig dependency on icu-cu
-Date: Tue, 07 Oct 2025 01:35:00 +0000
-Message-ID: <449312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cxxopts: fix broken pkgconfig dependency on icu-cu
+Date: Tue, 07 Oct 2025 01:35:01 +0000
+Message-ID: <449312.patch.8bfd238dd70e@nixpkgs.nixlore.dev>
+In-Reply-To: <449312@nixpkgs.nixlore.dev>
+References: <449312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449312/commits/8bfd238dd70ec555a356e5c8bf3a07b63c573926
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. the .pc file typo'd this as `icu-cu` instead of `icu-uc`.
-2. the package was not propagating icu, so consumers couldn't locate icu-uc's own .pc file.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/cx/cxxopts/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449312
-base-commit: e83c6fc55587b62cec065a5c255828badf88c190
+diff --git a/pkgs/by-name/cx/cxxopts/package.nix b/pkgs/by-name/cx/cxxopts/package.nix
+index ecd195a79cc9..b1bbba4ed447 100644
+--- a/pkgs/by-name/cx/cxxopts/package.nix
++++ b/pkgs/by-name/cx/cxxopts/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   icu74,
+   pkg-config,
+@@ -19,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-baM6EX9D0yfrKxuPXyUUV9RqdrVLyygeG6x57xN8lc4=";
+   };
+ 
+-  buildInputs = lib.optionals enableUnicodeHelp [ icu74.dev ];
++  propagatedBuildInputs = lib.optionals enableUnicodeHelp [ icu74.dev ];
+   cmakeFlags = [
+     "-DCXXOPTS_BUILD_EXAMPLES=OFF"
+   ]
+@@ -37,6 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+   '';
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/jarro2783/cxxopts/commit/e98c73d665915b292a0592bf34fcbe8522035bc1.patch?full_index=1";
++      name = "fix-icu-uc-typo-in-pkgconfig.patch";
++      hash = "sha256-bqd3H66Op1/EkN2HLd84Obky4Y2ndPPY8MGZ5fqtdk4=";
++    })
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/jarro2783/cxxopts";
+     description = "Lightweight C++ GNU-style option parser library";
