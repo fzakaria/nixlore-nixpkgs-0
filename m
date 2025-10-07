@@ -1,95 +1,53 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhtbsign: init at 0-unstable-2022-11-10
-Date: Tue, 07 Oct 2025 19:28:57 +0000
-Message-ID: <449597.c3378420006@nixpkgs.nixlore.dev>
-In-Reply-To: <449597@nixpkgs.nixlore.dev>
-References: <449597@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] languageMachines: move to by-name
+Date: Tue, 07 Oct 2025 19:29:29 +0000
+Message-ID: <449618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449597#issuecomment-3378420006
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 449597`
-Commit: [`9455379a836e91a822f1439cb8cd4b461d7385b9`](https://github.com/NixOS/nixpkgs/commit/9455379a836e91a822f1439cb8cd4b461d7385b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9455379a836e91a822f1439cb8cd4b461d7385b9..pull/449597/head))
-Merge: [`d21c46762206bb0470126a89e3bc2ba93fdfa39d`](https://github.com/NixOS/nixpkgs/commit/d21c46762206bb0470126a89e3bc2ba93fdfa39d)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323137364
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dhtbsign
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dhtbsign
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- dhtbsign
-
----
-
-Error logs: `x86_64-darwin`
-
-dhtbsign
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/6w704p2z8ih2gzfhs1dl65jvikcxbk1v-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-build flags: SHELL=/nix/store/j3wkpf582ngf1brv85jbgi1fk6c9lspq-bash-5.3p3/bin/bash
-clang -o dhtbsign.o -ffunction-sections -O3 -c dhtbsign.c -I. -Werror
-error: unknown warning option &#x27;-Werror=stringop-overflow&#x27;; did you mean &#x27;-Werror=shift-overflow&#x27;? [-Werror,-Wunknown-warning-option]
-make: *** [Makefile:42: dhtbsign.o] Error 1</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- dhtbsign
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-dhtbsign
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/6w704p2z8ih2gzfhs1dl65jvikcxbk1v-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-build flags: SHELL=/nix/store/xhsnsmvh1ka5mxszd1psxq36vaanb8jy-bash-5.3p3/bin/bash
-clang -o dhtbsign.o -ffunction-sections -O3 -c dhtbsign.c -I. -Werror
-error: unknown warning option &#x27;-Werror=stringop-overflow&#x27;; did you mean &#x27;-Werror=shift-overflow&#x27;? [-Werror,-Wunknown-warning-option]
-make: *** [Makefile:42: dhtbsign.o] Error 1</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449618
+base-commit: 04d243c35b846f1bc3624e8d321a16e6964fb8e9
