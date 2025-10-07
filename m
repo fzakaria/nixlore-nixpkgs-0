@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2025-09-27 -> 2025-10-15
-Date: Tue, 07 Oct 2025 21:31:23 +0000
-Message-ID: <449661.patch.f34440f6f200@nixpkgs.nixlore.dev>
-In-Reply-To: <449661@nixpkgs.nixlore.dev>
-References: <449661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow-bin: fix cuda routines that require jit
+Date: Tue, 07 Oct 2025 21:31:51 +0000
+Message-ID: <449662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449661/commits/f34440f6f200c4e240f1566a84afa0de58079a7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449662
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oh/oh-my-zsh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Without this change (or $XLA_FLAGS set properly), errors like this would crop up, resulting in JIT compilation failures:
+```
+2025-10-07 17:29:56.600986: W external/local_xla/xla/service/gpu/llvm_gpu_backend/default/nvptx_libdevice_path.cc:40] Can't find libdevice directory ${CUDA_DIR}/nvvm/libdevice. This may result in compilation or runtime failures, if the program we try to run uses routines from libdevice.
+```
+## Things done
 
-diff --git a/pkgs/by-name/oh/oh-my-zsh/package.nix b/pkgs/by-name/oh/oh-my-zsh/package.nix
-index 0a867bf501f3..352805263d4b 100644
---- a/pkgs/by-name/oh/oh-my-zsh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-zsh/package.nix
-@@ -19,14 +19,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2025-09-27";
-+  version = "2025-10-15";
-   pname = "oh-my-zsh";
- 
-   src = fetchFromGitHub {
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    rev = "242e2faa51675494cbfa78a81f3ff47d81039863";
--    sha256 = "sha256-xYwo5/ONf5nRgfVSnEadPUkPDaOsJhk7doqRs4zp39E=";
-+    rev = "d1c04d8a33f9127d03b69617c5367db5ceebc8a7";
-+    sha256 = "sha256-Nt/7UZJl+7Kw7trMByuyhjE7RnccgAzW1oNwKsIx3Jw=";
-   };
- 
-   strictDeps = true;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449662
+base-commit: 032d5795345c8684a6fed8fa4c2b48e40340ffd3
