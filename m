@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linux: new workflow for kernel changes
-Date: Tue, 07 Oct 2025 10:53:49 +0000
-Message-ID: <449042.merged.1759834429@nixpkgs.nixlore.dev>
-In-Reply-To: <449042@nixpkgs.nixlore.dev>
-References: <449042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_musescore_4.5.2-unstable-2025-07-03_?= =?utf-8?q?=E2=86=92_4.6.0?=
+Date: Tue, 07 Oct 2025 12:38:44 +0000
+Message-ID: <448791.c3376708239@nixpkgs.nixlore.dev>
+In-Reply-To: <448791@nixpkgs.nixlore.dev>
+References: <448791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449042
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448791#issuecomment-3376708239
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 733bea6ab6fde335b5c7dd10bddb15353b3ce112.
+Fixed in #448796 (merged into master yesterday)
