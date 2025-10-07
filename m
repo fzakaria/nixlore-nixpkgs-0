@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxker: add a desktop file
-Date: Tue, 07 Oct 2025 21:13:09 +0000
-Message-ID: <449641.merged.1759871589@nixpkgs.nixlore.dev>
-In-Reply-To: <449641@nixpkgs.nixlore.dev>
-References: <449641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] dotnetCorePackages.dotnet_10.vmr: cherry-pick AVX-512 crash fix
+Date: Tue, 07 Oct 2025 21:15:04 +0000
+Message-ID: <449654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449641
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 269f1d62ef6c77b4f8a2f470bad5d21100370692.
+Bot-based backport to `release-25.05`, triggered by a label in #449237.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449654
+base-commit: 0593d0bc245fc83cc9160d03a784d0012ed79570
