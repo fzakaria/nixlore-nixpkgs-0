@@ -1,44 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] librewolf-bin-unwrapped: 143.0-1 -> 143.0.4-1
-Date: Tue, 07 Oct 2025 17:44:08 +0000
-Message-ID: <449581.patch.26570c86bb29@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_ocamlPackages.lsp:_1.23.0_=E2=86=92_1.23.1?=
+Date: Tue, 07 Oct 2025 17:44:09 +0000
+Message-ID: <449581.patch.13145a2bc591@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/26570c86bb2932e5c45f70f9b24951834449e2f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/13145a2bc59167bf4707e4e657c27e7e22b48f87
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix | 10 ++++++----
+ pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix     |  2 +-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 10852a04033f..1bd8a3242013 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -37,7 +37,7 @@ let
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+index 2ec0ec5ab60c..576db0dfe2b9 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+@@ -10,7 +10,7 @@
+   ocaml,
+   version ?
+     if lib.versionAtLeast ocaml.version "5.3" then
+-      "1.23.0"
++      "1.23.1"
+     else if lib.versionAtLeast ocaml.version "5.2" then
+       "1.21.0"
+     else if lib.versionAtLeast ocaml.version "4.14" then
+@@ -26,10 +26,10 @@
+ let
+   params =
+     {
+-      "1.23.0" = {
++      "1.23.1" = {
+         name = "lsp";
+         minimalOCamlVersion = "5.3";
+-        sha256 = "sha256-fyvQI7VKgOrOFihtKIkcE2B2iUYFLJOZGKipzZU0Dn0=";
++        sha256 = "sha256-x0fjlAJmOeogRGfoWd6T6o6ZWNv0T3gNyyoYl8VtdXE=";
+       };
+       "1.22.0" = {
+         name = "lsp";
+@@ -96,7 +96,9 @@ buildDunePackage rec {
+       ];
  
-   pname = "librewolf-bin-unwrapped";
- 
--  version = "143.0-1";
-+  version = "143.0.4-1";
- in
- 
- stdenv.mkDerivation {
-@@ -47,9 +47,9 @@ stdenv.mkDerivation {
-     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
-     hash =
-       {
--        i686-linux = "sha256-ZDsPexyrK8FgMKAP3TzHnBTvDXLnW50SW6tOTGqWVaI=";
--        x86_64-linux = "sha256-jP6PBvh+RNDpgv5OGX7HSR1Lo//vDSVjUFUsayMONTM=";
--        aarch64-linux = "sha256-DuCQMjL7ZsHAtu2ppX/46QRL/Dt3acOJaTzGoYGfQuM=";
-+        i686-linux = "sha256-GKdnsh7nkXlZh8QYBUhmB003IqfPI1+KxogZCxmyiUY=";
-+        x86_64-linux = "sha256-1ZwXfE13K8X/fhBs0ibFaM7A/bRDNbU4hpEGdZIjIRk=";
-+        aarch64-linux = "sha256-ICxN/7gqFlqH910DTo+cbrM1AoioY2Jbp2U8AfNxGUg=";
-       }
-       .${stdenv.hostPlatform.system} or throwSystem;
-   };
+   propagatedBuildInputs =
+-    if lib.versionAtLeast version "1.7.0" then
++    if lib.versionAtLeast version "1.23.1" then
++      [ yojson ]
++    else if lib.versionAtLeast version "1.7.0" then
+       [ ]
+     else
+       [
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+index c50fd2405c91..902c632fb76a 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+@@ -24,7 +24,7 @@
+   ocaml,
+   version ?
+     if lib.versionAtLeast ocaml.version "5.3" then
+-      "1.23.0"
++      "1.23.1"
+     else if lib.versionAtLeast ocaml.version "5.2" then
+       "1.21.0"
+     else if lib.versionAtLeast ocaml.version "4.14" then
