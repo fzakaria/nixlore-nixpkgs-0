@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] homer: 25.08.1 -> 25.09.1 & simplify patching
-Date: Tue, 07 Oct 2025 09:28:27 +0000
-Message-ID: <448954.r3309233878@nixpkgs.nixlore.dev>
-In-Reply-To: <448954@nixpkgs.nixlore.dev>
-References: <448954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Tue, 07 Oct 2025 09:31:23 +0000
+Message-ID: <448942.c3375993500@nixpkgs.nixlore.dev>
+In-Reply-To: <448942@nixpkgs.nixlore.dev>
+References: <448942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448954#pullrequestreview-3309233878
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3375993500
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Thank you so much!
