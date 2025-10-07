@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: remove lib.options.mkPackageOptionMD
-Date: Tue, 07 Oct 2025 23:30:49 +0000
-Message-ID: <448409.merged.1759879849@nixpkgs.nixlore.dev>
-In-Reply-To: <448409@nixpkgs.nixlore.dev>
-References: <448409@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: intel-graphics-compiler
+Date: Tue, 07 Oct 2025 23:33:03 +0000
+Message-ID: <448304.c3379033761@nixpkgs.nixlore.dev>
+In-Reply-To: <448304@nixpkgs.nixlore.dev>
+References: <448304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448409
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448304#issuecomment-3379033761
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48b32fb7fbe95767ee7bfa44c987e8954552edfd.
+> it seems that this has not made it to unstable yet. As I just updated my nixpkgs input and it still fails(am on nixos-unstable)
+
+Yes it was just recently pushed. Give it some time to roll into the channel. Alternatively, just override the package in-place (or overlay) to deploy the fix in your configuration.
