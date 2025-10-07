@@ -1,35 +1,35 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/uptime-kuma: Set ProtectControlGroups to `strict`
-Date: Tue, 07 Oct 2025 00:23:31 +0000
-Message-ID: <449295.patch.18af20e2b2d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/uptime-kuma: Enable MountAPIVFS hardening in service config
+Date: Tue, 07 Oct 2025 00:23:32 +0000
+Message-ID: <449295.patch.7b791e1de7e3@nixpkgs.nixlore.dev>
 In-Reply-To: <449295@nixpkgs.nixlore.dev>
 References: <449295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449295/commits/18af20e2b2d499f8e1e77b078c62458152455482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449295/commits/7b791e1de7e3331d331d3e4b4c86075a8c51e080
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For documentation see
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectControlGroups=
+This setting is already implied by others, but add it for completeness
+as well. For documentation see
+https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#MountAPIVFS=
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- nixos/modules/services/monitoring/uptime-kuma.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/monitoring/uptime-kuma.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
-index 25b72dc90e1a..a5da7e471552 100644
+index a5da7e471552..5d75d270967b 100644
 --- a/nixos/modules/services/monitoring/uptime-kuma.nix
 +++ b/nixos/modules/services/monitoring/uptime-kuma.nix
-@@ -66,7 +66,7 @@ in
-         PrivateTmp = true;
-         PrivateUsers = true;
-         ProtectClock = true;
--        ProtectControlGroups = true;
-+        ProtectControlGroups = "strict";
-         ProtectHome = true;
-         ProtectHostname = true;
-         ProtectKernelLogs = true;
+@@ -60,6 +60,7 @@ in
+         CapabilityBoundingSet = "";
+         LockPersonality = true;
+         MemoryDenyWriteExecute = false; # enabling it breaks execution
++        MountAPIVFS = true;
+         NoNewPrivileges = true;
+         PrivateDevices = true;
+         PrivateMounts = true;
