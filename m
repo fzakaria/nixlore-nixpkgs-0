@@ -1,59 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314: 3.14.0-rc3 -> 3.14.0
-Date: Tue, 07 Oct 2025 20:32:53 +0000
-Message-ID: <449538.c3378614384@nixpkgs.nixlore.dev>
-In-Reply-To: <449538@nixpkgs.nixlore.dev>
-References: <449538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coqutil: 0.0.6 -> 0.0.7
+Date: Tue, 07 Oct 2025 20:35:32 +0000
+Message-ID: <449500.rc2411842439@nixpkgs.nixlore.dev>
+In-Reply-To: <449500.rc2411383082@nixpkgs.nixlore.dev>
+References: <449500@nixpkgs.nixlore.dev> <449500.rc2411383082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449538#issuecomment-3378614384
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449500#discussion_r2411842439
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
+> @@ -25,14 +30,23 @@ mkCoqDerivation {
+> [...]
+> +  release."0.0.7".sha256 = "sha256-A5QDQscZ9BUxxcGTI2RDYOKTZoCYexJQuGNl9i+Wt/g=";
+>    release."0.0.6".sha256 = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
+>    release."0.0.5".sha256 = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
+>  
+>    nativeBuildInputs = [ findutils ];
+>  
+> +  propagatedBuildInputs = [ ];
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 449538`
-Commit: [`6916fe5a40be464331630c18df8982f2fc451676`](https://github.com/NixOS/nixpkgs/commit/6916fe5a40be464331630c18df8982f2fc451676) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6916fe5a40be464331630c18df8982f2fc451676..pull/449538/head))
-Merge: [`63f701b10cf2d1b1b5160c11696ae84e34b18d31`](https://github.com/NixOS/nixpkgs/commit/63f701b10cf2d1b1b5160c11696ae84e34b18d31)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323140939
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314
-- python314.debug
-- python314FreeThreading
-- python314FreeThreading.debug
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314
-- python314.debug
-- python314FreeThreading
-- python314FreeThreading.debug
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python314
-- python314FreeThreading
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python314
-- python314FreeThreading
+should i just open PR in toolbox spontaneously if the pkg is tested in there from now on 🤣
