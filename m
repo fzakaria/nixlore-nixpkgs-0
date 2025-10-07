@@ -1,28 +1,15 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove optional builtins prefixes from prelude functions
-Date: Tue, 07 Oct 2025 08:09:05 +0000
-Message-ID: <447403.rc2409779099@nixpkgs.nixlore.dev>
-In-Reply-To: <447403.rc2408993210@nixpkgs.nixlore.dev>
-References: <447403@nixpkgs.nixlore.dev> <447403.rc2408993210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.1 -> 21.1.2
+Date: Tue, 07 Oct 2025 09:41:44 +0000
+Message-ID: <447069.merged.1759830104@nixpkgs.nixlore.dev>
+In-Reply-To: <447069@nixpkgs.nixlore.dev>
+References: <447069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#discussion_r2409779099
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447069
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -1042,9 +1042,9 @@ New and extended interfaces:
->  - `lib.fetchers.normalizeHash`: Convert an attrset containing one of `hash`, `sha256` or `sha512` into one containing `outputHash{,Algo}` as accepted by `mkDerivation`.
->  - `lib.fetchers.withNormalizedHash`: Wraps a function which accepts `outputHash{,Algo}` into one which accepts `hash`, `sha256` or `sha512`.
->  - Various builtins are now reexported in a more standard way:
-> -  - `lib.map` -> `lib.lists.map` -> `builtins.map`
-> +  - `lib.map` -> `lib.lists.map` -> `map`
->    - `lib.intersectAttrs` -> `lib.attrsets.intersectAttrs` -> `builtins.intersectAttrs`
-> -  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `builtins.removeAttrs`
-> +  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `removeAttrs`
-
-> I don't think we should be editing the 24.11 release notes.
-
-I was thinking the same. I reverted this by adding `--exclude doc/manual/release-notes/rl-2411.section.md` to the script.
+Merged into staging as 9601d1fec3ada7fd4579908a85e2dbda3c7ea76b.
