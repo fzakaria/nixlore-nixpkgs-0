@@ -1,15 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: don't hardcode kubeadm, make it an overridable component
-Date: Tue, 07 Oct 2025 08:52:09 +0000
-Message-ID: <446317.c3375852184@nixpkgs.nixlore.dev>
-In-Reply-To: <446317@nixpkgs.nixlore.dev>
-References: <446317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reth: 1.7.0 -> 1.8.2
+Date: Tue, 07 Oct 2025 09:14:12 +0000
+Message-ID: <446493.merged.1759828452@nixpkgs.nixlore.dev>
+In-Reply-To: <446493@nixpkgs.nixlore.dev>
+References: <446493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446317#issuecomment-3375852184
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446493
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My point being: I don't have commit bit 😅
+Merged into master as 15e82f433e50c007833787f493717bad085f293e.
