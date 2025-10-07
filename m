@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapboard: 1.1.0 -> 1.1.1
-Date: Tue, 07 Oct 2025 09:46:19 +0000
-Message-ID: <449284.r3309307050@nixpkgs.nixlore.dev>
-In-Reply-To: <449284@nixpkgs.nixlore.dev>
-References: <449284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.693 -> 0.694
+Date: Tue, 07 Oct 2025 09:46:27 +0000
+Message-ID: <449400.c3376044397@nixpkgs.nixlore.dev>
+In-Reply-To: <449400@nixpkgs.nixlore.dev>
+References: <449400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449284#pullrequestreview-3309307050
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449400#issuecomment-3376044397
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Enabled Auto Merge (#306934)
