@@ -1,33 +1,33 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] uctodata: move to by-name
-Date: Tue, 07 Oct 2025 19:29:32 +0000
-Message-ID: <449618.patch.12a7f7384e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] ucto: move to by-name
+Date: Tue, 07 Oct 2025 19:29:33 +0000
+Message-ID: <449618.patch.f7ddbc808d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <449618@nixpkgs.nixlore.dev>
 References: <449618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/12a7f7384e3bd0d2e15d66be5d73e23b6a5561e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/f7ddbc808d9e337976099993405acde3b06d7a6f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uc/uctodata/package.nix          | 51 +++++++++++++++++++
+ pkgs/by-name/uc/ucto/package.nix              | 75 +++++++++++++++++++
  .../libraries/languagemachines/packages.nix   |  2 +-
- .../LanguageMachines-uctodata.json            |  5 --
- .../libraries/languagemachines/uctodata.nix   | 48 -----------------
- 4 files changed, 52 insertions(+), 54 deletions(-)
- create mode 100644 pkgs/by-name/uc/uctodata/package.nix
- delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-uctodata.json
- delete mode 100644 pkgs/development/libraries/languagemachines/uctodata.nix
+ .../release-info/LanguageMachines-ucto.json   |  5 --
+ .../libraries/languagemachines/ucto.nix       | 71 ------------------
+ 4 files changed, 76 insertions(+), 77 deletions(-)
+ create mode 100644 pkgs/by-name/uc/ucto/package.nix
+ delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json
+ delete mode 100644 pkgs/development/libraries/languagemachines/ucto.nix
 
-diff --git a/pkgs/by-name/uc/uctodata/package.nix b/pkgs/by-name/uc/uctodata/package.nix
+diff --git a/pkgs/by-name/uc/ucto/package.nix b/pkgs/by-name/uc/ucto/package.nix
 new file mode 100644
-index 000000000000..d264d93df070
+index 000000000000..84129a2e3cb0
 --- /dev/null
-+++ b/pkgs/by-name/uc/uctodata/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/uc/ucto/package.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  stdenv,
@@ -37,28 +37,51 @@ index 000000000000..d264d93df070
 +  libtool,
 +  pkg-config,
 +  autoconf-archive,
++  libxml2,
++  icu60,
++  bzip2,
++  libtar,
++  ticcutils,
++  libfolia,
++  uctodata,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "uctodata";
-+  version = "0.4";
++  pname = "ucto";
++  version = "0.9.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "LanguageMachines";
-+    repo = "uctodata";
++    repo = "ucto";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4P9icZSm+DYGxGobSGzSExTv+ZQaLjkJ0gvOI27byRk=";
++    hash = "sha256-DFQ4ePE3n3zg0mrqUNHzE3Hi81n1IurYjhh6YVAghEE=";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkg-config
 +    autoreconfHook
 +  ];
-+
 +  buildInputs = [
++    bzip2
 +    libtool
 +    autoconf-archive
++    icu60
++    libtar
++    libxml2
++    ticcutils
++    libfolia
++    uctodata
++    # TODO textcat from libreoffice? Pulls in X11 dependencies?
 +  ];
++
++  postInstall = ''
++    # ucto expects the data files installed in the same prefix
++    mkdir -p $out/share/ucto/;
++    for f in ${uctodata}/share/ucto/*; do
++      echo "Linking $f"
++      ln -s $f $out/share/ucto/;
++    done;
++  '';
 +
 +  passthru = {
 +    updateScript = gitUpdater { rev-prefix = "v"; };
@@ -66,6 +89,7 @@ index 000000000000..d264d93df070
 +
 +  meta = with lib; {
 +    description = "Rule-based tokenizer for natural language";
++    mainProgram = "ucto";
 +    homepage = "https://languagemachines.github.io/ucto/";
 +    license = licenses.gpl3;
 +    platforms = platforms.all;
@@ -80,35 +104,35 @@ index 000000000000..d264d93df070
 +
 +})
 diff --git a/pkgs/development/libraries/languagemachines/packages.nix b/pkgs/development/libraries/languagemachines/packages.nix
-index f279dfdeca39..9e4d150d2dcd 100644
+index 9e4d150d2dcd..0679880bc50c 100644
 --- a/pkgs/development/libraries/languagemachines/packages.nix
 +++ b/pkgs/development/libraries/languagemachines/packages.nix
-@@ -7,7 +7,7 @@ in
+@@ -6,7 +6,7 @@ in
+ {
    ticcutils = pkgs.ticcutils;
    libfolia = pkgs.libfolia;
-   ucto = callPackage ./ucto.nix { inherit icu; };
--  uctodata = callPackage ./uctodata.nix { };
-+  uctodata = pkgs.uctodata;
+-  ucto = callPackage ./ucto.nix { inherit icu; };
++  ucto = pkgs.ucto;
+   uctodata = pkgs.uctodata;
    timbl = callPackage ./timbl.nix { };
    timblserver = callPackage ./timblserver.nix { };
-   mbt = callPackage ./mbt.nix { };
-diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-uctodata.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-uctodata.json
+diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json
 deleted file mode 100644
-index 08069bb333bc..000000000000
---- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-uctodata.json
+index 9b05cf3e1393..000000000000
+--- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json
 +++ /dev/null
 @@ -1,5 +0,0 @@
 -{
--  "version": "v0.4",
--  "url": "https://api.github.com/repos/LanguageMachines/uctodata/tarball/v0.4",
--  "sha256": "02c78qmwi9ijpk5wila3p62fmfdy1rpmlvvzbxs3wg0rdb0nwvd2"
+-  "version": "v0.9.6",
+-  "url": "https://api.github.com/repos/LanguageMachines/ucto/tarball/v0.9.6",
+-  "sha256": "0fxq4j32g7kp6789xz23651c4v2j7zlz87cshfv9g1xjs7jxns3f"
 -}
-diff --git a/pkgs/development/libraries/languagemachines/uctodata.nix b/pkgs/development/libraries/languagemachines/uctodata.nix
+diff --git a/pkgs/development/libraries/languagemachines/ucto.nix b/pkgs/development/libraries/languagemachines/ucto.nix
 deleted file mode 100644
-index 0d2043a6a10a..000000000000
---- a/pkgs/development/libraries/languagemachines/uctodata.nix
+index f9b70f835685..000000000000
+--- a/pkgs/development/libraries/languagemachines/ucto.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,71 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -118,18 +142,23 @@ index 0d2043a6a10a..000000000000
 -  libtool,
 -  pkg-config,
 -  autoconf-archive,
+-  libxml2,
+-  icu,
+-  bzip2,
+-  libtar,
+-  languageMachines,
 -}:
 -
 -let
--  release = lib.importJSON ./release-info/LanguageMachines-uctodata.json;
+-  release = lib.importJSON ./release-info/LanguageMachines-ucto.json;
 -in
 -
 -stdenv.mkDerivation {
--  pname = "uctodata";
+-  pname = "ucto";
 -  version = release.version;
 -  src = fetchurl {
 -    inherit (release) url sha256;
--    name = "uctodata-${release.version}.tar.gz";
+-    name = "ucto-${release.version}.tar.gz";
 -  };
 -  nativeBuildInputs = [
 -    pkg-config
@@ -137,13 +166,31 @@ index 0d2043a6a10a..000000000000
 -    autoconf
 -  ];
 -  buildInputs = [
+-    bzip2
 -    libtool
 -    autoconf-archive
+-    icu
+-    libtar
+-    libxml2
+-    languageMachines.ticcutils
+-    languageMachines.libfolia
+-    languageMachines.uctodata
+-    # TODO textcat from libreoffice? Pulls in X11 dependencies?
 -  ];
--  preConfigure = "sh bootstrap.sh";
+-  preConfigure = "sh bootstrap.sh;";
+-
+-  postInstall = ''
+-    # ucto expects the data files installed in the same prefix
+-    mkdir -p $out/share/ucto/;
+-    for f in ${languageMachines.uctodata}/share/ucto/*; do
+-      echo "Linking $f"
+-      ln -s $f $out/share/ucto/;
+-    done;
+-  '';
 -
 -  meta = with lib; {
 -    description = "Rule-based tokenizer for natural language";
+-    mainProgram = "ucto";
 -    homepage = "https://languagemachines.github.io/ucto/";
 -    license = licenses.gpl3;
 -    platforms = platforms.all;
