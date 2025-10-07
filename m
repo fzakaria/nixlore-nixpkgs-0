@@ -1,15 +1,15 @@
-From: "Shavyn" <Shavyn@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snx-rs: 4.8.1 -> 4.8.2
-Date: Tue, 07 Oct 2025 07:10:04 +0000
-Message-ID: <449353.c3375500925@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 07:10:14 +0000
+Message-ID: <449353.c3375501373@nixpkgs.nixlore.dev>
 In-Reply-To: <449353@nixpkgs.nixlore.dev>
 References: <449353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449353#issuecomment-3375500925
-X-GitHub-Login: Shavyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449353#issuecomment-3375501373
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
