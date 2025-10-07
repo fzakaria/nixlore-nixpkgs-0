@@ -1,63 +1,15 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elftool: init at 0-unstable-2022-11-10
-Date: Tue, 07 Oct 2025 18:25:01 +0000
-Message-ID: <449600.patch.17f594068bef@nixpkgs.nixlore.dev>
-In-Reply-To: <449600@nixpkgs.nixlore.dev>
-References: <449600@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_nixfmt:_1.0.1_?= =?utf-8?q?=E2=86=92_1.1.0?=
+Date: Tue, 07 Oct 2025 18:27:48 +0000
+Message-ID: <449591.merged.1759861668@nixpkgs.nixlore.dev>
+In-Reply-To: <449591@nixpkgs.nixlore.dev>
+References: <449591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449600/commits/17f594068beff6e82a23353912de1eb4efd1a10d
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449591
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/el/elftool/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/el/elftool/package.nix
-
-diff --git a/pkgs/by-name/el/elftool/package.nix b/pkgs/by-name/el/elftool/package.nix
-new file mode 100644
-index 000000000000..57a1ca8d850a
---- /dev/null
-+++ b/pkgs/by-name/el/elftool/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+}:
-+stdenv.mkDerivation {
-+  pname = "elftool";
-+  version = "0-unstable-2022-11-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "osm0sis";
-+    repo = "elftool";
-+    rev = "363653ee89d7b4e1cd5e1f2c878d71acd75fc072";
-+    hash = "sha256-nMJhMzzvXtrezZbKdsBq24/El2n7ubiBd5XEYFg3C00=";
-+  };
-+
-+  strictDeps = true;
-+
-+  # Needed to fix `collect2: error: ld returned 1 exit status`
-+  env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
-+
-+  makeFlags = [ "CC=c++" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 elftool -t $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/osm0sis/elftool";
-+    description = "Program for packing and unpacking boot images from Sony mobile devices";
-+    license = lib.licenses.free;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "elftool";
-+  };
-+}
+Merged into release-25.05 as 580c5b38c7738a230016d64ab2972ceff8f44a28.
