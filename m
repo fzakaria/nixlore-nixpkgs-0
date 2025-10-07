@@ -1,67 +1,83 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.atopile-easyeda2kicad: 0.9.6 -> 0.9.7
-Date: Tue, 07 Oct 2025 17:43:28 +0000
-Message-ID: <449581.patch.87b3eafdfd5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.atopile: 0.11.6 -> 0.12.4
+Date: Tue, 07 Oct 2025 17:43:29 +0000
+Message-ID: <449581.patch.eecce11ebdf8@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/87b3eafdfd5b6c8e6126a677243591a99de99a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/eecce11ebdf83fc8e837ad630fe2e215e8033b47
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/atopile/easyeda2kicad.py/compare/v0.9.6...v0.9.7
+Diff: https://github.com/atopile/atopile/compare/v0.11.6...v0.12.4
 
-Changelog: https://github.com/atopile/easyeda2kicad.py/releases/tag/v0.9.7
+Changelog: https://github.com/atopile/atopile/releases/tag/v0.12.4
 ---
- .../atopile-easyeda2kicad/default.nix              | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../python-modules/atopile/default.nix           | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix b/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-index d21d42382cfc..07c71a87ff39 100644
---- a/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-+++ b/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-@@ -2,22 +2,27 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   hatchling,
-   hatch-vcs,
-+
-+  # dependencies
-+  httpx,
-   pydantic,
--  requests,
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+index 8d0f59bd66c6..cea6fdc97037 100644
+--- a/pkgs/development/python-modules/atopile/default.nix
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -43,6 +43,7 @@
+   semver,
+   sexpdata,
+   shapely,
 +  truststore,
- }:
+   typer,
+   urllib3,
+   zstd,
+@@ -61,7 +62,7 @@
  
  buildPythonPackage rec {
-   pname = "atopile-easyeda2kicad";
--  version = "0.9.6";
-+  version = "0.9.7";
+   pname = "atopile";
+-  version = "0.11.6";
++  version = "0.12.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.13";
+@@ -70,7 +71,7 @@ buildPythonPackage rec {
      owner = "atopile";
-     repo = "easyeda2kicad.py";
+     repo = "atopile";
      tag = "v${version}";
--    hash = "sha256-0d7lcs/aWSwxGBEIGkEcKc7SwBCqjBdoJIlCnLh8RFA=";
-+    hash = "sha256-l5ecNNu9vu073aK85F+tOSodEHk2wso95RYXk9DyTFo=";
+-    hash = "sha256-UIS9ZyvsXOqgHBHIMLAfoVFGw59wZb7vgddUJ4yCf7k=";
++    hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
    };
  
    build-system = [
-@@ -26,8 +31,9 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    httpx
-     pydantic
--    requests
+@@ -120,6 +121,7 @@ buildPythonPackage rec {
+     semver
+     sexpdata
+     shapely
 +    truststore
+     typer
+     urllib3
+     zstd
+@@ -127,6 +129,7 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [
+     "posthog"
++    "prompt-toolkit"
+     "zstd"
    ];
  
-   pythonImportsCheck = [ "easyeda2kicad" ];
+@@ -194,6 +197,15 @@ buildPythonPackage rec {
+     "test_jlcpcb_pick_capacitor"
+     "test_regression_rp2040_usb_diffpair_full"
+     "test_model_translations"
++
++    # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/build/logs/latest'
++    "test_muster_diamond_dependencies"
++    "test_muster_disconnected_components"
++    "test_muster_register_decorator"
++    "test_muster_select_skips_targets_with_failed_dependencies"
++    "test_muster_select_skips_targets_with_partial_failed_dependencies"
++    "test_muster_select_yields_targets_with_all_successful_dependencies"
++    "test_muster_specific_targets_with_dependencies"
+   ];
+ 
+   # in order to use pytest marker, we need to use ppytestFlagsArray
