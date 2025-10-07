@@ -1,19 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go: build PIE by default
-Date: Tue, 07 Oct 2025 18:51:08 +0000
-Message-ID: <442965.r3311464188@nixpkgs.nixlore.dev>
-In-Reply-To: <442965@nixpkgs.nixlore.dev>
-References: <442965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: unmute ldconfig
+Date: Tue, 07 Oct 2025 19:15:47 +0000
+Message-ID: <442783.r3311538728@nixpkgs.nixlore.dev>
+In-Reply-To: <442783@nixpkgs.nixlore.dev>
+References: <442783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442965#pullrequestreview-3311464188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442783#pullrequestreview-3311538728
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Doing a build on `nixosTests.teleport` (uses Go 1.24) and `tailscale` (uses Go 1.25) and `nixosTests.traefik` (uses some combo?!)
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+I thought about it, and I think this isn't the right place to enable detection of this scenario. I oppose merging this PR.
