@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "namebee" <namebee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gollama: v1.37.2 -> v1.37.3
-Date: Tue, 07 Oct 2025 22:49:49 +0000
-Message-ID: <449690.patch.051e9b0c9bea@nixpkgs.nixlore.dev>
-In-Reply-To: <449690@nixpkgs.nixlore.dev>
-References: <449690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: 2.8 -> 2.11
+Date: Tue, 07 Oct 2025 22:49:50 +0000
+Message-ID: <449669.rc2412103936@nixpkgs.nixlore.dev>
+In-Reply-To: <449669.rc2412025884@nixpkgs.nixlore.dev>
+References: <449669@nixpkgs.nixlore.dev> <449669.rc2412025884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449690/commits/051e9b0c9beaf210b0b01fb77089ad8819f864ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449669#discussion_r2412103936
+X-GitHub-Login: namebee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gollama/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fo/fop/package.nix b/pkgs/by-name/fo/fop/package.nix
+> @@ -1,61 +1,43 @@
+> [...]
+> -    hash = "sha256-b7Av17wu6Ar/npKOiwYqzlvBFSIuXTpqTacM1sxtBvc=";
+> +    url = "https://dlcdn.apache.org/xmlgraphics/fop/source/fop-${version}-src.tar.gz";
+> +    hash = "sha256-uY6cUjmyuenfK3jAWvugsYa5qg8rbnvRZZ6qA/g2fZM=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
+> -      name = "CVE-2024-28168.patch";
 
-diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
-index edc6b7fe012a..d108412b2a6b 100644
---- a/pkgs/by-name/go/gollama/package.nix
-+++ b/pkgs/by-name/go/gollama/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gollama";
--  version = "v1.37.2";
-+  version = "v1.37.3";
- 
-   src = fetchFromGitHub {
-     owner = "sammcj";
-     repo = "gollama";
-     tag = "v${version}";
--    hash = "sha256-vkAJOo8ZhnGHw/J/PULP1vrBZx7IZccVidF5EqVMYmk=";
-+    hash = "sha256-TSQmdZTXjRK2Y6GbbAwBuIz6e16vymonEQgbIV9FIGE=";
-   };
- 
--  vendorHash = "sha256-0aaxj5F6zEEO98isarLSbA1tn0e4Ue6Lhgi4CYKMjnQ=";
-+  vendorHash = "sha256-9DFCMWbLKwqZ/1DSIvMhyUwAy1z9Zo6fIGrncUp51q4=";
- 
-   doCheck = false;
- 
+I amended the commit body to include it, and wrapped the text as best I could.
