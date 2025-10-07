@@ -1,25 +1,55 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rke2: Fix CIS profile for version 1.30+
-Date: Tue, 07 Oct 2025 23:09:36 +0000
-Message-ID: <449578.rc2412130344@nixpkgs.nixlore.dev>
-In-Reply-To: <449578.patch.ad0f7444e3c3@nixpkgs.nixlore.dev>
-References: <449578@nixpkgs.nixlore.dev> <449578.patch.ad0f7444e3c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby_3_4: 3.4.6 -> 3.4.7
+Date: Tue, 07 Oct 2025 23:10:41 +0000
+Message-ID: <449700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449578#discussion_r2412130344
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449700
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rke2/default.nix b/nixos/modules/services/cluster/rke2/default.nix
-> @@ -316,7 +324,7 @@ in
->              ++ (lib.optional cfg.selinux "--selinux")
->              ++ (lib.optional (cfg.role == "server" && cfg.cni != "canal") "--cni=${cfg.cni}")
->              ++ (lib.optional cfg.cisHardening "--profile=${
-> -              if cfg.package.version >= "1.25" then "cis-1.23" else "cis-1.6"
-> +              if cfg.package.version >= "1.29" then "cis" else "cis-1.23"
+Release: https://www.ruby-lang.org/en/news/2025/10/07/ruby-3-4-7-released/
 
-According to the [docs](https://docs.rke2.io/security/hardening_guide#rke2-configuration), `cis` should be used from 1.25+, not just 1.29. I'd replace the whole thing with this (from the other PR):
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/150b26d8581fc8e04b54e5f6cfee6d0d34f4cb24/nixos/modules/services/cluster/rancher/rke2.nix#L16-L21
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449700
+base-commit: 1c1b8231fe68303f55a7dc91e5896e8123647006
