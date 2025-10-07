@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jzila" <jzila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.1.1765 -> 9.1.1833
-Date: Tue, 07 Oct 2025 14:11:31 +0000
-Message-ID: <449518.patch.8e4e42d0a0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <449518@nixpkgs.nixlore.dev>
-References: <449518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ctranslate2: move to by-name, cleanup, fix CMake 4 compatibility
+Date: Tue, 07 Oct 2025 14:11:57 +0000
+Message-ID: <449460.c3377087181@nixpkgs.nixlore.dev>
+In-Reply-To: <449460@nixpkgs.nixlore.dev>
+References: <449460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449518/commits/8e4e42d0a0a36db5a5ae11e0afdc5e88130524e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449460#issuecomment-3377087181
+X-GitHub-Login: jzila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 11875eaac7e1..de4362946baa 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.1765";
-+  version = "9.1.1833";
- 
-   outputs = [
-     "out"
-@@ -11,7 +11,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-bL6mqnke0uE0Bk7oYjJPiPtl/9Qk8fvCXrQVqAb7pPM=";
-+    hash = "sha256-bcHTwrJt7ERsIYydCj+Um4AY7sREtkdkqlEA0OdgnuM=";
-   };
- 
-   enableParallelBuilding = true;
+Does this address the `third_party/cpu_features/CMakeLists.txt` and `third_party/ruy/third_party/cpuinfo/deps/clog/CMakeLists.txt` CMake version issues as well? I had to patch those on my fork: https://github.com/jzila/nixpkgs/commit/a4131e5913e6d5ca4888aee10c6fc84ca73fa652
