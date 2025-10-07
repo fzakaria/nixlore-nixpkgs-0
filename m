@@ -1,17 +1,17 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.9.0_=E2=86=92_3.10.0?=
-Date: Tue, 07 Oct 2025 21:19:40 +0000
-Message-ID: <449653.r3311980237@nixpkgs.nixlore.dev>
-In-Reply-To: <449653@nixpkgs.nixlore.dev>
-References: <449653@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ccls
+Date: Tue, 07 Oct 2025 21:20:36 +0000
+Message-ID: <449588.c3378760852@nixpkgs.nixlore.dev>
+In-Reply-To: <449588@nixpkgs.nixlore.dev>
+References: <449588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449653#pullrequestreview-3311980237
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449588#issuecomment-3378760852
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+full relevant log
 
-Reviewed-by: redianthus <redianthus@users.noreply.github.com>
+[log.txt](https://github.com/user-attachments/files/22754290/log.txt)
