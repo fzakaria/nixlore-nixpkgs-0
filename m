@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] tile38: 1.36.3 -> 1.36.5
-Date: Tue, 07 Oct 2025 17:44:22 +0000
-Message-ID: <449581.patch.573d10a63a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] findup: 1.1.3 -> 2.0.0
+Date: Tue, 07 Oct 2025 17:44:23 +0000
+Message-ID: <449581.patch.befb1650d24a@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/573d10a63a740c3e616fea519877d0497161275b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/befb1650d24a01a2bc4ff558ac137cfc83d65769
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tile38/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/findup/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tile38/package.nix b/pkgs/by-name/ti/tile38/package.nix
-index b0092748f23c..6b5416444895 100644
---- a/pkgs/by-name/ti/tile38/package.nix
-+++ b/pkgs/by-name/ti/tile38/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "tile38";
--  version = "1.36.3";
-+  version = "1.36.5";
+diff --git a/pkgs/by-name/fi/findup/package.nix b/pkgs/by-name/fi/findup/package.nix
+index 41e60f6df5ad..9f10c1f2130e 100644
+--- a/pkgs/by-name/fi/findup/package.nix
++++ b/pkgs/by-name/fi/findup/package.nix
+@@ -3,20 +3,23 @@
+   stdenv,
+   fetchFromGitHub,
+   testers,
+-  zig_0_14,
++  zig_0_15,
+ }:
++let
++  zig = zig_0_15;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "findup";
+-  version = "1.1.3";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
-     owner = "tidwall";
-     repo = "tile38";
-     tag = version;
--    hash = "sha256-pz7fB5lg27z3edrExLPe8Vff0OocH/TvtO2Pztmwnzk=";
-+    hash = "sha256-+Kon202vDefi4kq7IB1WQU5FfvVJ7CxX1LT7W0HYGeI=";
+     owner = "booniepepper";
+     repo = "findup";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ZrwEOWoXo1RnujroQDGAv4vqRD0ZSyzo8MEnIbHFrY4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6/rQ4xNfzJQwJgrpvFRuirqlx6fVn7sLXfVRFsG3fUw=";
    };
  
-   vendorHash = "sha256-YiivAh7aXeVuvI9V1ayvqjJ658Hu8/1icvRbqq2QeI0=";
+-  nativeBuildInputs = [ zig_0_14.hook ];
++  nativeBuildInputs = [ zig.hook ];
+ 
+   passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
