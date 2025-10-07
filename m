@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wasm-bindgen-cli_0.2.100_=E2=86=92_0.2.101?=
-Date: Tue, 07 Oct 2025 16:50:08 +0000
-Message-ID: <443144.closed.1759855808@nixpkgs.nixlore.dev>
-In-Reply-To: <443144@nixpkgs.nixlore.dev>
-References: <443144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
+Date: Tue, 07 Oct 2025 18:18:45 +0000
+Message-ID: <443183.c3378051345@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443144
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3378051345
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks everyone, this makes a lot of headache disappear for me :)
