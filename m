@@ -1,32 +1,22 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: adjust comment on withGcMarkTrace toggle
-Date: Tue, 07 Oct 2025 12:33:51 +0000
-Message-ID: <449491.patch.18362feac48d@nixpkgs.nixlore.dev>
-In-Reply-To: <449491@nixpkgs.nixlore.dev>
-References: <449491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: avoid duplicate X-Robots-Tag header, remove option nginx.recommendedHttpHeaders
+Date: Tue, 07 Oct 2025 12:35:13 +0000
+Message-ID: <449186.rc2410478324@nixpkgs.nixlore.dev>
+In-Reply-To: <449186.patch.ed6fed341027@nixpkgs.nixlore.dev>
+References: <449186@nixpkgs.nixlore.dev> <449186.patch.ed6fed341027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449491/commits/18362feac48dc128463e6dc4873b0d48e768b6d2
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449186#discussion_r2410478324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs/make-emacs.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1547,6 +1547,7 @@ in
+>              client_max_body_size ${cfg.maxUploadSize};
+>              fastcgi_buffers 64 4K;
+>              fastcgi_hide_header X-Powered-By;
+> +            fastcgi_hide_header X-Robots-Tag;
 
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index 944250b8b15e..8a4ed7645b1c 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -74,7 +74,8 @@
-   withCairo ? withX,
-   withCsrc ? true,
-   withDbus ? stdenv.hostPlatform.isLinux,
--  withGcMarkTrace ? false, # increase gc performance for reduced debugability
-+  # https://github.com/emacs-mirror/emacs/blob/emacs-30.2/etc/NEWS#L52-L56
-+  withGcMarkTrace ? false,
-   withGTK3 ? withPgtk && !noGui,
-   withGlibNetworking ? withPgtk || withGTK3 || (withX && withXwidgets),
-   withGpm ? stdenv.hostPlatform.isLinux,
+Maybe we can comment that this mirrors the upstream htaccess file
