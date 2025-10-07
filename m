@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/redmine: Apply more hardening options
-Date: Tue, 07 Oct 2025 21:30:22 +0000
-Message-ID: <449140.merged.1759872622@nixpkgs.nixlore.dev>
-In-Reply-To: <449140@nixpkgs.nixlore.dev>
-References: <449140@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: siril
+Date: Tue, 07 Oct 2025 21:39:25 +0000
+Message-ID: <449526.c3378804837@nixpkgs.nixlore.dev>
+In-Reply-To: <449526@nixpkgs.nixlore.dev>
+References: <449526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449140
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449526#issuecomment-3378804837
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71ad9a34cfffb5b060ca85a71135d3f76c04c0ba.
+I just checked and indeed the build failure seems to be fixed in master. Closing this.
