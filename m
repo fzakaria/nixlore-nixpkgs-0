@@ -1,51 +1,39 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: fix build against cmake 4
+Subject: [PATCH 2/3] libretro.pcsx2: 0-unstable-2025-09-14 -> 0-unstable-2025-09-29
 Date: Tue, 07 Oct 2025 10:11:29 +0000
-Message-ID: <449358.c3376132514@nixpkgs.nixlore.dev>
-In-Reply-To: <449358@nixpkgs.nixlore.dev>
-References: <449358@nixpkgs.nixlore.dev>
+Message-ID: <449450.patch.78198e61fbe0@nixpkgs.nixlore.dev>
+In-Reply-To: <449450@nixpkgs.nixlore.dev>
+References: <449450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449358#issuecomment-3376132514
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449450/commits/78198e61fbe0aa967201e9dbeab02eea4a839d53
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 449358`
-Commit: [`652fcc7a230ebef774a1fb85d029d93a4f2677a2`](https://github.com/NixOS/nixpkgs/commit/652fcc7a230ebef774a1fb85d029d93a4f2677a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/652fcc7a230ebef774a1fb85d029d93a4f2677a2..pull/449358/head))
-Merge: [`23b9e44c28111f15c5195371bcca006bda50dcb6`](https://github.com/NixOS/nixpkgs/commit/23b9e44c28111f15c5195371bcca006bda50dcb6)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307627923
-
 ---
-### `x86_64-linux`
+ pkgs/applications/emulators/libretro/cores/pcsx2.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :x: 1 package failed to build:
-
-- superTuxKart
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- superTuxKart
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- superTuxKart
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- superTuxKart
+diff --git a/pkgs/applications/emulators/libretro/cores/pcsx2.nix b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
+index b5640a856e04..10505a7f4207 100644
+--- a/pkgs/applications/emulators/libretro/cores/pcsx2.nix
++++ b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
+@@ -11,13 +11,13 @@
+ }:
+ mkLibretroCore {
+   core = "pcsx2";
+-  version = "0-unstable-2025-09-14";
++  version = "0-unstable-2025-09-29";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "ps2";
+-    rev = "bb03c99fa968b50309bd80d74598f053fe9168ce";
+-    hash = "sha256-qIdrsLQWH29PGL0TNcUtFw6aSFUJKJccKrhMoi/vYCA=";
++    rev = "9485a53fa5aa2bff17e04518116107f81a8c82e3";
++    hash = "sha256-xkRPESbLNX9AFOIdEA9iW4Xn7hdJXfdi+TEbegC8KXA=";
+     fetchSubmodules = true;
+   };
+ 
