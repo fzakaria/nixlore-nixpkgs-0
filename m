@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.img2pdf: skip tests broken by ImageMagick 7.1.2-5
-Date: Tue, 07 Oct 2025 11:09:24 +0000
-Message-ID: <449438.merged.1759835364@nixpkgs.nixlore.dev>
-In-Reply-To: <449438@nixpkgs.nixlore.dev>
-References: <449438@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_claude-code_2.0.1_=E2=86=92_2.0.9?=
+Date: Tue, 07 Oct 2025 11:09:29 +0000
+Message-ID: <449317.c3376410035@nixpkgs.nixlore.dev>
+In-Reply-To: <449317@nixpkgs.nixlore.dev>
+References: <449317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449438
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449317#issuecomment-3376410035
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f012a4bfaa715d37645392b7454b3cf6314cf5fe.
+Hey @ryangchung 👋 
+
+- nixpkgs master has a pr  for the newest version (2.0.9) at time of writing (https://github.com/NixOS/nixpkgs/pull/449404), is that enough or do you want a backport?
+- feel free to go ahead if you want to do it yourself!
+- You can add yourself as a maintainer in the package 😉
