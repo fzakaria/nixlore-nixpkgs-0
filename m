@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Tue, 07 Oct 2025 15:39:10 +0000
-Message-ID: <432957.rc2411073455@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 20:19:07 +0000
+Message-ID: <432957.rc2411798203@nixpkgs.nixlore.dev>
 In-Reply-To: <432957.rc2410599625@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev> <432957.rc2410599625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2411073455
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2411798203
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          "meta"
 > +        ] args;
 
-I wonder for both passthru and meta whether they ought to get the `pname` treatment, then. Like `pname` and `version` and `name`, they _do_ feel like they belong on this level rather than in derivation args, and they _don't_ feel like they ought to influence the derivation (unlike, obviously, `buildInputs, `nativeBuildInputs`, and `postBuild`.)
+That makes sense. Both `meta` and `passthru` are special and not passing down to `builtins.derivation`. For that we could merge them, while giving prioritizing the ones specified directly.
+
+Not sure about `postBuild`, though. It behaves quite different from the `runHook postBuild` in the generic `buildPhase()`. I would say that the current `eval "$postBuild"` is `buildEnv`-specific.
