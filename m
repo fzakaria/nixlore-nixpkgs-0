@@ -1,42 +1,35 @@
-From: "ExtraBytez" <ExtraBytez@users.noreply.github.com>
+From: "GreatNateDev" <Nate@pelmel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cruise: init at 1.1.0
-Date: Tue, 07 Oct 2025 03:42:55 +0000
-Message-ID: <449342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add greatnatedev
+Date: Tue, 07 Oct 2025 03:42:56 +0000
+Message-ID: <449342.patch.2f968d9524fa@nixpkgs.nixlore.dev>
+In-Reply-To: <449342@nixpkgs.nixlore.dev>
+References: <449342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342/commits/2f968d9524fa8d2784ad3047061462092e666734
 X-GitHub-Login: ExtraBytez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# cruise: init at 1.1.0
-
-Adds `cruise`, a powerful TUI for managing Docker containers, images, volumes, networks, and more. Built with Go and Bubbletea.
-
-**Homepage:** https://github.com/NucleoFusion/cruise
-
-This package uses the prebuilt binary from the official releases.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md] and [pkgs/README.md].
-
-## Notes
-
-Currently only supports x86_64-linux (prebuilt binary). Open to converting to `buildGoModule` for multi-platform support if preferred.
-
-My first contribution to a project, open to all criticism!
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/449342
-base-commit: 0fe4ceea0dedcec2ef3ef3e89ab6db00ef7dbd7e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ad85243714b2..37ce3fd4cc96 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9675,6 +9675,12 @@
+     name = "Greaka";
+     keys = [ { fingerprint = "6275 FB5C C9AC 9D85 FF9E  44C5 EE92 A5CD C367 118C"; } ];
+   };
++  greatnatedev = {
++    email = "Nate@pelmel.net";
++    github = "GreatNateDev";
++    githubId = 99703235;
++    name = "Nate";
++  };
+   greg = {
+     email = "greg.hellings@gmail.com";
+     github = "greg-hellings";
