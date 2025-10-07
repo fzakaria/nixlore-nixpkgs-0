@@ -1,27 +1,57 @@
-From: "namebee" <namebee@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 2.8 -> 2.11
-Date: Tue, 07 Oct 2025 21:59:39 +0000
-Message-ID: <449669.rc2412025884@nixpkgs.nixlore.dev>
-In-Reply-To: <449669.patch.8ed021a3e534@nixpkgs.nixlore.dev>
-References: <449669@nixpkgs.nixlore.dev> <449669.patch.8ed021a3e534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anytype: 0.50.3 -> 0.50.4
+Date: Tue, 07 Oct 2025 22:00:41 +0000
+Message-ID: <449673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449669#discussion_r2412025884
-X-GitHub-Login: namebee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449673
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fop/package.nix b/pkgs/by-name/fo/fop/package.nix
-> @@ -1,61 +1,43 @@
-> [...]
-> -    hash = "sha256-b7Av17wu6Ar/npKOiwYqzlvBFSIuXTpqTacM1sxtBvc=";
-> +    url = "https://dlcdn.apache.org/xmlgraphics/fop/source/fop-${version}-src.tar.gz";
-> +    hash = "sha256-uY6cUjmyuenfK3jAWvugsYa5qg8rbnvRZZ6qA/g2fZM=";
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
-> -      name = "CVE-2024-28168.patch";
+A bugfix release of Anytype 0.50. [Changelog anytype](https://github.com/anyproto/anytype-ts/compare/v0.50.3...v0.50.4) and [changelog anytype-heart](https://github.com/anyproto/anytype-heart/releases/tag/v0.44.3).
 
-This patch has been part of Apache FOP since 2.10 https://github.com/apache/xmlgraphics-fop/commit/d96ba9a11710d02716b6f4f6107ebfa9ccec7134
+Marking `anytype-heart` as broken on Darwin since `anytype` is broken on Darwin anyway, and the build is failing on Darwin. There is no need to try to fix them.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449673
+base-commit: d3fdff1631946f3e51318317375d638dae3d6aa2
