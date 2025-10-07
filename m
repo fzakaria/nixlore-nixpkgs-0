@@ -1,19 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: make name optional
-Date: Tue, 07 Oct 2025 20:03:35 +0000
-Message-ID: <447526.r3311695135@nixpkgs.nixlore.dev>
-In-Reply-To: <447526@nixpkgs.nixlore.dev>
-References: <447526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] music-assistant: build librespot fork
+Date: Tue, 07 Oct 2025 20:19:47 +0000
+Message-ID: <447147.c3378573357@nixpkgs.nixlore.dev>
+In-Reply-To: <447147@nixpkgs.nixlore.dev>
+References: <447147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447526#pullrequestreview-3311695135
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447147#issuecomment-3378573357
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If either `pname` or `version` is unspecified and `name` is unspecified, it results in the an error message `error: cannot coerce null to a string: null`, which is quite confusing and not informative.
+> This needs to be split in two commits.
+> 
+>     * librespot-ma: init at $version
+> 
+>     * music-assistant: use librespot-ma as spotify provider
+>       
+>       * this one should include the patch
 
-The way many build helper handle this issue is to add assertions and if-else/optionalAttrs, but that would be inefficient wheel-reinvention. I would argue that passing `name`, `pname`, and `version` down directly to `stdenvNoCC.mkDerivation` would be a more elegant solution, and that's what I did in PR #432957.
-
-Still, we could improve the error message while keeping this diff minimal with an extra `lib.throwIf`.
+Done 👍🏽
