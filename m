@@ -1,24 +1,37 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ardour: remove gtk2 from version 8, drop version 7
-Date: Tue, 07 Oct 2025 14:45:30 +0000
-Message-ID: <448608.rc2410899461@nixpkgs.nixlore.dev>
-In-Reply-To: <448608.patch.c2ba173ee0e5@nixpkgs.nixlore.dev>
-References: <448608@nixpkgs.nixlore.dev> <448608.patch.c2ba173ee0e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brlaser: add patch for cmake minimum version
+Date: Tue, 07 Oct 2025 14:46:10 +0000
+Message-ID: <448946.rc2410901844@nixpkgs.nixlore.dev>
+In-Reply-To: <448946.patch.c9c2a2f91687@nixpkgs.nixlore.dev>
+References: <448946@nixpkgs.nixlore.dev> <448946.patch.c9c2a2f91687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448608#discussion_r2410899461
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448946#discussion_r2410901844
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -471,6 +471,7 @@ mapAliases {
->    arcanist = throw "arcanist was removed as phabricator is not supported and does not accept fixes"; # Added 2024-06-07
->    archipelago-minecraft = throw "archipelago-minecraft has been removed, as upstream no longer ships minecraft as a default APWorld."; # Added 2025-07-15
->    archivebox = throw "archivebox has been removed, since the packaged version was stuck on django 3."; # Added 2025-08-01
-> +  ardour_7 = throw "ardour_7 has been removed because it relies on gtk2, please use ardour; the latest version."; # Aded 2025-10-04
+> diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
+> @@ -18,6 +19,14 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-a+TjLmjqBz0b7v6kW1uxh4BGzrYOQ8aMdVo4orZeMT4=";
+>    };
+>  
+> +  patches = [
 
-```suggestion
-  ardour_7 = throw "ardour_7 has been removed because it relies on gtk2, please use ardour instead"; # Aded 2025-10-04
+There is no need for `patches` here as you can just override the variable as the error suggests:
+
+```diff
+diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
+index 2cc36dd9d4ed..ceabcc664bdf 100644
+--- a/pkgs/by-name/br/brlaser/package.nix
++++ b/pkgs/by-name/br/brlaser/package.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DCUPS_SERVER_BIN=lib/cups"
+     "-DCUPS_DATA_DIR=share/cups"
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+   ];
+ 
+   meta = {
 ```
