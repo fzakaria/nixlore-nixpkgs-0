@@ -1,40 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.enaml: 0.18.0 -> 0.19.0
-Date: Tue, 07 Oct 2025 17:43:01 +0000
-Message-ID: <449581.patch.f3ae7754aa8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] bom: 0.6.0 -> 0.7.1
+Date: Tue, 07 Oct 2025 17:43:02 +0000
+Message-ID: <449581.patch.30a5b588fc34@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/f3ae7754aa8bd5f26db511f6c0d507bbbcd6229f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/30a5b588fc346637645ac8d6d2e54fbc61d54d21
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/enaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bo/bom/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/enaml/default.nix b/pkgs/development/python-modules/enaml/default.nix
-index 29514f25f826..1c18e464787c 100644
---- a/pkgs/development/python-modules/enaml/default.nix
-+++ b/pkgs/development/python-modules/enaml/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/by-name/bo/bom/package.nix b/pkgs/by-name/bo/bom/package.nix
+index 760be97f557a..63c855f3b696 100644
+--- a/pkgs/by-name/bo/bom/package.nix
++++ b/pkgs/by-name/bo/bom/package.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "enaml";
--  version = "0.18.0";
-+  version = "0.19.0";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "bom";
+-  version = "0.6.0";
++  version = "0.7.1";
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "nucleic";
-     repo = "enaml";
-     tag = version;
--    hash = "sha256-XwBvPABg4DomI5JNuqaRTINsPgjn8h67rO/ZkSRQ39o=";
-+    hash = "sha256-gsNJSK9QcavsiRx2n/S2bbf9ZVsqJXxBiUyBWVIZzj8=";
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = "bom";
+     tag = "v${version}";
+-    hash = "sha256-nYzBaFtOJhqO0O6MJsxTw/mxsIOa+cnU27nOFRe2/uI=";
++    hash = "sha256-OLbzk1Ix8N2R+od3NQg0JviEcnw6Sw1+wrak26ZWYFw=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -27,7 +27,7 @@ buildGoModule rec {
+     '';
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-q2dK1hO3ruvts4BtQ1VGgTH3qNMzmS22CUuA52t5OvE=";
++  vendorHash = "sha256-gHlrpseovxAv+YdHipUwuIhUDoK05oizMfUpQTHqi6M=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
