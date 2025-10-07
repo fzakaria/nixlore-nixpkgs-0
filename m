@@ -1,118 +1,101 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] ticcutils: move to by-name
-Date: Tue, 07 Oct 2025 19:29:30 +0000
-Message-ID: <449618.patch.7180468bc2cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] libfolia: move to by-name
+Date: Tue, 07 Oct 2025 19:29:31 +0000
+Message-ID: <449618.patch.33008aefc918@nixpkgs.nixlore.dev>
 In-Reply-To: <449618@nixpkgs.nixlore.dev>
 References: <449618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/7180468bc2cf3e379d6d2f373e3564a036501d8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/33008aefc918ac901644748d28663d978092c705
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/ticcutils/package.nix         | 55 +++++++++++++++++++
+ pkgs/by-name/li/libfolia/package.nix          | 62 +++++++++++++++++++
+ .../libraries/languagemachines/libfolia.nix   | 60 ------------------
  .../libraries/languagemachines/packages.nix   |  2 +-
- .../LanguageMachines-ticcutils.json           |  5 --
- .../libraries/languagemachines/ticcutils.nix  | 52 ------------------
- 4 files changed, 56 insertions(+), 58 deletions(-)
- create mode 100644 pkgs/by-name/ti/ticcutils/package.nix
- delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ticcutils.json
- delete mode 100644 pkgs/development/libraries/languagemachines/ticcutils.nix
+ .../LanguageMachines-libfolia.json            |  5 --
+ 4 files changed, 63 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/li/libfolia/package.nix
+ delete mode 100644 pkgs/development/libraries/languagemachines/libfolia.nix
+ delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-libfolia.json
 
-diff --git a/pkgs/by-name/ti/ticcutils/package.nix b/pkgs/by-name/ti/ticcutils/package.nix
+diff --git a/pkgs/by-name/li/libfolia/package.nix b/pkgs/by-name/li/libfolia/package.nix
 new file mode 100644
-index 000000000000..1ac4e9457bd2
+index 000000000000..c2dc9b1417a6
 --- /dev/null
-+++ b/pkgs/by-name/ti/ticcutils/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/li/libfolia/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  gitUpdater,
-+  libtool,
 +  autoreconfHook,
++  libtool,
 +  pkg-config,
 +  autoconf-archive,
 +  libxml2,
-+  zlib,
++  icu60,
 +  bzip2,
 +  libtar,
++  ticcutils,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ticcutils";
-+  version = "0.15";
++  pname = "libfolia";
++  version = "1.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "LanguageMachines";
-+    repo = "ticcutils";
++    repo = "libfolia";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1+Plo2yZyDJWn/Yk4pawQGzwdx2UBfER9ZYAYLgYGh0=";
++    hash = "sha256-fH+XqTaMf7/8ZA0lwWiD7s7fmGkjni83Q7lv5sh50H4=";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkg-config
 +    autoreconfHook
 +  ];
-+
 +  buildInputs = [
++    bzip2
 +    libtool
 +    autoconf-archive
-+    libxml2
-+    # optional:
-+    zlib
-+    bzip2
 +    libtar
-+    # broken but optional: boost
++    libxml2
++    icu60
++    ticcutils
 +  ];
++
++  # compat with icu61+ https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
++  CXXFLAGS = [ "-DU_USING_ICU_NAMESPACE=1" ];
 +
 +  passthru = {
 +    updateScript = gitUpdater { rev-prefix = "v"; };
 +  };
 +
 +  meta = with lib; {
-+    description = "This module contains useful functions for general use in the TiCC software stack and beyond";
-+    homepage = "https://github.com/LanguageMachines/ticcutils";
++    description = "C++ API for FoLiA documents; an XML-based linguistic annotation format";
++    mainProgram = "folialint";
++    homepage = "https://proycon.github.io/folia/";
 +    license = licenses.gpl3;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ roberth ];
++
++    longDescription = ''
++      A high-level C++ API to read, manipulate, and create FoLiA documents. FoLiA is an XML-based annotation format, suitable for the representation of linguistically annotated language resources. FoLiA’s intended use is as a format for storing and/or exchanging language resources, including corpora.
++    '';
 +  };
 +
 +})
-diff --git a/pkgs/development/libraries/languagemachines/packages.nix b/pkgs/development/libraries/languagemachines/packages.nix
-index 8a490bbc9867..1515a68a296d 100644
---- a/pkgs/development/libraries/languagemachines/packages.nix
-+++ b/pkgs/development/libraries/languagemachines/packages.nix
-@@ -4,7 +4,7 @@ let
-   icu = pkgs.icu60;
- in
- {
--  ticcutils = callPackage ./ticcutils.nix { };
-+  ticcutils = pkgs.ticcutils;
-   libfolia = callPackage ./libfolia.nix { inherit icu; };
-   ucto = callPackage ./ucto.nix { inherit icu; };
-   uctodata = callPackage ./uctodata.nix { };
-diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ticcutils.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ticcutils.json
+diff --git a/pkgs/development/libraries/languagemachines/libfolia.nix b/pkgs/development/libraries/languagemachines/libfolia.nix
 deleted file mode 100644
-index 11069c6b02c7..000000000000
---- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ticcutils.json
+index 33d71bef3beb..000000000000
+--- a/pkgs/development/libraries/languagemachines/libfolia.nix
 +++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  "version": "v0.15",
--  "url": "https://api.github.com/repos/LanguageMachines/ticcutils/tarball/v0.15",
--  "sha256": "0lssb1klx2flmr6fy78j37i5lbq3gfhzjx24j6n72ndm2rvprvcn"
--}
-diff --git a/pkgs/development/libraries/languagemachines/ticcutils.nix b/pkgs/development/libraries/languagemachines/ticcutils.nix
-deleted file mode 100644
-index 2c828e557d9d..000000000000
---- a/pkgs/development/libraries/languagemachines/ticcutils.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -123,21 +106,22 @@ index 2c828e557d9d..000000000000
 -  pkg-config,
 -  autoconf-archive,
 -  libxml2,
--  zlib,
+-  icu,
 -  bzip2,
 -  libtar,
+-  languageMachines,
 -}:
 -
 -let
--  release = lib.importJSON ./release-info/LanguageMachines-ticcutils.json;
+-  release = lib.importJSON ./release-info/LanguageMachines-libfolia.json;
 -in
 -
 -stdenv.mkDerivation {
--  pname = "ticcutils";
+-  pname = "libfolia";
 -  version = release.version;
 -  src = fetchurl {
 -    inherit (release) url sha256;
--    name = "ticcutils-${release.version}.tar.gz";
+-    name = "libfolia-${release.version}.tar.gz";
 -  };
 -  nativeBuildInputs = [
 -    pkg-config
@@ -145,23 +129,54 @@ index 2c828e557d9d..000000000000
 -    autoconf
 -  ];
 -  buildInputs = [
+-    bzip2
 -    libtool
 -    autoconf-archive
--    libxml2
--    # optional:
--    zlib
--    bzip2
 -    libtar
--    # broken but optional: boost
+-    libxml2
+-    icu
+-    languageMachines.ticcutils
 -  ];
 -  preConfigure = "sh bootstrap.sh";
 -
+-  # compat with icu61+ https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
+-  CXXFLAGS = [ "-DU_USING_ICU_NAMESPACE=1" ];
+-
 -  meta = with lib; {
--    description = "This module contains useful functions for general use in the TiCC software stack and beyond";
--    homepage = "https://github.com/LanguageMachines/ticcutils";
+-    description = "C++ API for FoLiA documents; an XML-based linguistic annotation format";
+-    mainProgram = "folialint";
+-    homepage = "https://proycon.github.io/folia/";
 -    license = licenses.gpl3;
 -    platforms = platforms.all;
 -    maintainers = with maintainers; [ roberth ];
+-
+-    longDescription = ''
+-      A high-level C++ API to read, manipulate, and create FoLiA documents. FoLiA is an XML-based annotation format, suitable for the representation of linguistically annotated language resources. FoLiA’s intended use is as a format for storing and/or exchanging language resources, including corpora.
+-    '';
 -  };
 -
+-}
+diff --git a/pkgs/development/libraries/languagemachines/packages.nix b/pkgs/development/libraries/languagemachines/packages.nix
+index 1515a68a296d..f279dfdeca39 100644
+--- a/pkgs/development/libraries/languagemachines/packages.nix
++++ b/pkgs/development/libraries/languagemachines/packages.nix
+@@ -5,7 +5,7 @@ let
+ in
+ {
+   ticcutils = pkgs.ticcutils;
+-  libfolia = callPackage ./libfolia.nix { inherit icu; };
++  libfolia = pkgs.libfolia;
+   ucto = callPackage ./ucto.nix { inherit icu; };
+   uctodata = callPackage ./uctodata.nix { };
+   timbl = callPackage ./timbl.nix { };
+diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-libfolia.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-libfolia.json
+deleted file mode 100644
+index 792d958213fb..000000000000
+--- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-libfolia.json
++++ /dev/null
+@@ -1,5 +0,0 @@
+-{
+-  "version": "v1.7",
+-  "url": "https://api.github.com/repos/LanguageMachines/libfolia/tarball/v1.7",
+-  "sha256": "0hpxdry7n2887klryc587xv46p6z6jp6hz9x7k2pk5v7jb0z4s65"
 -}
