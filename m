@@ -1,40 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] freeipa: 4.12.4 -> 4.12.5
-Date: Tue, 07 Oct 2025 16:55:06 +0000
-Message-ID: <449567.patch.62be95424744@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] emacsPackages.cask: replace install with installBin
+Date: Tue, 07 Oct 2025 16:55:07 +0000
+Message-ID: <449567.patch.56003004c96d@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/62be9542474461c872cf63b47f68c786aecf29b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/56003004c96dc87df4f4f8bad30a04794f811a3a
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.freeipa.org/release-notes/4-12-5.html
-
-Fixes: CVe-2025-7493
-(cherry picked from commit a0d1c46ec92038690eeec21b95435e4a7483dac9)
+(cherry picked from commit 4ae67070d1c974a558f4498a2a82a0c5aaad8ee2)
 ---
- pkgs/os-specific/linux/freeipa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../emacs/elisp-packages/manual-packages/cask/package.nix  | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-index fba09bc4c2ca..1cc4f2109f5f 100644
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -67,11 +67,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "freeipa";
--  version = "4.12.4";
-+  version = "4.12.5";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/freeipa/freeipa-${version}.tar.gz";
--    hash = "sha256-Nn3dHoaAt6+MZ0gMFCJniXginq4guNM8HjChren9adY=";
-+    hash = "sha256-jvXS9Hx9VGFccFL19HogfH15JVIW7pc3/TY1pOvJglM=";
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+index a344978ebf33..88c536062802 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+@@ -4,10 +4,10 @@
+   cl-generic,
+   cl-lib,
+   commander,
+-
+   epl,
+   f,
+   fetchFromGitHub,
++  installShellFiles,
+   git,
+   melpaBuild,
+   package-build,
+@@ -27,6 +27,8 @@ melpaBuild (finalAttrs: {
+     hash = "sha256-91rJFsp2SLk/JY+v6G5JmXH5bg9QnT+qhI8ccNJlI4A=";
    };
  
++  nativeBuildInputs = [ installShellFiles ];
++
    patches = [
+     # Uses LISPDIR substitution var
+     ./0000-cask-lispdir.diff
+@@ -51,9 +53,8 @@ melpaBuild (finalAttrs: {
+       substituteAllInPlace bin/cask
+   '';
+ 
+-  # TODO: use installBin as soon as installBin arrives Master branch
+   postInstall = ''
+-    install -D -t $out/bin bin/cask
++    installBin bin/cask
+   '';
+ 
+   meta = {
