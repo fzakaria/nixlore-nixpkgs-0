@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.robotframework: 7.3.2 -> 7.4.1
-Date: Tue, 07 Oct 2025 22:03:15 +0000
-Message-ID: <449675.patch.521ce0473b42@nixpkgs.nixlore.dev>
-In-Reply-To: <449675@nixpkgs.nixlore.dev>
-References: <449675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_32: init at 2.32.0
+Date: Tue, 07 Oct 2025 22:04:20 +0000
+Message-ID: <449668.c3378857044@nixpkgs.nixlore.dev>
+In-Reply-To: <449668@nixpkgs.nixlore.dev>
+References: <449668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449675/commits/521ce0473b42e4e793c8d0176c4d16058e773ce6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449668#issuecomment-3378857044
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/robotframework/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
-index 7f30ea89797a..35b648938bad 100644
---- a/pkgs/development/python-modules/robotframework/default.nix
-+++ b/pkgs/development/python-modules/robotframework/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "robotframework";
--  version = "7.3.2";
-+  version = "7.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "robotframework";
-     repo = "robotframework";
-     tag = "v${version}";
--    hash = "sha256-JxZI0i9Aj/TX4BkIi+jeBdTy0ckv5Fdy5tHRI9vQ8Ss=";
-+    hash = "sha256-AnYIdRRwYUsgaOZw+vcpDB69DOg13kU1jA3ObRDLyWk=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449668`
+Commit: `8f277e153794cdab0b676e09a6ed67d88e583cc4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_32)
+- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
+- nixVersions.latest.man (nixVersions.nix_2_32.man)
