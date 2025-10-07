@@ -1,15 +1,27 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Test PR
-Date: Tue, 07 Oct 2025 12:56:48 +0000
-Message-ID: <449497.closed.1759841808@nixpkgs.nixlore.dev>
-In-Reply-To: <449497@nixpkgs.nixlore.dev>
-References: <449497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ctranslate2: move to by-name, cleanup, fix CMake 4 compatibility
+Date: Tue, 07 Oct 2025 12:57:31 +0000
+Message-ID: <449460.rc2410545665@nixpkgs.nixlore.dev>
+In-Reply-To: <449460.rc2410354024@nixpkgs.nixlore.dev>
+References: <449460@nixpkgs.nixlore.dev> <449460.rc2410354024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449497
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449460#discussion_r2410545665
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
+> @@ -1,13 +1,14 @@
+> [...]
+>    cmake,
+>    llvmPackages, # openmp
+>    withMkl ? false,
+>    mkl,
+> -  withCUDA ? false,
+> -  withCuDNN ? false,
+> +  withCUDA ? config.cudaSupport,
+> +  withCuDNN ? withCUDA && (cudaPackages ? cudaSupport),
+
+Indeed... Fixed.
