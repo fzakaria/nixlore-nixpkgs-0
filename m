@@ -1,21 +1,19 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: brlaser and allegro (lutris) - CMake compatibility error
-Date: Tue, 07 Oct 2025 19:55:01 +0000
-Message-ID: <449623.c3378500206@nixpkgs.nixlore.dev>
-In-Reply-To: <449623@nixpkgs.nixlore.dev>
-References: <449623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wb32-dfu-updater: fix broken CMake 4 build
+Date: Tue, 07 Oct 2025 19:57:52 +0000
+Message-ID: <449615.r3311698113@nixpkgs.nixlore.dev>
+In-Reply-To: <449615@nixpkgs.nixlore.dev>
+References: <449615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449623#issuecomment-3378500206
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449615#pullrequestreview-3311698113
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Affected Packages
----
-- fw-ectool
-- weylus
+Approved.
 
+Thank you, and welcome to nixpkgs :)
 
-I think this PR is the reason for this issue: https://github.com/NixOS/nixpkgs/pull/394444
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
