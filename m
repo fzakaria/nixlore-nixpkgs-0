@@ -1,46 +1,38 @@
-From: "winston" <hey@winston.sh>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 37.0.1 -> 37.0.2
-Date: Tue, 07 Oct 2025 17:44:18 +0000
-Message-ID: <449582.patch.04b4309fe65e@nixpkgs.nixlore.dev>
-In-Reply-To: <449582@nixpkgs.nixlore.dev>
-References: <449582@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] imagemagick: 7.1.2-4 -> 7.1.2-5
+Date: Tue, 07 Oct 2025 17:44:19 +0000
+Message-ID: <449581.patch.1aa0740d869e@nixpkgs.nixlore.dev>
+In-Reply-To: <449581@nixpkgs.nixlore.dev>
+References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449582/commits/04b4309fe65ec7a8824ebcf666043a97b3a226ed
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/1aa0740d869e6b1ed385a0015e91855a1bb89e2f
+X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 5ff193745fc7..c17c58286024 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -13,20 +13,20 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasmtime";
--  version = "37.0.1";
-+  version = "37.0.2";
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 6f164e4b58cf..50026a681614 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -85,13 +85,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-4";
++  version = "7.1.2-5";
  
    src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasmtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IVnKZJyNyKd/+x/VhlRo9zaPppFuEXo7jUKC5+Cg8+g=";
-+    hash = "sha256-OQyGcxWMOxxzBHyOg2LUVsFuBEow6NIJCfrnsYWZtzk=";
-     fetchSubmodules = true;
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-FOai96rtDWFQZ8vest0pDl6m2swQwXp7hVO2sZa1U2A=";
++    hash = "sha256-THStvhNWu4OYotzxksGJ6l6VeTVRNoJeKoRG1LaJhNI=";
    };
  
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-4Kxt1QauD6P5yJj+R/jPUR6itXvYubCukGMk7iij75w=";
-+  cargoHash = "sha256-PXvhwnfGvGF4D6U+2dKp3wg6cbk/i+0bWRAMSkyd6i8=";
-   cargoBuildFlags = [
-     "--package"
-     "wasmtime-cli"
+   outputs = [
