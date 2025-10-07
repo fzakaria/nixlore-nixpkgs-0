@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Tue, 07 Oct 2025 15:23:24 +0000
-Message-ID: <432957.rc2411028533@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 15:31:21 +0000
+Message-ID: <432957.rc2411052526@nixpkgs.nixlore.dev>
 In-Reply-To: <432957.rc2410523501@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev> <432957.rc2410523501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2411028533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2411052526
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +-   `manifest` (default: `""`):
 > +    The manifest file (if any).
 
-I guess it would be some structured plain-text file placed at the project root to define a package, something like `manifest.json`, `package.json` and `pyproject.toml`.
+Update:
 
-Frankly speaking, I don't think those are special enough to occupy a dedicated `buildEnv` argument. Does it have some even more important role to play in, e.g., the module system profile definition?
+I was wrong. The Perl builder says it's a file named `manifest` placed right under the result directory.
+
+`git blame` traces it all the way back to the ancient commit 153d4e65a1c4ed37877c4db982727d89df15ea82, where `buildenv/default.nix` and `buildenv/builder.pl` was added.
