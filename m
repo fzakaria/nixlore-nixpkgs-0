@@ -1,40 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.pysmartthings: 3.3.0 -> 3.3.1
-Date: Tue, 07 Oct 2025 17:43:24 +0000
-Message-ID: <449581.patch.c26377ea9e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] terraform-providers.alicloud: 1.260.0 -> 1.260.1
+Date: Tue, 07 Oct 2025 17:43:25 +0000
+Message-ID: <449581.patch.75fc7eda5d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/c26377ea9e6b2105be75ac4852eed8dac9da868b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/75fc7eda5d5ce43714820c6414e0c13e30426f1a
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
-index 543d2c2c61ce..e239a5eaa290 100644
---- a/pkgs/development/python-modules/pysmartthings/default.nix
-+++ b/pkgs/development/python-modules/pysmartthings/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysmartthings";
--  version = "3.3.0";
-+  version = "3.3.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "andrewsayre";
-     repo = "pysmartthings";
-     tag = "v${version}";
--    hash = "sha256-i1whnELYPkaT7K5hLZy+Q4Aub1TBph8aDFZKx78hElY=";
-+    hash = "sha256-BSD/7eitZZ+9iL6IEOPfv+51CuV7wJZAlqHSVbPOvTY=";
-   };
- 
-   build-system = [ poetry-core ];
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index b3362d1565b7..4a049f596682 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -54,11 +54,11 @@
+     "vendorHash": "sha256-bS9fFfttu58a2S3CNLO3FOlLPuk/2h1D0bjO6nJbfP8="
+   },
+   "alicloud": {
+-    "hash": "sha256-XYCnAvW8vbNd7wd5Q8fYiT7OooXqGytZMA8ocgLt8zo=",
++    "hash": "sha256-QZaOnNCfVKBTkDSdNw8mQbF8NfJUhEeN2y3tVt1J1D0=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.260.0",
++    "rev": "v1.260.1",
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-+Hc2NCCnJ0fB86fvgE4Kak8fwlsXIiv8avIhE/RoWeM="
+   },
