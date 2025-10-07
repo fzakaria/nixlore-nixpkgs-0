@@ -1,55 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.typer: 0.17.4 -> 0.19.2
-Date: Tue, 07 Oct 2025 15:18:41 +0000
-Message-ID: <449539.patch.349bee348ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] libxml2: use fetchpatch instead of fetchpatch2
+Date: Tue, 07 Oct 2025 15:18:42 +0000
+Message-ID: <449539.patch.dedd3c3f5344@nixpkgs.nixlore.dev>
 In-Reply-To: <449539@nixpkgs.nixlore.dev>
 References: <449539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/349bee348ece8acf571603f6cd3d0432cbd3bcbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/dedd3c3f5344c6659eb85dc79a0588765950cd9b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fastapi/typer/compare/0.17.4...0.19.2
-
-Changelog: https://github.com/tiangolo/typer/releases/tag/0.19.2
 ---
- pkgs/development/python-modules/typer/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libxml2/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-index 7b8d2a1b2289..c8ee4e01a9ef 100644
---- a/pkgs/development/python-modules/typer/default.nix
-+++ b/pkgs/development/python-modules/typer/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 3c1632ea8273..8c4c1c653092 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   callPackage,
+   fetchFromGitLab,
+-  fetchpatch2,
++  fetchpatch,
+ }:
  
- buildPythonPackage rec {
-   pname = package;
--  version = "0.17.4";
-+  version = "0.19.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastapi";
-     repo = "typer";
-     tag = version;
--    hash = "sha256-gd4GgoRnQVVmwmW5DprmNRxgjFiRRa8HB6xO9U9wHI8=";
-+    hash = "sha256-mMsOEI4FpLkLkpjxjnUdmKdWD65Zx3Z1+L+XsS79k44=";
-   };
- 
-   env.TIANGOLO_BUILD_PACKAGE = package;
-@@ -80,12 +80,6 @@ buildPythonPackage rec {
-     "test_install_completion"
-   ];
- 
--  disabledTestPaths = [
--    # likely click 8.2 compat issue
--    "tests/test_tutorial/test_parameter_types/test_bool/test_tutorial002_an.py"
--    "tests/test_tutorial/test_parameter_types/test_bool/test_tutorial002.py"
--  ];
--
-   pythonImportsCheck = [ "typer" ];
- 
-   meta = {
+ let
+@@ -20,15 +20,15 @@ let
+         # same as upstream patch but fixed conflict and added required import:
+         # https://gitlab.gnome.org/GNOME/libxml2/-/commit/acbbeef9f5dcdcc901c5f3fa14d583ef8cfd22f0.diff
+         ./CVE-2025-6021.patch
+-        (fetchpatch2 {
++        (fetchpatch {
+           name = "CVE-2025-49794-49796.patch";
+           url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/f7ebc65f05bffded58d1e1b2138eb124c2e44f21.patch";
+-          hash = "sha256-k+IGq6pbv9EA7o+uDocEAUqIammEjLj27Z+2RF5EMrs=";
++          hash = "sha256-p5Vc/lkakHKsxuFNnCQtFczjqFJBeLnCwIwv2GnrQco=";
+         })
+-        (fetchpatch2 {
++        (fetchpatch {
+           name = "CVE-2025-49795.patch";
+           url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/c24909ba2601848825b49a60f988222da3019667.patch";
+-          hash = "sha256-r7PYKr5cDDNNMtM3ogNLsucPFTwP/uoC7McijyLl4kU=";
++          hash = "sha256-vICVSb+X89TTE4QY92/v/6fRk77Hy9vzEWWsADHqMlk=";
+           excludes = [ "runtest.c" ]; # tests were rewritten in C and are on schematron for 2.13.x, meaning this does not apply
+         })
+         # same as upstream, fixed conflicts
+@@ -62,9 +62,9 @@ let
+         # Fixes a regression in attribute normalization.
+         # Also see https://www.postgresql.org/message-id/flat/0756AC61-FBA3-46E2-B3C2-19B58B65EBDC%2540yesql.se
+         # To be removed with 2.15.1.
+-        (fetchpatch2 {
++        (fetchpatch {
+           url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/da45a190f718e8e2f0e3d2a6325ffa23abc8b90c.patch";
+-          hash = "sha256-dE5DxkP+LBZ8N5V3x02Q1xOU9IXDvvr64xzcln0QH0E=";
++          hash = "sha256-wqmFszr7w1Lte12YR6Ug7Ng7fXABzizwUsJU1EhylgU=";
+         })
+       ];
+       extraMeta = {
