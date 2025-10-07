@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] wasm-language-tools: 0.6.0 -> 0.6.1
-Date: Tue, 07 Oct 2025 17:43:36 +0000
-Message-ID: <449581.patch.b8e200ad7681@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] kirsch: 0.7.0 -> 0.7.1
+Date: Tue, 07 Oct 2025 17:43:37 +0000
+Message-ID: <449581.patch.c230e64aa30a@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/b8e200ad7681510a508deffd8e1a9413ca78ee9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/c230e64aa30a3a1c40057d8d22aa645325890b9d
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wasm-language-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ki/kirsch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wasm-language-tools/package.nix b/pkgs/by-name/wa/wasm-language-tools/package.nix
-index 80214a312bd3..c1cb69611f3c 100644
---- a/pkgs/by-name/wa/wasm-language-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-language-tools/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/ki/kirsch/package.nix b/pkgs/by-name/ki/kirsch/package.nix
+index def9b6a38753..7549cb972203 100644
+--- a/pkgs/by-name/ki/kirsch/package.nix
++++ b/pkgs/by-name/ki/kirsch/package.nix
+@@ -7,11 +7,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-language-tools";
--  version = "0.6.0";
-+  version = "0.6.1";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "kirsch";
+-  version = "0.7.0";
++  version = "0.7.1";
  
-   src = fetchFromGitHub {
-     owner = "g-plane";
-     repo = "wasm-language-tools";
-     tag = "v${version}";
--    hash = "sha256-lZWrrxMqtAPeSMLUS0HSgv9wwNaQYlrWj0E34zRtkhw=";
-+    hash = "sha256-b6wZjOCgBTy1/nbouXoA/yHNsMul/tTPN5xcZAHqeDE=";
+   src = fetchzip {
+     url = "https://github.com/molarmanful/kirsch/releases/download/v${finalAttrs.version}/kirsch-release_v${finalAttrs.version}.zip";
+-    hash = "sha256-VGkZ4pWR83SpDd3osLEmmsSecGpAaHiQ5apRcxa8EhA=";
++    hash = "sha256-10GuvGeiJAdMRnvBdyRojQwJ36CnlJ6cdj2jxcIQbZw=";
    };
  
--  cargoHash = "sha256-d94k0hBKEFjCcQFwy3eeP5nPlaMUXYLgYltqHzCj6X8=";
-+  cargoHash = "sha256-307g1c98G+TaUcYxiC/FcEqPQqbFr6j7yFKiE+nvLmM=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/wat_server";
+   nativeBuildInputs = [ xorg.mkfontscale ];
