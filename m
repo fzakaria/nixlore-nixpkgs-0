@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-phonenumber-field: 8.2.0 -> 8.3.0
-Date: Tue, 07 Oct 2025 06:58:16 +0000
-Message-ID: <449293.r3308681198@nixpkgs.nixlore.dev>
-In-Reply-To: <449293@nixpkgs.nixlore.dev>
-References: <449293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 11.5.0 -> 12.1.0
+Date: Tue, 07 Oct 2025 06:58:22 +0000
+Message-ID: <449194.closed.1759820302@nixpkgs.nixlore.dev>
+In-Reply-To: <449194@nixpkgs.nixlore.dev>
+References: <449194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449293#pullrequestreview-3308681198
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449194
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
