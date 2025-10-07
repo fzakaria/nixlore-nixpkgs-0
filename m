@@ -1,34 +1,59 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] nodePackages_latest.nodejs: 24.8.0 -> 24.9.0
-Date: Tue, 07 Oct 2025 16:55:38 +0000
-Message-ID: <449567.patch.4f363a4fa706@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] nextcloud-notify_push: 1.1.0 -> 1.2.0
+Date: Tue, 07 Oct 2025 16:55:39 +0000
+Message-ID: <449567.patch.c184119b075f@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/4f363a4fa706d1ac8467573956bd7318fd110b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/c184119b075ff189ca8381354f1cd0c3bc335443
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41d735d598b8f05d3061aa0ea504e56fbf0b7142)
+(cherry picked from commit f9a47201ed5c4ed604cd66fa49e0840564f31191)
 ---
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/nextcloud/notify_push.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index e3211a8046b7..b9eb0462a5f3 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.8.0";
--  sha256 = "1c03b362ebf4740d4758b9a3d3087e3de989f54823650ec80b47090ef414b2e0";
-+  version = "24.9.0";
-+  sha256 = "f17bc4cb01f59098c34a288c1bb109a778867c14eeb0ebbd608d0617b1193bbf";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+index 20d597321ea4..bcd148dce727 100644
+--- a/pkgs/servers/nextcloud/notify_push.nix
++++ b/pkgs/servers/nextcloud/notify_push.nix
+@@ -13,22 +13,22 @@ rustPlatform.buildRustPackage rec {
+   # in nixpkgs!
+   # For that, check the `<dependencies>` section of `appinfo/info.xml`
+   # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nextcloud";
+     repo = "notify_push";
+     tag = "v${version}";
+-    hash = "sha256-mHoVNKvE4Hszi1wg9fIHjRMJp5+CIBCgUPzreJ6Jnew=";
++    hash = "sha256-zefoazreNUc3agbdeQRusYWwGNDZnC375ZlLlG+SPeg=";
+   };
+ 
+-  cargoHash = "sha256-PkRWyz4Gd2gGg9n4yChtR96QNOjEK5HNVhBwkkVjVPE=";
++  cargoHash = "sha256-+z9XaAzToLZg6/PoRigkvPVpZ/bX/t0VBR5bg3dCUVw=";
+ 
+   passthru = rec {
+     app = fetchNextcloudApp {
+       appName = "notify_push";
+       appVersion = version;
+-      hash = "sha256-nxbmzRaW4FYmwTF27P9K7SebKYiL5KOMdyU5unif+NQ=";
++      hash = "sha256-KIgXruwYPTLmpO3bMbEcm9jlRYjqX8JgTJt5hd7QugM=";
+       license = "agpl3Plus";
+       homepage = "https://github.com/nextcloud/notify_push";
+       url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+ 
+       buildAndTestSubdir = "test_client";
+ 
+-      cargoHash = "sha256-PkRWyz4Gd2gGg9n4yChtR96QNOjEK5HNVhBwkkVjVPE=";
++      cargoHash = "sha256-+z9XaAzToLZg6/PoRigkvPVpZ/bX/t0VBR5bg3dCUVw=";
+ 
+       meta = meta // {
+         mainProgram = "test_client";
