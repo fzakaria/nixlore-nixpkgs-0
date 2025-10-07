@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinta: 3.0.3 -> 3.0.4
-Date: Tue, 07 Oct 2025 09:27:37 +0000
-Message-ID: <449432.patch.633e098868e4@nixpkgs.nixlore.dev>
-In-Reply-To: <449432@nixpkgs.nixlore.dev>
-References: <449432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-galera: 26.4.23 -> 26.4.24
+Date: Tue, 07 Oct 2025 09:27:54 +0000
+Message-ID: <449381.c3375980721@nixpkgs.nixlore.dev>
+In-Reply-To: <449381@nixpkgs.nixlore.dev>
+References: <449381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449432/commits/633e098868e4d6c80389ca67ec109de5ed977d99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449381#issuecomment-3375980721
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinta/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pinta/package.nix b/pkgs/by-name/pi/pinta/package.nix
-index b179a3e85e6f..26caf9199772 100644
---- a/pkgs/by-name/pi/pinta/package.nix
-+++ b/pkgs/by-name/pi/pinta/package.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule rec {
-   pname = "Pinta";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "PintaProject";
-     repo = "Pinta";
-     rev = version;
--    hash = "sha256-oqhRRfZXBbxQ3ojvam4Q/iuHqGQeqd27hYF9SFKc774=";
-+    hash = "sha256-enCVn52wy42a1cXM2YYCg7RHpkzZoDHc52L6xlxQOo0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449381`
+Commit: [`8a34d860efe68cc20a361d8377bfae22e7ea63ab`](https://github.com/NixOS/nixpkgs/commit/8a34d860efe68cc20a361d8377bfae22e7ea63ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a34d860efe68cc20a361d8377bfae22e7ea63ab..pull/449381/head))
+Merge: [`c2c79fefe9c6947006559915c94da3ad97a4544a`](https://github.com/NixOS/nixpkgs/commit/c2c79fefe9c6947006559915c94da3ad97a4544a)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307625514
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mariadb-galera
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mariadb-galera
