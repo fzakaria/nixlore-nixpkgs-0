@@ -1,40 +1,48 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualgl-lib: fix build against CMake >= 4.0
-Date: Tue, 07 Oct 2025 09:28:08 +0000
-Message-ID: <449229.c3375981514@nixpkgs.nixlore.dev>
-In-Reply-To: <449229@nixpkgs.nixlore.dev>
-References: <449229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.5.0 -> 0.6.0
+Date: Tue, 07 Oct 2025 09:30:11 +0000
+Message-ID: <449254.c3375988685@nixpkgs.nixlore.dev>
+In-Reply-To: <449254@nixpkgs.nixlore.dev>
+References: <449254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449229#issuecomment-3375981514
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449254#issuecomment-3375988685
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 449229`
-Commit: [`4e448b4d6b88f3b36b8e2c5e0e746405028cb19c`](https://github.com/NixOS/nixpkgs/commit/4e448b4d6b88f3b36b8e2c5e0e746405028cb19c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e448b4d6b88f3b36b8e2c5e0e746405028cb19c..pull/449229/head))
-Merge: [`9721b90e3787dcd263634d0e19ff1f67bb2fc20c`](https://github.com/NixOS/nixpkgs/commit/9721b90e3787dcd263634d0e19ff1f67bb2fc20c)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307651212
+Command: `nixpkgs-review pr 449254`
+Commit: `5e06b226b67c7628233e4c0aababa2ff5bbb740f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- virtualgl
-- virtualglLib
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 8 packages built:
 
-- bumblebee
-- virtualgl
-- virtualglLib
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
