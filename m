@@ -1,25 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenglrecorder: fix build against cmake 4
-Date: Tue, 07 Oct 2025 19:52:13 +0000
-Message-ID: <449352.rc2411734442@nixpkgs.nixlore.dev>
-In-Reply-To: <449352.rc2409835398@nixpkgs.nixlore.dev>
-References: <449352@nixpkgs.nixlore.dev> <449352.rc2409835398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: fix build against cmake 4
+Date: Tue, 07 Oct 2025 19:54:08 +0000
+Message-ID: <449358.r3311648917@nixpkgs.nixlore.dev>
+In-Reply-To: <449358@nixpkgs.nixlore.dev>
+References: <449358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449352#discussion_r2411734442
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449358#pullrequestreview-3311648917
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libopenglrecorder/package.nix b/pkgs/by-name/li/libopenglrecorder/package.nix
-> @@ -23,6 +24,15 @@ stdenv.mkDerivation {
->      sha256 = "13s2d7qs8z4w0gb3hx03n97xmwl07d4s473m4gw90qcvmz217kiz";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      name = "support building against cmake 4";
-> +      url = "https://github.com/Benau/libopenglrecorder/pull/14/commits/6101627e9952ec1a835dad38475f281878526052.patch?full_index=1";
+Approved.
 
-I receive multiple instance of committers saying otherwise, and i think i saw a post about this too
+depends on https://github.com/NixOS/nixpkgs/pull/449352, but picking both of these to a shared branch, the build does indeed succeed.
+https://github.com/user-attachments/assets/f67230e7-ff7e-4fae-9bf7-57b312c81e45
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
