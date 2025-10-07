@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.migen: 0.9.2-unstable-2025-06-10 -> 0.9.2-unstable-2025-10-03
-Date: Tue, 07 Oct 2025 18:24:47 +0000
-Message-ID: <449599.patch.aeafd7b28e65@nixpkgs.nixlore.dev>
-In-Reply-To: <449599@nixpkgs.nixlore.dev>
-References: <449599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elftool: init at 0-unstable-2022-11-10
+Date: Tue, 07 Oct 2025 18:25:00 +0000
+Message-ID: <449600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449599/commits/aeafd7b28e65f9d7b4c3f5366e672ab884b71ea1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449600
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/migen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add elftool, a tool for modifiying firmware for Sony devices
 
-diff --git a/pkgs/development/python-modules/migen/default.nix b/pkgs/development/python-modules/migen/default.nix
-index 8a1bd653342b..2df88bddfa45 100644
---- a/pkgs/development/python-modules/migen/default.nix
-+++ b/pkgs/development/python-modules/migen/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage {
-   pname = "migen";
--  version = "0.9.2-unstable-2025-06-10";
-+  version = "0.9.2-unstable-2025-10-03";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "m-labs";
-     repo = "migen";
--    rev = "6e3a9e150fb006dabc4b55043d3af18dbfecd7e8";
--    hash = "sha256-NshlPiORBHWljSUP5bB7YBxe7k8dW0t8UXOsIq2EK8I=";
-+    rev = "147f003fb7076ac4c7cf76a9a5ce152dc10e0ca6";
-+    hash = "sha256-gRAvl5cUvrjq4t7htXsDBt4F8MEbHXFZoS0jbhrEs1I=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+The goal of this PR is to replace the prebuilt binaries in #449137
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449600
+base-commit: 1598da9c7d99ba7a769393c04c3c44e8acf55d92
