@@ -1,40 +1,39 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] terraform-providers.nutanix: 1.9.5 -> 2.3.1
-Date: Tue, 07 Oct 2025 17:43:40 +0000
-Message-ID: <449581.patch.3d8ecb634f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] terraform-providers.cloudscale: 4.4.0 -> 5.0.0
+Date: Tue, 07 Oct 2025 17:43:41 +0000
+Message-ID: <449581.patch.5409aa589c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/3d8ecb634f94496ba21cd1999bd9af0917f5d48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/5409aa589c1f1d3e8a84bd600124fde5cc72364f
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json  | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 473ec6e21cb2..451607758c37 100644
+index 451607758c37..8677301ba917 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -930,14 +930,13 @@
-     "vendorHash": "sha256-ssmAveYUVI8z/1UWNeaMX0qdUewowCHNufJIFMirdVg="
+@@ -298,13 +298,13 @@
+     "vendorHash": "sha256-bD8BHhP4jxBRnFjmZE1MMkBn2/sMqNEaxTlQRMj2Crw="
    },
-   "nutanix": {
--    "deleteVendor": true,
--    "hash": "sha256-p1VhGSor/uxQYiSb9enAeu6dtLRuXMKk9m2DtPEj6vs=",
-+    "hash": "sha256-nk5wdbAzgBJ6gyYSXZAiNdjx/XQ6XldAMsjb8yv+y7w=",
-     "homepage": "https://registry.terraform.io/providers/nutanix/nutanix",
-     "owner": "nutanix",
-     "repo": "terraform-provider-nutanix",
--    "rev": "v1.9.5",
-+    "rev": "v2.3.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
-+    "vendorHash": "sha256-ByB1ztK2/1pTFeO34eXVyQSSbe35qqoCeWe6MPZN7vY="
+   "cloudscale": {
+-    "hash": "sha256-4RU1CD0WwLMd3NsnJWl2Smc8XBYlP9K8Iev16uqsetE=",
++    "hash": "sha256-uqELnAcx72lIIUGEiO7y9lXhiyNgThmCiMtC/EKFpTA=",
+     "homepage": "https://registry.terraform.io/providers/cloudscale-ch/cloudscale",
+     "owner": "cloudscale-ch",
+     "repo": "terraform-provider-cloudscale",
+-    "rev": "v4.4.0",
++    "rev": "v5.0.0",
+     "spdx": "MIT",
+-    "vendorHash": null
++    "vendorHash": "sha256-elNXA2PH6mDolyuLhUsVBDCiL/ydZfi7LAVPjwnbMIw="
    },
-   "oci": {
-     "hash": "sha256-fEvo5R7HutlOmZ6DMvYKQiE0amwk/YPi1T2a55w70hQ=",
+   "constellix": {
+     "deleteVendor": true,
