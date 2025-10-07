@@ -1,98 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.celery: don't include AMQP REPL by default
-Date: Tue, 07 Oct 2025 15:18:33 +0000
-Message-ID: <449539.patch.f5445b5bb5e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] todoman: make click-repl an optional dependency
+Date: Tue, 07 Oct 2025 15:18:34 +0000
+Message-ID: <449539.patch.c4bfb3f7d7f4@nixpkgs.nixlore.dev>
 In-Reply-To: <449539@nixpkgs.nixlore.dev>
 References: <449539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/f5445b5bb5e6102ba535f0f1f94a05e9a58acdf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/c4bfb3f7d7f46a15daf50c44ce8bb01d82954656
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The REPL depends on click-repl, which doesn't support click >= 8.2.0.
 ---
- .../python-modules/celery/default.nix         | 11 ++++++-
- .../celery/remove-amqp-repl.patch             | 32 +++++++++++++++++++
- 2 files changed, 42 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/celery/remove-amqp-repl.patch
+ pkgs/by-name/to/todoman/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index 99ff9c25fb95..17c6e9c0f84d 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -29,6 +29,9 @@
-   pyyaml,
-   setuptools,
-   vine,
-+  # The AMQP REPL depends on click-repl, which is incompatible with our version
-+  # of click.
-+  withAmqpRepl ? false,
- }:
- 
- buildPythonPackage rec {
-@@ -43,6 +46,10 @@ buildPythonPackage rec {
-     hash = "sha256-+sickqRfSkBxhcO0W9na6Uov4kZ7S5oqpXXKX0iRQ0w=";
-   };
- 
-+  patches = lib.optionals (!withAmqpRepl) [
-+    ./remove-amqp-repl.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -50,10 +57,12 @@ buildPythonPackage rec {
-     click
-     click-didyoumean
-     click-plugins
--    click-repl
-     kombu
-     python-dateutil
-     vine
-+  ]
-+  ++ lib.optionals withAmqpRepl [
-+    click-repl
+diff --git a/pkgs/by-name/to/todoman/package.nix b/pkgs/by-name/to/todoman/package.nix
+index 49c38c8b9210..6460fdd606a8 100644
+--- a/pkgs/by-name/to/todoman/package.nix
++++ b/pkgs/by-name/to/todoman/package.nix
+@@ -32,18 +32,20 @@ python3.pkgs.buildPythonApplication rec {
    ];
  
-   optional-dependencies = {
-diff --git a/pkgs/development/python-modules/celery/remove-amqp-repl.patch b/pkgs/development/python-modules/celery/remove-amqp-repl.patch
-new file mode 100644
-index 000000000000..6a9dcd641bf4
---- /dev/null
-+++ b/pkgs/development/python-modules/celery/remove-amqp-repl.patch
-@@ -0,0 +1,32 @@
-+diff --git a/celery/bin/celery.py b/celery/bin/celery.py
-+index e1fae1a77..cf05a927a 100644
-+--- a/celery/bin/celery.py
-++++ b/celery/bin/celery.py
-+@@ -12,7 +12,6 @@ from click_plugins import with_plugins
-+ 
-+ from celery import VERSION_BANNER
-+ from celery.app.utils import find_app
-+-from celery.bin.amqp import amqp
-+ from celery.bin.base import CeleryCommand, CeleryOption, CLIContext
-+ from celery.bin.beat import beat
-+ from celery.bin.call import call
-+@@ -186,7 +185,6 @@ celery.add_command(control)
-+ celery.add_command(graph)
-+ celery.add_command(upgrade)
-+ celery.add_command(logtool)
-+-celery.add_command(amqp)
-+ celery.add_command(shell)
-+ celery.add_command(multi)
-+ 
-+diff --git a/requirements/default.txt b/requirements/default.txt
-+index 185b6eddd..fbfc59fd7 100644
-+--- a/requirements/default.txt
-++++ b/requirements/default.txt
-+@@ -3,7 +3,6 @@ kombu>=5.6.0rc1,<5.7
-+ vine>=5.1.0,<6.0
-+ click>=8.1.2,<9.0
-+ click-didyoumean>=0.3.0
-+-click-repl>=0.2.0
-+ click-plugins>=1.1.1
-+ backports.zoneinfo[tzdata]>=0.2.1; python_version < '3.9'
-+ python-dateutil>=2.8.2
+   dependencies = with python3.pkgs; [
+-    atomicwrites
+     click
+     click-log
+-    click-repl
+     humanize
+     icalendar
+     parsedatetime
++    python-dateutil
+     pyxdg
+-    tabulate
+     urwid
+   ];
+ 
++  optional-dependencies = with python3.pkgs; {
++    repl = [ click-repl ];
++  };
++
+   nativeCheckInputs = with python3.pkgs; [
+     freezegun
+     hypothesis
