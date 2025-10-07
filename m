@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "diogomdp" <diogomdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ctranslate2: move to by-name, cleanup, fix CMake 4 compatibility
-Date: Tue, 07 Oct 2025 12:57:31 +0000
-Message-ID: <449460.rc2410545665@nixpkgs.nixlore.dev>
-In-Reply-To: <449460.rc2410354024@nixpkgs.nixlore.dev>
-References: <449460@nixpkgs.nixlore.dev> <449460.rc2410354024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.27.2 -> 2.27.9
+Date: Tue, 07 Oct 2025 12:58:50 +0000
+Message-ID: <449219.r3310002292@nixpkgs.nixlore.dev>
+In-Reply-To: <449219@nixpkgs.nixlore.dev>
+References: <449219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449460#discussion_r2410545665
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449219#pullrequestreview-3310002292
+X-GitHub-Login: diogomdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
-> @@ -1,13 +1,14 @@
-> [...]
->    cmake,
->    llvmPackages, # openmp
->    withMkl ? false,
->    mkl,
-> -  withCUDA ? false,
-> -  withCuDNN ? false,
-> +  withCUDA ? config.cudaSupport,
-> +  withCuDNN ? withCUDA && (cudaPackages ? cudaSupport),
+Approved.
 
-Indeed... Fixed.
+Reviewed-by: diogomdp <diogomdp@users.noreply.github.com>
