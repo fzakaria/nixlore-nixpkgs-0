@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-09-27 -> 0-unstable-2025-09-28
-Date: Tue, 07 Oct 2025 08:52:11 +0000
-Message-ID: <449373.r3309094084@nixpkgs.nixlore.dev>
-In-Reply-To: <449373@nixpkgs.nixlore.dev>
-References: <449373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20250901_a -> 20251001_a
+Date: Tue, 07 Oct 2025 08:54:03 +0000
+Message-ID: <449191.c3375859051@nixpkgs.nixlore.dev>
+In-Reply-To: <449191@nixpkgs.nixlore.dev>
+References: <449191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449373#pullrequestreview-3309094084
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449191#issuecomment-3375859051
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449191`
+Commit: `b1aa7a5521060ee03d73dad91ba719930a85e008`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas
