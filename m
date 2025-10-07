@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.synchronizer: init at 0.1
-Date: Tue, 07 Oct 2025 02:19:29 +0000
-Message-ID: <448246.merged.1759803569@nixpkgs.nixlore.dev>
-In-Reply-To: <448246@nixpkgs.nixlore.dev>
-References: <448246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linyaps-web-store-installer: init at 1.6.8
+Date: Tue, 07 Oct 2025 04:42:49 +0000
+Message-ID: <448147.merged.1759812169@nixpkgs.nixlore.dev>
+In-Reply-To: <448147@nixpkgs.nixlore.dev>
+References: <448147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448246
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448147
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa0ebc256a5b0540e9df53c64ef6930471c98407.
+Merged into master as 0a4ac75e5afedac9c0071247c9fda587852c9629.
