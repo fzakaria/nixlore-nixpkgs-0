@@ -1,77 +1,31 @@
-From: "commiterate" <111539270+commiterate@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azurite: Fix Darwin builds. Switch from rec to finalAttrs.
-Date: Tue, 07 Oct 2025 23:33:05 +0000
-Message-ID: <449711.patch.0db8c73cf6d1@nixpkgs.nixlore.dev>
-In-Reply-To: <449711@nixpkgs.nixlore.dev>
-References: <449711@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.17.0_=E2=86=92_0.18.0?=
+Date: Tue, 07 Oct 2025 23:34:39 +0000
+Message-ID: <449557.c3379036425@nixpkgs.nixlore.dev>
+In-Reply-To: <449557@nixpkgs.nixlore.dev>
+References: <449557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449711/commits/0db8c73cf6d106c54467c76dd071d99d656327aa
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449557#issuecomment-3379036425
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azurite/package.nix | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+The following are cache hits on master, so they are either regressions or flaky builds:
+- mailman-web
+- mailmanPackages.hyperkitty
+- python313Packages.django-q2
 
-diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
-index 5ad12be555d8..1069a16f4b13 100644
---- a/pkgs/by-name/az/azurite/package.nix
-+++ b/pkgs/by-name/az/azurite/package.nix
-@@ -1,21 +1,22 @@
- {
-   lib,
-+  stdenv,
-   buildNpmPackage,
-+  clang_20,
-   fetchFromGitHub,
--  stdenv,
-   libsecret,
-+  nodejs,
-   pkg-config,
--  python3,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "azurite";
-   version = "3.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "Azurite";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-sVYiHQJ3nR5vM+oPAHzr/MjuNBMY14afqCHpw32WCiQ=";
-   };
- 
-@@ -23,18 +24,21 @@ buildNpmPackage rec {
- 
-   nativeBuildInputs = [
-     pkg-config
--    python3
--  ];
-+    nodejs.python
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ clang_20 ]; # clang_21 breaks @vscode/vsce's optional dependency keytar
-+
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     libsecret
-   ];
- 
-   meta = {
--    description = "Open source Azure Storage API compatible server";
-+    description = "Lightweight server clone of Azure Storage that simulates most of the commands supported by it with minimal dependencies";
-     homepage = "https://github.com/Azure/Azurite";
--    changelog = "https://github.com/Azure/Azurite/releases/tag/v${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ danielalvsaaker ];
-     mainProgram = "azurite";
-+    maintainers = with lib.maintainers; [
-+      danielalvsaaker
-+    ];
-   };
--}
-+})
+Although the django failure is kinda suspicious looking:
+```py
+assert datetime.date(2025, 12, 8) == datetime.date(2025, 12, 7)
+```
+
+I don't have aarch64 hardware so I can't test the `authentik` failure on master.
+
+I'm also struggling to test darwin, some packages seem to have an infinite loop where [the build](https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/18328566962/job/52198780819) continues indefinitely:
+```
+python3.13-dockerflow> Could not connect to Valkey at /nix/build/nix-47615-1013997751/run/redis.sock: No such file or directory
+python3.12-django-redis> Could not connect to Valkey at /nix/build/nix-47615-1013997745/run/redis.sock: No such file or directory
+```
