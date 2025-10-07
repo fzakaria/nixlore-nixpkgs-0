@@ -1,27 +1,15 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime-lite-dark: init at 24.1std.0.1077
-Date: Tue, 07 Oct 2025 01:12:28 +0000
-Message-ID: <448668.c3374794533@nixpkgs.nixlore.dev>
-In-Reply-To: <448668@nixpkgs.nixlore.dev>
-References: <448668@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lsp:_1.23.0_=E2=86=92_1.23.1?=
+Date: Tue, 07 Oct 2025 02:11:27 +0000
+Message-ID: <449001.merged.1759803087@nixpkgs.nixlore.dev>
+In-Reply-To: <449001@nixpkgs.nixlore.dev>
+References: <449001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448668#issuecomment-3374794533
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449001
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448668`
-Commit: `ee7049eb4544ea9ae61283deafd77d381c00a536`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- quartus-prime-lite-dark
+Merged into master as 5fc5466edaf9a07854c4b1f8d0b173937dbfadf4.
