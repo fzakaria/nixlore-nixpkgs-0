@@ -1,20 +1,22 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.buildLuarocksPackages: build package BEFORE testing package
-Date: Tue, 07 Oct 2025 18:28:46 +0000
-Message-ID: <448444.rc2411536636@nixpkgs.nixlore.dev>
-In-Reply-To: <448444.rc2403875949@nixpkgs.nixlore.dev>
-References: <448444@nixpkgs.nixlore.dev> <448444.rc2403875949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: remove lib.options.mkPackageOptionMD
+Date: Tue, 07 Oct 2025 19:15:33 +0000
+Message-ID: <448409.rc2411641565@nixpkgs.nixlore.dev>
+In-Reply-To: <448409.patch.92aa5dc19052@nixpkgs.nixlore.dev>
+References: <448409@nixpkgs.nixlore.dev> <448409.patch.92aa5dc19052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411536636
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448409#discussion_r2411641565
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-> @@ -209,21 +219,6 @@ let
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -278,6 +278,8 @@
+>  - `reaction` has been updated to version 2, which includes some breaking changes.
+>    For more information, [check the release article](https://blog.ppom.me/en-reaction-v2).
 >  
->          installPhase = ''
+> +- `lib.options.mkPackageOptionMD` has been removed, following its deprecation in NixOS 24.11.
 
-I think this is resolved now that I am using it to actually do stuff.
+Perhaps we could mention what is the alternative?
