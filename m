@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvdpau-va-gl: fix build with cmake4
-Date: Tue, 07 Oct 2025 11:57:50 +0000
-Message-ID: <449409.c3376559621@nixpkgs.nixlore.dev>
-In-Reply-To: <449409@nixpkgs.nixlore.dev>
-References: <449409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: avoid duplicate X-Robots-Tag header, remove option nginx.recommendedHttpHeaders
+Date: Tue, 07 Oct 2025 11:59:17 +0000
+Message-ID: <449186.c3376563852@nixpkgs.nixlore.dev>
+In-Reply-To: <449186@nixpkgs.nixlore.dev>
+References: <449186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449409#issuecomment-3376559621
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449186#issuecomment-3376563852
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert and pick of trofis PR to master in https://github.com/NixOS/nixpkgs/pull/449482
+> I would do it the other way around and not set the header in nginx, if it is already set by Nextcloud itself.
+
+Does Nextcloud always set the header or is it only set by some Nextcloud apps?
