@@ -1,45 +1,56 @@
-From: "Dave Walker" <dave@daviey.com>
+From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-prompt: disable runtime deps check for requests version
-Date: Tue, 07 Oct 2025 21:29:07 +0000
-Message-ID: <449659.patch.6a194a0dcc2a@nixpkgs.nixlore.dev>
-In-Reply-To: <449659@nixpkgs.nixlore.dev>
-References: <449659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbootxyz-efi: Add aarch64 blob and updater script
+Date: Tue, 07 Oct 2025 21:29:30 +0000
+Message-ID: <449660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449659/commits/6a194a0dcc2a2695e9a9f3e5946747f4e588878f
-X-GitHub-Login: Daviey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449660
+X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream sphinx-prompt 1.10.0 has an exact version pin (requests==2.32.4)
-instead of a version range. This conflicts with nixpkgs' current requests
-version (2.32.5), causing build failures for packages depending on
-sphinx-prompt (e.g., incus-lts).
+Add efi blob download for aarch64 platform.
+Add updater script for aarch64 and amd64 hosts.
 
-Temporarily disable strict runtime dependency checking until upstream
-merges the fix to relax the version constraint.
+## Things done
 
-Upstream fix: https://github.com/sbrunner/sphinx-prompt/pull/609
-Issue: https://github.com/NixOS/nixpkgs/issues/449603
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/sphinx-prompt/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinx-prompt/default.nix b/pkgs/development/python-modules/sphinx-prompt/default.nix
-index 85d73da632b6..edfd459b87b4 100644
---- a/pkgs/development/python-modules/sphinx-prompt/default.nix
-+++ b/pkgs/development/python-modules/sphinx-prompt/default.nix
-@@ -41,6 +41,12 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  # Disable strict runtime dependency checking until upstream relaxes
-+  # exact version pin on requests (requests==2.32.4 -> requests>=2.32.4)
-+  # See: https://github.com/sbrunner/sphinx-prompt/pull/609
-+  # See: https://github.com/NixOS/nixpkgs/issues/449603
-+  dontCheckRuntimeDeps = true;
-+
-   meta = with lib; {
-     description = "Sphinx extension for creating unselectable prompt";
-     homepage = "https://github.com/sbrunner/sphinx-prompt";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449660
+base-commit: a3d4d6a3d9a04f14c3aec11d6b78f14ce429d1d3
