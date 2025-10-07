@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-ai: 0.0.25 -> 0.0.26
-Date: Tue, 07 Oct 2025 08:56:13 +0000
-Message-ID: <449419.patch.313c4db3799d@nixpkgs.nixlore.dev>
-In-Reply-To: <449419@nixpkgs.nixlore.dev>
-References: <449419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: establish builtins prefix convention for prelude
+Date: Tue, 07 Oct 2025 08:58:02 +0000
+Message-ID: <449123.c3375873224@nixpkgs.nixlore.dev>
+In-Reply-To: <449123@nixpkgs.nixlore.dev>
+References: <449123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449419/commits/313c4db3799d0b18bc1c4a33dcdfb22215d8d6db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449123#issuecomment-3375873224
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-ai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> AFAICT, this has been implemented in [nix-community/nixd#721](https://github.com/nix-community/nixd/pull/721). We already have nixf-diagnose in CI now, so this is just a question of updating nixd in nixpkgs, waiting for it to reach the channel, updating the pin, running it via nixf-diagnose.
+>
+> [...]
+>
+> Thus, I think we shouldn't do any of this PR.
 
-diff --git a/pkgs/by-name/ku/kubectl-ai/package.nix b/pkgs/by-name/ku/kubectl-ai/package.nix
-index f567bda5d219..83fc62d0fdc3 100644
---- a/pkgs/by-name/ku/kubectl-ai/package.nix
-+++ b/pkgs/by-name/ku/kubectl-ai/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubectl-ai";
--  version = "0.0.25";
-+  version = "0.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "kubectl-ai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ORCOZ0U8BEpLfKa7s8Z/7spmdKebf+F2IpP252s/vQk=";
-+    hash = "sha256-xWZcBTYPsVlv8pywQ12YDx2S3TQ0qXnRvoG5MAV4bdA=";
-   };
- 
--  vendorHash = "sha256-l+KHc5RJKqoXTbCIM8mAbuSWBMofgqLsYltgr0ZgfWM=";
-+  vendorHash = "sha256-LWOJhncRZ1f9I5BtPl4LPcEMWYhl8rZDk5pWDuO+2Nk=";
- 
-   # Build the main command
-   subPackages = [ "cmd" ];
+If it merely enforces the treewide removal of the builtins prefix for all prelude attributes, then the main point of this proposal has not been addressed yet:
+
+> Beyond establishing builtins prefix conventions, this proposal should decide whether to add more attributes to the prelude or discourage existing ones. For example, should `builtins.fromJSON` be added, or should `fromTOML` be discouraged in favor of `builtins.fromTOML`? Since expanding the prelude increases language complexity, this requires careful consideration.
+
+For example, following up on the https://github.com/NixOS/nixpkgs/pull/449123#discussion_r2406052818 discussion, one possible prelude convention could be:
+
+| Use `builtins` | Omit `builtins` |
+|----------------|-----------------|
+|
+- `builtins.baseNameOf`
+- `builtins.derivation`
+- `builtins.derivationStrict`
+- `builtins.dirOf`
+- `builtins.fetchGit`
+- `builtins.fetchMercurial`
+- `builtins.fetchTarball`
+- `builtins.fetchTree`
+- `builtins.fromTOML`
+- `builtins.isNull`
+- `builtins.placeholder`
+- `builtins.removeAttrs`
+- `builtins.scopedImport` |
+- `abort`
+- `break`
+- `false`
+- `import`
+- `map`
+- `null`
+- `throw`
+- `toString`
+- `true` |
+
+*For example, `builtins.baseNameOf` should always use the `builtins` prefix, while `abort` should never. That means, all prelude attributes in the "Use `builtins`" category should ideally be removed from the prelude, although this should practically not be done any time soon.*
+
+Furthermore, we should carefully consider extending the prelude:
+
+> As pointed out in https://github.com/NixOS/nixpkgs/pull/447402#discussion_r2392119145, it seems inconsistent that `builtins.fromTOML` is in the prelude while `builtins.toJSON` is not. I suppose this stems from historical reasons to avoid breaking language changes.
+
+Enforcing the convention this proposal is trying to establish can be done at a later stage:
+
+> with enough effort this _could_ be enforced by a linter. I'm not opposed to discussing what the ideal style should be, assuming there is one; that way someone can go off and implement linting rules for that ideal style.
