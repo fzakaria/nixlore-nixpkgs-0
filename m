@@ -1,40 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.kasa-crypt: remove disabled
-Date: Tue, 07 Oct 2025 03:58:01 +0000
-Message-ID: <449348.patch.03a2322770e9@nixpkgs.nixlore.dev>
-In-Reply-To: <449348@nixpkgs.nixlore.dev>
-References: <449348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pygobject3: fix cross compilation
+Date: Tue, 07 Oct 2025 04:01:02 +0000
+Message-ID: <449349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449348/commits/03a2322770e9efc5e568fd6f466fc4fced065b60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449349
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the restriction on Python version older than 3.7.
----
- pkgs/development/python-modules/kasa-crypt/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/kasa-crypt/default.nix b/pkgs/development/python-modules/kasa-crypt/default.nix
-index ecc9aea35eb3..e48ed869bc95 100644
---- a/pkgs/development/python-modules/kasa-crypt/default.nix
-+++ b/pkgs/development/python-modules/kasa-crypt/default.nix
-@@ -7,7 +7,6 @@
-   pytestCheckHook,
-   pytest-cov-stub,
-   setuptools,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -15,8 +14,6 @@ buildPythonPackage rec {
-   version = "1.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "kasa-crypt";
+Fixes #378447, needs #449340 to properly build dependencies.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449349
+base-commit: fce990fec49f214c43297704a2fe268fa6ad9bd0
