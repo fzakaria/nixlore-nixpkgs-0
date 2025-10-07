@@ -1,71 +1,57 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halibut: Fix build with cmake4
-Date: Tue, 07 Oct 2025 13:01:20 +0000
-Message-ID: <449469.c3376794430@nixpkgs.nixlore.dev>
-In-Reply-To: <449469@nixpkgs.nixlore.dev>
-References: <449469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.coqutil: 0.0.6 -> 0.0.7
+Date: Tue, 07 Oct 2025 13:02:28 +0000
+Message-ID: <449500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449469#issuecomment-3376794430
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449500
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/mit-plv/coqutil/releases/tag/v0.0.7
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+related: https://github.com/mit-plv/coqutil/issues/141 https://github.com/rocq-prover/opam/pull/3530
 
-Command: `nixpkgs-review pr 449469`
-Commit: [`9833723db2cdca89cbf96e7106ce75a6fbdbb3e7`](https://github.com/NixOS/nixpkgs/commit/9833723db2cdca89cbf96e7106ce75a6fbdbb3e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9833723db2cdca89cbf96e7106ce75a6fbdbb3e7..pull/449469/head))
-Merge: [`d985fdd90e7f1c2ce5672762962a7c5fe8f0da4c`](https://github.com/NixOS/nixpkgs/commit/d985fdd90e7f1c2ce5672762962a7c5fe8f0da4c)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18313162192
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 7 packages built:
-
-- agedu
-- halibut
-- sgt-puzzles
-- sgt-puzzles-mobile
-- spigot
-- spigot.man
-- xtruss
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- agedu
-- halibut
-- sgt-puzzles
-- sgt-puzzles-mobile
-- spigot
-- spigot.man
-- xtruss
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- agedu
-- halibut
-- spigot
-- spigot.man
-- xtruss
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- agedu
-- halibut
-- spigot
-- spigot.man
-- xtruss
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449500
+base-commit: 1e4be8b4e7ce58ed2d14c4fc735be21367731dbe
