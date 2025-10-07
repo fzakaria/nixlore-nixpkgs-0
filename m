@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeysAudio: 11.53 -> 11.54
-Date: Tue, 07 Oct 2025 04:48:33 +0000
-Message-ID: <449355.patch.f4cd2b4c2687@nixpkgs.nixlore.dev>
-In-Reply-To: <449355@nixpkgs.nixlore.dev>
-References: <449355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nail-parquet: init at 1.6.5
+Date: Tue, 07 Oct 2025 04:48:52 +0000
+Message-ID: <449066.rc2409341973@nixpkgs.nixlore.dev>
+In-Reply-To: <449066.rc2409262903@nixpkgs.nixlore.dev>
+References: <449066@nixpkgs.nixlore.dev> <449066.rc2409262903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449355/commits/f4cd2b4c268777470e3df35898bc8dd6a13e83a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449066#discussion_r2409341973
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/na/nail-parquet/package.nix b/pkgs/by-name/na/nail-parquet/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "Vitruves";
+> +    repo = "nail-parquet";
+> +    tag = "v${version}";
+> +    hash = "sha256-CPiOeaESerQj+nV0hQIGv06/MFP8s7p9olpmhnWpAAg=";
+> +  };
+> +
+> +  cargoHash = "sha256-x4BJZcQkisw9hA/TBzSSdkxh7oUNL0OD3H/v67otYj8=";
+> +
 
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index 928ceee0abcf..80889bb794ab 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.53";
-+  version = "11.54";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-g1I63K67upEL0in1NceayLDTQgmx4LAHd0eA0MYEp44=";
-+    hash = "sha256-6QYy0AKzh1dA2Myy3i2/0Dw/v6qrZFLLGS2WAiCOgRo=";
-     stripRoot = false;
-   };
- 
+I'm on Linux, and it failed to build without one
+
+and so did Nixpkgs-review CI: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/18301458380/job/52112641420#step:6:1399
