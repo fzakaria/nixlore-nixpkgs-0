@@ -1,41 +1,80 @@
-From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nixfmt-classic: add (eventual) deprecation (and removal) for `nixfmt-classic`
-Date: Tue, 07 Oct 2025 17:43:57 +0000
-Message-ID: <449581.patch.f7e2092c4f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] slop: 7.6 -> 7.7
+Date: Tue, 07 Oct 2025 17:43:58 +0000
+Message-ID: <449581.patch.fdbeac218e60@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/f7e2092c4f8a8e0f29ed3edd26c2f51a712e4f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/fdbeac218e6049a7d19ae6168c46246d34527952
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is step 2 of https://github.com/NixOS/nixfmt/issues/340
+Diff: https://github.com/naelstrof/slop/compare/v7.6...v7.7
 ---
- pkgs/top-level/aliases.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/sl/slop/package.nix | 28 +++++++++-------------------
+ 1 file changed, 9 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d079402cd414..b66b7f9bc25b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1880,7 +1880,16 @@ mapAliases {
-   nix-simple-deploy = throw "'nix-simple-deploy' has been removed as it is broken and unmaintained"; # Added 2024-08-17
-   nix-universal-prefetch = throw "The nix-universal-prefetch package was dropped since it was unmaintained."; # Added 2024-06-21
-   nixFlakes = throw "'nixFlakes' has been renamed to/replaced by 'nixVersions.stable'"; # Converted to throw 2024-10-17
--  nixfmt-classic = haskellPackages.nixfmt.bin;
-+  nixfmt-classic =
-+    (
-+      if lib.oldestSupportedReleaseIsAtLeast 2605 then
-+        throw "nixfmt-classic has been removed as it is deprecated and unmaintained."
-+      else if lib.oldestSupportedReleaseIsAtLeast 2511 then
-+        lib.warnOnInstantiate "nixfmt-classic is deprecated and unmaintained. We recommend switching to nixfmt."
-+      else
-+        lib.id
-+    )
-+      haskellPackages.nixfmt.bin;
-   nixStable = nixVersions.stable; # Added 2022-01-24
-   nixUnstable = throw "nixUnstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest."; # Converted to throw 2024-04-22
-   nix_2_3 = throw "'nix_2_3' has been removed, because it was unmaintained and insecure."; # Converted to throw 2025-07-24
+diff --git a/pkgs/by-name/sl/slop/package.nix b/pkgs/by-name/sl/slop/package.nix
+index 7bf6fc1f0779..da7536f4f2e0 100644
+--- a/pkgs/by-name/sl/slop/package.nix
++++ b/pkgs/by-name/sl/slop/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   glew,
+@@ -16,26 +15,17 @@
+   libSM,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "slop";
+-  version = "7.6";
++  version = "7.7";
+ 
+   src = fetchFromGitHub {
+     owner = "naelstrof";
+     repo = "slop";
+-    rev = "v${version}";
+-    sha256 = "sha256-LdBQxw8K8WWSfm4E2QpK4GYTuYvI+FX5gLOouVFSU/U=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-oUvzkIGrUTLVLR9Jf//Wh7AmnaNS2JLC3vXWg+w5W6g=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # From Upstream PR#135: https://github.com/naelstrof/slop/pull/135
+-      name = "Fix-linking-of-GLEW-library.patch";
+-      url = "https://github.com/naelstrof/slop/commit/811b7e44648b9dd6c1da1554e70298cf4157e5fe.patch";
+-      sha256 = "sha256-LNUrAeVZUJFNOt1csOaIid7gLBdtqRxp8AcC7f3cnIQ=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -53,12 +43,12 @@ stdenv.mkDerivation rec {
+     libSM
+   ];
+ 
+-  meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "Queries a selection from the user and prints to stdout";
++  meta = {
++    inherit (finalAttrs.src.meta) homepage;
++    description = "Queries for a selection from the user and prints the region to stdout";
+     platforms = lib.platforms.linux;
+-    license = licenses.gpl3Plus;
++    license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
+     mainProgram = "slop";
+   };
+-}
++})
