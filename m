@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dash: 0.5.12 -> 0.5.13
-Date: Tue, 07 Oct 2025 18:49:09 +0000
-Message-ID: <449338.closed.1759862949@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 18:49:10 +0000
+Message-ID: <449338.reopened.1759862950@nixpkgs.nixlore.dev>
 In-Reply-To: <449338@nixpkgs.nixlore.dev>
 References: <449338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
