@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] lldpd: fix cross compilation
-Date: Tue, 07 Oct 2025 04:45:03 +0000
-Message-ID: <449354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldpd: fix cross compilation
+Date: Tue, 07 Oct 2025 04:45:04 +0000
+Message-ID: <449301.c3375175958@nixpkgs.nixlore.dev>
+In-Reply-To: <449301@nixpkgs.nixlore.dev>
+References: <449301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449301#issuecomment-3375175958
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #449301.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449354
-base-commit: f29fe55e18fd880f6e636f3aa16b23c619bfcf02
+Successfully created backport PR for `release-25.05`:
+- #449354
