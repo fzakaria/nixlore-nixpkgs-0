@@ -1,39 +1,28 @@
-From: "K900" <me@0upti.me>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] telegram-desktop: 6.1.3 -> 6.1.4
-Date: Tue, 07 Oct 2025 17:12:45 +0000
-Message-ID: <449572.patch.13d9d908dbf8@nixpkgs.nixlore.dev>
-In-Reply-To: <449572@nixpkgs.nixlore.dev>
-References: <449572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixfmt:_1.0.1_=E2=86=92_1.1.0?=
+Date: Tue, 07 Oct 2025 17:16:25 +0000
+Message-ID: <449556.c3377813217@nixpkgs.nixlore.dev>
+In-Reply-To: <449556@nixpkgs.nixlore.dev>
+References: <449556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449572/commits/13d9d908dbf8cfe8333d31eb67252fb5d2f17678
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449556#issuecomment-3377813217
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 0c57e6909195..e592193e1f4a 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -42,14 +42,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "6.1.3";
-+  version = "6.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ElbKzv+QMqH62BGAvNjDDNp7NSJYIEvoDzxKCbEdwqM=";
-+    hash = "sha256-AmGYLRVkAmhpj22+ILAL7O2jQj6AzwdZdNaAESI9m5c=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449556`
+Commit: [`da214b1f90dea865430785b85dea27ffc579ec12`](https://github.com/NixOS/nixpkgs/commit/da214b1f90dea865430785b85dea27ffc579ec12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da214b1f90dea865430785b85dea27ffc579ec12..pull/449556/head))
+Merge: [`49b3207c2da5e3cba7a3b16640e555e83aaf1e37`](https://github.com/NixOS/nixpkgs/commit/49b3207c2da5e3cba7a3b16640e555e83aaf1e37)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/18320438681
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
