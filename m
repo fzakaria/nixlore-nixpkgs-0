@@ -1,33 +1,33 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] ucto: move to by-name
-Date: Tue, 07 Oct 2025 19:29:33 +0000
-Message-ID: <449618.patch.f7ddbc808d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] timbl: move to by-name
+Date: Tue, 07 Oct 2025 19:29:34 +0000
+Message-ID: <449618.patch.6196a9548540@nixpkgs.nixlore.dev>
 In-Reply-To: <449618@nixpkgs.nixlore.dev>
 References: <449618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/f7ddbc808d9e337976099993405acde3b06d7a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449618/commits/6196a9548540890eb4527103b39e7b636904aaae
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uc/ucto/package.nix              | 75 +++++++++++++++++++
+ pkgs/by-name/ti/timbl/package.nix             | 59 +++++++++++++++++++
  .../libraries/languagemachines/packages.nix   |  2 +-
- .../release-info/LanguageMachines-ucto.json   |  5 --
- .../libraries/languagemachines/ucto.nix       | 71 ------------------
- 4 files changed, 76 insertions(+), 77 deletions(-)
- create mode 100644 pkgs/by-name/uc/ucto/package.nix
- delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json
- delete mode 100644 pkgs/development/libraries/languagemachines/ucto.nix
+ .../release-info/LanguageMachines-timbl.json  |  5 --
+ .../libraries/languagemachines/timbl.nix      | 57 ------------------
+ 4 files changed, 60 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/ti/timbl/package.nix
+ delete mode 100644 pkgs/development/libraries/languagemachines/release-info/LanguageMachines-timbl.json
+ delete mode 100644 pkgs/development/libraries/languagemachines/timbl.nix
 
-diff --git a/pkgs/by-name/uc/ucto/package.nix b/pkgs/by-name/uc/ucto/package.nix
+diff --git a/pkgs/by-name/ti/timbl/package.nix b/pkgs/by-name/ti/timbl/package.nix
 new file mode 100644
-index 000000000000..84129a2e3cb0
+index 000000000000..7a47a389d114
 --- /dev/null
-+++ b/pkgs/by-name/uc/ucto/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/ti/timbl/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
@@ -38,23 +38,20 @@ index 000000000000..84129a2e3cb0
 +  pkg-config,
 +  autoconf-archive,
 +  libxml2,
-+  icu60,
 +  bzip2,
 +  libtar,
 +  ticcutils,
-+  libfolia,
-+  uctodata,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ucto";
-+  version = "0.9.6";
++  pname = "timbl";
++  version = "6.4.9";
 +
 +  src = fetchFromGitHub {
 +    owner = "LanguageMachines";
-+    repo = "ucto";
++    repo = "timbl";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DFQ4ePE3n3zg0mrqUNHzE3Hi81n1IurYjhh6YVAghEE=";
++    hash = "sha256-6hg/NiA5c5txyB7xYSlxA2WzAyNTF6JpupLpmzfxOYg=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -63,76 +60,63 @@ index 000000000000..84129a2e3cb0
 +  ];
 +  buildInputs = [
 +    bzip2
++    libtar
 +    libtool
 +    autoconf-archive
-+    icu60
-+    libtar
 +    libxml2
 +    ticcutils
-+    libfolia
-+    uctodata
-+    # TODO textcat from libreoffice? Pulls in X11 dependencies?
 +  ];
-+
-+  postInstall = ''
-+    # ucto expects the data files installed in the same prefix
-+    mkdir -p $out/share/ucto/;
-+    for f in ${uctodata}/share/ucto/*; do
-+      echo "Linking $f"
-+      ln -s $f $out/share/ucto/;
-+    done;
-+  '';
 +
 +  passthru = {
 +    updateScript = gitUpdater { rev-prefix = "v"; };
 +  };
 +
 +  meta = with lib; {
-+    description = "Rule-based tokenizer for natural language";
-+    mainProgram = "ucto";
-+    homepage = "https://languagemachines.github.io/ucto/";
++    description = "TiMBL implements several memory-based learning algorithms";
++    mainProgram = "timbl";
++    homepage = "https://github.com/LanguageMachines/timbl/";
 +    license = licenses.gpl3;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ roberth ];
 +
 +    longDescription = ''
-+      Ucto tokenizes text files: it separates words from punctuation, and splits sentences. It offers several other basic preprocessing steps such as changing case that you can all use to make your text suited for further processing such as indexing, part-of-speech tagging, or machine translation.
++      TiMBL is an open source software package implementing several memory-based learning algorithms, among which IB1-IG, an implementation of k-nearest neighbor classification with feature weighting suitable for symbolic feature spaces, and IGTree, a decision-tree approximation of IB1-IG. All implemented algorithms have in common that they store some representation of the training set explicitly in memory. During testing, new cases are classified by extrapolation from the most similar stored cases.
 +
-+      Ucto comes with tokenisation rules for several languages and can be easily extended to suit other languages. It has been incorporated for tokenizing Dutch text in Frog, a Dutch morpho-syntactic processor.
++      For over fifteen years TiMBL has been mostly used in natural language processing as a machine learning classifier component, but its use extends to virtually any supervised machine learning domain. Due to its particular decision-tree-based implementation, TiMBL is in many cases far more efficient in classification than a standard k-nearest neighbor algorithm would be.
 +    '';
 +  };
 +
 +})
 diff --git a/pkgs/development/libraries/languagemachines/packages.nix b/pkgs/development/libraries/languagemachines/packages.nix
-index 9e4d150d2dcd..0679880bc50c 100644
+index 0679880bc50c..dbe68ba54748 100644
 --- a/pkgs/development/libraries/languagemachines/packages.nix
 +++ b/pkgs/development/libraries/languagemachines/packages.nix
-@@ -6,7 +6,7 @@ in
- {
-   ticcutils = pkgs.ticcutils;
+@@ -8,7 +8,7 @@ in
    libfolia = pkgs.libfolia;
--  ucto = callPackage ./ucto.nix { inherit icu; };
-+  ucto = pkgs.ucto;
+   ucto = pkgs.ucto;
    uctodata = pkgs.uctodata;
-   timbl = callPackage ./timbl.nix { };
+-  timbl = callPackage ./timbl.nix { };
++  timbl = pkgs.timbl;
    timblserver = callPackage ./timblserver.nix { };
-diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json
+   mbt = callPackage ./mbt.nix { };
+   frog = callPackage ./frog.nix { inherit icu; };
+diff --git a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-timbl.json b/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-timbl.json
 deleted file mode 100644
-index 9b05cf3e1393..000000000000
---- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-ucto.json
+index d35f2c8333aa..000000000000
+--- a/pkgs/development/libraries/languagemachines/release-info/LanguageMachines-timbl.json
 +++ /dev/null
 @@ -1,5 +0,0 @@
 -{
--  "version": "v0.9.6",
--  "url": "https://api.github.com/repos/LanguageMachines/ucto/tarball/v0.9.6",
--  "sha256": "0fxq4j32g7kp6789xz23651c4v2j7zlz87cshfv9g1xjs7jxns3f"
+-  "version": "v6.4.9",
+-  "url": "https://api.github.com/repos/LanguageMachines/timbl/tarball/v6.4.9",
+-  "sha256": "1279npc3xlq05hnkylpbkgg941gjhvl6sd5fw4vgwcx2rwmmlaay"
 -}
-diff --git a/pkgs/development/libraries/languagemachines/ucto.nix b/pkgs/development/libraries/languagemachines/ucto.nix
+diff --git a/pkgs/development/libraries/languagemachines/timbl.nix b/pkgs/development/libraries/languagemachines/timbl.nix
 deleted file mode 100644
-index f9b70f835685..000000000000
---- a/pkgs/development/libraries/languagemachines/ucto.nix
+index 77b63ac818c6..000000000000
+--- a/pkgs/development/libraries/languagemachines/timbl.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -143,22 +127,21 @@ index f9b70f835685..000000000000
 -  pkg-config,
 -  autoconf-archive,
 -  libxml2,
--  icu,
 -  bzip2,
 -  libtar,
 -  languageMachines,
 -}:
 -
 -let
--  release = lib.importJSON ./release-info/LanguageMachines-ucto.json;
+-  release = lib.importJSON ./release-info/LanguageMachines-timbl.json;
 -in
 -
 -stdenv.mkDerivation {
--  pname = "ucto";
+-  pname = "timbl";
 -  version = release.version;
 -  src = fetchurl {
 -    inherit (release) url sha256;
--    name = "ucto-${release.version}.tar.gz";
+-    name = "timbl-${release.version}.tar.gz";
 -  };
 -  nativeBuildInputs = [
 -    pkg-config
@@ -167,39 +150,26 @@ index f9b70f835685..000000000000
 -  ];
 -  buildInputs = [
 -    bzip2
+-    libtar
 -    libtool
 -    autoconf-archive
--    icu
--    libtar
 -    libxml2
 -    languageMachines.ticcutils
--    languageMachines.libfolia
--    languageMachines.uctodata
--    # TODO textcat from libreoffice? Pulls in X11 dependencies?
 -  ];
--  preConfigure = "sh bootstrap.sh;";
--
--  postInstall = ''
--    # ucto expects the data files installed in the same prefix
--    mkdir -p $out/share/ucto/;
--    for f in ${languageMachines.uctodata}/share/ucto/*; do
--      echo "Linking $f"
--      ln -s $f $out/share/ucto/;
--    done;
--  '';
+-  preConfigure = "sh bootstrap.sh";
 -
 -  meta = with lib; {
--    description = "Rule-based tokenizer for natural language";
--    mainProgram = "ucto";
--    homepage = "https://languagemachines.github.io/ucto/";
+-    description = "TiMBL implements several memory-based learning algorithms";
+-    mainProgram = "timbl";
+-    homepage = "https://github.com/LanguageMachines/timbl/";
 -    license = licenses.gpl3;
 -    platforms = platforms.all;
 -    maintainers = with maintainers; [ roberth ];
 -
 -    longDescription = ''
--      Ucto tokenizes text files: it separates words from punctuation, and splits sentences. It offers several other basic preprocessing steps such as changing case that you can all use to make your text suited for further processing such as indexing, part-of-speech tagging, or machine translation.
+-      TiMBL is an open source software package implementing several memory-based learning algorithms, among which IB1-IG, an implementation of k-nearest neighbor classification with feature weighting suitable for symbolic feature spaces, and IGTree, a decision-tree approximation of IB1-IG. All implemented algorithms have in common that they store some representation of the training set explicitly in memory. During testing, new cases are classified by extrapolation from the most similar stored cases.
 -
--      Ucto comes with tokenisation rules for several languages and can be easily extended to suit other languages. It has been incorporated for tokenizing Dutch text in Frog, a Dutch morpho-syntactic processor.
+-      For over fifteen years TiMBL has been mostly used in natural language processing as a machine learning classifier component, but its use extends to virtually any supervised machine learning domain. Due to its particular decision-tree-based implementation, TiMBL is in many cases far more efficient in classification than a standard k-nearest neighbor algorithm would be.
 -    '';
 -  };
 -
