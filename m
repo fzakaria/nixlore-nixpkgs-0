@@ -1,26 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove optional builtins prefixes from prelude functions
-Date: Tue, 07 Oct 2025 00:02:02 +0000
-Message-ID: <447403.rc2408998121@nixpkgs.nixlore.dev>
-In-Reply-To: <447403.rc2408993210@nixpkgs.nixlore.dev>
-References: <447403@nixpkgs.nixlore.dev> <447403.rc2408993210@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tuntap:_2.0.0_=E2=86=92_2.0.1?=
+Date: Tue, 07 Oct 2025 03:13:25 +0000
+Message-ID: <447374.merged.1759806805@nixpkgs.nixlore.dev>
+In-Reply-To: <447374@nixpkgs.nixlore.dev>
+References: <447374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#discussion_r2408998121
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447374
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -1042,9 +1042,9 @@ New and extended interfaces:
->  - `lib.fetchers.normalizeHash`: Convert an attrset containing one of `hash`, `sha256` or `sha512` into one containing `outputHash{,Algo}` as accepted by `mkDerivation`.
->  - `lib.fetchers.withNormalizedHash`: Wraps a function which accepts `outputHash{,Algo}` into one which accepts `hash`, `sha256` or `sha512`.
->  - Various builtins are now reexported in a more standard way:
-> -  - `lib.map` -> `lib.lists.map` -> `builtins.map`
-> +  - `lib.map` -> `lib.lists.map` -> `map`
->    - `lib.intersectAttrs` -> `lib.attrsets.intersectAttrs` -> `builtins.intersectAttrs`
-> -  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `builtins.removeAttrs`
-> +  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `removeAttrs`
-
-I don't think we should be editing the 24.11 release notes.
+Merged into master as ea839424d592075b11eadde501fd43f843b1664e.
