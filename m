@@ -1,43 +1,54 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pocket-casts: 0.10.3 -> 0.10.4
-Date: Tue, 07 Oct 2025 16:55:03 +0000
-Message-ID: <449567.patch.d638d7bec6fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] pocket-casts: use electron_36
+Date: Tue, 07 Oct 2025 16:55:04 +0000
+Message-ID: <449567.patch.d695254ccb17@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/d638d7bec6fe1c17a774d5e4cbc6c9b9b1f97cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/d695254ccb17b0ce7731a6568c26dd0820806dab
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55c16901c35a3e320070803851cfd1d921a1c6cc)
+https://github.com/FelicianoTech/pocket-casts-desktop-app/commit/3eefe6e665f0d757451325456d9fb63d51242d96
+(cherry picked from commit 7db933971b7bde1d3cc14cbea81530b6e8339776)
 ---
- pkgs/by-name/po/pocket-casts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pocket-casts/package.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix          | 4 ----
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
-index 1f9b0af02a86..2cb63dabe04a 100644
+index 2cb63dabe04a..0d54ee676202 100644
 --- a/pkgs/by-name/po/pocket-casts/package.nix
 +++ b/pkgs/by-name/po/pocket-casts/package.nix
-@@ -10,16 +10,16 @@
- 
+@@ -5,9 +5,11 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   makeWrapper,
+-  electron,
++  electron_36,
+ }:
+-
++let
++  electron = electron_36;
++in
  buildNpmPackage rec {
    pname = "pocket-casts";
--  version = "0.10.3";
-+  version = "0.10.4";
+   version = "0.10.4";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0934c9ff9972..738742dd758d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2372,10 +2372,6 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "felicianotech";
-     repo = "pocket-casts-desktop-app";
-     rev = "v${version}";
--    hash = "sha256-IhH5nZ2kXVW2D8cMmVyMX4xZLnzfMAp2gwQgZgHOItY=";
-+    hash = "sha256-Wg08X0GPdWDgVNK7na14hU+3WCeEBRviWyL7K3MOrfY=";
-   };
+   patool = with python3Packages; toPythonApplication patool;
  
--  npmDepsHash = "sha256-oLZ81SA+eO20sUc2cwba3cc6vu1Qf/lNkIfzK2CQdrw=";
-+  npmDepsHash = "sha256-64O3NTWxMN9fxYlBao5COeMFwDnKfbyKI5+/quRb8O0=";
+-  pocket-casts = callPackage ../by-name/po/pocket-casts/package.nix {
+-    electron = electron_35;
+-  };
+-
+   pixcat = with python3Packages; toPythonApplication pixcat;
  
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+   pyznap = python3Packages.callPackage ../tools/backup/pyznap { };
