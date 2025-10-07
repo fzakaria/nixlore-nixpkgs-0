@@ -1,19 +1,24 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wb32-dfu-updater: fix broken CMake 4 build
-Date: Tue, 07 Oct 2025 19:18:18 +0000
-Message-ID: <449615.r3311546915@nixpkgs.nixlore.dev>
-In-Reply-To: <449615@nixpkgs.nixlore.dev>
-References: <449615@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 19:19:21 +0000
+Message-ID: <449615.rc2411650993@nixpkgs.nixlore.dev>
+In-Reply-To: <449615.patch.d32084bf5ccb@nixpkgs.nixlore.dev>
+References: <449615@nixpkgs.nixlore.dev> <449615.patch.d32084bf5ccb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449615#pullrequestreview-3311546915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449615#discussion_r2411650993
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wb/wb32-dfu-updater/package.nix b/pkgs/by-name/wb/wb32-dfu-updater/package.nix
+> @@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-DKsDVO00JFhR9hIZksFVJLRwC6PF9LCRpf++QywFO2w=";
+>    };
+>  
+> +  patches = [ ./patches/fix-cmake4-build.patch ]
 
-A small typo, otherwise LGTM
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+```suggestion
+  patches = [ ./patches/fix-cmake4-build.patch ];
+```
