@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/n8n: use env vars instead of config file
-Date: Tue, 07 Oct 2025 16:17:55 +0000
-Message-ID: <445176.r3310883485@nixpkgs.nixlore.dev>
-In-Reply-To: <445176@nixpkgs.nixlore.dev>
-References: <445176@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Tue, 07 Oct 2025 16:57:54 +0000
+Message-ID: <445447.c3377754294@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445176#pullrequestreview-3310883485
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3377754294
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+This also affects idea-community (jetbrains) due to `libdbm-251.25410.129` failing to build
