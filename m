@@ -1,95 +1,48 @@
-From: "heisfer" <heisfer@refract.dev>
+From: "Sander Mirck" <sandermirck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] zigfetch: init at 0.23.0
-Date: Tue, 07 Oct 2025 17:42:56 +0000
-Message-ID: <449581.patch.e39f1338e963@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vscodium: 1.104.16282 -> 1.104.36664
+Date: Tue, 07 Oct 2025 17:42:57 +0000
+Message-ID: <449581.patch.876f2a64153a@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/e39f1338e96386965cf835828df346136b243010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/876f2a64153a52275eecc48d61f144cd737803c8
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zi/zigfetch/darwin.patch | 14 ++++++++
- pkgs/by-name/zi/zigfetch/package.nix  | 48 +++++++++++++++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/zi/zigfetch/darwin.patch
- create mode 100644 pkgs/by-name/zi/zigfetch/package.nix
+ pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/zi/zigfetch/darwin.patch b/pkgs/by-name/zi/zigfetch/darwin.patch
-new file mode 100644
-index 000000000000..7eb07878f074
---- /dev/null
-+++ b/pkgs/by-name/zi/zigfetch/darwin.patch
-@@ -0,0 +1,14 @@
-+diff --git a/build.zig b/build.zig
-+index 8093504..5ab12ca 100644
-+--- a/build.zig
-++++ b/build.zig
-+@@ -27,6 +27,9 @@ pub fn build(b: *std.Build) void {
-+     if (target.result.os.tag == .macos) {
-+         exe.linkFramework("CoreFoundation");
-+         exe.linkFramework("IOKit");
-++        exe.root_module.addFrameworkPath(.{
-++            .cwd_relative = "@darwin-frameworks@",
-++        });
-+     }
-+ 
-+     if (target.result.os.tag == .linux) {
-diff --git a/pkgs/by-name/zi/zigfetch/package.nix b/pkgs/by-name/zi/zigfetch/package.nix
-new file mode 100644
-index 000000000000..13c9d0030a2e
---- /dev/null
-+++ b/pkgs/by-name/zi/zigfetch/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  zig,
-+  pciutils,
-+  apple-sdk,
-+  replaceVars,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+
-+  pname = "zigfetch";
-+  version = "0.23.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "utox39";
-+    repo = "zigfetch";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-WDCaU/qCwSCSCVD2gY2EuTM4KBJb+foZ+7REazp+dpY=";
-+  };
-+
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-+    (replaceVars ./darwin.patch {
-+      darwin-frameworks = "${apple-sdk.sdkroot}/System/Library/Frameworks";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    zig.hook
-+  ];
-+
-+  buildInputs = [
-+    pciutils
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Minimal neofetch/fastfetch like system information tool";
-+    homepage = "https://github.com/utox39/zigfetch";
-+    changelog = "https://github.com/utox39/zigfetch/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ heisfer ];
-+    mainProgram = "zigfetch";
-+    inherit (zig.meta) platforms;
-+  };
-+})
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 0804eef36bd9..97bfe3e762f0 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -26,11 +26,11 @@ let
+ 
+   hash =
+     {
+-      x86_64-linux = "sha256-v6cGOKA4wewHfhVjXWXkQBmv56iSMCaxco2G9EQy1jI=";
+-      x86_64-darwin = "sha256-WDqm2f88q55Yfff0R/0+FxzbR5QkIKKGNnj5+QQXbDw=";
+-      aarch64-linux = "sha256-m9JIqloo0evYIPeXtGGX8mFXRnlZS2wegvo38uHT9SA=";
+-      aarch64-darwin = "sha256-obvl+uV+vaGioPUf3/KU4GYkMWly2xGfOzZQxrHYIIk=";
+-      armv7l-linux = "sha256-Q2raRw3St3vnZawy5vO9b3+DCvnMIMFEMEKxGOSXkz8=";
++      x86_64-linux = "sha256-OWJqNm08Uy7Wr5pbucS0eWUyN3xU6/qLYM8wL/hg2dY=";
++      x86_64-darwin = "sha256-Cq+JfzSTYJ85OWW9QjDSGU6yBqvoEniaqlwA/eT/+c0=";
++      aarch64-linux = "sha256-u5IRp1qoPN2A5T9iPDPrZjhw/UAHcBrRanWPJMeFD0k=";
++      aarch64-darwin = "sha256-KDqNpsLi+EXoAAY0TZFkbHT8WBy1f4hU1ag7Fp24MKY=";
++      armv7l-linux = "sha256-9R4FBxyIx7+jMNrUDfMrvIMNqggJ97mTSTXIjG5ccLI=";
+     }
+     .${system} or throwSystem;
+ 
+@@ -41,7 +41,7 @@ callPackage ./generic.nix rec {
+ 
+   # Please backport all compatible updates to the stable release.
+   # This is important for the extension ecosystem.
+-  version = "1.104.26450";
++  version = "1.104.36664";
+   pname = "vscodium";
+ 
+   executableName = "codium";
