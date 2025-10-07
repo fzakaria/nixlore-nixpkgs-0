@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netassert: 2.0.4 -> 9.9.9
-Date: Tue, 07 Oct 2025 19:41:49 +0000
-Message-ID: <449622.patch.c82c6a61598b@nixpkgs.nixlore.dev>
-In-Reply-To: <449622@nixpkgs.nixlore.dev>
-References: <449622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmark-gfm: fix cmake 4 build errors
+Date: Tue, 07 Oct 2025 19:42:01 +0000
+Message-ID: <449569.c3378462700@nixpkgs.nixlore.dev>
+In-Reply-To: <449569@nixpkgs.nixlore.dev>
+References: <449569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449622/commits/c82c6a61598b9bcf43e07a09e4293ca1429ad168
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449569#issuecomment-3378462700
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netassert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netassert/package.nix b/pkgs/by-name/ne/netassert/package.nix
-index adb140612983..e8ee4971a2c2 100644
---- a/pkgs/by-name/ne/netassert/package.nix
-+++ b/pkgs/by-name/ne/netassert/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "netassert";
--  version = "2.0.4";
-+  version = "9.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "controlplaneio";
-     repo = "netassert";
-     rev = "v${version}";
--    hash = "sha256-72LwWzn9sQNbtPj8X0WsR0j0Cs0s00ogcYfQqULTffw=";
-+    hash = "sha256-nWfr8IEZolg2WG55WexR4M4Ff3i9n0citNZ711KqjXg=";
-   };
-   vendorHash = "sha256-JuyE1pYlTIeG3IGOsvYgQN1lTAb7NWytkp/Ibh91QgA=";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449569`
+Commit: [`41c53e61fa77fe16d8b483846ee52d9be2fcc8d0`](https://github.com/NixOS/nixpkgs/commit/41c53e61fa77fe16d8b483846ee52d9be2fcc8d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41c53e61fa77fe16d8b483846ee52d9be2fcc8d0..pull/449569/head))
+Merge: [`86f93a796c062c486a44e90b90cd319f2ccc9234`](https://github.com/NixOS/nixpkgs/commit/86f93a796c062c486a44e90b90cd319f2ccc9234)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323140277
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cmark-gfm
+- mmdoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cmark-gfm
+- mmdoc
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- cmark-gfm
+- mmdoc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- cmark-gfm
+- mmdoc
