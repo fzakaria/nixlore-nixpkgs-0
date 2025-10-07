@@ -1,57 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.05] fetchedMavenDeps: support proxy and custom cacerts #420608
-Date: Tue, 07 Oct 2025 15:27:20 +0000
-Message-ID: <449542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchedMavenDeps: add impureEnvVars to FOD
+Date: Tue, 07 Oct 2025 15:27:21 +0000
+Message-ID: <449542.patch.9fc4ac0434ed@nixpkgs.nixlore.dev>
+In-Reply-To: <449542@nixpkgs.nixlore.dev>
+References: <449542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449542/commits/9fc4ac0434edaaea787e5b51b0a8adb894c90a79
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/420608 and https://github.com/NixOS/nixpkgs/pull/437528 (manual due to formatting-related changes).
+This is a fetcher, so impureEnvVars like HTTP_PROXY etc are ok to be
+propagated into the FOD.
 
-I tested with https://github.com/NixOS/nixpkgs/pull/437528#issuecomment-3228340230
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c6d583c3da526f49324d1b34bbad921a2438f9cd)
 ---
+ pkgs/by-name/ma/maven/build-maven-package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449542
-base-commit: 354a07c920c8b80a1540b8889618d491188887ec
+diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+index 4db93f4fbd95..86da1ed4a7d2 100644
+--- a/pkgs/by-name/ma/maven/build-maven-package.nix
++++ b/pkgs/by-name/ma/maven/build-maven-package.nix
+@@ -40,6 +40,8 @@ let
+ 
+       JAVA_HOME = mvnJdk;
+ 
++      impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++
+       buildPhase = ''
+         runHook preBuild
+       ''
