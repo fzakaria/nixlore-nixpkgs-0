@@ -1,55 +1,69 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pfassina" <pfassina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmark-gfm: fix cmake 4 build errors
-Date: Tue, 07 Oct 2025 19:42:01 +0000
-Message-ID: <449569.c3378462700@nixpkgs.nixlore.dev>
-In-Reply-To: <449569@nixpkgs.nixlore.dev>
-References: <449569@nixpkgs.nixlore.dev>
+Subject: Build failure: brlaser and allegro (lutris) - CMake compatibility error
+Date: Tue, 07 Oct 2025 19:42:13 +0000
+Message-ID: <449623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449569#issuecomment-3378462700
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449623
+X-GitHub-Login: pfassina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Multiple packages fail to build in nixos-unstable with CMake compatibility errors. The error message is:
+```
+CMake Error at CMakeLists.txt:X (cmake_minimum_required):
+  Compatibility with CMake < 3.5 has been removed from CMake.
+  
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+  
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+```
+## Affected Packages
 
-Command: `nixpkgs-review pr 449569`
-Commit: [`41c53e61fa77fe16d8b483846ee52d9be2fcc8d0`](https://github.com/NixOS/nixpkgs/commit/41c53e61fa77fe16d8b483846ee52d9be2fcc8d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41c53e61fa77fe16d8b483846ee52d9be2fcc8d0..pull/449569/head))
-Merge: [`86f93a796c062c486a44e90b90cd319f2ccc9234`](https://github.com/NixOS/nixpkgs/commit/86f93a796c062c486a44e90b90cd319f2ccc9234)
+- **brlaser** (printer driver)
+- **allegro** (dependency of lutris gaming platform)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323140277
+## Steps to Reproduce
+
+Using nixos-unstable commit `7df7ff7d8e00218376575f0acdcc5d66741351ee` (Oct 1, 2025):
+```nix
+# In configuration.nix or home.nix
+services.printing.drivers = [ pkgs.brlaser ];
+# or
+home.packages = [ pkgs.lutris ];
+```
+Then run:
+```bash
+nixos-rebuild build --flake .
+```
+## Expected Behavior
+
+Packages should build successfully.
+
+## Actual Behavior
+
+Build fails with CMake compatibility error.
+
+## Workaround
+
+Pinning nixpkgs to commit `e9f00bd893984bc8ce46c895c3bf7cac95331127` (Sept 27, 2025) allows both packages to build successfully.
+
+## System Information
+
+- **NixOS version**: 25.11 (unstable)
+- **Working commit**: e9f00bd893984bc8ce46c895c3bf7cac95331127 (Sept 27)
+- **Broken commit**: 7df7ff7d8e00218376575f0acdcc5d66741351ee (Oct 1)
+
+## Additional Context
+
+This appears to be related to CMake version changes between these commits. The packages have `cmake_minimum_required` values lower than 3.5, which newer CMake versions no longer support.
+
+Related: #411720 (CMake update request)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cmark-gfm
-- mmdoc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cmark-gfm
-- mmdoc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- cmark-gfm
-- mmdoc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- cmark-gfm
-- mmdoc
+GitHub: https://github.com/NixOS/nixpkgs/issues/449623
