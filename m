@@ -1,57 +1,31 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] assimp: unvendor deps, fix build on darwin
-Date: Tue, 07 Oct 2025 16:18:27 +0000
-Message-ID: <449554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] assimp: adopt
+Date: Tue, 07 Oct 2025 16:18:28 +0000
+Message-ID: <449554.patch.ecbd0ae2c45d@nixpkgs.nixlore.dev>
+In-Reply-To: <449554@nixpkgs.nixlore.dev>
+References: <449554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449554/commits/ecbd0ae2c45d0b79cac960655799735122b885aa
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hunter is not super cooperative.
-
-#449045 is obviously a better short term solution :)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/as/assimp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449554
-base-commit: 44f72561476113d8d049c0e296ef9bbe3c4f0581
+diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
+index 183254f19388..20132f2d8061 100644
+--- a/pkgs/by-name/as/assimp/package.nix
++++ b/pkgs/by-name/as/assimp/package.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "assimp";
+     homepage = "https://www.assimp.org/";
+     license = lib.licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.nim65s ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ })
