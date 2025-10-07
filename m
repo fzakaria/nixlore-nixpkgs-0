@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.domainslib:_0.5.1_=E2=86=92_0.5.2?=
-Date: Tue, 07 Oct 2025 07:38:23 +0000
-Message-ID: <448071.merged.1759822703@nixpkgs.nixlore.dev>
-In-Reply-To: <448071@nixpkgs.nixlore.dev>
-References: <448071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nghttp3,ngtcp2: simplify static conditionals
+Date: Tue, 07 Oct 2025 07:59:54 +0000
+Message-ID: <448056.merged.1759823994@nixpkgs.nixlore.dev>
+In-Reply-To: <448056@nixpkgs.nixlore.dev>
+References: <448056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448071
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448056
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 723578b77a1feffc5412da9a5164a5d324bf17fb.
+Merged into staging as 8e0e57926549569e2f943243267091ca4b66296b.
