@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-graphics-compiler: fix build with cmake 4
-Date: Tue, 07 Oct 2025 14:17:27 +0000
-Message-ID: <449133.merged.1759846647@nixpkgs.nixlore.dev>
-In-Reply-To: <449133@nixpkgs.nixlore.dev>
-References: <449133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygmt: 0.16.0 -> 0.17.0
+Date: Tue, 07 Oct 2025 14:17:45 +0000
+Message-ID: <449478.c3377114570@nixpkgs.nixlore.dev>
+In-Reply-To: <449478@nixpkgs.nixlore.dev>
+References: <449478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449478#issuecomment-3377114570
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abc88e837436fa9221a1480bce38a53a2caa7400.
+Not a regression, darwin fails caused by superlu https://hydra.nixos.org/build/309109247.
