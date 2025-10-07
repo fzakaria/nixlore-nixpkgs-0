@@ -1,19 +1,19 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.16.9 -> 6.16.11
-Date: Tue, 07 Oct 2025 22:42:13 +0000
-Message-ID: <449667.r3312152030@nixpkgs.nixlore.dev>
-In-Reply-To: <449667@nixpkgs.nixlore.dev>
-References: <449667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_32: init at 2.32.0
+Date: Tue, 07 Oct 2025 22:42:50 +0000
+Message-ID: <449668.r3312152826@nixpkgs.nixlore.dev>
+In-Reply-To: <449668@nixpkgs.nixlore.dev>
+References: <449668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449667#pullrequestreview-3312152030
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449668#pullrequestreview-3312152826
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Built and tested x86_64-linux, can't test darwin anymore since my hackintosh has unexpectedly died.
 
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
