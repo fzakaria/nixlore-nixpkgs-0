@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 0.16.2 -> 0.16.3
-Date: Tue, 07 Oct 2025 20:50:04 +0000
-Message-ID: <449552.merged.1759870204@nixpkgs.nixlore.dev>
-In-Reply-To: <449552@nixpkgs.nixlore.dev>
-References: <449552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.vmr: cherry-pick AVX-512 crash fix
+Date: Tue, 07 Oct 2025 20:54:02 +0000
+Message-ID: <449237.merged.1759870442@nixpkgs.nixlore.dev>
+In-Reply-To: <449237@nixpkgs.nixlore.dev>
+References: <449237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449552
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449237
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4935b89a17f94270c5c02b1768bf7db529c38304.
+Merged into master as 43b6e7fada3593e196fd76cea8888acc0bdd955e.
