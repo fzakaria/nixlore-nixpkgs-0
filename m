@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.notobuilder: 0-unstable-2025-08-20 -> 0-unstable-2025-09-29
-Date: Tue, 07 Oct 2025 17:44:21 +0000
-Message-ID: <449581.patch.f1620dbe5b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] tile38: 1.36.3 -> 1.36.5
+Date: Tue, 07 Oct 2025 17:44:22 +0000
+Message-ID: <449581.patch.573d10a63a74@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/f1620dbe5b4f073584f132eea2b418ef7c635235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/573d10a63a740c3e616fea519877d0497161275b
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/notobuilder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tile38/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notobuilder/default.nix b/pkgs/development/python-modules/notobuilder/default.nix
-index 7c3c0f6e826d..d8c65dd778e3 100644
---- a/pkgs/development/python-modules/notobuilder/default.nix
-+++ b/pkgs/development/python-modules/notobuilder/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/by-name/ti/tile38/package.nix b/pkgs/by-name/ti/tile38/package.nix
+index b0092748f23c..6b5416444895 100644
+--- a/pkgs/by-name/ti/tile38/package.nix
++++ b/pkgs/by-name/ti/tile38/package.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage {
-   pname = "notobuilder";
--  version = "0-unstable-2025-08-20";
-+  version = "0-unstable-2025-09-29";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "tile38";
+-  version = "1.36.3";
++  version = "1.36.5";
  
    src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notobuilder";
--    rev = "fb0d6067beee888e6132b50c227da1f051b1ef9f";
--    hash = "sha256-U9NVpXzdzBpgs8LFQJk70vs2dfHg+kD+YzuYZt6zQ5g=";
-+    rev = "39cc80d40b046765a46f77771430622d6e11d179";
-+    hash = "sha256-/miHt4AOjaU1iflsjP5Z3TwBygXcfSllUQAxtiTS5pM=";
+     owner = "tidwall";
+     repo = "tile38";
+     tag = version;
+-    hash = "sha256-pz7fB5lg27z3edrExLPe8Vff0OocH/TvtO2Pztmwnzk=";
++    hash = "sha256-+Kon202vDefi4kq7IB1WQU5FfvVJ7CxX1LT7W0HYGeI=";
    };
  
-   postPatch = ''
+   vendorHash = "sha256-YiivAh7aXeVuvI9V1ayvqjJ658Hu8/1icvRbqq2QeI0=";
