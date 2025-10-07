@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510061 -> 0.1.202510071
-Date: Tue, 07 Oct 2025 08:33:01 +0000
-Message-ID: <449387.c3375781447@nixpkgs.nixlore.dev>
-In-Reply-To: <449387@nixpkgs.nixlore.dev>
-References: <449387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.mypy-boto3-*: updates
+Date: Tue, 07 Oct 2025 08:33:57 +0000
+Message-ID: <449388.c3375784852@nixpkgs.nixlore.dev>
+In-Reply-To: <449388@nixpkgs.nixlore.dev>
+References: <449388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449387#issuecomment-3375781447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449388#issuecomment-3375784852
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 449387`
-Commit: `131fc59df2836e4ef9da67af3a0b43d33002c95c`
+Command: `nixpkgs-review pr 449388`
+Commit: `a014d7287073c04c25d469eb22ab9e4756e22a5c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 34 packages built:
 
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.mypy-boto3-backup
+- python312Packages.mypy-boto3-backup.dist
+- python312Packages.mypy-boto3-glue
+- python312Packages.mypy-boto3-glue.dist
+- python312Packages.mypy-boto3-mediaconnect
+- python312Packages.mypy-boto3-mediaconnect.dist
+- python312Packages.mypy-boto3-memorydb
+- python312Packages.mypy-boto3-memorydb.dist
+- python312Packages.mypy-boto3-quicksight
+- python312Packages.mypy-boto3-quicksight.dist
+- python312Packages.mypy-boto3-rds
+- python312Packages.mypy-boto3-rds.dist
+- python312Packages.mypy-boto3-resource-explorer-2
+- python312Packages.mypy-boto3-resource-explorer-2.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-backup
+- python313Packages.mypy-boto3-backup.dist
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-glue.dist
+- python313Packages.mypy-boto3-mediaconnect
+- python313Packages.mypy-boto3-mediaconnect.dist
+- python313Packages.mypy-boto3-memorydb
+- python313Packages.mypy-boto3-memorydb.dist
+- python313Packages.mypy-boto3-quicksight
+- python313Packages.mypy-boto3-quicksight.dist
+- python313Packages.mypy-boto3-rds
+- python313Packages.mypy-boto3-rds.dist
+- python313Packages.mypy-boto3-resource-explorer-2
+- python313Packages.mypy-boto3-resource-explorer-2.dist
