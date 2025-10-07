@@ -1,27 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coqutil: 0.0.6 -> 0.0.7
-Date: Tue, 07 Oct 2025 20:35:32 +0000
-Message-ID: <449500.rc2411842439@nixpkgs.nixlore.dev>
-In-Reply-To: <449500.rc2411383082@nixpkgs.nixlore.dev>
-References: <449500@nixpkgs.nixlore.dev> <449500.rc2411383082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: 0.16.2 -> 0.16.3
+Date: Tue, 07 Oct 2025 20:37:21 +0000
+Message-ID: <449552.r3311827041@nixpkgs.nixlore.dev>
+In-Reply-To: <449552@nixpkgs.nixlore.dev>
+References: <449552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449500#discussion_r2411842439
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449552#pullrequestreview-3311827041
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
-> @@ -25,14 +30,23 @@ mkCoqDerivation {
-> [...]
-> +  release."0.0.7".sha256 = "sha256-A5QDQscZ9BUxxcGTI2RDYOKTZoCYexJQuGNl9i+Wt/g=";
->    release."0.0.6".sha256 = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
->    release."0.0.5".sha256 = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
->  
->    nativeBuildInputs = [ findutils ];
->  
-> +  propagatedBuildInputs = [ ];
-> +
+Approved.
 
-should i just open PR in toolbox spontaneously if the pkg is tested in there from now on 🤣
+Reviewed-by: ImUrX <ImUrX@users.noreply.github.com>
