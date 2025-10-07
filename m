@@ -1,57 +1,50 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop pandaman
-Date: Tue, 07 Oct 2025 17:42:16 +0000
-Message-ID: <449580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop pandaman
+Date: Tue, 07 Oct 2025 17:42:17 +0000
+Message-ID: <449580.patch.964bf305e3d4@nixpkgs.nixlore.dev>
+In-Reply-To: <449580@nixpkgs.nixlore.dev>
+References: <449580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449580/commits/964bf305e3d4eb221171a9d00338d06d03ab9d18
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hasn't been active in Nixpkgs since 2021 ([authorship](https://github.com/NixOS/nixpkgs/issues?q=author%3Apandaman64), [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Apandaman64)), which is _muuuuch_ longer than what's described in [maintainers/README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), making them eligible to removal from Nixpkgs.
-
-Pandaman, you have 1 (one) week (until 18:00 GMT on Oct 14) to object this, or you can approve this PR and make it merge earlier. Even if you don't make it, you're still welcome back.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                    | 6 ------
+ pkgs/development/python-modules/qiskit/default.nix | 4 +---
+ 2 files changed, 1 insertion(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449580
-base-commit: dd9009ff3df96df417e91253944cf761ca335f35
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 083bdc4280bc..f98a0a714156 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19683,12 +19683,6 @@
+     githubId = 7239200;
+     name = "panda2134";
+   };
+-  pandaman = {
+-    email = "kointosudesuyo@infoseek.jp";
+-    github = "pandaman64";
+-    githubId = 1788628;
+-    name = "pandaman";
+-  };
+   pandanz = {
+     email = "gate.rules-5j@icloud.com";
+     github = "pandanz";
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index 7a54eb295059..b40d0c27b933 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -71,8 +71,6 @@ buildPythonPackage rec {
+     downloadPage = "https://github.com/QISKit/qiskit/releases";
+     changelog = "https://qiskit.org/documentation/release_notes.html";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      pandaman
+-    ];
++    maintainers = [ ];
+   };
+ }
