@@ -1,44 +1,29 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "joinemm" <joinemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.44.0 -> 0.45.0
-Date: Tue, 07 Oct 2025 07:51:33 +0000
-Message-ID: <449395.patch.de8b98608f50@nixpkgs.nixlore.dev>
-In-Reply-To: <449395@nixpkgs.nixlore.dev>
-References: <449395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libp11: 0.4.13 -> 0.4.16
+Date: Tue, 07 Oct 2025 07:54:01 +0000
+Message-ID: <449069.rc2409734174@nixpkgs.nixlore.dev>
+In-Reply-To: <449069.rc2408422560@nixpkgs.nixlore.dev>
+References: <449069@nixpkgs.nixlore.dev> <449069.rc2408422560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449395/commits/de8b98608f509acd8db3cd8d36c02bc6dbd140ed
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449069#discussion_r2409734174
+X-GitHub-Login: joinemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/libp11/package.nix b/pkgs/by-name/li/libp11/package.nix
+> @@ -10,17 +10,18 @@
+> [...]
+>      rev = "${pname}-${version}";
+> -    sha256 = "sha256-teYXlPtCt6ifQDArbCJWGrYl9pdr6V7HVpU4HXTPIco=";
+> +    sha256 = "sha256-uuFHchf5skoNtyXTmyGHB67hcuI1N2ILasFcf7scTWo=";
+>    };
+>  
+>    configureFlags = [
+>      "--with-enginesdir=${placeholder "out"}/lib/engines"
+> +    "--with-modulesdir=${placeholder "out"}/lib/ossl-modules"
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 7019fc6ab242..abf64cc9f4da 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -14,18 +14,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.44.0";
-+  version = "0.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-i7UhSQ16HqcX/QUb6JQgF6WOTAEDZZNkL/MSqefcwBI=";
-+    hash = "sha256-HRVfUK+ZH/Q2xEQ16wboA56q9Ia3Xx5LpdqKSpjr5hI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-sR7Y1SfP0akLRRvP/6tu3gZRNvQbG/a+4bOSEbbrV30=";
-+  cargoHash = "sha256-7uO7I84kthMh4UQUioW7gf1E0IB+9ov/tDvXdiCdK2s=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I looked through the new commits https://github.com/OpenSC/libp11/compare/libp11-0.4.13...libp11-0.4.16, and found this https://github.com/OpenSC/libp11/commit/8ff7952a811086110486162fe9c3f167ded4afe3.
+
+The full build error also mentioned something about installing files into ossl-modules
