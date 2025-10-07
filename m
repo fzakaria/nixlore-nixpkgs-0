@@ -1,17 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fw-ectool: fix build
-Date: Tue, 07 Oct 2025 14:59:36 +0000
-Message-ID: <449515.r3310561825@nixpkgs.nixlore.dev>
-In-Reply-To: <449515@nixpkgs.nixlore.dev>
-References: <449515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine64Packages.{unstable,staging}: 10.15 -> 10.17
+Date: Tue, 07 Oct 2025 15:00:18 +0000
+Message-ID: <449471.c3377317384@nixpkgs.nixlore.dev>
+In-Reply-To: <449471@nixpkgs.nixlore.dev>
+References: <449471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449515#pullrequestreview-3310561825
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449471#issuecomment-3377317384
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> why did you recreate my pr after I requested a review from you?
 
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+because most probably they haven't seen your request
