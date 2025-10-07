@@ -1,19 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-prompt: relax requests dependency
-Date: Tue, 07 Oct 2025 17:47:33 +0000
-Message-ID: <449564.r3311266537@nixpkgs.nixlore.dev>
-In-Reply-To: <449564@nixpkgs.nixlore.dev>
-References: <449564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop drewrisinger
+Date: Tue, 07 Oct 2025 17:48:28 +0000
+Message-ID: <449583.r3311269682@nixpkgs.nixlore.dev>
+In-Reply-To: <449583@nixpkgs.nixlore.dev>
+References: <449583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449564#pullrequestreview-3311266537
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449583#pullrequestreview-3311269682
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-simple enough, GG
+Thanks for the PR. I moved on to a different company/role where I didn't have time for this anymore, and neglected removing my name from maintainers.
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
