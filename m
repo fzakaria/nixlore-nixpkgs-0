@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deepface: 0.0.94 -> 0.0.95
-Date: Tue, 07 Oct 2025 15:37:16 +0000
-Message-ID: <449546.patch.05e915fafccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.deepface: remove disabled
+Date: Tue, 07 Oct 2025 15:37:17 +0000
+Message-ID: <449546.patch.b003d9f2cee6@nixpkgs.nixlore.dev>
 In-Reply-To: <449546@nixpkgs.nixlore.dev>
 References: <449546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449546/commits/05e915fafccfdc3d7b99369230fe229ef5c83af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449546/commits/b003d9f2cee6eb9794015d08fa946d5a3b275cf3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed dependency on pythonOlder and its related configuration.
 ---
- pkgs/development/python-modules/deepface/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/deepface/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deepface/default.nix b/pkgs/development/python-modules/deepface/default.nix
-index cc877c8d8ea9..83ca893ca13f 100644
+index 83ca893ca13f..08913d0bacc8 100644
 --- a/pkgs/development/python-modules/deepface/default.nix
 +++ b/pkgs/development/python-modules/deepface/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "deepface";
--  version = "0.0.94";
-+  version = "0.0.95";
+@@ -12,7 +12,6 @@
+   opencv4,
+   pandas,
+   pillow,
+-  pythonOlder,
+   requests,
+   retinaface,
+   setuptools,
+@@ -25,8 +24,6 @@ buildPythonPackage rec {
+   version = "0.0.95";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "serengil";
      repo = "deepface";
-     tag = "v${version}";
--    hash = "sha256-jtDj1j2STjoEW6MdQai6ZuRYVmLo0Ga+VPJ01105Byc=";
-+    hash = "sha256-BLbDW/NBeLKFcijMSeYfYxSFmqfG8WYHbVQpFyvMEZY=";
-   };
- 
-   postPatch = ''
