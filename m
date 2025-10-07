@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.minio: remove disabled
-Date: Tue, 07 Oct 2025 10:26:14 +0000
-Message-ID: <449456.patch.69e3de4d1950@nixpkgs.nixlore.dev>
-In-Reply-To: <449456@nixpkgs.nixlore.dev>
-References: <449456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julius: fix build with cmake4
+Date: Tue, 07 Oct 2025 10:28:30 +0000
+Message-ID: <449389.merged.1759832910@nixpkgs.nixlore.dev>
+In-Reply-To: <449389@nixpkgs.nixlore.dev>
+References: <449389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449456/commits/69e3de4d19508f7c9c28fba289bff593d82f9892
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449389
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the condition to disable support for Python 3.8.
----
- pkgs/development/python-modules/minio/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
-index 15fdde2589a5..4f84eaea2641 100644
---- a/pkgs/development/python-modules/minio/default.nix
-+++ b/pkgs/development/python-modules/minio/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   setuptools,
-@@ -25,8 +24,6 @@ buildPythonPackage rec {
-   version = "7.2.18";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio-py";
+Merged into master as 8c697654961d46aa0b8aa161ee09395f6b5561a5.
