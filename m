@@ -1,37 +1,26 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nail-parquet: init at 1.6.5
-Date: Tue, 07 Oct 2025 03:45:32 +0000
-Message-ID: <449066.rc2409262903@nixpkgs.nixlore.dev>
-In-Reply-To: <449066.patch.daf134463735@nixpkgs.nixlore.dev>
-References: <449066@nixpkgs.nixlore.dev> <449066.patch.daf134463735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] README: update NixOS logo
+Date: Tue, 07 Oct 2025 03:48:41 +0000
+Message-ID: <449344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449066#discussion_r2409262903
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449344
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nail-parquet/package.nix b/pkgs/by-name/na/nail-parquet/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    owner = "Vitruves";
-> +    repo = "nail-parquet";
-> +    tag = "v${version}";
-> +    hash = "sha256-CPiOeaESerQj+nV0hQIGv06/MFP8s7p9olpmhnWpAAg=";
-> +  };
-> +
-> +  cargoHash = "sha256-x4BJZcQkisw9hA/TBzSSdkxh7oUNL0OD3H/v67otYj8=";
-> +
+## Things done
 
-have you actually tried to compile this package? it misses openssl
+Update the NixOS logo in the top-level README. Uses logo assets from brand.nixos.org. This URL should be stable for the foreseeable future.
 
-this might help
-```suggestion
-  nativeBuildInputs = [
-    pkg-config
-  ];
-  buildInputs = [
-    openssl
-  ];
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449344
+base-commit: ea839424d592075b11eadde501fd43f843b1664e
