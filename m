@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ai: 0.0.25 -> 0.0.26
-Date: Tue, 07 Oct 2025 09:07:05 +0000
-Message-ID: <449419.merged.1759828025@nixpkgs.nixlore.dev>
-In-Reply-To: <449419@nixpkgs.nixlore.dev>
-References: <449419@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: apfs-fuse
+Date: Tue, 07 Oct 2025 09:07:32 +0000
+Message-ID: <449420.c3375907704@nixpkgs.nixlore.dev>
+In-Reply-To: <449420@nixpkgs.nixlore.dev>
+References: <449420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449419
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449420#issuecomment-3375907704
+X-GitHub-Login: michelealbrigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8671da2850f6f53fd96cac05ef2388bf3a75d411.
+I see other issues regarding the CMake version, some with changes already merged, might be useful: https://github.com/NixOS/nixpkgs/issues/448918 https://github.com/NixOS/nixpkgs/issues/448304 https://github.com/NixOS/nixpkgs/issues/449216
