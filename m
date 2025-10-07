@@ -1,33 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec_platform: add cmake 4 support
+Subject: Re: [PATCH 0/1] coqPackages.coqutil: 0.0.6 -> 0.0.7
 Date: Tue, 07 Oct 2025 14:13:31 +0000
-Message-ID: <449090.rc2410791754@nixpkgs.nixlore.dev>
-In-Reply-To: <449090.rc2406016918@nixpkgs.nixlore.dev>
-References: <449090@nixpkgs.nixlore.dev> <449090.rc2406016918@nixpkgs.nixlore.dev>
+Message-ID: <449500.rc2410791772@nixpkgs.nixlore.dev>
+In-Reply-To: <449500.patch.2a77d405ce81@nixpkgs.nixlore.dev>
+References: <449500@nixpkgs.nixlore.dev> <449500.patch.2a77d405ce81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449090#discussion_r2410791754
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449500#discussion_r2410791772
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcec/platform.nix b/pkgs/development/libraries/libcec/platform.nix
-> @@ -5,15 +5,15 @@
->    cmake,
->  }:
+> diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
+> @@ -25,11 +30,14 @@ mkCoqDerivation {
+> [...]
+>    releaseRev = v: "v${v}";
+> +  release."0.0.7".sha256 = "sha256-A5QDQscZ9BUxxcGTI2RDYOKTZoCYexJQuGNl9i+Wt/g=";
+>    release."0.0.6".sha256 = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
+>    release."0.0.5".sha256 = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
 >  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
->    pname = "p8-platform";
->    version = "2.1.0.1";
+>    nativeBuildInputs = [ findutils ];
+>  
+> +  propagatedBuildInputs = lib.optionals (lib.versionAtLeast "0.0.7" defaultVersion) [ stdlib ];
 
-> Also I changed to fetching two patches from the upstream repo, would this be sufficient as well?
-
-yep
-
-> is there any documentation about the unstable pattern I can follow?
-
-I think we could not agree on anything but generally it is last release version plus -unstable- and the date of the commit you fetch.
-
-so maybe 2.1.0.1-unstable-2025-01-30
+This is not going to work. You need to override (you’ll find plenty of examples in the `coq-modules/` directories).
