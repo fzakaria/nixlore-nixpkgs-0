@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findup: 1.1.3 -> 2.0.0
+Subject: [PATCH 0/1] [Backport release-25.05] findup: 1.1.3 -> 2.0.0
 Date: Tue, 07 Oct 2025 05:43:32 +0000
-Message-ID: <449310.c3375289157@nixpkgs.nixlore.dev>
-In-Reply-To: <449310@nixpkgs.nixlore.dev>
-References: <449310@nixpkgs.nixlore.dev>
+Message-ID: <449363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449310#issuecomment-3375289157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449363
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #449363
+Bot-based backport to `release-25.05`, triggered by a label in #449310.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449363
+base-commit: d9d3a14bab79ffedff8dfed54dcf70db5afbf5f3
