@@ -1,15 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bleetube" <bleetube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.customisation: add `getFinalPassthruWith` for unified missing `finalAttrs.passthru.<attr>` handling
-Date: Tue, 07 Oct 2025 16:02:52 +0000
-Message-ID: <446760.c3377563816@nixpkgs.nixlore.dev>
-In-Reply-To: <446760@nixpkgs.nixlore.dev>
-References: <446760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.5.11 -> 1.6.45
+Date: Tue, 07 Oct 2025 16:13:19 +0000
+Message-ID: <446921.c3377601959@nixpkgs.nixlore.dev>
+In-Reply-To: <446921@nixpkgs.nixlore.dev>
+References: <446921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446760#issuecomment-3377563816
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446921#issuecomment-3377601959
+X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to the SC election, I haven't had a chance to look at this.
+I got this error:
+
+```
+cursor
+Could not start dynamically linked executable: /home/pleb/.local/share/cursor-agent/versions/2025.10.02-bd871ac/node
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
+
+and resolved it by enabling nix-ld:
+
+```
+programs.nix-ld.enable = true;
+```
