@@ -1,36 +1,17 @@
-From: "Joshua Park" <git@joshprk.me>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmark-gfm: fix cmake 4 build errors
-Date: Tue, 07 Oct 2025 16:58:13 +0000
-Message-ID: <449569.patch.41c53e61fa77@nixpkgs.nixlore.dev>
-In-Reply-To: <449569@nixpkgs.nixlore.dev>
-References: <449569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixfmt:_1.0.1_=E2=86=92_1.1.0?=
+Date: Tue, 07 Oct 2025 17:01:01 +0000
+Message-ID: <449556.r3311041287@nixpkgs.nixlore.dev>
+In-Reply-To: <449556@nixpkgs.nixlore.dev>
+References: <449556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449569/commits/41c53e61fa77fe16d8b483846ee52d9be2fcc8d0
-X-GitHub-Login: joshprk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449556#pullrequestreview-3311041287
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmark-gfm/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/cm/cmark-gfm/package.nix b/pkgs/by-name/cm/cmark-gfm/package.nix
-index 645a7aabfbce..1ea91aaa9751 100644
---- a/pkgs/by-name/cm/cmark-gfm/package.nix
-+++ b/pkgs/by-name/cm/cmark-gfm/package.nix
-@@ -15,6 +15,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-HiSGtRsSbW03R6aKoMVVFOLrwP5aXtpeXUC/bE5M/qo=";
-   };
- 
-+  # Fix the build with CMake 4.
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "cmake_minimum_required(VERSION 3.0)" \
-+      "cmake_minimum_required(VERSION 3.13)"
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   doCheck = true;
+Reviewed-by: jfly <jfly@users.noreply.github.com>
