@@ -1,17 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.3 -> 0.2.4
-Date: Tue, 07 Oct 2025 16:10:52 +0000
-Message-ID: <449508.r3310854653@nixpkgs.nixlore.dev>
-In-Reply-To: <449508@nixpkgs.nixlore.dev>
-References: <449508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sing-box: wait until network is up
+Date: Tue, 07 Oct 2025 16:12:21 +0000
+Message-ID: <449541.r3310853524@nixpkgs.nixlore.dev>
+In-Reply-To: <449541@nixpkgs.nixlore.dev>
+References: <449541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449508#pullrequestreview-3310854653
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449541#pullrequestreview-3310853524
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: knl <knl@users.noreply.github.com>
+How about adding a comment to describe it?
