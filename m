@@ -1,15 +1,17 @@
-From: "arsfeld" <arsfeld@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reel: init at 0.7.5
-Date: Tue, 07 Oct 2025 14:41:47 +0000
-Message-ID: <447956.c3377222434@nixpkgs.nixlore.dev>
-In-Reply-To: <447956@nixpkgs.nixlore.dev>
-References: <447956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-backend: init at 0.1.3
+Date: Tue, 07 Oct 2025 17:21:12 +0000
+Message-ID: <447753.c3377833093@nixpkgs.nixlore.dev>
+In-Reply-To: <447753@nixpkgs.nixlore.dev>
+References: <447753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447956#issuecomment-3377222434
-X-GitHub-Login: arsfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447753#issuecomment-3377833093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the error reported, I think you need to add [mpv](https://search.nixos.org/packages?channel=unstable&show=mpv&query=mpv)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5926
