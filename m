@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] music-assistant: build librespot fork
-Date: Tue, 07 Oct 2025 20:56:56 +0000
-Message-ID: <447147.merged.1759870616@nixpkgs.nixlore.dev>
-In-Reply-To: <447147@nixpkgs.nixlore.dev>
-References: <447147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] orthorobot: move to by-name; modernize
+Date: Tue, 07 Oct 2025 21:47:35 +0000
+Message-ID: <447230.r3312040026@nixpkgs.nixlore.dev>
+In-Reply-To: <447230@nixpkgs.nixlore.dev>
+References: <447230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447147
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447230#pullrequestreview-3312040026
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41686edb04b069c0fa9c09b2f15df3f36713c270.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
