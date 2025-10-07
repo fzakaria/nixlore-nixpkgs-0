@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: adjust comment on withGcMarkTrace toggle
-Date: Tue, 07 Oct 2025 12:47:20 +0000
-Message-ID: <449491.r3309957158@nixpkgs.nixlore.dev>
-In-Reply-To: <449491@nixpkgs.nixlore.dev>
-References: <449491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biboumi: fix breakage with CMake 4
+Date: Tue, 07 Oct 2025 12:47:36 +0000
+Message-ID: <449468.merged.1759841256@nixpkgs.nixlore.dev>
+In-Reply-To: <449468@nixpkgs.nixlore.dev>
+References: <449468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449491#pullrequestreview-3309957158
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449468
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Merged into master as 8712de255c9d00a242b5c7a6f99706495c808f40.
