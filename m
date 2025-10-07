@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Tue, 07 Oct 2025 13:35:11 +0000
-Message-ID: <432957.rc2410664566@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 13:49:25 +0000
+Message-ID: <432957.rc2410710464@nixpkgs.nixlore.dev>
 In-Reply-To: <432957.rc2410501154@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev> <432957.rc2410501154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2410664566
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2410710464
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    The package outputs to include.
 > +    By default, only the default output is included.
 
-How about
-```suggestion
-   If left as `[ ]`, `meta.outputsToInstall` of each element in `paths` will be used.
-   If `meta.outputsToInstall` is not specified either, the element will be string-interpolated directly.
-```
+That's quite a bit clearer.
