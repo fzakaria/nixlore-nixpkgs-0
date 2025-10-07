@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ryangchung" <ryangchung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phel: 0.22.2 -> 0.23.1
-Date: Tue, 07 Oct 2025 19:21:49 +0000
-Message-ID: <449103.c3378388114@nixpkgs.nixlore.dev>
-In-Reply-To: <449103@nixpkgs.nixlore.dev>
-References: <449103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_claude-code_2.0.1_=E2=86=92_2.0.9?=
+Date: Tue, 07 Oct 2025 19:23:50 +0000
+Message-ID: <449317.closed.1759865030@nixpkgs.nixlore.dev>
+In-Reply-To: <449317@nixpkgs.nixlore.dev>
+References: <449317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449103#issuecomment-3378388114
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449317
+X-GitHub-Login: ryangchung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chemaclass merge not permitted (#305350): 
-pr is not open, state is closed
+Closed.
