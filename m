@@ -1,21 +1,51 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azurite: 3.35.0 fails to build on aarch64-darwin
-Date: Tue, 07 Oct 2025 23:12:11 +0000
-Message-ID: <449650.c3379001264@nixpkgs.nixlore.dev>
-In-Reply-To: <449650@nixpkgs.nixlore.dev>
-References: <449650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openomf: fix build with cmake 4
+Date: Tue, 07 Oct 2025 23:14:11 +0000
+Message-ID: <449697.c3379004371@nixpkgs.nixlore.dev>
+In-Reply-To: <449697@nixpkgs.nixlore.dev>
+References: <449697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449650#issuecomment-3379001264
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449697#issuecomment-3379004371
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit awkward.
+## `nixpkgs-review` result
 
-Including optional dependencies (in this case `keytar`) results in a build failure since `keytar` uses the broken `node-addon-api@4.3.0` which is the cause of the C compiler error. This isn't fixed until `node-addon-api@5.1.0` (https://github.com/nodejs/node-addon-api/commit/a8afb2d73c368a23ab9ed157b67e1cf8587d39c4). Since `keytar` is now archived, we can't fix it there and propagate it among consumers.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Excluding optional dependencies (with `npm ci --omit=optional`) also fails because `@vscode/vsce` pulls in `@vscode/vsce-sign` which has all of its platform-specific variants as optional dependencies. Unfortunately, `@vscode/vsce-sign` has an `install` script which tries to ensure the right platform-specific variant is installed.
+Command: `nixpkgs-review pr 449697`
+Commit: [`bbea0630e79b019c00e4a8971085245b2aeb0b92`](https://github.com/NixOS/nixpkgs/commit/bbea0630e79b019c00e4a8971085245b2aeb0b92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbea0630e79b019c00e4a8971085245b2aeb0b92..pull/449697/head))
+Merge: [`9f2ffa9c4f94590ebaf15dc114baa22d68f5a8d7`](https://github.com/NixOS/nixpkgs/commit/9f2ffa9c4f94590ebaf15dc114baa22d68f5a8d7)
 
-Trying to use `--ignore-scripts` in `npmInstallFlags` seems to do nothing and results in the same error above.
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/18328507606
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- openomf
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- openomf
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- openomf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- openomf
