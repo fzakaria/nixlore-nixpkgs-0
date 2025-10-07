@@ -1,32 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-10-06
-Date: Tue, 07 Oct 2025 05:32:54 +0000
-Message-ID: <449360.c3375270388@nixpkgs.nixlore.dev>
-In-Reply-To: <449360@nixpkgs.nixlore.dev>
-References: <449360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.notobuilder: 0-unstable-2025-08-20 -> 0-unstable-2025-09-29
+Date: Tue, 07 Oct 2025 05:33:21 +0000
+Message-ID: <449280.r3308442840@nixpkgs.nixlore.dev>
+In-Reply-To: <449280@nixpkgs.nixlore.dev>
+References: <449280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449360#issuecomment-3375270388
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449280#pullrequestreview-3308442840
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package linux_xanmod_latest --package linux_xanmod`
-Commit: `9d07b312f18b5bdca46f81d604857859da4ed02d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
