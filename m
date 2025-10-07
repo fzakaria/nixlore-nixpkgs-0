@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-backend: init at 0.1.3
-Date: Tue, 07 Oct 2025 18:35:09 +0000
-Message-ID: <447753.merged.1759862109@nixpkgs.nixlore.dev>
-In-Reply-To: <447753@nixpkgs.nixlore.dev>
-References: <447753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.tuxedo-drivers: 4.12.2 -> 4.13.0
+Date: Tue, 07 Oct 2025 18:56:31 +0000
+Message-ID: <447641.r3311479847@nixpkgs.nixlore.dev>
+In-Reply-To: <447641@nixpkgs.nixlore.dev>
+References: <447641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447641#pullrequestreview-3311479847
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22461e4bca7f83b523400e5a56fb4610adb980c5.
+Approved.
+
+Reviewed-by: XBagon <XBagon@users.noreply.github.com>
