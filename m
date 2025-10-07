@@ -1,76 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.38.0 -> 0.38.1
-Date: Tue, 07 Oct 2025 13:42:48 +0000
-Message-ID: <449398.c3376959166@nixpkgs.nixlore.dev>
-In-Reply-To: <449398@nixpkgs.nixlore.dev>
-References: <449398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_graphql: init at 1.5.12-unstable-2025-09-01
+Date: Tue, 07 Oct 2025 13:42:59 +0000
+Message-ID: <449134.c3376959868@nixpkgs.nixlore.dev>
+In-Reply-To: <449134@nixpkgs.nixlore.dev>
+References: <449134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449398#issuecomment-3376959166
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449134#issuecomment-3376959868
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks @wolfgangwalther!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449398`
-Commit: `c46b3429aacc43cb361c454c29582cc3c8dbd25d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+- [X] Use `cargo-pgrx_0_16_0`
+- [X] Fix `version`
+- [X] Mark as broken on `pg13` and `pg18`
