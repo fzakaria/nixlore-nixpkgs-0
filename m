@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msgpack-tools: unbreak
-Date: Tue, 07 Oct 2025 18:38:25 +0000
-Message-ID: <436281.rc2411558261@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 18:51:24 +0000
+Message-ID: <436281.rc2411587510@nixpkgs.nixlore.dev>
 In-Reply-To: <436281.rc2402583879@nixpkgs.nixlore.dev>
 References: <436281@nixpkgs.nixlore.dev> <436281.rc2402583879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2411558261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2411587510
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-hyiXygbAHnNgF4TIg+DemBvtdBnSgJ7fAhknVuL+T/c=";
 > +  };
 
-You can do all of that in this PR, we don't need to open multiple ones.
-
-As NixOS is a distribution, we should use the distribution packages everywhere possible. I say if we go with the packages that already exist and use them, we are good. We probably don't need to add the library only used by this project.
+This PR was opened by @petrzjunior so I don't think I can push to his branch. If he wants to commit the changes from my gist (and add me as a coauthor on the commit), then that would work. Otherwise I think I'd need to raise a new one.
