@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: add cobalt to maintainers
-Date: Tue, 07 Oct 2025 19:05:26 +0000
-Message-ID: <449401.r3311506530@nixpkgs.nixlore.dev>
-In-Reply-To: <449401@nixpkgs.nixlore.dev>
-References: <449401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: avoid duplicate X-Robots-Tag header, remove option nginx.recommendedHttpHeaders
+Date: Tue, 07 Oct 2025 19:06:12 +0000
+Message-ID: <449186.c3378332468@nixpkgs.nixlore.dev>
+In-Reply-To: <449186@nixpkgs.nixlore.dev>
+References: <449186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449401#pullrequestreview-3311506530
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449186#issuecomment-3378332468
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@provokateurin I moved the `add_header` directive.
