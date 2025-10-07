@@ -1,37 +1,17 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netgen: remove unused patch
-Date: Tue, 07 Oct 2025 14:50:18 +0000
-Message-ID: <449532.patch.597c2c6fa564@nixpkgs.nixlore.dev>
-In-Reply-To: <449532@nixpkgs.nixlore.dev>
-References: <449532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel: fix clang builds
+Date: Tue, 07 Oct 2025 14:51:07 +0000
+Message-ID: <449516.c3377269095@nixpkgs.nixlore.dev>
+In-Reply-To: <449516@nixpkgs.nixlore.dev>
+References: <449516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449532/commits/597c2c6fa5646d18b4ce4f7e0ffa7a6f75141e82
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449516#issuecomment-3377269095
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netgen/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+Ok, I think the actual bug is that in generic.nix the makeFlags are not parsed by make for some weird reasons. This then results in cc being the buildPackages.stdenv.cc used in depBuildBuild. This then results in a config that is generated for gcc even if later clang is used. How this works with the oldconfig in configurePhase in the (new) build.nix is a mystery to me.
 
-diff --git a/pkgs/by-name/ne/netgen/package.nix b/pkgs/by-name/ne/netgen/package.nix
-index b8fab0397f30..babe467c9ccd 100644
---- a/pkgs/by-name/ne/netgen/package.nix
-+++ b/pkgs/by-name/ne/netgen/package.nix
-@@ -45,14 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
--    # disable some platform specified code used by downstream ngsolve
--    # can be enabled with -march=armv8.3-a+simd when compiling ngsolve
--    # note compiling netgen itself is not influenced by this feature
--    (fetchpatch2 {
--      url = "https://github.com/NGSolve/netgen/pull/197/commits/1d93dfba00f224787cfc2cde1af2ab5d7f5b87f7.patch";
--      hash = "sha256-3Nom4uGhGLtSGn/k+qKKSxVxrGtGTHqPtcNn3D/gkZU";
--    })
--
-     (fetchpatch2 {
-       url = "${patchSource}/use-local-catch2.patch";
-       hash = "sha256-h4ob8tl6mvGt5B0qXRFNcl9MxPXxRhYw+PrGr5iRGGk=";
+Nevermind argument calls in my new code fucked up. but still some duplicated code that is really hard to debug currently
