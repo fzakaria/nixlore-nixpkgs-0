@@ -1,35 +1,61 @@
-From: "Samuel Meenzen" <samuel@meenzen.net>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fw-ectool: fix build
-Date: Tue, 07 Oct 2025 14:05:27 +0000
-Message-ID: <449515.patch.44c83268737a@nixpkgs.nixlore.dev>
-In-Reply-To: <449515@nixpkgs.nixlore.dev>
-References: <449515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] kernel: fix clang builds
+Date: Tue, 07 Oct 2025 14:07:30 +0000
+Message-ID: <449516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449515/commits/44c83268737aae41ae86ff8ddde0c340e0bb44eb
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449516
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fw/fw-ectool/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Fix kernel `makeFlags` to use clang for `HOSTCC` when
+`stdenv.cc.isClang`. This previously used gcc which generated a config
+beliving CC is gcc and not clang.
 
-diff --git a/pkgs/by-name/fw/fw-ectool/package.nix b/pkgs/by-name/fw/fw-ectool/package.nix
-index bd1bc0bfea98..fd5bc5e87814 100644
---- a/pkgs/by-name/fw/fw-ectool/package.nix
-+++ b/pkgs/by-name/fw/fw-ectool/package.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation {
-     hash = "sha256-j0Z2Uo1LBXlHZVHPm4Xjx3LZaI6Qq0nSdViyC/CjWC8=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required(VERSION 3.1)' \
-+      'cmake_minimum_required(VERSION 4.0)'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+contains commits from: https://github.com/NixOS/nixpkgs/pull/448835
+
+CC: @alyssais this seems to break with flakes and `legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.linuxPackages.kernel.override { stdenv = legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.clangStdenv; }` could you take a lock at? Not fully sure how to used `__spliced`
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449516
+base-commit: 35d08d1472be56a919d2bd570e494969a03bc211
