@@ -1,37 +1,21 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] securefs: 0.13.1 -> 2.0.0
-Date: Tue, 07 Oct 2025 13:32:56 +0000
-Message-ID: <447057.c3376919841@nixpkgs.nixlore.dev>
-In-Reply-To: <447057@nixpkgs.nixlore.dev>
-References: <447057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove optional builtins prefixes from prelude functions
+Date: Tue, 07 Oct 2025 15:51:36 +0000
+Message-ID: <447403.r3310786981@nixpkgs.nixlore.dev>
+In-Reply-To: <447403@nixpkgs.nixlore.dev>
+References: <447403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447057#issuecomment-3376919841
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#pullrequestreview-3310786981
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-## `nixpkgs-review` result
+I skimmed through the diff and couldn't see any issues. I've **not** attempted to reproduce via the script.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Other than merge conflicts and waiting a little for anyone who wants to review more thoroughly, this LGTM.
 
-Command: `nixpkgs-review pr 447057`
-Commit: `fb77b0ee8f42d1870da7d7458b594a52f7095a1e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- securefs
-- sirikali
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- securefs
-- sirikali
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
