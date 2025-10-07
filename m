@@ -1,31 +1,35 @@
-From: "Tim Schumacher" <timschumi@gmx.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nixos/gpu-screen-recorder: Use getExe instead of building paths
-Date: Tue, 07 Oct 2025 17:43:53 +0000
-Message-ID: <449581.patch.1f304dad7cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] agdaPackages.agda2hs-base: don't hard code agda2hs source name
+Date: Tue, 07 Oct 2025 17:43:54 +0000
+Message-ID: <449581.patch.3e1081d9624d@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/1f304dad7cfbe094005f47d5190e2fa4340df612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/3e1081d9624d897bb75e8ea984d3ad5f0acf4c30
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fetchFromGitHub always results in "source" as sourceRoot, but this is
+not true when e.g. using the Hackage tarball.
 ---
- nixos/modules/programs/gpu-screen-recorder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/agda/agda2hs-base/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
-index 5a9401943dfe..3b54d5d2ec08 100644
---- a/nixos/modules/programs/gpu-screen-recorder.nix
-+++ b/nixos/modules/programs/gpu-screen-recorder.nix
-@@ -32,7 +32,7 @@ in
-       owner = "root";
-       group = "root";
-       capabilities = "cap_sys_admin+ep";
--      source = "${package}/bin/gsr-kms-server";
-+      source = lib.getExe' package "gsr-kms-server";
-     };
-   };
+diff --git a/pkgs/development/libraries/agda/agda2hs-base/default.nix b/pkgs/development/libraries/agda/agda2hs-base/default.nix
+index 97a3b6de4809..eb034878a51d 100644
+--- a/pkgs/development/libraries/agda/agda2hs-base/default.nix
++++ b/pkgs/development/libraries/agda/agda2hs-base/default.nix
+@@ -9,7 +9,9 @@ mkDerivation {
+ 
+   inherit (haskellPackages.agda2hs) src version;
+ 
+-  sourceRoot = "source/lib/base";
++  postUnpack = ''
++    sourceRoot="$sourceRoot/lib/base"
++  '';
+ 
+   libraryFile = "base.agda-lib";
  
