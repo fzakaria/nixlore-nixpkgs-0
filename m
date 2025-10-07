@@ -1,46 +1,31 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ipfs-cluster: use `finalAttrs` pattern
-Date: Tue, 07 Oct 2025 14:04:32 +0000
-Message-ID: <449514.patch.14320729fa22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ipfs-cluster: fix tests on Darwin with "sandbox = true"
+Date: Tue, 07 Oct 2025 14:04:33 +0000
+Message-ID: <449514.patch.0882e1545d34@nixpkgs.nixlore.dev>
 In-Reply-To: <449514@nixpkgs.nixlore.dev>
 References: <449514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449514/commits/14320729fa22943b392f1c0b8f50fe10f2dd7849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449514/commits/0882e1545d34db88b11aeb17f62509f639cdf4bf
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ip/ipfs-cluster/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ip/ipfs-cluster/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ip/ipfs-cluster/package.nix b/pkgs/by-name/ip/ipfs-cluster/package.nix
-index 4426f45327f3..b675a81965a0 100644
+index b675a81965a0..6f27475f944d 100644
 --- a/pkgs/by-name/ip/ipfs-cluster/package.nix
 +++ b/pkgs/by-name/ip/ipfs-cluster/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "ipfs-cluster";
-   version = "1.1.4";
- 
-@@ -13,7 +13,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "ipfs-cluster";
-     repo = "ipfs-cluster";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
+@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
      hash = "sha256-mdLrLiRNudpQ8i0lvwoNAqhSWJ8VMEC1ZRxXHWHpqLY=";
    };
  
-@@ -26,4 +26,4 @@ buildGoModule rec {
-       jglukasik
-     ];
-   };
--}
-+})
++  __darwinAllowLocalNetworking = true; # required for tests
++
+   meta = with lib; {
+     description = "Allocate, replicate, and track Pins across a cluster of IPFS daemons";
+     homepage = "https://ipfscluster.io";
