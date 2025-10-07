@@ -1,51 +1,34 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rigel-engine: fix build with cmake 4
-Date: Tue, 07 Oct 2025 23:25:36 +0000
-Message-ID: <449698.c3379022290@nixpkgs.nixlore.dev>
-In-Reply-To: <449698@nixpkgs.nixlore.dev>
-References: <449698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dotnetCorePackages.dotnet_10.vmr: cherry-pick AVX-512 crash fix
+Date: Tue, 07 Oct 2025 23:26:24 +0000
+Message-ID: <449654.c3379023514@nixpkgs.nixlore.dev>
+In-Reply-To: <449654@nixpkgs.nixlore.dev>
+References: <449654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449698#issuecomment-3379022290
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449654#issuecomment-3379023514
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 449698`
-Commit: [`46215c476075ed9245841cd23eb68483640fb966`](https://github.com/NixOS/nixpkgs/commit/46215c476075ed9245841cd23eb68483640fb966) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46215c476075ed9245841cd23eb68483640fb966..pull/449698/head))
-Merge: [`88d763bdb13fb51fdebc38177ef4dfd4870f7106`](https://github.com/NixOS/nixpkgs/commit/88d763bdb13fb51fdebc38177ef4dfd4870f7106)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/18328597705
+Command: `nixpkgs-review pr 449654`
+Commit: `f33f04dd23eb04bb6ee5d84c65dde293774b3254`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- rigel-engine
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rigel-engine
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- rigel-engine
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- rigel-engine
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
