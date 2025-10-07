@@ -1,29 +1,19 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fw-ectool
-Date: Tue, 07 Oct 2025 11:15:03 +0000
-Message-ID: <449449.c3376429824@nixpkgs.nixlore.dev>
-In-Reply-To: <449449@nixpkgs.nixlore.dev>
-References: <449449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pluginval: init at 1.0.4
+Date: Tue, 07 Oct 2025 11:15:26 +0000
+Message-ID: <449431.r3309639256@nixpkgs.nixlore.dev>
+In-Reply-To: <449431@nixpkgs.nixlore.dev>
+References: <449431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449449#issuecomment-3376429824
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449431#pullrequestreview-3309639256
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This overlay will fix the issue:
+Approved.
 
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      fw-ectool = prev.fw-ectool.overrideAttrs (oldAttrs: {
-        postPatch = ''
-          substituteInPlace CMakeLists.txt --replace-fail \
-            'cmake_minimum_required(VERSION 3.1)' \
-            'cmake_minimum_required(VERSION 4.0)'
-        '';
-      });
-    })
-  ];
-```
+lgtm
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
