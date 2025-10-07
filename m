@@ -1,13 +1,13 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: remove optional builtins prefixes from prelude functions
-Date: Mon, 06 Oct 2025 23:57:19 +0000
-Message-ID: <447403.rc2408993210@nixpkgs.nixlore.dev>
-In-Reply-To: <447403@nixpkgs.nixlore.dev>
-References: <447403@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 00:02:02 +0000
+Message-ID: <447403.rc2408998121@nixpkgs.nixlore.dev>
+In-Reply-To: <447403.rc2408993210@nixpkgs.nixlore.dev>
+References: <447403@nixpkgs.nixlore.dev> <447403.rc2408993210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#discussion_r2408993210
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#discussion_r2408998121
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,12 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `builtins.removeAttrs`
 > +  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `removeAttrs`
 
-Should we revert those changes or extend them:
-
-```diff
--  - `lib.map` -> `lib.lists.map` -> `builtins.map`
-+  - `lib.map` -> `lib.lists.map` -> `builtins.map` -> `map`
-   - `lib.intersectAttrs` -> `lib.attrsets.intersectAttrs` -> `builtins.intersectAttrs`
--  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `builtins.removeAttrs`
-+  - `lib.removeAttrs` -> `lib.attrsets.removeAttrs` -> `builtins.removeAttrs` -> `removeAttrs`
-```
+I don't think we should be editing the 24.11 release notes.
