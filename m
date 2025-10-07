@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pytest-rerunfailures: 15.1 -> 16.0.1
-Date: Tue, 07 Oct 2025 10:04:30 +0000
-Message-ID: <439716.merged.1759831470@nixpkgs.nixlore.dev>
-In-Reply-To: <439716@nixpkgs.nixlore.dev>
-References: <439716@nixpkgs.nixlore.dev>
+Subject: Re: profanity: 101th history line (Buffer?) always get deleted
+Date: Tue, 07 Oct 2025 11:00:05 +0000
+Message-ID: <439909.c3376378203@nixpkgs.nixlore.dev>
+In-Reply-To: <439909@nixpkgs.nixlore.dev>
+References: <439909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439716
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439909#issuecomment-3376378203
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 82bd2736bc8de6a54702fcca88aa980a9a212f48.
+I can't reproduce this either. Have you collected more info since that might help?
