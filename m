@@ -1,51 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.15.0 -> 5.16.0
-Date: Tue, 07 Oct 2025 07:05:54 +0000
-Message-ID: <449382.c3375489636@nixpkgs.nixlore.dev>
-In-Reply-To: <449382@nixpkgs.nixlore.dev>
-References: <449382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libversion: 3.0.3 -> 3.0.4
+Date: Tue, 07 Oct 2025 07:07:01 +0000
+Message-ID: <449270.merged.1759820821@nixpkgs.nixlore.dev>
+In-Reply-To: <449270@nixpkgs.nixlore.dev>
+References: <449270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449382#issuecomment-3375489636
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449270
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 449382`
-Commit: [`5302f52d51df6536a2b10894de994ca95896d21d`](https://github.com/NixOS/nixpkgs/commit/5302f52d51df6536a2b10894de994ca95896d21d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5302f52d51df6536a2b10894de994ca95896d21d..pull/449382/head))
-Merge: [`5e851e9c16ef5d7cabf1e78f564326d6ebc36fcc`](https://github.com/NixOS/nixpkgs/commit/5e851e9c16ef5d7cabf1e78f564326d6ebc36fcc)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/18304650627
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- rundeck
+Merged into master as c71c51ab6a2ce4928cb62ab5cc0a5e7d4ef960e1.
