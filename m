@@ -1,52 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] spirv-headers: 1.4.321.0-unstable-2025-06-24 -> 1.4.328.0
-Date: Tue, 07 Oct 2025 17:33:43 +0000
-Message-ID: <449577.patch.742f25009020@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] spirv-cross: 1.4.321.0 -> 1.4.328.0
+Date: Tue, 07 Oct 2025 17:33:44 +0000
+Message-ID: <449577.patch.b71e1949d5b0@nixpkgs.nixlore.dev>
 In-Reply-To: <449577@nixpkgs.nixlore.dev>
 References: <449577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449577/commits/742f250090206c3a553011e869509606cc3aee19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449577/commits/b71e1949d5b016ab222a072b7bf002ab3465079a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Headers/compare/9e3836d7d6023843a72ecd3fbf3f09b1b6747a9e...vulkan-sdk-1.4.328.0
----
- pkgs/by-name/sp/spirv-headers/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Diff: https://github.com/KhronosGroup/SPIRV-Cross/compare/vulkan-sdk-1.4.321.0...vulkan-sdk-1.4.328.0
 
-diff --git a/pkgs/by-name/sp/spirv-headers/package.nix b/pkgs/by-name/sp/spirv-headers/package.nix
-index 8a4f92e9dfb2..400c8244a344 100644
---- a/pkgs/by-name/sp/spirv-headers/package.nix
-+++ b/pkgs/by-name/sp/spirv-headers/package.nix
-@@ -5,18 +5,15 @@
-   cmake,
- }:
+Changelog: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/1.4.328.0
+---
+ pkgs/by-name/sp/spirv-cross/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
+index 20b464dd5ea0..738ebfc4dcad 100644
+--- a/pkgs/by-name/sp/spirv-cross/package.nix
++++ b/pkgs/by-name/sp/spirv-cross/package.nix
+@@ -8,13 +8,13 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-headers";
--  version = "1.4.321.0-unstable-2025-06-24";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spirv-cross";
+-  version = "1.4.321.0";
 +  version = "1.4.328.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
--    # The release for Vulkan SDK 1.4.321.0 is missing a PR required for
--    # LLVM 21 support in SPIRV-LLVM-Translator; return to the
--    # `vulkan-sdk-*` tags on the next stable release.
--    rev = "9e3836d7d6023843a72ecd3fbf3f09b1b6747a9e";
--    hash = "sha256-N8NBAkkpOcbgap4loPJJW6E5bjG+TixCh/HN259RyjI=";
-+    rev = "vulkan-sdk-${finalAttrs.version}";
-+    hash = "sha256-gewCQvcVRw+qdWPWRlYUMTt/aXrZ7Lea058WyqL5c08=";
+     repo = "SPIRV-Cross";
+     rev = "vulkan-sdk-${finalAttrs.version}";
+-    hash = "sha256-qmJK29PtjDE4+6uF8Mj6noAcRoeM3rHWRbUvcr6JzI0=";
++    hash = "sha256-Fq2Kw8KOlh35hRZy5EnPtWAjazun4vdTk/HyhY76GRM=";
    };
  
-   nativeBuildInputs = [ cmake ];
-@@ -27,4 +24,4 @@ stdenv.mkDerivation {
-     license = licenses.mit;
-     maintainers = [ maintainers.ralith ];
-   };
--}
-+})
+   nativeBuildInputs = [
