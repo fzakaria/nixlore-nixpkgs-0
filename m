@@ -1,45 +1,45 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.ffmpy: fix build with uv_build 0.9.0
-Date: Tue, 07 Oct 2025 16:57:20 +0000
-Message-ID: <449568.patch.e4ed1873a68a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.githubkit: fix build with uv_build 0.9.0
+Date: Tue, 07 Oct 2025 16:57:21 +0000
+Message-ID: <449568.patch.98b7ba06e353@nixpkgs.nixlore.dev>
 In-Reply-To: <449568@nixpkgs.nixlore.dev>
 References: <449568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568/commits/e4ed1873a68a1f22dd7ebb3c2a12a9427f3bd267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568/commits/98b7ba06e3536eac547bd928060765b208274958
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ffmpy/default.nix | 9 +++++++++
+ pkgs/development/python-modules/githubkit/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
-index a576b37cd48f..a07ad53dd1cb 100644
---- a/pkgs/development/python-modules/ffmpy/default.nix
-+++ b/pkgs/development/python-modules/ffmpy/default.nix
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index de3e186bba64..34868273a87e 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
 @@ -3,6 +3,7 @@
-   stdenv,
+   anyio,
    buildPythonPackage,
    fetchFromGitHub,
 +  fetchpatch2,
-   pythonOlder,
-   uv-build,
-   pytestCheckHook,
-@@ -24,6 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-u//L2vxucFlWmk1+pdp+iCrpzzMZUonDAn1LELgX86E=";
+   hishel,
+   httpx,
+   pydantic,
+@@ -26,6 +27,14 @@ buildPythonPackage rec {
+     hash = "sha256-4THc5BNQGSrpf3Y3OoFisywEdKp8ZgNjle4yvVLUy1A=";
    };
  
 +  patches = [
 +    (fetchpatch2 {
 +      name = "uv-build.patch";
-+      url = "https://github.com/Ch00k/ffmpy/commit/11a053d11939b488ce7ac362589372904218a798.patch?full_index=1";
-+      hash = "sha256-78D64uSX03zp2VM7h3hg493Vtow8fh+tQWXkzVgokDA=";
++      url = "https://github.com/yanyongyu/githubkit/commit/2817664d904541242d4cedf7aae85cd4c4b606e2.patch?full_index=1";
++      hash = "sha256-mmtjlebHZpHX457frSOe88tsUo7iNdSIUynGZjcjuw4=";
 +    })
 +  ];
 +
-   postPatch =
-     # Default to store ffmpeg.
-     ''
+   pythonRelaxDeps = [ "hishel" ];
+ 
+   build-system = [ uv-build ];
