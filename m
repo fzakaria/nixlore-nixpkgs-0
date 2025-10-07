@@ -1,32 +1,50 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "techknowlogick" <git@tklk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Pckages.duckdb: disable test that fails due to a race condition
-Date: Tue, 07 Oct 2025 17:43:05 +0000
-Message-ID: <449581.patch.e0dddf451fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.jh2: 5.0.9 -> 5.0.10
+Date: Tue, 07 Oct 2025 17:43:06 +0000
+Message-ID: <449581.patch.9bcdb2457cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/e0dddf451fc78183573c42e88d2fc7f436293c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/9bcdb2457cc70cf038ca903406e20181c68e245b
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duckdb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Diff: https://github.com/jawah/h2/compare/v5.0.9...v5.0.10
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index b6b59ab67f26..38e87cef209a 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -87,6 +87,9 @@ buildPythonPackage rec {
-     # causing a later test to fail with a spurious KeyboardInterrupt
-     "test_connection_interrupt"
-     "test_query_interruption"
-+
-+    # flaky due to a race condition in checking whether a thread is alive
-+    "test_query_progress"
-   ];
+Changelog: https://github.com/jawah/h2/blob/refs/tags/v5.0.10/CHANGELOG.rst
+---
+ pkgs/development/python-modules/jh2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jh2/default.nix b/pkgs/development/python-modules/jh2/default.nix
+index 613fed741dd5..343becca7c63 100644
+--- a/pkgs/development/python-modules/jh2/default.nix
++++ b/pkgs/development/python-modules/jh2/default.nix
+@@ -12,7 +12,7 @@
  
-   # remove duckdb dir to prevent import confusion by pytest
+ buildPythonPackage rec {
+   pname = "jh2";
+-  version = "5.0.9";
++  version = "5.0.10";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -21,13 +21,13 @@ buildPythonPackage rec {
+     owner = "jawah";
+     repo = "h2";
+     tag = "v${version}";
+-    hash = "sha256-PA2hv+PIqcsvAIh8yIoQjol+Iaa3qsNRE8rBnR4UOzY=";
++    hash = "sha256-zytQ6UFNeIaF7cftp7C/RnXhuRbQxc1jhwVmFwUDF1Y=";
+     fetchSubmodules = true;
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-CW95omstpWm76TTSKsb04iChU0EW1Vl+OA3QXxfZAX0=";
++    hash = "sha256-W2BfuOhYL56gPd+j9YuJ7Ee3e+jT5m47h8qXihoMu1M=";
+   };
+ 
+   build-system = [
