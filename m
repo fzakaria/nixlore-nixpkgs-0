@@ -1,63 +1,27 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libretro.pcsx2: refactor by using cmakeFlags
-Date: Tue, 07 Oct 2025 10:11:30 +0000
-Message-ID: <449450.patch.3df179fbb0a0@nixpkgs.nixlore.dev>
-In-Reply-To: <449450@nixpkgs.nixlore.dev>
-References: <449450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.14.0 -> 0.14.5
+Date: Tue, 07 Oct 2025 10:11:31 +0000
+Message-ID: <449443.rc2410115595@nixpkgs.nixlore.dev>
+In-Reply-To: <449443.patch.9a414754eceb@nixpkgs.nixlore.dev>
+References: <449443@nixpkgs.nixlore.dev> <449443.patch.9a414754eceb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449450/commits/3df179fbb0a037618b91566790b29c9abc0159e5
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449443#discussion_r2410115595
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/pcsx2.nix        | 34 ++++++++-----------
- 1 file changed, 14 insertions(+), 20 deletions(-)
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -105,10 +105,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -        x86_64-linux = "sha256-ZIwhqdwlUO61ZXDwgjvKTJAB312pJG8bfbIHJcjdX1w=";
+> -        aarch64-linux = "sha256-D0lw7fPlk86AXlAO6OCydTvUrDrQ/eWm1Q3QSApL5ic=";
+> -        x86_64-darwin = "sha256-tUwMQv1z0oJpr0S5n+aaaQPOoAQVqnaS7SHuTdWzrPA=";
+> -        aarch64-darwin = "sha256-KoZd2Plm5lnDCebMZdtCJuy1qwfFJYbeeY8ttIw7oc4=";
+> +        x86_64-linux = "sha256-p01odCHK8++numXipx1p9qJ+bvZuGjBnV9GZRg0iQLY=";
+> +        aarch64-linux = "sha256-0tEytHUBX668ub4paErxIVNDbtRvBiGNzcyeEAEISYo=";
+> +        x86_64-darwin = "sha256-ZXBWUvQY6/C+YEEeaVpOdEAmLZh7Ahk4EGSgOnIIhjc=";
+> +        aarch64-darwin = "sha256-5RDzxo2bWA1D0RQAVPorU0ZkIKX2LtDNpFlVkqi9zck=";
 
-diff --git a/pkgs/applications/emulators/libretro/cores/pcsx2.nix b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
-index 10505a7f4207..ad08ff019a4e 100644
---- a/pkgs/applications/emulators/libretro/cores/pcsx2.nix
-+++ b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
-@@ -33,26 +33,20 @@ mkLibretroCore {
-     xz
-   ];
- 
--  # CMake Error at 3rdparty/libzip/libzip/CMakeLists.txt:1 (cmake_minimum_required):
--  # Compatibility with CMake < 3.5 has been removed from CMake.
--  #
--  # Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
--  # to tell CMake that the project requires at least <min> but has been updated
--  # to work with policies introduced by <max> or earlier.
--  #
--  # Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
--  cmakeFlags = [
--    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
--  ];
--
--  # libretro/ps2 needs at least those flags to compile, and probably doesn't
--  # work on x86_64-v1
--  # https://github.com/libretro/ps2/blob/397b8f54b92aeffd2dd502c2c9b601305fb1de9d/cmake/BuildParameters.cmake#L101
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-msse"
--    "-msse2"
--    "-msse4.1"
--    "-mfxsr"
-+  cmakeFlags = with lib.strings; [
-+    # Workaround the following error:
-+    # > CMake Error at 3rdparty/libzip/libzip/CMakeLists.txt:1 (cmake_minimum_required):
-+    # > Compatibility with CMake < 3.5 has been removed from CMake.
-+    #
-+    # > Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-+    # > to tell CMake that the project requires at least <min> but has been updated
-+    # > to work with policies introduced by <max> or earlier.
-+    #
-+    # > Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
-+    (cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
-+    # Explicitly set ARCH_FLAG to avoid -march=native
-+    # https://github.com/libretro/ps2/blob/9485a53fa5aa2bff17e04518116107f81a8c82e3/cmake/BuildParameters.cmake#L106-L117
-+    (cmakeFeature "ARCH_FLAG" "-msse4.1")
-   ];
- 
-   makefile = "Makefile";
+I'm interested to know how you computed all 4 hashes, do you have access to all of these systems? Or am I missing some pkgCross trick which is already documented?
