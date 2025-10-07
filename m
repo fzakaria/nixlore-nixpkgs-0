@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mudita-center: init at 3.2.0
-Date: Tue, 07 Oct 2025 01:35:05 +0000
-Message-ID: <446727.c3374850297@nixpkgs.nixlore.dev>
-In-Reply-To: <446727@nixpkgs.nixlore.dev>
-References: <446727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud32: init at 32.0.0
+Date: Tue, 07 Oct 2025 06:52:18 +0000
+Message-ID: <446632.c3375456791@nixpkgs.nixlore.dev>
+In-Reply-To: <446632@nixpkgs.nixlore.dev>
+References: <446632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446727#issuecomment-3374850297
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446632#issuecomment-3375456791
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> any opinions on what to do abotu this AppAPI deploy daemon thing? Personally, I'm not too interested in it given it's mostly for slop applications, but if there's a trivial knob to expose, we may wanna do it anyways.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5923
+Same here, but is it specifically about this new major version? I don't really get what you are asking for.
