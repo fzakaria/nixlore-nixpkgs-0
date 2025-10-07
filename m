@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snakemake-interface-logger-plugins: 1.2.4 -> 2.0.0
-Date: Tue, 07 Oct 2025 02:55:24 +0000
-Message-ID: <449332.patch.91dd3f1c2a57@nixpkgs.nixlore.dev>
-In-Reply-To: <449332@nixpkgs.nixlore.dev>
-References: <449332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaper-sws-extension: 2.14.0.3 -> 2.14.0.7
+Date: Tue, 07 Oct 2025 02:57:04 +0000
+Message-ID: <449183.c3374982280@nixpkgs.nixlore.dev>
+In-Reply-To: <449183@nixpkgs.nixlore.dev>
+References: <449183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449332/commits/91dd3f1c2a5765a68cd5d805eb666944d1e4c471
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449183#issuecomment-3374982280
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../snakemake-interface-logger-plugins/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
-index e210b594088f..6ff22fe4ffdc 100644
---- a/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "snakemake-interface-logger-plugins";
--  version = "1.2.4";
-+  version = "2.0.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = "snakemake-interface-logger-plugins";
-     tag = "v${version}";
--    hash = "sha256-dXC6gV5Av8Ij3lVvgdEKzU2tAPiA5JdV3F2Xil5hjHs=";
-+    hash = "sha256-GPf8FdoBHpyQADWvJ7jOF4PpLk6/Ui+nXIE/rUSIAg8=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+Managed to make it work with a very cursed `installPhase` for darwin, I might be able make a PR onto your merge request to at least get a working darwin version. Either that or you can mark darwin broken here and I can unbreak it in a followup PR. Ideally I'd make the fix a lot less terrible, but as long as it works I guess :shrug:
