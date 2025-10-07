@@ -1,15 +1,16 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo-rs: 0.2.8 -> 0.2.9
-Date: Tue, 07 Oct 2025 10:13:58 +0000
-Message-ID: <448294.merged.1759832038@nixpkgs.nixlore.dev>
-In-Reply-To: <448294@nixpkgs.nixlore.dev>
-References: <448294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Tue, 07 Oct 2025 10:14:03 +0000
+Message-ID: <448189.c3376143581@nixpkgs.nixlore.dev>
+In-Reply-To: <448189@nixpkgs.nixlore.dev>
+References: <448189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448294
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3376143581
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 885fd66debca2a995713e343b94c8b4d96ee8abc.
+Weirdly, greynoise's tests fail with click 8.2.1 but not 8.3.0.
+Honestly, I don't care and I'll merge this anyway if everything else looks good enough.
