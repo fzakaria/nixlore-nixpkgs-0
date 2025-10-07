@@ -1,43 +1,35 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ocamlPackages.notty: fix for OCaml 5.4
-Date: Tue, 07 Oct 2025 02:24:53 +0000
-Message-ID: <449330.patch.2167711d5ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ocamlPackages.xtmpl_ppx: fix for OCaml 5.4
+Date: Tue, 07 Oct 2025 02:24:54 +0000
+Message-ID: <449330.patch.1e55f8db3213@nixpkgs.nixlore.dev>
 In-Reply-To: <449330@nixpkgs.nixlore.dev>
 References: <449330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449330/commits/2167711d5ef63b43388b45250a2f70ef94b724bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449330/commits/1e55f8db32136bc8c286245bf5aeecacc8d1e741
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/notty/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/ocaml-modules/xtmpl/ppx.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
-index 26ed24c5f322..1fb11ee9737e 100644
---- a/pkgs/development/ocaml-modules/notty/default.nix
-+++ b/pkgs/development/ocaml-modules/notty/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildDunePackage,
-   fetchurl,
-+  fetchpatch,
-   cppo,
-   uutf,
-   lwt,
-@@ -18,6 +19,12 @@ buildDunePackage rec {
-     sha256 = "sha256-dGWfsUBz20Q4mJiRqyTyS++Bqkl9rBbZpn+aHJwgCCQ=";
-   };
+diff --git a/pkgs/development/ocaml-modules/xtmpl/ppx.nix b/pkgs/development/ocaml-modules/xtmpl/ppx.nix
+index 3206c31bac17..749a83bb6201 100644
+--- a/pkgs/development/ocaml-modules/xtmpl/ppx.nix
++++ b/pkgs/development/ocaml-modules/xtmpl/ppx.nix
+@@ -9,6 +9,12 @@ buildDunePackage {
  
-+  # Compatibility with OCaml 5.4
-+  patches = fetchpatch {
-+    url = "https://github.com/pqwy/notty/commit/a4d62f467e257196a5192da2184bd021dfd948b7.patch";
-+    hash = "sha256-p1eUuCvQKLj8uBeGyT2+i9WOYy4rk84pf9L3QioJDNY=";
-+  };
+   inherit (xtmpl) src version;
+ 
++  # Fix for ppxlib ≥ 0.37
++  postPatch = ''
++    substituteInPlace ppx/ppx_xtmpl.ml --replace-fail 'Parse.longident b' \
++      'Astlib.Longident.parse s'
++  '';
 +
-   nativeBuildInputs = [ cppo ];
- 
-   propagatedBuildInputs = [
+   buildInputs = [
+     ppxlib
+     xtmpl
