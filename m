@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages.buildLuarocksPackages: build package BEFORE testing package
-Date: Tue, 07 Oct 2025 17:59:39 +0000
-Message-ID: <448444.rc2411468416@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 18:00:55 +0000
+Message-ID: <448444.rc2411471422@nixpkgs.nixlore.dev>
 In-Reply-To: <448444.rc2403881606@nixpkgs.nixlore.dev>
 References: <448444@nixpkgs.nixlore.dev> <448444.rc2403881606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411468416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411471422
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          nix_debug "ROCKSPEC $rockspecFilename"
 > +          luarocks $LUAROCKS_EXTRA_ARGS make --deps-mode=all --tree=$out ''${rockspecFilename}
 
-I tried doing the copy method, but even without the checks I was running into issues, (I edited my comment again with more info about those issues)
+> How does luarocks find the built package in the checkPhase? I'd assume it's because it's on the package.path and package.cpath?
+
+And tbh, I honestly am having trouble figuring that out...
+
+It calls utils.sh but it also generates a luarocks config? And Im not sure how much of what is from what, it honestly looks like most of it is added via the config.
