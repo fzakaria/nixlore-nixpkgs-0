@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rlottie: build with meson
-Date: Tue, 07 Oct 2025 10:02:22 +0000
-Message-ID: <448814.r3309363330@nixpkgs.nixlore.dev>
-In-Reply-To: <448814@nixpkgs.nixlore.dev>
-References: <448814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] cherrytree: 1.5.0 -> 1.6.2
+Date: Tue, 07 Oct 2025 10:12:06 +0000
+Message-ID: <448671.merged.1759831926@nixpkgs.nixlore.dev>
+In-Reply-To: <448671@nixpkgs.nixlore.dev>
+References: <448671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448814#pullrequestreview-3309363330
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448671
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-25.05 as 157a92a2e12ff377d017f5ec5e7b8722018d2cc1.
