@@ -1,15 +1,29 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 4.1.1 -> 4.1.2
-Date: Tue, 07 Oct 2025 07:24:23 +0000
-Message-ID: <449197.c3375543495@nixpkgs.nixlore.dev>
-In-Reply-To: <449197@nixpkgs.nixlore.dev>
-References: <449197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playball: init at 3.2.0
+Date: Tue, 07 Oct 2025 07:24:35 +0000
+Message-ID: <449374.rc2409654045@nixpkgs.nixlore.dev>
+In-Reply-To: <449374.patch.1803ac17ae51@nixpkgs.nixlore.dev>
+References: <449374@nixpkgs.nixlore.dev> <449374.patch.1803ac17ae51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449197#issuecomment-3375543495
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449374#discussion_r2409654045
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for clarifying.
+> diff --git a/pkgs/by-name/pl/playball/package.nix b/pkgs/by-name/pl/playball/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +buildNpmPackage rec {
+> +  pname = "playball";
+> +  version = "3.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "paaatrick";
+> +    repo = "playball";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
