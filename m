@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarg: 0.13.0 -> 0.13.1
-Date: Tue, 07 Oct 2025 09:28:05 +0000
-Message-ID: <449114.c3375981357@nixpkgs.nixlore.dev>
-In-Reply-To: <449114@nixpkgs.nixlore.dev>
-References: <449114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualgl-lib: fix build against CMake >= 4.0
+Date: Tue, 07 Oct 2025 09:28:08 +0000
+Message-ID: <449229.c3375981514@nixpkgs.nixlore.dev>
+In-Reply-To: <449229@nixpkgs.nixlore.dev>
+References: <449229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449114#issuecomment-3375981357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449229#issuecomment-3375981514
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449114`
-Commit: [`586aee7a8afde97bfe61406b44acdeaaa4a31110`](https://github.com/NixOS/nixpkgs/commit/586aee7a8afde97bfe61406b44acdeaaa4a31110) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/586aee7a8afde97bfe61406b44acdeaaa4a31110..pull/449114/head))
-Merge: [`9e9f8407a2f9e0a7cf59f68963e5601d11f8ce41`](https://github.com/NixOS/nixpkgs/commit/9e9f8407a2f9e0a7cf59f68963e5601d11f8ce41)
+Command: `nixpkgs-review pr 449229`
+Commit: [`4e448b4d6b88f3b36b8e2c5e0e746405028cb19c`](https://github.com/NixOS/nixpkgs/commit/4e448b4d6b88f3b36b8e2c5e0e746405028cb19c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e448b4d6b88f3b36b8e2c5e0e746405028cb19c..pull/449229/head))
+Merge: [`9721b90e3787dcd263634d0e19ff1f67bb2fc20c`](https://github.com/NixOS/nixpkgs/commit/9721b90e3787dcd263634d0e19ff1f67bb2fc20c)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307658581
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18307651212
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- yarg
+- virtualgl
+- virtualglLib
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 3 packages built:
+
+- bumblebee
+- virtualgl
+- virtualglLib
