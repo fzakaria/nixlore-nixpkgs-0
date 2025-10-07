@@ -1,51 +1,55 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-openbaod: init at 0.0.0-unstable-2025-11-17
-Date: Tue, 07 Oct 2025 17:20:17 +0000
-Message-ID: <449574.patch.68fe18a039fd@nixpkgs.nixlore.dev>
-In-Reply-To: <449574@nixpkgs.nixlore.dev>
-References: <449574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.139.0 -> 1.139.2
+Date: Tue, 07 Oct 2025 17:21:45 +0000
+Message-ID: <449575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449574/commits/68fe18a039fd3503313a4ab4c650ee4876ea53fd
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449575
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: cinereal <cinereal@riseup.net>
----
- pkgs/by-name/sy/systemd-openbaod/package.nix | 25 ++++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/sy/systemd-openbaod/package.nix
+ChangeLog: https://github.com/element-hq/synapse/releases/tag/v1.139.2
 
-diff --git a/pkgs/by-name/sy/systemd-openbaod/package.nix b/pkgs/by-name/sy/systemd-openbaod/package.nix
-new file mode 100644
-index 000000000000..363e0eae4409
---- /dev/null
-+++ b/pkgs/by-name/sy/systemd-openbaod/package.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitea,
-+}:
-+buildGoModule {
-+  pname = "systemd-openbaod";
-+  version = "0.0.0-unstable-2025-10-06";
-+  src = fetchFromGitea {
-+    domain = "git.lix.systems";
-+    owner = "the-distro";
-+    repo = "systemd-openbao";
-+    rev = "93fa80b0687ffb9c4507694be06b0148ba8966c2";
-+    hash = "sha256-8Us8WbEC9L7VdHT3gd7OYqJdGi7WWyV6gLMXR6n2TMg=";
-+  };
-+  vendorHash = null;
-+  meta = {
-+    description = "Proxy for secrets between systemd services and openbao";
-+    homepage = "https://git.lix.systems/the-distro/systemd-openbao.git";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kiara ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "systemd-openbaod";
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449575
+base-commit: 5ea27cd691e423e3e04689fd2517f9f613e0dfe8
