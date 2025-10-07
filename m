@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 12.3.14 -> 12.4.0
-Date: Tue, 07 Oct 2025 19:07:33 +0000
-Message-ID: <449447.merged.1759864053@nixpkgs.nixlore.dev>
-In-Reply-To: <449447@nixpkgs.nixlore.dev>
-References: <449447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenglrecorder: fix build against cmake 4
+Date: Tue, 07 Oct 2025 19:07:58 +0000
+Message-ID: <449352.rc2411624267@nixpkgs.nixlore.dev>
+In-Reply-To: <449352.rc2409840648@nixpkgs.nixlore.dev>
+References: <449352@nixpkgs.nixlore.dev> <449352.rc2409840648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449447
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449352#discussion_r2411624267
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 267f211dd19553e2b4b99c458af79b191d7edc02.
+> diff --git a/pkgs/by-name/li/libopenglrecorder/package.nix b/pkgs/by-name/li/libopenglrecorder/package.nix
+> @@ -23,6 +24,15 @@ stdenv.mkDerivation {
+>      sha256 = "13s2d7qs8z4w0gb3hx03n97xmwl07d4s473m4gw90qcvmz217kiz";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+
+- Hmm this seems to be an instance of https://github.com/NixOS/nixpkgs/issues/387072, do you have a source about it?
