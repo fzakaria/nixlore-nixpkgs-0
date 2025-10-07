@@ -1,19 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Tue, 07 Oct 2025 19:31:04 +0000
-Message-ID: <445672.c3378426261@nixpkgs.nixlore.dev>
-In-Reply-To: <445672@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 20:48:25 +0000
+Message-ID: <445672.rc2411890027@nixpkgs.nixlore.dev>
+In-Reply-To: <445672.rc2409521372@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev> <445672.rc2409521372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#issuecomment-3378426261
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2411890027
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After looking at #383165, I'd say that it works for `pkgsStatic` _accidentally_ because `emulatorAvailable` also looks at `canExecute`. I don't think we need nor want the whole iserv-proxy dance for the static "native-cross".
-> 
-> Seems to me the concerns on my PR and yours interact in subtle ways so I'd say we ought to get at least one of them merged so they can then be addressed together. Plently of layers on this onion to peel anyway.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -802,8 +877,19 @@ lib.fix (
+>          runHook postCheck
+>        '';
+>  
+> +      # stdenv.make-derivation sets `doCheck = false` when the build platform can't directly execute the host platform
+> +      # which means the `checkPhase` ends up disabled and we need to sneak it back in somehow
+> +      # TODO: avoid this workaround - add some sort of doCheckEmulated?
 
-Well there are clear objections to merge my PR. So I do see *this* PR as a way to build TemplateHaskell, even for the native-cross case of pkgsStatic.
+I've been pointed to https://nixos.org/manual/nixpkgs/stable/#var-passthru-tests 
+Sounds like a decent compromise?
