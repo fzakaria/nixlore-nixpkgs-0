@@ -1,54 +1,40 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pocket-casts: use electron_36
-Date: Tue, 07 Oct 2025 16:55:04 +0000
-Message-ID: <449567.patch.d695254ccb17@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] gfn-electron: pin electron_35
+Date: Tue, 07 Oct 2025 16:55:05 +0000
+Message-ID: <449567.patch.6b4d3921fde2@nixpkgs.nixlore.dev>
 In-Reply-To: <449567@nixpkgs.nixlore.dev>
 References: <449567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/d695254ccb17b0ce7731a6568c26dd0820806dab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449567/commits/6b4d3921fde278731ad96aa34178146df59d44e1
 X-GitHub-Login: stuct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/FelicianoTech/pocket-casts-desktop-app/commit/3eefe6e665f0d757451325456d9fb63d51242d96
-(cherry picked from commit 7db933971b7bde1d3cc14cbea81530b6e8339776)
----
- pkgs/by-name/po/pocket-casts/package.nix | 6 ++++--
- pkgs/top-level/all-packages.nix          | 4 ----
- 2 files changed, 4 insertions(+), 6 deletions(-)
+It does not build with newer releases of electron yet.
 
-diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
-index 2cb63dabe04a..0d54ee676202 100644
---- a/pkgs/by-name/po/pocket-casts/package.nix
-+++ b/pkgs/by-name/po/pocket-casts/package.nix
-@@ -5,9 +5,11 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   makeWrapper,
+(cherry picked from commit 2a7784da9782c91aab0049d0f38130d448df0df3)
+---
+ pkgs/by-name/gf/gfn-electron/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gf/gfn-electron/package.nix b/pkgs/by-name/gf/gfn-electron/package.nix
+index 576a87024575..ccddb1b12b05 100644
+--- a/pkgs/by-name/gf/gfn-electron/package.nix
++++ b/pkgs/by-name/gf/gfn-electron/package.nix
+@@ -2,12 +2,13 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
 -  electron,
-+  electron_36,
++  electron_35,
+   nix-update-script,
+   makeBinaryWrapper,
+   python3,
  }:
--
-+let
-+  electron = electron_36;
-+in
- buildNpmPackage rec {
-   pname = "pocket-casts";
-   version = "0.10.4";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0934c9ff9972..738742dd758d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2372,10 +2372,6 @@ with pkgs;
- 
-   patool = with python3Packages; toPythonApplication patool;
- 
--  pocket-casts = callPackage ../by-name/po/pocket-casts/package.nix {
--    electron = electron_35;
--  };
--
-   pixcat = with python3Packages; toPythonApplication pixcat;
- 
-   pyznap = python3Packages.callPackage ../tools/backup/pyznap { };
+ let
++  electron = electron_35;
+   version = "2.2.0";
+ in
+ buildNpmPackage {
