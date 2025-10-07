@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: migrate rev to tag
-Date: Tue, 07 Oct 2025 18:11:55 +0000
-Message-ID: <448391.merged.1759860715@nixpkgs.nixlore.dev>
-In-Reply-To: <448391@nixpkgs.nixlore.dev>
-References: <448391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.buildLuarocksPackages: build package BEFORE testing package
+Date: Tue, 07 Oct 2025 18:17:51 +0000
+Message-ID: <448444.rc2411509377@nixpkgs.nixlore.dev>
+In-Reply-To: <448444.rc2403881606@nixpkgs.nixlore.dev>
+References: <448444@nixpkgs.nixlore.dev> <448444.rc2403881606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448391
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411509377
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b574dcadf3fb578dee8d104b565bd745a5a9edc0.
+> diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+> @@ -198,6 +198,16 @@ let
+> [...]
+> +          # After the build is complete, it also installs the rock.
+> +          # If no argument is given, it looks for a rockspec in the current directory
+> +          # but some packages have several rockspecs in their source directory so
+> +          # we force the use of the upper level since it is
+> +          # the sole rockspec in that folder
+> +          # maybe we could reestablish dependency checking via passing --rock-trees
+> +          nix_debug "ROCKSPEC $rockspecFilename"
+> +          luarocks $LUAROCKS_EXTRA_ARGS make --deps-mode=all --tree=$out ''${rockspecFilename}
+
+yeah... That would have been helpful...
+
+Thanks...
