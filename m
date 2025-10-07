@@ -1,25 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Tue, 07 Oct 2025 20:48:25 +0000
-Message-ID: <445672.rc2411890027@nixpkgs.nixlore.dev>
-In-Reply-To: <445672.rc2409521372@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev> <445672.rc2409521372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
+Date: Tue, 07 Oct 2025 23:49:31 +0000
+Message-ID: <445841.c3379057897@nixpkgs.nixlore.dev>
+In-Reply-To: <445841@nixpkgs.nixlore.dev>
+References: <445841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2411890027
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3379057897
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -802,8 +877,19 @@ lib.fix (
->          runHook postCheck
->        '';
->  
-> +      # stdenv.make-derivation sets `doCheck = false` when the build platform can't directly execute the host platform
-> +      # which means the `checkPhase` ends up disabled and we need to sneak it back in somehow
-> +      # TODO: avoid this workaround - add some sort of doCheckEmulated?
-
-I've been pointed to https://nixos.org/manual/nixpkgs/stable/#var-passthru-tests 
-Sounds like a decent compromise?
+Found the problem, the sandbox on darwin really does not like that test. Apparently I ran the original build using without sandbox.
