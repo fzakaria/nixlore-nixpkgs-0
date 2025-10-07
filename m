@@ -1,21 +1,48 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: add shebang fixup hook
-Date: Tue, 07 Oct 2025 17:40:07 +0000
-Message-ID: <449340.rc2411419223@nixpkgs.nixlore.dev>
-In-Reply-To: <449340.rc2411411554@nixpkgs.nixlore.dev>
-References: <449340@nixpkgs.nixlore.dev> <449340.rc2411411554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 1.9.1 -> 1.10
+Date: Tue, 07 Oct 2025 17:42:49 +0000
+Message-ID: <449555.c3377930296@nixpkgs.nixlore.dev>
+In-Reply-To: <449555@nixpkgs.nixlore.dev>
+References: <449555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449340#discussion_r2411419223
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449555#issuecomment-3377930296
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-shebangs-fixup-hook.sh b/pkgs/development/interpreters/python/hooks/python-shebangs-fixup-hook.sh
-> @@ -0,0 +1,24 @@
-> +# shellcheck shell=bash
-> +
-> +# Setup hook for fixing Python shebangs
+## `nixpkgs-review` result
 
-Done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449555`
+Commit: `e3413884e6fba3a6e0479604ed51822b31bf3cce`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- devenv
