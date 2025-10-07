@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nail-parquet: init at 1.6.5
-Date: Tue, 07 Oct 2025 08:44:35 +0000
-Message-ID: <449066.r3309065212@nixpkgs.nixlore.dev>
-In-Reply-To: <449066@nixpkgs.nixlore.dev>
-References: <449066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: 5.15.0 -> 5.16.0
+Date: Tue, 07 Oct 2025 08:47:13 +0000
+Message-ID: <449382.merged.1759826833@nixpkgs.nixlore.dev>
+In-Reply-To: <449382@nixpkgs.nixlore.dev>
+References: <449382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449066#pullrequestreview-3309065212
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449382
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-hell yeah. welcome to the team
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Merged into master as bce5fe2bb998488d8e7e7856315f90496723793c.
