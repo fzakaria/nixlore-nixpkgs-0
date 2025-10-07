@@ -1,43 +1,20 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spigot: 20220606.eb585f8 -> 20240909.f158e08
-Date: Tue, 07 Oct 2025 02:46:12 +0000
-Message-ID: <445384.c3374967393@nixpkgs.nixlore.dev>
-In-Reply-To: <445384@nixpkgs.nixlore.dev>
-References: <445384@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Tue, 07 Oct 2025 03:32:54 +0000
+Message-ID: <445447.c3375064195@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445384#issuecomment-3374967393
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3375064195
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> 6. Write your own patch (or substituteInPlace) within nixpkgs
+> 7. (Only if there is multiple package variants): If cmake 4 compat exists with some variants and not others, overriding by cmake flag may make sense, e.g. `"-DCMAKE_POLICY_VERSION_MINIMUM=3.5"`
 
-## `nixpkgs-review` result
+want to double-check the ordering here. in other contexts i would expect to prefer a config-based build fix (`cmakeFlags`) over a non-upstreamable (due to upstream being unresponsive) patch/`postPatch`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445384`
-Commit: `d668e24ecf5b35936bd23a69de2f3695d1ce219b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- agedu
-- halibut
-- spigot
-- spigot.man
-- xtruss
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- agedu
-- halibut
-- spigot
-- spigot.man
-- xtruss
+are we just starting from different preferences here, or is there a reason to flip those preferences specifically for these cmake changes?
