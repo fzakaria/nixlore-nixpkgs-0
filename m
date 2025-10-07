@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinta: 3.0.3 -> 3.0.4
-Date: Tue, 07 Oct 2025 11:38:19 +0000
-Message-ID: <449432.r3309708684@nixpkgs.nixlore.dev>
-In-Reply-To: <449432@nixpkgs.nixlore.dev>
-References: <449432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mod-upgrade: 0.11.0 -> 0.12.0
+Date: Tue, 07 Oct 2025 11:38:36 +0000
+Message-ID: <449476.c3376500028@nixpkgs.nixlore.dev>
+In-Reply-To: <449476@nixpkgs.nixlore.dev>
+References: <449476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449432#pullrequestreview-3309708684
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449476#issuecomment-3376500028
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
