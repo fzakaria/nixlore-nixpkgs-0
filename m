@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frostlefog" <Frostlefog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lizard: 1.17.31 -> 1.20.0
-Date: Tue, 07 Oct 2025 20:14:14 +0000
-Message-ID: <449635.patch.4614f6635277@nixpkgs.nixlore.dev>
-In-Reply-To: <449635@nixpkgs.nixlore.dev>
-References: <449635@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mcpelauncher-ui-qt_1.4.0-qt6_=E2=86=92_1.5.3-qt?= =?utf-8?q?6?=
+Date: Tue, 07 Oct 2025 20:15:20 +0000
+Message-ID: <449636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449635/commits/4614f6635277b1a614ed9cff0fa0a92b0941975c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449636
+X-GitHub-Login: Frostlefog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lizard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/lizard/default.nix b/pkgs/development/python-modules/lizard/default.nix
-index bd2102e12151..7b4de209182d 100644
---- a/pkgs/development/python-modules/lizard/default.nix
-+++ b/pkgs/development/python-modules/lizard/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "lizard";
--  version = "1.17.31";
-+  version = "1.20.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "terryyin";
-     repo = "lizard";
-     rev = version;
--    hash = "sha256-8lu4EknyAI+gn7GOSo13RRHNogpZdgxJ9fTvy7NyIsM=";
-+    hash = "sha256-HNpCg/ScD0aDdpVXA9Nb9QU+4ww6Kp2qIeu9Lj0O7A4=";
-   };
- 
-   propagatedBuildInputs = [
+- Unstable (25.11)
+
+### Package name
+
+mcpelauncher-ui-qt
+
+### Upstream version
+
+1.5.3-qt6
+
+### Nixpkgs version
+
+1.4.0-qt6
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+There's also 2 bugs in the present package with the audio and friends multiplayer not working
+
+### Notify maintainers
+
+@Aleksanaa @Morxemplum @phanirithvij
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449636
