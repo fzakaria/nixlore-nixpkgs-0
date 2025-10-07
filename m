@@ -1,25 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] animatch: fix build with cmake 4
-Date: Tue, 07 Oct 2025 19:56:04 +0000
-Message-ID: <449327.rc2411744924@nixpkgs.nixlore.dev>
-In-Reply-To: <449327.rc2411698373@nixpkgs.nixlore.dev>
-References: <449327@nixpkgs.nixlore.dev> <449327.rc2411698373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenglrecorder: fix build against cmake 4
+Date: Tue, 07 Oct 2025 19:59:43 +0000
+Message-ID: <449352.rc2411754127@nixpkgs.nixlore.dev>
+In-Reply-To: <449352.rc2409835398@nixpkgs.nixlore.dev>
+References: <449352@nixpkgs.nixlore.dev> <449352.rc2409835398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449327#discussion_r2411744924
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449352#discussion_r2411754127
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animatch/package.nix b/pkgs/by-name/an/animatch/package.nix
-> @@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
->      hash = "sha256-zBV45WMAXtCpPPbDpr04K/a9UtZ4KLP9nUauBlbhrFo=";
+> diff --git a/pkgs/by-name/li/libopenglrecorder/package.nix b/pkgs/by-name/li/libopenglrecorder/package.nix
+> @@ -23,6 +24,15 @@ stdenv.mkDerivation {
+>      sha256 = "13s2d7qs8z4w0gb3hx03n97xmwl07d4s473m4gw90qcvmz217kiz";
 >    };
 >  
-> +  postPatch = ''
-> +    substituteInPlace libsuperderpy/src/3rdparty/cimgui/CMakeLists.txt --replace-fail \
-> +      'cmake_minimum_required(VERSION 3.1)' \
-> +      'cmake_minimum_required(VERSION 4.0)'
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "support building against cmake 4";
+> +      url = "https://github.com/Benau/libopenglrecorder/pull/14/commits/6101627e9952ec1a835dad38475f281878526052.patch?full_index=1";
 
-Ah sorry i missed the vendoring thing! Thanks.
+https://github.com/user-attachments/assets/17c7b77a-e32c-4fb5-b70c-acbb981eeb1a
