@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] mpg123: 1.33.2 -> 1.33.3 (#449357)
-Date: Tue, 07 Oct 2025 15:18:08 +0000
-Message-ID: <449539.patch.bb79cd51bb80@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] harfbuzz: 11.5.0 -> 12.1.0
+Date: Tue, 07 Oct 2025 15:18:09 +0000
+Message-ID: <449539.patch.7fc750a3752b@nixpkgs.nixlore.dev>
 In-Reply-To: <449539@nixpkgs.nixlore.dev>
 References: <449539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/bb79cd51bb8084ba646b84ac8626f59e51954918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539/commits/7fc750a3752bfb06f5544e2b1e8389a0ea10a3b7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bb79cd51bb8084ba646b84ac8626f59e51954918 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/ha/harfbuzz/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/harfbuzz/package.nix b/pkgs/by-name/ha/harfbuzz/package.nix
+index cf7198d79132..3742ae131312 100644
+--- a/pkgs/by-name/ha/harfbuzz/package.nix
++++ b/pkgs/by-name/ha/harfbuzz/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "harfbuzz${lib.optionalString withIcu "-icu"}";
+-  version = "11.5.0";
++  version = "12.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/harfbuzz/harfbuzz/releases/download/${finalAttrs.version}/harfbuzz-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-LTC6RcTI7E3mYaEAK0+I0IQf8aMIfzRiknX1Q21yIQk=";
++    hash = "sha256-5cgbf24LEC37AAz6QkU4uOiWq3ii9Lil7IyuYqtDNp4=";
+   };
+ 
+   postPatch = ''
