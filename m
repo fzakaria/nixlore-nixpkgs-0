@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: reuse lib.normalizeHashes
-Date: Mon, 06 Oct 2025 18:04:59 +0000
-Message-ID: <444328.c3373149051@nixpkgs.nixlore.dev>
-In-Reply-To: <444328@nixpkgs.nixlore.dev>
-References: <444328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualbox-host: fix for kernels >= 6.12
+Date: Tue, 07 Oct 2025 07:32:04 +0000
+Message-ID: <444438.r3308787009@nixpkgs.nixlore.dev>
+In-Reply-To: <444438@nixpkgs.nixlore.dev>
+References: <444438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328#issuecomment-3373149051
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444438#pullrequestreview-3308787009
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also just noticed that the [performance numbers](https://github.com/NixOS/nixpkgs/actions/runs/18105228931?pr=444328) of this change are quite bad, such as:
+Approved.
 
-- gc.totalBytes: +2.3165%
-- nrThunks: +3.4213%
-- nrFunctionCalls: +6.4420%
+LGTM. Also mentioned in https://github.com/VirtualBox/virtualbox/issues/141#issuecomment-3345937631
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
