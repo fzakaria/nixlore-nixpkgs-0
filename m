@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 11.5.0 -> 12.1.0
-Date: Tue, 07 Oct 2025 07:00:20 +0000
-Message-ID: <449194.c3375475237@nixpkgs.nixlore.dev>
-In-Reply-To: <449194@nixpkgs.nixlore.dev>
-References: <449194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-lxml: 2025.03.30 -> 2025.08.25
+Date: Tue, 07 Oct 2025 07:01:23 +0000
+Message-ID: <449288.merged.1759820483@nixpkgs.nixlore.dev>
+In-Reply-To: <449288@nixpkgs.nixlore.dev>
+References: <449288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449194#issuecomment-3375475237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`staging` is the correct target for such changes, at least generally (exceptional situations can happen).
+Merged into master as e1834f441a7a3861769acb8ec692e5dcfe2553c4.
