@@ -1,55 +1,82 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains.jdk: 21.0.7 -> 21.0.8
-Date: Tue, 07 Oct 2025 20:17:14 +0000
-Message-ID: <449637.patch.efd0262214c3@nixpkgs.nixlore.dev>
-In-Reply-To: <449637@nixpkgs.nixlore.dev>
-References: <449637@nixpkgs.nixlore.dev>
+Subject: wasmtime: binary missing from PATH
+Date: Tue, 07 Oct 2025 20:17:37 +0000
+Message-ID: <449638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449637/commits/efd0262214c365126ee2ab0dd29fc4bdf0389528
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449638
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index a42084e404fd..8c38c5ce701b 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -45,27 +45,27 @@ let
- in
- jdk.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk" + lib.optionalString withJcef "-jcef";
--  javaVersion = "21.0.7";
--  build = "1038.58";
-+  javaVersion = "21.0.8";
-+  build = "1140.54";
-   # To get the new tag:
-   # git clone https://github.com/jetbrains/jetbrainsruntime
-   # cd jetbrainsruntime
-   # git tag --points-at [revision]
-   # Look for the line that starts with jbr-
--  openjdkTag = "jbr-release-21.0.7b1038.58";
-+  openjdkTag = "jbr-release-21.0.8b1140.54";
-   version = "${javaVersion}-b${build}";
- 
-   src = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    hash = "sha256-sGAMrE9gAt73jgLlNW8p5Lz37gFiK4ZvMQ8giE2Ia54=";
-+    hash = "sha256-Iz5Sh9qRktFYsT7m90IG6LC5+tARtVnvqaiEEGLCAXc=";
-   };
- 
-   env = {
-     BOOT_JDK = jdk.home;
-     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
--    SOURCE_DATE_EPOCH = 1745907200;
-+    SOURCE_DATE_EPOCH = 1758959208;
-   };
- 
-   patches = [ ];
+- Unstable (25.11)
+
+### Describe the bug
+
+See https://github.com/NixOS/nixpkgs/pull/438391#issuecomment-3378550849: `wasmtime` no longer appears on the `PATH` for `nix-shell` or `nix develop`.
+
+### Steps to reproduce
+
+You can test this by making a flake and putting `wasmtime` in the dev shell, or more simply by just running the following command in the Nixpkgs repo:
+
+```sh
+nix-shell --pure -I nixpkgs=$PWD -p wasmtime --run "wasmtime --version"
+```
+
+As of 3f405f03201c64c206cb309d3b8d45420d9f74bc and later, that command fails and prints `wasmtime: command not found`, whereas on its parent commits 4a9c6a985644058f4e5789205e73f26e268bf3df and 6c867d22dee9c36a93a1874697da46702fc99059, it succeeds and prints `wasmtime 33.0.0`.
+
+### Expected behaviour
+
+Wasmtime should be on the PATH when included in `nix-shell` or `nix develop`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+The system metadata I've pasted here is for my MacBook, but it's the same on my NixOS machine.
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.0.0, macOS 26.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.11.2) 2.31.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/ybmnblw90230yl4p0l18ghwx9ry597bz-source`
+
+### Notify maintainers
+
+@ereslibre @matthewbauer @nekowinston
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449638
