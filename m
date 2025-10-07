@@ -1,19 +1,30 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce: fix gyp build error of keytar
-Date: Tue, 07 Oct 2025 06:21:45 +0000
-Message-ID: <449120.r3308571111@nixpkgs.nixlore.dev>
-In-Reply-To: <449120@nixpkgs.nixlore.dev>
-References: <449120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.qiskit: 2.1.1 -> 2.2.1
+Date: Tue, 07 Oct 2025 06:24:48 +0000
+Message-ID: <449244.rc2409521591@nixpkgs.nixlore.dev>
+In-Reply-To: <449244.patch.d21f2f2d6831@nixpkgs.nixlore.dev>
+References: <449244@nixpkgs.nixlore.dev> <449244.patch.d21f2f2d6831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449120#pullrequestreview-3308571111
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449244#discussion_r2409521591
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+> @@ -3,77 +3,136 @@
+> [...]
+> +    setuptools-rust
+> +    wheel
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    rustPlatform.cargoSetupHook
+> +    cargo
+> +    rustc
 
-From the point of view of gemini-cli package all good
+already propagated by the hook above
+```suggestion
 
-Reviewed-by: taranarmo <taranarmo@users.noreply.github.com>
+```
