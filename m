@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2025.09.9 -> 2025.10.1
-Date: Tue, 07 Oct 2025 12:50:11 +0000
-Message-ID: <449446.merged.1759841411@nixpkgs.nixlore.dev>
-In-Reply-To: <449446@nixpkgs.nixlore.dev>
-References: <449446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: adjust comment on withGcMarkTrace toggle
+Date: Tue, 07 Oct 2025 12:50:27 +0000
+Message-ID: <449491.merged.1759841427@nixpkgs.nixlore.dev>
+In-Reply-To: <449491@nixpkgs.nixlore.dev>
+References: <449491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449446
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449491
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5a0bbc8b29f7ec9db29412986cad95ae225131b.
+Merged into master as cca809c3de4507ef686a84e9297f284e5d1774ab.
