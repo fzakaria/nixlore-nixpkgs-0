@@ -1,13 +1,13 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages.buildLuarocksPackages: build package BEFORE testing package
-Date: Tue, 07 Oct 2025 18:06:34 +0000
-Message-ID: <448444.rc2411483806@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 18:07:31 +0000
+Message-ID: <448444.rc2411485773@nixpkgs.nixlore.dev>
 In-Reply-To: <448444.rc2403881606@nixpkgs.nixlore.dev>
 References: <448444@nixpkgs.nixlore.dev> <448444.rc2403881606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411483806
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448444#discussion_r2411485773
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          nix_debug "ROCKSPEC $rockspecFilename"
 > +          luarocks $LUAROCKS_EXTRA_ARGS make --deps-mode=all --tree=$out ''${rockspecFilename}
 
-Still working on it though, I will do it with the copy version if I can find a way
+> cp: target '/nix/store/v3s15drf7393zxm1pz23yfx53lp7i1qi-luajit2.1-luabitop-1.0.2-3': No such file or directory
+
+You have to `mkdir -p $out` before copying to it. Or, use `man install` to do it in one command.
