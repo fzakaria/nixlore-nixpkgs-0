@@ -1,45 +1,33 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] doc/fetchers: expand `fetchFromBitbucket` docs
-Date: Tue, 07 Oct 2025 17:44:03 +0000
-Message-ID: <449581.patch.5183d9578924@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] doc/rl-2511: document `fetchFromBitbucket` changes
+Date: Tue, 07 Oct 2025 17:44:04 +0000
+Message-ID: <449581.patch.8cf6fbf50e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/5183d9578924377eed701dabaeee4fa7ada08489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/8cf6fbf50e9b3d46d6cc0833db17ad5389589ca9
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The approach used to expand the documentation for `fetchFromBitbucket`
-purposefully mimics the documentation for `fetchFromGitHub` with the
-goal of making sure the reader is aware of all of the fetcher's
-capabilities without having to read the source code.
 ---
- doc/build-helpers/fetchers.chapter.md | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ doc/release-notes/rl-2511.section.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-index c665a5fa8436..62c38ec4c59e 100644
---- a/doc/build-helpers/fetchers.chapter.md
-+++ b/doc/build-helpers/fetchers.chapter.md
-@@ -882,7 +882,17 @@ This is used with Gitiles repositories. The arguments expected are similar to `f
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index ea9ba79cade7..da5df4fdfbce 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -144,7 +144,9 @@
  
- ## `fetchFromBitbucket` {#fetchfrombitbucket}
+ - `tooling-language-server` has been renamed to `deputy` (both the package and binary), following the rename of the upstream project.
  
--This is used with BitBucket repositories. The arguments expected are very similar to `fetchFromGitHub` above.
-+Used for repositories hosted on Bitbucket (`"bitbucket.org"`) owned by the Australian-based Atlassian Corporation. It requires an `owner` and `repo` argument which are both strings that reference the workspace ID and repository name hosted on Bitbucket cloud as well as either a `tag` or `rev` argument.
+-- `fetchtorrent`, when using the "rqbit" backend, erroneously started fetching files into a subdirectory in Nixpkgs 24.11. The original behaviour -- which matches the behaviour using the "transmission" backend -- has now been restored. Users reliant on the erroneous behaviour can temporarily maintain it by adding `flatten = false` to the `fetchtorrent` arguments; Nix will produce an evaluation warning for anyone using `backend = "rqbit"` without `flatten = true`.
++- `fetchFromBitBucket` has gained a `fetchgit` backend when passing in git-related arguments similar to `fetchFromGitHub`.
 +
-+By default, `fetchFromBitbucket` will attempt to download a commit snapshot tarball at the specified `tag` or `rev` at `https://bitbucket.org/<owner>/<repo>/get/<tag-or-rev>.tar.gz`
-+
-+However, `fetchFromBitbucket` will automatically switch to using `fetchgit` and fetch from `https://bitbucket.org/<owner>/<repo>.git` in any of these cases:
-+
-+- `forceFetchGit`, `leaveDotGit`, `deepClone`, `fetchLFS`, or `fetchSubmodules` are set to `true`
-+- `sparseCheckout` contains any entries (is a non-empty list)
-+- `rootDir` is set to a non-empty string
-+
-+When `fetchgit` is used, refer to the `fetchgit` section for documentation of its available options.
++- `fetchtorrent`, when using the "rqbit" backend, erroneously started fetching files into a subdirectory in Nixpkgs 24.11.  The original behaviour &ndash; which matches the behaviour using the "transmission" backend &ndash; has now been restored.  Users reliant on the erroneous behaviour can temporarily maintain it by adding `flatten = false` to the `fetchtorrent` arguments; Nix will produce an evaluation warning for anyone using `backend = "rqbit"` without `flatten = true`.
  
- ## `fetchFromSavannah` {#fetchfromsavannah}
+ - `steamcontroller` has been removed due to lack of upstream maintenance. Consider using `sc-controller` instead.
  
