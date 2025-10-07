@@ -1,15 +1,27 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunsetr: 0.9.0 -> 0.10.0
-Date: Tue, 07 Oct 2025 11:55:48 +0000
-Message-ID: <447152.r3309765710@nixpkgs.nixlore.dev>
-In-Reply-To: <447152@nixpkgs.nixlore.dev>
-References: <447152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] securefs: 0.13.1 -> 2.0.0
+Date: Tue, 07 Oct 2025 12:42:26 +0000
+Message-ID: <447057.rc2410501120@nixpkgs.nixlore.dev>
+In-Reply-To: <447057.rc2410348465@nixpkgs.nixlore.dev>
+References: <447057@nixpkgs.nixlore.dev> <447057.rc2410348465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447152#pullrequestreview-3309765710
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447057#discussion_r2410501120
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/se/securefs/package.nix b/pkgs/by-name/se/securefs/package.nix
+> @@ -3,26 +3,115 @@
+> [...]
+> +      description = "Dependency injection framework for C++";
+> +      homepage = "https://github.com/google/fruit";
+> +      license = lib.licenses.asl20;
+> +      platforms = lib.platforms.linux;
+> +    };
+> +  });
+> +
+> +  uni-algo = stdenv.mkDerivation (finalAttrs: {
+
+The upstream repository isn't  active.
