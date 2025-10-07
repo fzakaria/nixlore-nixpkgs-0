@@ -1,118 +1,95 @@
-From: "L-as" <22075344+L-as@users.noreply.github.com>
+From: "heisfer" <heisfer@refract.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] maintainers: drop l-as
-Date: Tue, 07 Oct 2025 17:42:55 +0000
-Message-ID: <449581.patch.3ca51d457168@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] zigfetch: init at 0.23.0
+Date: Tue, 07 Oct 2025 17:42:56 +0000
+Message-ID: <449581.patch.e39f1338e963@nixpkgs.nixlore.dev>
 In-Reply-To: <449581@nixpkgs.nixlore.dev>
 References: <449581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/3ca51d457168e52d71acec12bdb7f206d8b99133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449581/commits/e39f1338e96386965cf835828df346136b243010
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                   | 8 --------
- pkgs/by-name/al/alliance/package.nix              | 2 +-
- pkgs/by-name/al/alsa-firmware/package.nix         | 2 +-
- pkgs/by-name/al/alsa-lib/package.nix              | 2 +-
- pkgs/by-name/ch/chez-racket/shared.nix            | 2 +-
- pkgs/by-name/fr/freeimage/package.nix             | 2 +-
- pkgs/development/python-modules/migen/default.nix | 2 +-
- 7 files changed, 6 insertions(+), 14 deletions(-)
+ pkgs/by-name/zi/zigfetch/darwin.patch | 14 ++++++++
+ pkgs/by-name/zi/zigfetch/package.nix  | 48 +++++++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/zi/zigfetch/darwin.patch
+ create mode 100644 pkgs/by-name/zi/zigfetch/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index abdcc8560077..0cff0255031f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14158,14 +14158,6 @@
- 
-     keys = [ { fingerprint = "5A9A 1C9B 2369 8049 3B48  CF5B 81A1 5409 4816 2372"; } ];
-   };
--  l-as = {
--    email = "las@protonmail.ch";
--    matrix = "@Las:matrix.org";
--    github = "L-as";
--    githubId = 22075344;
--    keys = [ { fingerprint = "A093 EA17 F450 D4D1 60A0  1194 AC45 8A7D 1087 D025"; } ];
--    name = "Las Safin";
--  };
-   l0b0 = {
-     email = "victor@engmark.name";
-     github = "l0b0";
-diff --git a/pkgs/by-name/al/alliance/package.nix b/pkgs/by-name/al/alliance/package.nix
-index 1b6ab31d2318..fe56e205ed8f 100644
---- a/pkgs/by-name/al/alliance/package.nix
-+++ b/pkgs/by-name/al/alliance/package.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation {
-     description = "(deprecated) Complete set of free CAD tools and portable libraries for VLSI design";
-     homepage = "http://coriolis.lip6.fr/";
-     license = with licenses; gpl2Plus;
--    maintainers = with maintainers; [ l-as ];
-+    maintainers = [ ];
-     platforms = with platforms; linux;
-   };
- }
-diff --git a/pkgs/by-name/al/alsa-firmware/package.nix b/pkgs/by-name/al/alsa-firmware/package.nix
-index f9b04d0c0a5d..9950b4933b0e 100644
---- a/pkgs/by-name/al/alsa-firmware/package.nix
-+++ b/pkgs/by-name/al/alsa-firmware/package.nix
-@@ -57,6 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Soundcard firmwares from the alsa project";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ l-as ];
-+    maintainers = [ ];
-   };
- })
-diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
-index 8f564b7e6b59..d0768cf443e3 100644
---- a/pkgs/by-name/al/alsa-lib/package.nix
-+++ b/pkgs/by-name/al/alsa-lib/package.nix
-@@ -60,6 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
-       "alsa-topology"
-     ];
-     platforms = with lib.platforms; linux ++ freebsd;
--    maintainers = with lib.maintainers; [ l-as ];
-+    maintainers = [ ];
-   };
- })
-diff --git a/pkgs/by-name/ch/chez-racket/shared.nix b/pkgs/by-name/ch/chez-racket/shared.nix
-index 5e80c2ff7a5d..752dde048323 100644
---- a/pkgs/by-name/ch/chez-racket/shared.nix
-+++ b/pkgs/by-name/ch/chez-racket/shared.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (
-       description = "Fork of Chez Scheme for Racket";
-       homepage = "https://github.com/racket/ChezScheme";
-       license = lib.licenses.asl20;
--      maintainers = with lib.maintainers; [ l-as ];
-+      maintainers = [ ];
-       platforms = lib.platforms.unix;
-     };
-   }
-diff --git a/pkgs/by-name/fr/freeimage/package.nix b/pkgs/by-name/fr/freeimage/package.nix
-index 62206be74b30..e541840df2b5 100644
---- a/pkgs/by-name/fr/freeimage/package.nix
-+++ b/pkgs/by-name/fr/freeimage/package.nix
-@@ -164,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "CVE-2019-12214"
-       "CVE-2019-12212"
-     ];
--    maintainers = with lib.maintainers; [ l-as ];
-+    maintainers = [ ];
-     platforms = with lib.platforms; unix;
-   };
- })
-diff --git a/pkgs/development/python-modules/migen/default.nix b/pkgs/development/python-modules/migen/default.nix
-index a4b1b1ed233c..8a1bd653342b 100644
---- a/pkgs/development/python-modules/migen/default.nix
-+++ b/pkgs/development/python-modules/migen/default.nix
-@@ -34,6 +34,6 @@ buildPythonPackage {
-     description = "Python toolbox for building complex digital hardware";
-     homepage = "https://m-labs.hk/migen";
-     license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ l-as ];
-+    maintainers = [ ];
-   };
- }
+diff --git a/pkgs/by-name/zi/zigfetch/darwin.patch b/pkgs/by-name/zi/zigfetch/darwin.patch
+new file mode 100644
+index 000000000000..7eb07878f074
+--- /dev/null
++++ b/pkgs/by-name/zi/zigfetch/darwin.patch
+@@ -0,0 +1,14 @@
++diff --git a/build.zig b/build.zig
++index 8093504..5ab12ca 100644
++--- a/build.zig
+++++ b/build.zig
++@@ -27,6 +27,9 @@ pub fn build(b: *std.Build) void {
++     if (target.result.os.tag == .macos) {
++         exe.linkFramework("CoreFoundation");
++         exe.linkFramework("IOKit");
+++        exe.root_module.addFrameworkPath(.{
+++            .cwd_relative = "@darwin-frameworks@",
+++        });
++     }
++ 
++     if (target.result.os.tag == .linux) {
+diff --git a/pkgs/by-name/zi/zigfetch/package.nix b/pkgs/by-name/zi/zigfetch/package.nix
+new file mode 100644
+index 000000000000..13c9d0030a2e
+--- /dev/null
++++ b/pkgs/by-name/zi/zigfetch/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  zig,
++  pciutils,
++  apple-sdk,
++  replaceVars,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++
++  pname = "zigfetch";
++  version = "0.23.0";
++
++  src = fetchFromGitHub {
++    owner = "utox39";
++    repo = "zigfetch";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-WDCaU/qCwSCSCVD2gY2EuTM4KBJb+foZ+7REazp+dpY=";
++  };
++
++  patches = lib.optionals stdenv.hostPlatform.isDarwin [
++    (replaceVars ./darwin.patch {
++      darwin-frameworks = "${apple-sdk.sdkroot}/System/Library/Frameworks";
++    })
++  ];
++
++  nativeBuildInputs = [
++    zig.hook
++  ];
++
++  buildInputs = [
++    pciutils
++  ];
++
++  doInstallCheck = true;
++
++  meta = {
++    description = "Minimal neofetch/fastfetch like system information tool";
++    homepage = "https://github.com/utox39/zigfetch";
++    changelog = "https://github.com/utox39/zigfetch/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ heisfer ];
++    mainProgram = "zigfetch";
++    inherit (zig.meta) platforms;
++  };
++})
