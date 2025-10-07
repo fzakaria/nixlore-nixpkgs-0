@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
-Date: Tue, 07 Oct 2025 07:23:13 +0000
-Message-ID: <449048.c3375539835@nixpkgs.nixlore.dev>
-In-Reply-To: <449048@nixpkgs.nixlore.dev>
-References: <449048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tiler: fix build
+Date: Tue, 07 Oct 2025 07:27:03 +0000
+Message-ID: <448896.r3308770482@nixpkgs.nixlore.dev>
+In-Reply-To: <448896@nixpkgs.nixlore.dev>
+References: <448896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#issuecomment-3375539835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448896#pullrequestreview-3308770482
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a duplicate (https://search.nixos.org/packages?channel=unstable&show=prefect&query=prefect).
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
