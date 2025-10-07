@@ -1,15 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cld2: fix cmake build
-Date: Tue, 07 Oct 2025 18:35:23 +0000
-Message-ID: <449550.c3378112793@nixpkgs.nixlore.dev>
-In-Reply-To: <449550@nixpkgs.nixlore.dev>
-References: <449550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusesoc: 2.2.1 -> 2.4.4
+Date: Tue, 07 Oct 2025 18:43:05 +0000
+Message-ID: <449179.r3311440957@nixpkgs.nixlore.dev>
+In-Reply-To: <449179@nixpkgs.nixlore.dev>
+References: <449179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449550#issuecomment-3378112793
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449179#pullrequestreview-3311440957
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think #449403 already solves this.
+Approved.
+
+LGTM now!
+
+Reviewed-by: tsandrini <tsandrini@users.noreply.github.com>
