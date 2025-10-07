@@ -1,17 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Tue, 07 Oct 2025 16:06:55 +0000
-Message-ID: <442387.r3310840913@nixpkgs.nixlore.dev>
-In-Reply-To: <442387@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {cc-wrapper,bintools-wrapper}: drop pie hardening flag
+Date: Tue, 07 Oct 2025 16:59:27 +0000
+Message-ID: <442510.r3311036186@nixpkgs.nixlore.dev>
+In-Reply-To: <442510@nixpkgs.nixlore.dev>
+References: <442510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#pullrequestreview-3310840913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510#pullrequestreview-3311036186
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
+
+Wonderful. Doing a build.
 
 Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
