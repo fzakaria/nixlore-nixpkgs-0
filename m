@@ -1,17 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] or-tools: enable SCIP support
-Date: Mon, 06 Oct 2025 22:44:23 +0000
-Message-ID: <435899.c3374524655@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 15:07:42 +0000
+Message-ID: <435899.c3377347647@nixpkgs.nixlore.dev>
 In-Reply-To: <435899@nixpkgs.nixlore.dev>
 References: <435899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435899#issuecomment-3374524655
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435899#issuecomment-3377347647
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: maybe https://cmake.org/cmake/help/latest/policy/CMP0175.html
+It was indeed a wrong argument that SCIP passed to ctest - see https://github.com/scipopt/scip/pull/169.
+With this, the scip build succeeds.
 
-Yes, sounds like it... I don't have much more insight here.
+I also took a closer look at the `openroad` build failure. If we build `or-tools` with scip support, we need to propagate it, else cmake code discovery fails (which is why `openroad` asked for `SCIP_ROOT`).
