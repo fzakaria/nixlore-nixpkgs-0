@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.14.6 -> 0.14.7
-Date: Tue, 07 Oct 2025 22:23:04 +0000
-Message-ID: <449503.merged.1759875784@nixpkgs.nixlore.dev>
-In-Reply-To: <449503@nixpkgs.nixlore.dev>
-References: <449503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mopsa: use LLVM 19
+Date: Tue, 07 Oct 2025 22:25:26 +0000
+Message-ID: <449472.r3312125700@nixpkgs.nixlore.dev>
+In-Reply-To: <449472@nixpkgs.nixlore.dev>
+References: <449472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449503
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449472#pullrequestreview-3312125700
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d04e65db612990dc54741ed2146129bfe074ef64.
+Approved.
+
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
