@@ -1,15 +1,17 @@
-From: "mjfeller" <mjfeller@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Build Failures with CMake 4
-Date: Tue, 07 Oct 2025 15:35:35 +0000
-Message-ID: <445447.c3377469372@nixpkgs.nixlore.dev>
-In-Reply-To: <445447@nixpkgs.nixlore.dev>
-References: <445447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/n8n: use env vars instead of config file
+Date: Tue, 07 Oct 2025 16:17:55 +0000
+Message-ID: <445176.r3310883485@nixpkgs.nixlore.dev>
+In-Reply-To: <445176@nixpkgs.nixlore.dev>
+References: <445176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3377469372
-X-GitHub-Login: mjfeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445176#pullrequestreview-3310883485
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also found this issue with `ledger`
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
