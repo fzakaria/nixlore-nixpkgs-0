@@ -1,15 +1,15 @@
-From: "IntangibleW" <IntangibleW@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rime-ice: input schema not displayed
-Date: Tue, 07 Oct 2025 16:27:18 +0000
-Message-ID: <449487.closed.1759854438@nixpkgs.nixlore.dev>
-In-Reply-To: <449487@nixpkgs.nixlore.dev>
-References: <449487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.9.6 -> 1.9.8
+Date: Tue, 07 Oct 2025 16:28:05 +0000
+Message-ID: <449416.c3377661095@nixpkgs.nixlore.dev>
+In-Reply-To: <449416@nixpkgs.nixlore.dev>
+References: <449416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449487
-X-GitHub-Login: IntangibleW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449416#issuecomment-3377661095
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
