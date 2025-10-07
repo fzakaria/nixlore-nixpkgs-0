@@ -1,15 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
-Date: Mon, 06 Oct 2025 23:11:08 +0000
-Message-ID: <448189.c3374599035@nixpkgs.nixlore.dev>
-In-Reply-To: <448189@nixpkgs.nixlore.dev>
-References: <448189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.synchronizer: init at 0.1
+Date: Tue, 07 Oct 2025 02:19:29 +0000
+Message-ID: <448246.merged.1759803569@nixpkgs.nixlore.dev>
+In-Reply-To: <448246@nixpkgs.nixlore.dev>
+References: <448246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3374599035
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448246
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`todoman` also encounters the error from `test_sane_config` when starting the resulting executable with no arguments/subcommand (with my config at least). I don't have the time to fix this right now though, sorry.
+Merged into master as aa0ebc256a5b0540e9df53c64ef6930471c98407.
