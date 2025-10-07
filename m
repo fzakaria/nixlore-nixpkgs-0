@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Tue, 07 Oct 2025 12:56:19 +0000
-Message-ID: <432957.rc2410542185@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 12:58:08 +0000
+Message-ID: <432957.rc2410547640@nixpkgs.nixlore.dev>
 In-Reply-To: <432957.patch.179ca9859eb3@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev> <432957.patch.179ca9859eb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2410542185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2410547640
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,65 @@
 > [...]
 > +
-> +`buildEnv` constructs a derivation containing directories and symbolic links,
-> +which resembles the profile layout where a list of derivations or store paths are installed.
-> +
 > +Unlike [`symlinkJoin`](#trivial-builder-symlinkJoin),
 > +`buildEnv` takes special care of the outputs to link
 > +and checks for content collisions across the paths by default.
 > +Such functionalities make `buildEnv` suitable to construct environment wrappers such as an interpreter with modules or a program with extensions.
+> +For example, [`python.withPackage`](#attributes-on-interpreters-packages) is based on `buildEnv`.
+> +
+> +The constructed package's layout is considered an implementation detail of `buildEnv`,
 
-```suggestion
-A common use case for `buildEnv` is constructing environment wrappers, such as an interpreter with modules or a program with extensions.
-```
+Is this true? The layout produced by `buildEnv`, if it changes, break programs. What I think this is pointing at is that `buildEnv` _could_ use symlinks, or it could copy the files, or it could do some third thing if it existed, _as long as what's produced had the same contents_ from implementation to implementation.
