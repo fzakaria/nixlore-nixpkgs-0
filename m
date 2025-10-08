@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ffmpy: 0.6.1 -> 0.6.2
-Date: Wed, 08 Oct 2025 10:07:19 +0000
-Message-ID: <449787.c3380782102@nixpkgs.nixlore.dev>
-In-Reply-To: <449787@nixpkgs.nixlore.dev>
-References: <449787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger: fix cmake 4 compatibility
+Date: Wed, 08 Oct 2025 10:08:18 +0000
+Message-ID: <449829.c3380785966@nixpkgs.nixlore.dev>
+In-Reply-To: <449829@nixpkgs.nixlore.dev>
+References: <449829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449787#issuecomment-3380782102
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449829#issuecomment-3380785966
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-449787-to-release-25.05 origin/release-25.05
-cd .worktree/backport-449787-to-release-25.05
-git switch --create backport-449787-to-release-25.05
-git cherry-pick -x 7bd8c6255b16ca967056e55010a76af558ab0cbd
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449829`
+Commit: `4913d1c002c42df90ee35bdf4a0611a60cf5c326`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ledger
+- ledger-autosync
+- ledger-autosync.dist
+- ledger.dev
+- python312Packages.ledger (python312Packages.ledger.dev, python312Packages.ledger.py)
+- python313Packages.ledger (python313Packages.ledger.dev, python313Packages.ledger.py)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ledger
+- ledger-autosync
+- ledger-autosync.dist
+- ledger.dev
+- python312Packages.ledger (python312Packages.ledger.dev, python312Packages.ledger.py)
+- python313Packages.ledger (python313Packages.ledger.dev, python313Packages.ledger.py)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- ledger
+- ledger-autosync
+- ledger-autosync.dist
+- ledger.dev
+- python312Packages.ledger (python312Packages.ledger.dev, python312Packages.ledger.py)
+- python313Packages.ledger (python313Packages.ledger.dev, python313Packages.ledger.py)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- ledger
+- ledger-autosync
+- ledger-autosync.dist
+- ledger.dev
+- python312Packages.ledger (python312Packages.ledger.dev, python312Packages.ledger.py)
+- python313Packages.ledger (python313Packages.ledger.dev, python313Packages.ledger.py)
