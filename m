@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.viv-utils: 0.8.0 -> 0.8.1
-Date: Wed, 08 Oct 2025 16:58:19 +0000
-Message-ID: <449996.patch.641564ee1bbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.viv-utils: remove disabled
+Date: Wed, 08 Oct 2025 16:58:20 +0000
+Message-ID: <449996.patch.d40fc0085ede@nixpkgs.nixlore.dev>
 In-Reply-To: <449996@nixpkgs.nixlore.dev>
 References: <449996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449996/commits/641564ee1bbe8aefeb60a2afabac9ddcb28a9c15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449996/commits/d40fc0085edec376bb36010e0126eb8d35b38644
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/viv-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/viv-utils/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/viv-utils/default.nix b/pkgs/development/python-modules/viv-utils/default.nix
-index 0cd5a118acf4..9d93a510c814 100644
+index 9d93a510c814..45d0aa601e12 100644
 --- a/pkgs/development/python-modules/viv-utils/default.nix
 +++ b/pkgs/development/python-modules/viv-utils/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "viv-utils";
--  version = "0.8.0";
-+  version = "0.8.1";
+@@ -8,7 +8,6 @@
+   pytest-sugar,
+   pytestCheckHook,
+   python-flirt,
+-  pythonOlder,
+   setuptools-scm,
+   typing-extensions,
+   vivisect,
+@@ -19,8 +18,6 @@ buildPythonPackage rec {
+   version = "0.8.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "williballenthin";
      repo = "viv-utils";
-     tag = "v${version}";
--    hash = "sha256-tstuRdQPcx2tPC2r+ngS99Yi3oP33p+Z1rh3N6BUBgo=";
-+    hash = "sha256-YyD6CFA8lhc1XU7pckKv3th422ssYZkRJ/JfQD5e65c=";
-   };
- 
-   build-system = [ setuptools-scm ];
