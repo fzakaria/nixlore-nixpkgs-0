@@ -1,17 +1,16 @@
-From: "danielalvsaaker" <danielalvsaaker@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azurite: Fix Darwin builds. Switch from `rec` to `finalAttrs`.
-Date: Wed, 08 Oct 2025 13:52:14 +0000
-Message-ID: <449711.r3314931225@nixpkgs.nixlore.dev>
-In-Reply-To: <449711@nixpkgs.nixlore.dev>
-References: <449711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps-web-store-installer: fix cmake 4 compatibility
+Date: Wed, 08 Oct 2025 13:52:51 +0000
+Message-ID: <449916.c3381657317@nixpkgs.nixlore.dev>
+In-Reply-To: <449916@nixpkgs.nixlore.dev>
+References: <449916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449711#pullrequestreview-3314931225
-X-GitHub-Login: danielalvsaaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449916#issuecomment-3381657317
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: danielalvsaaker <danielalvsaaker@users.noreply.github.com>
+Your upstrerm PR looks good to me. Until it gets merged, both options are fine by me.
+I'll create a commit that uses fetchpatch.
