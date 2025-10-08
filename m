@@ -1,30 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigtable: 2.32.0 -> 2.33.0
-Date: Wed, 08 Oct 2025 19:19:01 +0000
-Message-ID: <449942.c3382889909@nixpkgs.nixlore.dev>
-In-Reply-To: <449942@nixpkgs.nixlore.dev>
-References: <449942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hcloud: 1.53.1 -> 1.54.0
+Date: Wed, 08 Oct 2025 19:22:42 +0000
+Message-ID: <449584.r3316202214@nixpkgs.nixlore.dev>
+In-Reply-To: <449584@nixpkgs.nixlore.dev>
+References: <449584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449942#issuecomment-3382889909
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449584#pullrequestreview-3316202214
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449942`
-Commit: `33b110123c39e4b7682a329f084f29f1fa70f5d6`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.google-cloud-bigtable
-- python312Packages.google-cloud-bigtable.dist
-- python313Packages.google-cloud-bigtable
-- python313Packages.google-cloud-bigtable.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
