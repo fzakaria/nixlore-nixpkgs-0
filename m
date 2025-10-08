@@ -1,15 +1,24 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wafw00f
-Date: Wed, 08 Oct 2025 08:27:18 +0000
-Message-ID: <449737.c3380341690@nixpkgs.nixlore.dev>
-In-Reply-To: <449737@nixpkgs.nixlore.dev>
-References: <449737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseview: 0.4.2-unstable-2024-03-14 -> 0.5.0-unstable-2025-05-15
+Date: Wed, 08 Oct 2025 08:27:25 +0000
+Message-ID: <449652.rc2413026518@nixpkgs.nixlore.dev>
+In-Reply-To: <449652.rc2412931258@nixpkgs.nixlore.dev>
+References: <449652@nixpkgs.nixlore.dev> <449652.rc2412931258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449737#issuecomment-3380341690
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449652#discussion_r2413026518
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes looks like `wafw00f` pulled in `python3.13-pluginbase` where then the tests failed due to `pytest`. The package `pluginbase` has no maintainer listed.
+> diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+> @@ -24,12 +24,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "pulseview";
+> -  version = "0.4.2-unstable-2024-03-14";
+> +  version = "0.5.0-unstable-2025-05-15";
+
+Okay, but why? Looks like right version is 0-unstable-2025-05-15 due to no release tag or branch.
+btw `pulseview --version` prints 0.5.0
