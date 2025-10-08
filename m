@@ -1,57 +1,37 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dfc: fix for CMake v4
-Date: Wed, 08 Oct 2025 10:12:36 +0000
-Message-ID: <449849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dfc: fix for CMake v4
+Date: Wed, 08 Oct 2025 10:12:37 +0000
+Message-ID: <449849.patch.01e1256074e8@nixpkgs.nixlore.dev>
+In-Reply-To: <449849@nixpkgs.nixlore.dev>
+References: <449849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449849/commits/01e1256074e8b8f95b7ead0b96bcdeb7ab4c9327
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #445447
-
-While here update upstream, ref. https://github.com/rolinh/dfc/issues/34#issuecomment-1432005989
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/df/dfc/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449849
-base-commit: fb5cf53218b987f2703a5bbc292a030c0fe33443
+diff --git a/pkgs/by-name/df/dfc/package.nix b/pkgs/by-name/df/dfc/package.nix
+index 53cf879438b9..e7f82e23e77f 100644
+--- a/pkgs/by-name/df/dfc/package.nix
++++ b/pkgs/by-name/df/dfc/package.nix
+@@ -15,6 +15,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0m1fd7l85ckb7bq4c5c3g257bkjglm8gq7x42pkmpp87fkknc94n";
+   };
+ 
++  # Fix for CMake v4
++  # ref. https://github.com/rolinh/dfc/pull/35
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      "cmake_minimum_required(VERSION 2.8.4)" \
++      "cmake_minimum_required(VERSION 3.10)"
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     gettext
