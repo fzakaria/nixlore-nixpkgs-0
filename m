@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.java: 1.45.0 -> 1.46.0
-Date: Wed, 08 Oct 2025 13:28:36 +0000
-Message-ID: <449862.merged.1759930116@nixpkgs.nixlore.dev>
-In-Reply-To: <449862@nixpkgs.nixlore.dev>
-References: <449862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Wed, 08 Oct 2025 13:28:39 +0000
+Message-ID: <449821.c3381557031@nixpkgs.nixlore.dev>
+In-Reply-To: <449821@nixpkgs.nixlore.dev>
+References: <449821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449862
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449821#issuecomment-3381557031
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 230d78e30b596d40d908528e6e264f1404fb3e52.
+Then OK !
