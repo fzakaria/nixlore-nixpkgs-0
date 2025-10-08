@@ -1,20 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uv: 0.8.23 -> 0.9.0
-Date: Wed, 08 Oct 2025 04:29:14 +0000
-Message-ID: <449568.c3379526595@nixpkgs.nixlore.dev>
-In-Reply-To: <449568@nixpkgs.nixlore.dev>
-References: <449568@nixpkgs.nixlore.dev>
+Subject: Re: ctranslate2: Fails to build on nixos-unstable due to CMake version incompatibility
+Date: Wed, 08 Oct 2025 04:31:50 +0000
+Message-ID: <449671.c3379530484@nixpkgs.nixlore.dev>
+In-Reply-To: <449671@nixpkgs.nixlore.dev>
+References: <449671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568#issuecomment-3379526595
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449671#issuecomment-3379530484
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failed packages all specify `uv_build<0.9.0`.
+This should have been addressed here https://github.com/NixOS/nixpkgs/pull/449460. It will probably take a few days to propagate to `nixos-unstable`. As far as temporary workarounds, you can consider dropping to the stable version of broken packages. Let me know if you need help with that.
 
-But according to https://github.com/astral-sh/uv/releases/tag/0.9.0:
-> There are no breaking changes to [uv_build](https://docs.astral.sh/uv/concepts/build-backend/). If you have an upper bound in your [build-system] table, you should update it.
-
-I think it's safe to update each package to allow 0.9.0.
+FYI, in the future, you should tag the **package's specific maintainers**, not the entire nixos maintainer list. I don't think that tagging the full maintainer list as you did actually does anything. You can find the maintainers at [search.nixos.org](https://search.nixos.org/packages?channel=unstable&show=ctranslate2&query=ctranslate2). There you will see a list of the package maintainers' GitHub handles.
