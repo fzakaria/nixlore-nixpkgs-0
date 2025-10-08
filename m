@@ -1,57 +1,47 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "pancho horrillo" <pancho@pancho.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddate: fix build issue with CMake 4
-Date: Wed, 08 Oct 2025 05:34:47 +0000
-Message-ID: <449775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddate: fix build issue with CMake 4
+Date: Wed, 08 Oct 2025 05:34:48 +0000
+Message-ID: <449775.patch.97c7f569a5b4@nixpkgs.nixlore.dev>
+In-Reply-To: <449775@nixpkgs.nixlore.dev>
+References: <449775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449775/commits/97c7f569a5b45efd5a94cab7635d22e7ae5887d5
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See #445447.
-
-Thanks to @ppisar for providing the patch upstream!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dd/ddate/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449775
-base-commit: f7b73dd618b42b9dae061831a9749f6d639b0db6
+diff --git a/pkgs/by-name/dd/ddate/package.nix b/pkgs/by-name/dd/ddate/package.nix
+index ad7f2752ee40..082059291c93 100644
+--- a/pkgs/by-name/dd/ddate/package.nix
++++ b/pkgs/by-name/dd/ddate/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+ }:
+ 
+@@ -16,6 +17,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1qchxnxvghbma6gp1g78wnjxsri0b72ha9axyk31cplssl7yn73f";
+   };
+ 
++  patches = [
++    # cmake-4 compatibility
++    (fetchpatch {
++      name = "cmake-4.patch";
++      url = "https://github.com/bo0ts/ddate/commit/0fbae46cb004c0acc48982b8e3533556d7b2edcc.patch?full_index=1";
++      hash = "sha256-EbOmZYhFN8t8E/GW9ctcvhYfQauGZnX+5ZQmrEl6F18=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   meta = with lib; {
