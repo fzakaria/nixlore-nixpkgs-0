@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipu6: update packages
-Date: Wed, 08 Oct 2025 12:21:29 +0000
-Message-ID: <447679.merged.1759926089@nixpkgs.nixlore.dev>
-In-Reply-To: <447679@nixpkgs.nixlore.dev>
-References: <447679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] erlang: simplify generic builder and overriding
+Date: Wed, 08 Oct 2025 12:34:36 +0000
+Message-ID: <448033.c3381306973@nixpkgs.nixlore.dev>
+In-Reply-To: <448033@nixpkgs.nixlore.dev>
+References: <448033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447679
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448033#issuecomment-3381306973
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65adb52d7ec8019890c30c3ebedade775daaa30c.
+I'm going to go ahead and merge this. It looks good to me, but the sooner we can get it out the quicker we can address any issues found in the wild.
