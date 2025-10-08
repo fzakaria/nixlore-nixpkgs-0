@@ -1,49 +1,40 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/99] fossil: 2.26 -> 2.27
-Date: Wed, 08 Oct 2025 09:58:56 +0000
-Message-ID: <449842.patch.53b5ebc64fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/99] python3Packages.svg-py: 1.8.0 -> 1.9.1
+Date: Wed, 08 Oct 2025 09:58:57 +0000
+Message-ID: <449842.patch.78704f51d71f@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/53b5ebc64fb0720c18751beb8d621fe13735a527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/78704f51d71f25fbd86c0040f3ad6d2b374014de
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://fossil-scm.org/home/doc/trunk/www/changes.wiki#v2_27
 ---
- pkgs/applications/version-management/fossil/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/svg-py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index 01395975b149..cc7369fd0fbf 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -19,11 +19,11 @@
+diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
+index d9f06a3811c7..f42192822566 100644
+--- a/pkgs/development/python-modules/svg-py/default.nix
++++ b/pkgs/development/python-modules/svg-py/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fossil";
--  version = "2.26";
-+  version = "2.27";
+ buildPythonPackage rec {
+   pname = "svg-py";
+-  version = "1.8.0";
++  version = "1.9.1";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://www.fossil-scm.org/home/tarball/version-${finalAttrs.version}/fossil-${finalAttrs.version}.tar.gz";
--    hash = "sha256-uzT3iOGB1MRQXWmtQNZWazOYiGH4kdtt/KJ6uVQrcqo=";
-+    hash = "sha256-1YVOgyNBDy/CeuVfrhE/D4LfQwv5uFfykoYwiZ3eFFY=";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "orsinium-labs";
+     repo = "svg.py";
+     tag = version;
+-    hash = "sha256-wHbAsmFkJ3VGBuaKElB+qT8OaKleJ2DgGKr0LvojWws=";
++    hash = "sha256-ILnPviXUHJrdeT6VTUYAZog3zY0tVA+13ddf8yVRYqE=";
    };
  
-   # required for build time tool `./tools/translate.c`
-@@ -55,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
-     export USER=nonexistent-but-specified-user
-   '';
- 
-+  # see https://fossil-scm.org/home/vinfo/4619d2efab946460?diff=1
-+  preCheck = ''
-+    mv test/settings.test test/settings.test.off
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     INSTALLDIR=$out/bin make install
+   build-system = [ flit-core ];
