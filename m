@@ -1,55 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pretalx: run pretalx-manage migrate on plugin changes and upgrades
-Date: Wed, 08 Oct 2025 22:57:22 +0000
-Message-ID: <450102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pretalx: run pretalx-manage migrate on plugin changes and upgrades
+Date: Wed, 08 Oct 2025 22:57:23 +0000
+Message-ID: <450102.patch.ad9e817cc22e@nixpkgs.nixlore.dev>
+In-Reply-To: <450102@nixpkgs.nixlore.dev>
+References: <450102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450102/commits/ad9e817cc22e01223187019b94ab61bcd7fdd9cc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some plugins like https://github.com/pretalx/pretalx-media-ccc-de require database migrations to properly work.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Some plugins like https://github.com/pretalx/pretalx-media-ccc-de
+require database migrations to properly work.
 ---
+ nixos/modules/services/web-apps/pretalx.nix | 27 +++++++++++++--------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450102
-base-commit: 478466b72bc49ca811f9907c107a4a5e6c2d71aa
+diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+index 652bccf287f3..f7eaf8d788a9 100644
+--- a/nixos/modules/services/web-apps/pretalx.nix
++++ b/nixos/modules/services/web-apps/pretalx.nix
+@@ -439,16 +439,23 @@ in
+             "mysql.service"
+           ];
+           wantedBy = [ "multi-user.target" ];
+-          preStart = ''
+-            versionFile="${cfg.settings.filesystem.data}/.version"
+-            version=$(cat "$versionFile" 2>/dev/null || echo 0)
+-
+-            if [[ $version != ${cfg.package.version} ]]; then
+-              ${lib.getExe' pythonEnv "pretalx-manage"} migrate
+-
+-              echo "${cfg.package.version}" > "$versionFile"
+-            fi
+-          '';
++          preStart =
++            let
++              versionString = lib.concatStringsSep "\n" (
++                [ "pretalx-${cfg.package.version}" ]
++                ++ map (plugin: "${plugin.pname}-${plugin.version}") cfg.plugins
++              );
++            in
++            ''
++              versionFile="${cfg.settings.filesystem.data}/.version"
++              version="$(cat "$versionFile" 2>/dev/null || echo 0)"
++
++              if [[ "$version" != "${versionString}" ]]; then
++                ${lib.getExe' pythonEnv "pretalx-manage"} migrate
++
++                echo "${versionString}" > "$versionFile"
++              fi
++            '';
+           serviceConfig = {
+             ExecStart = "${lib.getExe' pythonEnv "gunicorn"} --bind unix:/run/pretalx/pretalx.sock ${cfg.gunicorn.extraArgs} pretalx.wsgi";
+             RuntimeDirectory = "pretalx";
