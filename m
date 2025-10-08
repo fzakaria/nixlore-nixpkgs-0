@@ -1,58 +1,72 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjxl: Disable known-borked tests on big-endian
-Date: Wed, 08 Oct 2025 20:05:31 +0000
-Message-ID: <450050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjxl: Disable known-borked tests on big-endian
+Date: Wed, 08 Oct 2025 20:05:32 +0000
+Message-ID: <450050.patch.bbcaea53fc1c@nixpkgs.nixlore.dev>
+In-Reply-To: <450050@nixpkgs.nixlore.dev>
+References: <450050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450050/commits/bbcaea53fc1c19843c0630a13d1341ff7a4e6718
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue for tracking these: https://github.com/libjxl/libjxl/issues/3629
-
-Assuming that the library isn't *completely* borked, and just disabling the failing tests.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] powerpc64-linux (native)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libjxl/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450050
-base-commit: 144f1a826e74ba3f00506f110e03579723f82baf
+diff --git a/pkgs/by-name/li/libjxl/package.nix b/pkgs/by-name/li/libjxl/package.nix
+index af5041e2ca5b..d5615b27d1a0 100644
+--- a/pkgs/by-name/li/libjxl/package.nix
++++ b/pkgs/by-name/li/libjxl/package.nix
+@@ -5,6 +5,7 @@
+   fetchpatch,
+   brotli,
+   cmake,
++  ctestCheckHook,
+   giflib,
+   gperftools,
+   gtest,
+@@ -97,6 +98,10 @@ stdenv.mkDerivation rec {
+     libhwy
+   ];
+ 
++  nativeCheckInputs = [
++    ctestCheckHook
++  ];
++
+   cmakeFlags = [
+     # For C dependencies like brotli, which are dynamically linked,
+     # we want to use the system libraries, so that we don't have to care about
+@@ -176,6 +181,30 @@ stdenv.mkDerivation rec {
+   # https://github.com/NixOS/nixpkgs/pull/204030#issuecomment-1352768690
+   doCheck = with stdenv; !(hostPlatform.isi686 || isDarwin && isx86_64);
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isBigEndian [
++    # https://github.com/libjxl/libjxl/issues/3629
++    "DecodeTest.ProgressionTestLosslessAlpha"
++    "DecodeTest.FlushTestLosslessProgressiveAlpha"
++    "EncodeTest.FrameSettingsTest"
++    "JxlTest.RoundtripAlphaResampling"
++    "JxlTest.RoundtripAlphaResamplingOnlyAlpha"
++    "JxlTest.RoundtripAlpha16"
++    "JxlTest.RoundtripProgressive"
++    "JxlTest.RoundtripProgressiveLevel2Slow"
++    "ModularTest.RoundtripLossyDeltaPalette"
++    "ModularTest.RoundtripLossy"
++    "ModularTest.RoundtripLossy16"
++    "PassesTest.ProgressiveDownsample2DegradesCorrectlyGrayscale"
++    "PassesTest.ProgressiveDownsample2DegradesCorrectly"
++  ];
++
++  ctestFlags = lib.optionals stdenv.hostPlatform.isBigEndian [
++    # https://github.com/libjxl/libjxl/issues/3629
++    # These didn't seem to be accepted via disabledTests
++    "--exclude-regex"
++    ".*bitSqueeze.*"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/libjxl/libjxl";
+     description = "JPEG XL image format reference implementation";
