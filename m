@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
-Date: Wed, 08 Oct 2025 22:29:58 +0000
-Message-ID: <448942.c3383444403@nixpkgs.nixlore.dev>
-In-Reply-To: <448942@nixpkgs.nixlore.dev>
-References: <448942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] petsc: 3.23.7 -> 3.24.0; slepc: 3.23.3 -> 3.24.0
+Date: Wed, 08 Oct 2025 22:32:42 +0000
+Message-ID: <448943.r3316699958@nixpkgs.nixlore.dev>
+In-Reply-To: <448943@nixpkgs.nixlore.dev>
+References: <448943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3383444403
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448943#pullrequestreview-3316699958
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I forgot about this PR and opened https://github.com/NixOS/nixpkgs/pull/449821.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
