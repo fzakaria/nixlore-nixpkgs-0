@@ -1,15 +1,17 @@
-From: "arturocs" <arturocs@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libretro.pcsx2: 0-unstable-2025-09-14 -> 0-unstable-2025-09-29; fix build
-Date: Wed, 08 Oct 2025 18:58:16 +0000
-Message-ID: <449450.c3382826149@nixpkgs.nixlore.dev>
-In-Reply-To: <449450@nixpkgs.nixlore.dev>
-References: <449450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-09-01 -> 0-unstable-2025-10-04
+Date: Wed, 08 Oct 2025 18:59:12 +0000
+Message-ID: <449392.r3316132756@nixpkgs.nixlore.dev>
+In-Reply-To: <449392@nixpkgs.nixlore.dev>
+References: <449392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449450#issuecomment-3382826149
-X-GitHub-Login: arturocs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449392#pullrequestreview-3316132756
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does build now
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
