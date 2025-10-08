@@ -1,15 +1,48 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsignal-protocol-c: fix build with cmake 4
-Date: Wed, 08 Oct 2025 23:26:15 +0000
-Message-ID: <449924.merged.1759965975@nixpkgs.nixlore.dev>
-In-Reply-To: <449924@nixpkgs.nixlore.dev>
-References: <449924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.colibri-vim: init at 2019-06-15
+Date: Wed, 08 Oct 2025 23:30:41 +0000
+Message-ID: <450048.c3383557224@nixpkgs.nixlore.dev>
+In-Reply-To: <450048@nixpkgs.nixlore.dev>
+References: <450048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449924
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450048#issuecomment-3383557224
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 837c8482199935bb047075b492582c5aea56cff4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450048 --package vimPlugins.colibri-vim`
+Commit: `6d891099f2b36f0c0afdedbf1e0c57679287bda9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colibri-vim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colibri-vim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colibri-vim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colibri-vim
