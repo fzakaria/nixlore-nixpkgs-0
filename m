@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-l-icons: 1.7.6 -> 1.7.8
+Subject: Re: [PATCH 0/1] server-box: fix build error: identifier 'xxx' preceded by whitespace in a literal operator declaration is deprecated
 Date: Wed, 08 Oct 2025 11:04:22 +0000
-Message-ID: <449763.c3380995668@nixpkgs.nixlore.dev>
-In-Reply-To: <449763@nixpkgs.nixlore.dev>
-References: <449763@nixpkgs.nixlore.dev>
+Message-ID: <449770.c3380995674@nixpkgs.nixlore.dev>
+In-Reply-To: <449770@nixpkgs.nixlore.dev>
+References: <449770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449763#issuecomment-3380995668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449770#issuecomment-3380995674
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449763`
-Commit: [`d37c4c3382076d2e7f44a58b8e0dd1a8a3c524a8`](https://github.com/NixOS/nixpkgs/commit/d37c4c3382076d2e7f44a58b8e0dd1a8a3c524a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d37c4c3382076d2e7f44a58b8e0dd1a8a3c524a8..pull/449763/head))
-Merge: [`a3f9e4365d911bc2bb651009fdf7e6f12d423c9f`](https://github.com/NixOS/nixpkgs/commit/a3f9e4365d911bc2bb651009fdf7e6f12d423c9f)
+Command: `nixpkgs-review pr 449770`
+Commit: [`3bf045bb2c066b8b3c3c447c6b8faf849001ecf9`](https://github.com/NixOS/nixpkgs/commit/3bf045bb2c066b8b3c3c447c6b8faf849001ecf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bf045bb2c066b8b3c3c447c6b8faf849001ecf9..pull/449770/head))
+Merge: [`1ae5272d51f7a2eefe26c91349a61e29ce3cecb3`](https://github.com/NixOS/nixpkgs/commit/1ae5272d51f7a2eefe26c91349a61e29ce3cecb3)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341474343
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341473977
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- mint-l-icons
+- server-box
+- server-box.debug
+- server-box.pubcache
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- mint-l-icons
+- server-box
+- server-box.debug
+- server-box.pubcache
