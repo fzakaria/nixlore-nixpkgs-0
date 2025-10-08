@@ -1,15 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby/ruby gems: ongoing governance dispute
-Date: Wed, 08 Oct 2025 12:49:55 +0000
-Message-ID: <444341.c3381361991@nixpkgs.nixlore.dev>
-In-Reply-To: <444341@nixpkgs.nixlore.dev>
-References: <444341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] nitrokey-app2: fix python library compatibility
+Date: Wed, 08 Oct 2025 14:04:12 +0000
+Message-ID: <444448.r3314987266@nixpkgs.nixlore.dev>
+In-Reply-To: <444448@nixpkgs.nixlore.dev>
+References: <444448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444341#issuecomment-3381361991
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444448#pullrequestreview-3314987266
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as already discussed on matrix, https://gem.coop/ is online
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
