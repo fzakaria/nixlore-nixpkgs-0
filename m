@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.billiard: 4.2.1 -> 4.2.2
-Date: Wed, 08 Oct 2025 17:43:32 +0000
-Message-ID: <450006.patch.ebea9ad9a402@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.billiard: modernize
+Date: Wed, 08 Oct 2025 17:43:33 +0000
+Message-ID: <450006.patch.e429a6a2f342@nixpkgs.nixlore.dev>
 In-Reply-To: <450006@nixpkgs.nixlore.dev>
 References: <450006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450006/commits/ebea9ad9a4027f41c116346d9fc75afea2206928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450006/commits/e429a6a2f34231f7627ece18727c865d1ae990af
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed restriction for Python version older than 3.7 and updated changelog URL to use the source tag.
 ---
- pkgs/development/python-modules/billiard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/billiard/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
-index 306bb87986d4..44c04d42bc89 100644
+index 44c04d42bc89..8909b676fa5d 100644
 --- a/pkgs/development/python-modules/billiard/default.nix
 +++ b/pkgs/development/python-modules/billiard/default.nix
-@@ -10,7 +10,7 @@
+@@ -5,7 +5,6 @@
+   setuptools,
+   pytestCheckHook,
+   psutil,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "billiard";
--  version = "4.2.1";
-+  version = "4.2.2";
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+   version = "4.2.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "celery";
      repo = "billiard";
-     tag = "v${version}";
--    hash = "sha256-9LuAlIn6hNiZGvWuaaDQxx9g0aBVF6Z2krxEOrssqRs=";
-+    hash = "sha256-KUA1ydRoDIALhapDPG4c0C4q0Z72MReHeFCqqGviCNw=";
+@@ -39,7 +36,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python multiprocessing fork with improvements and bugfixes";
+     homepage = "https://github.com/celery/billiard";
+-    changelog = "https://github.com/celery/billiard/blob/v${version}/CHANGES.txt";
++    changelog = "https://github.com/celery/billiard/blob/${src.tag}/CHANGES.txt";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ nickcao ];
    };
- 
-   build-system = [ setuptools ];
