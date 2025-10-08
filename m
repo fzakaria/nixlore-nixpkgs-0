@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: bump cmake minimum version to 3.10
-Date: Wed, 08 Oct 2025 22:02:56 +0000
-Message-ID: <449903.merged.1759960976@nixpkgs.nixlore.dev>
-In-Reply-To: <449903@nixpkgs.nixlore.dev>
-References: <449903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Wed, 08 Oct 2025 22:10:35 +0000
+Message-ID: <449821.r3316664135@nixpkgs.nixlore.dev>
+In-Reply-To: <449821@nixpkgs.nixlore.dev>
+References: <449821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449903
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449821#pullrequestreview-3316664135
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd8792353d4e7cb2f5f680c08c59df2aabb86176.
+Approved.
+
+i think its better than state of master
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
