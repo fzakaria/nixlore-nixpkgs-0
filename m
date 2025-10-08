@@ -1,71 +1,55 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.9.0_=E2=86=92_3.10.0?=
-Date: Wed, 08 Oct 2025 12:57:31 +0000
-Message-ID: <449653.c3381389517@nixpkgs.nixlore.dev>
-In-Reply-To: <449653@nixpkgs.nixlore.dev>
-References: <449653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linyaps-web-store-installer: fix cmake 4 compatibility
+Date: Wed, 08 Oct 2025 12:57:51 +0000
+Message-ID: <449916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449653#issuecomment-3381389517
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449916
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See #445447
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 449653`
-Commit: [`93597876cb2003b22287b0b7a61e87d63f545d33`](https://github.com/NixOS/nixpkgs/commit/93597876cb2003b22287b0b7a61e87d63f545d33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93597876cb2003b22287b0b7a61e87d63f545d33..pull/449653/head))
-Merge: [`98f68edcf2bade03fcda73b97b7d301144708860`](https://github.com/NixOS/nixpkgs/commit/98f68edcf2bade03fcda73b97b7d301144708860)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341478658
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- easycrypt
-- fstar
-- jasmin-compiler
-- jasmin-compiler.bin
-- jasmin-compiler.lib
-- satysfi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- easycrypt
-- fstar
-- jasmin-compiler
-- jasmin-compiler.bin
-- jasmin-compiler.lib
-- satysfi
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- easycrypt
-- fstar
-- jasmin-compiler
-- jasmin-compiler.bin
-- jasmin-compiler.lib
-- satysfi
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- easycrypt
-- fstar
-- jasmin-compiler
-- jasmin-compiler.bin
-- jasmin-compiler.lib
-- satysfi
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449916
+base-commit: d9a0e92dc7427bd657b7b71aad7e7722f6ea7e79
