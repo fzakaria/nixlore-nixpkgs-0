@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 143.0.3-1 -> 143.0.4-1
-Date: Wed, 08 Oct 2025 13:01:05 +0000
-Message-ID: <449918.patch.f107fdd6fe6a@nixpkgs.nixlore.dev>
-In-Reply-To: <449918@nixpkgs.nixlore.dev>
-References: <449918@nixpkgs.nixlore.dev>
+Subject: Build failure: vscode-js-debug
+Date: Wed, 08 Oct 2025 13:02:58 +0000
+Message-ID: <449919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449918/commits/f107fdd6fe6a106d5dc752a1685627dac9485ff8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449919
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4aad7e3036bf7028f1109501ce2e2a0ee5b17bea)
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 0096c24902bb..be1a3e715912 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "143.0.3-1",
-+  "packageVersion": "143.0.4-1",
-   "source": {
--    "rev": "143.0.3-1",
--    "hash": "sha256-0gOt8YEnyDcMHy+EdSi2MLtRZMnMzfeBBKiMa2QO3uQ="
-+    "rev": "143.0.4-1",
-+    "hash": "sha256-RyLz5se2AqXAmsa/MckiUgcBfRxZVVsrNg2L757qOuo="
-   },
-   "firefox": {
--    "version": "143.0.3",
--    "hash": "sha512-wJK9Oqx5+FaoBMkIt21AQJzgUrABdiaeowKbWjpohdTSHOJr12yeoTgn/3VFm2tLBWb1qkkDWsI0rliQxnhFsA=="
-+    "version": "143.0.4",
-+    "hash": "sha512-K8veTnLqQenMyYg2kBY1NQtdx7UMYY4Zq2EDonrcDwF8o/p1VTeMivbuHzoU0Ck1KJ/isNNdhA1hD1rAeojktg=="
-   }
- }
+- Unstable (25.11)
+
+### Steps to reproduce
+
+See https://hydra.nixos.org/build/309207771
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/309207771
+
+### Relevant log output
+
+```console
+https://hydra.nixos.org/build/309207771
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- hydra
+
+### Notify maintainers
+
+@zeorin
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449919
