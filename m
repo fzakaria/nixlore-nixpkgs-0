@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retool: 2.4.1 -> 2.4.2
-Date: Wed, 08 Oct 2025 19:15:22 +0000
-Message-ID: <450032.patch.5fcda140d90d@nixpkgs.nixlore.dev>
-In-Reply-To: <450032@nixpkgs.nixlore.dev>
-References: <450032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozjpeg: add cmakeFlags for CMake >= 3.5
+Date: Wed, 08 Oct 2025 19:15:35 +0000
+Message-ID: <450028.merged.1759950935@nixpkgs.nixlore.dev>
+In-Reply-To: <450028@nixpkgs.nixlore.dev>
+References: <450028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450032/commits/5fcda140d90da06bd160cf796027815ba5e42d0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450028
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/retool/package.nix b/pkgs/by-name/re/retool/package.nix
-index f5e0057841b3..ff7747e7e112 100644
---- a/pkgs/by-name/re/retool/package.nix
-+++ b/pkgs/by-name/re/retool/package.nix
-@@ -8,7 +8,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "retool";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   pyproject = true;
-   disabled = python3.pkgs.pythonOlder "3.10";
-@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "unexpectedpanda";
-     repo = "retool";
-     tag = "v${version}";
--    hash = "sha256-u2MKyNT9L/rq4rvX6an2tS8xFFZhjDuU+py9rJL57xY=";
-+    hash = "sha256-jb2HJjXBxfdOY9TI37D5xwtySlYoSJwckrLC+h7YqoM=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Merged into master as f02eff4e5010f1611961f42c17e7620201cbff80.
