@@ -1,57 +1,116 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cog: drop
-Date: Wed, 08 Oct 2025 21:37:37 +0000
-Message-ID: <450076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cog: drop
+Date: Wed, 08 Oct 2025 21:37:38 +0000
+Message-ID: <450076.patch.b737d1fcdf35@nixpkgs.nixlore.dev>
+In-Reply-To: <450076@nixpkgs.nixlore.dev>
+References: <450076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450076/commits/b737d1fcdf350b68dda0a602936b55c47b878ec9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packaged version depends on insecure `libsoup_2_4` and nobody has bothered to update it in ages.
-
-See https://github.com/NixOS/nixpkgs/pull/450065
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Teh packaged version depends on insecure `libsoup_2_4` and nobody has bothered to update it in ages.
 ---
+ pkgs/by-name/co/cog/package.nix | 77 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 77 deletions(-)
+ delete mode 100644 pkgs/by-name/co/cog/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450076
-base-commit: beffc49673ed702df09cb162e06af50f61024b80
+diff --git a/pkgs/by-name/co/cog/package.nix b/pkgs/by-name/co/cog/package.nix
+deleted file mode 100644
+index 1dcef0357088..000000000000
+--- a/pkgs/by-name/co/cog/package.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  cmake,
+-  pkg-config,
+-  wayland,
+-  wayland-protocols,
+-  libwpe,
+-  libwpe-fdo,
+-  glib-networking,
+-  webkitgtk_4_0,
+-  makeWrapper,
+-  wrapGAppsHook3,
+-  adwaita-icon-theme,
+-  gdk-pixbuf,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "cog";
+-  version = "0.8.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "igalia";
+-    repo = "cog";
+-    rev = "v${version}";
+-    sha256 = "sha256-eF7rvOjZntcMmn622342yqfp4ksZ6R/FFBT36bYCViE=";
+-  };
+-
+-  buildInputs = [
+-    wayland-protocols
+-    wayland
+-    libwpe
+-    libwpe-fdo
+-    webkitgtk_4_0
+-    glib-networking
+-    gdk-pixbuf
+-    adwaita-icon-theme
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wayland
+-    makeWrapper
+-    wrapGAppsHook3
+-  ];
+-
+-  depsBuildsBuild = [
+-    pkg-config
+-  ];
+-
+-  cmakeFlags = [
+-    "-DCOG_USE_WEBKITGTK=ON"
+-  ];
+-
+-  # https://github.com/Igalia/cog/issues/438
+-  postPatch = ''
+-    substituteInPlace core/cogcore.pc.in \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+-  '';
+-
+-  # not ideal, see https://github.com/WebPlatformForEmbedded/libwpe/issues/59
+-  preFixup = ''
+-    wrapProgram $out/bin/cog \
+-      --prefix LD_LIBRARY_PATH : ${libwpe-fdo}/lib
+-  '';
+-
+-  meta = with lib; {
+-    description = "Small single “window” launcher for the WebKit WPE port";
+-    homepage = "https://github.com/Igalia/cog";
+-    mainProgram = "cog";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.matthewbauer ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4076bacec858..1cc37aed38f6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -652,6 +652,7 @@ mapAliases {
+   code-browser-gtk = throw "'code-browser-gtk' has been removed, as it was broken since 22.11"; # Added 2025-08-22
+   code-browser-gtk2 = throw "'code-browser-gtk2' has been removed, as it was broken since 22.11"; # Added 2025-08-22
+   code-browser-qt = throw "'code-browser-qt' has been removed, as it was broken since 22.11"; # Added 2025-08-22
++  cog = throw "'cog' has been removed as it depends on unmaintained libraries"; # Added 2025-10-08
+   collada2gltf = throw "collada2gltf has been removed from Nixpkgs, as it has been unmaintained upstream for 5 years and does not build with supported GCC versions"; # Addd 2025-08-08
+   colloid-kde = throw "'colloid-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   colorpicker = throw "'colorpicker' has been removed due to lack of maintenance upstream. Consider using 'xcolor', 'gcolor3', 'eyedropper' or 'gpick' instead"; # Added 2024-10-19
