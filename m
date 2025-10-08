@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awkward-cpp: 47 -> 50
-Date: Wed, 08 Oct 2025 11:28:35 +0000
-Message-ID: <449876.patch.4c69919bc00c@nixpkgs.nixlore.dev>
-In-Reply-To: <449876@nixpkgs.nixlore.dev>
-References: <449876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: set system.autoUpgrade.dates default value to 04:44
+Date: Wed, 08 Oct 2025 11:29:49 +0000
+Message-ID: <449587.c3381087433@nixpkgs.nixlore.dev>
+In-Reply-To: <449587@nixpkgs.nixlore.dev>
+References: <449587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449876/commits/4c69919bc00c0b55de0f683586f0dfa9cc2f11b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449587#issuecomment-3381087433
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> if 04:40 is still fine on your opinion, why changing that for everyone then instead of just changing it in your config?
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index 38478f56864b..fd56d8742eff 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "47";
-+  version = "50";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "awkward_cpp";
-     inherit version;
--    hash = "sha256-Z2z0l2gQ7asyGH7fWopxavlQR7kDjJbSfTvkTxMxlQ8=";
-+    hash = "sha256-JktvtOgqzBBXtbL/DTP6vDYQMlKOIzgVzSIkxtvJbY4=";
-   };
- 
-   build-system = [
+1. No one should care about a measly 4 minute increase, especially when it is intended to run when no one cares.
+2. I do not want to bloat my tree with such a trivial and negligible declaration.
+3. This is the `default` value. Serious setups surely override this value anyway.
+
+> Do we actually have a collision with 04:40? Tho I'd argue that collision fixes on OS upgrade level might be something up to the user to fix (depending on other settings we even reboot the system), which might interrupt "near by" timers.
+
+Without any sophisticated algorithm that considers all active schedules and moves them around to reduce collision, this is not generally solvable. Even if systemd implemented this, I suppose nearly no one would want this because most schedules are intended to run at the declared time.
+
+The reality is that no sane user should bother with this, as evident by this value not having changed in over a decade. That is why I made the change.
+
+On a side note, here is a nice article about fixing insignificant problems: https://notashelf.dev/posts/curse-of-knowing. Although in this case, I cared just enough to submit a PR.
