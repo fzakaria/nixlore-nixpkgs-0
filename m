@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.env-canada: remove disabled
-Date: Wed, 08 Oct 2025 09:31:35 +0000
-Message-ID: <449838.patch.30b5ef05209b@nixpkgs.nixlore.dev>
-In-Reply-To: <449838@nixpkgs.nixlore.dev>
-References: <449838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aquamarine: 0.9.4 -> 0.9.5
+Date: Wed, 08 Oct 2025 09:32:04 +0000
+Message-ID: <449831.r3313936842@nixpkgs.nixlore.dev>
+In-Reply-To: <449831@nixpkgs.nixlore.dev>
+References: <449831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449838/commits/30b5ef05209bda53212cde7b9522d7bc4f082e58
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449831#pullrequestreview-3313936842
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/env-canada/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 9063fa461c1c..217af3e76b97 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -13,7 +13,6 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   python-dateutil,
--  pythonOlder,
-   setuptools,
-   syrupy,
-   voluptuous,
-@@ -24,8 +23,6 @@ buildPythonPackage rec {
-   version = "0.11.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.11";
--
-   src = fetchFromGitHub {
-     owner = "michaeldavie";
-     repo = "env_canada";
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
