@@ -1,56 +1,40 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustPlatform.fetchCargoVendor: try all manifests until one succeeds, zed-editor: 0.204.5 -> 0.206.7
-Date: Wed, 08 Oct 2025 10:01:08 +0000
-Message-ID: <449845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustPlatform.fetchCargoVendor: try all manifests until one succeeds
+Date: Wed, 08 Oct 2025 10:01:09 +0000
+Message-ID: <449845.patch.5fe2468c788d@nixpkgs.nixlore.dev>
+In-Reply-To: <449845@nixpkgs.nixlore.dev>
+References: <449845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449845/commits/5fe2468c788dd61a0f1f27160d88f8a55d261eef
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent versions of zed-editor fail to build with `fetchCargoVendor` because the glob
-`**/Cargo.toml` lists `.../git/724d75eb3deebefe83f2a7381a45d4fac6eda383/candle-book/Cargo.toml` before the manifest of its workspace root. While `fetchCargoVendor` is set up to try all manifests until one succeeds, this currently leads in an exit code 1 for `cargo metadata`, thus aborting the whole process. As was suggested in https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3334648753, we now wrap the invocation of `cargo metadata` to catch the unsuccessful exit code and then proceed to try the next manifests in the list.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+If the manifest isn't the topmost of its workspace, cargo metadata will fail.
+In that case, we return None so the next found manifest is attempted.
+See https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3334648753
 ---
+ pkgs/build-support/rust/fetch-cargo-vendor-util.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449845
-base-commit: db84ed7e8bdba9060aeb3696c30546d2cf0658db
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 183b587c4217..534e635f2260 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -173,7 +173,13 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
+ 
+ 
+ def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
+-    metadata = get_manifest_metadata(manifest_path)
++    try:
++        metadata = get_manifest_metadata(manifest_path)
++    except subprocess.CalledProcessError:
++        # If the manifest isn't the topmost of its workspace, cargo metadata will fail.
++        # In that case, we return None so the next found manifest is attempted.
++        # See https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3334648753
++        return None
+ 
+     for pkg in metadata["packages"]:
+         if pkg["name"] == crate_name:
