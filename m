@@ -1,45 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caps2esc: fix build with CMake 4
-Date: Wed, 08 Oct 2025 09:09:30 +0000
-Message-ID: <449805.c3380568848@nixpkgs.nixlore.dev>
-In-Reply-To: <449805@nixpkgs.nixlore.dev>
-References: <449805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: fix cmake4 compatibility
+Date: Wed, 08 Oct 2025 09:12:17 +0000
+Message-ID: <449828.c3380581702@nixpkgs.nixlore.dev>
+In-Reply-To: <449828@nixpkgs.nixlore.dev>
+References: <449828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449805#issuecomment-3380568848
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449828#issuecomment-3380581702
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hi, it looks like a fix is already available upstream: [Molcas/OpenMolcas@2e3e53d](https://github.com/Molcas/OpenMolcas/commit/2e3e53d343bf877ed8749b6ccf70de2505685cc8). Can you fetch parts of this commit instead of vendoring?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 449805`
-Commit: [`214d3a98f58fed8d01c3b7244b4da1e0b7a37022`](https://github.com/NixOS/nixpkgs/commit/214d3a98f58fed8d01c3b7244b4da1e0b7a37022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/214d3a98f58fed8d01c3b7244b4da1e0b7a37022..pull/449805/head))
-Merge: [`40778e6437abe7f2db7ab5299fd92fd685b69764`](https://github.com/NixOS/nixpkgs/commit/40778e6437abe7f2db7ab5299fd92fd685b69764)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18339356572
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- interception-tools-plugins.caps2esc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- interception-tools-plugins.caps2esc
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The upstream fix you cite only applies to the top-level CMake file. The patch applied here fixes the subpackages, that are configured independently.  Our "vendored" patch is needed either way.
