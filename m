@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rlottie: build with meson
-Date: Wed, 08 Oct 2025 07:25:11 +0000
-Message-ID: <448814.c3380105571@nixpkgs.nixlore.dev>
-In-Reply-To: <448814@nixpkgs.nixlore.dev>
-References: <448814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davmail: use default (not old) zulu and jdk
+Date: Wed, 08 Oct 2025 07:26:31 +0000
+Message-ID: <448755.c3380110380@nixpkgs.nixlore.dev>
+In-Reply-To: <448755@nixpkgs.nixlore.dev>
+References: <448755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448814#issuecomment-3380105571
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448755#issuecomment-3380110380
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+You are completely right, sorry about that :grimacing:. Please tell me if you have any objections to what's merged.
