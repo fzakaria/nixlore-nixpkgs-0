@@ -1,24 +1,27 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prismlauncher: set pname and version
-Date: Wed, 08 Oct 2025 18:29:46 +0000
-Message-ID: <448051.c3382742845@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 19:56:25 +0000
+Message-ID: <448051.c3383019651@nixpkgs.nixlore.dev>
 In-Reply-To: <448051@nixpkgs.nixlore.dev>
 References: <448051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448051#issuecomment-3382742845
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448051#issuecomment-3383019651
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm also wondering why it has a granular `inherit` from `meta` instead of just `inherit (prismlauncher') meta`.
-> 
-> Inheriting all of meta includes attributes like `meta.pos`, which will not be accurate to the current derivation (as usually they're generated automatically) and break expected functionality like `:e` in `nix repl` and `nix edit`
+## `nixpkgs-review` result
 
-These are the only attributes I see in meta, just wanted to double check that none of these should be inherited.
-```
-> nix eval .#prismlauncher-unwrapped.meta --apply builtins.attrNames
-[ "available" "broken" "changelog" "description" "homepage" "insecure" "license" "longDescription" "mainProgram" "maintainers" "name" "outputsToInstall" "platforms" "position" "unfree" "unsupported" ]
-```
-I wonder if applying `removeAttrs` would be more appropriate here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448051`
+Commit: `02dbb29ad960d92e4a7891527113fc734314959e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prismlauncher
