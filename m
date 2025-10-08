@@ -1,17 +1,194 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.10 -> LTS 24.12
-Date: Wed, 08 Oct 2025 21:32:12 +0000
-Message-ID: <445213.c3383314011@nixpkgs.nixlore.dev>
-In-Reply-To: <445213@nixpkgs.nixlore.dev>
-References: <445213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
+Date: Wed, 08 Oct 2025 23:08:20 +0000
+Message-ID: <445311.c3383511011@nixpkgs.nixlore.dev>
+In-Reply-To: <445311@nixpkgs.nixlore.dev>
+References: <445311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213#issuecomment-3383314011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445311#issuecomment-3383511011
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Idk, the paths are not there anymore so I removed the patching. It works just fine and the tests pass, so I think there's no problem.
 
-https://discourse.nixos.org/t/call-for-contributions-we-are-updating-to-ghc-9-10-3/67756/6
+Looking at the [upstream diff](https://github.com/flatpak/flatpak-builder/compare/1.4.4...1.4.6), only the [unzip part of the patch changed](https://github.com/flatpak/flatpak-builder/commit/fcc4fd10973e240fbbabcad733c5bc0e6bd227ba). So the patch should be as follows. Without it the tool will fail to run without user also installing the dependencies manually. The tests pass only because you are also adding the dependencies to `installedTestsDependencies`. We introduced that attribute to avoid the need to patch tests themselves but unfortunately it obscures underspecified runtime dependencies.
+
+```patch
+diff --git a/src/builder-context.c b/src/builder-context.c
+index 4458a229..44497610 100644
+--- a/src/builder-context.c
++++ b/src/builder-context.c
+@@ -263,7 +263,7 @@ builder_context_init (BuilderContext *self)
+   g_autofree char *path = NULL;
+ 
+   self->rofiles_file_lock = init;
+-  path = g_find_program_in_path ("rofiles-fuse");
++  path = g_find_program_in_path ("@rofilesfuse@");
+   self->have_rofiles = path != NULL;
+ }
+ 
+@@ -888,7 +888,7 @@ builder_context_enable_rofiles (BuilderContext *self,
+   g_autoptr(GFile) rofiles_base = NULL;
+   g_autoptr(GFile) rofiles_dir = NULL;
+   g_autofree char *tmpdir_name = NULL;
+-  char *argv[] = { "rofiles-fuse",
++  char *argv[] = { "@rofilesfuse@",
+                    "-o",
+                    (
+                     "kernel_cache,entry_timeout=60,attr_timeout=60"
+diff --git a/src/builder-git.c b/src/builder-git.c
+index b1f14063..33c84609 100644
+--- a/src/builder-git.c
++++ b/src/builder-git.c
+@@ -44,7 +44,7 @@ git (GFile   *dir,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (dir, output, flags, error, "git", ap);
++  res = flatpak_spawn (dir, output, flags, error, "@git@", ap);
+   va_end (ap);
+ 
+   return res;
+@@ -58,7 +58,7 @@ cp (GError **error,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (NULL, NULL, 0, error, "cp", ap);
++  res = flatpak_spawn (NULL, NULL, 0, error, "@cp@", ap);
+   va_end (ap);
+ 
+   return res;
+diff --git a/src/builder-manifest.c b/src/builder-manifest.c
+index 0fc94ebe..ab228fd2 100644
+--- a/src/builder-manifest.c
++++ b/src/builder-manifest.c
+@@ -2431,7 +2431,7 @@ appstreamcli_compose (GError             **error,
+   va_list ap;
+ 
+   args = g_ptr_array_new_with_free_func (g_free);
+-  g_ptr_array_add (args, g_strdup ("appstreamcli"));
++  g_ptr_array_add (args, g_strdup ("@appstreamcli@"));
+   g_ptr_array_add (args, g_strdup ("compose"));
+ 
+   if (as_url_policy == BUILDER_AS_URL_POLICY_FULL)
+diff --git a/src/builder-source-archive.c b/src/builder-source-archive.c
+index b45b17bf..0270c709 100644
+--- a/src/builder-source-archive.c
++++ b/src/builder-source-archive.c
+@@ -495,7 +495,7 @@ tar (GFile   *dir,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (dir, NULL, 0, error, "tar", ap);
++  res = flatpak_spawn (dir, NULL, 0, error, "@tar@", ap);
+   va_end (ap);
+ 
+   return res;
+@@ -507,7 +507,7 @@ unzip (GFile       *dir,
+        GError     **error)
+ {
+   gboolean res;
+-  const char *argv[] = { "bsdunzip", "-q", zip_path, NULL };
++  const char *argv[] = { "@bsdunzip@", "-q", zip_path, NULL };
+ 
+   res = flatpak_spawnv (dir, NULL, 0, error, argv, NULL);
+ 
+@@ -533,7 +533,7 @@ unrpm (GFile   *dir,
+        GError **error)
+ {
+   gboolean res;
+-  const gchar *argv[] = { "sh", "-c", "rpm2cpio \"$1\" | cpio -i -d",
++  const gchar *argv[] = { "sh", "-c", "@rpm2cpio@ \"$1\" | @cpio@ -i -d",
+       "sh", /* shell's $0 */
+       rpm_path, /* shell's $1 */
+       NULL };
+@@ -688,7 +688,7 @@ git (GFile   *dir,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (dir, NULL, 0, error, "git", ap);
++  res = flatpak_spawn (dir, NULL, 0, error, "@git@", ap);
+   va_end (ap);
+ 
+   return res;
+diff --git a/src/builder-source-bzr.c b/src/builder-source-bzr.c
+index 244db912..7ae14643 100644
+--- a/src/builder-source-bzr.c
++++ b/src/builder-source-bzr.c
+@@ -124,7 +124,7 @@ bzr (GFile   *dir,
+   gboolean res;
+   va_list ap;
+ 
+-  brz = g_find_program_in_path ("brz");
++  brz = g_find_program_in_path ("@brz@");
+ 
+   va_start (ap, error);
+   res = flatpak_spawn (dir, output, 0, error, brz ? brz : "bzr", ap);
+diff --git a/src/builder-source-patch.c b/src/builder-source-patch.c
+index eedd7b29..0a86895e 100644
+--- a/src/builder-source-patch.c
++++ b/src/builder-source-patch.c
+@@ -249,16 +249,16 @@ patch (GFile      *dir,
+ 
+   args = g_ptr_array_new ();
+   if (use_git) {
+-    g_ptr_array_add (args, "git");
++    g_ptr_array_add (args, "@git@");
+     g_ptr_array_add (args, "apply");
+     g_ptr_array_add (args, "-v");
+   } else if (use_git_am) {
+-    g_ptr_array_add (args, "git");
++    g_ptr_array_add (args, "@git@");
+     g_ptr_array_add (args, "am");
+     g_ptr_array_add (args, "--keep-cr");
+     g_ptr_array_add (args, "--no-gpg-sign");
+   } else {
+-    g_ptr_array_add (args, "patch");
++    g_ptr_array_add (args, "@patch@");
+   }
+   for (i = 0; extra_options != NULL && extra_options[i] != NULL; i++)
+     g_ptr_array_add (args, (gchar *) extra_options[i]);
+diff --git a/src/builder-utils.c b/src/builder-utils.c
+index 7a8b0083..d432b45f 100644
+--- a/src/builder-utils.c
++++ b/src/builder-utils.c
+@@ -151,7 +151,7 @@ strip (GError **error,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (NULL, NULL, 0, error, "strip", ap);
++  res = flatpak_spawn (NULL, NULL, 0, error, "@strip@", ap);
+   va_end (ap);
+ 
+   return res;
+@@ -165,7 +165,7 @@ eu_strip (GError **error,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (NULL, NULL, 0, error, "eu-strip", ap);
++  res = flatpak_spawn (NULL, NULL, 0, error, "@eustrip@", ap);
+   va_end (ap);
+ 
+   return res;
+@@ -179,7 +179,7 @@ eu_elfcompress (GError **error,
+   va_list ap;
+ 
+   va_start (ap, error);
+-  res = flatpak_spawn (NULL, NULL, 0, error, "eu-elfcompress", ap);
++  res = flatpak_spawn (NULL, NULL, 0, error, "@euelfcompress@", ap);
+   va_end (ap);
+ 
+   return res;
+@@ -1851,7 +1851,7 @@ appstream_has_version (int major,
+       as_minor == 0 &&
+       as_micro == 0)
+     {
+-      const char * argv[] = { "appstreamcli", "--version", NULL };
++      const char * argv[] = { "@appstreamcli@", "--version", NULL };
+       g_autoptr(GSubprocess) subp = NULL;
+       g_autofree char *out = NULL;
+       g_auto(GStrv) lines = NULL;
+```
