@@ -1,35 +1,19 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosmium: add cmakeFlags for CMake >= 3.5
-Date: Wed, 08 Oct 2025 18:54:19 +0000
-Message-ID: <450027.patch.43e289fe8422@nixpkgs.nixlore.dev>
-In-Reply-To: <450027@nixpkgs.nixlore.dev>
-References: <450027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] uctodata: 0.4 -> 0.11
+Date: Wed, 08 Oct 2025 18:54:58 +0000
+Message-ID: <450024.c3382817005@nixpkgs.nixlore.dev>
+In-Reply-To: <450024@nixpkgs.nixlore.dev>
+References: <450024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450027/commits/43e289fe8422497a06a636168f7b1e2a1d674fbe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024#issuecomment-3382817005
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libosmium/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Need reverse dependency updates.
+Not sure how r-ryantm behaves in this regard, but I'm ok to wait and see whether more turn up.
 
-diff --git a/pkgs/by-name/li/libosmium/package.nix b/pkgs/by-name/li/libosmium/package.nix
-index 66e2ab42392b..dffca35acfcb 100644
---- a/pkgs/by-name/li/libosmium/package.nix
-+++ b/pkgs/by-name/li/libosmium/package.nix
-@@ -33,7 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
-     lz4
-   ];
- 
--  cmakeFlags = [ (lib.cmakeBool "INSTALL_GDALCPP" true) ];
-+  cmakeFlags = [
-+    # Fix the build with CMake 4.
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-+    (lib.cmakeBool "INSTALL_GDALCPP" true)
-+  ];
- 
-   doCheck = true;
- 
+Context
+- Updater changed: https://github.com/NixOS/nixpkgs/pull/449618#pullrequestreview-3315310430
