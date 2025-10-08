@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openhd: init at 2.6.0-unstable
-Date: Wed, 08 Oct 2025 05:02:45 +0000
-Message-ID: <449643.r3312822481@nixpkgs.nixlore.dev>
-In-Reply-To: <449643@nixpkgs.nixlore.dev>
-References: <449643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.jdk: 21.0.7 -> 21.0.8
+Date: Wed, 08 Oct 2025 05:03:28 +0000
+Message-ID: <449637.merged.1759899808@nixpkgs.nixlore.dev>
+In-Reply-To: <449637@nixpkgs.nixlore.dev>
+References: <449637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449643#pullrequestreview-3312822481
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449637
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-ight, I'm done with suggestions currently. may `git commit --amend` and `git push --force-with-lease` be with you 🖖 
-
-some of them apply to both submissions of yours, i didn't want to duplicate myself
+Merged into master as f7b73dd618b42b9dae061831a9749f6d639b0db6.
