@@ -1,48 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.camel-converter: modernize
-Date: Wed, 08 Oct 2025 10:08:28 +0000
-Message-ID: <449847.patch.39b075b38fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <449847@nixpkgs.nixlore.dev>
-References: <449847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin: support darwin platforms
+Date: Wed, 08 Oct 2025 10:09:54 +0000
+Message-ID: <449760.rc2413331423@nixpkgs.nixlore.dev>
+In-Reply-To: <449760.patch.c8fc22bc2aca@nixpkgs.nixlore.dev>
+References: <449760@nixpkgs.nixlore.dev> <449760.patch.c8fc22bc2aca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449847/commits/39b075b38fe367e988676c07e991701ea230dfa1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449760#discussion_r2413331423
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/camel-converter/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+> @@ -69,38 +73,55 @@ stdenv.mkDerivation {
+> [...]
+>    # Thunderbird uses "relrhack" to manually process relocations from a fixed offset
+>    patchelfFlags = [ "--no-clobber-old-sections" ];
+>  
+> -  patchPhase = ''
+> +  # don't break code signing
+> +  dontFixup = stdenv.hostPlatform.isDarwin;
+> +
+> +  patchPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
 
-diff --git a/pkgs/development/python-modules/camel-converter/default.nix b/pkgs/development/python-modules/camel-converter/default.nix
-index 1e0e13bafd33..ffeddc47c06b 100644
---- a/pkgs/development/python-modules/camel-converter/default.nix
-+++ b/pkgs/development/python-modules/camel-converter/default.nix
-@@ -6,7 +6,6 @@
-   pydantic,
-   pytestCheckHook,
-   pytest-cov-stub,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -14,8 +13,6 @@ buildPythonPackage rec {
-   version = "5.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "sanders41";
-     repo = "camel-converter";
-@@ -45,7 +42,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to convert strings from snake case to camel case or camel case to snake case";
-     homepage = "https://github.com/sanders41/camel-converter";
--    changelog = "https://github.com/sanders41/camel-converter/releases/tag/v${version}";
-+    changelog = "https://github.com/sanders41/camel-converter/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Just to confirm, is this line (`patchPhase = ...`) required to keep code signing?
