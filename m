@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 2.55.0 -> 2.56.0
-Date: Wed, 08 Oct 2025 20:57:46 +0000
-Message-ID: <450010.r3316503506@nixpkgs.nixlore.dev>
-In-Reply-To: <450010@nixpkgs.nixlore.dev>
-References: <450010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clboss: 0.14.1 -> 0.15.1
+Date: Wed, 08 Oct 2025 20:58:06 +0000
+Message-ID: <449646.merged.1759957086@nixpkgs.nixlore.dev>
+In-Reply-To: <449646@nixpkgs.nixlore.dev>
+References: <449646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450010#pullrequestreview-3316503506
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449646
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 78ccdfcf0f027b22fef583db356bbd5ca4d89477.
