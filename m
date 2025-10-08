@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] viber: 23.2.0.3 -> 24.9.0.3
-Date: Wed, 08 Oct 2025 11:04:38 +0000
-Message-ID: <438633.c3380996682@nixpkgs.nixlore.dev>
-In-Reply-To: <438633@nixpkgs.nixlore.dev>
-References: <438633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] v4l2-relayd: 0.1.3 -> 0.1.5
+Date: Wed, 08 Oct 2025 11:04:40 +0000
+Message-ID: <438647.c3380996782@nixpkgs.nixlore.dev>
+In-Reply-To: <438647@nixpkgs.nixlore.dev>
+References: <438647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438633#issuecomment-3380996682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438647#issuecomment-3380996782
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 438633`
-Commit: [`135ec2d98f41f57f35f425ac83fd126cfbefae98`](https://github.com/NixOS/nixpkgs/commit/135ec2d98f41f57f35f425ac83fd126cfbefae98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/135ec2d98f41f57f35f425ac83fd126cfbefae98..pull/438633/head))
-Merge: [`d2a2c3d61742eb6f3bf31a8cf371d41f17079c11`](https://github.com/NixOS/nixpkgs/commit/d2a2c3d61742eb6f3bf31a8cf371d41f17079c11)
+Command: `nixpkgs-review pr 438647`
+Commit: [`f226058ee38600733d1240392c2109bf2ef6c699`](https://github.com/NixOS/nixpkgs/commit/f226058ee38600733d1240392c2109bf2ef6c699) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f226058ee38600733d1240392c2109bf2ef6c699..pull/438647/head))
+Merge: [`bb637564b874c516f5bf95d54dc423de65f9f9a5`](https://github.com/NixOS/nixpkgs/commit/bb637564b874c516f5bf95d54dc423de65f9f9a5)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341580898
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341580515
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- viber
+- v4l2-relayd
 
 ---
 ### `aarch64-linux`
