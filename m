@@ -1,17 +1,17 @@
-From: "dudeofawesome" <dudeofawesome@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-fork: init at 2.57.1
-Date: Wed, 08 Oct 2025 22:49:09 +0000
-Message-ID: <449687.c3383477130@nixpkgs.nixlore.dev>
-In-Reply-To: <449687@nixpkgs.nixlore.dev>
-References: <449687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigtable: 2.32.0 -> 2.33.0
+Date: Wed, 08 Oct 2025 22:53:19 +0000
+Message-ID: <449942.r3316740968@nixpkgs.nixlore.dev>
+In-Reply-To: <449942@nixpkgs.nixlore.dev>
+References: <449942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449687#issuecomment-3383477130
-X-GitHub-Login: dudeofawesome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449942#pullrequestreview-3316740968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> may want to add something about this only being a free trial and requiring a license key to the longDescription?
+Approved.
 
-It's an indefinite free trial with a nag screen (nagware). I'm happy to update the description to reflect that if you've got some suggested copy. I don't see any other examples of that in nixpkgs though.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
