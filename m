@@ -1,57 +1,47 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghidra, ghidra-bin: add updateScript
-Date: Wed, 08 Oct 2025 23:05:54 +0000
-Message-ID: <450105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghidra: add updateScript
+Date: Wed, 08 Oct 2025 23:05:55 +0000
+Message-ID: <450105.patch.d5176999cd86@nixpkgs.nixlore.dev>
+In-Reply-To: <450105@nixpkgs.nixlore.dev>
+References: <450105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105/commits/d5176999cd863c4d568d1394fe94185cceea0409
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating the ghidra derivations is usually pretty trivial. Other than the patches needing to be rebased occasionally, almost all of it could just be automated trivially... so we should do that, probably :)
-
-(This was tested by manually downgrading ghidra and ghidra-bin to 11.4.1 and making sure the updateScripts were able to bring them up to 11.4.2 properly, updating hashes and other fields.)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gh/ghidra/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450105
-base-commit: ead11c34d46b029597fd47946fc9bc234ab3c296
+diff --git a/pkgs/by-name/gh/ghidra/package.nix b/pkgs/by-name/gh/ghidra/package.nix
+index 1811d6d88ed0..0b3842acff1a 100644
+--- a/pkgs/by-name/gh/ghidra/package.nix
++++ b/pkgs/by-name/gh/ghidra/package.nix
+@@ -15,6 +15,8 @@
+   ghidra-extensions,
+   python3,
+   python3Packages,
++  writeShellApplication,
++  nix-update,
+ }:
+ 
+ let
+@@ -207,6 +209,15 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+ 
+     withExtensions = callPackage ./with-extensions.nix { ghidra = finalAttrs.finalPackage; };
++
++    updateScript = lib.getExe (writeShellApplication {
++      name = "ghidra-update";
++      runtimeInputs = [ nix-update ];
++      text = ''
++        nix-update --version-regex 'Ghidra_(.*)_build' ghidra
++        eval "$(nix-build --no-out-link -A ghidra.mitmCache.updateScript)"
++      '';
++    });
+   };
+ 
+   meta = {
