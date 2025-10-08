@@ -1,50 +1,39 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/99] maintainers: drop pandaman
-Date: Wed, 08 Oct 2025 09:59:19 +0000
-Message-ID: <449842.patch.964bf305e3d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/99] python3Packages.nicegui-highcharts: 2.1.0 -> 2.2.0
+Date: Wed, 08 Oct 2025 09:59:20 +0000
+Message-ID: <449842.patch.175e243bfcb7@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/964bf305e3d4eb221171a9d00338d06d03ab9d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/175e243bfcb7ebf7284549581a307aaca194b0c9
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                    | 6 ------
- pkgs/development/python-modules/qiskit/default.nix | 4 +---
- 2 files changed, 1 insertion(+), 9 deletions(-)
+ .../development/python-modules/nicegui-highcharts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 083bdc4280bc..f98a0a714156 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19683,12 +19683,6 @@
-     githubId = 7239200;
-     name = "panda2134";
+diff --git a/pkgs/development/python-modules/nicegui-highcharts/default.nix b/pkgs/development/python-modules/nicegui-highcharts/default.nix
+index 7dfd05482796..68d006d7d095 100644
+--- a/pkgs/development/python-modules/nicegui-highcharts/default.nix
++++ b/pkgs/development/python-modules/nicegui-highcharts/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "nicegui-highcharts";
+-  version = "2.1.0";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zauberzeug";
+     repo = "nicegui-highcharts";
+     tag = "v${version}";
+-    hash = "sha256-9COui3gqLZqJSeZyzazxQcOc2oM9Li+dLBoy5VcEKBw=";
++    hash = "sha256-kP7wU0gZRmBtcMFPypkGowSK2s8B2UD8A2XyK87WqEU=";
    };
--  pandaman = {
--    email = "kointosudesuyo@infoseek.jp";
--    github = "pandaman64";
--    githubId = 1788628;
--    name = "pandaman";
--  };
-   pandanz = {
-     email = "gate.rules-5j@icloud.com";
-     github = "pandanz";
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 7a54eb295059..b40d0c27b933 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -71,8 +71,6 @@ buildPythonPackage rec {
-     downloadPage = "https://github.com/QISKit/qiskit/releases";
-     changelog = "https://qiskit.org/documentation/release_notes.html";
-     license = licenses.asl20;
--    maintainers = with maintainers; [
--      pandaman
--    ];
-+    maintainers = [ ];
-   };
- }
+ 
+   postPatch = ''
