@@ -1,127 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.17.0_=E2=86=92_0.18.0?=
-Date: Wed, 08 Oct 2025 13:34:44 +0000
-Message-ID: <449557.c3381582024@nixpkgs.nixlore.dev>
-In-Reply-To: <449557@nixpkgs.nixlore.dev>
-References: <449557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.19.2 -> 0.20.0
+Date: Wed, 08 Oct 2025 13:35:03 +0000
+Message-ID: <449889.r3314855006@nixpkgs.nixlore.dev>
+In-Reply-To: <449889@nixpkgs.nixlore.dev>
+References: <449889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449557#issuecomment-3381582024
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449889#pullrequestreview-3314855006
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks! Builds and tests great on my x86_64 linux machine as well:
 
-Command: `nixpkgs-review pr 449557`
-Commit: `60a5dfd9529b764daec4769757ef9b11c1616aa7`
+```
+machine: (finished: must succeed: gotosocial-admin account create --username nickname --email email@example.com --password kurtz575VPeBgjVm, in 0.54 seconds)
+machine: waiting for success: curl -sS -f http://localhost:8081/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$'
+machine # [   15.828234] gotosocial[881]: timestamp="08/10/2025 12:38:55.628" func=server.Start.Logger.func11.1 level=INFO latency=2.137981ms userAgent=curl/8.16.0 method=GET statusCode=200 uri=/nodeinfo/2.0 clientIP=127.0.0.1 requestID=000036e3tk3a40000010 msg="OK: wrote 207B"
+machine: (finished: waiting for success: curl -sS -f http://localhost:8081/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$', in 0.03 seconds)
+(finished: run the VM test script, in 16.29 seconds)
+test script finished in 16.32s
+cleanup
+```
 
----
-### `x86_64-linux`
+@CherryKitten What are your thoughts on backporting to the current release? The release notes with the large status migration are giving me pause. Curious to hear what you think.
 
-  :fast_forward: 2 packages marked as broken and skipped:
+> The migrations in this release are quite long (can take several hours, even!), as we had to rethread the entire statuses table to handle the new way we cache status threads. Please plan downtime accordingly, hang in there, be patient, and don't be tempted to interrupt the migration process.
 
-- netbox_4_1
-- netbox_4_2
-
-  :white_check_mark: 96 packages built:
-
-- authentik
-- calibre-web
-- calibre-web.dist
-- game-rs
-- glitchtip
-- heroic
-- heroic-unwrapped
-- lasuite-docs
-- lasuite-docs.dist
-- lasuite-meet
-- lasuite-meet.dist
-- mailman-web (mailmanPackages.web)
-- mailman-web.dist (mailmanPackages.web.dist)
-- mailmanPackages.hyperkitty
-- mailmanPackages.hyperkitty.dist
-- nero-umu
-- netbox (netbox_4_3)
-- pretix
-- pretix.dist
-- py7zr (python313Packages.py7zr)
-- py7zr.dist (python313Packages.py7zr.dist)
-- python312Packages.comicapi
-- python312Packages.comicapi.dist
-- python312Packages.django-q2
-- python312Packages.django-q2.dist
-- python312Packages.django-ratelimit
-- python312Packages.django-ratelimit.dist
-- python312Packages.django-redis
-- python312Packages.django-redis.dist
-- python312Packages.dockerflow
-- python312Packages.dockerflow.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python312Packages.py7zr
-- python312Packages.py7zr.dist
-- python312Packages.python-redis-lock
-- python312Packages.python-redis-lock.dist
-- python312Packages.pyzstd
-- python312Packages.pyzstd.dist
-- python313Packages.comicapi
-- python313Packages.comicapi.dist
-- python313Packages.django-q2
-- python313Packages.django-q2.dist
-- python313Packages.django-ratelimit
-- python313Packages.django-ratelimit.dist
-- python313Packages.django-redis
-- python313Packages.django-redis.dist
-- python313Packages.dockerflow
-- python313Packages.dockerflow.dist
-- python313Packages.netbox-attachments
-- python313Packages.netbox-attachments.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-contract
-- python313Packages.netbox-contract.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-floorplan-plugin
-- python313Packages.netbox-floorplan-plugin.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-napalm-plugin
-- python313Packages.netbox-napalm-plugin.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
-- python313Packages.netbox-topology-views
-- python313Packages.netbox-topology-views.dist
-- python313Packages.python-redis-lock
-- python313Packages.python-redis-lock.dist
-- python313Packages.pyzstd
-- python313Packages.pyzstd.dist
-- umu-launcher
-- umu-launcher-unwrapped
-- unblob
-- unblob.dist
-- weblate
-- weblate.dist
-- weblate.static
+Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
