@@ -1,26 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Encourage use of python3Packages rather than python3.pkgs
-Date: Tue, 07 Oct 2025 23:49:13 +0000
-Message-ID: <439689.rc2412183555@nixpkgs.nixlore.dev>
-In-Reply-To: <439689.patch.f37a177e1f73@nixpkgs.nixlore.dev>
-References: <439689@nixpkgs.nixlore.dev> <439689.patch.f37a177e1f73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Wed, 08 Oct 2025 06:47:21 +0000
+Message-ID: <439591.rc2412753750@nixpkgs.nixlore.dev>
+In-Reply-To: <439591.patch.17a544d22035@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev> <439591.patch.17a544d22035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439689#discussion_r2412183555
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#discussion_r2412753750
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1652,26 +1639,23 @@ should also be done when packaging `A`.
->  
->  ### How to override a Python package? {#how-to-override-a-python-package}
->  
-> -We can override the interpreter and pass `packageOverrides`. In the following
-> -example we rename the `pandas` package and build it.
-> +We can override the python package set, then instance an interpreter with it.
+> diff --git a/pkgs/by-name/la/lampghost/package.nix b/pkgs/by-name/la/lampghost/package.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Offline & Cross-platform beatoraja lamp viewer and more";
+> +    homepage = "https://github.com/Catizard/lampghost";
+> +    changelog = "https://github.com/Catizard/lampghost/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.asl20;
+> +    mainProgram = finalAttrs.pname;
 
-```suggestion
-We can override the python package set, then instantiate an interpreter with it.
-```
+Use a string instead of pname
