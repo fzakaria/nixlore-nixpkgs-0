@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/99] python3Packages.pyjson5: 1.6.9 -> 2.0.0
-Date: Wed, 08 Oct 2025 09:59:27 +0000
-Message-ID: <449842.patch.f43ab9cd0d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/99] openxcom: fix build with cmake 4
+Date: Wed, 08 Oct 2025 09:59:28 +0000
+Message-ID: <449842.patch.89fd38cc4968@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/f43ab9cd0d5ffd80ea26d34eaddc593d7ce146ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/89fd38cc4968e16c50928bdf082c0b7d7a144385
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyjson5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/openxcom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjson5/default.nix b/pkgs/development/python-modules/pyjson5/default.nix
-index 912f41364a76..c1661538395c 100644
---- a/pkgs/development/python-modules/pyjson5/default.nix
-+++ b/pkgs/development/python-modules/pyjson5/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
+index 920786ab93a4..e17ea01a0e8d 100644
+--- a/pkgs/games/openxcom/default.nix
++++ b/pkgs/games/openxcom/default.nix
+@@ -18,13 +18,13 @@
  
- buildPythonPackage rec {
-   pname = "pyjson5";
--  version = "1.6.9";
-+  version = "2.0.0";
-   pyproject = true;
+ stdenv.mkDerivation {
+   pname = "openxcom";
+-  version = "1.0.0.2024.02.28";
++  version = "1.0.0-unstable-2025-09-28";
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Kijewski";
-     repo = "pyjson5";
-     tag = "v${version}";
--    hash = "sha256-3uxuJvxTn6C3MWShXQlILPApgtumgGOeaaMlBvRaHiU=";
-+    hash = "sha256-vHO354ZjaQirOWavfaDvenE+MLQLhWF3bCHa5Z1NNXg=";
-     fetchSubmodules = true;
+   src = fetchFromGitHub {
+     owner = "OpenXcom";
+     repo = "OpenXcom";
+-    rev = "e2c5a1b45c33957ce7e206207c5fb752c1e79ae1";
+-    hash = "sha256-2G2dSvoDdacdYsXS51h3aGLCCjbHwcvD4CNnQIH/J6A=";
++    rev = "0f262a10ff447d09571375cef6e646f70868dae2";
++    hash = "sha256-q36Lx+PRFKhL87hZr2INcjlxNUX5Y5k8YkA9WDEjagQ=";
    };
  
+   nativeBuildInputs = [
