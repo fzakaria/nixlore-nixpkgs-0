@@ -1,15 +1,15 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-tools: fix build with cmake4
-Date: Wed, 08 Oct 2025 15:25:15 +0000
-Message-ID: <449954.closed.1759937115@nixpkgs.nixlore.dev>
-In-Reply-To: <449954@nixpkgs.nixlore.dev>
-References: <449954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weylus: unstable-2025-02-24 -> unstable-2025-10-08
+Date: Wed, 08 Oct 2025 15:25:52 +0000
+Message-ID: <449822.r3315316515@nixpkgs.nixlore.dev>
+In-Reply-To: <449822@nixpkgs.nixlore.dev>
+References: <449822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449954
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449822#pullrequestreview-3315316515
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
