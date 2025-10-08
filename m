@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steel: 0-unstable-2025-09-25 -> 0-unstable-2025-10-07
-Date: Wed, 08 Oct 2025 12:11:33 +0000
-Message-ID: <449890.patch.1949f86263ab@nixpkgs.nixlore.dev>
-In-Reply-To: <449890@nixpkgs.nixlore.dev>
-References: <449890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.46.99 -> 4.46.101
+Date: Wed, 08 Oct 2025 12:11:34 +0000
+Message-ID: <449817.rc2413650429@nixpkgs.nixlore.dev>
+In-Reply-To: <449817.patch.b33c310ce2ff@nixpkgs.nixlore.dev>
+References: <449817@nixpkgs.nixlore.dev> <449817.patch.b33c310ce2ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449890/commits/1949f86263abaa02c52e48dff28454f9cfb2013e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449817#discussion_r2413650429
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sl/slack/sources.nix b/pkgs/by-name/sl/slack/sources.nix
+> @@ -1,26 +1,26 @@
+> [...]
+> -      url = "https://downloads.slack-edge.com/desktop-releases/mac/x64/4.46.99/Slack-4.46.99-macOS.dmg";
+> -      hash = "sha256-rDuRCf1sHZaie91kW0qrdSUrvugCTq1mxnooxoZVPdY=";
+> +      url = "https://downloads.slack-edge.com/desktop-releases/mac/x64/4.46.101/Slack-4.46.101-macOS.dmg";
+> +      hash = "sha256-fNNgslRmporwMM4059ZSQcJ3WEPg/BwZTl+kZC8/bfQ=";
+>      };
+>    };
+>    x86_64-linux = {
+>      version = "4.46.99";
 
-diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
-index dee6c7a61e17..8fa36cceb4ab 100644
---- a/pkgs/by-name/st/steel/package.nix
-+++ b/pkgs/by-name/st/steel/package.nix
-@@ -19,13 +19,13 @@
- }:
- rustPlatform.buildRustPackage {
-   pname = "steel";
--  version = "0-unstable-2025-09-25";
-+  version = "0-unstable-2025-10-07";
- 
-   src = fetchFromGitHub {
-     owner = "mattwparas";
-     repo = "steel";
--    rev = "27532d855c71a4080f46f69fb9bae0eccfdaea7f";
--    hash = "sha256-GxmpBsL/ktR/Sd4q3/5FXQBV0tpdfsnBfbQcUzPIXHw=";
-+    rev = "f18298647e727f9f79f312511bbf4e8e397998bb";
-+    hash = "sha256-vXSwAfJVjMuz2O/FSF+ijzTK8TYVY4a0Zuzrnqhpja8=";
-   };
- 
-   cargoHash = "sha256-CrmQhOfh7SQ5GvBywmYkfU6wMlgZq2x61+T+mIeQ7z4=";
+```suggestion
+    version = "4.46.101";
+```
