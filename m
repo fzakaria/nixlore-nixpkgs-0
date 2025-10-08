@@ -1,53 +1,39 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.localtuya: 2025.7.0 -> 2025.10.0
-Date: Wed, 08 Oct 2025 20:12:44 +0000
-Message-ID: <450054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.localtuya: 2025.7.0 -> 2025.10.0
+Date: Wed, 08 Oct 2025 20:12:45 +0000
+Message-ID: <450054.patch.7277c81518f1@nixpkgs.nixlore.dev>
+In-Reply-To: <450054@nixpkgs.nixlore.dev>
+References: <450054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450054/commits/7277c81518f14cd1db3810b6f8c2ccb544959ac3
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../home-assistant/custom-components/localtuya/package.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450054
-base-commit: b44a8939de64c286542a2db5b1c5a82b217880b0
+diff --git a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
+index 93da2609f447..ab9b95a2b7a5 100644
+--- a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "xZetsubou";
+   domain = "localtuya";
+-  version = "2025.7.0";
++  version = "2025.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xZetsubou";
+     repo = "hass-localtuya";
+-    rev = version;
+-    hash = "sha256-H1/7bAjxjpw4mlzcPh0gztxw6XcSG98VPD9wE9RNrAM=";
++    tag = version;
++    hash = "sha256-PjxDPZK/T4meafMFX3WFoA5ur0NPJsbPOxaOuL0+NWg=";
+   };
+ 
+   meta = with lib; {
