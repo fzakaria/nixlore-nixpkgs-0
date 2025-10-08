@@ -1,38 +1,51 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libopenglrecorder: remove use of with lib
-Date: Wed, 08 Oct 2025 12:06:01 +0000
-Message-ID: <449888.patch.b28ea04f81c6@nixpkgs.nixlore.dev>
-In-Reply-To: <449888@nixpkgs.nixlore.dev>
-References: <449888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numbat: add desktop file and icons
+Date: Wed, 08 Oct 2025 12:07:47 +0000
+Message-ID: <449658.c3381208826@nixpkgs.nixlore.dev>
+In-Reply-To: <449658@nixpkgs.nixlore.dev>
+References: <449658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449888/commits/b28ea04f81c67361c4d253880ac8742fa5144765
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449658#issuecomment-3381208826
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libopenglrecorder/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libopenglrecorder/package.nix b/pkgs/by-name/li/libopenglrecorder/package.nix
-index 8afc4ee2f0b9..a1ac3817beeb 100644
---- a/pkgs/by-name/li/libopenglrecorder/package.nix
-+++ b/pkgs/by-name/li/libopenglrecorder/package.nix
-@@ -38,11 +38,11 @@ stdenv.mkDerivation {
-     libvorbis
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library allowing Optional async readback OpenGL frame buffer with optional audio recording";
-     homepage = "https://github.com/Benau/libopenglrecorder";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ OPNA2608 ];
--    platforms = with platforms; windows ++ linux;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    platforms = with lib.platforms; windows ++ linux;
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449658`
+Commit: [`8c129aba4faa99a9dc4c3668f06a6872de046b46`](https://github.com/NixOS/nixpkgs/commit/8c129aba4faa99a9dc4c3668f06a6872de046b46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c129aba4faa99a9dc4c3668f06a6872de046b46..pull/449658/head))
+Merge: [`b8d152031cbcfa9c7847062e8b0fecce5fa5e9a9`](https://github.com/NixOS/nixpkgs/commit/b8d152031cbcfa9c7847062e8b0fecce5fa5e9a9)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341478942
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- numbat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- numbat
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- numbat
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- numbat
