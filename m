@@ -1,27 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netbox_4_4: init at 4.4.2
-Date: Wed, 08 Oct 2025 12:12:30 +0000
-Message-ID: <440403.rc2413652671@nixpkgs.nixlore.dev>
-In-Reply-To: <440403.patch.5518f1e35f24@nixpkgs.nixlore.dev>
-References: <440403@nixpkgs.nixlore.dev> <440403.patch.5518f1e35f24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/trackpoint: add missing settings and update descriptions
+Date: Wed, 08 Oct 2025 12:24:53 +0000
+Message-ID: <440539.rc2413684779@nixpkgs.nixlore.dev>
+In-Reply-To: <440539.patch.a28041998dae@nixpkgs.nixlore.dev>
+References: <440539@nixpkgs.nixlore.dev> <440539.patch.a28041998dae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440403#discussion_r2413652671
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440539#discussion_r2413684779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbox_4_4/package.nix b/pkgs/by-name/ne/netbox_4_4/package.nix
-> @@ -0,0 +1,130 @@
+> diff --git a/nixos/modules/tasks/trackpoint.nix b/nixos/modules/tasks/trackpoint.nix
+> @@ -1,14 +1,14 @@
 > [...]
-> +  patches = [
-> +    ./custom-static-root.patch
-> +  ];
-> +
-> +  dependencies =
-> +    (
-> +      with py.pkgs;
-> +      [
+> +  config,
+> +  lib,
+> +  ...
+> +}:
+>  with lib;
+> -
+>  {
+>    ###### interface
 
-It's missing `sorl-thumbnail` and `colorama`, both added in 4.4.0. Without those, the `netbox_4_4` test fails for me.
+While we refactor, we could also remove with lib and that legacy comment
