@@ -1,25 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
-Date: Wed, 08 Oct 2025 16:45:29 +0000
-Message-ID: <440033.rc2414461962@nixpkgs.nixlore.dev>
-In-Reply-To: <440033.rc2387435667@nixpkgs.nixlore.dev>
-References: <440033@nixpkgs.nixlore.dev> <440033.rc2387435667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Wed, 08 Oct 2025 18:01:30 +0000
+Message-ID: <439591.rc2414630392@nixpkgs.nixlore.dev>
+In-Reply-To: <439591.patch.17a544d22035@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev> <439591.patch.17a544d22035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2414461962
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#discussion_r2414630392
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGo125Module,
-> +  nix-update-script,
-> +}:
-> +buildGo125Module rec {
+> diff --git a/pkgs/by-name/la/lampghost/package.nix b/pkgs/by-name/la/lampghost/package.nix
 
-You're right, it build after a rebase :+1:
+don't use finalAttrs.pname
