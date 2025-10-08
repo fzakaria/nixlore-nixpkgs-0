@@ -1,39 +1,24 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.faraday-agent-parameters-types: 1.8.1 -> 1.9.1
-Date: Wed, 08 Oct 2025 15:36:34 +0000
-Message-ID: <449969.patch.454597cb0f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <449969@nixpkgs.nixlore.dev>
-References: <449969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.126.0 -> 1.127.0
+Date: Wed, 08 Oct 2025 15:36:42 +0000
+Message-ID: <449827.c3382149605@nixpkgs.nixlore.dev>
+In-Reply-To: <449827@nixpkgs.nixlore.dev>
+References: <449827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449969/commits/454597cb0f7b2460d8b28b269a9b4cb448ea6728
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449827#issuecomment-3382149605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/infobyte/faraday_agent_parameters_types/blob/1.9.1/CHANGELOG.md
----
- .../python-modules/faraday-agent-parameters-types/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-index b30decb96819..03f1d435fbce 100644
---- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-+++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "faraday-agent-parameters-types";
--  version = "1.8.1";
-+  version = "1.9.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "faraday_agent_parameters_types";
-     inherit version;
--    hash = "sha256-o4N1op+beeoM0GGtcQGWNfFt6SMDohiNnOyD8lWzuk0=";
-+    hash = "sha256-PWO4wufHGIgAi1BHoM/+6ZjsUDB4oY26NsHOdNYYTJc=";
-   };
- 
-   pythonRelaxDeps = [ "validators" ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-449827-to-release-25.05 origin/release-25.05
+cd .worktree/backport-449827-to-release-25.05
+git switch --create backport-449827-to-release-25.05
+git cherry-pick -x 37ca1da7600b7634ea7d715244bcda18340c0ecf
+```
