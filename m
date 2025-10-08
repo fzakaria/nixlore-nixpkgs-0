@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/99] python3Packages.nicegui-highcharts: 2.1.0 -> 2.2.0
-Date: Wed, 08 Oct 2025 09:59:20 +0000
-Message-ID: <449842.patch.175e243bfcb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/99] epsonscan2: fix build with CMake 4
+Date: Wed, 08 Oct 2025 09:59:21 +0000
+Message-ID: <449842.patch.887847fa49ab@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/175e243bfcb7ebf7284549581a307aaca194b0c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/887847fa49abf3ddb9e9a19598fb78fe0c0b1d19
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../development/python-modules/nicegui-highcharts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ep/epsonscan2/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nicegui-highcharts/default.nix b/pkgs/development/python-modules/nicegui-highcharts/default.nix
-index 7dfd05482796..68d006d7d095 100644
---- a/pkgs/development/python-modules/nicegui-highcharts/default.nix
-+++ b/pkgs/development/python-modules/nicegui-highcharts/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "nicegui-highcharts";
--  version = "2.1.0";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zauberzeug";
-     repo = "nicegui-highcharts";
-     tag = "v${version}";
--    hash = "sha256-9COui3gqLZqJSeZyzazxQcOc2oM9Li+dLBoy5VcEKBw=";
-+    hash = "sha256-kP7wU0gZRmBtcMFPypkGowSK2s8B2UD8A2XyK87WqEU=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
+index 5c491a50f523..e153a8e76e9a 100644
+--- a/pkgs/by-name/ep/epsonscan2/package.nix
++++ b/pkgs/by-name/ep/epsonscan2/package.nix
+@@ -105,6 +105,9 @@ stdenv.mkDerivation {
+     # The non-free (Debian) packages uses this directory structure so do the same when compiling
+     # from source so we can easily merge them.
+     "-DCMAKE_INSTALL_LIBDIR=lib/${system}-gnu"
++    # There are many CMakeLists.txt files with various minimum versions. It's much easier to set this
++    # here, instead of substituting those everywhere
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+   ]
+   ++ lib.optionals (!withGui) [
+     "-DNO_GUI=ON"
