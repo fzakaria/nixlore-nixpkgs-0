@@ -1,56 +1,50 @@
-From: "meck" <meck@users.noreply.github.com>
+From: "meck" <Johan@meck.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseview: Update to fix CMAKE 4 build
-Date: Wed, 08 Oct 2025 09:25:23 +0000
-Message-ID: <449835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseview: Update to fix CMAKE 4 build
+Date: Wed, 08 Oct 2025 09:25:24 +0000
+Message-ID: <449835.patch.8b873d5e4251@nixpkgs.nixlore.dev>
+In-Reply-To: <449835@nixpkgs.nixlore.dev>
+References: <449835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449835/commits/8b873d5e4251c14d6e6007a468dc647909665ab7
 X-GitHub-Login: meck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- #445447
-
-Bump package as upstream has fixes
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../science/electronics/pulseview/default.nix       | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449835
-base-commit: 01e34769af6a9a57c5f223a627dc1d4d672cd7e3
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+index ff66e511ce21..b09c33482edb 100644
+--- a/pkgs/applications/science/electronics/pulseview/default.nix
++++ b/pkgs/applications/science/electronics/pulseview/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchgit,
++  fetchFromGitHub,
+   pkg-config,
+   cmake,
+   glib,
+@@ -24,12 +24,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "pulseview";
+-  version = "0.4.2-unstable-2024-03-14";
++  version = "0.4.2-unstable-2024-05-15";
+ 
+-  src = fetchgit {
+-    url = "git://sigrok.org/pulseview";
+-    rev = "d00efc65ef47090b71c4da12797056033bee795f";
+-    hash = "sha256-MwfMUqV3ejxesg+3cFeXVB5hwg4r0cOCgHJuH3ZLmNE=";
++  src = fetchFromGitHub {
++    owner = "sigrokproject";
++    repo = "pulseview";
++    rev = "e2fe9dfb91c7de85c410922ee9268c3f526bcc54";
++    hash = "sha256-b9pqtsF5J9MA7XMIgFZltrVqi64ZPObBTiaws3zSDRg=";
+   };
+ 
+   nativeBuildInputs = [
