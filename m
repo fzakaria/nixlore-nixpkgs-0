@@ -1,24 +1,80 @@
-From: "namebee" <namebee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 2.8 -> 2.11
-Date: Wed, 08 Oct 2025 06:21:29 +0000
-Message-ID: <449669.c3379845016@nixpkgs.nixlore.dev>
-In-Reply-To: <449669@nixpkgs.nixlore.dev>
-References: <449669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioshelly: 13.11.0 -> 13.12.0
+Date: Wed, 08 Oct 2025 06:22:30 +0000
+Message-ID: <449780.c3379849506@nixpkgs.nixlore.dev>
+In-Reply-To: <449780@nixpkgs.nixlore.dev>
+References: <449780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449669#issuecomment-3379845016
-X-GitHub-Login: namebee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449780#issuecomment-3379849506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 16 packages failed to build:
->
-> Are these packages already failing on the base branch, or are they breaking because of this PR?
+## `nixpkgs-review` result
 
-I am unable to build them on the master branch as well, it doesn't seem to be due to this PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`explorerscript` is failing due to a missing dependency: `pybind11<2.14,>=2.13.6`.
-`skytemple-ssb-debugger` is failing due to being dependent on `explorerscript`.
+Command: `nixpkgs-review pr 449780`
+Commit: `1103425c870dab9d888fcc8b253082e92a311c6e`
 
-`skytemple-dtef` and `skytemple-files` are failing due to the `armips` package failing to build: `Compatibility with CMake < 3.5 has been removed from CMake.`
+---
+### `x86_64-linux`
+
+  :white_check_mark: 54 packages built:
+
+- home-assistant-component-tests.acaia
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eq3btsmart
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.gardena_bluetooth
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.husqvarna_automower_ble
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.idasen_desk
+- home-assistant-component-tests.improv_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.iron_os
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.kulersky
+- home-assistant-component-tests.lamarzocco
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.leaone
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.medcom_ble
+- home-assistant-component-tests.melnor
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.motionblinds_ble
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.probe_plus
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- home-assistant-component-tests.zeroconf
+- python312Packages.aioshelly
+- python312Packages.aioshelly.dist
+- python313Packages.aioshelly
+- python313Packages.aioshelly.dist
