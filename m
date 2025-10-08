@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ov: 0.43.1 -> 0.44.0
-Date: Wed, 08 Oct 2025 13:21:33 +0000
-Message-ID: <449926.patch.90b118266bde@nixpkgs.nixlore.dev>
-In-Reply-To: <449926@nixpkgs.nixlore.dev>
-References: <449926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Wed, 08 Oct 2025 13:23:22 +0000
+Message-ID: <449821.c3381536275@nixpkgs.nixlore.dev>
+In-Reply-To: <449821@nixpkgs.nixlore.dev>
+References: <449821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449926/commits/90b118266bde5612f035ff273eddc3df643e4441
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449821#issuecomment-3381536275
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/ov/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Too many failures to merge I guess.
 
-diff --git a/pkgs/by-name/ov/ov/package.nix b/pkgs/by-name/ov/ov/package.nix
-index 8ee8d6fefbed..6d5668124ee4 100644
---- a/pkgs/by-name/ov/ov/package.nix
-+++ b/pkgs/by-name/ov/ov/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "ov";
--  version = "0.43.1";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "noborus";
-     repo = "ov";
-     tag = "v${version}";
--    hash = "sha256-G0oP+c/SBF2sFZnVrs+/3l+fvnmPtol3NP2XXsdcOro=";
-+    hash = "sha256-GsOxN+Ya90PeGdICbghj/eFJK7gOLAG/Bk0/zoStxgQ=";
-   };
- 
--  vendorHash = "sha256-Jko2nKmqx8ly6QLSKxarucpADHDoDG+Q6bRHR7w7yVk=";
-+  vendorHash = "sha256-faJjRFtnl7KdCAe+nFE793+cejQggauhJtvKdt9IRvY=";
- 
-   ldflags = [
-     "-s"
+Well, currently, `docling-core` is broken on `master`. So this PR is a net-positive of 16 fixed packages per platform.
