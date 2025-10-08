@@ -1,17 +1,15 @@
-From: "Masrepus" <Masrepus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-cli: Fix CMake 4 build issue
-Date: Wed, 08 Oct 2025 13:37:49 +0000
-Message-ID: <449631.c3381593462@nixpkgs.nixlore.dev>
-In-Reply-To: <449631@nixpkgs.nixlore.dev>
-References: <449631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.17.0_=E2=86=92_0.18.0?=
+Date: Wed, 08 Oct 2025 13:38:33 +0000
+Message-ID: <449557.merged.1759930713@nixpkgs.nixlore.dev>
+In-Reply-To: <449557@nixpkgs.nixlore.dev>
+References: <449557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449631#issuecomment-3381593462
-X-GitHub-Login: Masrepus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449557
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for handling this PR so quickly and for the warm welcome!
-
-I have a question regarding the general process, for the future: Would I as the PR author usually run `nixpkgs-review` and let it post the result, or is that something the "actual" reviewer would do, like @Sigmanificient did it here? Reading through the issue template checklist, it sounds a bit like I could/should have done it already from the start 🤔
+Merged into master as 208059a3e56361b445e6e6b19c7f21956bc7ed5c.
