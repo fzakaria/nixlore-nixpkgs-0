@@ -1,15 +1,38 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gnome-menus: 3.36.0 -> 3.38.1 (#447467)
+Subject: [PATCH 1/1] kew: 3.4.1 -> 3.5.2
 Date: Wed, 08 Oct 2025 16:20:50 +0000
-Message-ID: <449983.patch.af5f810de702@nixpkgs.nixlore.dev>
-In-Reply-To: <449983@nixpkgs.nixlore.dev>
-References: <449983@nixpkgs.nixlore.dev>
+Message-ID: <449984.patch.dac594a0029f@nixpkgs.nixlore.dev>
+In-Reply-To: <449984@nixpkgs.nixlore.dev>
+References: <449984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/af5f810de702aef6a3685dcdf6cf523aded9d1f3
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449984/commits/dac594a0029fbca54c93ac54ae3eb466dee2b4e0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit af5f810de702aef6a3685dcdf6cf523aded9d1f3 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/ke/kew/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+index 29c7a6d890be..c63c19e72355 100644
+--- a/pkgs/by-name/ke/kew/package.nix
++++ b/pkgs/by-name/ke/kew/package.nix
+@@ -33,13 +33,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kew";
+-  version = "3.4.1";
++  version = "3.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ravachol";
+     repo = "kew";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WJxSE3b/VYqDtmRkQhUfGaY7A9zQxUIgy4PswpVzDmU=";
++    hash = "sha256-vcH3TdZqEtkP7iN+KhlarGAORdHk16DgNI1mXlrizow=";
+   };
+ 
+   postPatch = ''
