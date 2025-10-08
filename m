@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 143.0.3-1 -> 143.0.4-1
-Date: Wed, 08 Oct 2025 13:01:05 +0000
-Message-ID: <449368.c3381408083@nixpkgs.nixlore.dev>
-In-Reply-To: <449368@nixpkgs.nixlore.dev>
-References: <449368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.5.0 -> 5.6.0
+Date: Wed, 08 Oct 2025 13:03:17 +0000
+Message-ID: <449549.c3381428262@nixpkgs.nixlore.dev>
+In-Reply-To: <449549@nixpkgs.nixlore.dev>
+References: <449549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449368#issuecomment-3381408083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449549#issuecomment-3381428262
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #449918
+@NixOS/nixpkgs-merge-bot merge
