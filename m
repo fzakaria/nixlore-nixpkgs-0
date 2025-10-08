@@ -1,51 +1,57 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
-Date: Wed, 08 Oct 2025 21:26:12 +0000
-Message-ID: <450065.c3383294986@nixpkgs.nixlore.dev>
-In-Reply-To: <450065@nixpkgs.nixlore.dev>
-References: <450065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniz: 3.0.2 -> 3.1.0
+Date: Wed, 08 Oct 2025 21:27:12 +0000
+Message-ID: <450072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#issuecomment-3383294986
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450072
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Affected packages:
+cc https://github.com/NixOS/nixpkgs/issues/445447
 
-- [x] `pkgs/development/haskell-modules/hackage-packages.nix` @NixOS/haskell
-- [x] `pkgs/development/compilers/chicken/5/overrides.nix` @corngood, @nagy, @konst-aa
-- [x] `pkgs/applications/editors/emacs/make-emacs.nix` @AndersonTorres @adisbladis @jwiegley @lovek323 @matthewbauer @panchoh
-- [x] `pkgs/applications/networking/remote/citrix-workspace/generic.nix` @flacks
-- [ ] `pkgs/by-name/al/alexandria/package.nix` @bot-wxt1221
-- [x] `pkgs/by-name/al/alfis/package.nix` @misuzu
-- [ ] `pkgs/by-name/oi/oidc-agent/package.nix` @xinyangli
-- [ ] `pkgs/by-name/am/am2rlauncher/package.nix` @peeley
-- [ ] `pkgs/by-name/sk/skytemple/package.nix` @marius851000
-- [ ] `pkgs/by-name/ko/komorebi/package.nix` @Kranzes
-- [ ] `pkgs/by-name/in/insulator2/package.nix` @tc-kaluza
-- [ ] `pkgs/by-name/xp/xplorer/package.nix` @dit7ya
-- [ ] `pkgs/by-name/bo/bookworm/package.nix` 
-- [ ] `pkgs/by-name/ho/holochain-launcher/package.nix` @steveeJ
-- [x] `pkgs/by-name/no/notes-up/package.nix` @davidak, @bobby285271
-- [ ] `pkgs/by-name/ry/rymcast/package.nix` 
-- [ ] `pkgs/by-name/bi/bitcomet/package.nix` 
-- [ ] `pkgs/by-name/sn/snippetexpandergui/package.nix` 
-- [ ] `pkgs/by-name/gn/gnome-inform7/package.nix` @fitzgibbon
-- [ ] `pkgs/by-name/to/tonelib-zoom/package.nix` 
-- [ ] `pkgs/by-name/de/desktop-postflop/package.nix` @TomaSajt
-- [ ] `pkgs/by-name/sq/squirreldisk/package.nix` @peret
-- [x] `pkgs/by-name/rq/rquickshare/package.nix` @PerchunPak, @luftmensch-luftmensch
-- [ ] `pkgs/by-name/ba/balsa/package.nix` @timon-schelling
-- [ ] `pkgs/by-name/so/sonobus/package.nix` @PowerUser64
-- [ ] `pkgs/by-name/ga/gamehub/package.nix` @pasqui23
-- [ ] `pkgs/by-name/re/restic-browser/package.nix` @js6pak
-- [ ] `pkgs/by-name/su/surf/package.nix` @joachifm
-- [x] `pkgs/by-name/ci/cinny-desktop/package.nix` @Qyriad, @ryand56
-- [x] `pkgs/by-name/me/meteo/package.nix` @bobby285271
-- [ ] `pkgs/by-name/we/webkit2-sharp/package.nix` @kevincox
-- [x] `pkgs/by-name/po/pot/package.nix` @linsui
-- [ ] `pkgs/by-name/mo/mouse-actions-gui/package.nix` @TomaSajt
-- [ ] `pkgs/by-name/en/en-croissant/package.nix` @TomaSajt
-- [x] `pkgs/by-name/na/nasc/package.nix` @davidak, @bobby285271
+Changelog: https://github.com/richgel999/miniz/releases/tag/3.1.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450072
+base-commit: 5ca9078d7f14bfe8b8a38646f53929902d957cc4
