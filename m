@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/99] sqlmap: 1.9.9 -> 1.9.10
-Date: Wed, 08 Oct 2025 09:59:25 +0000
-Message-ID: <449842.patch.47df0b119668@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/99] python3Packages.securityreporter: 1.2.0 -> 1.3.0
+Date: Wed, 08 Oct 2025 09:59:26 +0000
+Message-ID: <449842.patch.76e99685f289@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/47df0b1196685820dad180836bae52986d38c7dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/76e99685f289f82d372785884fa0d4086ca674d4
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
+ pkgs/development/python-modules/securityreporter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index f4cb6dc7aad7..79a5bd20f612 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/securityreporter/default.nix b/pkgs/development/python-modules/securityreporter/default.nix
+index 6397909880a1..0d400b9fd85b 100644
+--- a/pkgs/development/python-modules/securityreporter/default.nix
++++ b/pkgs/development/python-modules/securityreporter/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.9.9";
-+  version = "1.9.10";
+   pname = "securityreporter";
+-  version = "1.2.0";
++  version = "1.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7h9683YdzKT+oDToy9GW1+k7LoaHqBBZeLlXiCDelFA=";
-+    hash = "sha256-S5A/zjf5PpauzIU3BGiijgGEq7OrFoj13xkYAJgdnOA=";
+   disabled = pythonOlder "3.10";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "dongit-org";
+     repo = "python-reporter";
+     tag = "v${version}";
+-    hash = "sha256-fpsvjbPE6iaOmLxykGSkCjkhFTmb8xhXa8pDrWN66KM=";
++    hash = "sha256-YvUDgsKM0JUajp8JAR2vj30QsNtcGvADGCZ791ZZD/8=";
    };
  
    postPatch = ''
