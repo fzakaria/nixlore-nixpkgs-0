@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.35.6 -> 1.38.1
-Date: Wed, 08 Oct 2025 20:18:23 +0000
-Message-ID: <450035.merged.1759954703@nixpkgs.nixlore.dev>
-In-Reply-To: <450035@nixpkgs.nixlore.dev>
-References: <450035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: 1.4.0 -> 1.4.1
+Date: Wed, 08 Oct 2025 20:20:37 +0000
+Message-ID: <449878.r3316385065@nixpkgs.nixlore.dev>
+In-Reply-To: <449878@nixpkgs.nixlore.dev>
+References: <449878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450035
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449878#pullrequestreview-3316385065
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00ea474e1196f88fda19c86a67265351c4c16771.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
