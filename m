@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/99] python313Packages.aioshelly: 13.11.0 -> 13.12.0
-Date: Wed, 08 Oct 2025 09:59:32 +0000
-Message-ID: <449842.patch.1103425c870d@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/99] python313Packages.pyexploitdb: remove disabled
+Date: Wed, 08 Oct 2025 09:59:33 +0000
+Message-ID: <449842.patch.cda297b06ead@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/1103425c870dab9d888fcc8b253082e92a311c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/cda297b06ead5a1930ced0c987cbdc8fca266d2f
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aioshelly/compare/13.11.0...13.12.0
-
-Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/13.12.0
+Removed the restriction for Python versions older than 3.7.
 ---
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyexploitdb/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index 588291f38598..3ce0aea5b6c0 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "13.11.0";
-+  version = "13.12.0";
+diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
+index b5923f2c8d72..a6c09d40b976 100644
+--- a/pkgs/development/python-modules/pyexploitdb/default.nix
++++ b/pkgs/development/python-modules/pyexploitdb/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   gitpython,
+-  pythonOlder,
+   requests,
+   setuptools,
+ }:
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+   version = "0.2.101";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
-     tag = version;
--    hash = "sha256-Nx7CFGCQ5lJO21fjkR5yis3Rh+TzqWKAiK52BaKBAts=";
-+    hash = "sha256-ajo7Uu9U2Xowncb4hF95Gx6YbVjTxY4a52mlU4yOy/0=";
-   };
- 
-   build-system = [ setuptools ];
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchPypi {
+     pname = "pyExploitDb";
+     inherit version;
