@@ -1,55 +1,98 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Dan Lock" <codenil@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/99] python313Packages.dvc-objects: modernize
+Subject: [PATCH 1/1] walker: 0.13.26 -> 2.2.0
 Date: Wed, 08 Oct 2025 09:59:47 +0000
-Message-ID: <449842.patch.f1c7e4ac62b5@nixpkgs.nixlore.dev>
-In-Reply-To: <449842@nixpkgs.nixlore.dev>
-References: <449842@nixpkgs.nixlore.dev>
+Message-ID: <449843.patch.5eb3a96298a5@nixpkgs.nixlore.dev>
+In-Reply-To: <449843@nixpkgs.nixlore.dev>
+References: <449843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/f1c7e4ac62b5f19543bf74884d569ac8e29821d2
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449843/commits/5eb3a96298a5c0f7da9a5a3099534a7501b06c96
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dvc-objects/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/wa/walker/package.nix | 37 +++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-objects/default.nix b/pkgs/development/python-modules/dvc-objects/default.nix
-index 4e2404004b12..a2a504e6be54 100644
---- a/pkgs/development/python-modules/dvc-objects/default.nix
-+++ b/pkgs/development/python-modules/dvc-objects/default.nix
-@@ -3,11 +3,9 @@
-   buildPythonPackage,
+diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
+index 9317933de3ab..f41ccb991a69 100644
+--- a/pkgs/by-name/wa/walker/package.nix
++++ b/pkgs/by-name/wa/walker/package.nix
+@@ -1,30 +1,34 @@
+ {
+   lib,
+-  buildGoModule,
++  rustPlatform,
    fetchFromGitHub,
-   fsspec,
--  funcy,
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
--  pythonOlder,
-   reflink,
-   setuptools-scm,
-   shortuuid,
-@@ -18,8 +16,6 @@ buildPythonPackage rec {
-   version = "5.1.2";
-   pyproject = true;
+   pkg-config,
+-  vips,
++  protobuf,
++  glib,
+   gobject-introspection,
+   wrapGAppsHook4,
+   gtk4,
+   gtk4-layer-shell,
++  gdk-pixbuf,
++  graphene,
++  cairo,
++  pango,
++  poppler,
+   nix-update-script,
+-  libqalculate,
+ }:
  
--  disabled = pythonOlder "3.8";
--
+-buildGoModule rec {
++rustPlatform.buildRustPackage rec {
+   pname = "walker";
+-  version = "0.13.26";
++  version = "2.2.0";
+ 
    src = fetchFromGitHub {
-     owner = "iterative";
-     repo = "dvc-objects";
-@@ -32,9 +28,9 @@ buildPythonPackage rec {
-       --replace " --benchmark-skip" ""
-   '';
+     owner = "abenz1267";
+     repo = "walker";
+     rev = "v${version}";
+-    hash = "sha256-LslpfHXj31Lvq+26ZDzCTaGBbxmp7yXlgKT+uwUEEts=";
++    hash = "sha256-cSRd4ncUWjB59nRqY0X0eXioOIL7q7PwgOQggE54lTI=";
+   };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
+-  vendorHash = "sha256-N7lNxO/l3E1BlSSbSiQjrDPy2sWwk4G4JYlUArmMJxs=";
+-  subPackages = [ "cmd/walker.go" ];
++  cargoHash = "sha256-Nm7KxZBvQOk4gOJCtMyMVASepJDrVmogHqv6Tc1r33Q=";
  
--  propagatedBuildInputs = [ fsspec ] ++ lib.optionals (pythonOlder "3.12") [ funcy ];
-+  dependencies = [ fsspec ];
+   passthru.updateScript = nix-update-script { };
  
-   nativeCheckInputs = [
-     pytest-asyncio
+@@ -32,21 +36,26 @@ buildGoModule rec {
+     pkg-config
+     gobject-introspection
+     wrapGAppsHook4
++    protobuf
+   ];
+ 
+   buildInputs = [
++    glib
+     gtk4
+-    vips
+     gtk4-layer-shell
+-    libqalculate
++    gdk-pixbuf
++    graphene
++    cairo
++    pango
++    poppler
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Wayland-native application runner";
+     homepage = "https://github.com/abenz1267/walker";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ donovanglover ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ donovanglover ];
+     mainProgram = "walker";
+   };
+ }
