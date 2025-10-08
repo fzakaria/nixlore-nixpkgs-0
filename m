@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wadsaek" <wadsaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Wed, 08 Oct 2025 13:23:16 +0000
-Message-ID: <445407.r3314711516@nixpkgs.nixlore.dev>
-In-Reply-To: <445407@nixpkgs.nixlore.dev>
-References: <445407@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Wed, 08 Oct 2025 14:26:00 +0000
+Message-ID: <445447.c3381806850@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#pullrequestreview-3314711516
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3381806850
+X-GitHub-Login: wadsaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+netcoredbg is affected as per #449448
