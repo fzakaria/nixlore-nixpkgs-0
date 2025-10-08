@@ -1,24 +1,31 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Wed, 08 Oct 2025 10:45:41 +0000
-Message-ID: <449689.rc2413435397@nixpkgs.nixlore.dev>
-In-Reply-To: <449689.rc2413082007@nixpkgs.nixlore.dev>
-References: <449689@nixpkgs.nixlore.dev> <449689.rc2413082007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pydevccu: 0.1.17 -> 0.1.18
+Date: Wed, 08 Oct 2025 10:45:57 +0000
+Message-ID: <449856.c3380931913@nixpkgs.nixlore.dev>
+In-Reply-To: <449856@nixpkgs.nixlore.dev>
+References: <449856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#discussion_r2413435397
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449856#issuecomment-3380931913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch b/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch
+## `nixpkgs-review` result
 
-@jtojnar Yes, so when building `gtk3-x11` for some reason `HAVE_SINCOS` evaluates to true on Clang (I am aware it's a GNU extension, not sure it got added to LLVM/Clang at some point),  so I had to manually exclude it by saying:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```c
-#if defined(HAVE_SINCOS) && !defined(__clang__)
-// [...]
-```
+Command: `nixpkgs-review pr 449856`
+Commit: `301c6ce2f7d69d019533aed4aedcb11a2d5eba60`
 
-That's the main difference between the upstream patch and mine
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-custom-components.homematicip_local
+- python313Packages.aiohomematic
+- python313Packages.aiohomematic.dist
+- python313Packages.pydevccu
+- python313Packages.pydevccu.dist
