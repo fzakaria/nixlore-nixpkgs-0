@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plopp: 25.09.0 -> 25.10.0
-Date: Wed, 08 Oct 2025 11:04:04 +0000
-Message-ID: <449802.c3380994449@nixpkgs.nixlore.dev>
-In-Reply-To: <449802@nixpkgs.nixlore.dev>
-References: <449802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siesta: fix build with cmake4
+Date: Wed, 08 Oct 2025 11:04:16 +0000
+Message-ID: <449839.c3380995265@nixpkgs.nixlore.dev>
+In-Reply-To: <449839@nixpkgs.nixlore.dev>
+References: <449839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449802#issuecomment-3380994449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449839#issuecomment-3380995265
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449802`
-Commit: [`17598e12b1c6c1497f607cbc87c6c16fbc0e3f69`](https://github.com/NixOS/nixpkgs/commit/17598e12b1c6c1497f607cbc87c6c16fbc0e3f69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17598e12b1c6c1497f607cbc87c6c16fbc0e3f69..pull/449802/head))
-Merge: [`49ab488d268933d1df6b22bb296907c88178825b`](https://github.com/NixOS/nixpkgs/commit/49ab488d268933d1df6b22bb296907c88178825b)
+Command: `nixpkgs-review pr 449839`
+Commit: [`386171f24a955bd9d85c0508aae0b46e54d82f96`](https://github.com/NixOS/nixpkgs/commit/386171f24a955bd9d85c0508aae0b46e54d82f96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/386171f24a955bd9d85c0508aae0b46e54d82f96..pull/449839/head))
+Merge: [`76ea9f0d19827cf5441fe07c9a6a72b93790af03`](https://github.com/NixOS/nixpkgs/commit/76ea9f0d19827cf5441fe07c9a6a72b93790af03)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341467164
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341463497
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
+- siesta
+- siesta-mpi
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
+:white_check_mark: *No rebuilds*
