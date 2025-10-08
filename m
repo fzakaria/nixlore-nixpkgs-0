@@ -1,23 +1,40 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdfarranger
-Date: Wed, 08 Oct 2025 20:25:16 +0000
-Message-ID: <449804.c3383105626@nixpkgs.nixlore.dev>
-In-Reply-To: <449804@nixpkgs.nixlore.dev>
-References: <449804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 6.0.2 -> 6.0.4
+Date: Wed, 08 Oct 2025 20:25:52 +0000
+Message-ID: <450040.c3383107414@nixpkgs.nixlore.dev>
+In-Reply-To: <450040@nixpkgs.nixlore.dev>
+References: <450040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449804#issuecomment-3383105626
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450040#issuecomment-3383107414
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bisect says that an imagemagick update is to blame:
-```
-# possible first bad commit: [8d3793dea975e6b46f053ae2c33c02e40a8f53ee] imagemagick: 7.1.2-4 -> 7.1.2-5
-# possible first bad commit: [3af3007b86fa43d8f604849c0b4ef38d8b93597e] nixos/gpu-screen-recorder: Use getExe instead of building paths (#448499)
-# possible first bad commit: [e8485c700cd060d751d9208bb6440ae9a7b580df] python3Packages.jupyterhub: 5.3.0 -> 5.4.0 (#449218)
-# possible first bad commit: [75cb7d9bd79cee65347de3c40850f6f3ec4e7eaa] imagemagick: 7.1.2-3 -> 7.1.2-4 (#449167)
-# possible first bad commit: [b5125315ff9b87f7bb052f736ce5cf7fe6ba06d3] imagemagick: 7.1.2-3 -> 7.1.2-4
-```
-unfortunately the 7.1.2-4 tag of imagemagick was removed from the internet, so I had to skip some commits in between.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450040`
+Commit: `fed3d7758a7f32bd97349324625568129950e4d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- apkleaks
+- apkleaks.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- iaito
+- jadx
+- python312Packages.r2pipe
+- python312Packages.r2pipe.dist
+- python313Packages.r2pipe
+- python313Packages.r2pipe.dist
+- quark-engine
+- quark-engine.dist
+- radare2
