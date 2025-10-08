@@ -1,34 +1,35 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] notes-up: drop
-Date: Wed, 08 Oct 2025 23:34:11 +0000
-Message-ID: <450115.patch.e051f3131e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] meteo: drop
+Date: Wed, 08 Oct 2025 23:34:12 +0000
+Message-ID: <450115.patch.993594b6a86c@nixpkgs.nixlore.dev>
 In-Reply-To: <450115@nixpkgs.nixlore.dev>
 References: <450115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450115/commits/e051f3131e345f4b81a7983d27b476fcc19cd4ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450115/commits/993594b6a86cdee3a9ef7c0aebc455f2a57329e2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/notes-up/package.nix | 74 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 74 deletions(-)
- delete mode 100644 pkgs/by-name/no/notes-up/package.nix
+ pkgs/by-name/me/meteo/package.nix | 72 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 72 deletions(-)
+ delete mode 100644 pkgs/by-name/me/meteo/package.nix
 
-diff --git a/pkgs/by-name/no/notes-up/package.nix b/pkgs/by-name/no/notes-up/package.nix
+diff --git a/pkgs/by-name/me/meteo/package.nix b/pkgs/by-name/me/meteo/package.nix
 deleted file mode 100644
-index 291ad6f6681d..000000000000
---- a/pkgs/by-name/no/notes-up/package.nix
+index c7e6027a2ecf..000000000000
+--- a/pkgs/by-name/me/meteo/package.nix
 +++ /dev/null
-@@ -1,74 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
+-  fetchFromGitLab,
 -  nix-update-script,
+-  appstream,
 -  desktop-file-utils,
 -  meson,
 -  ninja,
@@ -36,29 +37,28 @@ index 291ad6f6681d..000000000000
 -  python3,
 -  vala,
 -  wrapGAppsHook3,
--  discount,
 -  glib,
+-  glib-networking,
 -  gtk3,
--  gtksourceview4,
--  gtkspell3,
--  libgee,
--  pantheon,
--  sqlite,
+-  json-glib,
+-  libappindicator,
+-  libsoup_2_4,
 -  webkitgtk_4_0,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "notes-up";
--  version = "2.0.6";
+-  pname = "meteo";
+-  version = "0.9.9.3";
 -
--  src = fetchFromGitHub {
--    owner = "Philip-Scott";
--    repo = "Notes-up";
+-  src = fetchFromGitLab {
+-    owner = "bitseater";
+-    repo = "meteo";
 -    rev = version;
--    sha256 = "sha256-t9BCtdWd2JLrKTcmri1Lgl5RLBYD2xWCtMxoVXz0XPk=";
+-    hash = "sha256-hubKusrs0Hh8RryoEI29pnhTSNsIbtGMltlH4qoM6gE=";
 -  };
 -
 -  nativeBuildInputs = [
+-    appstream
 -    desktop-file-utils
 -    meson
 -    ninja
@@ -69,14 +69,12 @@ index 291ad6f6681d..000000000000
 -  ];
 -
 -  buildInputs = [
--    discount
 -    glib
+-    glib-networking # see #311066
 -    gtk3
--    gtksourceview4
--    gtkspell3
--    libgee
--    pantheon.granite
--    sqlite
+-    json-glib
+-    libappindicator
+-    libsoup_2_4
 -    webkitgtk_4_0
 -  ];
 -
@@ -90,23 +88,23 @@ index 291ad6f6681d..000000000000
 -  };
 -
 -  meta = with lib; {
--    description = "Markdown notes editor and manager designed for elementary OS";
--    homepage = "https://github.com/Philip-Scott/Notes-up";
--    license = licenses.gpl2Only;
--    teams = [ teams.pantheon ];
+-    description = "Know the forecast of the next hours & days";
+-    homepage = "https://gitlab.com/bitseater/meteo";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ bobby285271 ];
 -    platforms = platforms.linux;
--    mainProgram = "com.github.philip_scott.notes-up";
+-    mainProgram = "com.gitlab.bitseater.meteo";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6fa74f0f033d..ab3f928d9681 100644
+index ab3f928d9681..669fa9858d29 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1797,6 +1797,7 @@ mapAliases {
-   };
-   nettools = net-tools; # Added 2025-06-11
-   newt-go = fosrl-newt; # Added 2025-06-24
-+  notes-up = throw "'notes-up' has been removed as it was unmaintained and depends on deprecated webkitgtk_4_0"; # Added 2025-10-09
-   notify-sharp = throw "'notify-sharp' has been removed as it was unmaintained and depends on deprecated dbus-sharp versions"; # Added 2025-08-25
-   nextcloud30 = throw ''
-     Nextcloud v30 has been removed from `nixpkgs` as the support for is dropped
+@@ -1697,6 +1697,7 @@ mapAliases {
+   memorymappingHook = throw "memorymapping has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
+   memstream = throw "memstream has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
+   memstreamHook = throw "memstream has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
++  meteo = throw "'meteo' has been removed as it was unmaintained and depends on deprecated webkitgtk_4_0"; # Added 2025-10-09
+   mhwaveedit = throw "'mkwaveedit' has been removed due to lack of maintenance upstream. Consider using 'audacity' or 'tenacity' instead"; # Added 2024-09-15
+   microcodeAmd = microcode-amd; # Added 2024-09-08
+   microcodeIntel = microcode-intel; # Added 2024-09-08
