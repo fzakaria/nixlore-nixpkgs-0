@@ -1,40 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/99] python3Packages.kasa-crypt: 0.6.3 -> 1.1.0
-Date: Wed, 08 Oct 2025 09:58:59 +0000
-Message-ID: <449842.patch.55975041b806@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/99] monkeysAudio: 11.53 -> 11.54
+Date: Wed, 08 Oct 2025 09:59:00 +0000
+Message-ID: <449842.patch.f4cd2b4c2687@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/55975041b8068daabbd91beace3d6f664edc5e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/f4cd2b4c268777470e3df35898bc8dd6a13e83a9
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kasa-crypt/default.nix | 4 ++--
+ pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kasa-crypt/default.nix b/pkgs/development/python-modules/kasa-crypt/default.nix
-index 3aac26418377..ecc9aea35eb3 100644
---- a/pkgs/development/python-modules/kasa-crypt/default.nix
-+++ b/pkgs/development/python-modules/kasa-crypt/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
+index 928ceee0abcf..80889bb794ab 100644
+--- a/pkgs/by-name/mo/monkeysAudio/package.nix
++++ b/pkgs/by-name/mo/monkeysAudio/package.nix
+@@ -6,12 +6,12 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "kasa-crypt";
--  version = "0.6.3";
-+  version = "1.1.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "11.53";
++  version = "11.54";
+   pname = "monkeys-audio";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "kasa-crypt";
-     tag = "v${version}";
--    hash = "sha256-PQycv0JHXKIEzuKVnXoyuU/BfKG19r3eDE4rYDiYYaY=";
-+    hash = "sha256-rSRLrlV3QLatI2G8sd2jDwd6U8k4MrJil62ki1kNEMc=";
+   src = fetchzip {
+     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
+-    hash = "sha256-g1I63K67upEL0in1NceayLDTQgmx4LAHd0eA0MYEp44=";
++    hash = "sha256-6QYy0AKzh1dA2Myy3i2/0Dw/v6qrZFLLGS2WAiCOgRo=";
+     stripRoot = false;
    };
  
-   build-system = [
