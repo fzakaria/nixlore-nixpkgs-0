@@ -1,19 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] uctodata: 0.4 -> 0.11
-Date: Wed, 08 Oct 2025 18:54:58 +0000
-Message-ID: <450024.c3382817005@nixpkgs.nixlore.dev>
-In-Reply-To: <450024@nixpkgs.nixlore.dev>
-References: <450024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gotosocial: 0.19.2 -> 0.20.0
+Date: Wed, 08 Oct 2025 18:55:22 +0000
+Message-ID: <450020.r3316121879@nixpkgs.nixlore.dev>
+In-Reply-To: <450020@nixpkgs.nixlore.dev>
+References: <450020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024#issuecomment-3382817005
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450020#pullrequestreview-3316121879
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need reverse dependency updates.
-Not sure how r-ryantm behaves in this regard, but I'm ok to wait and see whether more turn up.
+Approved.
 
-Context
-- Updater changed: https://github.com/NixOS/nixpkgs/pull/449618#pullrequestreview-3315310430
+Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
