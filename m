@@ -1,15 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weylus: unstable-2025-02-24 -> unstable-2025-10-08
-Date: Wed, 08 Oct 2025 15:25:52 +0000
-Message-ID: <449822.r3315316515@nixpkgs.nixlore.dev>
-In-Reply-To: <449822@nixpkgs.nixlore.dev>
-References: <449822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus: 5.25.0 -> 5.26.0
+Date: Wed, 08 Oct 2025 15:25:55 +0000
+Message-ID: <449824.r3315400123@nixpkgs.nixlore.dev>
+In-Reply-To: <449824@nixpkgs.nixlore.dev>
+References: <449824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449822#pullrequestreview-3315316515
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449824#pullrequestreview-3315400123
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: undefined-moe <undefined-moe@users.noreply.github.com>
