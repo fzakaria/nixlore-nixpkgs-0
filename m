@@ -1,24 +1,51 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesuite: fix build with cmake 4
-Date: Wed, 08 Oct 2025 21:47:26 +0000
-Message-ID: <449680.rc2415104463@nixpkgs.nixlore.dev>
-In-Reply-To: <449680.rc2414686189@nixpkgs.nixlore.dev>
-References: <449680@nixpkgs.nixlore.dev> <449680.rc2414686189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acc: fix build with cmake 4
+Date: Wed, 08 Oct 2025 21:47:57 +0000
+Message-ID: <449710.c3383351448@nixpkgs.nixlore.dev>
+In-Reply-To: <449710@nixpkgs.nixlore.dev>
+References: <449710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449680#discussion_r2415104463
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449710#issuecomment-3383351448
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/limesuite/default.nix b/pkgs/applications/radio/limesuite/default.nix
-> @@ -25,6 +26,13 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-f1cXrkVCIc1MqTvlCUBFqzHLhIVueybVxipNZRlF2gE=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      url = "https://github.com/myriadrf/LimeSuite/commit/4e5ad459d50c922267a008e5cecb3efdbff31f09.patch?full_index=1";
+## `nixpkgs-review` result
 
-No, this is on purpose. Without the full_index=1 the file can change, see the warning here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches and https://github.com/NixOS/nixpkgs/issues/257446
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449710`
+Commit: [`19a3458b609d82c5ab102fa2e9704de4385b3faf`](https://github.com/NixOS/nixpkgs/commit/19a3458b609d82c5ab102fa2e9704de4385b3faf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19a3458b609d82c5ab102fa2e9704de4385b3faf..pull/449710/head))
+Merge: [`bab02a8351a5dc89c1b387b4cf4cf52ede41b6c3`](https://github.com/NixOS/nixpkgs/commit/bab02a8351a5dc89c1b387b4cf4cf52ede41b6c3)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/18358698450
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- acc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- acc
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- acc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- acc
