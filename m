@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinocchio: 3.7.0 -> 3.8.0
-Date: Wed, 08 Oct 2025 10:23:40 +0000
-Message-ID: <449853.patch.25c38ea9a20b@nixpkgs.nixlore.dev>
-In-Reply-To: <449853@nixpkgs.nixlore.dev>
-References: <449853@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: Tray icon missing
+Date: Wed, 08 Oct 2025 10:24:57 +0000
+Message-ID: <449783.c3380846516@nixpkgs.nixlore.dev>
+In-Reply-To: <449783@nixpkgs.nixlore.dev>
+References: <449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449853/commits/25c38ea9a20b224ac82ef09cf911b968f637ab93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449783#issuecomment-3380846516
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinocchio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
-index 3d58ce177cd8..366f17d77374 100644
---- a/pkgs/by-name/pi/pinocchio/package.nix
-+++ b/pkgs/by-name/pi/pinocchio/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pinocchio";
--  version = "3.7.0";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = "pinocchio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MykHbHSXY/eJ1+8v0hptiXeVmglU9/wImimiuByw0tE=";
-+    hash = "sha256-2oMP653fJ7Msk+IB8whRk2L8xkAmRdDeMLPJyyD99OQ=";
-   };
- 
-   outputs = [
+Related to https://github.com/NixOS/nixpkgs/issues/443580
