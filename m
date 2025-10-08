@@ -1,15 +1,27 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: winboat
-Date: Wed, 08 Oct 2025 07:17:59 +0000
-Message-ID: <440321.closed.1759907879@nixpkgs.nixlore.dev>
-In-Reply-To: <440321@nixpkgs.nixlore.dev>
-References: <440321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netbox_4_4: init at 4.4.2
+Date: Wed, 08 Oct 2025 09:28:49 +0000
+Message-ID: <440403.rc2413210518@nixpkgs.nixlore.dev>
+In-Reply-To: <440403.patch.5518f1e35f24@nixpkgs.nixlore.dev>
+References: <440403@nixpkgs.nixlore.dev> <440403.patch.5518f1e35f24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440321
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440403#discussion_r2413210518
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -113,9 +107,9 @@
+> [...]
+>    Changelog: https://github.com/podofo/podofo/blob/1.0.0/CHANGELOG.md, API-Migration-Guide: https://github.com/podofo/podofo/blob/1.0.0/API-MIGRATION.md.
+>  
+> -- NetBox was updated to `>= 4.3.0`. Have a look at the breaking changes
+> -  of the [4.3 release](https://github.com/netbox-community/netbox/releases/tag/v4.2.0),
+> -  make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_3;` in your configuration.
+> +- NetBox was updated to `>= 4.4.0`. Have a look at the breaking changes
+> +  of the [4.4 release](https://github.com/netbox-community/netbox/releases/tag/v4.4.0),
+> +  make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_4;` in your configuration.
+
+Can you mention both the 4.3.0 and 4.4.0 release notes? Since the 4.3.0 is the one with breaking changes
