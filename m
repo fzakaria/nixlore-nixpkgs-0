@@ -1,83 +1,74 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] webkit2-sharp: drop
-Date: Wed, 08 Oct 2025 20:46:22 +0000
-Message-ID: <450065.patch.5ea873fa2ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] emacs30: Mark broken with webkitgtk and switch to webkitgtk_4_1
+Date: Wed, 08 Oct 2025 20:46:23 +0000
+Message-ID: <450065.patch.87f93d54c572@nixpkgs.nixlore.dev>
 In-Reply-To: <450065@nixpkgs.nixlore.dev>
 References: <450065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065/commits/5ea873fa2ebd540aede3cc24cce6a26e5bbdb4a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065/commits/87f93d54c572c70f5e4c69eb82f0a7ece26ac9f6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unused and it depends on `webkitgtk_4_0` about to be dropped.
----
- pkgs/by-name/we/webkit2-sharp/package.nix | 57 -----------------------
- 1 file changed, 57 deletions(-)
- delete mode 100644 pkgs/by-name/we/webkit2-sharp/package.nix
+We are removing `webkitgtk_4_0` let’s switch to 4.1 since emacs supports both.
 
-diff --git a/pkgs/by-name/we/webkit2-sharp/package.nix b/pkgs/by-name/we/webkit2-sharp/package.nix
-deleted file mode 100644
-index e50da66aa854..000000000000
---- a/pkgs/by-name/we/webkit2-sharp/package.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{
--  stdenv,
--  autoreconfHook,
--  fetchFromGitHub,
--  gtk-sharp-3_0,
--  lib,
--  libxslt,
--  mono,
--  pkg-config,
+Though the build system caps it to unmaintained versions:
+
+    > checking for webkit2gtk-4.1 >= 2.12 webkit2gtk-4.1 < 2.41.92... no
+    > checking for webkit2gtk-4.0 >= 2.12 webkit2gtk-4.0 < 2.41.92... no
+    > configure: error: xwidgets requested but WebKitGTK+ or WebKit framework not found.
+
+Let’s also mark webkitgtk support as broken.
+
+(It is disabled by default since a755ead8efa1716cf72cdbe552835270281d65a6.)
+
+Co-authored-by: Lin Jian <me@linj.tech>
+---
+ pkgs/applications/editors/emacs/make-emacs.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index bace8a010ee1..cc082bf5a22d 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -60,7 +60,7 @@
+   systemdLibs,
+   tree-sitter,
+   texinfo,
 -  webkitgtk_4_0,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "webkit2-sharp";
--  version = "a59fd76dd730432c76b12ee6347ea66567107ab9";
--
--  src = fetchFromGitHub {
--    owner = "hbons";
--    repo = "webkit2-sharp";
--    rev = version;
--    sha256 = "sha256:0a7vx81zvzn2wq4q2mqrxvlps1mqk28lm1gpfndqryxm4iiw28vc";
--  };
--
--  nativeBuildInputs = [
--    autoreconfHook
--    libxslt
--    mono
--    pkg-config
--  ];
--
--  buildInputs = [
--    gtk-sharp-3_0
++  webkitgtk_4_1,
+   wrapGAppsHook3,
+   zlib,
+ 
+@@ -141,6 +141,8 @@ let
+   ++ lib.optionals (stdenv.cc ? cc.lib.libgcc) [
+     "${lib.getLib stdenv.cc.cc.lib.libgcc}/lib"
+   ];
++
++  withWebkitgtk = withXwidgets && stdenv.hostPlatform.isLinux;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname =
+@@ -351,8 +353,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals withXinput2 [
+     libXi
+   ]
+-  ++ lib.optionals (withXwidgets && stdenv.hostPlatform.isLinux) [
 -    webkitgtk_4_0
--  ];
--
--  postPatch = ''
--    # Workaround build failure with WebKitGTK 2.40.0
--    # https://github.com/hbons/webkit2-sharp/issues/6
--    substituteInPlace sources/webkit2-sharp-api.raw --replace \
--      '<field cname="parentInstance" access="public" writeable="false" readable="true" name="ParentInstance" type="GtkContainer*"/>' \
--      '<field cname="parent" access="public" writeable="false" readable="true" name="Parent" type="GtkContainer*"/>'
--  '';
--
--  ac_cv_path_MONODOCER = "no";
--  installFlags = [ "GAPIXMLDIR=/tmp/gapixml" ];
--
--  passthru = {
--    webkitgtk = webkitgtk_4_0;
--  };
--
--  meta = {
--    description = "C# bindings for WebKit 2 with GTK+ 3";
--    homepage = "https://github.com/hbons/webkit2-sharp";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ kevincox ];
--  };
--}
++  ++ lib.optionals withWebkitgtk [
++    webkitgtk_4_1
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     sigtool
+@@ -504,7 +506,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    broken = withNativeCompilation && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
++    broken =
++      (withNativeCompilation && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) || withWebkitgtk;
+     knownVulnerabilities = lib.optionals (lib.versionOlder version "30") [
+       "CVE-2024-53920 CVE-2025-1244, please use newer versions such as emacs30"
+     ];
