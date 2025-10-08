@@ -1,83 +1,22 @@
-From: "K900" <me@0upti.me>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.polaris-mqtt: fix filename
-Date: Wed, 08 Oct 2025 18:19:08 +0000
-Message-ID: <450015.patch.53d1f7335dee@nixpkgs.nixlore.dev>
-In-Reply-To: <450015@nixpkgs.nixlore.dev>
-References: <450015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
+Date: Wed, 08 Oct 2025 18:19:51 +0000
+Message-ID: <449925.r3315941946@nixpkgs.nixlore.dev>
+In-Reply-To: <449925@nixpkgs.nixlore.dev>
+References: <449925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450015/commits/53d1f7335deece22cacb8d54ce34f0be27ea83ee
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#pullrequestreview-3315941946
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../polaris-mqtt/default.nix                  | 25 -------------------
- .../polaris-mqtt/package.nix                  | 25 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/servers/home-assistant/custom-components/polaris-mqtt/default.nix
- create mode 100644 pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+Changes requested.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/default.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/default.nix
-deleted file mode 100644
-index fcac276d5358..000000000000
---- a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{
--  lib,
--  buildHomeAssistantComponent,
--  fetchFromGitHub,
--}:
--
--buildHomeAssistantComponent rec {
--  owner = "samoswall";
--  domain = "polaris";
--  version = "1.0.10";
--
--  src = fetchFromGitHub {
--    owner = "samoswall";
--    repo = "polaris-mqtt";
--    tag = "v${version}";
--    hash = "sha256-GxNGZISV/YjMLH2hpoyuyKGvRDiZ3ejI2eJ7o00dqK8=";
--  };
--
--  meta = {
--    description = "Polaris IQ Home devices integration to Home Assistant";
--    homepage = "https://github.com/samoswall/polaris-mqtt";
--    license = lib.licenses.gpl3Only;
--    maintainers = [ lib.maintainers.k900 ];
--  };
--}
-diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-new file mode 100644
-index 000000000000..fcac276d5358
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "samoswall";
-+  domain = "polaris";
-+  version = "1.0.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "samoswall";
-+    repo = "polaris-mqtt";
-+    tag = "v${version}";
-+    hash = "sha256-GxNGZISV/YjMLH2hpoyuyKGvRDiZ3ejI2eJ7o00dqK8=";
-+  };
-+
-+  meta = {
-+    description = "Polaris IQ Home devices integration to Home Assistant";
-+    homepage = "https://github.com/samoswall/polaris-mqtt";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.k900 ];
-+  };
-+}
+Good start, but most of these utilities wouldn't be usable on all systems. Needs:
+
+1. provide executable in buildInput to patch shebangs of some of the executables so they run at all on NixOS
+2. Patch the locations of executables to the nix store
+3. Either optionally or unconditoinally add gnutls so the crypto util can be build
+4. Add dtc to build inputs so libfdt can be accessed.
