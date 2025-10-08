@@ -1,24 +1,33 @@
-From: "sunworms" <sunworms@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgba: fix cmake 4 for mgba
-Date: Wed, 08 Oct 2025 10:44:13 +0000
-Message-ID: <449851.rc2413432114@nixpkgs.nixlore.dev>
-In-Reply-To: <449851.rc2413425500@nixpkgs.nixlore.dev>
-References: <449851@nixpkgs.nixlore.dev> <449851.rc2413425500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.45.0 -> 1.46.0
+Date: Wed, 08 Oct 2025 10:44:39 +0000
+Message-ID: <449855.c3380923931@nixpkgs.nixlore.dev>
+In-Reply-To: <449855@nixpkgs.nixlore.dev>
+References: <449855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449851#discussion_r2413432114
-X-GitHub-Login: sunworms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449855#issuecomment-3380923931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mg/mgba/package.nix b/pkgs/by-name/mg/mgba/package.nix
-> @@ -34,8 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
->    src = fetchFromGitHub {
->      owner = "mgba-emu";
->      repo = "mgba";
-> -    tag = finalAttrs.version;
-> -    hash = "sha256-Za2o06odeisnrE3i7w54OeaPXHscZAaD1+EXii7bnuk=";
-> +    rev = "e95b81f1f7b95161fbda81fa5e931e3bcb193ccf";
+## `nixpkgs-review` result
 
-done!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449855`
+Commit: `29f902006c29220a2d006579d18f3556be643fcd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- authentik
+- prowler
+- prowler.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist
