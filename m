@@ -1,56 +1,35 @@
-From: "sagehefring" <sagehefring@users.noreply.github.com>
+From: "Gijs Nikkels" <gijs@hefringmarine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mender-cli: init at 1.12.0
-Date: Wed, 08 Oct 2025 15:57:12 +0000
-Message-ID: <449975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sagehefring
+Date: Wed, 08 Oct 2025 15:57:13 +0000
+Message-ID: <449975.patch.755ebaf0f2f9@nixpkgs.nixlore.dev>
+In-Reply-To: <449975@nixpkgs.nixlore.dev>
+References: <449975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449975/commits/755ebaf0f2f9dbafc3964420840619c3b47595cd
 X-GitHub-Login: sagehefring
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A general-purpose CLI for the Mender backend:
-https://github.com/mendersoftware/mender-cli
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449975
-base-commit: ea8582f8cb4b827e386b5d3fd6b3b69555c744bb
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f55f28805d45..1e4697d6e393 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22788,6 +22788,12 @@
+     github = "s1341";
+     githubId = 5682183;
+   };
++  sagehefring = {
++    name = "Sage";
++    email = "gijs@hefringmarine.com";
++    github = "sagehefring";
++    githubId = 224581354;
++  };
+   sagikazarmark = {
+     name = "Mark Sagi-Kazar";
+     email = "mark.sagikazar@gmail.com";
