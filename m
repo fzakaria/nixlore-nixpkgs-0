@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty{,-bin}: 1.2.1 -> 1.2.2, add update script
-Date: Wed, 08 Oct 2025 20:13:12 +0000
-Message-ID: <450018.merged.1759954392@nixpkgs.nixlore.dev>
-In-Reply-To: <450018@nixpkgs.nixlore.dev>
-References: <450018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 5.1.1 -> 6.1.2
+Date: Wed, 08 Oct 2025 20:13:29 +0000
+Message-ID: <449640.merged.1759954409@nixpkgs.nixlore.dev>
+In-Reply-To: <449640@nixpkgs.nixlore.dev>
+References: <449640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450018
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449640
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56aaac98446c0b23e8b54bd627fb00487a1cbc59.
+Merged into master as 9405c974750fb906bb24b85d257fe4cdea3e3a60.
