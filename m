@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.trio-typing: init at 0.10.0
-Date: Wed, 08 Oct 2025 22:59:10 +0000
-Message-ID: <450103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.trio-typing: init at 0.10.0
+Date: Wed, 08 Oct 2025 22:59:11 +0000
+Message-ID: <450103.patch.cb8aa61a2b60@nixpkgs.nixlore.dev>
+In-Reply-To: <450103@nixpkgs.nixlore.dev>
+References: <450103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450103/commits/cb8aa61a2b60574f091d5a703f0571fa14fa6391
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,78 @@ Content-Transfer-Encoding: 8bit
 Type hints for Trio and related projects
 
 https://github.com/python-trio/trio-typing
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/trio-typing/default.nix    | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trio-typing/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450103
-base-commit: 4d5df503959d7638c779fc5b91d76281f4e3c8ba
+diff --git a/pkgs/development/python-modules/trio-typing/default.nix b/pkgs/development/python-modules/trio-typing/default.nix
+new file mode 100644
+index 000000000000..acf6a4c2dd24
+--- /dev/null
++++ b/pkgs/development/python-modules/trio-typing/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  async-generator,
++  buildPythonPackage,
++  fetchFromGitHub,
++  importlib-metadata,
++  mypy-extensions,
++  setuptools,
++  trio,
++  typing-extensions,
++}:
++
++buildPythonPackage rec {
++  pname = "trio-typing";
++  version = "0.10.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "python-trio";
++    repo = "trio-typing";
++    tag = "v${version}";
++    hash = "sha256-6IhPdPj+bHzMyt3uyqfX2UOuCmV8lb6vmgdlc5+9/4g=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    async-generator
++    importlib-metadata
++    mypy-extensions
++    trio
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "trio_typing" ];
++
++  # Module has no test
++  doCheck = false;
++
++  meta = {
++    description = "Type hints for Trio and related projects";
++    homepage = "https://github.com/python-trio/trio-typing";
++    changelog = "https://github.com/python-trio/trio-typing/releases/tag/${src.tag}";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02b7710525a3..a7fb3fe294f7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18773,6 +18773,8 @@ self: super: with self; {
+ 
+   trio-asyncio = callPackage ../development/python-modules/trio-asyncio { };
+ 
++  trio-typing = callPackage ../development/python-modules/trio-typing { };
++
+   trio-websocket = callPackage ../development/python-modules/trio-websocket { };
+ 
+   triton = callPackage ../development/python-modules/triton { llvm = pkgs.triton-llvm; };
