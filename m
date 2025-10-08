@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqlmap: 1.9.9 -> 1.9.10
-Date: Wed, 08 Oct 2025 00:29:33 +0000
-Message-ID: <449733.patch.47df0b119668@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.sqlmap: remove disabled
+Date: Wed, 08 Oct 2025 00:29:34 +0000
+Message-ID: <449733.patch.ab343203ec32@nixpkgs.nixlore.dev>
 In-Reply-To: <449733@nixpkgs.nixlore.dev>
 References: <449733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449733/commits/47df0b1196685820dad180836bae52986d38c7dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449733/commits/ab343203ec324efb1e7647f1f3203081bbf5a160
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed restriction for Python version older than 3.7.
 ---
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlmap/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index f4cb6dc7aad7..79a5bd20f612 100644
+index 79a5bd20f612..91da430181fb 100644
 --- a/pkgs/development/python-modules/sqlmap/default.nix
 +++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -10,14 +10,14 @@
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   file,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.9.9";
-+  version = "1.9.10";
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+   version = "1.9.10";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-7h9683YdzKT+oDToy9GW1+k7LoaHqBBZeLlXiCDelFA=";
-+    hash = "sha256-S5A/zjf5PpauzIU3BGiijgGEq7OrFoj13xkYAJgdnOA=";
-   };
- 
-   postPatch = ''
+     hash = "sha256-S5A/zjf5PpauzIU3BGiijgGEq7OrFoj13xkYAJgdnOA=";
