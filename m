@@ -1,55 +1,30 @@
-From: "D7TUN6" <D7TUN6@users.noreply.github.com>
+From: "D7TUN6" <d7tun6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zynaddsubfx: add cmakeFlags for CMake >= 3.5
-Date: Wed, 08 Oct 2025 18:06:15 +0000
-Message-ID: <450012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zynaddsubfx: fix build
+Date: Wed, 08 Oct 2025 18:06:16 +0000
+Message-ID: <450012.patch.a092e7b5913d@nixpkgs.nixlore.dev>
+In-Reply-To: <450012@nixpkgs.nixlore.dev>
+References: <450012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450012/commits/a092e7b5913d92ab7043eb847fe5317743080530
 X-GitHub-Login: D7TUN6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added -DCMAKE_POLICY_VERSION_MINIMUM=3.5 flag to CMake flags of ZynAddSubFX package to fix errors while building due to CMake version policy error. (#449806)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/audio/zynaddsubfx/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450012
-base-commit: 5515ead7186c905b21b9858706b4d8e965df507f
+diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+index 347fd7fcc107..da5abd1baccb 100644
+--- a/pkgs/applications/audio/zynaddsubfx/default.nix
++++ b/pkgs/applications/audio/zynaddsubfx/default.nix
+@@ -134,6 +134,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DGuiModule=${guiModule}"
+     "-DZYN_DATADIR=${placeholder "out"}/share/zynaddsubfx"
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+   ]
+   # OSS library is included in glibc.
+   # Must explicitly disable if support is not wanted.
