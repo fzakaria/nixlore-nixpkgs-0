@@ -1,13 +1,13 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linphonePackages: update & refactor
-Date: Wed, 08 Oct 2025 08:35:08 +0000
-Message-ID: <444603.rc2413053178@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 12:39:04 +0000
+Message-ID: <444603.rc2413721467@nixpkgs.nixlore.dev>
 In-Reply-To: <444603.rc2365635969@nixpkgs.nixlore.dev>
 References: <444603@nixpkgs.nixlore.dev> <444603.rc2365635969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2413053178
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2413721467
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    in
 > +    libsForQt5 // (lib.mapAttrs (name: value: self.callPackage ./${name} { }) packages);
 
-Ok, makes sense. I decided to just get rid of the scope merge and use `libsForQt5` in the packages directly. Should also make it more straightforward to upgrade to qt6 later (since afaict, there will be mixed qt6 / qt5 for a bit).
+That makes enormous sense.
