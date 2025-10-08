@@ -1,23 +1,26 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Daviey" <Daviey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acc: fix build with cmake 4
-Date: Wed, 08 Oct 2025 12:41:21 +0000
-Message-ID: <449710.rc2413727822@nixpkgs.nixlore.dev>
-In-Reply-To: <449710.patch.f97e0e3bd75e@nixpkgs.nixlore.dev>
-References: <449710@nixpkgs.nixlore.dev> <449710.patch.f97e0e3bd75e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catimg: fix build with cmake 4
+Date: Wed, 08 Oct 2025 12:41:38 +0000
+Message-ID: <449906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449710#discussion_r2413727822
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449906
+X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/acc/package.nix b/pkgs/by-name/ac/acc/package.nix
-> @@ -6,13 +6,13 @@
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "acc";
-> -  version = "1.60";
-> +  version = "1.60-unstable-03-26-2025";
+## Summary
+- Fixes catimg build failure with CMake 4
+- CMake 4 removed compatibility with versions < 3.5, causing build to fail
+- Sets `CMAKE_POLICY_VERSION_MINIMUM` to 3.5 to restore compatibility
 
-Perhaps it might be better to just backport the CMake-related commits?
+## Test plan
+- [x] Built catimg successfully with `nix-build -A catimg`
+- [x] Build completed without errors
+
+Fixes #449801
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449906
+base-commit: 77dd482f7f3b5e331a98a80a2d75874c116d8d4d
