@@ -1,40 +1,58 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 98/99] rustPlatform.fetchCargoVendor: try all manifests until one succeeds
-Date: Wed, 08 Oct 2025 10:00:29 +0000
-Message-ID: <449842.patch.415d9dded644@nixpkgs.nixlore.dev>
+Subject: [PATCH 99/99] zed-editor: 0.204.5 -> 0.206.7
+Date: Wed, 08 Oct 2025 10:00:30 +0000
+Message-ID: <449842.patch.d01a1df24d22@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/415d9dded6442a69c6a234cba87116304838876f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/d01a1df24d22c9561fdf6d6c48948a10786b989d
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the manifest isn't the topmost of its workspace, cargo metadata will fail.
-In that case, we return None so the next found manifest is attempted.
-See https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3334648753
----
- pkgs/build-support/rust/fetch-cargo-vendor-util.py | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Changelogs:
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index 183b587c4217..534e635f2260 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -173,7 +173,13 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
+- https://github.com/zed-industries/zed/releases/tag/v0.206.7
+- https://github.com/zed-industries/zed/releases/tag/v0.206.6
+- https://github.com/zed-industries/zed/releases/tag/v0.205.9
+- https://github.com/zed-industries/zed/releases/tag/v0.205.8
+- https://github.com/zed-industries/zed/releases/tag/v0.205.6
+- https://github.com/zed-industries/zed/releases/tag/v0.205.5
+- https://github.com/zed-industries/zed/releases/tag/v0.205.4
+---
+ pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 29dc13b403bc..7cbc1d6cdffa 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -99,7 +99,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "0.204.5";
++  version = "0.206.7";
  
+   outputs = [
+     "out"
+@@ -112,7 +112,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-P3mD4jaoQA4zWHjWtrvRBG25lgmudbkuFLP+Cy6xaDg=";
++    hash = "sha256-dRofDAfg/s64pT+OlNbWs1fC9Rzow5WEkaCDmJ1s1kM=";
+   };
  
- def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
--    metadata = get_manifest_metadata(manifest_path)
-+    try:
-+        metadata = get_manifest_metadata(manifest_path)
-+    except subprocess.CalledProcessError:
-+        # If the manifest isn't the topmost of its workspace, cargo metadata will fail.
-+        # In that case, we return None so the next found manifest is attempted.
-+        # See https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3334648753
-+        return None
+   patches = [
+@@ -143,7 +143,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         --replace-fail '$CARGO_ABOUT_VERSION' '${cargo-about.version}'
+     '';
  
-     for pkg in metadata["packages"]:
-         if pkg["name"] == crate_name:
+-  cargoHash = "sha256-Mlcpcp9/+ZoUdQUYpYX33uxNoAE4gAFh0twGFxi4tNw=";
++  cargoHash = "sha256-kIiaGdqo70Ok5b4daVyOqa4If/47GDRvdFGZfaT0R5A=";
+ 
+   nativeBuildInputs = [
+     cmake
