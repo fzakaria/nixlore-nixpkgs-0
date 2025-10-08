@@ -1,57 +1,40 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libopenglrecorder: fix for CMake v4
-Date: Wed, 08 Oct 2025 12:05:59 +0000
-Message-ID: <449888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libopenglrecorder: fix for CMake v4
+Date: Wed, 08 Oct 2025 12:06:00 +0000
+Message-ID: <449888.patch.b1e0bb3731f2@nixpkgs.nixlore.dev>
+In-Reply-To: <449888@nixpkgs.nixlore.dev>
+References: <449888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449888/commits/b1e0bb3731f2cc989d7454d9dacbba4571d2c35a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ref: https://github.com/Benau/libopenglrecorder/pull/14
-
-part of https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libopenglrecorder/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449888
-base-commit: 21e81246126b57973fde7b75a4eea622a744c3e8
+diff --git a/pkgs/by-name/li/libopenglrecorder/package.nix b/pkgs/by-name/li/libopenglrecorder/package.nix
+index cf9cd8cd224e..8afc4ee2f0b9 100644
+--- a/pkgs/by-name/li/libopenglrecorder/package.nix
++++ b/pkgs/by-name/li/libopenglrecorder/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "libopenglrecorder";
+-  version = "unstable-2020-08-13";
++  version = "0.1.0-unstable-2025-10-07";
+ 
+   src = fetchFromGitHub {
+     owner = "Benau";
+     repo = "libopenglrecorder";
+-    rev = "c1b81ce26e62fae1aaa086b5cd337cb12361ea3d";
+-    sha256 = "13s2d7qs8z4w0gb3hx03n97xmwl07d4s473m4gw90qcvmz217kiz";
++    rev = "6101627e9952ec1a835dad38475f281878526052";
++    hash = "sha256-GTwj0StGvcxEH9JX5W1H+eUj8c6mankGuil+QqCv8QM=";
+   };
+ 
+   nativeBuildInputs = [
