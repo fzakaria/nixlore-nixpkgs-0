@@ -1,31 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.habiticalib: 0.4.2 -> 0.4.3
-Date: Wed, 08 Oct 2025 18:37:39 +0000
-Message-ID: <436387.c3382764912@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 18:40:56 +0000
+Message-ID: <436387.merged.1759948856@nixpkgs.nixlore.dev>
 In-Reply-To: <436387@nixpkgs.nixlore.dev>
 References: <436387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436387#issuecomment-3382764912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436387
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436387`
-Commit: `cc5a1dedb7e04671edfd97d92978569ff75f569a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.habitica
-- python312Packages.habiticalib
-- python312Packages.habiticalib.dist
-- python313Packages.habiticalib
-- python313Packages.habiticalib.dist
+Merged into master as 5cfe8feb76cc8b9c5bf3695d370d0d404ec0e694.
