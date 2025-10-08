@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talhelper: 3.0.36 -> 3.0.37
-Date: Wed, 08 Oct 2025 19:24:42 +0000
-Message-ID: <450034.patch.3b236ae25f34@nixpkgs.nixlore.dev>
-In-Reply-To: <450034@nixpkgs.nixlore.dev>
-References: <450034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typos: 1.35.6 -> 1.38.1
+Date: Wed, 08 Oct 2025 19:25:35 +0000
+Message-ID: <450035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450034/commits/3b236ae25f34352eeebacb2440f7461991e3d886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450035
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talhelper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update typos to 1.38.1.
 
-diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
-index c266ebf62267..763e3aa6b194 100644
---- a/pkgs/by-name/ta/talhelper/package.nix
-+++ b/pkgs/by-name/ta/talhelper/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talhelper";
--  version = "3.0.36";
-+  version = "3.0.37";
- 
-   src = fetchFromGitHub {
-     owner = "budimanjojo";
-     repo = "talhelper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qs7hFsCsiPRvLXYV4QvSl0gkASK9Fl4E8BnUKyK4Doo=";
-+    hash = "sha256-GWm2ZTBq+g9mF7KktI+A6Sec8iHzfTtGt59PZjPW2B0=";
-   };
- 
--  vendorHash = "sha256-f3odaPTeoXKQKlJFOX+csWHL2nIPZEtr6wMqccJUjys=";
-+  vendorHash = "sha256-vqec4Hd+jLKDuiwdfweWonitX3g5Hot0COpU5GKrpbE=";
- 
-   ldflags = [
-     "-s"
+A recent commit (https://github.com/crate-ci/typos/commit/7f5f1ecb364815c9cd56c3b82076c7418fde55be) changed the renderer, and tests will fail if not run in an environment that supports UTF-8, thus the env variable set with `preCheck`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450035
+base-commit: 3960d8b6482a5d1d6cc628a82f9ec409a1e80da2
