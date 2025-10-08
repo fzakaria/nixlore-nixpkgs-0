@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.28.0 -> 0.29.0
-Date: Wed, 08 Oct 2025 04:52:11 +0000
-Message-ID: <447609.merged.1759899131@nixpkgs.nixlore.dev>
-In-Reply-To: <447609@nixpkgs.nixlore.dev>
-References: <447609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unified-memory-framework: init at 1.0.3
+Date: Wed, 08 Oct 2025 06:36:48 +0000
+Message-ID: <447643.rc2412723369@nixpkgs.nixlore.dev>
+In-Reply-To: <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
+References: <447643@nixpkgs.nixlore.dev> <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447609
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643#discussion_r2412723369
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8319770def93783b30eb56e60be1fc2dc72c0b9.
+> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +  '';
+> +
+> +  # If included, jemalloc needs to be vendored, as they don't support using a pre-built version
+> +  # and they compile with specific flags that the nixpkgs version doesn't (and shouldn't) set.
+> +  # autoconf wants to write files, so we copy the source to the build directory
+> +  # where we can make it writable
+> +  preConfigure = lib.optionalString useJemalloc ''
+> +    cp -r ${jemalloc.src} /build/jemalloc
+
+Is it possible to use relative directories or use the NIX_BUILD_TOP variable?
