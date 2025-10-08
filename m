@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.httpie: correctly set mainProgram
-Date: Wed, 08 Oct 2025 19:41:10 +0000
-Message-ID: <450037.r3316258209@nixpkgs.nixlore.dev>
-In-Reply-To: <450037@nixpkgs.nixlore.dev>
-References: <450037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250925 -> 20251006-1
+Date: Wed, 08 Oct 2025 19:41:15 +0000
+Message-ID: <449632.r3316258410@nixpkgs.nixlore.dev>
+In-Reply-To: <449632@nixpkgs.nixlore.dev>
+References: <449632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450037#pullrequestreview-3316258209
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449632#pullrequestreview-3316258410
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
