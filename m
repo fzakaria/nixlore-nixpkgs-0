@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rlottie: build with meson
-Date: Wed, 08 Oct 2025 08:40:29 +0000
-Message-ID: <448814.r3313689632@nixpkgs.nixlore.dev>
-In-Reply-To: <448814@nixpkgs.nixlore.dev>
-References: <448814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 7.21.3 -> 7.22.1
+Date: Wed, 08 Oct 2025 11:17:08 +0000
+Message-ID: <448862.merged.1759922228@nixpkgs.nixlore.dev>
+In-Reply-To: <448862@nixpkgs.nixlore.dev>
+References: <448862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448814#pullrequestreview-3313689632
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448862
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Merged into master as a668943ba1d17de78b9beb250a224ac4f91ebfcb.
