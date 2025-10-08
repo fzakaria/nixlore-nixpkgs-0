@@ -1,55 +1,39 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openxcom: fix build with cmake 4
-Date: Wed, 08 Oct 2025 02:31:53 +0000
-Message-ID: <449757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openxcom: fix build with cmake 4
+Date: Wed, 08 Oct 2025 02:31:54 +0000
+Message-ID: <449757.patch.89fd38cc4968@nixpkgs.nixlore.dev>
+In-Reply-To: <449757@nixpkgs.nixlore.dev>
+References: <449757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449757/commits/89fd38cc4968e16c50928bdf082c0b7d7a144385
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/games/openxcom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449757
-base-commit: 8b5c9dd8856f0c0cf46cc91f2c21c106a9d42e25
+diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
+index 920786ab93a4..e17ea01a0e8d 100644
+--- a/pkgs/games/openxcom/default.nix
++++ b/pkgs/games/openxcom/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "openxcom";
+-  version = "1.0.0.2024.02.28";
++  version = "1.0.0-unstable-2025-09-28";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenXcom";
+     repo = "OpenXcom";
+-    rev = "e2c5a1b45c33957ce7e206207c5fb752c1e79ae1";
+-    hash = "sha256-2G2dSvoDdacdYsXS51h3aGLCCjbHwcvD4CNnQIH/J6A=";
++    rev = "0f262a10ff447d09571375cef6e646f70868dae2";
++    hash = "sha256-q36Lx+PRFKhL87hZr2INcjlxNUX5Y5k8YkA9WDEjagQ=";
+   };
+ 
+   nativeBuildInputs = [
