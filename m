@@ -1,15 +1,26 @@
-From: "ExtraBytez" <ExtraBytez@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cruise: init at 1.1.0
-Date: Tue, 07 Oct 2025 23:59:12 +0000
-Message-ID: <449342.c3379077295@nixpkgs.nixlore.dev>
-In-Reply-To: <449342@nixpkgs.nixlore.dev>
-References: <449342@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 00:11:09 +0000
+Message-ID: <449342.rc2412215874@nixpkgs.nixlore.dev>
+In-Reply-To: <449342.patch.5aabe8117721@nixpkgs.nixlore.dev>
+References: <449342@nixpkgs.nixlore.dev> <449342.patch.5aabe8117721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342#issuecomment-3379077295
-X-GitHub-Login: ExtraBytez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342#discussion_r2412215874
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 i believe this is ready for review.
+> diff --git a/pkgs/by-name/cr/cruise/package.nix b/pkgs/by-name/cr/cruise/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule rec {
+
+Use finalAttrs
