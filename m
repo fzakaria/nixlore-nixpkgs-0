@@ -1,25 +1,37 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
-Date: Wed, 08 Oct 2025 07:50:15 +0000
-Message-ID: <440033.rc2412913607@nixpkgs.nixlore.dev>
-In-Reply-To: <440033.rc2387435667@nixpkgs.nixlore.dev>
-References: <440033@nixpkgs.nixlore.dev> <440033.rc2387435667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bashdb: 5.0-1.1.2 -> 5.2-1.1.2-unstable-2025-06-07
+Date: Wed, 08 Oct 2025 11:04:42 +0000
+Message-ID: <439846.c3380996940@nixpkgs.nixlore.dev>
+In-Reply-To: <439846@nixpkgs.nixlore.dev>
+References: <439846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2412913607
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439846#issuecomment-3380996940
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGo125Module,
-> +  nix-update-script,
-> +}:
-> +buildGo125Module rec {
+## `nixpkgs-review` result
 
-Alright. The current master branch is at 1.25.1. Merging master should make it possible to use buildGoModule again.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439846`
+Commit: [`879fd0c1f0113ccc63a56d85e2484e508737e743`](https://github.com/NixOS/nixpkgs/commit/879fd0c1f0113ccc63a56d85e2484e508737e743) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/879fd0c1f0113ccc63a56d85e2484e508737e743..pull/439846/head))
+Merge: [`fc50db2e9bc043ea4bff046b0e858c81cab763b7`](https://github.com/NixOS/nixpkgs/commit/fc50db2e9bc043ea4bff046b0e858c81cab763b7)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341565754
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bashdb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bashdb
