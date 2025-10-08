@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/99] python3Packages.reflex: 0.8.12 -> 0.8.14
-Date: Wed, 08 Oct 2025 09:59:05 +0000
-Message-ID: <449842.patch.1bdab3fd55b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/99] snipe-it: 8.3.2 -> 8.3.3
+Date: Wed, 08 Oct 2025 09:59:06 +0000
+Message-ID: <449842.patch.4315f265bf10@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/1bdab3fd55b8a8cbd579b76edee72cfc433e6df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/4315f265bf10ffdb779f1df3050726a259126256
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.3.3
+Full changelog: https://github.com/grokability/snipe-it/compare/v8.3.2...v8.3.3
 ---
- pkgs/development/python-modules/reflex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sn/snipe-it/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index b36c223e5ae8..144f78733233 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -42,14 +42,14 @@
+diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
+index 16209a071298..fe875de0d6a9 100644
+--- a/pkgs/by-name/sn/snipe-it/package.nix
++++ b/pkgs/by-name/sn/snipe-it/package.nix
+@@ -7,18 +7,21 @@
+   php84,
+ }:
  
- buildPythonPackage rec {
-   pname = "reflex";
--  version = "0.8.12";
-+  version = "0.8.14";
-   pyproject = true;
+-php84.buildComposerProject2 (finalAttrs: {
++let
++  php = php84;
++in
++php.buildComposerProject2 (finalAttrs: {
+   pname = "snipe-it";
+-  version = "8.3.2";
++  version = "8.3.3";
  
    src = fetchFromGitHub {
-     owner = "reflex-dev";
-     repo = "reflex";
-     tag = "v${version}";
--    hash = "sha256-NNjabOL5ls5aUaM+KiyLRwrkh2nAnwMYwDsd+jIsGLc=";
-+    hash = "sha256-w3qikUqo61UBJHVjbzeNCf97AZyBHLI+PkkXrVQBNAk=";
+     owner = "grokability";
+     repo = "snipe-it";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZmOij8oDaMtLKbNEbzufvXy5fmLrGqwiDXzIpDVQ93o=";
++    hash = "sha256-Ttvq5KXTLtl3ZCRQACtVj4jC2cVGfDd+hUdRO3CbQjU=";
    };
  
-   # 'rich' is also somehow checked when building the wheel,
+-  vendorHash = "sha256-13Mw2sjeSk4AmELjuD6Z7SgxLBgIeqzolq+rR992sEs=";
++  vendorHash = "sha256-Y5Jf9x0YIFHkuRwMR9X2D0b5/ULr6sTjmPHnQRXbF/s=";
+ 
+   postInstall = ''
+     snipe_it_out="$out/share/php/snipe-it"
+@@ -42,7 +45,7 @@ php84.buildComposerProject2 (finalAttrs: {
+ 
+   passthru = {
+     tests = nixosTests.snipe-it;
+-    phpPackage = php84;
++    phpPackage = php;
+   };
+ 
+   meta = {
