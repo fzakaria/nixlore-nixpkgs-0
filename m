@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: migrate to by-name
-Date: Wed, 08 Oct 2025 14:13:04 +0000
-Message-ID: <449896.c3381751702@nixpkgs.nixlore.dev>
-In-Reply-To: <449896@nixpkgs.nixlore.dev>
-References: <449896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
+Date: Wed, 08 Oct 2025 14:14:48 +0000
+Message-ID: <449925.rc2414018330@nixpkgs.nixlore.dev>
+In-Reply-To: <449925.patch.a87ef10fc4d3@nixpkgs.nixlore.dev>
+References: <449925@nixpkgs.nixlore.dev> <449925.patch.a87ef10fc4d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449896#issuecomment-3381751702
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#discussion_r2414018330
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess it would be best to schedule a time window.
+> diff --git a/pkgs/by-name/ra/raspi-utils/package.nix b/pkgs/by-name/ra/raspi-utils/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    # -DARM64=ON disables all targets that only build on 32-bit ARM; this allows
+> +    # the package to build on aarch64 and other architectures.
+> +    # May be unnecessary
+> +    (lib.cmakeBool "ARM64" stdenv.hostPlatform.isAarch64)
+> +    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}")
 
-I don't think that *must* be done, necessarily. It's also possible to just kick out everything touching python from the merge queue while waiting on CI to finish after the final push here. Merges are not instant anymore.
+This line seems to be unnecessary - if I remove it and diff the results the package is the same.
