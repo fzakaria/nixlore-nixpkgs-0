@@ -1,45 +1,35 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotosocial: 0.19.2 -> 0.20.0
-Date: Wed, 08 Oct 2025 12:08:04 +0000
-Message-ID: <449889.patch.d07a07e1bfe8@nixpkgs.nixlore.dev>
-In-Reply-To: <449889@nixpkgs.nixlore.dev>
-References: <449889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: set system.autoUpgrade.dates default value to 04:44
+Date: Wed, 08 Oct 2025 12:08:08 +0000
+Message-ID: <449587.c3381210714@nixpkgs.nixlore.dev>
+In-Reply-To: <449587@nixpkgs.nixlore.dev>
+References: <449587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449889/commits/d07a07e1bfe8d0603287c925dbde17bbe4d3f720
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449587#issuecomment-3381210714
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Removing it make sense to me so that we all need to define that to some sane value, that works on the respective system(s).
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 4fdc47797a80..54306db43a7f 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -10,11 +10,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
--  version = "0.19.2";
-+  version = "0.20.0";
- 
-   web-assets = fetchurl {
-     url = "https://${domain}/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-et1jguboadjJJdUpugmRvkAtpdfHxn4+ftXUH/hWTdE=";
-+    hash = "sha256-poG+j5WfbTN7853cOdngv+uIblcL19ySgtguXW5TX+w=";
-   };
- in
- buildGo124Module rec {
-@@ -24,7 +24,7 @@ buildGo124Module rec {
-   src = fetchFromGitea {
-     inherit domain owner repo;
-     tag = "v${version}";
--    hash = "sha256-06ZBfOD222bt8nwlGCd7uuHS3P8YiaCKWWeYqlyJXns=";
-+    hash = "sha256-RN2U/hYJcmuTGMnTCQCLX74qdxANF8nkIx98uWT/Aww=";
-   };
- 
-   vendorHash = null;
+But I don't see/dont understand why we need to change the nixpkgs default because "you don't want to define the value" to the values you like.
+This would then also mean, that others, that have arranged around the current default then either need to change the value (so same argument that you have) or need to change their arranged values to the new default.
+
+I honestly dont understand the argument why you dont want to set the value if its not fitting for you.
+
+And i have checked if there is a conflict for the current date (which was the argument initially to change it to other more magical values).
+```
+rg '\<04:40\>'
+nixos/modules/tasks/auto-upgrade.nix
+95:        default = "04:40";
+
+pkgs/by-name/xt/xterm/sixel-256.support.patch
+1:--- xterm-325/graphics.c      2016-05-17 03:04:40.000000000 -0700
+
+```
+So IMHO with the current default, there is no direct conflict that is an argument to change the default.
+
+We should please not change default values, because they fit more for your setup.
+If there is an valuable argument, that it results in a better, safer or more robust deployment every change should be welcome, but so that you dont need to define a value is not a strong argument to me.
