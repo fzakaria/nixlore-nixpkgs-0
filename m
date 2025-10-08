@@ -1,53 +1,67 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmakerc: fix cmake_minimum_required to support modern CMake
-Date: Wed, 08 Oct 2025 23:40:00 +0000
-Message-ID: <450116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmakerc: fix cmake_minimum_required to support modern CMake
+Date: Wed, 08 Oct 2025 23:40:01 +0000
+Message-ID: <450116.patch.ea2810ac29b0@nixpkgs.nixlore.dev>
+In-Reply-To: <450116@nixpkgs.nixlore.dev>
+References: <450116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450116/commits/ea2810ac29b09e81f7fb6e0c3eb36e67ae897e08
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ ...ired-CMake-version-to-be-compatible-.patch | 25 +++++++++++++++++++
+ pkgs/by-name/cm/cmakerc/package.nix           |  5 ++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/cm/cmakerc/0001-Fix-minimum-required-CMake-version-to-be-compatible-.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450116
-base-commit: 5bfb1819302c94e6bef8d1c3bf86866b31d4a3c4
+diff --git a/pkgs/by-name/cm/cmakerc/0001-Fix-minimum-required-CMake-version-to-be-compatible-.patch b/pkgs/by-name/cm/cmakerc/0001-Fix-minimum-required-CMake-version-to-be-compatible-.patch
+new file mode 100644
+index 000000000000..099b641246ee
+--- /dev/null
++++ b/pkgs/by-name/cm/cmakerc/0001-Fix-minimum-required-CMake-version-to-be-compatible-.patch
+@@ -0,0 +1,25 @@
++From edba7fcb38457932337e442aac7d50528d2a5d71 Mon Sep 17 00:00:00 2001
++From: loner <2788892716@qq.com>
++Date: Thu, 9 Oct 2025 07:19:53 +0800
++Subject: [PATCH] Fix minimum required CMake version to be compatible with
++ modern CMake
++
++---
++ CMakeRC.cmake | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/CMakeRC.cmake b/CMakeRC.cmake
++index 6a5147a..5d48bbc 100644
++--- a/CMakeRC.cmake
+++++ b/CMakeRC.cmake
++@@ -34,7 +34,7 @@ endif()
++
++ set(_version 2.0.0)
++
++-cmake_minimum_required(VERSION 3.3)
+++cmake_minimum_required(VERSION 3.5...3.30)
++ include(CMakeParseArguments)
++
++ if(COMMAND cmrc_add_resource_library)
++--
++2.51.0
+diff --git a/pkgs/by-name/cm/cmakerc/package.nix b/pkgs/by-name/cm/cmakerc/package.nix
+index d7635c735f14..90d58afc4555 100644
+--- a/pkgs/by-name/cm/cmakerc/package.nix
++++ b/pkgs/by-name/cm/cmakerc/package.nix
+@@ -15,6 +15,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-++16WAs2K9BKk8384yaSI/YD1CdtdyXVBIjGhqi4JIk=";
+   };
+ 
++  # Fix the cmake_minimum_required version constraint in CMakeRC.cmake.
++  patches = [
++    ./0001-Fix-minimum-required-CMake-version-to-be-compatible-.patch
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
