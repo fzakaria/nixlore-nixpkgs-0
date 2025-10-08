@@ -1,51 +1,19 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 141.0.7390.54 -> 141.0.7390.65
-Date: Wed, 08 Oct 2025 15:04:24 +0000
-Message-ID: <449962.patch.5e13a7dcea4a@nixpkgs.nixlore.dev>
-In-Reply-To: <449962@nixpkgs.nixlore.dev>
-References: <449962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.5.0 -> 1.6.0
+Date: Wed, 08 Oct 2025 15:05:08 +0000
+Message-ID: <449948.r3315298098@nixpkgs.nixlore.dev>
+In-Reply-To: <449948@nixpkgs.nixlore.dev>
+References: <449948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449962/commits/5e13a7dcea4a4cd35129ccb56bf97e050f9ec38e
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449948#pullrequestreview-3315298098
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 215a55490c8c..714253da0d6c 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -170,11 +170,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "141.0.7390.54";
-+    version = "141.0.7390.65";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-vJMHfwIPf+aM3uj3UlYGo/YxTerNLrVouKNNFApGl48=";
-+      hash = "sha256-Vdjrfq53R6aPlH3jM3A8qJnlsUJs6mac/r+NAZqWlq0=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -272,11 +272,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "141.0.7390.55";
-+    version = "141.0.7390.66";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/ft5t2atavjdcw35pqqr5b5rp6e_141.0.7390.55/GoogleChrome-141.0.7390.55.dmg";
--      hash = "sha256-F0IAksB2PHdl4yRV9Pdyd2iRAM7vLF7fJVO7V+l4KTE=";
-+      url = "http://dl.google.com/release2/chrome/pkzctxukoi3f5inudh2ua3hcnq_141.0.7390.66/GoogleChrome-141.0.7390.66.dmg";
-+      hash = "sha256-uh2WOBY6a6hE6xfHYPH1MnZsaNf8aTrt4JtUzKT2t+g=";
-     };
- 
-     dontPatch = true;
+Everything seems in order.
+
+Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
