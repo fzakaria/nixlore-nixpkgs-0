@@ -1,51 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 13.48 -> 14.0
-Date: Wed, 08 Oct 2025 06:17:22 +0000
-Message-ID: <449682.c3379825756@nixpkgs.nixlore.dev>
-In-Reply-To: <449682@nixpkgs.nixlore.dev>
-References: <449682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-code: 2.0.9 -> 2.0.10
+Date: Wed, 08 Oct 2025 06:18:29 +0000
+Message-ID: <449782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449682#issuecomment-3379825756
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449782
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 449682`
-Commit: [`ab4aa4a6993179571e620237214ed787eff83a22`](https://github.com/NixOS/nixpkgs/commit/ab4aa4a6993179571e620237214ed787eff83a22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab4aa4a6993179571e620237214ed787eff83a22..pull/449682/head))
-Merge: [`5ba1a9ba6109d49b0146337e22120aec0d6d0e21`](https://github.com/NixOS/nixpkgs/commit/5ba1a9ba6109d49b0146337e22120aec0d6d0e21)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18335245297
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gpxsee
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gpxsee
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gpxsee
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gpxsee
+GitHub: https://github.com/NixOS/nixpkgs/pull/449782
+base-commit: 59f9c6722b8f24b0014f222715cc3158192f7396
