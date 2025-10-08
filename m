@@ -1,17 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_graphql: 1.5.12-unstable-2025-09-01 -> 1.5.11
-Date: Wed, 08 Oct 2025 16:01:20 +0000
-Message-ID: <449910.r3315548330@nixpkgs.nixlore.dev>
-In-Reply-To: <449910@nixpkgs.nixlore.dev>
-References: <449910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua{,-unstable}: 0.17.2 -> 0.17.3
+Date: Wed, 08 Oct 2025 16:01:56 +0000
+Message-ID: <449961.merged.1759939316@nixpkgs.nixlore.dev>
+In-Reply-To: <449961@nixpkgs.nixlore.dev>
+References: <449961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449910#pullrequestreview-3315548330
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449961
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-No, keep `1.5.12-unstable-2025-09-01` please.
+Merged into master as fcb6b5c1a5c3bcf25273bc115a293aeadb5a65f9.
