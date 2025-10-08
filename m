@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-roborock: 2.50.2 -> 2.54.0
-Date: Wed, 08 Oct 2025 18:34:24 +0000
-Message-ID: <450019.patch.40990dc49deb@nixpkgs.nixlore.dev>
-In-Reply-To: <450019@nixpkgs.nixlore.dev>
-References: <450019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gotosocial: 0.19.2 -> 0.20.0
+Date: Wed, 08 Oct 2025 18:34:34 +0000
+Message-ID: <450020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450019/commits/40990dc49deb7e9751470c28017abc3b23958358
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #449889.
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index fd7e9c688a4c..6cbfbc47ab14 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-roborock";
--  version = "2.50.2";
-+  version = "2.54.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "Python-roborock";
-     repo = "python-roborock";
-     tag = "v${version}";
--    hash = "sha256-66kSNkivq6BHnqIqx1INtdoysBJfCqV76yIAJiHmfxQ=";
-+    hash = "sha256-UiIdRaYnqZ27ll7Tny781zrGRKs9Rp/zP2DsA6SF9mI=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450020
+base-commit: 8afd4413b7a74bbe8620c04deaa23429f819b4ad
