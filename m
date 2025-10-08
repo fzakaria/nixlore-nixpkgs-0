@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_19: 1.19.0-rc1 -> 1.19.0-rc2
-Date: Wed, 08 Oct 2025 13:43:45 +0000
-Message-ID: <449894.merged.1759931025@nixpkgs.nixlore.dev>
-In-Reply-To: <449894@nixpkgs.nixlore.dev>
-References: <449894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openomf: fix build with cmake 4
+Date: Wed, 08 Oct 2025 13:43:54 +0000
+Message-ID: <449697.c3381619034@nixpkgs.nixlore.dev>
+In-Reply-To: <449697@nixpkgs.nixlore.dev>
+References: <449697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449894
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449697#issuecomment-3381619034
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9defcfa5b9eca18480e33232bd45be893210181.
+Fails due to argtable needing fixed as well: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ar/argtable/package.nix
+
+Edit: Should build with https://github.com/NixOS/nixpkgs/pull/450094 merged
