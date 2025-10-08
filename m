@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuse: fix build with cmake 4
-Date: Wed, 08 Oct 2025 12:51:58 +0000
-Message-ID: <449753.merged.1759927918@nixpkgs.nixlore.dev>
-In-Reply-To: <449753@nixpkgs.nixlore.dev>
-References: <449753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-08-25 -> 0-unstable-2025-09-25
+Date: Wed, 08 Oct 2025 12:54:26 +0000
+Message-ID: <449904.r3314683810@nixpkgs.nixlore.dev>
+In-Reply-To: <449904@nixpkgs.nixlore.dev>
+References: <449904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449753
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449904#pullrequestreview-3314683810
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 952d4060fbca629bf937b0ea7ee3b2cc9bd45515.
+Approved.
+
+Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
