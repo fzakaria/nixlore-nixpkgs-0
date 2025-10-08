@@ -1,57 +1,37 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] onetbb: Fix hwloc-related tests on !isx86
-Date: Wed, 08 Oct 2025 22:15:25 +0000
-Message-ID: <450089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onetbb: Fix tests on !isx86 by setting HWLOC_SYNTHETIC
+Date: Wed, 08 Oct 2025 22:15:26 +0000
+Message-ID: <450089.patch.2834cb85802f@nixpkgs.nixlore.dev>
+In-Reply-To: <450089@nixpkgs.nixlore.dev>
+References: <450089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450089/commits/2834cb85802f5e6cc33eb95150cd3ea90793517a
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting core info fails on non-x86 because there's no /sys in the build sandbox, which causes a few tests to fail.  Provide fake topology data to satisfy those tests.
-
-cc @jopejoe1 from #446169
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Getting core info fails on non-x86 because there's no /sys in the build
+sandbox, which causes a few tests to fail.  Provide fake topology data
+to satisfy those tests.
 ---
+ pkgs/by-name/on/onetbb/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450089
-base-commit: aaf8b9d70185513ac9bcb3613e8271149457c4fb
+diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
+index 29e59fdb0512..ad181f1464ca 100644
+--- a/pkgs/by-name/on/onetbb/package.nix
++++ b/pkgs/by-name/on/onetbb/package.nix
+@@ -94,6 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_LDFLAGS = lib.optionalString (
+       stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
+     ) "--undefined-version";
++
++    # Some test fail because hwloc tries to read /sys on non-x86, which doesn't
++    # work in the build sandbox, so provide fake data to satisfy it
++    # See: https://www-lb.open-mpi.org/projects/hwloc/doc/v2.12.2/synthetic.html
++    HWLOC_SYNTHETIC = "node:1 core:1 pu:1";
+   };
+ 
+   meta = {
