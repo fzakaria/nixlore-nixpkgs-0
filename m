@@ -1,19 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collada-dom: 2.5.1 -> 2.5.2
-Date: Wed, 08 Oct 2025 12:12:57 +0000
-Message-ID: <449818.r3314530065@nixpkgs.nixlore.dev>
-In-Reply-To: <449818@nixpkgs.nixlore.dev>
-References: <449818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sdrangel: fix build
+Date: Wed, 08 Oct 2025 12:13:12 +0000
+Message-ID: <449871.r3314530883@nixpkgs.nixlore.dev>
+In-Reply-To: <449871@nixpkgs.nixlore.dev>
+References: <449871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449818#pullrequestreview-3314530065
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#pullrequestreview-3314530883
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-thank you! <3
+LGTM
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
