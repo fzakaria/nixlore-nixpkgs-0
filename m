@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Tue, 07 Oct 2025 22:36:35 +0000
-Message-ID: <442387.r3312141782@nixpkgs.nixlore.dev>
-In-Reply-To: <442387@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: 0.1.0 -> 2025.07.14
+Date: Wed, 08 Oct 2025 15:34:07 +0000
+Message-ID: <442538.c3382137876@nixpkgs.nixlore.dev>
+In-Reply-To: <442538@nixpkgs.nixlore.dev>
+References: <442538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#pullrequestreview-3312141782
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442538#issuecomment-3382137876
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated [before](https://github.com/NixOS/nixpkgs/pull/442387#issuecomment-3286373139), I am opposed to this change in general, but specifically:
+Thanks, is there a particular reason for those other deleted lines? If I recall, either @GaetanLepage or @drupol recommended that I have the version check line, for example.
