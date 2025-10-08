@@ -1,17 +1,22 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.25.0 -> 5.26.0
-Date: Wed, 08 Oct 2025 15:25:55 +0000
-Message-ID: <449824.r3315400123@nixpkgs.nixlore.dev>
-In-Reply-To: <449824@nixpkgs.nixlore.dev>
-References: <449824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: fix allowBitmaps option with recent fontconfig versions
+Date: Wed, 08 Oct 2025 15:26:32 +0000
+Message-ID: <449715.rc2414255428@nixpkgs.nixlore.dev>
+In-Reply-To: <449715.rc2414234176@nixpkgs.nixlore.dev>
+References: <449715@nixpkgs.nixlore.dev> <449715.rc2414234176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449824#pullrequestreview-3315400123
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449715#discussion_r2414255428
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -218,6 +218,10 @@ let
+>          ${lib.optionalString (cfg.subpixel.lcdfilter != "default") (
+>            replaceDefaultConfig "11-lcdfilter-default.conf" "11-lcdfilter-${cfg.subpixel.lcdfilter}.conf"
+>          )}
+> +
 
-Reviewed-by: undefined-moe <undefined-moe@users.noreply.github.com>
+I ran nixfmt on it, I believe it's good now.
