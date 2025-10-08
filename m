@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] jj-pre-push: init at 0.2.1
-Date: Wed, 08 Oct 2025 06:45:28 +0000
-Message-ID: <449779.rc2412747974@nixpkgs.nixlore.dev>
-In-Reply-To: <449779.patch.e0345c0a7f18@nixpkgs.nixlore.dev>
-References: <449779@nixpkgs.nixlore.dev> <449779.patch.e0345c0a7f18@nixpkgs.nixlore.dev>
+Subject: Re: ctranslate2: Fails to build on nixos-unstable due to CMake version incompatibility
+Date: Wed, 08 Oct 2025 06:48:15 +0000
+Message-ID: <449671.c3379965501@nixpkgs.nixlore.dev>
+In-Reply-To: <449671@nixpkgs.nixlore.dev>
+References: <449671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449779#discussion_r2412747974
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449671#issuecomment-3379965501
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  };
-> +
-> +  build-system = [
-> +    python3Packages.uv-build
-> +  ];
-> +
-> +  dependencies = with python3Packages; [
-> +    typer-slim
+I don't know why I was pinged, I have nothing to do with that package.
 
-this one needs to be backported too
+Closing since it was fixed in #449460.
