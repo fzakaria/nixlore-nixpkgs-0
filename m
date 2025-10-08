@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.8.0 -> 1.8.2
-Date: Wed, 08 Oct 2025 16:13:15 +0000
-Message-ID: <449885.merged.1759939995@nixpkgs.nixlore.dev>
-In-Reply-To: <449885@nixpkgs.nixlore.dev>
-References: <449885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weylus: unstable-2025-02-24 -> unstable-2025-10-08
+Date: Wed, 08 Oct 2025 16:13:30 +0000
+Message-ID: <449822.r3315593870@nixpkgs.nixlore.dev>
+In-Reply-To: <449822@nixpkgs.nixlore.dev>
+References: <449822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449885
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449822#pullrequestreview-3315593870
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7bae84ed2cb2744b45391575a5501115265429.
+Approved.
+
+Reviewed-by: guylamar2006 <guylamar2006@users.noreply.github.com>
