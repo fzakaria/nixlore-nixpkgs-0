@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daviey" <Daviey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meshcore: 2.1.7 -> 2.1.9
-Date: Wed, 08 Oct 2025 07:16:59 +0000
-Message-ID: <449795.patch.9910a799701f@nixpkgs.nixlore.dev>
-In-Reply-To: <449795@nixpkgs.nixlore.dev>
-References: <449795@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.sphinx-prompt: strict requests dependency breaks dependent packages
+Date: Wed, 08 Oct 2025 07:17:01 +0000
+Message-ID: <449603.c3380081725@nixpkgs.nixlore.dev>
+In-Reply-To: <449603@nixpkgs.nixlore.dev>
+References: <449603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449795/commits/9910a799701f9f860a17b94b370565c800216832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449603#issuecomment-3380081725
+X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meshcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/meshcore/default.nix b/pkgs/development/python-modules/meshcore/default.nix
-index 5065957daf5a..dc7910ffd547 100644
---- a/pkgs/development/python-modules/meshcore/default.nix
-+++ b/pkgs/development/python-modules/meshcore/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "meshcore";
--  version = "2.1.7";
-+  version = "2.1.9";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-VEkpS6FTs7mCjhqFRL6+AisR0IKYrOWbx6irGfsucEc=";
-+    sha256 = "sha256-FhTOuVHhpYvmITgxfhXys8AJhRfYnMwCJ3fWJhMf53w=";
-   };
- 
-   build-system = [ hatchling ];
+Dupe of https://github.com/NixOS/nixpkgs/pull/449564
