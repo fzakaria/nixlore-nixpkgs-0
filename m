@@ -1,39 +1,43 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/99] jj-pre-push: 0.2.1 -> 0.2.2
-Date: Wed, 08 Oct 2025 09:59:31 +0000
-Message-ID: <449842.patch.96c135bf8ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/99] python313Packages.aioshelly: 13.11.0 -> 13.12.0
+Date: Wed, 08 Oct 2025 09:59:32 +0000
+Message-ID: <449842.patch.1103425c870d@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/96c135bf8ebf4d198924c25697261f2a61eb9cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/1103425c870dab9d888fcc8b253082e92a311c6e
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/home-assistant-libs/aioshelly/compare/13.11.0...13.12.0
+
+Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/13.12.0
 ---
- pkgs/by-name/jj/jj-pre-push/package.nix | 4 ++--
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-index 9b01ece64361..75055f7d62fc 100644
---- a/pkgs/by-name/jj/jj-pre-push/package.nix
-+++ b/pkgs/by-name/jj/jj-pre-push/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index 588291f38598..3ce0aea5b6c0 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -16,7 +16,7 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "jj-pre-push";
--  version = "0.2.1";
-+  version = "0.2.2";
+ buildPythonPackage rec {
+   pname = "aioshelly";
+-  version = "13.11.0";
++  version = "13.12.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "acarapetis";
-     repo = "jj-pre-push";
-     tag = "v${version}";
--    hash = "sha256-9HyVWxYmemF/K3ttQ0L1lZF/XFkSeqwli/Mm+FFI8lQ=";
-+    hash = "sha256-SdGnhHk8MelX6hqKQmZnQYXBJ5VpjPBe+PWUxaGsxC4=";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "aioshelly";
+     tag = version;
+-    hash = "sha256-Nx7CFGCQ5lJO21fjkR5yis3Rh+TzqWKAiK52BaKBAts=";
++    hash = "sha256-ajo7Uu9U2Xowncb4hF95Gx6YbVjTxY4a52mlU4yOy/0=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
