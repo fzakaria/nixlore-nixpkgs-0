@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-eth-sig-utils: drop
-Date: Wed, 08 Oct 2025 02:42:25 +0000
-Message-ID: <448432.merged.1759891345@nixpkgs.nixlore.dev>
-In-Reply-To: <448432@nixpkgs.nixlore.dev>
-References: <448432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] poco: apply patch for CVE-2025-6375
+Date: Wed, 08 Oct 2025 06:30:43 +0000
+Message-ID: <448540.c3379888261@nixpkgs.nixlore.dev>
+In-Reply-To: <448540@nixpkgs.nixlore.dev>
+References: <448540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448432
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448540#issuecomment-3379888261
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f296ad58aa8df70f4ac7e9dc92ac07d63586da7.
+> Nitpick: I do wonder if we even need the expat patch because we pull in our own at line 11.
+
+Oh correct I did not see that.
