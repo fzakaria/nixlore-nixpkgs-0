@@ -1,13 +1,13 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty{,-bin}: 1.2.1 -> 1.2.2, add update script
-Date: Wed, 08 Oct 2025 19:09:23 +0000
-Message-ID: <450018.c3382860658@nixpkgs.nixlore.dev>
-In-Reply-To: <450018@nixpkgs.nixlore.dev>
-References: <450018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozjpeg: add cmakeFlags for CMake >= 3.5
+Date: Wed, 08 Oct 2025 19:10:20 +0000
+Message-ID: <450028.c3382863844@nixpkgs.nixlore.dev>
+In-Reply-To: <450028@nixpkgs.nixlore.dev>
+References: <450028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450018#issuecomment-3382860658
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450028#issuecomment-3382863844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 450018`
-Commit: `7255e34997f2c2a8daef5f139b10e74ab936ec04`
+Command: `nixpkgs-review pr 450028`
+Commit: `37bc5002ebe3a112e85a88d9232842cccd759087`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 10 packages built:
 
-- ghostty
-- ghostty.man
-- ghostty.shell_integration
-- ghostty.terminfo
-- ghostty.vim
+- avocode
+- image_optim
+- jpeg-archive
+- kcc
+- kcc.dist
+- mozjpeg
+- python312Packages.mozjpeg_lossless_optimization
+- python312Packages.mozjpeg_lossless_optimization.dist
+- python313Packages.mozjpeg_lossless_optimization
+- python313Packages.mozjpeg_lossless_optimization.dist
