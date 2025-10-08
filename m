@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: questionary
-Date: Wed, 08 Oct 2025 22:58:11 +0000
-Message-ID: <449702.closed.1759964291@nixpkgs.nixlore.dev>
-In-Reply-To: <449702@nixpkgs.nixlore.dev>
-References: <449702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 6.17
+Date: Wed, 08 Oct 2025 23:07:10 +0000
+Message-ID: <449627.c3383508775@nixpkgs.nixlore.dev>
+In-Reply-To: <449627@nixpkgs.nixlore.dev>
+References: <449627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449702
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449627#issuecomment-3383508775
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5931
