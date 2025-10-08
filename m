@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Masrepus" <Masrepus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.377.0 -> 1.378.0
-Date: Wed, 08 Oct 2025 13:36:28 +0000
-Message-ID: <449932.patch.236406f10135@nixpkgs.nixlore.dev>
-In-Reply-To: <449932@nixpkgs.nixlore.dev>
-References: <449932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectre-cli: Fix CMake 4 build issue
+Date: Wed, 08 Oct 2025 13:37:49 +0000
+Message-ID: <449631.c3381593462@nixpkgs.nixlore.dev>
+In-Reply-To: <449631@nixpkgs.nixlore.dev>
+References: <449631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449932/commits/236406f10135d8e1e28eeafe2df8b5e64e6686d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449631#issuecomment-3381593462
+X-GitHub-Login: Masrepus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for handling this PR so quickly and for the warm welcome!
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index a9f77f8eabc7..eeaf2bc3d543 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.377.0";
-+  version = "1.378.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-IWahEODv+3MM+9udhgoziP8ptZHHc09sVuBHrFf8msA=";
-+    hash = "sha256-bue5z4bGv1m/OiCGX0VIEs4X8UNgKC1kOb7oouBDfcs=";
-     stripRoot = false;
-   };
- 
+I have a question regarding the general process, for the future: Would I as the PR author usually run `nixpkgs-review` and let it post the result, or is that something the "actual" reviewer would do, like @Sigmanificient did it here? Reading through the issue template checklist, it sounds a bit like I could/should have done it already from the start 🤔
