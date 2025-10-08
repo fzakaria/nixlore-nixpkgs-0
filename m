@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuse: fix build with cmake 4
-Date: Wed, 08 Oct 2025 09:17:26 +0000
-Message-ID: <449753.c3380607845@nixpkgs.nixlore.dev>
-In-Reply-To: <449753@nixpkgs.nixlore.dev>
-References: <449753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: fix cmake4 compatibility
+Date: Wed, 08 Oct 2025 09:17:44 +0000
+Message-ID: <449828.c3380608887@nixpkgs.nixlore.dev>
+In-Reply-To: <449828@nixpkgs.nixlore.dev>
+References: <449828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449753#issuecomment-3380607845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449828#issuecomment-3380608887
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449753`
-Commit: [`530e0d54f1f6fcfbd6e17af07ea5f2fc7dbba2ce`](https://github.com/NixOS/nixpkgs/commit/530e0d54f1f6fcfbd6e17af07ea5f2fc7dbba2ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/530e0d54f1f6fcfbd6e17af07ea5f2fc7dbba2ce..pull/449753/head))
-Merge: [`dad1fccf8a8bec540b1ee9fd39b533368d4e7e70`](https://github.com/NixOS/nixpkgs/commit/dad1fccf8a8bec540b1ee9fd39b533368d4e7e70)
+Command: `nixpkgs-review pr 449828`
+Commit: [`5a3f654ccdc8d67b8952c5fbdf306f9a4a49f938`](https://github.com/NixOS/nixpkgs/commit/5a3f654ccdc8d67b8952c5fbdf306f9a4a49f938) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a3f654ccdc8d67b8952c5fbdf306f9a4a49f938..pull/449828/head))
+Merge: [`0d1a8d0eb3d7f0f405a20d74a4a27831075b3eab`](https://github.com/NixOS/nixpkgs/commit/0d1a8d0eb3d7f0f405a20d74a4a27831075b3eab)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18339416304
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18339430722
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- abuse
+- openmolcas
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- abuse
+- openmolcas
 
 ---
 ### `x86_64-darwin`
