@@ -1,42 +1,57 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.msgraph-sdk: 1.45.0 -> 1.46.0
-Date: Wed, 08 Oct 2025 10:28:59 +0000
-Message-ID: <449855.patch.29f902006c29@nixpkgs.nixlore.dev>
-In-Reply-To: <449855@nixpkgs.nixlore.dev>
-References: <449855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pydevccu: 0.1.17 -> 0.1.18
+Date: Wed, 08 Oct 2025 10:29:09 +0000
+Message-ID: <449856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449855/commits/29f902006c29220a2d006579d18f3556be643fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449856
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/v1.45.0...v1.46.0
+Diff: https://github.com/SukramJ/pydevccu/compare/0.1.17...0.1.18
 
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.46.0/CHANGELOG.md
+Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.1.18
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 2699a75c721c..abc8d81b78a5 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.45.0";
-+  version = "1.46.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-F/XjBg0dWE3iBEcgBvI9PTjVMuReUSDNwEB9j6we3SY=";
-+    hash = "sha256-PAFRK+PLHG87ilD7Nslmj33bif2vBD6/SWmWMkv8HIY=";
-   };
- 
-   build-system = [ flit-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449856
+base-commit: 4c60fbd06ef953db8c22c4f450d90e2288bf2892
