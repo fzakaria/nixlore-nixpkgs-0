@@ -1,39 +1,57 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjk: 0-unstable-2024-04-07 -> 0-unstable-2025-10-09
-Date: Wed, 08 Oct 2025 12:05:55 +0000
-Message-ID: <449887.patch.f90cdd76a9a0@nixpkgs.nixlore.dev>
-In-Reply-To: <449887@nixpkgs.nixlore.dev>
-References: <449887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libopenglrecorder: fix for CMake v4
+Date: Wed, 08 Oct 2025 12:05:59 +0000
+Message-ID: <449888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449887/commits/f90cdd76a9a004fe110c615dffab2ae68f08b31e
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449888
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openjk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ref: https://github.com/Benau/libopenglrecorder/pull/14
 
-diff --git a/pkgs/by-name/op/openjk/package.nix b/pkgs/by-name/op/openjk/package.nix
-index 5a13942c017d..eb21e40db584 100644
---- a/pkgs/by-name/op/openjk/package.nix
-+++ b/pkgs/by-name/op/openjk/package.nix
-@@ -45,13 +45,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "openjk";
--  version = "0-unstable-2024-04-07";
-+  version = "0-unstable-2025-10-09";
- 
-   src = fetchFromGitHub {
-     owner = "JACoders";
-     repo = "OpenJK";
--    rev = "2815211a87ccb8de1b0ee090d429a63f47e0ac7a";
--    hash = "sha256-F3JF6jFgyMinIZ7dZAJ0ugGrJFianh2b6dX5A4iEnns=";
-+    rev = "d1cb662f07dfa4c1999edfb5c1a86fd1c6285372";
-+    hash = "sha256-XTGe/V4FnQSQA9fY6MmpECs1f2PPk+yTZkAL93UoH/I=";
-   };
- 
-   dontAddPrefix = true;
+part of https://github.com/NixOS/nixpkgs/issues/445447
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449888
+base-commit: 21e81246126b57973fde7b75a4eea622a744c3e8
