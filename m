@@ -1,93 +1,47 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] open-webui: 0.6.32-> 0.6.33
-Date: Wed, 08 Oct 2025 16:20:28 +0000
-Message-ID: <449983.patch.d0054b2e8c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] fishnet: 2.10.0 -> 2.11.0
+Date: Wed, 08 Oct 2025 16:20:29 +0000
+Message-ID: <449983.patch.a7adf87cda83@nixpkgs.nixlore.dev>
 In-Reply-To: <449983@nixpkgs.nixlore.dev>
 References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/d0054b2e8c753bf5183a288a16b5c465cd587181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/a7adf87cda83cf856a71197879dffa1141436fb8
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.6.32...v0.6.33
-
-Changelog:  https://github.com/open-webui/open-webui/blob/v0.6.33/CHANGELOG.md
 ---
- pkgs/by-name/op/open-webui/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/fi/fishnet/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 26f859a4265b..999a50f820cf 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.6.32";
-+  version = "0.6.33";
+diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
+index 26fe09dfc89d..7f0d006c6d32 100644
+--- a/pkgs/by-name/fi/fishnet/package.nix
++++ b/pkgs/by-name/fi/fishnet/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fishnet";
+-  version = "2.10.0";
++  version = "2.11.0";
  
    src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-+P/IjELE1G2Fm8OwS5l7k78f78s/o1/Dy945aw+lfQw=";
-+    hash = "sha256-+dxE+rYqVzjuTgV/PYb9fOW0kE4o+uf+h1IB0b1SU1M=";
+     owner = "lichess-org";
+     repo = "fishnet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BtOPLqfE6SjCr8/HS5oev1j3R26+wkWw051gZwDyCM0=";
++    hash = "sha256-hdeg8fqrzBwXgGteapFt0Aec5/yxmRRY2ZvKl2JoJV4=";
+     fetchSubmodules = true;
    };
  
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
+@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cp -v '${nnueSmall}' 'Fairy-Stockfish/src/${nnueSmallFile}'
+   '';
  
--    npmDepsHash = "sha256-BcSDzLg2voHyUz4cnXQ0KRNSbLCsCwJ1itEJSbfAQhU=";
-+    npmDepsHash = "sha256-ztoLi386RTJXTxt8PjRQtrqY4y7clSOc7UbxdtoXFaI=";
+-  cargoHash = "sha256-1Pk9vXo1ivE8H6ctS8PEsCEv/EKFxFtgnmrvik6Gwug=";
++  cargoHash = "sha256-zceH1Ctj4p5deMWQYpoSSvkbT9Y3bcaBw4Pti62ckqU=";
  
-     # See https://github.com/open-webui/open-webui/issues/15880
-     npmFlags = [
-@@ -115,7 +115,6 @@ python3Packages.buildPythonApplication rec {
-       fake-useragent
-       fastapi
-       faster-whisper
--      firecrawl-py
-       fpdf2
-       ftfy
-       google-api-python-client
-@@ -152,7 +151,6 @@ python3Packages.buildPythonApplication rec {
-       opentelemetry-instrumentation-logging
-       opentelemetry-instrumentation-httpx
-       opentelemetry-instrumentation-aiohttp-client
--      oracledb
-       pandas
-       passlib
-       peewee
-@@ -185,7 +183,6 @@ python3Packages.buildPythonApplication rec {
-       soundfile
-       starlette-compress
-       starsessions
--      tencentcloud-sdk-python
-       tiktoken
-       transformers
-       unstructured
-@@ -206,14 +203,16 @@ python3Packages.buildPythonApplication rec {
-     all = [
-       colbert-ai
-       elasticsearch
--      moto
-+      firecrawl-py
-       gcp-storage-emulator
--      playwright
-+      moto
-       oracledb
-       pinecone-client
-+      playwright
-       pymilvus
-       pymongo
-       qdrant-client
-+      tencentcloud-sdk-python
-     ]
-     ++ moto.optional-dependencies.s3
-     ++ postgres;
+   nativeInstallCheckInputs = [
+     versionCheckHook
