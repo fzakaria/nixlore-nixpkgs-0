@@ -1,53 +1,35 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "Dan Lock" <codenil@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grpc-tools: fix build with cmake4
-Date: Wed, 08 Oct 2025 14:48:46 +0000
-Message-ID: <449954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grpc-tools: fix build with cmake4
+Date: Wed, 08 Oct 2025 14:48:47 +0000
+Message-ID: <449954.patch.c08daab59c3c@nixpkgs.nixlore.dev>
+In-Reply-To: <449954@nixpkgs.nixlore.dev>
+References: <449954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449954/commits/c08daab59c3c96e5c4bd98255902598b095a43c8
 X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grpc-tools/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449954
-base-commit: c7b4ea2824f7b356acd1a083a870fd52c649de4f
+diff --git a/pkgs/by-name/gr/grpc-tools/package.nix b/pkgs/by-name/gr/grpc-tools/package.nix
+index 501b4432f525..f674c516e37b 100644
+--- a/pkgs/by-name/gr/grpc-tools/package.nix
++++ b/pkgs/by-name/gr/grpc-tools/package.nix
+@@ -22,6 +22,12 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  cmakeFlags = [
++    # CMake 4 dropped support of versions lower than 3.5,
++    # versions lower than 3.10 are deprecated.
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
++  ];
++
+   installPhase = ''
+     install -Dm755 -t $out/bin grpc_node_plugin
+     install -Dm755 -t $out/bin deps/protobuf/protoc
