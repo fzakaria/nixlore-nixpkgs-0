@@ -1,15 +1,23 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_3: fix build with cmake 4
-Date: Wed, 08 Oct 2025 12:10:24 +0000
-Message-ID: <449458.c3381219499@nixpkgs.nixlore.dev>
-In-Reply-To: <449458@nixpkgs.nixlore.dev>
-References: <449458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/users-groups: move home directory creation to systemd-tmpfiles
+Date: Wed, 08 Oct 2025 12:12:02 +0000
+Message-ID: <449251.rc2413651583@nixpkgs.nixlore.dev>
+In-Reply-To: <449251.rc2413277628@nixpkgs.nixlore.dev>
+References: <449251@nixpkgs.nixlore.dev> <449251.rc2413277628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449458#issuecomment-3381219499
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449251#discussion_r2413651583
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yayayayaka Done.
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -893,6 +891,18 @@ in
+>          else
+>            ""; # keep around for backwards compatibility
+>  
+> +      systemd.tmpfiles.settings."10-nixos-homedirs" =
+> +        lib.mapAttrs'
+
+I don't get it, it is pratically the same
