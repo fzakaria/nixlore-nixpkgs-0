@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <git@tklk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/99] blackmagic-desktop-video: 15.0 -> 15.1
-Date: Wed, 08 Oct 2025 09:58:52 +0000
-Message-ID: <449842.patch.139fadcfa380@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/99] vault: 1.20.3 -> 1.20.4
+Date: Wed, 08 Oct 2025 09:58:53 +0000
+Message-ID: <449842.patch.48ae04acea8c@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/139fadcfa380dccb49769b366348b7741fdcc700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/48ae04acea8c1c7ad610360c43c3fb3e68585348
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blackmagic-desktop-video/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/va/vault/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-index 6efcde582213..9a57031ac34a 100644
---- a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-+++ b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blackmagic-desktop-video";
--  version = "15.0";
-+  version = "15.1";
+diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
+index 9d7aa9158597..020054b5b8b8 100644
+--- a/pkgs/by-name/va/vault/package.nix
++++ b/pkgs/by-name/va/vault/package.nix
+@@ -12,19 +12,25 @@
  
-   buildInputs = [
-     autoPatchelfHook
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         outputHashMode = "recursive";
-         outputHashAlgo = "sha256";
--        outputHash = "sha256-+89enkB+Lxuzpkwwfy0y1NajNqx6QQfeVVrak4LgawQ=";
-+        outputHash = "sha256-nZXfUbUyk9PDhBeXUHGt6T95hfMMDEH1oOgcm1wwi3E=";
+ buildGoModule rec {
+   pname = "vault";
+-  version = "1.20.3";
++  version = "1.20.4";
  
-         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    hash = "sha256-q7Uz8gq092JU1v6sEQvraV6wxgBEGGnZFCBEw2f9GMw=";
++    hash = "sha256-GZ+/NzOjcKTYOq4HajKGD68RNxIdXxfLo/pAewaZ8F8=";
+   };
  
+-  vendorHash = "sha256-504WH4KaL1ecsuwXlELKhpbHHK67IcaI+I4DvEQerwA=";
++  vendorHash = "sha256-mhT5s1nIdX/57TDEaWwbni0E7DX0W0WwwvrSr7L66hI=";
+ 
+   proxyVendor = true;
+ 
++  postPatch = ''
++    # Remove defunct github.com/hashicorp/go-cmp dependency
++    sed -i '/github\.com\/hashicorp\/go-cmp/d' go.mod
++    sed -i '/github\.com\/hashicorp\/go-cmp/d' go.sum
++  '';
++
+   subPackages = [ "." ];
+ 
+   nativeBuildInputs = [
