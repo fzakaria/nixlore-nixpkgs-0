@@ -1,15 +1,27 @@
 From: "ExtraBytez" <ExtraBytez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cruise: init at 1.1.0
-Date: Wed, 08 Oct 2025 01:01:53 +0000
-Message-ID: <449342.c3379219116@nixpkgs.nixlore.dev>
-In-Reply-To: <449342@nixpkgs.nixlore.dev>
-References: <449342@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 01:02:49 +0000
+Message-ID: <449342.rc2412268626@nixpkgs.nixlore.dev>
+In-Reply-To: <449342.rc2412216411@nixpkgs.nixlore.dev>
+References: <449342@nixpkgs.nixlore.dev> <449342.rc2412216411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342#issuecomment-3379219116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342#discussion_r2412268626
 X-GitHub-Login: ExtraBytez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So sorry for taking so much of your time i really made a mess out of this but it should work now with all the commits done correctly this time
+> diff --git a/pkgs/by-name/cr/cruise/package.nix b/pkgs/by-name/cr/cruise/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pname = "cruise";
+> +  version = "1.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "NucleoFusion";
+> +    repo = "cruise";
+> +    rev = "v${version}";
+> +    sha256 = "1amkbzws09gx7xwd3miscqs8scjys1fb0bxk1l756ap5na0jw4nk";
+
+changed but i had to change it to SRI and add `sha256-` to the start
