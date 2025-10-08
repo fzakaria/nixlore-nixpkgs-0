@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pylamarzocco: 2.1.1 -> 2.1.2
-Date: Wed, 08 Oct 2025 06:13:03 +0000
-Message-ID: <449781.patch.d893e634a74e@nixpkgs.nixlore.dev>
-In-Reply-To: <449781@nixpkgs.nixlore.dev>
-References: <449781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jj-pre-push: 0.2.1 -> 0.2.2
+Date: Wed, 08 Oct 2025 06:15:05 +0000
+Message-ID: <449778.r3313079568@nixpkgs.nixlore.dev>
+In-Reply-To: <449778@nixpkgs.nixlore.dev>
+References: <449778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449781/commits/d893e634a74ecce36580cad5ba7ee03b46553d63
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449778#pullrequestreview-3313079568
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/pylamarzocco/compare/v2.1.1...v2.1.2
+Approved.
 
-Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v2.1.2
----
- pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
-index 554536a48448..b8580c8e7ca6 100644
---- a/pkgs/development/python-modules/pylamarzocco/default.nix
-+++ b/pkgs/development/python-modules/pylamarzocco/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylamarzocco";
--  version = "2.1.1";
-+  version = "2.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "pylamarzocco";
-     tag = "v${version}";
--    hash = "sha256-ciOyz+d91zYP8XJF7HnDeZ0XmqDyQgP1DAOwJeQLnm0=";
-+    hash = "sha256-gDIp7QcjXqJUlsr0xEIJEDQnmuOkD/BxATfv0fiGGpI=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
