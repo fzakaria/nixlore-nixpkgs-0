@@ -1,33 +1,20 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firezone-server: pin to erlang 27
-Date: Wed, 08 Oct 2025 12:59:37 +0000
-Message-ID: <449917.patch.765df2678498@nixpkgs.nixlore.dev>
-In-Reply-To: <449917@nixpkgs.nixlore.dev>
-References: <449917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] librewolf-unwrapped: 143.0.3-1 -> 143.0.4-1
+Date: Wed, 08 Oct 2025 13:01:04 +0000
+Message-ID: <449918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449917/commits/765df2678498f8fa8f55089c386d365761447b1f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #449368.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71985071cb02..1a0f5fac8ba2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2749,6 +2749,10 @@ with pkgs;
- 
-   fcitx5-table-other = callPackage ../tools/inputmethods/fcitx5/fcitx5-table-other.nix { };
- 
-+  firezone-server = callPackage ../by-name/fi/firezone-server/package.nix {
-+    beamPackages = beam27Packages;
-+  };
-+
-   flannel = callPackage ../tools/networking/flannel { };
-   cni-plugin-flannel = callPackage ../tools/networking/flannel/plugin.nix { };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449918
+base-commit: 9d7410bfe2ab00cab2780e13fad7cc828705eaec
