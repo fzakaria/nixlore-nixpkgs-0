@@ -1,39 +1,39 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/99] python3Packages.githubkit: 0.13.3 -> 0.13.4
-Date: Wed, 08 Oct 2025 09:59:30 +0000
-Message-ID: <449842.patch.41e7bdb51db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/99] jj-pre-push: 0.2.1 -> 0.2.2
+Date: Wed, 08 Oct 2025 09:59:31 +0000
+Message-ID: <449842.patch.96c135bf8ebf@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/41e7bdb51db2c47677fa9c1a9c412f0ed38d112e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/96c135bf8ebf4d198924c25697261f2a61eb9cbc
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/githubkit/default.nix | 4 ++--
+ pkgs/by-name/jj/jj-pre-push/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index de3e186bba64..ef2f8aa953f5 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
+index 9b01ece64361..75055f7d62fc 100644
+--- a/pkgs/by-name/jj/jj-pre-push/package.nix
++++ b/pkgs/by-name/jj/jj-pre-push/package.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.13.3";
-+  version = "0.13.4";
+ python3Packages.buildPythonApplication rec {
+   pname = "jj-pre-push";
+-  version = "0.2.1";
++  version = "0.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "yanyongyu";
-     repo = "githubkit";
+     owner = "acarapetis";
+     repo = "jj-pre-push";
      tag = "v${version}";
--    hash = "sha256-4THc5BNQGSrpf3Y3OoFisywEdKp8ZgNjle4yvVLUy1A=";
-+    hash = "sha256-67Y0r4Po3z4YmnbWC0HBLmsKD68HMIGvHKo5SLe+KRc=";
+-    hash = "sha256-9HyVWxYmemF/K3ttQ0L1lZF/XFkSeqwli/Mm+FFI8lQ=";
++    hash = "sha256-SdGnhHk8MelX6hqKQmZnQYXBJ5VpjPBe+PWUxaGsxC4=";
    };
  
-   pythonRelaxDeps = [ "hishel" ];
+   build-system = [
