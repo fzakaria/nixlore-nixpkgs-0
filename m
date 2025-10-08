@@ -1,45 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bumpp: 10.2.3 -> 10.3.1
-Date: Wed, 08 Oct 2025 14:36:43 +0000
-Message-ID: <449949.patch.fed0f988cee3@nixpkgs.nixlore.dev>
-In-Reply-To: <449949@nixpkgs.nixlore.dev>
-References: <449949@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ccls
+Date: Wed, 08 Oct 2025 14:38:16 +0000
+Message-ID: <449588.c3381869828@nixpkgs.nixlore.dev>
+In-Reply-To: <449588@nixpkgs.nixlore.dev>
+References: <449588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449949/commits/fed0f988cee37eda8d94a57e2d582a8c0249a3a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449588#issuecomment-3381869828
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bumpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The latest released version of ccls is not compatible with clang >= 20. The patch to add support is [MaskRay/ccls@4331c89](https://github.com/MaskRay/ccls/commit/4331c8958698d42933bf4e132f8a7d61f3cedb8c).
+> 
+> [@DADA30000](https://github.com/DADA30000) can you try if overriding the `src` to the latest commit on master builds without overriding the llvm version and test whether that lsp works?
 
-diff --git a/pkgs/by-name/bu/bumpp/package.nix b/pkgs/by-name/bu/bumpp/package.nix
-index 29e00586b9d9..694c250318fe 100644
---- a/pkgs/by-name/bu/bumpp/package.nix
-+++ b/pkgs/by-name/bu/bumpp/package.nix
-@@ -13,19 +13,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bumpp";
--  version = "10.2.3";
-+  version = "10.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "antfu-collective";
-     repo = "bumpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NVu8CpfW7YXTSOEZMhhF46tgh98lAL4LYVjzml4G3MQ=";
-+    hash = "sha256-krJzPHlGgtEukOlSX0sXfCwXmdItDLhf6hS+zamNrN4=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 2;
--    hash = "sha256-GJEnZDPU4MNWUHM8YFB87F+JozV0fIsJSjShudV79XE=";
-+    hash = "sha256-N6boJiwq5G4L/vOqp+GoYWtSI1sYScYadxXueeJgGMo=";
-   };
- 
-   nativeBuildInputs = [
+yep, builds fine with this
+`ccls.overrideAttrs { src = fetchFromGitHub { owner = "MaskRay"; repo = "ccls"; rev = "5660367c771345b68c4ead4a4db2d4786985bf78"; sha256 = "sha256-R+5pL0orUdHtquqvJa4esNmc6ETbX8WK5oJlBCSG+uI="; }; }`
