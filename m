@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netbox_4_4: init at 4.4.2
-Date: Wed, 08 Oct 2025 14:03:34 +0000
-Message-ID: <440403.r3313923846@nixpkgs.nixlore.dev>
-In-Reply-To: <440403@nixpkgs.nixlore.dev>
-References: <440403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chessx: 1.6.0 -> 1.6.2
+Date: Wed, 08 Oct 2025 22:35:55 +0000
+Message-ID: <440294.merged.1759962955@nixpkgs.nixlore.dev>
+In-Reply-To: <440294@nixpkgs.nixlore.dev>
+References: <440294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440403#pullrequestreview-3313923846
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Sorry for the delay. Could you rebase to fix the merge conflict and update to 4.4.2?
-
-Apart from the dependency issue, works great!
+Merged into master as ff1371d825090d124ccb9726e3b3b035603d92b5.
