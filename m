@@ -1,27 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stag-id3: init at 1.0
-Date: Wed, 08 Oct 2025 14:20:56 +0000
-Message-ID: <449102.rc2414037874@nixpkgs.nixlore.dev>
-In-Reply-To: <449102.patch.a6568482d61c@nixpkgs.nixlore.dev>
-References: <449102@nixpkgs.nixlore.dev> <449102.patch.a6568482d61c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.202.0 -> 2.206.0
+Date: Wed, 08 Oct 2025 14:26:00 +0000
+Message-ID: <449442.c3381806853@nixpkgs.nixlore.dev>
+In-Reply-To: <449442@nixpkgs.nixlore.dev>
+References: <449442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449102#discussion_r2414037874
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449442#issuecomment-3381806853
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stag-id3/package.nix b/pkgs/by-name/st/stag-id3/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ];
-> +  buildInputs = [
-> +    ncurses
-> +    taglib
-> +    zlib
-> +  ];
-> +
-> +
+## `nixpkgs-review` result
 
-needs a Nixfmt polish (or just remove an extra empty line here)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449442`
+Commit: `2c14c9962c9c1e271001a5780ceef922e7e52258`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ghostfolio
