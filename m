@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.139.0 -> 1.139.2
-Date: Wed, 08 Oct 2025 11:45:02 +0000
-Message-ID: <449575.merged.1759923902@nixpkgs.nixlore.dev>
-In-Reply-To: <449575@nixpkgs.nixlore.dev>
-References: <449575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-synapse: 1.139.0 -> 1.139.2
+Date: Wed, 08 Oct 2025 11:45:42 +0000
+Message-ID: <449879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449575
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 688e80f46702b38a3e2a97884cbee7ddaeea2743.
+Bot-based backport to `release-25.05`, triggered by a label in #449575.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449879
+base-commit: 95f4bfe46979a5924c49d972ae6cd2e7b7e5f1ed
