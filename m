@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.camel-converter: 4.0.1 -> 5.0.0
-Date: Wed, 08 Oct 2025 13:49:59 +0000
-Message-ID: <449847.merged.1759931399@nixpkgs.nixlore.dev>
-In-Reply-To: <449847@nixpkgs.nixlore.dev>
-References: <449847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pluginbase: modernize, conan: 2.16.1 -> 2.21.0
+Date: Wed, 08 Oct 2025 13:50:00 +0000
+Message-ID: <449836.merged.1759931400@nixpkgs.nixlore.dev>
+In-Reply-To: <449836@nixpkgs.nixlore.dev>
+References: <449836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449836
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad79f6edab45c3ff9ae1c75987f3060b004f31a3.
+Merged into master as 98cdbe339acf4ee93fa2f5b2664d76ad1766ce97.
