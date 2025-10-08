@@ -1,34 +1,33 @@
-From: "Michi" <abramjannikmichael06@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] collada-dom: fix build against CMake >= 3.10
-Date: Wed, 08 Oct 2025 16:20:18 +0000
-Message-ID: <449983.patch.e14188e181a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] vscode-extensions.ms-azuretools.vscode-bicep: 0.37.4 -> 0.38.33
+Date: Wed, 08 Oct 2025 16:20:19 +0000
+Message-ID: <449983.patch.71f3e660c891@nixpkgs.nixlore.dev>
 In-Reply-To: <449983@nixpkgs.nixlore.dev>
 References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/e14188e181a307fb130b391c2d6cc3681ddb598a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/71f3e660c891dd75a5e3405a6176e81bd73fec61
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/collada-dom/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../vscode/extensions/ms-azuretools.vscode-bicep/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/collada-dom/package.nix b/pkgs/by-name/co/collada-dom/package.nix
-index 640d2bf15b91..12765e966f85 100644
---- a/pkgs/by-name/co/collada-dom/package.nix
-+++ b/pkgs/by-name/co/collada-dom/package.nix
-@@ -36,6 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
-     readline
-   ];
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
+index eda3e894cd86..af57b462dcd7 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
+@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     publisher = "ms-azuretools";
+     name = "vscode-bicep";
+-    version = "0.37.4";
+-    hash = "sha256-RBoScMaYWKfA9SONCLkFEcGwj8ffQ3ZlAOiyQY9LtVw=";
++    version = "0.38.33";
++    hash = "sha256-gmSUPHdbxXu5jUASsbu+yVO2ZdVBo5+uQNeLdTsvQVU=";
+   };
  
-+  cmakeFlags = [
-+    # See https://github.com/NixOS/nixpkgs/issues/445447
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
-+  ];
-+
-   meta = {
-     description = "API that provides a C++ object representation of a COLLADA XML instance document";
-     longDescription = "This is a fork of [rdiankov/collada-dom](https://github.com/rdiankov/collada-dom) which has been unmaintained for six years.";
+   buildInputs = [
