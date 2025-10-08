@@ -1,23 +1,28 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidndkPkgs_29: init at 29.0.14206865 (plus androidenv autoupdate)
-Date: Wed, 08 Oct 2025 21:12:32 +0000
-Message-ID: <450068.rc2415048628@nixpkgs.nixlore.dev>
-In-Reply-To: <450068.patch.f4e08271a62d@nixpkgs.nixlore.dev>
-References: <450068@nixpkgs.nixlore.dev> <450068.patch.f4e08271a62d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypipe: 0.10.4 -> 0.10.5
+Date: Wed, 08 Oct 2025 21:13:58 +0000
+Message-ID: <450066.c3383258455@nixpkgs.nixlore.dev>
+In-Reply-To: <450066@nixpkgs.nixlore.dev>
+References: <450066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450068#discussion_r2415048628
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450066#issuecomment-3383258455
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-> @@ -110,7 +110,7 @@ in
->              1
->            else
->              coerceInt (parseVersion repo "platforms" minPlatformVersion);
-> -        latestPlatformVersionInt = lib.max minPlatformVersionInt (coerceInt repo.latest.platforms);
-> +        latestPlatformVersionInt = lib.max minPlatformVersionInt (coerceInt (lib.versions.major repo.latest.platforms));
+## `nixpkgs-review` result
 
-I'm not 100% on this fix, but without it eval failed with `error: toIntBase10: Could not convert "36.1" to int.`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450066`
+Commit: `5cf0e9cebd4e0db7232bd356327c863c152524ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- waypipe
