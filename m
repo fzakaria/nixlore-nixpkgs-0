@@ -1,19 +1,17 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.35.6 -> 1.38.1
-Date: Wed, 08 Oct 2025 19:43:02 +0000
-Message-ID: <450035.r3316264158@nixpkgs.nixlore.dev>
-In-Reply-To: <450035@nixpkgs.nixlore.dev>
-References: <450035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tana: 1.0.46 -> 1.0.47
+Date: Wed, 08 Oct 2025 19:43:11 +0000
+Message-ID: <449655.r3316265046@nixpkgs.nixlore.dev>
+In-Reply-To: <449655@nixpkgs.nixlore.dev>
+References: <449655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450035#pullrequestreview-3316264158
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449655#pullrequestreview-3316265046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-It's working on my machine.
-
-Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
