@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ffmpy: 0.6.1 -> 0.6.2
-Date: Wed, 08 Oct 2025 10:03:17 +0000
-Message-ID: <449787.r3314051412@nixpkgs.nixlore.dev>
-In-Reply-To: <449787@nixpkgs.nixlore.dev>
-References: <449787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] thunderbird-esr-bin-unwrapped: 140.3.0esr -> 140.3.1esr
+Date: Wed, 08 Oct 2025 10:05:59 +0000
+Message-ID: <449846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449787#pullrequestreview-3314051412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449846
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #449245.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449846
+base-commit: 95f4bfe46979a5924c49d972ae6cd2e7b7e5f1ed
