@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-language-server: 5.0.0 -> 5.0.1
-Date: Wed, 08 Oct 2025 17:51:13 +0000
-Message-ID: <450007.patch.ac72a273c602@nixpkgs.nixlore.dev>
-In-Reply-To: <450007@nixpkgs.nixlore.dev>
-References: <450007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.fellow: 0-unstable-2025-08-06 -> 0-unstable-2025-10-06
+Date: Wed, 08 Oct 2025 17:52:35 +0000
+Message-ID: <449991.merged.1759945955@nixpkgs.nixlore.dev>
+In-Reply-To: <449991@nixpkgs.nixlore.dev>
+References: <449991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450007/commits/ac72a273c6022b0761c78a32837d71474d2875fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
-index b6df1a673575..68982c758621 100644
---- a/pkgs/by-name/ty/typescript-language-server/package.nix
-+++ b/pkgs/by-name/ty/typescript-language-server/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "typescript-language-server";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "typescript-language-server";
-     repo = "typescript-language-server";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dWTo9OM5gPKj78/KtCMeu59KYL5IhhapOsFtuj9JzVQ=";
-+    hash = "sha256-Ziiiw6MXoIa1bWtME7dvzg+kQ8iXMG3P5rNR1B/Iifg=";
-   };
- 
-   patches = [
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-9WezeKRsnwWB98YVhQD1nzrT/T6T3plIVwKhVkOsKPo=";
-+    hash = "sha256-ODO1G1AJd38cGqHhau1t4D8Mrug44pLk36d9dGtb/nM=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as f648895718d9c2e9f25c9ae66248b103595e41b9.
