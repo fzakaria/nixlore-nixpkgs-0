@@ -1,24 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.20.3 -> 1.20.4
-Date: Wed, 08 Oct 2025 07:56:22 +0000
-Message-ID: <448978.c3380199747@nixpkgs.nixlore.dev>
-In-Reply-To: <448978@nixpkgs.nixlore.dev>
-References: <448978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rlottie: build with meson
+Date: Wed, 08 Oct 2025 08:40:20 +0000
+Message-ID: <448814.c3380412403@nixpkgs.nixlore.dev>
+In-Reply-To: <448814@nixpkgs.nixlore.dev>
+References: <448814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448978#issuecomment-3380199747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448814#issuecomment-3380412403
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-448978-to-release-25.05 origin/release-25.05
-cd .worktree/backport-448978-to-release-25.05
-git switch --create backport-448978-to-release-25.05
-git cherry-pick -x 48ae04acea8c1c7ad610360c43c3fb3e68585348
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448814`
+Commit: `ab01c588b514838c539400de10d560b7e58a6117`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- libsForQt5.rlottie-qml
+- libsForQt5.rlottie-qml.dev
+- lomiri.teleports
+- paper-plane
+
+  :white_check_mark: 3 packages built:
+
+- lottieconverter
+- nixpkgs-manual
+- rlottie
+
+---
+
+Error logs: `x86_64-linux`
+
+libsForQt5.rlottie-qml
+<pre>-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at CMakeLists.txt:22 (find_package):
+  By not providing &quot;Findrlottie.cmake&quot; in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by &quot;rlottie&quot;, but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by &quot;rlottie&quot; with any
+  of the following names:
+
+    rlottieConfig.cmake
+    rlottie-config.cmake
+
+  Add the installation prefix of &quot;rlottie&quot; to CMAKE_PREFIX_PATH or set
+  &quot;rlottie_DIR&quot; to a directory containing one of the above files.  If
+  &quot;rlottie&quot; provides a separate development package or SDK, be sure it has
+  been installed.
+
+-- Configuring incomplete, errors occurred!</pre>
+
+---
+
+`libsForQt5.rlottie-qml` and `lomiri.teleports` I'll be fixing myself (#448838), `paper-plane` fails (so far, haven't checked how it tries to use `rlottie`) due to its `tdlib` complaining about CMake 4 not being compatible with it anymore.
+
+I think this is fine.
