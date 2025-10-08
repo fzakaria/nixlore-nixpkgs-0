@@ -1,20 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 3.2.5 -> 3.2.6
-Date: Wed, 08 Oct 2025 06:04:31 +0000
-Message-ID: <448677.c3379754448@nixpkgs.nixlore.dev>
-In-Reply-To: <448677@nixpkgs.nixlore.dev>
-References: <448677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenovo-legion-app: 0.0.20 -> 0.0.21-unstable-2025-07-11
+Date: Wed, 08 Oct 2025 06:39:28 +0000
+Message-ID: <448630.r3313188244@nixpkgs.nixlore.dev>
+In-Reply-To: <448630@nixpkgs.nixlore.dev>
+References: <448630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448677#issuecomment-3379754448
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448630#pullrequestreview-3313188244
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #449347.
+Approved.
 
-> On this topic (out of curiosity); Can anyone explain how this merge got through while the build is at this point in time failing?
-> Since this is a build failure I expected the r-ryantm bot to fail during update. The build checks on this PR also didn't fail.
+Changes looks good and have been tested by @i-am-logger
 
-The bot tested the change on a commit that did not include the CVE fix.
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
