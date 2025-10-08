@@ -1,54 +1,55 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] timblserver: 1.11 -> 1.19
-Date: Wed, 08 Oct 2025 18:49:13 +0000
-Message-ID: <450024.patch.5e490cd6dbdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] mbt: 3.2.16 -> 3.11
+Date: Wed, 08 Oct 2025 18:49:14 +0000
+Message-ID: <450024.patch.b5133d8c700a@nixpkgs.nixlore.dev>
 In-Reply-To: <450024@nixpkgs.nixlore.dev>
 References: <450024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024/commits/5e490cd6dbdd55fcd4a9bae5dd76f9f6d47d3510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024/commits/b5133d8c700ade9df113fd383144f6249a7617cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add icu dependency (now required).
 ---
- pkgs/by-name/ti/timblserver/package.nix | 6 ++++--
+ pkgs/by-name/mb/mbt/package.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ti/timblserver/package.nix b/pkgs/by-name/ti/timblserver/package.nix
-index 49dcd8ce6757..99424ef8a2bf 100644
---- a/pkgs/by-name/ti/timblserver/package.nix
-+++ b/pkgs/by-name/ti/timblserver/package.nix
-@@ -5,6 +5,7 @@
-   gitUpdater,
-   autoreconfHook,
-   bzip2,
-+  icu,
-   libtar,
-   libtool,
+diff --git a/pkgs/by-name/mb/mbt/package.nix b/pkgs/by-name/mb/mbt/package.nix
+index 47ddf4d89956..1179e4b22bb8 100644
+--- a/pkgs/by-name/mb/mbt/package.nix
++++ b/pkgs/by-name/mb/mbt/package.nix
+@@ -10,6 +10,7 @@
    pkg-config,
-@@ -16,13 +17,13 @@
+   autoconf-archive,
+   libxml2,
++  icu,
+   ticcutils,
+   timbl,
+   frog,
+@@ -17,13 +18,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "timblserver";
--  version = "1.11";
-+  version = "1.19";
+   pname = "mbt";
+-  version = "3.2.16";
++  version = "3.11";
  
    src = fetchFromGitHub {
      owner = "LanguageMachines";
-     repo = "timblserver";
+     repo = "mbt";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-TE6fsgr/L5GcBjFKlU6S1DiT8OKP6i7TVirxj/OfhlM=";
-+    hash = "sha256-GNHPr8l+j1HNDyb6ZrfeBgd2kN5oUN6M9a8Gs+7v79w=";
+-    hash = "sha256-O/LhLWgLwDctkRYjds+AM9fGMIRX3eCnJhRIXyVrJ04=";
++    hash = "sha256-7PpUa/WoPMjdADi1ongQkvqSDWPeb1dNsWee2hjGArk=";
    };
  
    nativeBuildInputs = [
-@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = [
-     bzip2
-+    icu
-     libtar
+@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
      libtool
      autoconf-archive
+     libxml2
++    icu
+     ticcutils
+     timbl
+   ];
