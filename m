@@ -1,27 +1,36 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpi4py: follow upstream checkPhase
-Date: Wed, 08 Oct 2025 08:34:08 +0000
-Message-ID: <449436.rc2413049801@nixpkgs.nixlore.dev>
-In-Reply-To: <449436.rc2412863982@nixpkgs.nixlore.dev>
-References: <449436@nixpkgs.nixlore.dev> <449436.rc2412863982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgnomeplatform: CMake4 fix
+Date: Wed, 08 Oct 2025 08:35:19 +0000
+Message-ID: <449396.c3380387297@nixpkgs.nixlore.dev>
+In-Reply-To: <449396@nixpkgs.nixlore.dev>
+References: <449396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#discussion_r2413049801
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449396#issuecomment-3380387297
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-> @@ -40,26 +42,35 @@ buildPythonPackage rec {
-> [...]
-> -    "demo/futures/test_futures.py"
-> -  ];
->  
->    __darwinAllowLocalNetworking = true;
->  
->    # skip spawn related tests for openmpi implemention
->    # see https://github.com/mpi4py/mpi4py/issues/545#issuecomment-2343011460
->    env.MPI4PY_TEST_SPAWN = if mpi.pname == "openmpi" then 0 else 1;
+## `nixpkgs-review` result
 
-No, we still need this line for openmpi.  Double-checked, yes we need this line, either using pytestCheckHook or using upstream's checkPhase.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449396`
+Commit: `31debee9eace48299f13810196defd69408ffc3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qgnomeplatform
+- qgnomeplatform-qt6
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qgnomeplatform
+- qgnomeplatform-qt6
