@@ -1,33 +1,41 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Fix parse when the platform version contains a minor component
-Date: Wed, 08 Oct 2025 21:11:56 +0000
-Message-ID: <450068.patch.f4e08271a62d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] androidndkPkgs_29: init at 29.0.14206865
+Date: Wed, 08 Oct 2025 21:11:57 +0000
+Message-ID: <450068.patch.09404bd64b25@nixpkgs.nixlore.dev>
 In-Reply-To: <450068@nixpkgs.nixlore.dev>
 References: <450068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450068/commits/f4e08271a62d0b99ccc6316af72517564d59aa28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450068/commits/09404bd64b2506fcdc2d84a7ec2a218db5d2313e
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mobile/androidenv/compose-android-packages.nix            | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/androidndk-pkgs/default.nix | 1 +
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-index a58e84ceb76f..6222b629f8df 100644
---- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
-+++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-@@ -110,7 +110,9 @@ in
-             1
-           else
-             coerceInt (parseVersion repo "platforms" minPlatformVersion);
--        latestPlatformVersionInt = lib.max minPlatformVersionInt (coerceInt repo.latest.platforms);
-+        latestPlatformVersionInt = lib.max minPlatformVersionInt (
-+          coerceInt (lib.versions.major repo.latest.platforms)
-+        );
-         firstPlatformVersionInt = lib.max minPlatformVersionInt (
-           latestPlatformVersionInt - (lib.max 1 numLatestPlatformVersions) + 1
-         );
+diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
+index 38e8d8798e49..7ae456976cd0 100644
+--- a/pkgs/development/androidndk-pkgs/default.nix
++++ b/pkgs/development/androidndk-pkgs/default.nix
+@@ -55,4 +55,5 @@ in
+ lib.recurseIntoAttrs {
+   "27" = makeNdkPkgs "27.0.12077973" pkgs.llvmPackages_18;
+   "28" = makeNdkPkgs "28.0.13004108" pkgs.llvmPackages_19;
++  "29" = makeNdkPkgs "29.0.14206865" pkgs.llvmPackages_21;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c5d04515ace3..741b4a23c43a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1715,6 +1715,7 @@ with pkgs;
+   androidndkPkgs = androidndkPkgs_27;
+   androidndkPkgs_27 = (callPackage ../development/androidndk-pkgs { })."27";
+   androidndkPkgs_28 = (callPackage ../development/androidndk-pkgs { })."28";
++  androidndkPkgs_29 = (callPackage ../development/androidndk-pkgs { })."29";
+ 
+   androidsdk = androidenv.androidPkgs.androidsdk;
+ 
