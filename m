@@ -1,59 +1,51 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] globalprotect-openconnect: Fix build failure
-Date: Wed, 08 Oct 2025 06:59:19 +0000
-Message-ID: <449791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] globalprotect-openconnect: Fix build failure
+Date: Wed, 08 Oct 2025 06:59:20 +0000
+Message-ID: <449791.patch.ff945666f574@nixpkgs.nixlore.dev>
+In-Reply-To: <449791@nixpkgs.nixlore.dev>
+References: <449791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449791/commits/ff945666f574e320e1cdd808878d2b8097a41509
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake versions < 3.5 are no longer supported. Nominally pick the 3.16 as the baseline as it is the highest version supported by the sub-projects.
+CMake versions < 3.5 are no longer supported. Nominally pick the 3.16 as
+the baseline as it is the highest version supported by the sub-projects.
 
-Still does not address the issue that it depends on an unsupported version of qtwebengine-5.15.19. But there is currently no opensource, non-paywalled, GUI client to replace it.
-
-Fixes: #449488
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
+ .../networking/globalprotect-openconnect/default.nix   | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449791
-base-commit: 8dcbf25e67e9afe2f9d398e0a26cefedb9848a45
+diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
+index a80f06768022..fdc1814cd920 100644
+--- a/pkgs/tools/networking/globalprotect-openconnect/default.nix
++++ b/pkgs/tools/networking/globalprotect-openconnect/default.nix
+@@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
+     wrapQtAppsHook
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.16")
++  ];
++
+   buildInputs = [
+     openconnect
+     qtwebsockets
+@@ -33,9 +37,11 @@ stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     substituteInPlace GPService/gpservice.h \
+-      --replace /usr/local/bin/openconnect ${openconnect}/bin/openconnect;
++      --replace-fail /usr/local/bin/openconnect ${openconnect}/bin/openconnect;
+     substituteInPlace GPService/CMakeLists.txt \
+-      --replace /etc/gpservice $out/etc/gpservice;
++      --replace-fail /etc/gpservice $out/etc/gpservice;
++    # Force minimum CMake version to 3.16 to avoid policy warnings
++    find . -name "CMakeLists.txt" -exec sed -i 's/cmake_minimum_required(VERSION [^)]*)/cmake_minimum_required(VERSION 3.16)/g' {} \;
+   '';
+ 
+   meta = with lib; {
