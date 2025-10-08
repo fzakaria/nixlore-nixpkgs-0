@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/99] python3Packages.svg-py: 1.8.0 -> 1.9.1
-Date: Wed, 08 Oct 2025 09:58:57 +0000
-Message-ID: <449842.patch.78704f51d71f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/99] hyprshell: 4.6.4 -> 4.7.1
+Date: Wed, 08 Oct 2025 09:58:58 +0000
+Message-ID: <449842.patch.5f0c4e2e017f@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/78704f51d71f25fbd86c0040f3ad6d2b374014de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/5f0c4e2e017fec07e52ae41160ac36f9cdd58ba0
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/svg-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hyprshell/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
-index d9f06a3811c7..f42192822566 100644
---- a/pkgs/development/python-modules/svg-py/default.nix
-+++ b/pkgs/development/python-modules/svg-py/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/hy/hyprshell/package.nix b/pkgs/by-name/hy/hyprshell/package.nix
+index 4f8324668b57..84ef7a83046f 100644
+--- a/pkgs/by-name/hy/hyprshell/package.nix
++++ b/pkgs/by-name/hy/hyprshell/package.nix
+@@ -13,16 +13,16 @@
  
- buildPythonPackage rec {
-   pname = "svg-py";
--  version = "1.8.0";
-+  version = "1.9.1";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hyprshell";
+-  version = "4.6.4";
++  version = "4.7.1";
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "orsinium-labs";
-     repo = "svg.py";
-     tag = version;
--    hash = "sha256-wHbAsmFkJ3VGBuaKElB+qT8OaKleJ2DgGKr0LvojWws=";
-+    hash = "sha256-ILnPviXUHJrdeT6VTUYAZog3zY0tVA+13ddf8yVRYqE=";
+   src = fetchFromGitHub {
+     owner = "H3rmt";
+     repo = "hyprshell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+Uo7xbLlPrMG94eISub2l3Esj8l6IxwwKEfu8nZLWRg=";
++    hash = "sha256-SRw1X2oC7V/h2Tqo/wTXcu6d1kKVMPrW2HGsNGE4nCA=";
    };
  
-   build-system = [ flit-core ];
+-  cargoHash = "sha256-jZiOLFI3VVrPvvb2YR92mvS8QELzIoQU6ER70rZ7o1E=";
++  cargoHash = "sha256-ULuztkKukOyfQkiGZY7HtWn5nSs2PWX8B86FQP/z7RU=";
+ 
+   nativeBuildInputs = [
+     wrapGAppsHook4
