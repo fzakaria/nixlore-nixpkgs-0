@@ -1,105 +1,55 @@
-From: "Hendrik Sokolowski" <hensoko@gssws.de>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperion-ng: 2.0.16 -> 2.1.1
-Date: Wed, 08 Oct 2025 16:15:07 +0000
-Message-ID: <449981.patch.a8c71da477b8@nixpkgs.nixlore.dev>
-In-Reply-To: <449981@nixpkgs.nixlore.dev>
-References: <449981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leetcode-tui: init at 0.5.2
+Date: Wed, 08 Oct 2025 16:17:28 +0000
+Message-ID: <449982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449981/commits/a8c71da477b834ab1488815722af7abbc853c12d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449982
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db4f22badaaff57ad49cb8657aebedc5f75e9565)
----
- .../applications/video/hyperion-ng/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Terminal UI for LeetCode - browse stats and manage problems from the terminal. This package provides a lightweight, interactive terminal user interface for LeetCode that allows competitive programming practice without using the web interface.
 
-diff --git a/pkgs/applications/video/hyperion-ng/default.nix b/pkgs/applications/video/hyperion-ng/default.nix
-index 6b4a4bf32bb4..c5b6b4fcd351 100644
---- a/pkgs/applications/video/hyperion-ng/default.nix
-+++ b/pkgs/applications/video/hyperion-ng/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchFromGitHub,
-   cmake,
-+  gitMinimal,
-   wrapQtAppsHook,
-   perl,
-   flatbuffers,
-@@ -11,6 +12,7 @@
-   alsa-lib,
-   hidapi,
-   libcec,
-+  libftdi1,
-   libusb1,
-   libX11,
-   libxcb,
-@@ -20,19 +22,20 @@
-   qtserialport,
-   qtsvg,
-   qtx11extras,
-+  qtwebsockets,
-   withRPiDispmanx ? false,
-   libraspberrypi,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "hyperion.ng";
--  version = "2.0.16";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyperion-project";
-     repo = pname;
-     rev = version;
--    hash = "sha256-nQPtJw9DOKMPGI5trxZxpP+z2PYsbRKqOQEyaGzvmmA=";
-+    hash = "sha256-lKLXgOrXp8DLmlpQe/33A30l4K9VX8P0q2LUA+lLYws=";
-     # needed for `dependencies/external/`:
-     # * rpi_ws281x` - not possible to use as a "system" lib
-     # * qmdnsengine - not in nixpkgs yet
-@@ -42,6 +45,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     alsa-lib
-     hidapi
-+    libftdi1
-     libusb1
-     libX11
-     libxcb
-@@ -53,6 +57,7 @@ stdenv.mkDerivation rec {
-     qtbase
-     qtserialport
-     qtsvg
-+    qtwebsockets
-     qtx11extras
-   ]
-   ++ lib.optional stdenv.hostPlatform.isLinux libcec
-@@ -60,6 +65,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
-+    gitMinimal
-     wrapQtAppsHook
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin perl; # for macos bundle
-@@ -72,12 +78,16 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DENABLE_DEPLOY_DEPENDENCIES=OFF"
-     "-DUSE_SYSTEM_FLATBUFFERS_LIBS=ON"
--    "-DUSE_SYSTEM_PROTO_LIBS=ON"
-+    "-DUSE_SYSTEM_LIBFTDI_LIBS=ON"
-     "-DUSE_SYSTEM_MBEDTLS_LIBS=ON"
-+    "-DUSE_SYSTEM_PROTO_LIBS=ON"
-     # "-DUSE_SYSTEM_QMDNS_LIBS=ON"  # qmdnsengine not in nixpkgs yet
-     "-DENABLE_TESTS=ON"
-   ]
--  ++ lib.optional (withRPiDispmanx == false) "-DENABLE_DISPMANX=OFF";
-+  ++ lib.optional (withRPiDispmanx == false) "-DENABLE_DISPMANX=OFF"
-+  ++ lib.optional (
-+    stdenv.hostPlatform.system == "aarch64-linux"
-+  ) "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"; # required to build dependencies/external/rpi_ws281x
- 
-   doCheck = true;
-   checkPhase = ''
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449982
+base-commit: 0e9e2df87d2c6f45f4a46c4f26f53b51abe35b46
