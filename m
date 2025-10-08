@@ -1,17 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: 2.2.0 -> 2.2.1
-Date: Wed, 08 Oct 2025 10:39:26 +0000
-Message-ID: <449292.c3380905873@nixpkgs.nixlore.dev>
-In-Reply-To: <449292@nixpkgs.nixlore.dev>
-References: <449292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.199.0 -> 3.201.0
+Date: Wed, 08 Oct 2025 10:48:52 +0000
+Message-ID: <449116.c3380941772@nixpkgs.nixlore.dev>
+In-Reply-To: <449116@nixpkgs.nixlore.dev>
+References: <449116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449292#issuecomment-3380905873
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449116#issuecomment-3380941772
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I checked its logs: https://r.ryantm.com/log/reaction/2025-09-28.log
-
-TIL there is a log available :D
+It seems that this has always been the case for this package
+Some of previous PR's:
+- #447985 
+- #441707 
+- #433615
