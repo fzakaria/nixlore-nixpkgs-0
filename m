@@ -1,40 +1,27 @@
-From: "Yaya" <github@uwu.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brlaser: Fix build with CMake 4
-Date: Wed, 08 Oct 2025 06:25:26 +0000
-Message-ID: <449785.patch.d5f1cd134e2c@nixpkgs.nixlore.dev>
-In-Reply-To: <449785@nixpkgs.nixlore.dev>
-References: <449785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] natscli: 0.2.2 -> 0.3.0
+Date: Wed, 08 Oct 2025 06:34:30 +0000
+Message-ID: <449585.c3379904906@nixpkgs.nixlore.dev>
+In-Reply-To: <449585@nixpkgs.nixlore.dev>
+References: <449585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449785/commits/d5f1cd134e2c7aa2144a996806ee1ceb9881299c
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449585#issuecomment-3379904906
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue: #445447
+## `nixpkgs-review` result
 
-Closes #449475
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449585`
+Commit: `ca76c44592b861dc98d9f29276cfb0627b228f28`
+
 ---
- pkgs/by-name/br/brlaser/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index 2cc36dd9d4ed..d8e568bc73e0 100644
---- a/pkgs/by-name/br/brlaser/package.nix
-+++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -18,6 +18,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-a+TjLmjqBz0b7v6kW1uxh4BGzrYOQ8aMdVo4orZeMT4=";
-   };
- 
-+  # Fix for CMake >= 4
-+  # ref https://github.com/Owl-Maintain/brlaser/pull/43, not merged yet
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "cmake_minimum_required(VERSION 3.1)" \
-+      "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     cups
+  :white_check_mark: 1 package built:
+
+- natscli
