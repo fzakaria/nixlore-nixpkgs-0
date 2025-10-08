@@ -1,59 +1,40 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/99] snipe-it: 8.3.2 -> 8.3.3
-Date: Wed, 08 Oct 2025 09:59:06 +0000
-Message-ID: <449842.patch.4315f265bf10@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/99] python3Packages.dtw-python: 1.5.3 -> 1.7.2
+Date: Wed, 08 Oct 2025 09:59:07 +0000
+Message-ID: <449842.patch.61a2a4b8c2cb@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/4315f265bf10ffdb779f1df3050726a259126256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/61a2a4b8c2cb09553394e16d3ae649bc4f86f462
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.3.3
-Full changelog: https://github.com/grokability/snipe-it/compare/v8.3.2...v8.3.3
 ---
- pkgs/by-name/sn/snipe-it/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/dtw-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 16209a071298..fe875de0d6a9 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -7,18 +7,21 @@
-   php84,
- }:
+diff --git a/pkgs/development/python-modules/dtw-python/default.nix b/pkgs/development/python-modules/dtw-python/default.nix
+index 6bdadfac010d..156f2fcb48ce 100644
+--- a/pkgs/development/python-modules/dtw-python/default.nix
++++ b/pkgs/development/python-modules/dtw-python/default.nix
+@@ -14,7 +14,7 @@
  
--php84.buildComposerProject2 (finalAttrs: {
-+let
-+  php = php84;
-+in
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "8.3.2";
-+  version = "8.3.3";
+ buildPythonPackage rec {
+   pname = "dtw-python";
+-  version = "1.5.3";
++  version = "1.7.2";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "grokability";
-     repo = "snipe-it";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZmOij8oDaMtLKbNEbzufvXy5fmLrGqwiDXzIpDVQ93o=";
-+    hash = "sha256-Ttvq5KXTLtl3ZCRQACtVj4jC2cVGfDd+hUdRO3CbQjU=";
+   disabled = pythonOlder "3.6";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "DynamicTimeWarping";
+     repo = "dtw-python";
+     tag = "v${version}";
+-    hash = "sha256-Q2TffroAGS6DeU5hUE/M2Luuxa5VfU+wxbGdfhcioSA=";
++    hash = "sha256-DaYqKvjbp2yjL0a5f+vkB4OFOCWqt+f1HUUfarbns3A=";
    };
  
--  vendorHash = "sha256-13Mw2sjeSk4AmELjuD6Z7SgxLBgIeqzolq+rR992sEs=";
-+  vendorHash = "sha256-Y5Jf9x0YIFHkuRwMR9X2D0b5/ULr6sTjmPHnQRXbF/s=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
-@@ -42,7 +45,7 @@ php84.buildComposerProject2 (finalAttrs: {
- 
-   passthru = {
-     tests = nixosTests.snipe-it;
--    phpPackage = php84;
-+    phpPackage = php;
-   };
- 
-   meta = {
+   nativeBuildInputs = [
