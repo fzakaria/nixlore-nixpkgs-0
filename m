@@ -1,15 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/blackbox-exporter: migrate to rfc42
-Date: Wed, 08 Oct 2025 07:12:47 +0000
-Message-ID: <448852.c3380070212@nixpkgs.nixlore.dev>
-In-Reply-To: <448852@nixpkgs.nixlore.dev>
-References: <448852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brlaser: add patch for cmake minimum version
+Date: Wed, 08 Oct 2025 07:18:10 +0000
+Message-ID: <448946.c3380084878@nixpkgs.nixlore.dev>
+In-Reply-To: <448946@nixpkgs.nixlore.dev>
+References: <448946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448852#issuecomment-3380070212
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448946#issuecomment-3380084878
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But I've seen that the example config uses secrets on many other places where not all seem to have "file"  options.
+Thanks @JarvisCraft, updated!
