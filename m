@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libretro.pcsx2
-Date: Wed, 08 Oct 2025 19:03:03 +0000
-Message-ID: <449393.closed.1759950183@nixpkgs.nixlore.dev>
-In-Reply-To: <449393@nixpkgs.nixlore.dev>
-References: <449393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 12.2.1 -> 12.3.0
+Date: Wed, 08 Oct 2025 19:03:45 +0000
+Message-ID: <449459.c3382843399@nixpkgs.nixlore.dev>
+In-Reply-To: <449459@nixpkgs.nixlore.dev>
+References: <449459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449393
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449459#issuecomment-3382843399
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/449874
