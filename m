@@ -1,15 +1,22 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "rotmh" <rotmh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moltenvk: 1.3.0 -> 1.4.0
-Date: Wed, 08 Oct 2025 00:04:54 +0000
-Message-ID: <437755.merged.1759881894@nixpkgs.nixlore.dev>
-In-Reply-To: <437755@nixpkgs.nixlore.dev>
-References: <437755@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stremio
+Date: Wed, 08 Oct 2025 10:34:27 +0000
+Message-ID: <437992.c3380880457@nixpkgs.nixlore.dev>
+In-Reply-To: <437992@nixpkgs.nixlore.dev>
+References: <437992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437755
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3380880457
+X-GitHub-Login: rotmh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a3c6a2cbe29a2e6d259dd76d5d1a537ceb4fd88d.
+> When I do that, my laptop fan start spinning like crazy, the rebuild slows down to the point of getting stuck and all I can do is Ctrl+C everything and redo a build without Stremio (and qtwebengine).
+
+@lucyferu It did so for me too, and my solution was to use stremio from an older nixpkgs revision where it _is_ being built:
+
+https://github.com/rotmh/conf/blob/680665ca7453c89f042a2b210d70257b2ecb2f87/flake.nix#L7-L12
+https://github.com/rotmh/conf/blob/680665ca7453c89f042a2b210d70257b2ecb2f87/users/rotmh/home/default.nix#L26-L32
+
+note: no need to permit `qtwebengine-5.15.19` when using the above method.
