@@ -1,10 +1,12 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-webui: 0.6.32 -> 0.6.33
-Date: Wed, 08 Oct 2025 02:02:20 +0000
-Message-ID: <449752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.6.32-> 0.6.33
+Date: Wed, 08 Oct 2025 02:02:21 +0000
+Message-ID: <449752.patch.d0054b2e8c75@nixpkgs.nixlore.dev>
+In-Reply-To: <449752@nixpkgs.nixlore.dev>
+References: <449752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449752/commits/d0054b2e8c753bf5183a288a16b5c465cd587181
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,79 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/open-webui/open-webui/compare/v0.6.32...v0.6.33
 
 Changelog:  https://github.com/open-webui/open-webui/blob/v0.6.33/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/open-webui/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449752
-base-commit: 8b5c9dd8856f0c0cf46cc91f2c21c106a9d42e25
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 26f859a4265b..999a50f820cf 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.6.32";
++  version = "0.6.33";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-+P/IjELE1G2Fm8OwS5l7k78f78s/o1/Dy945aw+lfQw=";
++    hash = "sha256-+dxE+rYqVzjuTgV/PYb9fOW0kE4o+uf+h1IB0b1SU1M=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-BcSDzLg2voHyUz4cnXQ0KRNSbLCsCwJ1itEJSbfAQhU=";
++    npmDepsHash = "sha256-ztoLi386RTJXTxt8PjRQtrqY4y7clSOc7UbxdtoXFaI=";
+ 
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
+@@ -115,7 +115,6 @@ python3Packages.buildPythonApplication rec {
+       fake-useragent
+       fastapi
+       faster-whisper
+-      firecrawl-py
+       fpdf2
+       ftfy
+       google-api-python-client
+@@ -152,7 +151,6 @@ python3Packages.buildPythonApplication rec {
+       opentelemetry-instrumentation-logging
+       opentelemetry-instrumentation-httpx
+       opentelemetry-instrumentation-aiohttp-client
+-      oracledb
+       pandas
+       passlib
+       peewee
+@@ -185,7 +183,6 @@ python3Packages.buildPythonApplication rec {
+       soundfile
+       starlette-compress
+       starsessions
+-      tencentcloud-sdk-python
+       tiktoken
+       transformers
+       unstructured
+@@ -206,14 +203,16 @@ python3Packages.buildPythonApplication rec {
+     all = [
+       colbert-ai
+       elasticsearch
+-      moto
++      firecrawl-py
+       gcp-storage-emulator
+-      playwright
++      moto
+       oracledb
+       pinecone-client
++      playwright
+       pymilvus
+       pymongo
+       qdrant-client
++      tencentcloud-sdk-python
+     ]
+     ++ moto.optional-dependencies.s3
+     ++ postgres;
