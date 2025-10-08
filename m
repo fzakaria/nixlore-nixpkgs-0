@@ -1,37 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_25: 1.25.1 -> 1.25.2
-Date: Wed, 08 Oct 2025 00:05:02 +0000
-Message-ID: <449724.patch.c27d4b0b7457@nixpkgs.nixlore.dev>
-In-Reply-To: <449724@nixpkgs.nixlore.dev>
-References: <449724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] rectangle: 0.89 -> 0.91
+Date: Wed, 08 Oct 2025 00:06:37 +0000
+Message-ID: <449720.c3379098885@nixpkgs.nixlore.dev>
+In-Reply-To: <449720@nixpkgs.nixlore.dev>
+References: <449720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449724/commits/c27d4b0b745774e5ee1d7f23201b430726c18d6a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449720#issuecomment-3379098885
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.25
----
- pkgs/development/compilers/go/1.25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index b25f60b3d5ae..0908ef39dec9 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -28,11 +28,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-0BDBCc7pTYDv5oHqtGvepJGskGv0ZYPDLp8NuwvRpZQ=";
-+    hash = "sha256-NxEUDPuH/Oj3oT982GDfBB5sEvdhD0DKxuxvorZeluQ=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449720`
+Commit: [`66895152fe38e667048a754d6de0320f2e9fd823`](https://github.com/NixOS/nixpkgs/commit/66895152fe38e667048a754d6de0320f2e9fd823) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66895152fe38e667048a754d6de0320f2e9fd823..pull/449720/head))
+Merge: [`b1db1749cd846277d031e4dcbd03e968270d881f`](https://github.com/NixOS/nixpkgs/commit/b1db1749cd846277d031e4dcbd03e968270d881f)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18329434957
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rectangle
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rectangle
