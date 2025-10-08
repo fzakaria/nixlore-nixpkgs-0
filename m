@@ -1,15 +1,17 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nrfutil: 7.13.0 -> 8.1.1, package all installables
-Date: Wed, 08 Oct 2025 12:21:39 +0000
-Message-ID: <440671.c3381261236@nixpkgs.nixlore.dev>
-In-Reply-To: <440671@nixpkgs.nixlore.dev>
-References: <440671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: add philiptaron as maintainer
+Date: Wed, 08 Oct 2025 18:49:54 +0000
+Message-ID: <440672.c3382801389@nixpkgs.nixlore.dev>
+In-Reply-To: <440672@nixpkgs.nixlore.dev>
+References: <440672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440671#issuecomment-3381261236
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440672#issuecomment-3382801389
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will test it with a proper board shortly
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-2-32-0-released/70528/7
