@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {av-98,python3Packages.ansiwrap}: drop
-Date: Wed, 08 Oct 2025 18:39:32 +0000
-Message-ID: <448228.merged.1759948772@nixpkgs.nixlore.dev>
-In-Reply-To: <448228@nixpkgs.nixlore.dev>
-References: <448228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] superlu: fix build with clang21
+Date: Wed, 08 Oct 2025 18:42:37 +0000
+Message-ID: <448396.merged.1759948957@nixpkgs.nixlore.dev>
+In-Reply-To: <448396@nixpkgs.nixlore.dev>
+References: <448396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448228
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448396
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22bd65d95513fb2afa8db25651780646fd42fe6b.
+Merged into master as c22e93592054ffaf1fde4cb93fab9789bfea39b7.
