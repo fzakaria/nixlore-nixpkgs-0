@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pydevccu: 0.1.17 -> 0.1.18
-Date: Wed, 08 Oct 2025 10:29:10 +0000
-Message-ID: <449856.patch.301c6ce2f7d6@nixpkgs.nixlore.dev>
-In-Reply-To: <449856@nixpkgs.nixlore.dev>
-References: <449856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2025.05.03 -> 2025.10.07
+Date: Wed, 08 Oct 2025 10:31:46 +0000
+Message-ID: <449642.merged.1759919506@nixpkgs.nixlore.dev>
+In-Reply-To: <449642@nixpkgs.nixlore.dev>
+References: <449642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449856/commits/301c6ce2f7d69d019533aed4aedcb11a2d5eba60
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449642
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/pydevccu/compare/0.1.17...0.1.18
-
-Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.1.18
----
- pkgs/development/python-modules/pydevccu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
-index 51a4f2fa69ba..5eb9b9fed943 100644
---- a/pkgs/development/python-modules/pydevccu/default.nix
-+++ b/pkgs/development/python-modules/pydevccu/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydevccu";
--  version = "0.1.17";
-+  version = "0.1.18";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "SukramJ";
-     repo = "pydevccu";
-     tag = version;
--    hash = "sha256-yBAnQVuLXcGY+hGVo0Oqes5puSF0VflpMvHRAZHndyo=";
-+    hash = "sha256-+IUPj27+eU2e215LkF+Qqv5vtRqASPP7dEBTvfT/KEo=";
-   };
- 
-   postPatch = ''
+Merged into master as 5ea27cd691e423e3e04689fd2517f9f613e0dfe8.
