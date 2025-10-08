@@ -1,34 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
-Date: Wed, 08 Oct 2025 14:06:45 +0000
-Message-ID: <449925.c3381721181@nixpkgs.nixlore.dev>
-In-Reply-To: <449925@nixpkgs.nixlore.dev>
-References: <449925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: migrate to by-name
+Date: Wed, 08 Oct 2025 14:10:18 +0000
+Message-ID: <449896.c3381737076@nixpkgs.nixlore.dev>
+In-Reply-To: <449896@nixpkgs.nixlore.dev>
+References: <449896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#issuecomment-3381721181
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449896#issuecomment-3381737076
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449925`
-Commit: `06017cc949f43337423bb867338adf4b2fd4ea1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- raspi-utils
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- raspi-utils
+I would expect these kinds of conflicts to be trivially / automatically solved when rebasing, because the respective file has just been renamed. That means review everything regularly. At the end, have the committer do a final rebase to resolve "conflicts". No need to re-run the script at this point.
