@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: fix binary path
-Date: Wed, 08 Oct 2025 11:03:56 +0000
-Message-ID: <449848.c3380993890@nixpkgs.nixlore.dev>
-In-Reply-To: <449848@nixpkgs.nixlore.dev>
-References: <449848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plopp: 25.09.0 -> 25.10.0
+Date: Wed, 08 Oct 2025 11:04:04 +0000
+Message-ID: <449802.c3380994449@nixpkgs.nixlore.dev>
+In-Reply-To: <449802@nixpkgs.nixlore.dev>
+References: <449802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449848#issuecomment-3380993890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449802#issuecomment-3380994449
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449848`
-Commit: [`d92c55ac5162a527107d489cf3037ed306f8c455`](https://github.com/NixOS/nixpkgs/commit/d92c55ac5162a527107d489cf3037ed306f8c455) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d92c55ac5162a527107d489cf3037ed306f8c455..pull/449848/head))
-Merge: [`ce7e29fdc1b65c4bf7ef371b050171846ae7bc3f`](https://github.com/NixOS/nixpkgs/commit/ce7e29fdc1b65c4bf7ef371b050171846ae7bc3f)
+Command: `nixpkgs-review pr 449802`
+Commit: [`17598e12b1c6c1497f607cbc87c6c16fbc0e3f69`](https://github.com/NixOS/nixpkgs/commit/17598e12b1c6c1497f607cbc87c6c16fbc0e3f69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17598e12b1c6c1497f607cbc87c6c16fbc0e3f69..pull/449802/head))
+Merge: [`49ab488d268933d1df6b22bb296907c88178825b`](https://github.com/NixOS/nixpkgs/commit/49ab488d268933d1df6b22bb296907c88178825b)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341460384
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341467164
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- vscode-extensions.rust-lang.rust-analyzer
+- python312Packages.plopp
+- python312Packages.plopp.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- vscode-extensions.rust-lang.rust-analyzer
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.rust-lang.rust-analyzer
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.rust-lang.rust-analyzer
+- python312Packages.plopp
+- python312Packages.plopp.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
