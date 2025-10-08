@@ -1,30 +1,21 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "rafameou" <rafameou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hipblaslt: stop inlining war and peace in asm comments
-Date: Wed, 08 Oct 2025 16:25:07 +0000
-Message-ID: <449985.c3382329714@nixpkgs.nixlore.dev>
-In-Reply-To: <449985@nixpkgs.nixlore.dev>
-References: <449985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gforth: 0.7.9_20230518 -> 0.7.9_20251001
+Date: Wed, 08 Oct 2025 16:27:15 +0000
+Message-ID: <449792.r3315639994@nixpkgs.nixlore.dev>
+In-Reply-To: <449792@nixpkgs.nixlore.dev>
+References: <449792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449985#issuecomment-3382329714
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449792#pullrequestreview-3315639994
+X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, gforth works fine.
 
-Command: `nixpkgs-review pr 449985 --package rocmPackages.gfx908.hipblaslt --package rocmPackages.hipblaslt`
-Commit: `f263078e24f2e66264a1913ff4d71393a82d76b8`
+gbforth needs to be updated (in upstream, not in nixos) to work with the new version, maybe we should mark it as broken in another PR?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- rocmPackages.gfx908.hipblaslt
-- rocmPackages.gfx908.hipblaslt.benchmark (rocmPackages.gfx908.hipblaslt.benchmark.benchmark)
-- rocmPackages.hipblaslt
-- rocmPackages.hipblaslt.benchmark (rocmPackages.hipblaslt.benchmark.benchmark)
+Reviewed-by: rafameou <rafameou@users.noreply.github.com>
