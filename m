@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melange: 0.31.5 -> 0.31.6
-Date: Wed, 08 Oct 2025 20:14:58 +0000
-Message-ID: <449877.r3316363964@nixpkgs.nixlore.dev>
-In-Reply-To: <449877@nixpkgs.nixlore.dev>
-References: <449877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.teams: Remove .githubTeams in favor of singular .github
+Date: Wed, 08 Oct 2025 20:16:28 +0000
+Message-ID: <449986.c3383076824@nixpkgs.nixlore.dev>
+In-Reply-To: <449986@nixpkgs.nixlore.dev>
+References: <449986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449877#pullrequestreview-3316363964
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449986#issuecomment-3383076824
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~The feature freeze script would also need updating if this change gets merged.~
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Edit: Sorry, I was blind and missed the changes.
