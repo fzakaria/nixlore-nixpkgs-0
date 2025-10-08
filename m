@@ -1,59 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uv: 0.8.23 -> 0.9.0
-Date: Wed, 08 Oct 2025 06:06:46 +0000
-Message-ID: <449568.c3379767376@nixpkgs.nixlore.dev>
-In-Reply-To: <449568@nixpkgs.nixlore.dev>
-References: <449568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taglib_extras: fix build with cmake 4
+Date: Wed, 08 Oct 2025 06:09:14 +0000
+Message-ID: <449768.c3379780361@nixpkgs.nixlore.dev>
+In-Reply-To: <449768@nixpkgs.nixlore.dev>
+References: <449768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568#issuecomment-3379767376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449768#issuecomment-3379780361
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package python3Packages.sigstore-models --package python3Packages.qtile-bonsai --package uv --package python3Packages.uv --package python3Packages.construct-classes --package python3Packages.marimo --package python3Packages.django-bootstrap4 --package python3Packages.yte --package python3Packages.uv-build --package python3Packages.githubkit --package python3Packages.django-bootstrap3 --package python3Packages.ffmpy --package python3Packages.torchio --package jj-pre-push --package python3Packages.bayesian-optimization --package python3Packages.django-bootstrap5 --package python3Packages.busylight-core`
-Commit: `6ad4bf22ff83557e17e53d8b55cf8aa15d7e3314` (cherry-picked to master)
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- jj-pre-push
-- jj-pre-push.dist (jj-pre-push.dist.dist)
-- python3Packages.bayesian-optimization
-- python3Packages.bayesian-optimization.dist (python3Packages.bayesian-optimization.dist.dist)
-- python3Packages.busylight-core
-- python3Packages.busylight-core.dist (python3Packages.busylight-core.dist.dist)
-- python3Packages.construct-classes
-- python3Packages.construct-classes.dist (python3Packages.construct-classes.dist.dist)
-- python3Packages.django-bootstrap3
-- python3Packages.django-bootstrap3.dist (python3Packages.django-bootstrap3.dist.dist)
-- python3Packages.django-bootstrap4
-- python3Packages.django-bootstrap4.dist (python3Packages.django-bootstrap4.dist.dist)
-- python3Packages.django-bootstrap5
-- python3Packages.django-bootstrap5.dist (python3Packages.django-bootstrap5.dist.dist)
-- python3Packages.ffmpy
-- python3Packages.ffmpy.dist (python3Packages.ffmpy.dist.dist)
-- python3Packages.githubkit
-- python3Packages.githubkit.dist (python3Packages.githubkit.dist.dist)
-- python3Packages.marimo
-- python3Packages.marimo.dist (python3Packages.marimo.dist.dist)
-- python3Packages.qtile-bonsai
-- python3Packages.qtile-bonsai.dist (python3Packages.qtile-bonsai.dist.dist)
-- python3Packages.sigstore-models
-- python3Packages.sigstore-models.dist (python3Packages.sigstore-models.dist.dist)
-- python3Packages.torchio
-- python3Packages.torchio.dist (python3Packages.torchio.dist.dist)
-- python3Packages.uv
-- python3Packages.uv-build
-- python3Packages.uv-build.dist (python3Packages.uv-build.dist.dist)
-- python3Packages.uv.dist (python3Packages.uv.dist.dist)
-- python3Packages.yte
-- python3Packages.yte.dist (python3Packages.yte.dist.dist)
-- uv
+This is caused by cmake 4 right?  If so, change PR title and commit message to reflect that: `taglib_extras: fix build with cmake 4`.
