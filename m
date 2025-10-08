@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.9.4 -> 0.9.5
-Date: Wed, 08 Oct 2025 09:32:04 +0000
-Message-ID: <449831.r3313936842@nixpkgs.nixlore.dev>
-In-Reply-To: <449831@nixpkgs.nixlore.dev>
-References: <449831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseview: Update to fix CMAKE 4 build
+Date: Wed, 08 Oct 2025 09:34:17 +0000
+Message-ID: <449835.c3380667191@nixpkgs.nixlore.dev>
+In-Reply-To: <449835@nixpkgs.nixlore.dev>
+References: <449835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449831#pullrequestreview-3313936842
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449835#issuecomment-3380667191
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Duplicate of #449652.
