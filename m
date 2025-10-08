@@ -1,39 +1,27 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "gigamonster256" <gigamonster256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ar: 1.0.0 -> 1.0.1
-Date: Wed, 08 Oct 2025 18:08:44 +0000
-Message-ID: <450013.patch.e9e2335a0cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <450013@nixpkgs.nixlore.dev>
-References: <450013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: update discord-rpc dependency
+Date: Wed, 08 Oct 2025 18:08:49 +0000
+Message-ID: <450011.c3382665451@nixpkgs.nixlore.dev>
+In-Reply-To: <450011@nixpkgs.nixlore.dev>
+References: <450011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450013/commits/e9e2335a0cd27bde51927abdbc5b7f3ddcb5384e
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450011#issuecomment-3382665451
+X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ar/default.nix b/pkgs/development/python-modules/ar/default.nix
-index 50b9cb39874f..420b0e17e648 100644
---- a/pkgs/development/python-modules/ar/default.nix
-+++ b/pkgs/development/python-modules/ar/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "ar";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vidstige";
-     repo = "ar";
-     tag = "v${version}";
--    hash = "sha256-azbqlSO5YE6zMrDoVNLDyGeed5H4mSyNEE02AmoZIDs=";
-+    hash = "sha256-uaEkp2uCiRMj8pTBgA6NESJO3Eh5pVc+FfX/enIBcNA=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450011`
+Commit: `611fa68a1c23a6c6b81fb95aa433506bf4ba4b01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cemu
