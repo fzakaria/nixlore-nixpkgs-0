@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc{948,967,984,9102,9103,9121,9122}: backport patches for LLVM support
-Date: Wed, 08 Oct 2025 19:01:36 +0000
-Message-ID: <440774.c3382837306@nixpkgs.nixlore.dev>
-In-Reply-To: <440774@nixpkgs.nixlore.dev>
-References: <440774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/v2raya: add extraArgs option
+Date: Wed, 08 Oct 2025 19:11:20 +0000
+Message-ID: <440949.r3316116349@nixpkgs.nixlore.dev>
+In-Reply-To: <440949@nixpkgs.nixlore.dev>
+References: <440949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774#issuecomment-3382837306
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440949#pullrequestreview-3316116349
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We discussed this as part of the other PRs, without giving this an explicit PR-number-mention. The basic idea is simple: Drop GHCs first, then do the LLVM patches, because *this requires far fewer GHC builds this way*.
+Changes requested.
+
+One last thing, then that'll be everything. Also I looked at the commit again and it seems to not be signed at all, did you tell git to sign it with `-S`? I'd recommend either doing that or disabling github's vigilant mode so it doesn't show up as unverified.
+
+> Also sorry for the ExecStart. I forgot :|
+
+No worries, happens to everyone!
