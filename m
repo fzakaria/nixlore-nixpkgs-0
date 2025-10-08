@@ -1,33 +1,38 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/99] epsonscan2: fix build with CMake 4
-Date: Wed, 08 Oct 2025 09:59:21 +0000
-Message-ID: <449842.patch.887847fa49ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/99] gpxsee: 13.48 -> 14.0
+Date: Wed, 08 Oct 2025 09:59:22 +0000
+Message-ID: <449842.patch.ab4aa4a69931@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/887847fa49abf3ddb9e9a19598fb78fe0c0b1d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/ab4aa4a6993179571e620237214ed787eff83a22
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ep/epsonscan2/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/gp/gpxsee/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
-index 5c491a50f523..e153a8e76e9a 100644
---- a/pkgs/by-name/ep/epsonscan2/package.nix
-+++ b/pkgs/by-name/ep/epsonscan2/package.nix
-@@ -105,6 +105,9 @@ stdenv.mkDerivation {
-     # The non-free (Debian) packages uses this directory structure so do the same when compiling
-     # from source so we can easily merge them.
-     "-DCMAKE_INSTALL_LIBDIR=lib/${system}-gnu"
-+    # There are many CMakeLists.txt files with various minimum versions. It's much easier to set this
-+    # here, instead of substituting those everywhere
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
-   ]
-   ++ lib.optionals (!withGui) [
-     "-DNO_GUI=ON"
+diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
+index 65a1dfac6bf4..1b5fb9015e4a 100644
+--- a/pkgs/by-name/gp/gpxsee/package.nix
++++ b/pkgs/by-name/gp/gpxsee/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpxsee";
+-  version = "13.48";
++  version = "14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     tag = finalAttrs.version;
+-    hash = "sha256-3MkZpTrm8WVgv9k59XqwfhR1SDxNGDaD0TFBWeH4wQY=";
++    hash = "sha256-oLwkryR2C1rGAUM7Gvn0uUy1aQGtFaAkFy8RQAAnNHU=";
+   };
+ 
+   buildInputs = [
