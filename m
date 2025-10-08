@@ -1,31 +1,30 @@
-From: "Anatolii Smolianinov" <zarkonesmall@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maim: add cmake4 build support
-Date: Wed, 08 Oct 2025 09:20:17 +0000
-Message-ID: <449834.patch.dfce1bbe5559@nixpkgs.nixlore.dev>
-In-Reply-To: <449834@nixpkgs.nixlore.dev>
-References: <449834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] snipe-it: 8.3.2 -> 8.3.3
+Date: Wed, 08 Oct 2025 09:20:47 +0000
+Message-ID: <449797.c3380619613@nixpkgs.nixlore.dev>
+In-Reply-To: <449797@nixpkgs.nixlore.dev>
+References: <449797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449834/commits/dfce1bbe55591359d015620227439db5fe4b7279
-X-GitHub-Login: zarkone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449797#issuecomment-3380619613
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maim/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/maim/package.nix b/pkgs/by-name/ma/maim/package.nix
-index e2719e11d978..068045540b59 100644
---- a/pkgs/by-name/ma/maim/package.nix
-+++ b/pkgs/by-name/ma/maim/package.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-bbjV3+41cxAlKCEd1/nvnZ19GhctWOr5Lu4X+Vg3EAk=";
-   };
- 
-+  # TODO: drop -DCMAKE_POLICY_VERSION_MINIMUM once maim adds CMake 4 support
-+  cmakeFlags = [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.10" ];
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449797 -p nixosTests.snipe-it`
+Commit: [`22d55628521dc0226f6464a3e39b9a099b970560`](https://github.com/NixOS/nixpkgs/commit/22d55628521dc0226f6464a3e39b9a099b970560) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22d55628521dc0226f6464a3e39b9a099b970560..pull/449797/head))
+Merge: [`228665235de129750329d02843eb1b63d0a3587a`](https://github.com/NixOS/nixpkgs/commit/228665235de129750329d02843eb1b63d0a3587a)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18339789905
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.snipe-it
