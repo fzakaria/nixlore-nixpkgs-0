@@ -1,13 +1,13 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sbase: init at 0.1-unstable-2025-09-19
-Date: Wed, 08 Oct 2025 08:23:42 +0000
-Message-ID: <445891.rc2413012917@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 09:47:24 +0000
+Message-ID: <445891.rc2413259625@nixpkgs.nixlore.dev>
 In-Reply-To: <445891.rc2412745944@nixpkgs.nixlore.dev>
 References: <445891@nixpkgs.nixlore.dev> <445891.rc2412745944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445891#discussion_r2413012917
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445891#discussion_r2413259625
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
 
-Why? I don't really understand the difference.
+There is no difference, it is just a suggestion to use a more explicit way of writing.
