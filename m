@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dbt-adapters: 1.22.5 -> 1.22.10
-Date: Wed, 08 Oct 2025 08:20:45 +0000
-Message-ID: <449816.patch.902f9ebf34c2@nixpkgs.nixlore.dev>
-In-Reply-To: <449816@nixpkgs.nixlore.dev>
-References: <449816@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Wed, 08 Oct 2025 08:20:48 +0000
+Message-ID: <449755.closed.1759911648@nixpkgs.nixlore.dev>
+In-Reply-To: <449755@nixpkgs.nixlore.dev>
+References: <449755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449816/commits/902f9ebf34c2055c4cf1d679c1ae6f05e3212504
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449755
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbt-adapters/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dbt-adapters/default.nix b/pkgs/development/python-modules/dbt-adapters/default.nix
-index 449c1f270deb..307c83a50af9 100644
---- a/pkgs/development/python-modules/dbt-adapters/default.nix
-+++ b/pkgs/development/python-modules/dbt-adapters/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "dbt-adapters";
--  version = "1.22.5";
-+  version = "1.22.10";
-   pyproject = true;
- 
-   # missing tags on GitHub
-   src = fetchPypi {
-     pname = "dbt_adapters";
-     inherit version;
--    hash = "sha256-gN/NWm55NtvPp6hg4YtpZszpmUmjJRSHvPAou0e1GEI=";
-+    hash = "sha256-KPyp+cLzEHBs4CyPew8pftyhTWvZeteSiqxVr0zily8=";
-   };
- 
-   build-system = [ hatchling ];
+Closed as a duplicate.
