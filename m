@@ -1,40 +1,15 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: keystone
-Date: Wed, 08 Oct 2025 00:16:07 +0000
-Message-ID: <449493.c3379119725@nixpkgs.nixlore.dev>
-In-Reply-To: <449493@nixpkgs.nixlore.dev>
-References: <449493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.sysdig: 1.60.0 -> 2.0.0
+Date: Wed, 08 Oct 2025 00:18:40 +0000
+Message-ID: <449339.merged.1759882720@nixpkgs.nixlore.dev>
+In-Reply-To: <449339@nixpkgs.nixlore.dev>
+References: <449339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449493#issuecomment-3379119725
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449339
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packages `dfc`, `edb`, `gef`, `ettercap` and `lutris` cannot be built due to the very same issue.
-```bash
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/snkm6x1rm10hys0a8fs1p18dd3ri2g1j-dfc-3.1.1.tar.gz
-source root is dfc-3.1.1
-setting SOURCE_DATE_EPOCH to timestamp 1504941093 of file "dfc-3.1.1/po/nl.po"
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/share/doc/dfc -DCMAKE_INSTALL_INFODIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/include -DCMAKE_INSTALL_SBINDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/ranlib -DCMAKE_AR=/nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/fwvn8bk2726njglm11935bc4p8lqy734-dfc-3.1.1
-CMake Error at CMakeLists.txt:1 (cmake_minimum_required):
-  Compatibility with CMake < 3.5 has been removed from CMake.
-
-  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-  to tell CMake that the project requires at least <min> but has been updated
-  to work with policies introduced by <max> or earlier.
-
-  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
-
-
--- Configuring incomplete, errors occurred!
-```
+Merged into master as 3d58fb314284eb089986572cd7fd1c3d37267814.
