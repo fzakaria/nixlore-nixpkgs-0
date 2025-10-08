@@ -1,15 +1,31 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.jdk: 21.0.7 -> 21.0.8
-Date: Wed, 08 Oct 2025 09:35:24 +0000
-Message-ID: <449637.c3380670711@nixpkgs.nixlore.dev>
-In-Reply-To: <449637@nixpkgs.nixlore.dev>
-References: <449637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pylamarzocco: 2.1.1 -> 2.1.2
+Date: Wed, 08 Oct 2025 09:36:11 +0000
+Message-ID: <449781.c3380673173@nixpkgs.nixlore.dev>
+In-Reply-To: <449781@nixpkgs.nixlore.dev>
+References: <449781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449637#issuecomment-3380670711
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449781#issuecomment-3380673173
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introducing more `.overrideAttrs` inside Nixpkgs isn't good (it's explicitly discouraged by `pkgs/README.md`). I'll accept this for now, but want to clean up this soon. I opened a issue with JetBrains: https://youtrack.jetbrains.com/issue/JBR-9455/JCEF-fails-to-compile-with-thrift-0.21
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449781`
+Commit: `d893e634a74ecce36580cad5ba7ee03b46553d63`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.lamarzocco
+- python312Packages.pylamarzocco
+- python312Packages.pylamarzocco.dist
+- python313Packages.pylamarzocco
+- python313Packages.pylamarzocco.dist
