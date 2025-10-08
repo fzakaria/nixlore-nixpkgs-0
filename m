@@ -1,37 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/99] go_1_24: 1.24.7 -> 1.24.8
-Date: Wed, 08 Oct 2025 09:59:24 +0000
-Message-ID: <449842.patch.d10030178447@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/99] sqlmap: 1.9.9 -> 1.9.10
+Date: Wed, 08 Oct 2025 09:59:25 +0000
+Message-ID: <449842.patch.47df0b119668@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/d100301784475821325b6cec09ecae5a69f56cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/47df0b1196685820dad180836bae52986d38c7dc
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.24
 ---
- pkgs/development/compilers/go/1.24.nix | 4 ++--
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-index 947123c5e170..69a54435932e 100644
---- a/pkgs/development/compilers/go/1.24.nix
-+++ b/pkgs/development/compilers/go/1.24.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.24.7";
-+  version = "1.24.8";
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index f4cb6dc7aad7..79a5bd20f612 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -10,14 +10,14 @@
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-Ko9Q2w+IgDYHxQ1+qINNy3vUg8a0KKkeNg/fhiS0ZGQ=";
-+    hash = "sha256-sf8yxcSlDd+hoct4tg3Vo2KushhLt48Ai0JbYglXVfs=";
+ buildPythonPackage rec {
+   pname = "sqlmap";
+-  version = "1.9.9";
++  version = "1.9.10";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-7h9683YdzKT+oDToy9GW1+k7LoaHqBBZeLlXiCDelFA=";
++    hash = "sha256-S5A/zjf5PpauzIU3BGiijgGEq7OrFoj13xkYAJgdnOA=";
    };
  
-   strictDeps = true;
+   postPatch = ''
