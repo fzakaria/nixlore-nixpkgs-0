@@ -1,51 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseview: Update to fix CMAKE 4 build
-Date: Wed, 08 Oct 2025 09:36:29 +0000
-Message-ID: <449835.c3380674094@nixpkgs.nixlore.dev>
-In-Reply-To: <449835@nixpkgs.nixlore.dev>
-References: <449835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.env-canada: 0.11.2 -> 0.11.3
+Date: Wed, 08 Oct 2025 09:36:53 +0000
+Message-ID: <449838.c3380675495@nixpkgs.nixlore.dev>
+In-Reply-To: <449838@nixpkgs.nixlore.dev>
+References: <449838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449835#issuecomment-3380674094
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449838#issuecomment-3380675495
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 449835`
-Commit: [`8b873d5e4251c14d6e6007a468dc647909665ab7`](https://github.com/NixOS/nixpkgs/commit/8b873d5e4251c14d6e6007a468dc647909665ab7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b873d5e4251c14d6e6007a468dc647909665ab7..pull/449835/head))
-Merge: [`2cabd5b8365d356979d39656a312cb0ca91b73f2`](https://github.com/NixOS/nixpkgs/commit/2cabd5b8365d356979d39656a312cb0ca91b73f2)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18340144731
+Command: `nixpkgs-review pr 449838`
+Commit: `30b5ef05209bda53212cde7b9522d7bc4f082e58`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- pulseview
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pulseview
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- pulseview
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- pulseview
+- home-assistant-component-tests.environment_canada
+- python312Packages.env-canada
+- python312Packages.env-canada.dist
+- python313Packages.env-canada
+- python313Packages.env-canada.dist
