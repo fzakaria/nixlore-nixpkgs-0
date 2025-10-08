@@ -1,58 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python313Packages.pluginbase: modernize, conan: 2.16.1 -> 2.21.0
-Date: Wed, 08 Oct 2025 09:25:38 +0000
-Message-ID: <449836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python313Packages.pluginbase: update meta
+Date: Wed, 08 Oct 2025 09:25:39 +0000
+Message-ID: <449836.patch.b15253158656@nixpkgs.nixlore.dev>
+In-Reply-To: <449836@nixpkgs.nixlore.dev>
+References: <449836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449836/commits/b15253158656cdfb04e4a1e9abcfd64e98f09e18
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/309145093
-https://hydra.nixos.org/build/308967209
-
-Closes #449737
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pluginbase/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449836
-base-commit: 2c12217b8e5f98dde3a8b0a4eaa0f323febbf129
+diff --git a/pkgs/development/python-modules/pluginbase/default.nix b/pkgs/development/python-modules/pluginbase/default.nix
+index cc330ac93f9b..b699870656b9 100644
+--- a/pkgs/development/python-modules/pluginbase/default.nix
++++ b/pkgs/development/python-modules/pluginbase/default.nix
+@@ -22,10 +22,11 @@ buildPythonPackage rec {
+     PYTHONPATH=.. pytest
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    description = "Support library for building plugins systems in Python";
+     homepage = "https://github.com/mitsuhiko/pluginbase";
+-    description = "Support library for building plugins sytems in Python";
+-    license = licenses.bsd3;
+-    platforms = platforms.all;
++    changelog = "https://github.com/mitsuhiko/pluginbase/releases/tag/${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
