@@ -1,63 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-binance: disable failing tests
-Date: Wed, 08 Oct 2025 12:52:37 +0000
-Message-ID: <437578.c3381371579@nixpkgs.nixlore.dev>
-In-Reply-To: <437578@nixpkgs.nixlore.dev>
-References: <437578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprqt6engine: init at 0.1.0
+Date: Wed, 08 Oct 2025 15:16:51 +0000
+Message-ID: <437798.rc2414222306@nixpkgs.nixlore.dev>
+In-Reply-To: <437798.patch.d704fc68be07@nixpkgs.nixlore.dev>
+References: <437798@nixpkgs.nixlore.dev> <437798.patch.d704fc68be07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437578#issuecomment-3381371579
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437798#discussion_r2414222306
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hy/hyprqt6engine/package.nix b/pkgs/by-name/hy/hyprqt6engine/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  pkg-config,
+> +  hyprlang,
+> +  hyprutils,
+> +  qt6Packages,
+> +  version ? "0.1.0",
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is a bad precedent and shouldn't be done like this.
 
-Command: `nixpkgs-review pr 437578`
-Commit: [`31e552238126e0a06af5b1485c7477b6d0fa90f0`](https://github.com/NixOS/nixpkgs/commit/31e552238126e0a06af5b1485c7477b6d0fa90f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31e552238126e0a06af5b1485c7477b6d0fa90f0..pull/437578/head))
-Merge: [`9e433283ec6936ddb7f5d6aef40e368e25a6a497`](https://github.com/NixOS/nixpkgs/commit/9e433283ec6936ddb7f5d6aef40e368e25a6a497)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341585336
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-binance
-- python312Packages.python-binance.dist
-- python313Packages.python-binance
-- python313Packages.python-binance.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-binance
-- python312Packages.python-binance.dist
-- python313Packages.python-binance
-- python313Packages.python-binance.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-binance
-- python312Packages.python-binance.dist
-- python313Packages.python-binance
-- python313Packages.python-binance.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-binance
-- python312Packages.python-binance.dist
-- python313Packages.python-binance
-- python313Packages.python-binance.dist
+`version` can already be overridden by overrideattrs.
