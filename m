@@ -1,40 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/99] python313Packages.debian-inspector: removed disabled
-Date: Wed, 08 Oct 2025 10:00:06 +0000
-Message-ID: <449842.patch.1606e2bb6fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/99] python313Packages.debian-inspector: add changelog to meta
+Date: Wed, 08 Oct 2025 10:00:07 +0000
+Message-ID: <449842.patch.9ddded34254b@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/1606e2bb6fea8fceffdca10fe2b512190475f38e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/9ddded34254bbcd9c154fe101687060b39610031
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the restriction on Python version 3.7.
 ---
- pkgs/development/python-modules/debian-inspector/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/debian-inspector/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/debian-inspector/default.nix b/pkgs/development/python-modules/debian-inspector/default.nix
-index cf16c3bb5fd3..8f42ca639d68 100644
+index 8f42ca639d68..e94c6fe0f644 100644
 --- a/pkgs/development/python-modules/debian-inspector/default.nix
 +++ b/pkgs/development/python-modules/debian-inspector/default.nix
-@@ -7,7 +7,6 @@
-   commoncode,
-   pytestCheckHook,
-   setuptools-scm,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -15,8 +14,6 @@ buildPythonPackage rec {
-   version = "31.1.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     pname = "debian_inspector";
-     inherit version;
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Utilities to parse Debian package, copyright and control files";
+     homepage = "https://github.com/nexB/debian-inspector";
++    changelog = "https://github.com/aboutcode-org/debian-inspector/blob/v${version}/CHANGELOG.rst";
+     license = with licenses; [
+       asl20
+       bsd3
