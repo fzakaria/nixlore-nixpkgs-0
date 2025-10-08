@@ -1,37 +1,39 @@
-From: "ljxfstorm" <ljxf.storm@live.cn>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] gemini-cli-bin: 0.6.1 -> 0.8.0
-Date: Wed, 08 Oct 2025 16:20:31 +0000
-Message-ID: <449983.patch.716dfc3f580a@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] openxcom: fix build with cmake 4
+Date: Wed, 08 Oct 2025 16:20:32 +0000
+Message-ID: <449983.patch.89fd38cc4968@nixpkgs.nixlore.dev>
 In-Reply-To: <449983@nixpkgs.nixlore.dev>
 References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/716dfc3f580a095cf275ca5e28de5f429c8c2a21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/89fd38cc4968e16c50928bdf082c0b7d7a144385
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google-gemini/gemini-cli/releases/tag/v0.8.0
 ---
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/openxcom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index 0925a0a919b0..88421d39c918 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.6.1";
-+  version = "0.8.0";
+diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
+index 920786ab93a4..e17ea01a0e8d 100644
+--- a/pkgs/games/openxcom/default.nix
++++ b/pkgs/games/openxcom/default.nix
+@@ -18,13 +18,13 @@
  
-   src = fetchurl {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
--    hash = "sha256-gTd+uw5geR7W87BOiE6YmDDJ4AiFlYxbuLE2GWgg0kw=";
-+    hash = "sha256-Xb9cE5Gz6V//dOe6AbQ2y9MFk0yeBuvcOoK5Z1L62s0=";
+ stdenv.mkDerivation {
+   pname = "openxcom";
+-  version = "1.0.0.2024.02.28";
++  version = "1.0.0-unstable-2025-09-28";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenXcom";
+     repo = "OpenXcom";
+-    rev = "e2c5a1b45c33957ce7e206207c5fb752c1e79ae1";
+-    hash = "sha256-2G2dSvoDdacdYsXS51h3aGLCCjbHwcvD4CNnQIH/J6A=";
++    rev = "0f262a10ff447d09571375cef6e646f70868dae2";
++    hash = "sha256-q36Lx+PRFKhL87hZr2INcjlxNUX5Y5k8YkA9WDEjagQ=";
    };
  
-   phases = [
+   nativeBuildInputs = [
