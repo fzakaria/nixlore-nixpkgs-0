@@ -1,27 +1,34 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
-Date: Wed, 08 Oct 2025 00:16:28 +0000
-Message-ID: <438803.rc2412220817@nixpkgs.nixlore.dev>
-In-Reply-To: <438803.rc2404229861@nixpkgs.nixlore.dev>
-References: <438803@nixpkgs.nixlore.dev> <438803.rc2404229861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] viber: 23.2.0.3 -> 24.9.0.3
+Date: Wed, 08 Oct 2025 11:04:38 +0000
+Message-ID: <438633.c3380996682@nixpkgs.nixlore.dev>
+In-Reply-To: <438633@nixpkgs.nixlore.dev>
+References: <438633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#discussion_r2412220817
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438633#issuecomment-3380996682
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calceph/package.nix b/pkgs/by-name/ca/calceph/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "calceph";
-> +  version = "4.0.5";
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.obspm.fr";
-> +    owner = "imcce_calceph";
-> +    repo = "calceph";
-> +    tag = "$calceph_${builtins.replaceStrings [ "." ] [ "_" ] version}";
+## `nixpkgs-review` result
 
-Just fixed this, thanks @SuperSandro2000!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438633`
+Commit: [`135ec2d98f41f57f35f425ac83fd126cfbefae98`](https://github.com/NixOS/nixpkgs/commit/135ec2d98f41f57f35f425ac83fd126cfbefae98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/135ec2d98f41f57f35f425ac83fd126cfbefae98..pull/438633/head))
+Merge: [`d2a2c3d61742eb6f3bf31a8cf371d41f17079c11`](https://github.com/NixOS/nixpkgs/commit/d2a2c3d61742eb6f3bf31a8cf371d41f17079c11)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341580898
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- viber
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
