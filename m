@@ -1,22 +1,17 @@
-From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfctl: init at 0.16.5
-Date: Wed, 08 Oct 2025 20:21:38 +0000
-Message-ID: <447549.c3383094563@nixpkgs.nixlore.dev>
-In-Reply-To: <447549@nixpkgs.nixlore.dev>
-References: <447549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafanaPlugins.victoriametrics-logs-datasource: 0.19.3 -> 0.21.0 & maintainer
+Date: Wed, 08 Oct 2025 21:01:54 +0000
+Message-ID: <447315.c3383225726@nixpkgs.nixlore.dev>
+In-Reply-To: <447315@nixpkgs.nixlore.dev>
+References: <447315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447549#issuecomment-3383094563
-X-GitHub-Login: Lunkentuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447315#issuecomment-3383225726
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added a patchPhase in order to patch the execution of kubectl:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-patchPhase = ''
-  substituteInPlace tfctl/break_glass.go \
-    --replace-fail 'exec.Command("kubectl"' 'exec.Command("${lib.getExe kubectl}"'
-  '';
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2579
