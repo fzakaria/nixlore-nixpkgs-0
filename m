@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail-spam-filter: 2.0.3 -> 2.0.4
-Date: Wed, 08 Oct 2025 08:55:22 +0000
-Message-ID: <449825.patch.e0b381801637@nixpkgs.nixlore.dev>
-In-Reply-To: <449825@nixpkgs.nixlore.dev>
-References: <449825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jj-pre-push: 0.2.1 -> 0.2.2
+Date: Wed, 08 Oct 2025 08:55:47 +0000
+Message-ID: <449778.c3380499027@nixpkgs.nixlore.dev>
+In-Reply-To: <449778@nixpkgs.nixlore.dev>
+References: <449778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449825/commits/e0b381801637b117d15ce0cd7225460ce6128db7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449778#issuecomment-3380499027
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/spam-filter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stalwart-mail/spam-filter.nix b/pkgs/by-name/st/stalwart-mail/spam-filter.nix
-index d0ca6c60b5af..5bfe50f709dd 100644
---- a/pkgs/by-name/st/stalwart-mail/spam-filter.nix
-+++ b/pkgs/by-name/st/stalwart-mail/spam-filter.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spam-filter";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "spam-filter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NhD/qUiGhgESwR2IOzAHfDATRlgWMcCktlktvVfDONk=";
-+    hash = "sha256-unSRgmXE5T1QfE41E29BjJKpEAnMtYiAefcL2p7Cjak=";
-   };
- 
-   buildPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449778`
+Commit: `96c135bf8ebf4d198924c25697261f2a61eb9cbc`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- jj-pre-push
+- jj-pre-push.dist
