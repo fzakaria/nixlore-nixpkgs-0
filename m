@@ -1,53 +1,34 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shiboken2: fix build against CMake >= 3.5
-Date: Wed, 08 Oct 2025 11:11:02 +0000
-Message-ID: <449873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shiboken2: fix build against CMake >= 3.5
+Date: Wed, 08 Oct 2025 11:11:03 +0000
+Message-ID: <449873.patch.9fdbdc08a888@nixpkgs.nixlore.dev>
+In-Reply-To: <449873@nixpkgs.nixlore.dev>
+References: <449873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449873/commits/9fdbdc08a88804133678de09e6ff6c8da993acf0
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/shiboken2/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449873
-base-commit: 3170d4faf969645d8a0e73755bb506a24aa24fc5
+diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
+index f8d1eb12fb21..e8c429617599 100644
+--- a/pkgs/development/python-modules/shiboken2/default.nix
++++ b/pkgs/development/python-modules/shiboken2/default.nix
+@@ -43,7 +43,10 @@ stdenv.mkDerivation {
+     libxcrypt
+   ]);
+ 
+-  cmakeFlags = [ "-DBUILD_TESTS=OFF" ];
++  cmakeFlags = [
++    "-DBUILD_TESTS=OFF"
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
++  ];
+ 
+   dontWrapQtApps = true;
+ 
