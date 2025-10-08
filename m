@@ -1,65 +1,75 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperscan: add cmakeFlags for CMake >= 3.5
-Date: Wed, 08 Oct 2025 18:49:35 +0000
-Message-ID: <450025.patch.8fa90812c451@nixpkgs.nixlore.dev>
-In-Reply-To: <450025@nixpkgs.nixlore.dev>
-References: <450025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.50.4 -> 0.50.5
+Date: Wed, 08 Oct 2025 18:50:35 +0000
+Message-ID: <450021.c3382803235@nixpkgs.nixlore.dev>
+In-Reply-To: <450021@nixpkgs.nixlore.dev>
+References: <450021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450025/commits/8fa90812c4512b3a7af663e1cd93a90c27c062a1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450021#issuecomment-3382803235
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bump_minimal_cmake_version.patch          | 21 +++++++++++++++++++
- pkgs/by-name/hy/hyperscan/package.nix         |  7 +++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyperscan/bump_minimal_cmake_version.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyperscan/bump_minimal_cmake_version.patch b/pkgs/by-name/hy/hyperscan/bump_minimal_cmake_version.patch
-new file mode 100644
-index 000000000000..3be64f73d3f8
---- /dev/null
-+++ b/pkgs/by-name/hy/hyperscan/bump_minimal_cmake_version.patch
-@@ -0,0 +1,21 @@
-+From 58fe9af10b20b4ca2d0a124b3b6c08cb06db5541 Mon Sep 17 00:00:00 2001
-+From: Xeonacid <h.dwwwwww@gmail.com>
-+Date: Tue, 14 Oct 2025 16:52:25 +0800
-+Subject: [PATCH] Update minimal cmake version to 3.5
-+
-+Fix build error on cmake 4.0
-+---
-+ CMakeLists.txt | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 7757916d2..c0ea17ecd 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1,4 +1,4 @@
-+-cmake_minimum_required (VERSION 2.8.11)
-++cmake_minimum_required (VERSION 3.5)
-+ project (hyperscan C CXX)
-+ 
-+ set (HS_MAJOR_VERSION 5)
-+
-diff --git a/pkgs/by-name/hy/hyperscan/package.nix b/pkgs/by-name/hy/hyperscan/package.nix
-index faf7de95740b..90c274d4aba7 100644
---- a/pkgs/by-name/hy/hyperscan/package.nix
-+++ b/pkgs/by-name/hy/hyperscan/package.nix
-@@ -23,6 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = "v${finalAttrs.version}";
-   };
- 
-+  patches = [
-+    # CMake 2.8 is deprecated and is no longer supported by CMake > 4
-+    # https://github.com/NixOS/nixpkgs/issues/445447
-+    # upstream pr: https://github.com/intel/hyperscan/pull/452
-+    ./bump_minimal_cmake_version.patch
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450021`
+Commit: [`07735e374ad86f0205d5fdefbe47dd9215e9db3f`](https://github.com/NixOS/nixpkgs/commit/07735e374ad86f0205d5fdefbe47dd9215e9db3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07735e374ad86f0205d5fdefbe47dd9215e9db3f..pull/450021/head))
+Merge: [`10316472355286b95d5e7e8443feaac6b62fc6ac`](https://github.com/NixOS/nixpkgs/commit/10316472355286b95d5e7e8443feaac6b62fc6ac)
+
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/18354688274
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-450021-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/zc7m5fs24qzb5zgls70pbn35v5piwpgi-anytype-heart-0.44.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-450021-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/39cap8phgdg1wik7kygjy4n5im65ib7c-anytype-heart-0.44.5
+```
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- anytype
+
+  :white_check_mark: 1 package built:
+
+- anytype-heart
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- anytype
+
+  :white_check_mark: 1 package built:
+
+- anytype-heart
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
