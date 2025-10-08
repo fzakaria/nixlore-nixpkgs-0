@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.mypy-boto3-license-manager-user-subscriptions: 1.40.35 -> 1.40.48
-Date: Wed, 08 Oct 2025 23:57:42 +0000
-Message-ID: <450125.patch.289acff92c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.mypy-boto3-outposts: 1.40.0 -> 1.40.48
+Date: Wed, 08 Oct 2025 23:57:43 +0000
+Message-ID: <450125.patch.16cc9f0265bf@nixpkgs.nixlore.dev>
 In-Reply-To: <450125@nixpkgs.nixlore.dev>
 References: <450125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450125/commits/289acff92c7d8ea6f52dbc9d8d402852ba5557a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450125/commits/16cc9f0265bf55eae84bfd9437276a77b7a0af72
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 4a4766ba79c4..0930427ff51a 100644
+index 0930427ff51a..8aadf4380e51 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -797,8 +797,8 @@ in
-       "sha256-pfIQS9as02Gm4mHUc3q3gMKRHz+wT/lRKHWUc2ugt1s=";
+@@ -993,8 +993,8 @@ in
+       "sha256-XS7wWZReJC9tVuVCZg91tDj1iWCuUfKUup8Jf4oxS8g=";
  
-   mypy-boto3-license-manager-user-subscriptions =
--    buildMypyBoto3Package "license-manager-user-subscriptions" "1.40.35"
--      "sha256-SvXSGmSDMCmseJkD7QYE0SgeTO/AWKK/ROT32KP1RsE=";
-+    buildMypyBoto3Package "license-manager-user-subscriptions" "1.40.48"
-+      "sha256-hp2jCL1IkXluhEyexdawQvwLfk+9pUVjKlnE9dkVnxc=";
+   mypy-boto3-outposts =
+-    buildMypyBoto3Package "outposts" "1.40.0"
+-      "sha256-iZ8rz+esBOvQSDwfbF/eaGUWt5Dvfh+lFvCn7XXK4BY=";
++    buildMypyBoto3Package "outposts" "1.40.48"
++      "sha256-9N7I4XQQP/vUvGvMYT8SnYRJFWEKm7YMjtTgkTMnY8I=";
  
-   mypy-boto3-lightsail =
-     buildMypyBoto3Package "lightsail" "1.40.39"
+   mypy-boto3-panorama =
+     buildMypyBoto3Package "panorama" "1.40.15"
