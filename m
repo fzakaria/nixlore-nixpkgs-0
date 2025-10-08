@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-tui: 1.2.5 -> 1.2.6
-Date: Wed, 08 Oct 2025 16:34:24 +0000
-Message-ID: <449987.patch.9a78568ceb3b@nixpkgs.nixlore.dev>
-In-Reply-To: <449987@nixpkgs.nixlore.dev>
-References: <449987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] leetcode-tui: init at 0.5.2
+Date: Wed, 08 Oct 2025 16:34:29 +0000
+Message-ID: <449988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449987/commits/9a78568ceb3b9b54d5d21c3d39d67cb5a6a600d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449988
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Terminal UI for LeetCode - browse stats and manage problems from the terminal. This package provides a lightweight, interactive terminal user interface for LeetCode that allows competitive programming practice without using the web interface.
 
-diff --git a/pkgs/by-name/je/jellyfin-tui/package.nix b/pkgs/by-name/je/jellyfin-tui/package.nix
-index 97de94fc389f..25276ee178ae 100644
---- a/pkgs/by-name/je/jellyfin-tui/package.nix
-+++ b/pkgs/by-name/je/jellyfin-tui/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jellyfin-tui";
--  version = "1.2.5";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "dhonus";
-     repo = "jellyfin-tui";
-     tag = "v${version}";
--    hash = "sha256-BrIXKMRKsBcLKIe2cFU8IULn060hcAYITgFF9zEEnn4=";
-+    hash = "sha256-UwWL5YCBUHG6+r41E0mMaNKl+o2/YxhMCIFaQVR8X7A=";
-   };
- 
--  cargoHash = "sha256-49UuHH6Ql/ORkp3626O3JW89W5dxX2Y1Jn8euTTKpr8=";
-+  cargoHash = "sha256-+oqC83gObCulyGbAx0EXPqnpyFBA4vtJSW6/MNide+U=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449988
+base-commit: 1598da9c7d99ba7a769393c04c3c44e8acf55d92
