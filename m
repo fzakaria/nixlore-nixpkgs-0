@@ -1,31 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.29.1 -> 1.29.2
-Date: Wed, 08 Oct 2025 14:45:31 +0000
-Message-ID: <449953.patch.171333c504dd@nixpkgs.nixlore.dev>
-In-Reply-To: <449953@nixpkgs.nixlore.dev>
-References: <449953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catimg: fix build with cmake 4
+Date: Wed, 08 Oct 2025 14:46:13 +0000
+Message-ID: <449906.merged.1759934773@nixpkgs.nixlore.dev>
+In-Reply-To: <449906@nixpkgs.nixlore.dev>
+References: <449906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449953/commits/171333c504dd1e2b6d4287583588d04afb465540
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449906
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index dece0210839e..d1187a82477c 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.29.1";
--  hash = "sha256-xYn35+2AHdvZBK+/PeJq4k6wzOJ8dxei6U33+xLWrSc=";
-+  version = "1.29.2";
-+  hash = "sha256-Vmnjwp1Jv39utXcnW4bv5FBM+Br4hcWKHtfS57hJJDc=";
- }
+Merged into master as 18b6679806362e1c1ee68bcb114b9bb5bf9b57fe.
