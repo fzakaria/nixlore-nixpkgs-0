@@ -1,84 +1,80 @@
 From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gforth: 0.7.9_20230518 -> 0.7.9_20251001
-Date: Wed, 08 Oct 2025 07:00:18 +0000
-Message-ID: <449792.patch.ccb42ee41685@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gforth: Modernise derivation
+Date: Wed, 08 Oct 2025 07:00:19 +0000
+Message-ID: <449792.patch.e9a123ce314a@nixpkgs.nixlore.dev>
 In-Reply-To: <449792@nixpkgs.nixlore.dev>
 References: <449792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449792/commits/ccb42ee41685f9695b20b069686379f154b7a871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449792/commits/e9a123ce314ae63498c7837e89c3b28ad1b47c82
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the last update, the gforth code executed during build started to
-use inaccessible directories during the nix build sandbox. Thus, I
-patched the code to use working alternatives:
-
-- Instead of using `/sys/devices/system/cpu/present` to get the number
-  of cores, now it uses `nproc`
-- Instead of creating a temporary dir in `~/.cache` it creates it on the
-  current build directory
+- Replace `rec` with `(finalAttrs: { ... })`
+- Replace deprecated `gpl3` with proper `gpl3Plus`
+- Add `mainProgram` and proper `homepage` meta attributes
 ---
- pkgs/by-name/gf/gforth/package.nix               |  8 ++++++--
- .../gf/gforth/use-nproc-instead-of-fhs.patch     | 16 ++++++++++++++++
- 2 files changed, 22 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/gf/gforth/use-nproc-instead-of-fhs.patch
+ pkgs/by-name/gf/gforth/boot-forth.nix |  2 +-
+ pkgs/by-name/gf/gforth/package.nix    | 14 ++++++++------
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
+diff --git a/pkgs/by-name/gf/gforth/boot-forth.nix b/pkgs/by-name/gf/gforth/boot-forth.nix
+index 977e7ab5988c..13c0cd5955e2 100644
+--- a/pkgs/by-name/gf/gforth/boot-forth.nix
++++ b/pkgs/by-name/gf/gforth/boot-forth.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+   meta = {
+     description = "Forth implementation of the GNU project (outdated version used to bootstrap)";
+     homepage = "https://www.gnu.org/software/gforth/";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.all;
+   };
+ }
 diff --git a/pkgs/by-name/gf/gforth/package.nix b/pkgs/by-name/gf/gforth/package.nix
-index 28862942a62a..4386164e23b2 100644
+index 4386164e23b2..7ba62baa80f0 100644
 --- a/pkgs/by-name/gf/gforth/package.nix
 +++ b/pkgs/by-name/gf/gforth/package.nix
-@@ -6,6 +6,7 @@
-   autoreconfHook,
-   texinfo,
-   libffi,
-+  writableTmpDirAsHomeHook,
- }:
- 
- let
-@@ -16,16 +17,19 @@ in
- stdenv.mkDerivation rec {
- 
+@@ -14,15 +14,14 @@ let
+   bootForth = callPackage ./boot-forth.nix { };
+   lispDir = "${placeholder "out"}/share/emacs/site-lisp";
+ in
+-stdenv.mkDerivation rec {
+-
++stdenv.mkDerivation (finalAttrs: {
    pname = "gforth";
--  version = "0.7.9_20230518";
-+  version = "0.7.9_20251001";
+   version = "0.7.9_20251001";
  
    src = fetchFromGitHub {
      owner = "forthy42";
      repo = "gforth";
-     rev = version;
--    hash = "sha256-rXtmmENBt9RMdLPq8GDyndh4+CYnCmz6NYpe3kH5OwU=";
-+    hash = "sha256-u9snXcFa/YYvITgMBY8FRYyyLFhHCP6hWA5ljwdKGLk=";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-u9snXcFa/YYvITgMBY8FRYyyLFhHCP6hWA5ljwdKGLk=";
    };
  
-+  patches = [ ./use-nproc-instead-of-fhs.patch ];
-+
-   nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-     autoreconfHook
-     texinfo
+@@ -35,6 +34,7 @@ stdenv.mkDerivation rec {
      bootForth
-diff --git a/pkgs/by-name/gf/gforth/use-nproc-instead-of-fhs.patch b/pkgs/by-name/gf/gforth/use-nproc-instead-of-fhs.patch
-new file mode 100644
-index 000000000000..b4dec2626a54
---- /dev/null
-+++ b/pkgs/by-name/gf/gforth/use-nproc-instead-of-fhs.patch
-@@ -0,0 +1,16 @@
-+diff --git i/cilk.fs w/cilk.fs
-+index 9c675d06..df858f3d 100644
-+--- i/cilk.fs
-++++ w/cilk.fs
-+@@ -25,9 +25,8 @@ e? os-type 2dup s" darwin" string-prefix? -rot s" openbsd" string-prefix? or [IF
-+     s>number drop
-+     r> free throw
-+ [ELSE] e? os-type s" linux" search nip nip [IF]
-+-	s" /sys/devices/system/cpu/present" slurp-file over >r
-+-	#lf -scan '-' $split 2nip
-+-	s>number drop 1+
-++	s" nproc" r/o open-pipe throw slurp-fid over >r
-++	s>number drop
-+ 	r> free throw
-+     [ELSE]
-+ 	1 \ we don't know
+     swig
+   ];
++
+   buildInputs = [
+     libffi
+   ];
+@@ -54,9 +54,11 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Forth implementation of the GNU project";
+-    homepage = "https://github.com/forthy42/gforth";
+-    license = lib.licenses.gpl3;
++    homepage = "https://www.gnu.org/software/gforth";
++    downloadPage = "https://github.com/forthy42/gforth";
++    license = lib.licenses.gpl3Plus;
+     broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64; # segfault when running ./gforthmi
+     platforms = lib.platforms.all;
++    mainProgram = "gforth";
+   };
+-}
++})
