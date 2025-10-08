@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.19.2 -> 0.19.4
-Date: Wed, 08 Oct 2025 21:02:22 +0000
-Message-ID: <447313.c3383227536@nixpkgs.nixlore.dev>
-In-Reply-To: <447313@nixpkgs.nixlore.dev>
-References: <447313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.redis-om: fix pythonImportsCheck
+Date: Wed, 08 Oct 2025 22:18:14 +0000
+Message-ID: <447515.c3383423317@nixpkgs.nixlore.dev>
+In-Reply-To: <447515@nixpkgs.nixlore.dev>
+References: <447515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447313#issuecomment-3383227536
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447515#issuecomment-3383423317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5930
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447515`
+Commit: `fab6bb5d81b82b09f86739f48f7e51ab3c56462f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gptcache
+- python312Packages.gptcache.dist
+- python312Packages.redis-om
+- python312Packages.redis-om.dist
+- python313Packages.gptcache
+- python313Packages.gptcache.dist
+- python313Packages.redis-om
+- python313Packages.redis-om.dist
