@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bashdb: 5.0-1.1.2 -> 5.2-1.1.2-unstable-2025-06-07
-Date: Wed, 08 Oct 2025 11:04:42 +0000
-Message-ID: <439846.c3380996940@nixpkgs.nixlore.dev>
-In-Reply-To: <439846@nixpkgs.nixlore.dev>
-References: <439846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Wed, 08 Oct 2025 14:58:16 +0000
+Message-ID: <439591.c3381978157@nixpkgs.nixlore.dev>
+In-Reply-To: <439591@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439846#issuecomment-3380996940
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3381978157
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 439846`
-Commit: [`879fd0c1f0113ccc63a56d85e2484e508737e743`](https://github.com/NixOS/nixpkgs/commit/879fd0c1f0113ccc63a56d85e2484e508737e743) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/879fd0c1f0113ccc63a56d85e2484e508737e743..pull/439846/head))
-Merge: [`fc50db2e9bc043ea4bff046b0e858c81cab763b7`](https://github.com/NixOS/nixpkgs/commit/fc50db2e9bc043ea4bff046b0e858c81cab763b7)
+Command: `nixpkgs-review pr 439591`
+Commit: [`ea6a515fcbf19cbf7f9dfb8777d27ebf7913c098`](https://github.com/NixOS/nixpkgs/commit/ea6a515fcbf19cbf7f9dfb8777d27ebf7913c098) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea6a515fcbf19cbf7f9dfb8777d27ebf7913c098..pull/439591/head))
+Merge: [`d6568db47264c4997eda119a8ed5879ed5996511`](https://github.com/NixOS/nixpkgs/commit/d6568db47264c4997eda119a8ed5879ed5996511)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18341565754
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18348603494
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- bashdb
+- lampghost
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- bashdb
+- lampghost
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
