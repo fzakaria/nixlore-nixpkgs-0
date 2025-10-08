@@ -1,57 +1,40 @@
-From: "rafameou" <rafameou@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gforth: 0.7.9_20230518 -> 0.7.9_20251001
+Subject: [PATCH 056/100] python313Packages.pyexploitdb: remove disabled
 Date: Wed, 08 Oct 2025 16:21:00 +0000
-Message-ID: <449792.c3382315695@nixpkgs.nixlore.dev>
-In-Reply-To: <449792@nixpkgs.nixlore.dev>
-References: <449792@nixpkgs.nixlore.dev>
+Message-ID: <449983.patch.cda297b06ead@nixpkgs.nixlore.dev>
+In-Reply-To: <449983@nixpkgs.nixlore.dev>
+References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449792#issuecomment-3382315695
-X-GitHub-Login: rafameou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/cda297b06ead5a1930ced0c987cbdc8fca266d2f
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449792`
-Commit: `98665b54a1242031795530ea9a83e70602304d59`
-
+Removed the restriction for Python versions older than 3.7.
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/pyexploitdb/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-  :x: 1 package failed to build:
-
-- gbforth
-
-  :white_check_mark: 1 package built:
-
-- gforth
-
----
-
-Error logs: `x86_64-linux`
-
-gbforth
-<pre>checking for references to /build/ in /nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02...
-patching script interpreter paths in /nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02
-stripping (with command strip and flags -S -p) in  /nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/bin
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/src/compiler/xname.fs:42:15: warning: obsolescent access method
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/src/compiler/xname.fs:74:20: warning: name&gt;int is obsolete
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/src/user.fs:13:18: warning: name&gt;int is obsolete
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/lib/core.fs:570:26: warning: redefined [char]
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/lib/core.fs:564:4: warning: original location
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/lib/core.fs:583:22: warning: redefined s&quot;
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/lib/core.fs:578:4: warning: original location
-in file included from *args*:1:1:
-in file included from /nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/gbforth.fs:106:3:
-in file included from /nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/lib/core.fs:592:9:
-/nix/store/iacj3w92k5v84lwqqmknmv9kfwivnnbv-gbforth-unstable-2023-03-02/share/gbforth/lib/core/counted-loops.fs:17:24: error: Undefined word
-variable leave-count 0 &gt;&gt;&gt;leave-sp&lt;&lt;&lt; !
-Backtrace:
-/nix/store/5m8b2wrqxqg9246aaa05g45fnhnb64qd-gforth-0.7.9_20251001/share/gforth/0.7.9_20251001/kernel/recognizer.fs:121:35:  0 $7FFFF7413208 throw </pre>
+diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
+index b5923f2c8d72..a6c09d40b976 100644
+--- a/pkgs/development/python-modules/pyexploitdb/default.nix
++++ b/pkgs/development/python-modules/pyexploitdb/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   gitpython,
+-  pythonOlder,
+   requests,
+   setuptools,
+ }:
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+   version = "0.2.101";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchPypi {
+     pname = "pyExploitDb";
+     inherit version;
