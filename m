@@ -1,66 +1,56 @@
-From: "John Chadwick" <john@jchw.io>
+From: "pcc" <pcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghidra-bin: add updateScript
-Date: Wed, 08 Oct 2025 23:05:56 +0000
-Message-ID: <450105.patch.1cb5de320f99@nixpkgs.nixlore.dev>
-In-Reply-To: <450105@nixpkgs.nixlore.dev>
-References: <450105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openblas: 0.3.30 -> 0.3.31
+Date: Wed, 08 Oct 2025 23:06:22 +0000
+Message-ID: <450106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105/commits/1cb5de320f999b619ef5fd11cde8e2e439678217
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450106
+X-GitHub-Login: pcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghidra-bin/package.nix | 30 ++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+Submitted pull request upstream:
+https://github.com/OpenMathLib/OpenBLAS/pull/5495
 
-diff --git a/pkgs/by-name/gh/ghidra-bin/package.nix b/pkgs/by-name/gh/ghidra-bin/package.nix
-index ce24bb795058..a13a494bfd80 100644
---- a/pkgs/by-name/gh/ghidra-bin/package.nix
-+++ b/pkgs/by-name/gh/ghidra-bin/package.nix
-@@ -9,6 +9,12 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   icoutils,
-+
-+  writeShellApplication,
-+  nix-update,
-+  curl,
-+  jq,
-+  gnused,
- }:
- 
- let
-@@ -77,6 +83,30 @@ stdenv.mkDerivation (finalAttrs: {
-       --prefix PATH : ${lib.makeBinPath [ openjdk ]}
-   '';
- 
-+  passthru = {
-+    updateScript = lib.getExe (writeShellApplication {
-+      name = "ghidra-bin-update";
-+      runtimeInputs = [
-+        curl
-+        jq
-+        gnused
-+        nix-update
-+      ];
-+
-+      text = ''
-+        IFS=$'\n' read -d ''' -r version versiondate < <( \
-+          curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} 'https://api.github.com/repos/NationalSecurityAgency/ghidra/releases?per_page=1' | \
-+            jq -r '(.[0].tag_name | capture("Ghidra_(?<v>.+)_build")).v,
-+                   (.[0].assets[0].browser_download_url | capture("ghidra_.+_PUBLIC_(?<v>\\d+).zip")).v' \
-+        ) || true
-+        sed -i -E \
-+          -e "s/versiondate = \"[0-9]+\"/versiondate = \"$versiondate\"/" \
-+          pkgs/by-name/gh/ghidra-bin/package.nix
-+        nix-update --version "$version" ghidra-bin
-+      '';
-+    });
-+  };
-+
-   meta = {
-     description = "Software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission";
-     mainProgram = "ghidra";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450106
+base-commit: 963873d1751c4eac623ad688a8065b4b43f1d658
