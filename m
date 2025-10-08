@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-allauth: 65.11.2 -> 65.12.0
-Date: Wed, 08 Oct 2025 20:55:48 +0000
-Message-ID: <448811.merged.1759956948@nixpkgs.nixlore.dev>
-In-Reply-To: <448811@nixpkgs.nixlore.dev>
-References: <448811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal-preview: init at 0.2025.10.01.08.12.preview_02
+Date: Wed, 08 Oct 2025 21:18:20 +0000
+Message-ID: <448644.rc2415058684@nixpkgs.nixlore.dev>
+In-Reply-To: <448644.rc2404589096@nixpkgs.nixlore.dev>
+References: <448644@nixpkgs.nixlore.dev> <448644.rc2404589096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448811
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448644#discussion_r2415058684
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eefb354d659319fd0220cb8b5494fbc85b6c4ea8.
+> diff --git a/pkgs/by-name/wa/warp-terminal-preview/package.nix b/pkgs/by-name/wa/warp-terminal-preview/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      runHook preInstall
+> +
+> +      mkdir $out
+> +      cp -r opt usr/* $out
+> +
+> +    ''
+> +    + lib.optionalString waylandSupport ''
+> +      wrapProgram $out/bin/warp-terminal-preview --set WARP_ENABLE_WAYLAND 1
+
+@CHN-beta mind reviewing?
