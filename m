@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
-Date: Wed, 08 Oct 2025 16:32:12 +0000
-Message-ID: <448901.c3382352276@nixpkgs.nixlore.dev>
-In-Reply-To: <448901@nixpkgs.nixlore.dev>
-References: <448901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic-greeter: add cosmic-randr to PATH; nixos/cosmic-greeter: install cosmic-comp by default
+Date: Wed, 08 Oct 2025 17:55:07 +0000
+Message-ID: <448844.rc2414616442@nixpkgs.nixlore.dev>
+In-Reply-To: <448844.rc2409772925@nixpkgs.nixlore.dev>
+References: <448844@nixpkgs.nixlore.dev> <448844.rc2409772925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3382352276
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448844#discussion_r2414616442
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be that some native dependencies differ between platforms. Happens all the time with electron apps and big desktop GUIs in nodejs like tauri. If that hash is consistent, we should just do `hash = if stdenv.hostPlatform.isLinux then "sha256-y+WZF30R/+nvAVr50SWmMN5kfVb1kYiylAd1IBftoVA=" else "sha256-qUu6dNJN/hORNnWObCktsrUpw3Fk0Mb2248TzVCJ1q4=";`.
+> diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
+> @@ -50,14 +52,21 @@ in
+>        };
+>      };
+>  
+> +    systemd.tmpfiles.rules = [
+> +      "d /var/lib/cosmic-greeter 0750 cosmic-greeter cosmic-greeter -"
+> +      "d /run/cosmic-greeter 0755 cosmic-greeter cosmic-greeter -"
+> +    ];
+
+> I wanted to centralize it on tmpfiles, but I've changed my mind
+
+How come?
