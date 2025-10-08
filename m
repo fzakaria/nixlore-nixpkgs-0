@@ -1,95 +1,86 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "jzbor" <jzbor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-gradient: init at 0.1.22
-Date: Wed, 08 Oct 2025 20:29:52 +0000
-Message-ID: <450062.patch.4e6ee38270b4@nixpkgs.nixlore.dev>
-In-Reply-To: <450062@nixpkgs.nixlore.dev>
-References: <450062@nixpkgs.nixlore.dev>
+Subject: Build failure: xkb-switch
+Date: Wed, 08 Oct 2025 20:31:54 +0000
+Message-ID: <450063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450062/commits/4e6ee38270b47cefc98aa931f21d7820d33b0fe6
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450063
+X-GitHub-Login: jzbor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/digitalocean/langchain-gradient
+### Nixpkgs version
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+- Unstable (25.11)
+
+### Steps to reproduce
+
+Try to build `xkb-switch` from `nixos-unstable`. See also hydra log.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/308944302
+
+### Relevant log output
+```console
+Running phase: unpackPhase
+unpacking source archive /nix/store/k4hlqwjfl8bl75b4binxjhn8afksv3qd-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/share/doc/XKB-SWITCH -DCMAKE_INSTALL_INFODIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/include -DCMAKE_INSTALL_SBINDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/ranlib -DCMAKE_AR=/nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/mv9kgykpgi5ms8d2anfwjn5rs822rs2c-xkb-switch-1.8.5
+CMake Error at CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.5 has been removed from CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+
+
+-- Configuring incomplete, errors occurred!
+```
+### Additional context
+
+This is most certainly because of the upgrade to CMake 4. Tracking issue for related build failures: #445447.
+
+### System metadata
+
+  - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.9, NixOS, 25.11 (Xantusia), 25.11.20250928.e9f00bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(jzbor): `""`
+ - nixpkgs: `/nix/store/jc3mfa7ybzh32bkvdj5xiib1vkx8jy6x-source`
+
+### Notify maintainers
+
+@sergei-mironov
+
 ---
- .../langchain-gradient/default.nix            | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/langchain-gradient/default.nix
 
-diff --git a/pkgs/development/python-modules/langchain-gradient/default.nix b/pkgs/development/python-modules/langchain-gradient/default.nix
-new file mode 100644
-index 000000000000..6eadf992a21f
---- /dev/null
-+++ b/pkgs/development/python-modules/langchain-gradient/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  poetry-core,
-+  langchain-core,
-+  python-digitalocean,
-+  langchain-tests,
-+  gradient,
-+  python-dotenv,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "langchain-gradient";
-+  version = "0.1.22";
-+  pyproject = true;
-+
-+  # GH doesn't have any tags unfortunately
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "langchain_gradient";
-+    hash = "sha256-JnKqGmvJ0dPttjS0Kgn/lPc8al4cwK3pOerx/ELfgCo=";
-+  };
-+
-+  pythonRemoveDeps = [ "c63a5cfe-b235-4fbe-8bbb-82a9e02a482a-python" ];
-+
-+  pythonRelaxDeps = [ "gradient" ];
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    langchain-core
-+    python-digitalocean
-+    langchain-tests
-+    python-dotenv
-+    gradient
-+  ];
-+
-+  # marshmallow.exceptions.StringNotCollectionError: "only" should be a collection of strings.
-+  # Support for marshmallow > 3
-+  # pythonImportsCheck = [ "langchain_gradient" ];
-+
-+  # all tests require networking + a valid API key
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Langchain Gradient Integration";
-+    homepage = "https://github.com/digitalocean/langchain-gradient";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ethancedwards8 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69b61f580320..b04534fed2ec 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7974,6 +7974,8 @@ self: super: with self; {
- 
-   langchain-google-genai = callPackage ../development/python-modules/langchain-google-genai { };
- 
-+  langchain-gradient = callPackage ../development/python-modules/langchain-gradient { };
-+
-   langchain-groq = callPackage ../development/python-modules/langchain-groq { };
- 
-   langchain-huggingface = callPackage ../development/python-modules/langchain-huggingface { };
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450063
