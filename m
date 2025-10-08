@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/99] python313Packages.debian-inspector: add changelog to meta
-Date: Wed, 08 Oct 2025 10:00:07 +0000
-Message-ID: <449842.patch.9ddded34254b@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/99] haskellPackages.tcod-haskell: fix eval with allowBroken (#449764)
+Date: Wed, 08 Oct 2025 10:00:08 +0000
+Message-ID: <449842.patch.00e08e647d43@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/9ddded34254bbcd9c154fe101687060b39610031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/00e08e647d43366bb73c50a5bcf01a97d4f3e9df
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/debian-inspector/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/debian-inspector/default.nix b/pkgs/development/python-modules/debian-inspector/default.nix
-index 8f42ca639d68..e94c6fe0f644 100644
---- a/pkgs/development/python-modules/debian-inspector/default.nix
-+++ b/pkgs/development/python-modules/debian-inspector/default.nix
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Utilities to parse Debian package, copyright and control files";
-     homepage = "https://github.com/nexB/debian-inspector";
-+    changelog = "https://github.com/aboutcode-org/debian-inspector/blob/v${version}/CHANGELOG.rst";
-     license = with licenses; [
-       asl20
-       bsd3
+[nixlore: commit 00e08e647d43366bb73c50a5bcf01a97d4f3e9df is a merge and has no patch of its own.]
