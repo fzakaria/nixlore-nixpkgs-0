@@ -1,80 +1,51 @@
-From: "Gijs Nikkels" <gijs@hefringmarine.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mender-cli: init at 1.12.0
-Date: Wed, 08 Oct 2025 15:57:14 +0000
-Message-ID: <449975.patch.844e63b1a7fd@nixpkgs.nixlore.dev>
-In-Reply-To: <449975@nixpkgs.nixlore.dev>
-References: <449975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2025-08-14 -> 0-unstable-2025-10-05
+Date: Wed, 08 Oct 2025 15:57:21 +0000
+Message-ID: <449928.c3382229499@nixpkgs.nixlore.dev>
+In-Reply-To: <449928@nixpkgs.nixlore.dev>
+References: <449928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449975/commits/844e63b1a7fdeab5da72e18d2c776cb8280f6860
-X-GitHub-Login: sagehefring
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449928#issuecomment-3382229499
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mender-cli/package.nix | 55 ++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/me/mender-cli/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/mender-cli/package.nix b/pkgs/by-name/me/mender-cli/package.nix
-new file mode 100644
-index 000000000000..4b191bc1cada
---- /dev/null
-+++ b/pkgs/by-name/me/mender-cli/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  installShellFiles,
-+  xz,
-+  go,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "mender-cli";
-+  version = "1.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mendersoftware";
-+    repo = "mender-cli";
-+    rev = finalAttrs.version;
-+    sha256 = "sha256-Pf87wTHXcFlnYsgx7ieiIJ9PWJFPUkFJYTkKJKmMFEQ=";
-+  };
-+
-+  vendorHash = "sha256-MqyBa+wsbuXqtM4DL/QGBUWuEYlG8BRxIXq7O1LJUyM=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    xz
-+  ];
-+
-+  allowGoReference = true;
-+
-+  postFixup = ''
-+    wrapProgram "$out/bin/mender-cli" \
-+      --prefix PATH : ${go}/bin
-+  '';
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd mender-cli \
-+      --bash <($out/bin/mender-cli completion bash) \
-+      --fish <($out/bin/mender-cli completion fish) \
-+      --zsh <($out/bin/mender-cli completion zsh) \
-+  '';
-+
-+  meta = {
-+    description = "General-purpose CLI for the Mender backend";
-+    mainProgram = "mender-cli";
-+    homepage = "https://github.com/mendersoftware/mender-cli/";
-+    changelog = "https://github.com/mendersoftware/mender-cli/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.sagehefring ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449928`
+Commit: [`f554ccd861cc23200af69b68f2daf6bb74593a80`](https://github.com/NixOS/nixpkgs/commit/f554ccd861cc23200af69b68f2daf6bb74593a80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f554ccd861cc23200af69b68f2daf6bb74593a80..pull/449928/head))
+Merge: [`de49db79694c76f16c2a2d4677d748aa1a0b8bbf`](https://github.com/NixOS/nixpkgs/commit/de49db79694c76f16c2a2d4677d748aa1a0b8bbf)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18348904247
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wezterm
