@@ -1,15 +1,37 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/99] go_1_24: 1.24.7 -> 1.24.8 (#449723)
-Date: Wed, 08 Oct 2025 09:59:45 +0000
-Message-ID: <449842.patch.58a119bddaef@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/99] python3Packages.meshcore: 2.1.7 -> 2.1.9
+Date: Wed, 08 Oct 2025 09:59:46 +0000
+Message-ID: <449842.patch.9910a799701f@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/58a119bddaef2133d179f20ba3fddcc33a4dab54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/9910a799701f9f860a17b94b370565c800216832
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 58a119bddaef2133d179f20ba3fddcc33a4dab54 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/meshcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/meshcore/default.nix b/pkgs/development/python-modules/meshcore/default.nix
+index 5065957daf5a..dc7910ffd547 100644
+--- a/pkgs/development/python-modules/meshcore/default.nix
++++ b/pkgs/development/python-modules/meshcore/default.nix
+@@ -14,12 +14,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "meshcore";
+-  version = "2.1.7";
++  version = "2.1.9";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-VEkpS6FTs7mCjhqFRL6+AisR0IKYrOWbx6irGfsucEc=";
++    sha256 = "sha256-FhTOuVHhpYvmITgxfhXys8AJhRfYnMwCJ3fWJhMf53w=";
+   };
+ 
+   build-system = [ hatchling ];
