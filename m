@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.1 -> 1.25.2
-Date: Wed, 08 Oct 2025 06:50:33 +0000
-Message-ID: <449724.c3379976901@nixpkgs.nixlore.dev>
-In-Reply-To: <449724@nixpkgs.nixlore.dev>
-References: <449724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop pandaman
+Date: Wed, 08 Oct 2025 06:52:18 +0000
+Message-ID: <449580.merged.1759906338@nixpkgs.nixlore.dev>
+In-Reply-To: <449580@nixpkgs.nixlore.dev>
+References: <449580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449724#issuecomment-3379976901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449580
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #449789
+Merged into master as 994f78b18c29ea952b4e8e68e0d53a88284b0ed9.
