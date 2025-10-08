@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aquamarine: 0.9.4 -> 0.9.5
-Date: Wed, 08 Oct 2025 09:08:16 +0000
-Message-ID: <449831.patch.7487f06f8048@nixpkgs.nixlore.dev>
-In-Reply-To: <449831@nixpkgs.nixlore.dev>
-References: <449831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caps2esc: fix build with CMake 4
+Date: Wed, 08 Oct 2025 09:09:30 +0000
+Message-ID: <449805.c3380568848@nixpkgs.nixlore.dev>
+In-Reply-To: <449805@nixpkgs.nixlore.dev>
+References: <449805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449831/commits/7487f06f8048757f54186773cf92f273cced9189
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449805#issuecomment-3380568848
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aq/aquamarine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
-index 1e10e3c9329f..d361e634f8b3 100644
---- a/pkgs/by-name/aq/aquamarine/package.nix
-+++ b/pkgs/by-name/aq/aquamarine/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aquamarine";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "aquamarine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-POePremlUY5GyA1zfbtic6XLxDaQcqHN6l+bIxdT5gc=";
-+    hash = "sha256-UNzYHLWfkSzLHDep5Ckb5tXc0fdxwPIrT+MY4kpQttM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449805`
+Commit: [`214d3a98f58fed8d01c3b7244b4da1e0b7a37022`](https://github.com/NixOS/nixpkgs/commit/214d3a98f58fed8d01c3b7244b4da1e0b7a37022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/214d3a98f58fed8d01c3b7244b4da1e0b7a37022..pull/449805/head))
+Merge: [`40778e6437abe7f2db7ab5299fd92fd685b69764`](https://github.com/NixOS/nixpkgs/commit/40778e6437abe7f2db7ab5299fd92fd685b69764)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18339356572
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- interception-tools-plugins.caps2esc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- interception-tools-plugins.caps2esc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
