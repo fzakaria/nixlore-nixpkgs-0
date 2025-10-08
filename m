@@ -1,85 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ctranslate2: add cmakeFlags for CMake >= 3.5
-Date: Wed, 08 Oct 2025 14:54:38 +0000
-Message-ID: <449944.c3381955655@nixpkgs.nixlore.dev>
-In-Reply-To: <449944@nixpkgs.nixlore.dev>
-References: <449944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uiua{,-unstable}: 0.17.2 -> 0.17.3
+Date: Wed, 08 Oct 2025 14:54:43 +0000
+Message-ID: <449961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449944#issuecomment-3381955655
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449961
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/uiua-lang/uiua/blob/refs/tags/0.17.3/changelog.md
+Diff: https://github.com/uiua-lang/uiua/compare/0.17.2...0.17.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 449944`
-Commit: `a1a3e22569bf6c0a9154e776d40e8af8de465dc0`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 59 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- alpaca
-- home-assistant-component-tests.tami4
-- lacus
-- lacus.dist
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- newelle
-- open-webui
-- open-webui.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.argostranslate
-- python312Packages.argostranslate.dist
-- python312Packages.ctranslate2
-- python312Packages.ctranslate2.dist
-- python312Packages.faster-whisper
-- python312Packages.faster-whisper.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.pypasser
-- python312Packages.pypasser.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.tami4edgeapi
-- python312Packages.tami4edgeapi.dist
-- python312Packages.translatehtml
-- python312Packages.translatehtml.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
-- python313Packages.argostranslate
-- python313Packages.argostranslate.dist
-- python313Packages.ctranslate2
-- python313Packages.ctranslate2.dist
-- python313Packages.faster-whisper
-- python313Packages.faster-whisper.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
-- python313Packages.translatehtml
-- python313Packages.translatehtml.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449961
+base-commit: 066cda0353fc0b3619acebc549aa4453a7ddade1
