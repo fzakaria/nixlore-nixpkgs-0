@@ -1,39 +1,20 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-pre-push: 0.2.1 -> 0.2.2
-Date: Wed, 08 Oct 2025 05:59:13 +0000
-Message-ID: <449778.patch.96c135bf8ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <449778@nixpkgs.nixlore.dev>
-References: <449778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jj-pre-push: init at 0.2.1
+Date: Wed, 08 Oct 2025 06:00:32 +0000
+Message-ID: <449779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449778/commits/96c135bf8ebf4d198924c25697261f2a61eb9cbc
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-pre-push/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #445471.
 
-diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-index 9b01ece64361..75055f7d62fc 100644
---- a/pkgs/by-name/jj/jj-pre-push/package.nix
-+++ b/pkgs/by-name/jj/jj-pre-push/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "jj-pre-push";
--  version = "0.2.1";
-+  version = "0.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "acarapetis";
-     repo = "jj-pre-push";
-     tag = "v${version}";
--    hash = "sha256-9HyVWxYmemF/K3ttQ0L1lZF/XFkSeqwli/Mm+FFI8lQ=";
-+    hash = "sha256-SdGnhHk8MelX6hqKQmZnQYXBJ5VpjPBe+PWUxaGsxC4=";
-   };
- 
-   build-system = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/449779
+base-commit: ebea684a18162e8a4210f739fcd459a74bc8d7ff
