@@ -1,68 +1,55 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] ucto: 0.9.6 -> 0.35
-Date: Wed, 08 Oct 2025 18:49:11 +0000
-Message-ID: <450024.patch.3c9968fa7ba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] timbl: 6.4.9 -> 6.10
+Date: Wed, 08 Oct 2025 18:49:12 +0000
+Message-ID: <450024.patch.4647e76b73d7@nixpkgs.nixlore.dev>
 In-Reply-To: <450024@nixpkgs.nixlore.dev>
 References: <450024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024/commits/3c9968fa7ba4dab89e6b565cb598cfddb7c6f873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024/commits/4647e76b73d72713b8b6e2eedc97221c02f3a0d6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace icu60 with icu.
-Add libexttextcat dependency (now required).
+Add icu dependency (now required).
 ---
- pkgs/by-name/uc/ucto/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/ti/timbl/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/uc/ucto/package.nix b/pkgs/by-name/uc/ucto/package.nix
-index 69582342d2b3..297c054c1e03 100644
---- a/pkgs/by-name/uc/ucto/package.nix
-+++ b/pkgs/by-name/uc/ucto/package.nix
-@@ -8,9 +8,10 @@
+diff --git a/pkgs/by-name/ti/timbl/package.nix b/pkgs/by-name/ti/timbl/package.nix
+index 5caf814cb190..31af88147d0e 100644
+--- a/pkgs/by-name/ti/timbl/package.nix
++++ b/pkgs/by-name/ti/timbl/package.nix
+@@ -8,6 +8,7 @@
    pkg-config,
    autoconf-archive,
    libxml2,
--  icu60,
 +  icu,
    bzip2,
    libtar,
-+  libexttextcat,
    ticcutils,
-   libfolia,
-   uctodata,
-@@ -19,13 +20,13 @@
+@@ -17,13 +18,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ucto";
--  version = "0.9.6";
-+  version = "0.35";
+   pname = "timbl";
+-  version = "6.4.9";
++  version = "6.10";
  
    src = fetchFromGitHub {
      owner = "LanguageMachines";
-     repo = "ucto";
+     repo = "timbl";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-DFQ4ePE3n3zg0mrqUNHzE3Hi81n1IurYjhh6YVAghEE=";
-+    hash = "sha256-DaLoq+FBNZG4J+h9fRh9HHl2TKVXUTrt9RAzwmv6lIc=";
+-    hash = "sha256-6hg/NiA5c5txyB7xYSlxA2WzAyNTF6JpupLpmzfxOYg=";
++    hash = "sha256-kAPYKAlgr9c4OU6ARTizOmWvQa1mrK0IoOWshJ4Ctjg=";
    };
  
    nativeBuildInputs = [
-@@ -36,13 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
-     bzip2
+@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
      libtool
      autoconf-archive
--    icu60
-+    icu
-     libtar
      libxml2
-+    libexttextcat
++    icu
      ticcutils
-     libfolia
-     uctodata
--    # TODO textcat from libreoffice? Pulls in X11 dependencies?
    ];
  
-   postInstall = ''
