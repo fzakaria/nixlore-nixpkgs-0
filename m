@@ -1,29 +1,24 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/rke2: merge code with nixos/k3s
-Date: Wed, 08 Oct 2025 14:42:40 +0000
-Message-ID: <447847.rc2414104573@nixpkgs.nixlore.dev>
-In-Reply-To: <447847.patch.ac4abf7f7ba9@nixpkgs.nixlore.dev>
-References: <447847@nixpkgs.nixlore.dev> <447847.patch.ac4abf7f7ba9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: set pname and version
+Date: Wed, 08 Oct 2025 18:29:46 +0000
+Message-ID: <448051.c3382742845@nixpkgs.nixlore.dev>
+In-Reply-To: <448051@nixpkgs.nixlore.dev>
+References: <448051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447847#discussion_r2414104573
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448051#issuecomment-3382742845
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-> @@ -0,0 +1,968 @@
-> [...]
-> +          (lib.mapAttrs' (_: v: mkManifestRule v) enabledManifests)
-> +          // (builtins.listToAttrs (map mkImageRule cfg.images))
-> +          // (lib.optionalAttrs (cfg.containerdConfigTemplate != null) {
-> +            ${containerdConfigTemplateFile} = {
-> +              "L+".argument = "${pkgs.writeText "config.toml.tmpl" cfg.containerdConfigTemplate}";
-> +            };
-> +          })
-> +          // (lib.mapAttrs' (n: v: mkChartRule n v) helmCharts);
+> > I'm also wondering why it has a granular `inherit` from `meta` instead of just `inherit (prismlauncher') meta`.
+> 
+> Inheriting all of meta includes attributes like `meta.pos`, which will not be accurate to the current derivation (as usually they're generated automatically) and break expected functionality like `:e` in `nix repl` and `nix edit`
 
-```suggestion
-          // (lib.optionalAttrs staticContentSupport (lib.mapAttrs' mkChartRule helmCharts));
+These are the only attributes I see in meta, just wanted to double check that none of these should be inherited.
 ```
+> nix eval .#prismlauncher-unwrapped.meta --apply builtins.attrNames
+[ "available" "broken" "changelog" "description" "homepage" "insecure" "license" "longDescription" "mainProgram" "maintainers" "name" "outputsToInstall" "platforms" "position" "unfree" "unsupported" ]
+```
+I wonder if applying `removeAttrs` would be more appropriate here?
