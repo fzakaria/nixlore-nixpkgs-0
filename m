@@ -1,34 +1,37 @@
 From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] airspyhf: add aciceri to maintainers
-Date: Wed, 08 Oct 2025 11:05:13 +0000
-Message-ID: <449871.patch.947fe263f2f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] aptdec: fix build against cmake 4
+Date: Wed, 08 Oct 2025 11:05:14 +0000
+Message-ID: <449871.patch.64d429f141ac@nixpkgs.nixlore.dev>
 In-Reply-To: <449871@nixpkgs.nixlore.dev>
 References: <449871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871/commits/947fe263f2f9b4c966dd58bb6d36058ec6c95c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871/commits/64d429f141ac3c9a62454c48d1543d6e306318fd
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ai/airspyhf/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ap/aptdec/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ai/airspyhf/package.nix b/pkgs/by-name/ai/airspyhf/package.nix
-index 4d7759e1e0af..344c5da3be54 100644
---- a/pkgs/by-name/ai/airspyhf/package.nix
-+++ b/pkgs/by-name/ai/airspyhf/package.nix
-@@ -29,7 +29,10 @@ stdenv.mkDerivation {
-     description = "User mode driver for Airspy HF+";
-     homepage = "https://github.com/airspy/airspyhf";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ sikmir ];
-+    maintainers = with maintainers; [
-+      aciceri
-+      sikmir
-+    ];
-     platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/by-name/ap/aptdec/package.nix b/pkgs/by-name/ap/aptdec/package.nix
+index ef2ce7375ac8..608774716091 100644
+--- a/pkgs/by-name/ap/aptdec/package.nix
++++ b/pkgs/by-name/ap/aptdec/package.nix
+@@ -24,11 +24,14 @@ stdenv.mkDerivation rec {
+     cmake
+     pkg-config
+   ];
++
+   buildInputs = [
+     libpng
+     libsndfile
+   ];
+ 
++  cmakeFlags = [ (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10") ];
++
+   meta = with lib; {
+     description = "NOAA APT satellite imagery decoding library";
+     mainProgram = "aptdec";
