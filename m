@@ -1,27 +1,42 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
-Date: Wed, 08 Oct 2025 18:17:59 +0000
-Message-ID: <449925.rc2414668312@nixpkgs.nixlore.dev>
-In-Reply-To: <449925.patch.a87ef10fc4d3@nixpkgs.nixlore.dev>
-References: <449925@nixpkgs.nixlore.dev> <449925.patch.a87ef10fc4d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loki-tool: init at 0-unstable-2016-06-27
+Date: Wed, 08 Oct 2025 18:18:09 +0000
+Message-ID: <449602.c3382703043@nixpkgs.nixlore.dev>
+In-Reply-To: <449602@nixpkgs.nixlore.dev>
+References: <449602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#discussion_r2414668312
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449602#issuecomment-3382703043
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raspi-utils/package.nix b/pkgs/by-name/ra/raspi-utils/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "raspberrypi";
-> +    repo = "utils";
-> +    rev = "9f61b87db715fe9729305e242de8412d8db4153c";
-> +    hash = "sha256-LAEAjxb6+lQKo2VUknkuZa5sK37k6SjF+imj/7qyOe4=";
-> +  };
-> +
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> 
+> Command: `nixpkgs-review pr 449602` Commit: [`1c4e123ffd7d1bc2ab770e60901024bf908a006b`](https://github.com/NixOS/nixpkgs/commit/1c4e123ffd7d1bc2ab770e60901024bf908a006b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c4e123ffd7d1bc2ab770e60901024bf908a006b..pull/449602/head)) Merge: [`7924906b155c49dbecdd14eaf98eca2b31b7231e`](https://github.com/NixOS/nixpkgs/commit/7924906b155c49dbecdd14eaf98eca2b31b7231e)
+> 
+> Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18323118987
+> ### `x86_64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `x86_64-darwin` (sandbox = true)
+> ❌ 1 package failed to build:
+> 
+> 
+> Error logs: `x86_64-darwin`
+> 
+> ### `aarch64-darwin` (sandbox = true)
+> ❌ 1 package failed to build:
+> 
+> 
+> Error logs: `aarch64-darwin`
 
-There are several places that need patching to access dtc correctly. kdtc, dtmerge, and overlaycheck (possibly).
+Thanks, darwin build should be fixed now.
