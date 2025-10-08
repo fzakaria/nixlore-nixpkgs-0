@@ -1,40 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.securityreporter: 1.2.0 -> 1.3.0
-Date: Wed, 08 Oct 2025 16:20:22 +0000
-Message-ID: <449983.patch.76e99685f289@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] fishMinimal: 4.1.1 -> 4.1.2
+Date: Wed, 08 Oct 2025 16:20:23 +0000
+Message-ID: <449983.patch.fe9e07b2b565@nixpkgs.nixlore.dev>
 In-Reply-To: <449983@nixpkgs.nixlore.dev>
 References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/76e99685f289f82d372785884fa0d4086ca674d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/fe9e07b2b565a8dee42e30eaff3e3606f6aefd6a
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/securityreporter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/fish/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/securityreporter/default.nix b/pkgs/development/python-modules/securityreporter/default.nix
-index 6397909880a1..0d400b9fd85b 100644
---- a/pkgs/development/python-modules/securityreporter/default.nix
-+++ b/pkgs/development/python-modules/securityreporter/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+index 06091fb1427d..217c4ae371ff 100644
+--- a/pkgs/by-name/fi/fish/package.nix
++++ b/pkgs/by-name/fi/fish/package.nix
+@@ -152,13 +152,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fish";
+-  version = "4.1.1";
++  version = "4.1.2";
  
- buildPythonPackage rec {
-   pname = "securityreporter";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "dongit-org";
-     repo = "python-reporter";
-     tag = "v${version}";
--    hash = "sha256-fpsvjbPE6iaOmLxykGSkCjkhFTmb8xhXa8pDrWN66KM=";
-+    hash = "sha256-YvUDgsKM0JUajp8JAR2vj30QsNtcGvADGCZ791ZZD/8=";
+   src = fetchFromGitHub {
+     owner = "fish-shell";
+     repo = "fish-shell";
+     tag = finalAttrs.version;
+-    hash = "sha256-3VwDwRjYo9/ifkl2Vt9pTmLabt+XyS0FXi0el+YgC/A=";
++    hash = "sha256-oNRC1NWYE0LEK2a/7nHtlmp20f8hn/1FZgaySqzwSbg=";
    };
  
-   postPatch = ''
+   env = {
+@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-WZdfon6mnM+5caWW6yInQx5B1GjCxQ0XLbJlbvHa3Zc=";
++    hash = "sha256-7mYWCHH6DBWTIJV8GPRjjf6QulwlYjwv0slablDvBF8=";
+   };
+ 
+   patches = [
