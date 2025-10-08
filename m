@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pytransportnswv2: remove disabled
-Date: Wed, 08 Oct 2025 22:29:52 +0000
-Message-ID: <450095.patch.e05a67df609b@nixpkgs.nixlore.dev>
-In-Reply-To: <450095@nixpkgs.nixlore.dev>
-References: <450095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] onetbb: Fix hwloc-related tests on !isx86
+Date: Wed, 08 Oct 2025 22:30:48 +0000
+Message-ID: <450089.rc2415164086@nixpkgs.nixlore.dev>
+In-Reply-To: <450089.patch.2834cb85802f@nixpkgs.nixlore.dev>
+References: <450089@nixpkgs.nixlore.dev> <450089.patch.2834cb85802f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450095/commits/e05a67df609bc350e22e6aaee3881d7e63ad8ee0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450089#discussion_r2415164086
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytransportnswv2/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
+> @@ -74,12 +74,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    lib.optionalString stdenv.hostPlatform.isMusl ''
+> +      substituteInPlace test/CMakeLists.txt \
+> +        --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' ""
+> +    ''
+> +    # Disable hwloc tests on non-x86, fails to get core info without sysfs
+> +    # (test_arena_constraints also segfaults trying to access an empty std::vector)
+> +    # test/common/common_arena_constraints.h:292: FATAL ERROR: REQUIRE( core_infos.size() > 0 ) is NOT correct!
+> +    + lib.optionalString (!stdenv.hostPlatform.isx86) ''
 
-diff --git a/pkgs/development/python-modules/pytransportnswv2/default.nix b/pkgs/development/python-modules/pytransportnswv2/default.nix
-index 09ac6aa0efca..22dc7675d709 100644
---- a/pkgs/development/python-modules/pytransportnswv2/default.nix
-+++ b/pkgs/development/python-modules/pytransportnswv2/default.nix
-@@ -4,7 +4,6 @@
-   fetchPypi,
-   gtfs-realtime-bindings,
-   httpx,
--  pythonOlder,
-   requests,
-   setuptools,
- }:
-@@ -14,8 +13,6 @@ buildPythonPackage rec {
-   version = "2.0.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     pname = "PyTransportNSWv2";
-     inherit version;
+Could we make this unconditional, though?
