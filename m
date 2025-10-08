@@ -1,62 +1,98 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dragonfleas" <dragonfleas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uv: 0.8.23 -> 0.9.0
-Date: Wed, 08 Oct 2025 04:23:36 +0000
-Message-ID: <449568.c3379514604@nixpkgs.nixlore.dev>
-In-Reply-To: <449568@nixpkgs.nixlore.dev>
-References: <449568@nixpkgs.nixlore.dev>
+Subject: Build failure: pamixer
+Date: Wed, 08 Oct 2025 04:23:48 +0000
+Message-ID: <449766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568#issuecomment-3379514604
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449766
+X-GitHub-Login: dragonfleas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review --package python3Packages.django-bootstrap5 --package python3Packages.uv --package python3Packages.yte --package uv --package python3Packages.uv-build --package python3Packages.bayesian-optimization --package python3Packages.django-bootstrap4 --package jj-pre-push --package python3Packages.django-bootstrap3 --package python3Packages.qtile-bonsai --package python3Packages.ffmpy --package python3Packages.marimo --package python3Packages.sigstore-models --package python3Packages.torchio --package python3Packages.githubkit --package python3Packages.construct-classes --package python3Packages.busylight-core`
-Commit: `34393357e5487447847cc34ecaf58c1eefeac296` (cherry-picked to master)
+### Steps to reproduce
+
+Use pamixer as a dependency on a flake based system and run `sudo nixos-rebuild switch --flake <flake-name>`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/289992914
+
+### Relevant log output
+```console
+error: builder for '/nix/store/ihf7w53c991hlp434a8klr2aw1xr1cqx-pamixer-1.6.drv' failed with exit code 1;
+       last 25 log lines:
+       > Version: 1.9.0
+       > Source dir: /build/source
+       > Build dir: /build/source/build
+       > Build type: native build
+       > Project name: pamixer
+       > Project version: 1.6
+       > C++ compiler for the host machine: g++ (gcc 14.3.0 "g++ (GCC) 14.3.0")
+       > C++ linker for the host machine: g++ ld.bfd 2.44
+       > Host machine cpu family: x86_64
+       > Host machine cpu: x86_64
+       > Configuring config.hh using configuration
+       > Found pkg-config: YES (/nix/store/k9s1w95rqfr14lb5xms1lwzrq1yiinzz-pkg-config-wrapper-0.29.2/bin/pkg-config) 0.29.2
+       > Run-time dependency libpulse found: YES 17.0
+       > Did not find CMake 'cmake'
+       > Found CMake: NO
+       > Run-time dependency cxxopts found: NO
+       >
+       > meson.build:17:10: ERROR: Dependency lookup for cxxopts with method 'pkgconfig' failed: Could not generate cflags for cxxopts:
+       > Package icu-cu was not found in the pkg-config search path.
+       > Perhaps you should add the directory containing `icu-cu.pc'
+       > to the PKG_CONFIG_PATH environment variable
+       > Package 'icu-cu', required by 'cxxopts', not found
+       >
+       >
+       > A full log can be found at /build/source/build/meson-logs/meson-log.txt
+       For full logs, run:
+         nix log /nix/store/ihf7w53c991hlp434a8klr2aw1xr1cqx-pamixer-1.6.drv
+error: 1 dependencies of derivation '/nix/store/iakvscrf2z5z1b1qibp4glsw400m0ls5-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3i6ygrx2cgl4s6sckpys1igc08kn0frg-nixos-system-default-25.11.20251006.8913c16.drv' failed to build
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.7-zen1, NixOS, 25.11 (Xantusia), 25.11.20250928.e9f00bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/jc3mfa7ybzh32bkvdj5xiib1vkx8jy6x-source`
+
+### Notify maintainers
+
+@thiagokokada
 
 ---
-### `x86_64-linux`
 
-  :x: 18 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- jj-pre-push
-- jj-pre-push.dist (jj-pre-push.dist.dist)
-- python3Packages.construct-classes
-- python3Packages.construct-classes.dist (python3Packages.construct-classes.dist.dist)
-- python3Packages.django-bootstrap3
-- python3Packages.django-bootstrap3.dist (python3Packages.django-bootstrap3.dist.dist)
-- python3Packages.django-bootstrap4
-- python3Packages.django-bootstrap4.dist (python3Packages.django-bootstrap4.dist.dist)
-- python3Packages.django-bootstrap5
-- python3Packages.django-bootstrap5.dist (python3Packages.django-bootstrap5.dist.dist)
-- python3Packages.ffmpy
-- python3Packages.ffmpy.dist (python3Packages.ffmpy.dist.dist)
-- python3Packages.githubkit
-- python3Packages.githubkit.dist (python3Packages.githubkit.dist.dist)
-- python3Packages.marimo
-- python3Packages.marimo.dist (python3Packages.marimo.dist.dist)
-- python3Packages.sigstore-models
-- python3Packages.sigstore-models.dist (python3Packages.sigstore-models.dist.dist)
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 15 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- python3Packages.bayesian-optimization
-- python3Packages.bayesian-optimization.dist (python3Packages.bayesian-optimization.dist.dist)
-- python3Packages.busylight-core
-- python3Packages.busylight-core.dist (python3Packages.busylight-core.dist.dist)
-- python3Packages.qtile-bonsai
-- python3Packages.qtile-bonsai.dist (python3Packages.qtile-bonsai.dist.dist)
-- python3Packages.torchio
-- python3Packages.torchio.dist (python3Packages.torchio.dist.dist)
-- python3Packages.uv
-- python3Packages.uv-build
-- python3Packages.uv-build.dist (python3Packages.uv-build.dist.dist)
-- python3Packages.uv.dist (python3Packages.uv.dist.dist)
-- python3Packages.yte
-- python3Packages.yte.dist (python3Packages.yte.dist.dist)
-- uv
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/449766
