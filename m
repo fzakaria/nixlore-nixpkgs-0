@@ -1,51 +1,50 @@
-From: "techknowlogick" <git@tklk.dev>
+From: "Logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/99] vault: 1.20.3 -> 1.20.4
-Date: Wed, 08 Oct 2025 09:58:53 +0000
-Message-ID: <449842.patch.48ae04acea8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/99] lenovo-legion-app: 0.0.20-unstable-2025-04-01 -> 0.0.20-unstable-2025-07-11
+Date: Wed, 08 Oct 2025 09:58:54 +0000
+Message-ID: <449842.patch.6be39b4c17eb@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/48ae04acea8c1c7ad610360c43c3fb3e68585348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/6be39b4c17ebeed56c5dc00c3a5a46fc8bbbd3ec
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Update to latest commit f559df04cc0705b2b181dfd0404110a4d1d6e2a9
+- Add missing pillow dependency to fix import errors
 ---
- pkgs/by-name/va/vault/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/lenovo-legion/app.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
-index 9d7aa9158597..020054b5b8b8 100644
---- a/pkgs/by-name/va/vault/package.nix
-+++ b/pkgs/by-name/va/vault/package.nix
-@@ -12,19 +12,25 @@
+diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
+index 6c109d1150e9..afc1e5c3760e 100644
+--- a/pkgs/os-specific/linux/lenovo-legion/app.nix
++++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
+@@ -8,14 +8,14 @@
  
- buildGoModule rec {
-   pname = "vault";
--  version = "1.20.3";
-+  version = "1.20.4";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lenovo-legion-app";
+-  version = "0.0.20-unstable-2025-04-01";
++  version = "0.0.21-unstable-2025-07-11";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    hash = "sha256-q7Uz8gq092JU1v6sEQvraV6wxgBEGGnZFCBEw2f9GMw=";
-+    hash = "sha256-GZ+/NzOjcKTYOq4HajKGD68RNxIdXxfLo/pAewaZ8F8=";
+     owner = "johnfanv2";
+     repo = "LenovoLegionLinux";
+-    rev = "19fef88dbbb077d99052e06f3cd9a3675e7bf3aa";
+-    hash = "sha256-0lQ6LyfjZ1/dc6QjB4a1aBcfxY5lIJJEonwuy9a4V4I=";
++    rev = "f559df04cc0705b2b181dfd0404110a4d1d6e2a9";
++    hash = "sha256-WXGDlykH6aBUVotmDcGZ8Y/zC8iBAv57u3hXRnfTaSo=";
    };
  
--  vendorHash = "sha256-504WH4KaL1ecsuwXlELKhpbHHK67IcaI+I4DvEQerwA=";
-+  vendorHash = "sha256-mhT5s1nIdX/57TDEaWwbni0E7DX0W0WwwvrSr7L66hI=";
- 
-   proxyVendor = true;
- 
-+  postPatch = ''
-+    # Remove defunct github.com/hashicorp/go-cmp dependency
-+    sed -i '/github\.com\/hashicorp\/go-cmp/d' go.mod
-+    sed -i '/github\.com\/hashicorp\/go-cmp/d' go.sum
-+  '';
-+
-   subPackages = [ "." ];
- 
-   nativeBuildInputs = [
+   sourceRoot = "${src.name}/python/legion_linux";
+@@ -25,6 +25,7 @@ python3.pkgs.buildPythonApplication rec {
+   propagatedBuildInputs = with python3.pkgs; [
+     pyqt6
+     argcomplete
++    pillow
+     pyyaml
+     darkdetect
+     xorg.libxcb
