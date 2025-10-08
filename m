@@ -1,46 +1,57 @@
-From: "arminius-smh" <armin@sprejz.de>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankiAddons.anki-connect: 24.7.25.0 -> 25.9.6.0
-Date: Wed, 08 Oct 2025 07:30:05 +0000
-Message-ID: <449800.patch.dfb68579ec3b@nixpkgs.nixlore.dev>
-In-Reply-To: <449800@nixpkgs.nixlore.dev>
-References: <449800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taglib_extras: fix build with cmake 4
+Date: Wed, 08 Oct 2025 07:31:42 +0000
+Message-ID: <449768.c3380125234@nixpkgs.nixlore.dev>
+In-Reply-To: <449768@nixpkgs.nixlore.dev>
+References: <449768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449800/commits/dfb68579ec3b7546a7c530b6434cd9e8fee7b4c4
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449768#issuecomment-3380125234
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/addons/anki-connect/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/anki/addons/anki-connect/default.nix b/pkgs/games/anki/addons/anki-connect/default.nix
-index 27a0411e52f7..41c41262ae70 100644
---- a/pkgs/games/anki/addons/anki-connect/default.nix
-+++ b/pkgs/games/anki/addons/anki-connect/default.nix
-@@ -6,12 +6,12 @@
- }:
- anki-utils.buildAnkiAddon (finalAttrs: {
-   pname = "anki-connect";
--  version = "24.7.25.0";
-+  version = "25.9.6.0";
-   src = fetchFromSourcehut {
-     owner = "~foosoft";
-     repo = "anki-connect";
-     rev = finalAttrs.version;
--    hash = "sha256-N98EoCE/Bx+9QUQVeU64FXHXSek7ASBVv1b9ltJ4G1U=";
-+    hash = "sha256-ZPjGqyxTyLg5DtOUPJWCBC/IMfDVxtWt86VeFrsE41k=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/plugin";
-   passthru.updateScript = nix-update-script { };
-@@ -20,7 +20,7 @@ anki-utils.buildAnkiAddon (finalAttrs: {
-       Enable external applications such as Yomichan to communicate
-       with Anki over a simple HTTP API
-     '';
--    homepage = "https://foosoft.net/projects/anki-connect/";
-+    homepage = "https://git.sr.ht/~foosoft/anki-connect";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ junestepp ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 449768`
+Commit: [`e735b27633f9ff02a801a5fbf3cc10ebb64c21be`](https://github.com/NixOS/nixpkgs/commit/e735b27633f9ff02a801a5fbf3cc10ebb64c21be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e735b27633f9ff02a801a5fbf3cc10ebb64c21be..pull/449768/head))
+Merge: [`5b0a5bc0521a716958d6240b660a61cd81ddb8a1`](https://github.com/NixOS/nixpkgs/commit/5b0a5bc0521a716958d6240b660a61cd81ddb8a1)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/18336415165
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- amarok
+- amarok.doc
+- cantata
+- taglib_extras
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- amarok
+- amarok.doc
+- cantata
+- taglib_extras
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- taglib_extras
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- taglib_extras
