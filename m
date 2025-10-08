@@ -1,42 +1,38 @@
-From: "htuscher" <htuscher@users.noreply.github.com>
+From: "Hans Tuscher" <htuscher@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] onedump: init at 1.10.0
-Date: Wed, 08 Oct 2025 22:03:43 +0000
-Message-ID: <450085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add htuscher
+Date: Wed, 08 Oct 2025 22:03:44 +0000
+Message-ID: <450085.patch.e0f6aa3a9ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <450085@nixpkgs.nixlore.dev>
+References: <450085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450085/commits/e0f6aa3a9ffb6fb0977c7bcd538877bedff525f7
 X-GitHub-Login: htuscher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Onedump is a database administration tool for streamlined backup and restore across multiple databases and storage destinations.
-
-**Features:**
-- Native MySQL dumper with zero dependencies
-- Support for MySQL and PostgreSQL databases
-- Multiple storage backends: AWS S3, Google Drive, Dropbox, SFTP, local
-- MySQL binlog backup/restore and slow log parsing
-- YAML-based configuration with S3 config loading support
-- Cron scheduling and Slack notifications
-
-## Changes
-
-- Added `htuscher` to maintainers list
-- Created package definition for onedump v1.10.0
-
-## Test plan
-
-- [ ] Built successfully on x86_64-linux
-- [ ] Shell completions generate correctly
-- [ ] Package metadata is complete
-
----
-
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
+Co-Authored-By: Claude <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450085
-base-commit: 4ec54e9efbbd1399a039f7161b4c4407c1813aef
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f55f28805d45..97b8cc5c49fe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10536,6 +10536,12 @@
+     githubId = 60099368;
+     name = "Rafael Kienitz";
+   };
++  htuscher = {
++    email = "htuscher@proton.me";
++    github = "htuscher";
++    githubId = 5076356;
++    name = "Hans Tuscher";
++  };
+   huantian = {
+     name = "David Li";
+     email = "davidtianli@gmail.com";
