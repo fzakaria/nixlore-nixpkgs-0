@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/99] python3Packages.pyexploitdb: 0.2.100 -> 0.2.101
-Date: Wed, 08 Oct 2025 09:59:18 +0000
-Message-ID: <449842.patch.5c466b5501ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/99] maintainers: drop pandaman
+Date: Wed, 08 Oct 2025 09:59:19 +0000
+Message-ID: <449842.patch.964bf305e3d4@nixpkgs.nixlore.dev>
 In-Reply-To: <449842@nixpkgs.nixlore.dev>
 References: <449842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/5c466b5501ce7fe3180cf12490b9e1647e199cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449842/commits/964bf305e3d4eb221171a9d00338d06d03ab9d18
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix                    | 6 ------
+ pkgs/development/python-modules/qiskit/default.nix | 4 +---
+ 2 files changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index cc02c9efa926..b5923f2c8d72 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyexploitdb";
--  version = "0.2.100";
-+  version = "0.2.101";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pyExploitDb";
-     inherit version;
--    hash = "sha256-z98mrmfIM96rb+PT25HzwkfFDgZ50wRw9eQlsD4yqik=";
-+    hash = "sha256-ZiNFLX3L4Fc6fJxd2sUlF+tU2PL544fOu36niFN+aoM=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 083bdc4280bc..f98a0a714156 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19683,12 +19683,6 @@
+     githubId = 7239200;
+     name = "panda2134";
    };
- 
-   build-system = [ setuptools ];
+-  pandaman = {
+-    email = "kointosudesuyo@infoseek.jp";
+-    github = "pandaman64";
+-    githubId = 1788628;
+-    name = "pandaman";
+-  };
+   pandanz = {
+     email = "gate.rules-5j@icloud.com";
+     github = "pandanz";
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index 7a54eb295059..b40d0c27b933 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -71,8 +71,6 @@ buildPythonPackage rec {
+     downloadPage = "https://github.com/QISKit/qiskit/releases";
+     changelog = "https://qiskit.org/documentation/release_notes.html";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      pandaman
+-    ];
++    maintainers = [ ];
+   };
+ }
