@@ -1,47 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] fishnet: 2.10.0 -> 2.11.0
-Date: Wed, 08 Oct 2025 16:20:29 +0000
-Message-ID: <449983.patch.a7adf87cda83@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] abuse: fix build with cmake 4
+Date: Wed, 08 Oct 2025 16:20:30 +0000
+Message-ID: <449983.patch.530e0d54f1f6@nixpkgs.nixlore.dev>
 In-Reply-To: <449983@nixpkgs.nixlore.dev>
 References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/a7adf87cda83cf856a71197879dffa1141436fb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/530e0d54f1f6fcfbd6e17af07ea5f2fc7dbba2ce
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fishnet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ab/abuse/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
-index 26fe09dfc89d..7f0d006c6d32 100644
---- a/pkgs/by-name/fi/fishnet/package.nix
-+++ b/pkgs/by-name/fi/fishnet/package.nix
-@@ -28,13 +28,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fishnet";
--  version = "2.10.0";
-+  version = "2.11.0";
+diff --git a/pkgs/by-name/ab/abuse/package.nix b/pkgs/by-name/ab/abuse/package.nix
+index 000acca99498..b74f320485da 100644
+--- a/pkgs/by-name/ab/abuse/package.nix
++++ b/pkgs/by-name/ab/abuse/package.nix
+@@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "lichess-org";
-     repo = "fishnet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BtOPLqfE6SjCr8/HS5oev1j3R26+wkWw051gZwDyCM0=";
-+    hash = "sha256-hdeg8fqrzBwXgGteapFt0Aec5/yxmRRY2ZvKl2JoJV4=";
-     fetchSubmodules = true;
-   };
+   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2}/include/SDL2";
  
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cp -v '${nnueSmall}' 'Fairy-Stockfish/src/${nnueSmallFile}'
-   '';
- 
--  cargoHash = "sha256-1Pk9vXo1ivE8H6ctS8PEsCEv/EKFxFtgnmrvik6Gwug=";
-+  cargoHash = "sha256-zceH1Ctj4p5deMWQYpoSSvkbT9Y3bcaBw4Pti62ckqU=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
++  ];
++
+   nativeBuildInputs = [
+     copyDesktopItems
+     cmake
