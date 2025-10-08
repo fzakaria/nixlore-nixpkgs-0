@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daviey" <Daviey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unordered_dense: 4.5.0 -> 4.6.0
-Date: Wed, 08 Oct 2025 12:48:01 +0000
-Message-ID: <449913.patch.c7e1b231dfce@nixpkgs.nixlore.dev>
-In-Reply-To: <449913@nixpkgs.nixlore.dev>
-References: <449913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catimg: fix build with cmake 4
+Date: Wed, 08 Oct 2025 12:50:18 +0000
+Message-ID: <449906.c3381363319@nixpkgs.nixlore.dev>
+In-Reply-To: <449906@nixpkgs.nixlore.dev>
+References: <449906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449913/commits/c7e1b231dfcead6fec7d213bc4d1badff8714d9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449906#issuecomment-3381363319
+X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unordered_dense/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/unordered_dense/package.nix b/pkgs/by-name/un/unordered_dense/package.nix
-index 4affe2192b69..df0593b70f83 100644
---- a/pkgs/by-name/un/unordered_dense/package.nix
-+++ b/pkgs/by-name/un/unordered_dense/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unordered-dense";
--  version = "4.5.0";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "martinus";
-     repo = "unordered_dense";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TfbW+Pu8jKS+2oKldA6sE4Xzt0R+VBPitGv89OWxUjs=";
-+    hash = "sha256-PgrbNHodhFruGP6n6MZ3FtFTyyNRCIEytChFUbbiZOU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449906`
+Commit: `288698b6f30f18662fb110b0bbd525f7f91015c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- catimg
