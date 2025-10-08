@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] nitrokey-app2: fix python library compatibility
-Date: Tue, 07 Oct 2025 20:07:24 +0000
-Message-ID: <444448.c3378537275@nixpkgs.nixlore.dev>
-In-Reply-To: <444448@nixpkgs.nixlore.dev>
-References: <444448@nixpkgs.nixlore.dev>
+Subject: Re: ruby/ruby gems: ongoing governance dispute
+Date: Wed, 08 Oct 2025 12:49:55 +0000
+Message-ID: <444341.c3381361991@nixpkgs.nixlore.dev>
+In-Reply-To: <444341@nixpkgs.nixlore.dev>
+References: <444341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444448#issuecomment-3378537275
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444341#issuecomment-3381361991
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5927
+as already discussed on matrix, https://gem.coop/ is online
