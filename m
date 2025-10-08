@@ -1,30 +1,26 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger: fix build with cmake 4
-Date: Wed, 08 Oct 2025 13:35:15 +0000
-Message-ID: <449930.patch.3c4403956918@nixpkgs.nixlore.dev>
-In-Reply-To: <449930@nixpkgs.nixlore.dev>
-References: <449930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hol: update to kananaskis-14 -> trindemossen-2
+Date: Wed, 08 Oct 2025 13:35:26 +0000
+Message-ID: <449915.rc2413888643@nixpkgs.nixlore.dev>
+In-Reply-To: <449915.patch.180a7c63b1f0@nixpkgs.nixlore.dev>
+References: <449915@nixpkgs.nixlore.dev> <449915.patch.180a7c63b1f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449930/commits/3c44039569180cce5bb339153d052752aac7246e
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449915#discussion_r2413888643
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/ledger/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ho/hol/package.nix b/pkgs/by-name/ho/hol/package.nix
+> @@ -29,8 +29,8 @@ stdenv.mkDerivation {
+>    name = "${pname}-${version}";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/hol/hol/${longVersion}/${holsubdir}.tar.gz";
+> -    sha256 = "6Mc/qsEjzxGqzt6yP6x/1Tmqpwc1UDGlwV1Gl+4pMsY=";
+> +    url = "https://github.com/HOL-Theorem-Prover/HOL/releases/download/trindemossen-2/hol-trindemossen-2.tar.gz";
 
-diff --git a/pkgs/by-name/le/ledger/package.nix b/pkgs/by-name/le/ledger/package.nix
-index 83968f43d1bd..5f218e1a7bec 100644
---- a/pkgs/by-name/le/ledger/package.nix
-+++ b/pkgs/by-name/le/ledger/package.nix
-@@ -90,6 +90,7 @@ stdenv.mkDerivation rec {
-     "-DBUILD_DOCS:BOOL=ON"
-     "-DUSE_PYTHON:BOOL=${if usePython then "ON" else "OFF"}"
-     "-DUSE_GPGME:BOOL=${if gpgmeSupport then "ON" else "OFF"}"
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-   ];
- 
-   # by default, it will query the python interpreter for it's sitepackages location
+```suggestion
+    url = "https://github.com/HOL-Theorem-Prover/HOL/releases/download/${longVersion}/${holsubdir}.tar.gz";
+```
