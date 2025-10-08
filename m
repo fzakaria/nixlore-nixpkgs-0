@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interception-tools: Fix build with CMake 4
-Date: Wed, 08 Oct 2025 11:20:36 +0000
-Message-ID: <449861.merged.1759922436@nixpkgs.nixlore.dev>
-In-Reply-To: <449861@nixpkgs.nixlore.dev>
-References: <449861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netassert: 2.0.4 -> 9.9.9
+Date: Wed, 08 Oct 2025 11:23:08 +0000
+Message-ID: <449622.c3381066473@nixpkgs.nixlore.dev>
+In-Reply-To: <449622@nixpkgs.nixlore.dev>
+References: <449622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449861
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449622#issuecomment-3381066473
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b7a184742cb56c33f64f63a8e819c8b452ec6e.
+Tag was for testing the release CI to publish helm charts in OCI registry. Tag has now been deleted
