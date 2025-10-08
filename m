@@ -1,31 +1,15 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] brlaser: set cmake minimum version policy to 3.5
-Date: Wed, 08 Oct 2025 16:21:18 +0000
-Message-ID: <449983.patch.c9c2a2f91687@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.nicegui-highcharts: 2.1.0 -> 2.2.0 (#449616)
+Date: Wed, 08 Oct 2025 16:21:19 +0000
+Message-ID: <449983.patch.b4b49196b5d1@nixpkgs.nixlore.dev>
 In-Reply-To: <449983@nixpkgs.nixlore.dev>
 References: <449983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/c9c2a2f91687c76a9deabb168c18d16612c68432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449983/commits/b4b49196b5d187f8e5ce54d0c470ce63d2a23cf2
 X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brlaser/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index 2cc36dd9d4ed..daf5f4b27199 100644
---- a/pkgs/by-name/br/brlaser/package.nix
-+++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
-+    # NOTE: this can be removed once version 6.2.8 is released
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-     "-DCUPS_SERVER_BIN=lib/cups"
-     "-DCUPS_DATA_DIR=share/cups"
-   ];
+[nixlore: commit b4b49196b5d187f8e5ce54d0c470ce63d2a23cf2 is a merge and has no patch of its own.]
