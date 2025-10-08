@@ -1,55 +1,57 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] ticcutils: 0.15 -> 0.36
-Date: Wed, 08 Oct 2025 18:49:09 +0000
-Message-ID: <450024.patch.866d1fec81b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] libfolia: 1.7 -> 2.21.1
+Date: Wed, 08 Oct 2025 18:49:10 +0000
+Message-ID: <450024.patch.c03e5d319394@nixpkgs.nixlore.dev>
 In-Reply-To: <450024@nixpkgs.nixlore.dev>
 References: <450024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024/commits/866d1fec81b33ab43104dc5e122e34cc115f2498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450024/commits/c03e5d3193944313b10589034e6bcef4c0845bbd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add icu dependency (now required).
+Replace icu60 with icu.
 ---
- pkgs/by-name/ti/ticcutils/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libfolia/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ti/ticcutils/package.nix b/pkgs/by-name/ti/ticcutils/package.nix
-index 341ea6fe6a4b..25b2c031e57c 100644
---- a/pkgs/by-name/ti/ticcutils/package.nix
-+++ b/pkgs/by-name/ti/ticcutils/package.nix
-@@ -8,6 +8,7 @@
+diff --git a/pkgs/by-name/li/libfolia/package.nix b/pkgs/by-name/li/libfolia/package.nix
+index a428f7e1d232..60c68056170a 100644
+--- a/pkgs/by-name/li/libfolia/package.nix
++++ b/pkgs/by-name/li/libfolia/package.nix
+@@ -8,7 +8,7 @@
    pkg-config,
    autoconf-archive,
    libxml2,
+-  icu60,
 +  icu,
-   zlib,
    bzip2,
    libtar,
-@@ -17,13 +18,13 @@
+   ticcutils,
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ticcutils";
--  version = "0.15";
-+  version = "0.36";
+   pname = "libfolia";
+-  version = "1.7";
++  version = "2.21.1";
  
    src = fetchFromGitHub {
      owner = "LanguageMachines";
-     repo = "ticcutils";
+     repo = "libfolia";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-1+Plo2yZyDJWn/Yk4pawQGzwdx2UBfER9ZYAYLgYGh0=";
-+    hash = "sha256-iehbLpVdcJ9PPI4iwUweZjsD+r1dNFoOr38W53JpGdU=";
+-    hash = "sha256-fH+XqTaMf7/8ZA0lwWiD7s7fmGkjni83Q7lv5sh50H4=";
++    hash = "sha256-p1caLiYcmokrjiDXLEkPpTOIPIR8Ofv/JsRkHs4PsPE=";
    };
  
    nativeBuildInputs = [
-@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libtool
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
      autoconf-archive
+     libtar
      libxml2
+-    icu60
 +    icu
-     # optional:
-     zlib
-     bzip2
+     ticcutils
+   ];
+ 
