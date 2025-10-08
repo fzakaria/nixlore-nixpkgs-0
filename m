@@ -1,57 +1,45 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Dominic Wrege" <dominic.wrege001@stud.fh-dortmund.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] librewolf-bin-unwrapped: 142.0.1-1 -> 143.0.4-1
-Date: Wed, 08 Oct 2025 00:21:43 +0000
-Message-ID: <449730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librewolf-bin-unwrapped: 142.0.1-1 -> 143.0-1
+Date: Wed, 08 Oct 2025 00:21:44 +0000
+Message-ID: <449730.patch.9da0a64cc2e0@nixpkgs.nixlore.dev>
+In-Reply-To: <449730@nixpkgs.nixlore.dev>
+References: <449730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449730/commits/9da0a64cc2e0e5e6f0f7f6b297280c9e10c5ac69
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #445874 #449122 to `release-25.05`.
-
-Major version update, but it's for a browser, and the upstream Firefox bump from 142 to 143 [fixed security issues](https://www.mozilla.org/en-US/security/advisories/mfsa2025-73/) ([ditto for the bump from 143 to 143.0.3](https://www.mozilla.org/en-US/security/advisories/mfsa2025-80/)), so I suspect this one does too.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 305617c96ddf206db3e7876ba38e9f69b28c6c9a)
 ---
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/449730
-base-commit: 2da2bf2e8ce92d3f3353c7067b4aa996004d7de3
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index a429b0fd8adb..10852a04033f 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -37,7 +37,7 @@ let
+ 
+   pname = "librewolf-bin-unwrapped";
+ 
+-  version = "142.0.1-1";
++  version = "143.0-1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -47,9 +47,9 @@ stdenv.mkDerivation {
+     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        i686-linux = "sha256-hDB1bo5TCiahFGAOzWLRMxy6hc7whsGbfiJsNxhnXok=";
+-        x86_64-linux = "sha256-ijfsxA9XUZanPUXvOysouJNv7tUoclE1E4PoFOZP/EY=";
+-        aarch64-linux = "sha256-pB+AQropvNw7kCUqeDHPMkDVht4Dl/98tcaszlw3Qj8=";
++        i686-linux = "sha256-ZDsPexyrK8FgMKAP3TzHnBTvDXLnW50SW6tOTGqWVaI=";
++        x86_64-linux = "sha256-jP6PBvh+RNDpgv5OGX7HSR1Lo//vDSVjUFUsayMONTM=";
++        aarch64-linux = "sha256-DuCQMjL7ZsHAtu2ppX/46QRL/Dt3acOJaTzGoYGfQuM=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
