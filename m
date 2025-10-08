@@ -1,27 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.icalendar: build offline documentation
-Date: Wed, 08 Oct 2025 19:42:50 +0000
-Message-ID: <449545.rc2414854864@nixpkgs.nixlore.dev>
-In-Reply-To: <449545.rc2411083249@nixpkgs.nixlore.dev>
-References: <449545@nixpkgs.nixlore.dev> <449545.rc2411083249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mpi4py: follow upstream checkPhase
+Date: Wed, 08 Oct 2025 19:49:19 +0000
+Message-ID: <449436.rc2414871533@nixpkgs.nixlore.dev>
+In-Reply-To: <449436.rc2414159810@nixpkgs.nixlore.dev>
+References: <449436@nixpkgs.nixlore.dev> <449436.rc2414159810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449545#discussion_r2414854864
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#discussion_r2414871533
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
-> @@ -9,12 +9,16 @@
+> diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
+> @@ -40,26 +42,35 @@ buildPythonPackage rec {
 > [...]
-> +  pydata-sphinx-theme,
->  }:
->  
->  buildPythonPackage rec {
->    version = "6.3.1";
->    pname = "icalendar";
->    pyproject = true;
-> +  outputs = [ "out" "doc" ];
+> +    runHook postCheck
+> +  '';
+> +
+>    passthru = {
+>      inherit mpi;
+> +
+> +    tests = {
+> +      mpich = mpi4py.override { mpi = mpich; };
 
-Polished. My bad, I really have to configure nix auto-formatting in my $EDITOR.
+I'd go with the simpler option of adding a `mpi4py-mpich` job.
