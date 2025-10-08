@@ -1,291 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BifbofII" <BifbofII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docling-core: 2.48.2 -> 2.48.4
-Date: Wed, 08 Oct 2025 12:54:53 +0000
-Message-ID: <449821.c3381379619@nixpkgs.nixlore.dev>
-In-Reply-To: <449821@nixpkgs.nixlore.dev>
-References: <449821@nixpkgs.nixlore.dev>
+Subject: Build failure: aflplusplus
+Date: Wed, 08 Oct 2025 12:55:04 +0000
+Message-ID: <449914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449821#issuecomment-3381379619
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449914
+X-GitHub-Login: BifbofII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 449821`
-Commit: `92d37b020828dd2aed409a0186291cb23fa1995d`
+### Steps to reproduce
 
----
-### `x86_64-linux`
+The unstable build for `aflplusplus` seems to have broken due to an LLVM update in nixpkgs.
 
-  :x: 24 packages failed to build:
+`nix build .#aflplusplus` fails on the `nixpkgs-unstable` branch.
 
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
-- python312Packages.docling
-- python312Packages.docling-jobkit
-- python312Packages.docling-jobkit.dist
-- python312Packages.docling-mcp
-- python312Packages.docling-mcp.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-- python312Packages.docling.dist
-- python312Packages.llama-index-readers-docling
-- python312Packages.llama-index-readers-docling.dist
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-- python313Packages.docling-mcp
-- python313Packages.docling-mcp.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
+### Can Hydra reproduce this build failure?
 
-  :white_check_mark: 16 packages built:
+Yes, Hydra can reproduce this build failure.
 
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.llama-index-node-parser-docling
-- python312Packages.llama-index-node-parser-docling.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
+### Link to Hydra build job
 
----
-### `aarch64-linux`
+https://hydra.nixos.org/build/308802336
 
-  :x: 4 packages failed to build:
+### Relevant log output
 
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
+```console
+make -j -f GNUmakefile.llvm
+make[1]: Entering directory '/build/source'
+make[1]: warning: -j0 forced in submake: resetting jobserver mode.
+GNUmakefile.llvm:81: *** llvm_mode only supports llvm from version 3.8 onwards - or your version is too new. Upgrade AFL++ if possible or downgrade LLVM..  Stop.
+make[1]: Leaving directory '/build/source'
+make: [GNUmakefile:354: llvm] Error 2 (ignored)
+[-] Compiling afl-cc failed. You seem not to have a working compiler.
+make: *** [GNUmakefile:355: llvm] Error 1
+```
 
-  :white_check_mark: 16 packages built:
+### Additional context
 
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.llama-index-node-parser-docling
-- python312Packages.llama-index-node-parser-docling.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
+It might be easiest to update `aflplusplus` to `[v4.34c](https://github.com/AFLplusplus/AFLplusplus/releases/tag/v4.34c)`, which comes with support for LLVM 22.
 
----
-### `aarch64-darwin`
+### System metadata
 
-  :x: 24 packages failed to build:
+->> nix-shell -p nix-info --run "nix-info -m"
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11.20250919.8eaee11`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/081zspnjiwbq85jqhx89gkk2nbyrfg3y-source`
 
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
-- python312Packages.docling
-- python312Packages.docling-jobkit
-- python312Packages.docling-jobkit.dist
-- python312Packages.docling-mcp
-- python312Packages.docling-mcp.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-- python312Packages.docling.dist
-- python312Packages.llama-index-readers-docling
-- python312Packages.llama-index-readers-docling.dist
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-- python313Packages.docling-mcp
-- python313Packages.docling-mcp.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
+### Notify maintainers
 
-  :white_check_mark: 16 packages built:
-
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.llama-index-node-parser-docling
-- python312Packages.llama-index-node-parser-docling.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
+@risicle @Mindavi @msanft
 
 ---
 
-Error logs: `x86_64-linux`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python312Packages.docling-parse
-<pre>  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/command/build.py&quot;, line 135, in run
-    self.run_command(cmd_name)
-  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-  File &quot;/nix/store/qjf1gcp4zlwzdcrb4gz01pjh8sxi516m-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-  File &quot;&lt;string&gt;&quot;, line 8, in run
-  File &quot;/nix/store/27fr7ynpilzb7rzmay73g905jbl8br4a-python3-3.12.11/lib/python3.12/subprocess.py&quot;, line 413, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/27fr7ynpilzb7rzmay73g905jbl8br4a-python3-3.12.11/bin/python3.12&#x27;, &#x27;build.py&#x27;]&#x27; returned non-zero exit status 1.
 
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+### I assert that this issue is relevant for Nixpkgs
 
-python313Packages.docling-parse
-<pre>    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;/nix/store/yibmks4i48rxjd2z44d679881gw7p8f2-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/command/build.py&quot;, line 135, in run
-    self.run_command(cmd_name)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File &quot;/nix/store/yibmks4i48rxjd2z44d679881gw7p8f2-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/yibmks4i48rxjd2z44d679881gw7p8f2-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/yibmks4i48rxjd2z44d679881gw7p8f2-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 8, in run
-  File &quot;/nix/store/62fdlzq1x1ak2lsxp4ij7ip5k9nia3hc-python3-3.13.7/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/62fdlzq1x1ak2lsxp4ij7ip5k9nia3hc-python3-3.13.7/bin/python3.13&#x27;, &#x27;build.py&#x27;]&#x27; returned non-zero exit status 1.
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-linux`
-
-python312Packages.docling-parse
-<pre>  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/command/build.py&quot;, line 135, in run
-    self.run_command(cmd_name)
-  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-  File &quot;/nix/store/s0m1a0521r911dh7mn3zyn7pni8wzfbx-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-  File &quot;&lt;string&gt;&quot;, line 8, in run
-  File &quot;/nix/store/n9fq90ybwm7flzhswka4i8siss56g4hq-python3-3.12.11/lib/python3.12/subprocess.py&quot;, line 413, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/n9fq90ybwm7flzhswka4i8siss56g4hq-python3-3.12.11/bin/python3.12&#x27;, &#x27;build.py&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
-
-python313Packages.docling-parse
-<pre>    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;/nix/store/lpcpdggrvbpwp2c532fcc1i6xmk4nss7-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/command/build.py&quot;, line 135, in run
-    self.run_command(cmd_name)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File &quot;/nix/store/lpcpdggrvbpwp2c532fcc1i6xmk4nss7-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/lpcpdggrvbpwp2c532fcc1i6xmk4nss7-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/lpcpdggrvbpwp2c532fcc1i6xmk4nss7-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 8, in run
-  File &quot;/nix/store/jj007xqxislbfphgwsiirsyxyif0dgss-python3-3.13.7/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/jj007xqxislbfphgwsiirsyxyif0dgss-python3-3.13.7/bin/python3.13&#x27;, &#x27;build.py&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.docling-parse
-<pre>  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/command/build.py&quot;, line 135, in run
-    self.run_command(cmd_name)
-  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-  File &quot;/nix/store/yz5z4m2m2kp1lp0n5ydkf30ns5620nqn-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-  File &quot;&lt;string&gt;&quot;, line 8, in run
-  File &quot;/nix/store/d5bvj78dzx6wjnz13vawcjb3pa5hpdkv-python3-3.12.11/lib/python3.12/subprocess.py&quot;, line 413, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/d5bvj78dzx6wjnz13vawcjb3pa5hpdkv-python3-3.12.11/bin/python3.12&#x27;, &#x27;build.py&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
-
-python313Packages.docling-parse
-<pre>    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;/nix/store/0y0rnnnpzgpmlggylzrr78k13rk2yxbm-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/command/build.py&quot;, line 135, in run
-    self.run_command(cmd_name)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File &quot;/nix/store/0y0rnnnpzgpmlggylzrr78k13rk2yxbm-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/cmd.py&quot;, line 357, in run_command
-    self.distribution.run_command(command)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/0y0rnnnpzgpmlggylzrr78k13rk2yxbm-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1102, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/0y0rnnnpzgpmlggylzrr78k13rk2yxbm-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 8, in run
-  File &quot;/nix/store/xjpv7j44jn7mifw8r69p7shrsh1aqmnf-python3-3.13.7/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/xjpv7j44jn7mifw8r69p7shrsh1aqmnf-python3-3.13.7/bin/python3.13&#x27;, &#x27;build.py&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/449914
