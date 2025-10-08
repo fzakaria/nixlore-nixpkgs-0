@@ -1,59 +1,29 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snallygaster: 0.0.14 -> 0.0.15
-Date: Wed, 08 Oct 2025 22:39:04 +0000
-Message-ID: <450100.patch.38223d38fb63@nixpkgs.nixlore.dev>
-In-Reply-To: <450100@nixpkgs.nixlore.dev>
-References: <450100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] onetbb: Fix hwloc-related tests on !isx86
+Date: Wed, 08 Oct 2025 22:39:26 +0000
+Message-ID: <450089.rc2415174960@nixpkgs.nixlore.dev>
+In-Reply-To: <450089.rc2415164086@nixpkgs.nixlore.dev>
+References: <450089@nixpkgs.nixlore.dev> <450089.rc2415164086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450100/commits/38223d38fb638cfceb4e445639a5f714a8711bbb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450089#discussion_r2415174960
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hannob/snallygaster/releases/tag/v0.0.15
----
- pkgs/by-name/sn/snallygaster/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
+> @@ -74,12 +74,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    lib.optionalString stdenv.hostPlatform.isMusl ''
+> +      substituteInPlace test/CMakeLists.txt \
+> +        --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' ""
+> +    ''
+> +    # Disable hwloc tests on non-x86, fails to get core info without sysfs
+> +    # (test_arena_constraints also segfaults trying to access an empty std::vector)
+> +    # test/common/common_arena_constraints.h:292: FATAL ERROR: REQUIRE( core_infos.size() > 0 ) is NOT correct!
+> +    + lib.optionalString (!stdenv.hostPlatform.isx86) ''
 
-diff --git a/pkgs/by-name/sn/snallygaster/package.nix b/pkgs/by-name/sn/snallygaster/package.nix
-index 63be148936bd..0d2470e16f71 100644
---- a/pkgs/by-name/sn/snallygaster/package.nix
-+++ b/pkgs/by-name/sn/snallygaster/package.nix
-@@ -6,17 +6,20 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "snallygaster";
--  version = "0.0.14";
-+  version = "0.0.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hannob";
-     repo = "snallygaster";
-     tag = "v${version}";
--    hash = "sha256-H5rptK12p5dRKYjoQ6Nr8hxq8pL/3jFDgX1gnRZABTo=";
-+    hash = "sha256-t6xNRPISlPaxlwW/infW9qnxguc/wF7XpbFPzZRcgDA=";
-   };
- 
--  build-system = with python3Packages; [ setuptools ];
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = with python3Packages; [
-     dnspython
-@@ -26,11 +29,6 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
- 
--  disabledTestPaths = [
--    # we are not interested in linting the project
--    "tests/test_codingstyle.py"
--  ];
--
-   meta = with lib; {
-     description = "Tool to scan for secret files on HTTP servers";
-     homepage = "https://github.com/hannob/snallygaster";
+These tests do appear to work on x86_64. I think I'd rather test these sometimes than never.
+
+At least it avoids some? rebuilds this staging-next cycle. If it breaks for x86 later we can deal with it later.
