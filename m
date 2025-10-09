@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce: remove aaronjheng from maintainers
-Date: Thu, 09 Oct 2025 05:32:58 +0000
-Message-ID: <450158.merged.1759987978@nixpkgs.nixlore.dev>
-In-Reply-To: <450158@nixpkgs.nixlore.dev>
-References: <450158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openzl: init at 0.1.0
+Date: Thu, 09 Oct 2025 05:33:17 +0000
+Message-ID: <450160.rc2415613812@nixpkgs.nixlore.dev>
+In-Reply-To: <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
+References: <450160@nixpkgs.nixlore.dev> <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450158
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450160#discussion_r2415613812
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ccc64573780149396bdb8fb410c1969eca0ed0d.
+> diff --git a/pkgs/by-name/op/openzl/package.nix b/pkgs/by-name/op/openzl/package.nix
+
+`meta.changelog` would be nice
