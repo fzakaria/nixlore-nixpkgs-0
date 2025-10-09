@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hydroxide: init module
-Date: Thu, 09 Oct 2025 06:25:48 +0000
-Message-ID: <444924.rc2415691820@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 06:25:59 +0000
+Message-ID: <444924.rc2415692161@nixpkgs.nixlore.dev>
 In-Reply-To: <444924.patch.b37f3402501d@nixpkgs.nixlore.dev>
 References: <444924@nixpkgs.nixlore.dev> <444924.patch.b37f3402501d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444924#discussion_r2415691820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444924#discussion_r2415692161
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Content-Transfer-Encoding: 8bit
 > +        host = mkOption {
 > +          type = types.str;
 > +          default = "127.0.0.1";
-> +          description = "Allowed CardDAV hostname on which hydroxide listens";
+> +          description = "Allowed IMAP email hostname on which hydroxide listens";
 > +        };
 > +        port = mkOption {
 > +          type = types.int;
