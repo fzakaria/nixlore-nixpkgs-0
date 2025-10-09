@@ -1,47 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] milkytracker: Fix build with CMake 4
-Date: Thu, 09 Oct 2025 19:36:32 +0000
-Message-ID: <450409.patch.c118127ced69@nixpkgs.nixlore.dev>
-In-Reply-To: <450409@nixpkgs.nixlore.dev>
-References: <450409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: 2025.9 -> 2025.10
+Date: Thu, 09 Oct 2025 19:37:09 +0000
+Message-ID: <450271.c3387249979@nixpkgs.nixlore.dev>
+In-Reply-To: <450271@nixpkgs.nixlore.dev>
+References: <450271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450409/commits/c118127ced69189b03bab8a3f15acccade55c449
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450271#issuecomment-3387249979
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/milkytracker/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/milkytracker/package.nix b/pkgs/by-name/mi/milkytracker/package.nix
-index 79984316f1dc..9fbf0d723ca4 100644
---- a/pkgs/by-name/mi/milkytracker/package.nix
-+++ b/pkgs/by-name/mi/milkytracker/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   gitUpdater,
-   alsa-lib,
-   cmake,
-@@ -26,6 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-IMX1+gJUghBxnaSTWnfDYzQVbKFQzQIS70H+L6ogVro=";
-   };
- 
-+  patches = [
-+    # Fix compat with CMake 4
-+    # Remove when version > 1.06
-+    (fetchpatch2 {
-+      name = "0001-milkytracker-Build-SET-CMP0004-OLD-only-if-CMake-lt-4.0.patch";
-+      url = "https://github.com/milkytracker/MilkyTracker/commit/517b27faf6e1471c2ccb25c3c22f78eb862cd552.patch?full_index=1";
-+      hash = "sha256-/+Orf6BKZxhe90VT7p0gdJtHDHLrJy+rmPt03ma410s=";
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450271`
+Commit: [`fdce166af3c2725bd2ecf43ce79210f9a250c889`](https://github.com/NixOS/nixpkgs/commit/fdce166af3c2725bd2ecf43ce79210f9a250c889) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fdce166af3c2725bd2ecf43ce79210f9a250c889..pull/450271/head))
+Merge: [`d662b2824f7bedb86f200d21a8565ffb071b08ba`](https://github.com/NixOS/nixpkgs/commit/d662b2824f7bedb86f200d21a8565ffb071b08ba)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18385916125
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mullvad
