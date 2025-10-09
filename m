@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Thu, 09 Oct 2025 07:38:34 +0000
-Message-ID: <449689.c3384553133@nixpkgs.nixlore.dev>
-In-Reply-To: <449689@nixpkgs.nixlore.dev>
-References: <449689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbovnc: 3.2 -> 3.2.1
+Date: Thu, 09 Oct 2025 07:39:06 +0000
+Message-ID: <449788.merged.1759995546@nixpkgs.nixlore.dev>
+In-Reply-To: <449788@nixpkgs.nixlore.dev>
+References: <449788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3384553133
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449788
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have an idea what caused this regression? I tried building it on `nixos-unstable` (on Linux, with `stdenv` replaced for `clangStdenv`) and it is also 3.24.49 there and it still builds.
+Merged into master as 237904a923375a698aef7c7dbd8eb1175357bd84.
