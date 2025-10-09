@@ -1,60 +1,20 @@
-From: "Salty4life" <Salty4life@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_r2modman_3.2.3_=E2=86=92_3.2.9?=
-Date: Thu, 09 Oct 2025 19:39:26 +0000
-Message-ID: <450412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tomcat: 11.0.11 -> 11.0.12
+Date: Thu, 09 Oct 2025 19:41:38 +0000
+Message-ID: <450413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450412
-X-GitHub-Login: Salty4life
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-25.05`, triggered by a label in #449544.
 
-- Unstable (25.11)
-
-### Package name
-
-r2modman
-
-### Upstream version
-
-3.2.9
-
-### Nixpkgs version
-
-3.2.3
-
-### Changelog
-
-https://github.com/ebkr/r2modmanPlus/releases/tag/v3.2.9
-
-### Additional context
-
-It's been almost 2 weeks and the automatic system did not pick up this update
-
-### Notify maintainers
-
-
-@aidalgol @huantianad 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/450412
+GitHub: https://github.com/NixOS/nixpkgs/pull/450413
+base-commit: c1fd9fcbe4840f2e6ebb7deb511bafb7851f7441
