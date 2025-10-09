@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] fossil: 2.26 -> 2.27
-Date: Thu, 09 Oct 2025 06:56:27 +0000
-Message-ID: <449820.merged.1759992987@nixpkgs.nixlore.dev>
-In-Reply-To: <449820@nixpkgs.nixlore.dev>
-References: <449820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix clang builds
+Date: Thu, 09 Oct 2025 07:05:28 +0000
+Message-ID: <449689.rc2415767480@nixpkgs.nixlore.dev>
+In-Reply-To: <449689.rc2413082007@nixpkgs.nixlore.dev>
+References: <449689@nixpkgs.nixlore.dev> <449689.rc2413082007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449820
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#discussion_r2415767480
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d97294f2a9170c4437e3f2e98d65d2cf762583a3.
+> diff --git a/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch b/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch
+
+If the upstream fix is incomplete, please mention it in the comment so that the patch is not just dropped on next bump.
+
+Ideally, this fix should be upstreamed or at least reported as well (and also linked in the comment), so that we do not have to carry the patch forever.
