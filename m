@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jeremystucki" <jeremystucki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch-mailmover: 0.7.0 -> 0.7.1
-Date: Thu, 09 Oct 2025 07:18:29 +0000
-Message-ID: <450175.merged.1759994309@nixpkgs.nixlore.dev>
-In-Reply-To: <450175@nixpkgs.nixlore.dev>
-References: <450175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.05] immich: 1.142.0 -> 2.0.1
+Date: Thu, 09 Oct 2025 07:20:13 +0000
+Message-ID: <450192.r3317542950@nixpkgs.nixlore.dev>
+In-Reply-To: <450192@nixpkgs.nixlore.dev>
+References: <450192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450175
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450192#pullrequestreview-3317542950
+X-GitHub-Login: jeremystucki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65d482681ebf1501fe7a994c03945301a9ecee91.
+Approved.
+
+Reviewed-by: jeremystucki <jeremystucki@users.noreply.github.com>
