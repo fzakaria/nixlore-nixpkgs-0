@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/60] cudaPackages.cudnn_samples: init
-Date: Thu, 09 Oct 2025 22:41:07 +0000
-Message-ID: <450477.patch.559eb536a992@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/60] cudaPackages.cudnn-frontend: clean up expression
+Date: Thu, 09 Oct 2025 22:41:08 +0000
+Message-ID: <450477.patch.c46520f0f273@nixpkgs.nixlore.dev>
 In-Reply-To: <450477@nixpkgs.nixlore.dev>
 References: <450477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/559eb536a992704e33a66cfcaf711bab1f490741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/c46520f0f27328605b964948c44cbc4dbe191308
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../cuda-modules/packages/cudnn_samples.nix   | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/packages/cudnn_samples.nix
+ .../packages/cudnn-frontend/package.nix       | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/cudnn_samples.nix b/pkgs/development/cuda-modules/packages/cudnn_samples.nix
-new file mode 100644
-index 000000000000..ff4e743c0eb6
---- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/cudnn_samples.nix
-@@ -0,0 +1,36 @@
-+{
-+  buildRedist,
-+  cmake,
-+  cuda_cudart,
-+  cuda_nvcc,
-+  cudnn,
-+  lib,
-+}:
-+buildRedist (finalAttrs: {
-+  redistName = "cudnn";
-+  pname = "cudnn_samples";
+diff --git a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
+index 1be759846e44..79a19e321b39 100644
+--- a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
++++ b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
+@@ -7,6 +7,7 @@
+   cuda_cudart,
+   cuda_nvcc,
+   cuda_nvrtc,
++  cudaNamePrefix,
+   cudnn,
+   fetchFromGitHub,
+   gitUpdater,
+@@ -16,6 +17,7 @@
+   nlohmann_json,
+ }:
+ let
++  inherit (lib) licenses maintainers teams;
+   inherit (lib.lists) optionals;
+   inherit (lib.strings)
+     cmakeBool
+@@ -25,6 +27,12 @@ let
+ in
+ # TODO(@connorbaker): This should be a hybrid C++/Python package.
+ backendStdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-+  outputs = [ "out" ];
++  # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
++  name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
 +
-+  allowFHSReferences = true;
-+
-+  # Sources are nested in a directory with the same name as the package
-+  setSourceRoot = "sourceRoot=$(echo */src/cudnn_samples_v${lib.versions.major finalAttrs.version}/)";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    cuda_nvcc
-+  ];
-+
-+  buildInputs = [
-+    cuda_cudart
-+    cudnn
-+  ];
-+
-+  brokenAssertions = [
-+    {
-+      message = "FreeImage is required as a subdirectory and @connorbaker has not yet patched the build to find it";
-+      assertion = false;
-+    }
-+  ];
-+})
+   pname = "cudnn-frontend";
+   version = "1.9.0";
+ 
+@@ -45,9 +53,9 @@ backendStdenv.mkDerivation (finalAttrs: {
+ 
+   # nlohmann_json should be the only vendored dependency.
+   postPatch = ''
+-    echo "patching source to use nlohmann_json from nixpkgs"
+-    rm -rf include/cudnn_frontend/thirdparty/nlohmann
+-    rmdir include/cudnn_frontend/thirdparty
++    nixLog "patching source to use nlohmann_json from nixpkgs"
++    rm -rfv include/cudnn_frontend/thirdparty/nlohmann
++    rmdir -v include/cudnn_frontend/thirdparty
+     substituteInPlace include/cudnn_frontend_utils.h \
+       --replace-fail \
+         '#include "cudnn_frontend/thirdparty/nlohmann/json.hpp"' \
+@@ -119,14 +127,14 @@ backendStdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "A c++ wrapper for the cudnn backend API";
+     homepage = "https://github.com/NVIDIA/cudnn-frontend";
+-    license = lib.licenses.mit;
++    license = licenses.mit;
+     # TODO(@connorbaker): How tightly coupled is this library to specific cuDNN versions?
+     # Should it be marked as broken if it doesn't match our expected version?
+     platforms = [
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
+-    maintainers = with lib.maintainers; [ connorbaker ];
+-    teams = [ lib.teams.cuda ];
++    maintainers = [ maintainers.connorbaker ];
++    teams = [ teams.cuda ];
+   };
+ })
