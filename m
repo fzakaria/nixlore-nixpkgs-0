@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarg: 0.13.0 -> 0.13.1
+Subject: Re: [PATCH 0/1] ltrace: fix test failure with PIE
 Date: Thu, 09 Oct 2025 18:59:29 +0000
-Message-ID: <449114.merged.1760036369@nixpkgs.nixlore.dev>
-In-Reply-To: <449114@nixpkgs.nixlore.dev>
-References: <449114@nixpkgs.nixlore.dev>
+Message-ID: <449551.merged.1760036369@nixpkgs.nixlore.dev>
+In-Reply-To: <449551@nixpkgs.nixlore.dev>
+References: <449551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449114
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449551
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7788f798b5c28692ce3c10a564c4fb6cbf09eec8.
+Merged into master as d9b0ada8a7ab66079a69c4169d171f0f9fcc9bd0.
