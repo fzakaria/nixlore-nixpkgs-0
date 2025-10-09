@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbovnc: 3.2 -> 3.2.1
-Date: Thu, 09 Oct 2025 07:39:06 +0000
-Message-ID: <449788.merged.1759995546@nixpkgs.nixlore.dev>
-In-Reply-To: <449788@nixpkgs.nixlore.dev>
-References: <449788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caps2esc: fix build with CMake 4
+Date: Thu, 09 Oct 2025 07:39:53 +0000
+Message-ID: <449805.c3384556829@nixpkgs.nixlore.dev>
+In-Reply-To: <449805@nixpkgs.nixlore.dev>
+References: <449805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449788
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449805#issuecomment-3384556829
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 237904a923375a698aef7c7dbd8eb1175357bd84.
+@panchoh  before you merge the PR I will change the url of the patch to point to the og repo instead of my fork.
