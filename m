@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Wed, 08 Oct 2025 21:32:12 +0000
-Message-ID: <429810.c3383313975@nixpkgs.nixlore.dev>
-In-Reply-To: <429810@nixpkgs.nixlore.dev>
-References: <429810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
+Date: Thu, 09 Oct 2025 13:12:59 +0000
+Message-ID: <429780.rc2416756286@nixpkgs.nixlore.dev>
+In-Reply-To: <429780.patch.07c67dd6b729@nixpkgs.nixlore.dev>
+References: <429780@nixpkgs.nixlore.dev> <429780.patch.07c67dd6b729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3383313975
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416756286
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-MQ0gPdMcdPDtXMOULLZ1cU8HuDioGi47wmcZ2/iClug=";
+> +  };
+> +
+> +  vendorHash = "sha256-HYCr0tZebhBE7jTB/ec1JZr4dT1WUsCjpdXN97r1Jes=";
+> +
+> +  meta = {
+> +    description = "web based dashboard for fail2ban";
 
-https://discourse.nixos.org/t/call-for-contributions-we-are-updating-to-ghc-9-10-3/67756/6
+```suggestion
+    description = "Web based dashboard for fail2ban";
+```
