@@ -1,83 +1,18 @@
-From: "bda65hp" <bda65hp@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: milkytracker
-Date: Thu, 09 Oct 2025 15:01:26 +0000
-Message-ID: <450332@nixpkgs.nixlore.dev>
+Subject: Re: pyrefly: broken on >4K pagesize systems
+Date: Thu, 09 Oct 2025 15:02:11 +0000
+Message-ID: <450180.c3386218786@nixpkgs.nixlore.dev>
+In-Reply-To: <450180@nixpkgs.nixlore.dev>
+References: <450180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450332
-X-GitHub-Login: bda65hp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450180#issuecomment-3386218786
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This is a bit tricky to debug for us, since I don't use Asahi and could not reproduce on a `Linux debian 5.10.0-18-arm64 #1 SMP Debian 5.10.140-1 (2022-09-02) aarch64 GNU/Linux` VM. I think @QuiNzX uses NixOS on x86.
 
-- Unstable (25.11)
-
-### Steps to reproduce
-
-Hi,
-
-Compile milkytracker with cmake 4+
-
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-CMake Error at CMakeLists.txt:167 (cmake_policy):
-  Policy CMP0004 may not be set to OLD behavior because this version of CMake
-  no longer supports it.  The policy was introduced in CMake version 2.6.0,
-  and use of NEW behavior is now required.
-
-  Please either update your CMakeLists.txt files to conform to the new
-  behavior or use an older version of CMake that still supports the old
-  behavior.  Run cmake --help-policy CMP0004 for more information.
-```
-
-### Additional context
-
-milkytracker can't be compiled with cmake 4 without a patch that's already applied to master: [https://github.com/milkytracker/MilkyTracker/pull/396/commits/517b27faf6e1471c2ccb25c3c22f78eb862cd552](https://github.com/milkytracker/MilkyTracker/pull/396/commits/517b27faf6e1471c2ccb25c3c22f78eb862cd552)
-
-
-### System metadata
-
- system: `"x86_64-linux"`
- - host os: `Linux 6.12.51, NixOS, 25.11 (Xantusia), 25.11pre873798.c9b6fb798541`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/wbsaxnpxlhlnz7vb49sxyd1s4jcxyphi-nixos/nixos`
-
-### Notify maintainers
-
-@OPNA2608 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/450332
+~~Do you think you could try the `yazi` approach and make a PR if that works?~~
+Someone made a PR below. Do you think you can test (and maybe run `nixpkgs-review` on) the PR?
