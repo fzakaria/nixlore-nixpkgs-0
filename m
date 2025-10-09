@@ -1,17 +1,15 @@
-From: "Anillc" <Anillc@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtrlib: fix build with CMake 4
-Date: Thu, 09 Oct 2025 14:22:15 +0000
-Message-ID: <450064.r3319255998@nixpkgs.nixlore.dev>
-In-Reply-To: <450064@nixpkgs.nixlore.dev>
-References: <450064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: fix cmake minimum version error
+Date: Thu, 09 Oct 2025 14:22:30 +0000
+Message-ID: <450067.c3386124468@nixpkgs.nixlore.dev>
+In-Reply-To: <450067@nixpkgs.nixlore.dev>
+References: <450067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450064#pullrequestreview-3319255998
-X-GitHub-Login: Anillc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450067#issuecomment-3386124468
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Anillc <Anillc@users.noreply.github.com>
+Splitting pull request into smaller changes, too many rebuilds at once.
