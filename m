@@ -1,27 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: avoid duplicate X-Robots-Tag header, remove option nginx.recommendedHttpHeaders
-Date: Thu, 09 Oct 2025 08:10:55 +0000
-Message-ID: <449186.rc2415929922@nixpkgs.nixlore.dev>
-In-Reply-To: <449186.rc2415893347@nixpkgs.nixlore.dev>
-References: <449186@nixpkgs.nixlore.dev> <449186.rc2415893347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygobject3: fix cross compilation
+Date: Thu, 09 Oct 2025 08:22:23 +0000
+Message-ID: <449349.rc2415959297@nixpkgs.nixlore.dev>
+In-Reply-To: <449349.patch.48ff1fb80cfe@nixpkgs.nixlore.dev>
+References: <449349@nixpkgs.nixlore.dev> <449349.patch.48ff1fb80cfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449186#discussion_r2415929922
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449349#discussion_r2415959297
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -1534,19 +1532,19 @@ in
-> [...]
->              ${lib.optionalString (cfg.https) ''
->                add_header Strict-Transport-Security "max-age=${toString cfg.nginx.hstsMaxAge}; includeSubDomains" always;
->              ''}
->              client_max_body_size ${cfg.maxUploadSize};
->              fastcgi_buffers 64 4K;
->              fastcgi_hide_header X-Powered-By;
-> +            # mirror upstream htaccess file https://github.com/nextcloud/server/blob/v32.0.0/.htaccess#L40-L41
-> +            fastcgi_hide_header X-Robots-Tag;
+> diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+> @@ -54,6 +54,12 @@ buildPythonPackage rec {
+>      gobject-introspection # e.g. try building: python3Packages.urwid python3Packages.pydbus
+>    ];
+>  
+> +  # Fixes https://github.com/NixOS/nixpkgs/issues/378447
+> +  preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
+> +    export PKG_CONFIG_PATH=${lib.getDev python}/lib/pkgconfig:$PKG_CONFIG_PATH
 
-Done, not sure what to do about https://github.com/nextcloud/server/blob/v32.0.0/.htaccess#L21-L25 and `/login`
+This is weird. Why are not `python` in `propagatedBuildInputs` and `nativeBuildInputs` that `buildPythonPackage` adds enough?
