@@ -1,17 +1,27 @@
-From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Wed, 08 Oct 2025 17:02:12 +0000
-Message-ID: <427723.r3315740137@nixpkgs.nixlore.dev>
-In-Reply-To: <427723@nixpkgs.nixlore.dev>
-References: <427723@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 06:11:11 +0000
+Message-ID: <427723.rc2415667914@nixpkgs.nixlore.dev>
+In-Reply-To: <427723.rc2414485571@nixpkgs.nixlore.dev>
+References: <427723@nixpkgs.nixlore.dev> <427723.rc2414485571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#pullrequestreview-3315740137
-X-GitHub-Login: albertlarsan68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2415667914
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems tuned for running both the Monero and p2pool node on the same machine.
+> diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
+> @@ -0,0 +1,285 @@
+> [...]
+> +      after = [
+> +        "network.target"
+> +        "monero.service"
+> +        "system-modules-load.target"
+> +      ];
+> +      wants = [
+> +        "network.target"
+> +        "monero.service"
 
-One other thing I would really like would be to be able to specify multiple Monero nodes, but it can be done with extraArgs.
+Yeah, this is a slight oversight. P2Pool is able to work without a locally running Monero node. I'll fix this in a moment.
