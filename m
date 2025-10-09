@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
-Date: Thu, 09 Oct 2025 21:34:48 +0000
-Message-ID: <450065.c3387560385@nixpkgs.nixlore.dev>
-In-Reply-To: <450065@nixpkgs.nixlore.dev>
-References: <450065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airspy, soapyairspy: fix build with cmake 4
+Date: Thu, 09 Oct 2025 21:35:35 +0000
+Message-ID: <450305.merged.1760045735@nixpkgs.nixlore.dev>
+In-Reply-To: <450305@nixpkgs.nixlore.dev>
+References: <450305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#issuecomment-3387560385
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450305
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Can you enable maintainer pushes? It is easiest to push the Haskell change to this branch.
+Merged into master as 741f65caa9ab5e04247280019fdcfd63ffac114f.
