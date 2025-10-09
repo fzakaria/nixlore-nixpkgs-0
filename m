@@ -1,42 +1,37 @@
-From: "Daviey" <Daviey@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libad9361
-Date: Thu, 09 Oct 2025 14:27:03 +0000
-Message-ID: <450318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shader-slang: 2025.17.2 -> 2025.18.2
+Date: Thu, 09 Oct 2025 14:27:44 +0000
+Message-ID: <450298.r3319288757@nixpkgs.nixlore.dev>
+In-Reply-To: <450298@nixpkgs.nixlore.dev>
+References: <450298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450318
-X-GitHub-Login: Daviey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450298#pullrequestreview-3319288757
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.11)
+Amazing! I built and tested this on `aarch64-darwin` with this example:
 
-### Steps to reproduce
-
-`nix-build -A libad9361`
-
-### Relevant log output
-```console
-CMake Error at CMakeLists.txt:13 (cmake_minimum_required):
-  Compatibility with CMake < 3.5 has been removed from CMake.
-
-  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-  to tell CMake that the project requires at least <min> but has been updated
-  to work with policies introduced by <max> or earlier.
-
-  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
-
-
--- Configuring incomplete, errors occurred!
+```slang
+export __extern_cpp int main()
+{
+    printf("Hello, world!\n");
+    return 0;
+}
 ```
-### Additional context
 
-Related to #445447
+For example, via `mkShell` with `hardeningDisable = [ "format" ]`:
 
-This also blocks soapyplutosdr from building (see #450312).
+```sh
+slangc hello.slang -target executable -o hello && ./hello
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/450318
+> @samestep as you practically already are a co-maintainer of this package, do you mind if I add you officially?
+
+Works for me!
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>
