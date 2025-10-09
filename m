@@ -1,19 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] br-laser: fix build with cmake 4
-Date: Thu, 09 Oct 2025 23:57:52 +0000
-Message-ID: <450422.r3320962368@nixpkgs.nixlore.dev>
-In-Reply-To: <450422@nixpkgs.nixlore.dev>
-References: <450422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Add /run/wrappers/bin to the script PATH. Some commands (e.g. smart) rely on being able to run sudo
+Date: Thu, 09 Oct 2025 23:58:03 +0000
+Message-ID: <450151.c3387817342@nixpkgs.nixlore.dev>
+In-Reply-To: <450151@nixpkgs.nixlore.dev>
+References: <450151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450422#pullrequestreview-3320962368
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450151#issuecomment-3387817342
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It appears zfs calls these tools with sanitized PATH, which in retrospect doesn't play nice with NIX:
+https://github.com/openzfs/zfs/blob/master/lib/libzfs/libzfs_util.c#L2275-L2292
+https://github.com/openzfs/zfs/blob/master/lib/libzfs/libzfs_util.c#L2306
 
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Any objections to work it around by providing trampoline scipts that will launch either whatever given system uses as `sudo`, or just attempt to launch it directly?
