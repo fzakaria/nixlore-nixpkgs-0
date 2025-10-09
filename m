@@ -1,42 +1,35 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] nixos/zerotierone: move dir creation out of start script
-Date: Thu, 09 Oct 2025 10:01:46 +0000
-Message-ID: <450232.patch.0a1332ae4fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] nixos/lighttpd/cgit: move dir creation out of start script
+Date: Thu, 09 Oct 2025 10:01:47 +0000
+Message-ID: <450232.patch.22be1129128b@nixpkgs.nixlore.dev>
 In-Reply-To: <450232@nixpkgs.nixlore.dev>
 References: <450232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450232/commits/0a1332ae4fca392f246982fedb68d59bdaac7f8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450232/commits/22be1129128b0165aa787dad7cc502ddab584cd8
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/zerotierone.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/services/web-servers/lighttpd/cgit.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
-index 5981935f38c5..9aaf3fd0506f 100644
---- a/nixos/modules/services/networking/zerotierone.nix
-+++ b/nixos/modules/services/networking/zerotierone.nix
-@@ -62,10 +62,6 @@ in
-       path = [ cfg.package ];
+diff --git a/nixos/modules/services/web-servers/lighttpd/cgit.nix b/nixos/modules/services/web-servers/lighttpd/cgit.nix
+index d8db6cf54968..89f85db1fbd1 100644
+--- a/nixos/modules/services/web-servers/lighttpd/cgit.nix
++++ b/nixos/modules/services/web-servers/lighttpd/cgit.nix
+@@ -93,11 +93,7 @@ in
+       }
+     '';
  
-       preStart = ''
--        mkdir -p /var/lib/zerotier-one/networks.d
--        chmod 700 /var/lib/zerotier-one
--        chown -R root:root /var/lib/zerotier-one
+-    systemd.services.lighttpd.preStart = ''
+-      mkdir -p /var/cache/cgit
+-      chown lighttpd:lighttpd /var/cache/cgit
+-    '';
 -
-         # cleans up old symlinks also if we unset localConf
-         if [[ -L "${localConfFilePath}" && "$(readlink "${localConfFilePath}")" =~ ^${builtins.storeDir}.* ]]; then
-           rm ${localConfFilePath}
-@@ -83,6 +79,8 @@ in
-       '';
++    systemd.services.lighttpd.serviceConfig.CacheDirectory = "cgit";
+   };
  
-       serviceConfig = {
-+        StateDirectory = [ "zerotier-one/networks.d" ];
-+        StateDirectoryMode = "0700";
-         ExecStart = "${cfg.package}/bin/zerotier-one -p${toString cfg.port}";
-         Restart = "always";
-         KillMode = "process";
+ }
