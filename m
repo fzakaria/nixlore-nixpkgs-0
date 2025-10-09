@@ -1,28 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydroxide: init module
-Date: Thu, 09 Oct 2025 16:17:29 +0000
-Message-ID: <444924.rc2417298356@nixpkgs.nixlore.dev>
-In-Reply-To: <444924.rc2415697549@nixpkgs.nixlore.dev>
-References: <444924@nixpkgs.nixlore.dev> <444924.rc2415697549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmsis-svd: 0.4-unstable-2024-01-25 -> 0.6
+Date: Thu, 09 Oct 2025 17:19:53 +0000
+Message-ID: <444775.merged.1760030393@nixpkgs.nixlore.dev>
+In-Reply-To: <444775@nixpkgs.nixlore.dev>
+References: <444775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444924#discussion_r2417298356
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444775
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/hydroxide.nix b/nixos/modules/services/mail/hydroxide.nix
-> @@ -0,0 +1,236 @@
-> [...]
-> +      };
-> +      app-version = mkOption {
-> +        type = types.str;
-> +        default = "Other";
-> +        description = ''
-> +          ProtonMail application version.
-> +        '';
-> +      };
-
-this is actually the client name, aka user-agent.  
-it is internally refered to as `appVersion` in the API for some reason
+Merged into master as a352c4cb2ffee6a4161a7325f2627a3155ad3e2f.
