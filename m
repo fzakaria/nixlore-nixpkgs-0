@@ -1,38 +1,29 @@
-From: "fredrikr79" <fredrikrobertsen7@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xss-lock: fix build with CMake 3.31+
-Date: Thu, 09 Oct 2025 14:51:12 +0000
-Message-ID: <450329.patch.533966918b38@nixpkgs.nixlore.dev>
-In-Reply-To: <450329@nixpkgs.nixlore.dev>
-References: <450329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh_{hpn,gssapi}: 10.0p2 -> 10.1p1
+Date: Thu, 09 Oct 2025 14:54:30 +0000
+Message-ID: <450199.rc2417068685@nixpkgs.nixlore.dev>
+In-Reply-To: <450199.rc2416648387@nixpkgs.nixlore.dev>
+References: <450199@nixpkgs.nixlore.dev> <450199.rc2416648387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450329/commits/533966918b38be45707799bd35480f15af52abd3
-X-GitHub-Login: fredrikr79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450199#discussion_r2417068685
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake 3.31 removed support for cmake_minimum_required < 3.5.
-Update to 3.10 to avoid deprecation warnings.
+> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+> @@ -93,21 +82,21 @@ in
+> [...]
+>      extraPatches = [
+>        ./ssh-keysign-8.5.patch
+>  
+>        (fetchpatch {
+>          name = "openssh-gssapi.patch";
+> -        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%2510.0p1-1/debian/patches/gssapi.patch";
+> -        hash = "sha256-7Q27tvtCY3b9evC3lbqEz4u7v5DcerjWZfhh8azIAQo=";
+> +        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-2/debian/patches/gssapi.patch";
 
-Fixes #450274
----
- pkgs/by-name/xs/xss-lock/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I do not really care which one gets merged but this PR can probably targets master directly.
 
-diff --git a/pkgs/by-name/xs/xss-lock/package.nix b/pkgs/by-name/xs/xss-lock/package.nix
-index 4e8931f6e068..b1294c8863b0 100644
---- a/pkgs/by-name/xs/xss-lock/package.nix
-+++ b/pkgs/by-name/xs/xss-lock/package.nix
-@@ -24,6 +24,11 @@ stdenv.mkDerivation {
-     sha256 = "040nqgfh564frvqkrkmak3x3h0yadz6kzk81jkfvd9vd20a9drh7";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+If I remember correctly we do not use `${version}` because sometimes Debian lags a bit behind and these patches do not always need to be updated.
