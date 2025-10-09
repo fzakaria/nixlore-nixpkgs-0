@@ -1,18 +1,33 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash-clipboard: init at 0.4.0; init module
-Date: Thu, 09 Oct 2025 16:15:16 +0000
-Message-ID: <438722.r3319664078@nixpkgs.nixlore.dev>
-In-Reply-To: <438722@nixpkgs.nixlore.dev>
-References: <438722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ghidra-server: init
+Date: Thu, 09 Oct 2025 16:47:26 +0000
+Message-ID: <438984.rc2417370589@nixpkgs.nixlore.dev>
+In-Reply-To: <438984.patch.af252305760a@nixpkgs.nixlore.dev>
+References: <438984@nixpkgs.nixlore.dev> <438984.patch.af252305760a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438722#pullrequestreview-3319664078
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438984#discussion_r2417370589
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixos/modules: add stash-clipboard user service
+> diff --git a/nixos/modules/services/databases/ghidra-server.nix b/nixos/modules/services/databases/ghidra-server.nix
+> @@ -0,0 +1,239 @@
+> [...]
+> +    else if cfg.authentication.type == "jaas" then
+> +      "-a4"
+> +    else
+> +      null;
+> +
+> +  mapToIndexedAttrs = xs: lib.attrsToList (lib.imap0 (i: lib.nameValuePair (toString i)) xs);
+> +
+> +  ghidraServerConfig = (lib.filterAttrsRecursive (_: v: v != null) {
 
-https://github.com/NixOS/nixpkgs/tree/master/nixos#commit-conventions
-The guidelines indicate something like `nixos/stash-clipboard: init`
+Seems like the patch I suggested earlier was a bit broken. This should at least fix the current error.
+
+```suggestion
+  ghidraServerConfig = lib.filterAttrsRecursive (_: v: v != null) {
+```
+
+Consider formatting the file as well
