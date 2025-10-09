@@ -1,33 +1,24 @@
-From: "Maor Haimovitz" <maor@mcsimw.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] nixos/fontconfig: fix allowBitmaps option with recent fontconfig versions
-Date: Thu, 09 Oct 2025 22:57:42 +0000
-Message-ID: <450482.patch.fe51f9b846a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/fontconfig: fix allowBitmaps option
+Date: Thu, 09 Oct 2025 22:57:47 +0000
+Message-ID: <450482.r3320867264@nixpkgs.nixlore.dev>
 In-Reply-To: <450482@nixpkgs.nixlore.dev>
 References: <450482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450482/commits/fe51f9b846a9d8ecf8cb42f66711feaeeee10e5b
-X-GitHub-Login: mcsimw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450482#pullrequestreview-3320867264
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/fonts/fontconfig.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Changes requested.
 
-diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-index 82bac6249d21..419de1a89fa8 100644
---- a/nixos/modules/config/fonts/fontconfig.nix
-+++ b/nixos/modules/config/fonts/fontconfig.nix
-@@ -219,6 +219,10 @@ let
-           replaceDefaultConfig "11-lcdfilter-default.conf" "11-lcdfilter-${cfg.subpixel.lcdfilter}.conf"
-         )}
- 
-+        ${lib.optionalString cfg.allowBitmaps ''
-+          rm -f $dst/70-no-bitmaps-except-emoji.conf
-+        ''}
-+
-         # 00-nixos-cache.conf
-         ln -s ${cacheConf}  $dst/00-nixos-cache.conf
- 
+The PR's base branch is set to `staging`, but 16 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto 285ea04d2315e8813b783e4423c9587910fb2393 a2c17d7de3b93d7549b318dcb5b1d61515f40479
+  git push --force-with-lease
+  ```
