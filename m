@@ -1,36 +1,34 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "Redster1" <Redster1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petrifoo: fix cmake 4 compatibility
-Date: Thu, 09 Oct 2025 18:25:08 +0000
-Message-ID: <450386.patch.d261cb4c4747@nixpkgs.nixlore.dev>
-In-Reply-To: <450386@nixpkgs.nixlore.dev>
-References: <450386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-code: 2.0.10 -> 2.0.13
+Date: Thu, 09 Oct 2025 18:31:32 +0000
+Message-ID: <450387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450386/commits/d261cb4c47473711e010c4143e4cc6807153b4ad
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450387
+X-GitHub-Login: Redster1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/petrifoo/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Summary
+Update claude-code CLI and VSCode extension from version 2.0.10 to 2.0.13
 
-diff --git a/pkgs/applications/audio/petrifoo/default.nix b/pkgs/applications/audio/petrifoo/default.nix
-index de8d4dc7920f..71eb8a766482 100644
---- a/pkgs/applications/audio/petrifoo/default.nix
-+++ b/pkgs/applications/audio/petrifoo/default.nix
-@@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # See https://github.com/NixOS/nixpkgs/issues/445447
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "cmake_minimum_required(VERSION 2.6)" \
-+      "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+### Changes
+- Updated CLI package (`pkgs/by-name/cl/claude-code/package.nix`)
+  - Version: 2.0.10 → 2.0.13
+  - Updated source hash
+- Updated VSCode extension (`pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix`)
+  - Version: 2.0.10 → 2.0.13
+  - Updated extension hash
+
+### Testing
+- [x] Built and tested CLI package successfully
+- [x] Built and tested VSCode extension successfully
+- [x] Version check passed for CLI
+
+### Changelog
+See https://www.npmjs.com/package/@anthropic-ai/claude-code?activeTab=versions for release notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450387
+base-commit: 6ceaeed6744367052fb4411d4a9aaf5638018dee
