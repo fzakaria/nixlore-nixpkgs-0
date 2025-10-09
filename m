@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
-Date: Thu, 09 Oct 2025 22:54:34 +0000
-Message-ID: <450065.c3387722277@nixpkgs.nixlore.dev>
-In-Reply-To: <450065@nixpkgs.nixlore.dev>
-References: <450065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotify-server: 2.7.2 -> 2.7.3
+Date: Thu, 09 Oct 2025 22:54:38 +0000
+Message-ID: <450362.merged.1760050478@nixpkgs.nixlore.dev>
+In-Reply-To: <450362@nixpkgs.nixlore.dev>
+References: <450362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#issuecomment-3387722277
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450362
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a branch in NixOS/nixpkgs so you should have commit access.
+Merged into master as 7c44f33bd3e5aefcf392a76c4b9a1e2a7ebafa15.
