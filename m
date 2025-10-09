@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxai: 1.1.1 -> 1.1.2
-Date: Thu, 09 Oct 2025 23:37:04 +0000
-Message-ID: <450490.patch.05aa7af38850@nixpkgs.nixlore.dev>
-In-Reply-To: <450490@nixpkgs.nixlore.dev>
-References: <450490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.5.1 -> 1.5.2
+Date: Thu, 09 Oct 2025 23:38:05 +0000
+Message-ID: <450426.merged.1760053085@nixpkgs.nixlore.dev>
+In-Reply-To: <450426@nixpkgs.nixlore.dev>
+References: <450426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450490/commits/05aa7af388501e81b9230eea2e78696eacc6e564
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450426
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmuxai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
-index a9ccbc8dfaaf..d3935cebdb86 100644
---- a/pkgs/by-name/tm/tmuxai/package.nix
-+++ b/pkgs/by-name/tm/tmuxai/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tmuxai";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "alvinunreal";
-     repo = "tmuxai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L3PFyNkvEHfZ2pZFaurFKwHjhdZ+YBXtN2QuKFvktP4=";
-+    hash = "sha256-PbIPMKkUYgrIMoBB7AGB89e7MssnL4dxLDW4ATvY05M=";
-   };
- 
--  vendorHash = "sha256-Ev3COZBVCACzCDbdKddJE67qMMzClZB9NHGNHHHaK7E=";
-+  vendorHash = "sha256-6X79tFZCiuVq3ZgHC/EhwF9Nlge/8UoubRG1O9DGwxc=";
- 
-   ldflags = [
-     "-s"
+Merged into master as b73713971b806f84162bf049cf3d0709fc5496a8.
