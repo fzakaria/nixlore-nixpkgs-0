@@ -1,17 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: add alias
-Date: Thu, 09 Oct 2025 12:48:12 +0000
-Message-ID: <450268.r3318810463@nixpkgs.nixlore.dev>
-In-Reply-To: <450268@nixpkgs.nixlore.dev>
-References: <450268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libretro.{citra,dolphin,thepowdertoy,tic80}: fix build
+Date: Thu, 09 Oct 2025 12:48:35 +0000
+Message-ID: <450251.c3385716770@nixpkgs.nixlore.dev>
+In-Reply-To: <450251@nixpkgs.nixlore.dev>
+References: <450251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450268#pullrequestreview-3318810463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450251#issuecomment-3385716770
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450251`
+Commit: `8141a3b973f243bb17db0365b3d24404d420b872`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- retroarch-free
+- retroarch-full
+
+  :white_check_mark: 1 package built:
+
+- libretro.dolphin
