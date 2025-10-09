@@ -1,44 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.8.1 -> 4.8.3
-Date: Thu, 09 Oct 2025 17:11:10 +0000
-Message-ID: <450366.patch.7d8a83e3739d@nixpkgs.nixlore.dev>
-In-Reply-To: <450366@nixpkgs.nixlore.dev>
-References: <450366@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.islpy: use cmakeBool/cmakeFeature
+Date: Thu, 09 Oct 2025 17:11:11 +0000
+Message-ID: <450365.patch.1e4e0e103bf7@nixpkgs.nixlore.dev>
+In-Reply-To: <450365@nixpkgs.nixlore.dev>
+References: <450365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450366/commits/7d8a83e3739d8175f25df12da8fed8e32a5a781d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450365/commits/1e4e0e103bf76a91c0687be31845c7905f95118f
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../universal-remote-card/package.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/islpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-index 02b445d97b76..20fe1d463f84 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-@@ -6,18 +6,18 @@
+diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
+index afa1cf15e467..c748d527a554 100644
+--- a/pkgs/development/python-modules/islpy/default.nix
++++ b/pkgs/development/python-modules/islpy/default.nix
+@@ -46,10 +46,10 @@ buildPythonPackage rec {
+   dontUseCmakeConfigure = true;
  
- buildNpmPackage rec {
-   pname = "universal-remote-card";
--  version = "4.8.1";
-+  version = "4.8.3";
+   cmakeFlags = [
+-    "-DUSE_SHIPPED_ISL=OFF"
+-    "-DUSE_BARVINOK=OFF"
+-    "-DISL_INC_DIRS:LIST='${lib.getDev isl}/include'"
+-    "-DISL_LIB_DIRS:LIST='${lib.getLib isl}/lib'"
++    (lib.cmakeBool "USE_SHIPPED_ISL" false)
++    (lib.cmakeBool "USE_BARVINOK" false)
++    (lib.cmakeOptionType "list" "ISL_INC_DIRS" "${lib.getDev isl}/include")
++    (lib.cmakeOptionType "list" "ISL_LIB_DIRS" "${lib.getLib isl}/lib")
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-jyY9x36HIiXpgPbK0Rms+78bP0edxivrm+Fm4znR2F4=";
-+    hash = "sha256-29hDHn6bq6wNITgsPAEsfkWRL0BXnyFQhyoCXJnXpOk=";
-   };
- 
-   patches = [ ./dont-call-git.patch ];
- 
--  npmDepsHash = "sha256-gJGdoa4euIq54aTLBl8Dg7aj6YDbyoQzDQ/rfLHH5G8=";
-+  npmDepsHash = "sha256-fWgsGEep/8ibRY+HEsMnHXQvVeyfZ4N+wvp/bu2C77U=";
- 
-   installPhase = ''
-     runHook preInstall
+   # Force resolving the package from $out to make generated ext files usable by tests
