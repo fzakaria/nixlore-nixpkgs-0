@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.37 -> 0.12.40
-Date: Thu, 09 Oct 2025 12:02:27 +0000
-Message-ID: <450026.merged.1760011347@nixpkgs.nixlore.dev>
-In-Reply-To: <450026@nixpkgs.nixlore.dev>
-References: <450026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercollider: fix cmake 4 build failure
+Date: Thu, 09 Oct 2025 12:07:48 +0000
+Message-ID: <450022.rc2416567351@nixpkgs.nixlore.dev>
+In-Reply-To: <450022.rc2415661771@nixpkgs.nixlore.dev>
+References: <450022@nixpkgs.nixlore.dev> <450022.rc2415661771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450026
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450022#discussion_r2416567351
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9125d59b6b7ac23c44f92b2ef8a89262ca6e6491.
+> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+> @@ -41,6 +42,12 @@ mkDerivation rec {
+>    patches = [
+>      # add support for SC_DATA_DIR and SC_PLUGIN_DIR env vars to override compile-time values
+>      ./supercollider-3.12.0-env-dirs.patch
+> +
+> +    # Fixes the build with CMake 4
+> +    (fetchpatch {
+> +      url = "https://github.com/supercollider/supercollider/commit/7d1f3fbe54e122889489a2f60bbc6cd6bb3bce28.patch";
+
+That doesn’t explain why?
