@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 18.3.1 -> 18.4.0
-Date: Thu, 09 Oct 2025 21:42:17 +0000
-Message-ID: <450457.patch.c7cd65260ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <450457@nixpkgs.nixlore.dev>
-References: <450457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesuite: fix build for cmake 4
+Date: Thu, 09 Oct 2025 21:42:27 +0000
+Message-ID: <450310.r3320728511@nixpkgs.nixlore.dev>
+In-Reply-To: <450310@nixpkgs.nixlore.dev>
+References: <450310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450457/commits/c7cd65260ffaedbfd6d644a55564690b590b70f8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450310#pullrequestreview-3320728511
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b596ee92aa5dc75a540e689988782f3f5519396)
----
- pkgs/by-name/gi/gitlab-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index 183e9469bcad..19db034432a6 100644
---- a/pkgs/by-name/gi/gitlab-runner/package.nix
-+++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "18.3.1";
-+  version = "18.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D8CNY+lQEK2DgiGfScPxDPday3re/LN4i5jEJTGbshY=";
-+    hash = "sha256-kLUQTxj4t6H/by6lzsLmG8S3Ft1QFdUjTa4Y9aCT88o=";
-   };
- 
--  vendorHash = "sha256-vP/htZiUp5qL4TMw6AgNW/TVcvx+pl6rxp41SK5g4XM=";
-+  vendorHash = "sha256-zXyyfJ3VBBcB3Qfsex2pDcDJIRg/HRgFAytWloHHUnM=";
- 
-   # For patchShebangs
-   buildInputs = [ bash ];
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
