@@ -1,22 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dingdang66686" <dingdang66686@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Wed, 08 Oct 2025 07:17:26 +0000
-Message-ID: <432957.c3380082959@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: enable hardware video decode & improve wayland experience.
+Date: Thu, 09 Oct 2025 07:41:27 +0000
+Message-ID: <432832.c3384561499@nixpkgs.nixlore.dev>
+In-Reply-To: <432832@nixpkgs.nixlore.dev>
+References: <432832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3380082959
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432832#issuecomment-3384561499
+X-GitHub-Login: dingdang66686
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built `nixpkgs-manual` locally with the following command:
-```bash
-nix build --no-link --print-out-paths -L --impure --expr "
-  (import $(nix eval --raw .?ref=origin/nixos-unstable#path) { }).callPackage
-    (import ./. { }).nixpkgs-manual.override
-    { }
-"
-```
+Sorry for late response.
