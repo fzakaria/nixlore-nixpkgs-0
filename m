@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/60] python3Packages.warp-lang: correct mathdx license
-Date: Thu, 09 Oct 2025 22:41:20 +0000
-Message-ID: <450477.patch.d3c409d8b881@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/60] tests.cuda: fixup
+Date: Thu, 09 Oct 2025 22:41:21 +0000
+Message-ID: <450477.patch.ba2b7e3e3ee1@nixpkgs.nixlore.dev>
 In-Reply-To: <450477@nixpkgs.nixlore.dev>
 References: <450477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/d3c409d8b881201a4c41a8112edfb9e1ca3ed557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/ba2b7e3e3ee13989eb011eb068da75e8201cf70d
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/development/python-modules/warp-lang/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/test/cuda/default.nix | 49 ++++++++++++++++++--------------------
+ 1 file changed, 23 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
-index cd521021b7f8..9de805812305 100644
---- a/pkgs/development/python-modules/warp-lang/default.nix
-+++ b/pkgs/development/python-modules/warp-lang/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/test/cuda/default.nix b/pkgs/test/cuda/default.nix
+index 242d3c71b273..88c58169d2a6 100644
+--- a/pkgs/test/cuda/default.nix
++++ b/pkgs/test/cuda/default.nix
+@@ -1,31 +1,28 @@
  {
-+  _cuda,
-   autoAddDriverRunpath,
-   buildPythonPackage,
-   config,
-@@ -107,12 +108,7 @@ let
-         # By downloading and using the software, you agree to fully
-         # comply with the terms and conditions of the NVIDIA Software
-         # License Agreement.
--        (
--          nvidiaCudaRedist
--          // {
--            url = "https://developer.download.nvidia.cn/compute/mathdx/License.txt";
--          }
--        )
-+        _cuda.lib.licenses.math_sdk_sla
- 
-         # Some of the libmathdx routines were written by or derived
-         # from code written by Meta Platforms, Inc. and affiliates and
+   lib,
++  pkgs,
+   recurseIntoAttrs,
+-
+-  cudaPackages,
+-
+-  cudaPackages_12_6,
+-  cudaPackages_12_8,
+-  cudaPackages_12_9,
+-  cudaPackages_12,
+-}@args:
+-
++}:
+ let
+-  isTest =
+-    name: package:
+-    builtins.elem (package.pname or null) [
+-      "cuda-library-samples"
+-      "saxpy"
+-    ];
++  getTests =
++    cps:
++    recurseIntoAttrs {
++      inherit (cps) saxpy;
++      inherit (cps.tests) cuda-library-samples;
++    };
+ in
+-(lib.trivial.pipe args [
+-  (lib.filterAttrs (name: _: lib.hasPrefix "cudaPackages" name))
+-  (lib.mapAttrs (
+-    _: ps:
+-    lib.pipe ps [
+-      (lib.filterAttrs isTest)
+-      recurseIntoAttrs
+-    ]
+-  ))
+-  recurseIntoAttrs
+-])
++recurseIntoAttrs (
++  lib.mapAttrs (_: getTests) {
++    inherit (pkgs)
++      cudaPackages
++
++      cudaPackages_12
++      cudaPackages_12_6
++      cudaPackages_12_8
++      cudaPackages_12_9
++
++      cudaPackages_13
++      cudaPackages_13_0
++      ;
++  }
++)
