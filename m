@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.6.3797.58 -> 7.6.3797.63
-Date: Thu, 09 Oct 2025 20:31:28 +0000
-Message-ID: <450293.c3387402804@nixpkgs.nixlore.dev>
-In-Reply-To: <450293@nixpkgs.nixlore.dev>
-References: <450293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-enso-os-greeter: fix build with cmake 4
+Date: Thu, 09 Oct 2025 20:32:45 +0000
+Message-ID: <450280.c3387405978@nixpkgs.nixlore.dev>
+In-Reply-To: <450280@nixpkgs.nixlore.dev>
+References: <450280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450293#issuecomment-3387402804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450280#issuecomment-3387405978
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450293`
-Commit: [`f7b45cc1be66725a319dd6430ae84a2abe94ddad`](https://github.com/NixOS/nixpkgs/commit/f7b45cc1be66725a319dd6430ae84a2abe94ddad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7b45cc1be66725a319dd6430ae84a2abe94ddad..pull/450293/head))
-Merge: [`f0e6c88cfd7d9100ae0c45fc7ab9c5085db3377f`](https://github.com/NixOS/nixpkgs/commit/f0e6c88cfd7d9100ae0c45fc7ab9c5085db3377f)
+Command: `nixpkgs-review pr 450280`
+Commit: [`b8f576733a6de6f6cc1759b4ee700414d1a81080`](https://github.com/NixOS/nixpkgs/commit/b8f576733a6de6f6cc1759b4ee700414d1a81080) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8f576733a6de6f6cc1759b4ee700414d1a81080..pull/450280/head))
+Merge: [`7f652a7b4186383bff9ac6ffff6332499bf1a6f8`](https://github.com/NixOS/nixpkgs/commit/7f652a7b4186383bff9ac6ffff6332499bf1a6f8)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18388139575
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18388140827
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- vivaldi
+- lightdm-enso-os-greeter
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- vivaldi
+- lightdm-enso-os-greeter
