@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.habiticalib: 0.4.2 -> 0.4.3
-Date: Wed, 08 Oct 2025 18:40:56 +0000
-Message-ID: <436387.merged.1759948856@nixpkgs.nixlore.dev>
-In-Reply-To: <436387@nixpkgs.nixlore.dev>
-References: <436387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.24.0 -> 2.5.0
+Date: Thu, 09 Oct 2025 21:22:05 +0000
+Message-ID: <436555.closed.1760044925@nixpkgs.nixlore.dev>
+In-Reply-To: <436555@nixpkgs.nixlore.dev>
+References: <436555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436387
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436555
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cfe8feb76cc8b9c5bf3695d370d0d404ec0e694.
+Closed without merging.
