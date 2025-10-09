@@ -1,26 +1,57 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchpatch: support `hunks` option
-Date: Thu, 09 Oct 2025 12:26:24 +0000
-Message-ID: <450207.rc2416622191@nixpkgs.nixlore.dev>
-In-Reply-To: <450207.patch.77e773dbc6c4@nixpkgs.nixlore.dev>
-References: <450207@nixpkgs.nixlore.dev> <450207.patch.77e773dbc6c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] keystone: fix build with cmake 4 & gcc15
+Date: Thu, 09 Oct 2025 12:26:57 +0000
+Message-ID: <450265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450207#discussion_r2416622191
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450265
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
-> @@ -90,6 +91,10 @@ lib.throwIfNot (excludes == [ ] || includes == [ ])
->            -p1 \
->            ${toString (map (x: "-x ${lib.escapeShellArg x}") excludes)} \
->            ${toString (map (x: "-i ${lib.escapeShellArg x}") includes)} \
-> +          ${
-> +            lib.optionalString (hunks != [ ])
-> +              "-# ${lib.escapeShellArg (lib.concatMapStringsSep "," toString hunks)}"
+## Things done
 
-Do we need the toString here? I'd rather avoid it if we can document the parameter to be a list of strings.
+Fixes #449493
 
-That said, I see a lot of other uses of it here. Maybe it's because this parameter might be an integer...
+Adds two patches from keystone-engine/keystone#593 to fix building with cmake 4 and gcc15.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450265
+base-commit: 4bf6ce7d185699377cbe08dfb07ec6dc3f5353b6
