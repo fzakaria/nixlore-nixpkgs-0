@@ -1,57 +1,46 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gbforth: Add writableTmpDirAsHomeHook for installCheck phase
-Date: Thu, 09 Oct 2025 15:41:25 +0000
-Message-ID: <450343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gbforth: Add writableTmpDirAsHomeHook for installCheck phase
+Date: Thu, 09 Oct 2025 15:41:26 +0000
+Message-ID: <450343.patch.9dbf04243b33@nixpkgs.nixlore.dev>
+In-Reply-To: <450343@nixpkgs.nixlore.dev>
+References: <450343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450343/commits/9dbf04243b335b877c82506981ce0ccaad25aa30
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest `gforth` versions require a writable home directory during runtime for cache purposes. Thus, for the installCheckPhase to work, this commit adds the writableTmpDirAsHomeHook to the nativeInstallCheckInputs.
-
-Should fix the latest breakage found in #449792 .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The latest `gforth` versions require a writable home directory during
+runtime for cache purposes. Thus, for the installCheckPhase to work,
+this commit adds the writableTmpDirAsHomeHook to the
+nativeInstallCheckInputs.
 ---
+ pkgs/by-name/gb/gbforth/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450343
-base-commit: 3dba62552fe85db01234dcbcf655e046a05012fd
+diff --git a/pkgs/by-name/gb/gbforth/package.nix b/pkgs/by-name/gb/gbforth/package.nix
+index 924068150f2d..4ad496b1cbc2 100644
+--- a/pkgs/by-name/gb/gbforth/package.nix
++++ b/pkgs/by-name/gb/gbforth/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   makeWrapper,
+   gforth,
++  writableTmpDirAsHomeHook,
+   unstableGitUpdater,
+ }:
+ 
+@@ -35,6 +36,11 @@ stdenv.mkDerivation {
+   '';
+ 
+   doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
+   installCheckPhase = ''
+     runHook preInstallCheck
+     $out/bin/gbforth examples/simon/simon.fs
