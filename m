@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/60] config: add and document {allow,block}listedLicenses
-Date: Thu, 09 Oct 2025 22:40:40 +0000
-Message-ID: <450477.patch.cfd67d990003@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/60] blender: OptiX is under lib.licenses.nvidiaCudaRedist
+Date: Thu, 09 Oct 2025 22:40:41 +0000
+Message-ID: <450477.patch.d3467338b39d@nixpkgs.nixlore.dev>
 In-Reply-To: <450477@nixpkgs.nixlore.dev>
 References: <450477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/cfd67d990003775e31ed23000187a3740606430a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/d3467338b39d362df14b840ec2c3d1f064f74a8c
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/stdenv/generic/check-meta.nix |  4 ++--
- pkgs/top-level/config.nix          | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 32 insertions(+), 2 deletions(-)
+ pkgs/by-name/bl/blender/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 1a3e65ea650d..c59e92e114ea 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -64,8 +64,8 @@ let
-     in
-     if envVar != "" then envVar != "0" else config.allowNonSource or true;
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index dc4f903ade7f..25d6eb947682 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -434,9 +434,7 @@ stdenv'.mkDerivation (finalAttrs: {
+     # They comment two licenses: GPLv2 and Blender License, but they
+     # say: "We've decided to cancel the BL offering for an indefinite period."
+     # OptiX, enabled with cudaSupport, is non-free.
+-    license =
+-      with lib.licenses;
+-      [ gpl2Plus ] ++ lib.optional cudaSupport (unfree // { shortName = "NVidia OptiX EULA"; });
++    license = with lib.licenses; [ gpl2Plus ] ++ lib.optional cudaSupport nvidiaCudaRedist;
  
--  allowlist = config.allowlistedLicenses or config.whitelistedLicenses or [ ];
--  blocklist = config.blocklistedLicenses or config.blacklistedLicenses or [ ];
-+  allowlist = config.allowlistedLicenses;
-+  blocklist = config.blocklistedLicenses;
- 
-   areLicenseListsValid =
-     if mutuallyExclusive allowlist blocklist then
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 09d31a2d117c..bf9419571158 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -229,6 +229,36 @@ let
-       '';
-     };
- 
-+    allowlistedLicenses = mkOption {
-+      description = ''
-+        Allow licenses that are specifically acceptable. `allowlistedLicenses` only applies to unfree licenses unless
-+        `allowUnfree` is enabled. It is not a generic allowlist for all types of licenses.
-+      '';
-+      default = [ ];
-+      type = types.listOf (types.attrsOf types.anything);
-+      example = literalExpression ''
-+        with lib.licenses; [
-+          amd
-+          wtfpl
-+        ]
-+      '';
-+    };
-+
-+    blocklistedLicenses = mkOption {
-+      description = ''
-+        Block licenses that are specifically unacceptable. Unlike `allowlistedLicenses`, `blocklistedLicenses`
-+        applies to all licenses.
-+      '';
-+      default = [ ];
-+      type = types.listOf (types.attrsOf types.anything);
-+      example = literalExpression ''
-+        with lib.licenses; [
-+          agpl3Only
-+          gpl3Only
-+        ]
-+      '';
-+    };
-+
-     cudaSupport = mkMassRebuild {
-       feature = "build packages with CUDA support by default";
-     };
+     platforms = [
+       "aarch64-linux"
