@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: fix build with curl 8.16
-Date: Thu, 09 Oct 2025 20:19:08 +0000
-Message-ID: <450263.c3387368901@nixpkgs.nixlore.dev>
-In-Reply-To: <450263@nixpkgs.nixlore.dev>
-References: <450263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.11 -> 2.0.13
+Date: Thu, 09 Oct 2025 20:20:09 +0000
+Message-ID: <450398.c3387371916@nixpkgs.nixlore.dev>
+In-Reply-To: <450398@nixpkgs.nixlore.dev>
+References: <450398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450263#issuecomment-3387368901
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450398#issuecomment-3387371916
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @SFrijters
+Please use update script. If you run update script, it will also update vscode extension's version.
