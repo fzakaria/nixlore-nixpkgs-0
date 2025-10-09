@@ -1,28 +1,29 @@
 From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasmtime: fix multiple-output derivation
-Date: Thu, 09 Oct 2025 18:35:25 +0000
-Message-ID: <450383.r3320211600@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 18:36:16 +0000
+Message-ID: <450383.c3387085179@nixpkgs.nixlore.dev>
 In-Reply-To: <450383@nixpkgs.nixlore.dev>
 References: <450383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450383#pullrequestreview-3320211600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450383#issuecomment-3387085179
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks a lot for the quick fix @nekowinston and for taking the time to address this issue. I had pending to check the right fix for it, so thank you for that!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for the heads up on rustc/cargo 1.91. I checked:
+Command: `nixpkgs-review pr 450383`
+Commit: `7e8a2ef6bfd1772c8d2aad7ebd267d2430cd4442`
 
-- `nix-build -A wasmtime.dev`
-- `nix-build -A wasmtime.lib`
-- `nix-build -A wasmtime.out`
-- `nix-build -A wasmtime`
-- `nix-shell --pure -I nixpkgs=$PWD -p wasmtime --run "wasmtime --version"`
-- `nix run .#wasmtime -- --version`
+---
+### `x86_64-linux`
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+  :white_check_mark: 3 packages built:
+
+- wasmtime
+- wasmtime.dev
+- wasmtime.lib
