@@ -1,54 +1,88 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rubyPackages: add levenshtein-ffi
-Date: Thu, 09 Oct 2025 10:04:54 +0000
-Message-ID: <450234.patch.5ca6837206e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pipal: init at 3.4.0
+Date: Thu, 09 Oct 2025 10:04:55 +0000
+Message-ID: <450234.patch.613040482bb0@nixpkgs.nixlore.dev>
 In-Reply-To: <450234@nixpkgs.nixlore.dev>
 References: <450234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450234/commits/5ca6837206e050241811f2ef8a35148f4fa10e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450234/commits/613040482bb04cf2065974fefc1ea8bb249f115a
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in preparation to pipal package init
+add updatescript and versionCheck
+in contribution to #81418
 ---
- pkgs/development/ruby-modules/with-packages/Gemfile |  1 +
- pkgs/top-level/ruby-packages.nix                    | 11 +++++++++++
- 2 files changed, 12 insertions(+)
+ pkgs/by-name/pi/pipal/package.nix | 61 +++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pipal/package.nix
 
-diff --git a/pkgs/development/ruby-modules/with-packages/Gemfile b/pkgs/development/ruby-modules/with-packages/Gemfile
-index a3a066031825..ea17c701993f 100644
---- a/pkgs/development/ruby-modules/with-packages/Gemfile
-+++ b/pkgs/development/ruby-modules/with-packages/Gemfile
-@@ -87,6 +87,7 @@ gem 'jekyll-webmention_io'
- gem 'jmespath'
- gem 'jwt'
- gem 'kramdown-rfc2629'
-+gem 'levenshtein-ffi'
- gem 'libxml-ruby'
- gem 'mail'
- gem 'magic'
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 7d5d53b82af6..d6b7b824aa4f 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -2001,6 +2001,17 @@
-     };
-     version = "2.4.3";
-   };
-+  levenshtein-ffi = {
-+    dependencies = [ "ffi" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0l56819iq5jqyzqr0p7bhikfnj12gny6z8afkmgxnnk7jfjd5ah9";
-+      type = "gem";
-+    };
-+    version = "1.1.0";
+diff --git a/pkgs/by-name/pi/pipal/package.nix b/pkgs/by-name/pi/pipal/package.nix
+new file mode 100644
+index 000000000000..7a92196c43f5
+--- /dev/null
++++ b/pkgs/by-name/pi/pipal/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  ruby,
++  runtimeShell,
++  gitUpdater,
++  versionCheckHook,
++}:
++let
++  rubyEnv = ruby.withPackages (ps: with ps; [ levenshtein-ffi ]);
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pipal";
++  version = "3.4.0";
++
++  src = fetchFromGitHub {
++    owner = "digininja";
++    repo = "pipal";
++    tag = finalAttrs.version;
++    hash = "sha256-t513Mn+62hN1K5r6Ppe2kA46YUHGYqyY5/SCRNn/8I0="; # fix with real hash
 +  };
-   libxml-ruby = {
-     groups = [ "default" ];
-     platforms = [ ];
++
++  buildInputs = [
++    rubyEnv
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/pipal}
++
++    install -dm 755 "$out/bin"
++    install -dm 755 "$out/share/pipal"
++
++    cp -a * "$out/share/pipal/"
++    cat > $out/bin/pipal <<EOF
++    #!${runtimeShell} -eu
++    exec ${rubyEnv}/bin/ruby "$out/share/pipal/pipal.rb" "\$@"
++    EOF
++    chmod +x $out/bin/pipal
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = gitUpdater { };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "Password analyser that identify security weaknesses";
++    homepage = "https://digi.ninja/projects/pipal.php";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.cc-by-nc-sa-20;
++    maintainers = with lib.maintainers; [ makefu ];
++    mainProgram = "pipal";
++  };
++})
