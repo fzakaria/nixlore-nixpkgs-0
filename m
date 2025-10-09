@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.teams: Remove .githubTeams in favor of singular .github
-Date: Thu, 09 Oct 2025 09:15:16 +0000
-Message-ID: <449986.merged.1760001316@nixpkgs.nixlore.dev>
-In-Reply-To: <449986@nixpkgs.nixlore.dev>
-References: <449986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: migrate to by-name
+Date: Thu, 09 Oct 2025 09:31:40 +0000
+Message-ID: <449896.c3384987141@nixpkgs.nixlore.dev>
+In-Reply-To: <449896@nixpkgs.nixlore.dev>
+References: <449896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449986
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449896#issuecomment-3384987141
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d3f1e8d60fd9cb5ef7eb0b43663a70a771868cb.
+Should an entry in `.git-blame-ignore-revs` be added for the migration commit?
+
+Btw `tqdm` is need to be installed to run the python script:
+```py
+#! /usr/bin/env nix-shell
+#! nix-shell -i python3 -p "python3.withPackages (ps: [ ps.tqdm ])"
+```
