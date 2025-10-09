@@ -1,17 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-esr-bin-unwrapped: 140.3.0esr -> 140.3.1esr
-Date: Thu, 09 Oct 2025 13:59:58 +0000
-Message-ID: <449846.r3319142229@nixpkgs.nixlore.dev>
-In-Reply-To: <449846@nixpkgs.nixlore.dev>
-References: <449846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teeworlds: fix for CMake v4
+Date: Thu, 09 Oct 2025 14:00:30 +0000
+Message-ID: <449899.c3386018886@nixpkgs.nixlore.dev>
+In-Reply-To: <449899@nixpkgs.nixlore.dev>
+References: <449899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449846#pullrequestreview-3319142229
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449899#issuecomment-3386018886
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Is there a reason why we can't `fetchpatch2` https://github.com/teeworlds/teeworlds/commit/23f33517b4b0621253862b559f6ed0cd0146bae2 directly? I'm asking because I'm slightly concerned that we're not applying all the changes in that PR.
