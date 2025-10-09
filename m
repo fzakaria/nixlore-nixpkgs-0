@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop Adjective-Object
-Date: Thu, 09 Oct 2025 22:18:41 +0000
-Message-ID: <450465.merged.1760048321@nixpkgs.nixlore.dev>
-In-Reply-To: <450465@nixpkgs.nixlore.dev>
-References: <450465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.5.0 -> 5.6.0
+Date: Thu, 09 Oct 2025 22:18:59 +0000
+Message-ID: <450344.r3320797554@nixpkgs.nixlore.dev>
+In-Reply-To: <450344@nixpkgs.nixlore.dev>
+References: <450344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450465
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450344#pullrequestreview-3320797554
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31c0a54d2eb54c34e3275ebfe1b694f0d1dc7ed3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
