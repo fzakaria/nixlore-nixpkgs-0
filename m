@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.Otree-nvim: init at 2025-09-18
-Date: Thu, 09 Oct 2025 22:53:08 +0000
-Message-ID: <450361.r3320861188@nixpkgs.nixlore.dev>
-In-Reply-To: <450361@nixpkgs.nixlore.dev>
-References: <450361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
+Date: Thu, 09 Oct 2025 22:54:34 +0000
+Message-ID: <450065.c3387722277@nixpkgs.nixlore.dev>
+In-Reply-To: <450065@nixpkgs.nixlore.dev>
+References: <450065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450361#pullrequestreview-3320861188
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#issuecomment-3387722277
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+This is a branch in NixOS/nixpkgs so you should have commit access.
