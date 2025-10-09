@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.50.4 -> 0.50.5
-Date: Thu, 09 Oct 2025 01:43:12 +0000
-Message-ID: <450021.c3383753454@nixpkgs.nixlore.dev>
-In-Reply-To: <450021@nixpkgs.nixlore.dev>
-References: <450021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang: set latest version to OTP 28
+Date: Thu, 09 Oct 2025 02:08:30 +0000
+Message-ID: <449917.merged.1759975710@nixpkgs.nixlore.dev>
+In-Reply-To: <449917@nixpkgs.nixlore.dev>
+References: <449917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450021#issuecomment-3383753454
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449917
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops sorry, I misread the nixpkgs results you posted (I thought it was failing on darwin, which would be expected if it wasn't marked as broken). I opened a new PR to address the failure: #450141
+Merged into master as 47c75d98426cf29d1d52c418b8b9c41daf469d1f.
