@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.29.1 -> 1.29.2
-Date: Thu, 09 Oct 2025 14:30:48 +0000
-Message-ID: <449953.c3386159014@nixpkgs.nixlore.dev>
-In-Reply-To: <449953@nixpkgs.nixlore.dev>
-References: <449953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.30.0 -> 0.30.1
+Date: Thu, 09 Oct 2025 14:46:17 +0000
+Message-ID: <449956.r3319364760@nixpkgs.nixlore.dev>
+In-Reply-To: <449956@nixpkgs.nixlore.dev>
+References: <449956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449953#issuecomment-3386159014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449956#pullrequestreview-3319364760
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #450321
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
