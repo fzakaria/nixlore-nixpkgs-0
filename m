@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/61] apple-sdk: update darwinMinVersion to 14.0 and darwinSdkVersion to 14.4
-Date: Thu, 09 Oct 2025 17:20:03 +0000
-Message-ID: <447364.reopened.1760030403@nixpkgs.nixlore.dev>
-In-Reply-To: <447364@nixpkgs.nixlore.dev>
-References: <447364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 18.3.1 -> 18.4.0
+Date: Thu, 09 Oct 2025 21:38:16 +0000
+Message-ID: <447161.r3320720916@nixpkgs.nixlore.dev>
+In-Reply-To: <447161@nixpkgs.nixlore.dev>
+References: <447161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447161#pullrequestreview-3320720916
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
