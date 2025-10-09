@@ -1,23 +1,63 @@
-From: "Daviey" <Daviey@users.noreply.github.com>
+From: "Dave Walker" <dave@daviey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argtable: 3.2.2 -> 3.3.1
-Date: Thu, 09 Oct 2025 10:19:50 +0000
-Message-ID: <450237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argtable: 3.2.2 -> 3.3.1
+Date: Thu, 09 Oct 2025 10:19:51 +0000
+Message-ID: <450237.patch.f35a9674d132@nixpkgs.nixlore.dev>
+In-Reply-To: <450237@nixpkgs.nixlore.dev>
+References: <450237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450237/commits/f35a9674d132804953caab16848671d9d9471aa0
 X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #450223
+Fixes CMake 4 compatibility issue. The upstream PR that fixes this was
+included in v3.3.1 released on June 22, 2025.
 
-Updates argtable to v3.3.1 which includes the CMake 4 compatibility fix from upstream PR https://github.com/argtable/argtable3/pull/109.
+Upstream PR: https://github.com/argtable/argtable3/pull/109
 
-Also fixes broken paths in the .pc file that were introduced in the new version.
+Also fixes broken paths in the .pc file that were introduced in the new
+version.
 
-Tested by building the package on Linux.
-
+Fixes: #450223
+Signed-off-by: Dave Walker <dave@daviey.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450237
-base-commit: 004e1e03d90b74414f856d9ed3f4b828666d80e9
+ pkgs/by-name/ar/argtable/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ar/argtable/package.nix b/pkgs/by-name/ar/argtable/package.nix
+index 68b6d12d3891..c367ef15e547 100644
+--- a/pkgs/by-name/ar/argtable/package.nix
++++ b/pkgs/by-name/ar/argtable/package.nix
+@@ -7,14 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "argtable";
+-  version = "3.2.2";
+-  srcVersion = "v${finalAttrs.version}.f25c624";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "argtable";
+     repo = "argtable3";
+-    rev = finalAttrs.srcVersion;
+-    hash = "sha256-X89xFLDs6NEgjzzwy8kplvTgukQd/CV3Xa9A3JXecf4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IW4pqOHKjwxQEmv/V40kIRLin+bQE6PAlfJemFgi5bQ=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -27,6 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs tools/build
+   '';
+ 
++  postInstall = ''
++    # Fix broken paths in .pc file
++    substituteInPlace $out/lib/pkgconfig/argtable3.pc \
++      --replace-fail '//nix' '/nix'
++  '';
++
+   meta = {
+     homepage = "https://github.com/argtable/argtable3";
+     description = "Single-file, ANSI C command-line parsing library";
