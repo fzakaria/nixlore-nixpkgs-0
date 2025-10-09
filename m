@@ -1,21 +1,36 @@
-From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/rke2: merge code with nixos/k3s
-Date: Thu, 09 Oct 2025 04:44:57 +0000
-Message-ID: <447847.c3384100933@nixpkgs.nixlore.dev>
-In-Reply-To: <447847@nixpkgs.nixlore.dev>
-References: <447847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp-vulkan: 1.7.6 -> 1.8.0
+Date: Thu, 09 Oct 2025 05:08:56 +0000
+Message-ID: <447585.c3384135978@nixpkgs.nixlore.dev>
+In-Reply-To: <447585@nixpkgs.nixlore.dev>
+References: <447585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447847#issuecomment-3384100933
-X-GitHub-Login: stefan-bordei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447585#issuecomment-3384135978
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @zimbatm @stefan-bordei @NixOS/k3s Anyone else who could find the time to review this? I also think it should be merge-ready, but since it's such a big change I think it needs a few more maintainer approvals.
+## `nixpkgs-review` result
 
-Thank you so much for taking the time to do this work!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I will try to review this as it is indeed a big change but will need some time to go over it. (Sorry for not being that active while work was in progress, been caught up with other work).
+Command: `nixpkgs-review pr 447585`
+Commit: `ffe40d990068d6dd5601299caa09b19915509bfb`
 
-It would also be very nice if someone from the k3s side can review it as well.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- ffmpeg_8-full
+- ffmpeg_8-full.bin
+- ffmpeg_8-full.data
+- ffmpeg_8-full.dev
+- ffmpeg_8-full.doc
+- ffmpeg_8-full.lib
+- ffmpeg_8-full.man
+- galene-stt
+- whisper-cpp
+- whisper-cpp-vulkan
