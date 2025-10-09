@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "donn" <donn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ruby_3_4: 3.4.6 -> 3.4.7
-Date: Thu, 09 Oct 2025 07:22:58 +0000
-Message-ID: <450091.merged.1759994578@nixpkgs.nixlore.dev>
-In-Reply-To: <450091@nixpkgs.nixlore.dev>
-References: <450091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xemu: darwin support, add myself as maintainer
+Date: Thu, 09 Oct 2025 07:28:31 +0000
+Message-ID: <450201.c3384522248@nixpkgs.nixlore.dev>
+In-Reply-To: <450201@nixpkgs.nixlore.dev>
+References: <450201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450091
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450201#issuecomment-3384522248
+X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5da4a26309e796daa7ffca72df93dbe53b8164c7.
+Anything in particular you'd like us to test? Is there a free homebrew game we can run?
