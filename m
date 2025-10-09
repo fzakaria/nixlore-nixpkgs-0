@@ -1,15 +1,30 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: always include libc++ in the search path
-Date: Thu, 09 Oct 2025 11:13:44 +0000
-Message-ID: <445095.c3385370397@nixpkgs.nixlore.dev>
-In-Reply-To: <445095@nixpkgs.nixlore.dev>
-References: <445095@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Thu, 09 Oct 2025 16:32:10 +0000
+Message-ID: <445447.c3386621882@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445095#issuecomment-3385370397
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3386621882
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the commit message and PR description to clarify that this is not just for Darwin. Once checks pass, I’ll merge.
+I have a few more I've noticed that haven't yet been mentioned here, if it would be better to split them up that's also fine, all but one have not yet got tickets here.
+- [ ] clementine
+- [ ] multimon-ng
+- [ ] librepcb
+- [ ] flare
+- [ ] opendungeons
+- [ ] ringracers
+- [ ] unnamed-sdvx-clone
+- [ ] cubicsdr
+- [ ] dabtools
+- [ ] direwolf
+- [ ] freedv
+- [ ] amarok
+- [ ] [systemdgenie](https://github.com/NixOS/nixpkgs/issues/449509)
+- [ ] stacer
+- [ ] olive-editor
