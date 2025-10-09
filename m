@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix_2_29: drop
-Date: Thu, 09 Oct 2025 19:34:01 +0000
-Message-ID: <445335.c3387241931@nixpkgs.nixlore.dev>
-In-Reply-To: <445335@nixpkgs.nixlore.dev>
-References: <445335@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Thu, 09 Oct 2025 20:15:33 +0000
+Message-ID: <445447.c3387357940@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445335#issuecomment-3387241931
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3387357940
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra still needs to be fixed:
-
-```
-       >          7648|   hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_29; };
-```
+I think it's better to keep cmake4 as cmake and add a  cmake3 to make those old packages work. Many of those projects are old and won't get a fix upstream.
