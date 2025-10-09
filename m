@@ -1,57 +1,107 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.docling-jobkit: 1.8.1 -> 1.12.1
-Date: Thu, 09 Oct 2025 02:51:45 +0000
-Message-ID: <450153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.docling-jobkit: 1.8.1 -> 1.12.1
+Date: Thu, 09 Oct 2025 02:51:46 +0000
+Message-ID: <450153.patch.88d035d6a54c@nixpkgs.nixlore.dev>
+In-Reply-To: <450153@nixpkgs.nixlore.dev>
+References: <450153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450153/commits/88d035d6a54c938d1e81ee40fc83fee8d6cf19c7
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/docling-project/docling-jobkit/compare/v1.8.1...v1.12.1
-
-Also removing myself from package maintainer because I no longer actively use docling.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/docling-jobkit/default.nix | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450153
-base-commit: 4aff088dbfc569f2bfc42ecbe9016aa4802139ac
+diff --git a/pkgs/development/python-modules/docling-jobkit/default.nix b/pkgs/development/python-modules/docling-jobkit/default.nix
+index c4157254da97..81e845b953d3 100644
+--- a/pkgs/development/python-modules/docling-jobkit/default.nix
++++ b/pkgs/development/python-modules/docling-jobkit/default.nix
+@@ -6,22 +6,22 @@
+ 
+   # build-system
+   hatchling,
+-  poetry-core,
+ 
+   # dependencies
+   docling,
++  pydantic,
+   pydantic-settings,
+   typer,
+   boto3,
+   pandas,
+-  fastparquet,
+-  pyarrow,
+   httpx,
+ 
+   # optional dependencies
+   ray,
+   rq,
+   msgpack,
++  google-api-python-client,
++  google-auth-oauthlib,
+ 
+   # tests
+   pytestCheckHook,
+@@ -31,29 +31,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "docling-jobkit";
+-  version = "1.8.1";
++  version = "1.12.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "docling-project";
+     repo = "docling-jobkit";
+     tag = "v${version}";
+-    hash = "sha256-9DzQY/XMmx/8XP1bMYZYl+Bp7AVcYfuv3MtO6lvQ/24=";
++    hash = "sha256-uFISZDwj2F9O+3QQiOBApwaPD5ac8C+m+jm9o7SOBnI=";
+   };
+ 
+   build-system = [
+     hatchling
+-    poetry-core
+   ];
+ 
+   dependencies = [
+     docling
++    pydantic
+     pydantic-settings
+     typer
+     boto3
+     pandas
+-    fastparquet
+-    pyarrow
+     httpx
+   ];
+ 
+@@ -63,12 +61,16 @@ buildPythonPackage rec {
+       rq
+       msgpack
+     ];
++    gdrive = [
++      google-api-python-client
++      google-auth-oauthlib
++    ];
+   };
+ 
+   pythonRelaxDeps = [
+     "boto3"
+     "pandas"
+-    "pyarrow"
++    "pydantic"
+   ];
+ 
+   pythonImportsCheck = [
+@@ -102,6 +104,6 @@ buildPythonPackage rec {
+     description = "Running a distributed job processing documents with Docling";
+     homepage = "https://github.com/docling-project/docling-jobkit";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ codgician ];
++    maintainers = [ ];
+   };
+ }
