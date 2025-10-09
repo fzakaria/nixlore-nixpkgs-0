@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oterm: 0.14.4 -> 0.14.5
-Date: Thu, 09 Oct 2025 17:22:59 +0000
-Message-ID: <450371.patch.ba3d6553231f@nixpkgs.nixlore.dev>
-In-Reply-To: <450371@nixpkgs.nixlore.dev>
-References: <450371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jetty: 12.1.1 -> 12.1.2
+Date: Thu, 09 Oct 2025 17:23:08 +0000
+Message-ID: <450372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450371/commits/ba3d6553231fa2e26cc1ceecec95158e28217895
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #449998.
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index dfba9a7f9f3e..d7f2bc809bb5 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "oterm";
--  version = "0.14.4";
-+  version = "0.14.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggozad";
-     repo = "oterm";
-     tag = version;
--    hash = "sha256-zTRCAg5BjwdP2s1LZrOjLctqYe/jX4Mc3gK+IwVoLR4=";
-+    hash = "sha256-g1ko9xpZ5OUK8isp/FE/1Ye9IjO4QpAoTbLTGwnpenY=";
-   };
- 
-   pythonRelaxDeps = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450372
+base-commit: c1fd9fcbe4840f2e6ebb7deb511bafb7851f7441
