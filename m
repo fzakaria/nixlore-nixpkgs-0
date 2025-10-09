@@ -1,49 +1,53 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-desktop: mark broken
-Date: Thu, 09 Oct 2025 08:37:49 +0000
-Message-ID: <450214.patch.4c675a1d128d@nixpkgs.nixlore.dev>
-In-Reply-To: <450214@nixpkgs.nixlore.dev>
-References: <450214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xemu: darwin support, add myself as maintainer
+Date: Thu, 09 Oct 2025 08:40:17 +0000
+Message-ID: <450201.c3384773420@nixpkgs.nixlore.dev>
+In-Reply-To: <450201@nixpkgs.nixlore.dev>
+References: <450201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450214/commits/4c675a1d128dd13127f42f181a91661d38456fae
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450201#issuecomment-3384773420
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinny-desktop/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index f6414f19a199..781874685b5f 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -10,7 +10,7 @@
-   pkg-config,
-   openssl,
-   glib-networking,
--  webkitgtk_4_0,
-+  webkitgtk_4_1,
-   jq,
-   moreutils,
- }:
-@@ -79,7 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     glib-networking
-     openssl
--    webkitgtk_4_0
-+    webkitgtk_4_1
-   ];
- 
-   meta = {
-@@ -92,5 +92,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.agpl3Only;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "cinny";
-+    # Waiting for update to Tauri v2, webkitgtk_4_0 is deprecated
-+    # See https://github.com/cinnyapp/cinny-desktop/issues/398 and https://github.com/NixOS/nixpkgs/pull/450065
-+    broken = true;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450201`
+Commit: [`55ff5b2203e7a851a06ee7272fed087fa8d93273`](https://github.com/NixOS/nixpkgs/commit/55ff5b2203e7a851a06ee7272fed087fa8d93273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ff5b2203e7a851a06ee7272fed087fa8d93273..pull/450201/head))
+Merge: [`76f18cb34e725e7e08319ef8e41bfee838ae9448`](https://github.com/NixOS/nixpkgs/commit/76f18cb34e725e7e08319ef8e41bfee838ae9448)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18369766432
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xemu
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xemu
