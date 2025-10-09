@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.8.1 -> 4.8.3
-Date: Thu, 09 Oct 2025 17:18:54 +0000
-Message-ID: <450366.merged.1760030334@nixpkgs.nixlore.dev>
-In-Reply-To: <450366@nixpkgs.nixlore.dev>
-References: <450366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nirius: 0.4.3 -> 0.5.4
+Date: Thu, 09 Oct 2025 17:19:56 +0000
+Message-ID: <450266.c3386836307@nixpkgs.nixlore.dev>
+In-Reply-To: <450266@nixpkgs.nixlore.dev>
+References: <450266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450366
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450266#issuecomment-3386836307
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2808a28067d8178129080eadc3f548c409cec0f.
+Built, tested, and functional locally. Reviewed the commit log since 0.4.3 to confirm it looks good.
+
+@NixOS/nixpkgs-merge-bot merge
