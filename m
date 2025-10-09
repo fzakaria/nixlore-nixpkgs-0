@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fondfinnel" <fondfinnel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.equinox: 0.13.1 -> 0.13.2
-Date: Thu, 09 Oct 2025 21:01:12 +0000
-Message-ID: <450252.merged.1760043672@nixpkgs.nixlore.dev>
-In-Reply-To: <450252@nixpkgs.nixlore.dev>
-References: <450252@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: taglib_extras
+Date: Thu, 09 Oct 2025 21:01:44 +0000
+Message-ID: <450083.c3387477744@nixpkgs.nixlore.dev>
+In-Reply-To: <450083@nixpkgs.nixlore.dev>
+References: <450083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450252
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450083#issuecomment-3387477744
+X-GitHub-Login: fondfinnel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdc080accea0dbf6a67e0a015a327d3fc4957114.
+Sounds good, thanks all.
