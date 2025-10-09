@@ -1,66 +1,82 @@
 From: "hotburger" <33610620+hotburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/searx: unify config file locations
-Date: Thu, 09 Oct 2025 21:35:45 +0000
-Message-ID: <450453.patch.bbc3c796bae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/searx: rename settingsFile to settingsPath
+Date: Thu, 09 Oct 2025 21:35:46 +0000
+Message-ID: <450453.patch.0e10ab2b40f8@nixpkgs.nixlore.dev>
 In-Reply-To: <450453@nixpkgs.nixlore.dev>
 References: <450453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453/commits/bbc3c796bae64cab6ae9de1b4e3ea6075dcaf38a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453/commits/0e10ab2b40f84e7d59ffaf97d244391df8094a6a
 X-GitHub-Login: alliumm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/searx.nix | 28 +++++++++++----------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+ nixos/modules/services/networking/searx.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index b5d32aa2213a..5a38da1e059c 100644
+index 5a38da1e059c..dc31c10c9874 100644
 --- a/nixos/modules/services/networking/searx.nix
 +++ b/nixos/modules/services/networking/searx.nix
-@@ -31,10 +31,22 @@ let
-   generateConfig = ''
-     cd ${runDir}
+@@ -142,19 +142,19 @@ in
+         '';
+       };
  
--    # write NixOS settings as JSON
-+    # write NixOS settings
-     (
-       umask 077
--      ${pkgs.envsubst}/bin/envsubst < ${settingsFile} > settings.yml
-+      ${lib.getExe pkgs.envsubst} < ${settingsFile} > settings.yml
-+      ${
-+        if (cfg.faviconsSettings != { }) then
-+          "ln -sf ${faviconsSettingsFile} favicons.toml"
-+        else
-+          "rm -f favicons.toml"
-+      }
-+      ${
-+        if (cfg.limiterSettings != { }) then
-+          "ln -sf ${limiterSettingsFile} limiter.toml"
-+        else
-+          "rm -f limiter.toml"
-+      }
-     )
-   '';
- in
-@@ -263,17 +275,7 @@ in
-       }
-     ];
+-      settingsFile = mkOption {
++      settingsPath = mkOption {
+         type = types.path;
+-        default = "${runDir}/settings.yml";
++        default = runDir;
+         description = ''
+-          The path of the Searx server settings.yml file.
+-          If no file is specified, a default file is used (default config file has debug mode enabled).
++          The path of the SearXNG settings directory or the settings.yml file.
++          If no path is specified, a default one is used (default config file has debug mode enabled).
  
--    environment = {
--      etc = {
--        "searxng/favicons.toml" = lib.mkIf (cfg.faviconsSettings != { }) {
--          source = faviconsSettingsFile;
--        };
--        "searxng/limiter.toml" = lib.mkIf (cfg.limiterSettings != { }) {
--          source = limiterSettingsFile;
--        };
--      };
--      systemPackages = [ cfg.package ];
--    };
-+    environment.systemPackages = [ cfg.package ];
+           ::: {.note}
+           Setting this options overrides [](#opt-services.searx.settings).
+           :::
  
-     services = {
-       nginx = lib.mkIf cfg.configureNginx {
+           ::: {.warning}
+-          This file, along with any secret key it contains, will be copied into the world-readable Nix store.
++          This path, along with any secret keys it contains, will be copied into the world-readable Nix store.
+           :::
+         '';
+       };
+@@ -263,6 +263,7 @@ in
+   };
+ 
+   imports = [
++    (mkRenamedOptionModule [ "services" "searx" "settingsFile" ] [ "services" "searx" "settingsPath" ])
+     (mkRenamedOptionModule [ "services" "searx" "configFile" ] [ "services" "searx" "settingsFile" ])
+     (mkRenamedOptionModule [ "services" "searx" "runInUwsgi" ] [ "services" "searx" "configureUwsgi" ])
+   ];
+@@ -339,7 +340,7 @@ in
+           enable-threads = true;
+           module = "searx.webapp";
+           env = [
+-            "SEARXNG_SETTINGS_PATH=${cfg.settingsFile}"
++            "SEARXNG_SETTINGS_PATH=${cfg.settingsPath}"
+           ];
+           buffer-size = 32768;
+           pythonPackages = _: [ cfg.package ];
+@@ -390,7 +391,7 @@ in
+           EnvironmentFile = cfg.environmentFile;
+         };
+         environment = {
+-          SEARXNG_SETTINGS_PATH = cfg.settingsFile;
++          SEARXNG_SETTINGS_PATH = cfg.settingsPath;
+         };
+       };
+ 
+@@ -399,7 +400,7 @@ in
+         after = [ "searx-init.service" ];
+         restartTriggers = [
+           cfg.package
+-          cfg.settingsFile
++          cfg.settingsPath
+         ]
+         ++ lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+       };
