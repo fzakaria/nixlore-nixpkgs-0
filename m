@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc{948,967,984,9102,9103,9121,9122}: backport patches for LLVM support
-Date: Wed, 08 Oct 2025 19:14:30 +0000
-Message-ID: <440774.c3382876562@nixpkgs.nixlore.dev>
-In-Reply-To: <440774@nixpkgs.nixlore.dev>
-References: <440774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: add onion service unix sockets to BindPaths
+Date: Thu, 09 Oct 2025 10:16:23 +0000
+Message-ID: <440889.r3318217261@nixpkgs.nixlore.dev>
+In-Reply-To: <440889@nixpkgs.nixlore.dev>
+References: <440889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774#issuecomment-3382876562
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440889#pullrequestreview-3318217261
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another one that would ideally be done before, that is https://github.com/NixOS/nixpkgs/pull/440976. I think we can do both of these and have a significantly simpler bootstrap story.
+Approved.
+
+LGTM, thanks!
+
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>
