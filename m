@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gitlab-runner: 18.3.1 -> 18.4.0
-Date: Thu, 09 Oct 2025 22:01:34 +0000
-Message-ID: <450457.merged.1760047294@nixpkgs.nixlore.dev>
-In-Reply-To: <450457@nixpkgs.nixlore.dev>
-References: <450457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txtpbfmt: 0-unstable-2025-09-03 -> 0-unstable-2025-10-02
+Date: Thu, 09 Oct 2025 22:01:36 +0000
+Message-ID: <450159.r3320766894@nixpkgs.nixlore.dev>
+In-Reply-To: <450159@nixpkgs.nixlore.dev>
+References: <450159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450457
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450159#pullrequestreview-3320766894
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8eb52d78ecbc1cbeb8f9bedc637e19a797bea7bf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
