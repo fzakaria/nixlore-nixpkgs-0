@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dgalaavy" <dgalaavy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.31.6 -> 1.31.7
-Date: Thu, 09 Oct 2025 13:56:05 +0000
-Message-ID: <449170.c3386000825@nixpkgs.nixlore.dev>
-In-Reply-To: <449170@nixpkgs.nixlore.dev>
-References: <449170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.qiskit: 2.1.1 -> 2.2.1
+Date: Thu, 09 Oct 2025 14:05:35 +0000
+Message-ID: <449244.c3386039097@nixpkgs.nixlore.dev>
+In-Reply-To: <449244@nixpkgs.nixlore.dev>
+References: <449244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449170#issuecomment-3386000825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449244#issuecomment-3386039097
+X-GitHub-Login: dgalaavy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #450296
+See also the following PR:
+#357208
+For me that PR works, Qiskit is installed fine, just the other packages like qiskit-aer are still broken
