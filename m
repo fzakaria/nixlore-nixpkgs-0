@@ -1,19 +1,28 @@
-From: "thenonameguy" <thenonameguy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.9.1 -> 1.10
-Date: Thu, 09 Oct 2025 19:04:08 +0000
-Message-ID: <449555.r3320293640@nixpkgs.nixlore.dev>
-In-Reply-To: <449555@nixpkgs.nixlore.dev>
-References: <449555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] skytemple, armips: fix compilation and remove indirectly vulnerable webkitgtk_4_0
+Date: Thu, 09 Oct 2025 19:08:09 +0000
+Message-ID: <449192.rc2417721132@nixpkgs.nixlore.dev>
+In-Reply-To: <449192.patch.9561eb6ddf33@nixpkgs.nixlore.dev>
+References: <449192@nixpkgs.nixlore.dev> <449192.patch.9561eb6ddf33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449555#pullrequestreview-3320293640
-X-GitHub-Login: thenonameguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192#discussion_r2417721132
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+> @@ -28,7 +28,8 @@ buildPythonPackage rec {
+> 
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail "scikit-build-core>=0.10.7, < 0.11" "scikit-build-core"
+> +      --replace-fail "scikit-build-core>=0.10.7, < 0.11" "scikit-build-core" \
+> +      --replace-fail "pybind11>=2.13.6, < 2.14" "pybind11"
 
-Eagerly waiting for this to land 👍
-
-Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>
+```suggestion
+      --replace-fail "pybind11>=2.13.6, < 2.14" "pybind11" \
+      --replace-fail "scikit-build-core>=0.10.7, < 0.11" "scikit-build-core"
+```
+gives a smaller diff
