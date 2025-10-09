@@ -1,31 +1,31 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atlantis: init
-Date: Thu, 09 Oct 2025 13:09:10 +0000
-Message-ID: <438725.rc2416744963@nixpkgs.nixlore.dev>
-In-Reply-To: <438725.patch.7fb299e9ba6d@nixpkgs.nixlore.dev>
-References: <438725@nixpkgs.nixlore.dev> <438725.patch.7fb299e9ba6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash-clipboard: init at 0.4.0; init module
+Date: Thu, 09 Oct 2025 16:08:07 +0000
+Message-ID: <438722.rc2417267871@nixpkgs.nixlore.dev>
+In-Reply-To: <438722.patch.559fff38d00f@nixpkgs.nixlore.dev>
+References: <438722@nixpkgs.nixlore.dev> <438722.patch.559fff38d00f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438725#discussion_r2416744963
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438722#discussion_r2417267871
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/atlantis.nix b/nixos/modules/services/web-apps/atlantis.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/nixos/modules/services/misc/stash-clipboard.nix b/nixos/modules/services/misc/stash-clipboard.nix
+> @@ -0,0 +1,75 @@
 > [...]
+> +      '';
+> +    };
 > +  };
 > +
-> +  config = lib.mkIf cfg.enable {
+> +  config = mkIf cfg.enable {
 > +    environment.systemPackages = [ cfg.package ];
-> +
 > +    systemd = {
-> +      services.atlantis = {
-> +        description = "Atlantis service";
-
-Consider fleshing this out a bit, in accordance with https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html#Description=
+> +      packages = [ cfg.package ];
 
 ```suggestion
-        description = "Atlantis Terraform Pull Request Automation Service";
 ```
+
+This does nothing because the package doesn't provide a systemd service.
+And if you were to use the upstream service (https://github.com/NotAShelf/stash/blob/main/vendor/stash.service) that would in turn require extra effort to override here.
