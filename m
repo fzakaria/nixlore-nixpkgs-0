@@ -1,15 +1,15 @@
-From: "Masrepus" <Masrepus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-cli: Fix CMake 4 build issue
-Date: Thu, 09 Oct 2025 05:03:42 +0000
-Message-ID: <449631.c3384127339@nixpkgs.nixlore.dev>
-In-Reply-To: <449631@nixpkgs.nixlore.dev>
-References: <449631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tor-browser_14.5.7_=E2=86=92_14.5.8?=
+Date: Thu, 09 Oct 2025 05:05:15 +0000
+Message-ID: <450031.closed.1759986315@nixpkgs.nixlore.dev>
+In-Reply-To: <450031@nixpkgs.nixlore.dev>
+References: <450031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449631#issuecomment-3384127339
-X-GitHub-Login: Masrepus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450031
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, makes sense!
+Closed.
