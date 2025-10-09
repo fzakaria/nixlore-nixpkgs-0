@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 12.1.1 -> 12.1.2
-Date: Thu, 09 Oct 2025 17:22:20 +0000
-Message-ID: <449998.merged.1760030540@nixpkgs.nixlore.dev>
-In-Reply-To: <449998@nixpkgs.nixlore.dev>
-References: <449998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.filesystem.listFilesRecursive: only flatten once
+Date: Thu, 09 Oct 2025 17:22:43 +0000
+Message-ID: <449744.merged.1760030563@nixpkgs.nixlore.dev>
+In-Reply-To: <449744@nixpkgs.nixlore.dev>
+References: <449744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449998
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449744
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 394471bd517af69755fcb56c87a840322f9bec90.
+Merged into master as b364a40a6bd3a43f206fac8254f07c2595d4da00.
