@@ -1,62 +1,32 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fetchpatch: add tests for hunks
-Date: Thu, 09 Oct 2025 07:57:15 +0000
-Message-ID: <450207.patch.03ff9b06537b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: add hunks to fetchpatch
+Date: Thu, 09 Oct 2025 07:57:16 +0000
+Message-ID: <450207.patch.b6659f5d61f3@nixpkgs.nixlore.dev>
 In-Reply-To: <450207@nixpkgs.nixlore.dev>
 References: <450207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450207/commits/03ff9b06537b95477d8cfb9a2cff00c10809ab27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450207/commits/b6659f5d61f337ec2f7471a40baae7398a3c02b1
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchpatch/tests.nix | 26 ++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ doc/build-helpers/fetchers.chapter.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/build-support/fetchpatch/tests.nix b/pkgs/build-support/fetchpatch/tests.nix
-index 77fe380d9710..3e79e9dd5469 100644
---- a/pkgs/build-support/fetchpatch/tests.nix
-+++ b/pkgs/build-support/fetchpatch/tests.nix
-@@ -24,18 +24,34 @@ in
-         "sha256-KlmIbixcds6GyKYt1fx5BxDIrU7msrgDdYo9Va/KJR4=";
-   };
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index 62c38ec4c59e..e5ec5f93888b 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -699,6 +699,9 @@ MSCREATE.DIR  PINBALL.DOC  PINBALL.MID	Sounds	     WAVEMIX.INF
+ - `extraPrefix`: Prefix pathnames by this string.
+ - `excludes`: Exclude files matching these patterns (applies after the above arguments).
+ - `includes`: Include only files matching these patterns (applies after the above arguments).
++- `hunks`: Choose the specified hunks from each file (applies after the above arguments).
++  Note that you can specify a list of numbers or ranges of numbers
++  (for example, `[ 1 2 3 4 ]`, `[ "1-4" ]`, `[ "-4" ]`, or `[ "1-" ]` would all be the same effective range in a patch applying 4 hunks to a single file).
+ - `revert`: Revert the patch.
  
-+  hunks = testers.invalidateFetcherByDrvHash fetchpatch {
-+    url = "https://github.com/openssh/openssh-portable/commit/35d5917652106aede47621bb3f64044604164043.patch";
-+    stripLen = 1;
-+    hunks = [
-+      2
-+      3
-+      4
-+      5
-+      6
-+      7
-+    ];
-+    sha256 =
-+      if isFetchpatch2 then
-+        "sha256-SXJALY4zC4y/ZV7uVglf+XB5cpC5tS4M8QDGlFRmcFM="
-+      else
-+        "sha256-MV7uGgA1ESMR7W6H5FjAIxKcpySdQjWB+L2zaHjd96M=";
-+  };
-+
-   full = testers.invalidateFetcherByDrvHash fetchpatch {
-     url = "https://github.com/boostorg/math/commit/7d482f6ebc356e6ec455ccb5f51a23971bf6ce5b.patch";
-     relative = "test";
-     stripLen = 1;
-     extraPrefix = "foo/bar/";
-     excludes = [ "foo/bar/bernoulli_no_atomic_mp.cpp" ];
-+    # Should result in no change.
-+    hunks = [ "1-" ];
-     revert = true;
--    sha256 =
--      if isFetchpatch2 then
--        "sha256-+UKmEbr2rIAweCav/hR/7d4ZrYV84ht/domTrHtm8sM="
--      else
--        "sha256-+UKmEbr2rIAweCav/hR/7d4ZrYV84ht/domTrHtm8sM=";
-+    sha256 = "sha256-+UKmEbr2rIAweCav/hR/7d4ZrYV84ht/domTrHtm8sM=";
-   };
- 
-   decode = testers.invalidateFetcherByDrvHash fetchpatch {
+ Note that because the checksum is computed after applying these effects, using or modifying these arguments will have no effect unless the `hash` argument is changed as well.
