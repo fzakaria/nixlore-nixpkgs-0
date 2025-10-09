@@ -1,55 +1,52 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openssh_{hpn,gssapi}: 10.0p2 -> 10.1p1
-Date: Thu, 09 Oct 2025 06:53:49 +0000
-Message-ID: <450199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openssh_hpn: 10.0p2 -> 10.1p1
+Date: Thu, 09 Oct 2025 06:53:50 +0000
+Message-ID: <450199.patch.8f2d926d35ed@nixpkgs.nixlore.dev>
+In-Reply-To: <450199@nixpkgs.nixlore.dev>
+References: <450199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450199/commits/8f2d926d35ed9629288b09a1429adff934f71584
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update openssh_hpn and openssh_gssapi now that patches are out.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/networking/openssh/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450199
-base-commit: 2e4679703a4d83c6af5d26d12c861c822be5f6b8
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 47f215c6e7f9..fe5fe3fd59b2 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -50,17 +50,17 @@ in
+ 
+   openssh_hpn = common rec {
+     pname = "openssh-with-hpn";
+-    version = "10.0p2";
++    version = "10.1p1";
+     extraDesc = " with high performance networking patches";
+ 
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
++      hash = "sha256-ufx6K4JXlGem8vQ+SoHI4d/aYU3bT5slWq/XAgu/B1g=";
+     };
+ 
+     extraPatches =
+       let
+-        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/dde9561b3ff73639aeebe8ec33ad52ecca0bf58d/security/openssh-portable/files/extra-patch-hpn";
++        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/7d4f03d56d19a19a15399a03b3ceca8a0f5924b4/security/openssh-portable/files/extra-patch-hpn";
+       in
+       [
+         ./ssh-keysign-8.5.patch
+@@ -71,7 +71,7 @@ in
+           inherit url;
+           stripLen = 1;
+           excludes = [ "channels.c" ];
+-          hash = "sha256-0HQAacNdvqX+7CTDhkbgAyb0WbqnnH6iAYQBFh8XenA=";
++          hash = "sha256-BGR0Jn1JoD/0q9/TKjygg9C3UWeVf0R2DrH0esMzmpY=";
+         })
+ 
+         (fetchpatch {
