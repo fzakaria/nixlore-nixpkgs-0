@@ -1,45 +1,35 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] armTrustedFirmwareRK3399 fix compilation
-Date: Thu, 09 Oct 2025 09:11:41 +0000
-Message-ID: <450220.patch.64bf0c2cada6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uboot: 2025.07 -> 2025.10
+Date: Thu, 09 Oct 2025 09:11:42 +0000
+Message-ID: <450220.patch.3b680a275ecb@nixpkgs.nixlore.dev>
 In-Reply-To: <450220@nixpkgs.nixlore.dev>
 References: <450220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450220/commits/64bf0c2cada67d4959409d664ca8797e583b7a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450220/commits/3b680a275ecb4931c5b2e667a391d00f43e97bff
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure was introduced by ccc56d1a79ff2a0f528cecf5e36eb76beaacc8c0.
 ---
- pkgs/misc/arm-trusted-firmware/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/misc/uboot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-index b3b43b9a78c8..c813e6e94b10 100644
---- a/pkgs/misc/arm-trusted-firmware/default.nix
-+++ b/pkgs/misc/arm-trusted-firmware/default.nix
-@@ -98,8 +98,19 @@ let
-         hardeningDisable = [ "all" ];
-         dontStrip = true;
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 559da3d2c48d..b88fb6bc6b35 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -34,10 +34,10 @@
+ }@pkgs:
  
--        # breaks secondary CPU bringup on at least RK3588, maybe others
--        env.NIX_CFLAGS_COMPILE = "-fomit-frame-pointer";
-+        env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
-+          # breaks secondary CPU bringup on at least RK3588, maybe others
-+          "-fomit-frame-pointer"
-+
-+          # Breaks compilation of armTrustedFirmwareRK3399:
-+          # /nix/store/hash-arm-none-eabi-binutils-2.44/bin/arm-none-eabi-ld: /build/source/build/rk3399/release/m0/rk3399m0.elf: error: PHDR segment not covered by LOAD segment
-+          #
-+          # This was caused by ccc56d1a79ff2a0f528cecf5e36eb76beaacc8c0 adding the flag `--enable-default-pie`.
-+          # According to https://trustedfirmware-a.readthedocs.io/en/v2.2/getting_started/user-guide.html,
-+          # Trusted Firmware-A has an option called ENABLE_PIE, which is turned off by default.
-+          # Someone with more knowledge of the implications can try using that option instead.
-+          "-no-pie"
-+        ];
+ let
+-  defaultVersion = "2025.07";
++  defaultVersion = "2025.10";
+   defaultSrc = fetchurl {
+     url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
+-    hash = "sha256-D5M/bFpCaJW/MG6T5qxTxghw5LVM2lbZUhG+yZ5jvsc=";
++    hash = "sha256-tPAyhI5WzI8hOtWfkTLAhNu7YyvCkXbQJOWCIODv30o=";
+   };
  
-         meta =
-           with lib;
+   # Dependencies for the tools need to be included as either native or cross,
