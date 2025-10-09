@@ -1,17 +1,15 @@
-From: "jeremystucki" <jeremystucki@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [25.05] immich: 1.142.0 -> 2.0.1
-Date: Thu, 09 Oct 2025 07:20:13 +0000
-Message-ID: <450192.r3317542950@nixpkgs.nixlore.dev>
-In-Reply-To: <450192@nixpkgs.nixlore.dev>
-References: <450192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ruby_3_4: 3.4.6 -> 3.4.7
+Date: Thu, 09 Oct 2025 07:22:58 +0000
+Message-ID: <450091.merged.1759994578@nixpkgs.nixlore.dev>
+In-Reply-To: <450091@nixpkgs.nixlore.dev>
+References: <450091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450192#pullrequestreview-3317542950
-X-GitHub-Login: jeremystucki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450091
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jeremystucki <jeremystucki@users.noreply.github.com>
+Merged into release-25.05 as 5da4a26309e796daa7ffca72df93dbe53b8164c7.
