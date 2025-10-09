@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: use apply to override package
-Date: Wed, 01 Oct 2025 19:10:55 +0000
-Message-ID: <428418.merged.1759345855@nixpkgs.nixlore.dev>
-In-Reply-To: <428418@nixpkgs.nixlore.dev>
-References: <428418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] listmonk: 3.0.0 -> 5.1.0
+Date: Thu, 09 Oct 2025 10:45:24 +0000
+Message-ID: <428070.c3385278197@nixpkgs.nixlore.dev>
+In-Reply-To: <428070@nixpkgs.nixlore.dev>
+References: <428070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428418
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428070#issuecomment-3385278197
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99b9c9c053b26e146e0b8f536f004bd5c0eee024.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428070`
+Commit: `6125e6b147fa29abd2e22363b37ec2554f341a91`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- listmonk
