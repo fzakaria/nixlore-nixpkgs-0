@@ -1,15 +1,18 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvnBuild: deprecate phases
-Date: Tue, 07 Oct 2025 19:31:56 +0000
-Message-ID: <435091.c3378429345@nixpkgs.nixlore.dev>
-In-Reply-To: <435091@nixpkgs.nixlore.dev>
-References: <435091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/profiles/bashless: init
+Date: Thu, 09 Oct 2025 16:56:09 +0000
+Message-ID: <435428.r3319843729@nixpkgs.nixlore.dev>
+In-Reply-To: <435428@nixpkgs.nixlore.dev>
+References: <435428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435091#issuecomment-3378429345
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435428#pullrequestreview-3319843729
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding @NixOS/java for their wisdom.
+Please retarget to staging-nixos since this causes a rebuild of all nixos tests.
+Everything in there will usually be merged with the next kernel update, i.e. ~weekly.
+
+See also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests
