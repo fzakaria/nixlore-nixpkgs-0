@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: awscli2
-Date: Thu, 09 Oct 2025 21:13:39 +0000
-Message-ID: <449266.closed.1760044419@nixpkgs.nixlore.dev>
-In-Reply-To: <449266@nixpkgs.nixlore.dev>
-References: <449266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mopsa: use LLVM 19
+Date: Thu, 09 Oct 2025 21:29:56 +0000
+Message-ID: <449472.merged.1760045396@nixpkgs.nixlore.dev>
+In-Reply-To: <449472@nixpkgs.nixlore.dev>
+References: <449472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449266
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449472
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 816f9885e99dcb9cea4e3ec6b59becbc33d1e1ba.
