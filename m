@@ -1,37 +1,19 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shader-slang: 2025.17.2 -> 2025.18.2
-Date: Thu, 09 Oct 2025 14:27:44 +0000
-Message-ID: <450298.r3319288757@nixpkgs.nixlore.dev>
-In-Reply-To: <450298@nixpkgs.nixlore.dev>
-References: <450298@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mautrix-whatsapp: legacy config fails to migrate
+Date: Thu, 09 Oct 2025 14:28:21 +0000
+Message-ID: <450210.c3386149229@nixpkgs.nixlore.dev>
+In-Reply-To: <450210@nixpkgs.nixlore.dev>
+References: <450210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450298#pullrequestreview-3319288757
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450210#issuecomment-3386149229
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+3 days ago #420722 got backported to `release-25.05` via #446155.
+`nixos-unstable` still needs to get updated.
 
-Amazing! I built and tested this on `aarch64-darwin` with this example:
-
-```slang
-export __extern_cpp int main()
-{
-    printf("Hello, world!\n");
-    return 0;
-}
-```
-
-For example, via `mkShell` with `hardeningDisable = [ "format" ]`:
-
-```sh
-slangc hello.slang -target executable -o hello && ./hello
-```
-
-> @samestep as you practically already are a co-maintainer of this package, do you mind if I add you officially?
-
-Works for me!
-
-Reviewed-by: samestep <samestep@users.noreply.github.com>
+From my understanding, this happens automatically via hydra like `master` to `nixos-unstable`.
+So this issue should resolve itself soon. I could be wrong though.
