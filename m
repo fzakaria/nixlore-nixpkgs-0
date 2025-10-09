@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.channels-redis: 4.2.1 -> 4.3.0
-Date: Thu, 09 Oct 2025 22:59:31 +0000
-Message-ID: <450483.patch.8cd2a8b377ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.channels-redis: modernize
+Date: Thu, 09 Oct 2025 22:59:32 +0000
+Message-ID: <450483.patch.ba67692da30a@nixpkgs.nixlore.dev>
 In-Reply-To: <450483@nixpkgs.nixlore.dev>
 References: <450483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450483/commits/8cd2a8b377ed82e12d2bc34e113241319c11e48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450483/commits/ba67692da30ae557774e20b598c0bd2c5a907736
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/channels-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/channels-redis/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/channels-redis/default.nix b/pkgs/development/python-modules/channels-redis/default.nix
-index eb92f4272fa0..f596113b56eb 100644
+index f596113b56eb..242520999b35 100644
 --- a/pkgs/development/python-modules/channels-redis/default.nix
 +++ b/pkgs/development/python-modules/channels-redis/default.nix
-@@ -13,7 +13,7 @@
+@@ -6,9 +6,8 @@
+   cryptography,
+   fetchFromGitHub,
+   msgpack,
+-  pythonOlder,
+-  redis,
+   setuptools,
++  redis,
+ }:
  
  buildPythonPackage rec {
-   pname = "channels-redis";
--  version = "4.2.1";
-+  version = "4.3.0";
+@@ -16,8 +15,6 @@ buildPythonPackage rec {
+   version = "4.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "django";
      repo = "channels_redis";
-     tag = version;
--    hash = "sha256-jQkpuOQNU2KCWavXSE/n8gdpQhhAafQbZYfbX71Rcds=";
-+    hash = "sha256-zn313s1rzypSR5D3iE/05PeBQkx/Se/yaA3NS9BY//Y=";
+@@ -47,7 +44,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Redis-backed ASGI channel layer implementation";
+     homepage = "https://github.com/django/channels_redis/";
+-    changelog = "https://github.com/django/channels_redis/blob/${version}/CHANGELOG.txt";
++    changelog = "https://github.com/django/channels_redis/blob/${src.tag}/CHANGELOG.txt";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ mmai ];
    };
- 
-   build-system = [ setuptools ];
