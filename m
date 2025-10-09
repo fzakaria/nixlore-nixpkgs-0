@@ -1,27 +1,28 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.83.109 -> 1.83.112
-Date: Thu, 09 Oct 2025 05:26:06 +0000
-Message-ID: <450128.c3384185277@nixpkgs.nixlore.dev>
-In-Reply-To: <450128@nixpkgs.nixlore.dev>
-References: <450128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openzl: init at 0.1.0
+Date: Thu, 09 Oct 2025 05:27:54 +0000
+Message-ID: <450160.rc2415607049@nixpkgs.nixlore.dev>
+In-Reply-To: <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
+References: <450160@nixpkgs.nixlore.dev> <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450128#issuecomment-3384185277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450160#discussion_r2415607049
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openzl/package.nix b/pkgs/by-name/op/openzl/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  cmakeMinimal,
+> +  fetchFromGitHub,
+> +  ninja,
+> +  enableTools ? true,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450128`
-Commit: `fde7012581ae066c98b54446293a405ff4838984`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
+Why make it optional?
+```suggestion
+```
+You can use different outputs.
