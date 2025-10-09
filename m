@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ettercap: 0.8.3.1 -> 0.8.4-unstable-2025-07-16
-Date: Thu, 09 Oct 2025 12:33:34 +0000
-Message-ID: <450238.rc2416642870@nixpkgs.nixlore.dev>
-In-Reply-To: <450238.patch.689802620f08@nixpkgs.nixlore.dev>
-References: <450238@nixpkgs.nixlore.dev> <450238.patch.689802620f08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfect_dark: 0-unstable-2025-08-25 -> 0-unstable-2025-10-08
+Date: Thu, 09 Oct 2025 12:34:16 +0000
+Message-ID: <450260.c3385662741@nixpkgs.nixlore.dev>
+In-Reply-To: <450260@nixpkgs.nixlore.dev>
+References: <450260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450238#discussion_r2416642870
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450260#issuecomment-3385662741
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/ettercap/package.nix b/pkgs/by-name/et/ettercap/package.nix
-> @@ -1,72 +1,68 @@
-> [...]
->    ];
->  
->    preConfigure = ''
-> -    substituteInPlace CMakeLists.txt --replace /etc \$\{INSTALL_PREFIX\}/etc \
-> -                                     --replace /usr \$\{INSTALL_PREFIX\}
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace-fail /etc \$\{INSTALL_PREFIX\}/etc \
-> +      --replace-fail /usr \$\{INSTALL_PREFIX\}
+## `nixpkgs-review` result
 
-Would be nice to upstream this
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450260`
+Commit: `fcbec607948067351f83652a7fc49ddf7949c44c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- perfect_dark
