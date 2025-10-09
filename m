@@ -1,70 +1,27 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: revolt-desktop: Rebrand/Rename: Update references from revoltchat to stoatchat
-Date: Thu, 09 Oct 2025 10:29:32 +0000
-Message-ID: <450239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_abc-verifier:_unstable-2023-10-13_=E2=86=92_0.5?= =?utf-8?q?5?=
+Date: Thu, 09 Oct 2025 10:33:51 +0000
+Message-ID: <450176.rc2416331358@nixpkgs.nixlore.dev>
+In-Reply-To: <450176.patch.c4ea0f97d276@nixpkgs.nixlore.dev>
+References: <450176@nixpkgs.nixlore.dev> <450176.patch.c4ea0f97d276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450239
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450176#discussion_r2416331358
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/mi/minisat/package.nix b/pkgs/by-name/mi/minisat/package.nix
+> @@ -6,17 +6,23 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "stp";
+>      repo = "minisat";
+> -    rev = "releases/${version}";
+> -    sha256 = "14vcbjnlia00lpyv2fhbmw3wbc9bk9h7bln9zpyc3nwiz5cbjz4a";
+> +    tag = "releases/${finalAttrs.version}";
+> +    hash = "sha256:14vcbjnlia00lpyv2fhbmw3wbc9bk9h7bln9zpyc3nwiz5cbjz4a";
 
-- Unstable (25.11)
-
-### Describe the bug
-
-The package revolt-desktop has been officially rebranded to stoat-desktop. Please consider deprecating revolt-desktop and directing users to the new listing. See the [official announcement](https://stoat.chat/updates/long-live-stoat) for confirmation.
-
-### Steps to reproduce
-
-.
-
-### Expected behaviour
-
-.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-.
-
-### Notify maintainers
-
-@heyimnova @magistau
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/450239
+Wait, is this hash format available in Nix which is the minimal version declared for Nixpkgs?
