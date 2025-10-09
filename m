@@ -1,17 +1,17 @@
-From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nutpie: 0.15.2 -> 0.16.7
-Date: Thu, 09 Oct 2025 09:12:05 +0000
-Message-ID: <450218.r3317963237@nixpkgs.nixlore.dev>
-In-Reply-To: <450218@nixpkgs.nixlore.dev>
-References: <450218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.13.1 -> 0.14.0
+Date: Thu, 09 Oct 2025 09:17:56 +0000
+Message-ID: <450098.r3317982927@nixpkgs.nixlore.dev>
+In-Reply-To: <450098@nixpkgs.nixlore.dev>
+References: <450098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450218#pullrequestreview-3317963237
-X-GitHub-Login: ThanePatrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450098#pullrequestreview-3317982927
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ThanePatrol <ThanePatrol@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
