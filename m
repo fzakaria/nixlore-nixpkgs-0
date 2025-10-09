@@ -1,19 +1,45 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce kernelPackagesExtensions
-Date: Wed, 08 Oct 2025 22:29:19 +0000
-Message-ID: <448069.c3383443243@nixpkgs.nixlore.dev>
-In-Reply-To: <448069@nixpkgs.nixlore.dev>
-References: <448069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.37 -> 0.0.38, unvendor some dependencies
+Date: Thu, 09 Oct 2025 18:54:11 +0000
+Message-ID: <448077.c3387132561@nixpkgs.nixlore.dev>
+In-Reply-To: <448077@nixpkgs.nixlore.dev>
+References: <448077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448069#issuecomment-3383443243
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448077#issuecomment-3387132561
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27, I saw there were recently some updates to CONTRIBUTING.md for kernel contributions:
+## `nixpkgs-review` result
 
-> Please note that changes to the Linux kernel are an exception to this rule. These PRs go to staging-nixos, see [the next section for more context](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-tests).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This PR doesn't affect any existing derivations, besides the updated test. In this case, would you like this PR to still target master or should I rebase to staging-nixos?
+Command: `nixpkgs-review pr 448077`
+Commit: [`ba76e2f7af216d35cdfa1fe1e7d8456ad3dfbefb`](https://github.com/NixOS/nixpkgs/commit/ba76e2f7af216d35cdfa1fe1e7d8456ad3dfbefb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba76e2f7af216d35cdfa1fe1e7d8456ad3dfbefb..pull/448077/head))
+Merge: [`7312b5db5df2acd22c27394ff96bc0a2d39a14a7`](https://github.com/NixOS/nixpkgs/commit/7312b5db5df2acd22c27394ff96bc0a2d39a14a7)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/18385443440
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rpcs3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rpcs3
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
