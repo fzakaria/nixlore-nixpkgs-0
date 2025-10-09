@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nginxMainline: 1.29.1 -> 1.29.2
-Date: Thu, 09 Oct 2025 14:30:47 +0000
-Message-ID: <450321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxMainline: 1.29.1 -> 1.29.2
+Date: Thu, 09 Oct 2025 14:30:48 +0000
+Message-ID: <450321.patch.f35c45739b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <450321@nixpkgs.nixlore.dev>
+References: <450321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450321/commits/f35c45739b4b10259b828902fa574306f4ee5ab0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #449953.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 171333c504dd1e2b6d4287583588d04afb465540)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450321
-base-commit: 2c015f07cba8e9ebf8f7eb2c9fdbe1a57eadb67a
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index dece0210839e..d1187a82477c 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.29.1";
+-  hash = "sha256-xYn35+2AHdvZBK+/PeJq4k6wzOJ8dxei6U33+xLWrSc=";
++  version = "1.29.2";
++  hash = "sha256-Vmnjwp1Jv39utXcnW4bv5FBM+Br4hcWKHtfS57hJJDc=";
+ }
