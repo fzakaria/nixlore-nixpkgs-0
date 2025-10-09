@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openzl: init at 0.1.0
-Date: Thu, 09 Oct 2025 05:33:17 +0000
-Message-ID: <450160.rc2415613812@nixpkgs.nixlore.dev>
-In-Reply-To: <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
-References: <450160@nixpkgs.nixlore.dev> <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pot: drop
+Date: Thu, 09 Oct 2025 05:33:43 +0000
+Message-ID: <450155.merged.1759988023@nixpkgs.nixlore.dev>
+In-Reply-To: <450155@nixpkgs.nixlore.dev>
+References: <450155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450160#discussion_r2415613812
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450155
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openzl/package.nix b/pkgs/by-name/op/openzl/package.nix
-
-`meta.changelog` would be nice
+Merged into master as eb19d9bd0d1cd3e539b490d212d7a4700781ffd4.
