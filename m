@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
-Date: Thu, 09 Oct 2025 08:34:29 +0000
-Message-ID: <448928.c3384751178@nixpkgs.nixlore.dev>
-In-Reply-To: <448928@nixpkgs.nixlore.dev>
-References: <448928@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql_17 (without sandbox)
+Date: Thu, 09 Oct 2025 10:11:57 +0000
+Message-ID: <448752.reopened.1760004717@nixpkgs.nixlore.dev>
+In-Reply-To: <448752@nixpkgs.nixlore.dev>
+References: <448752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#issuecomment-3384751178
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448752
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I did changes that now allow this to build correctly on darwin, I might as well ask for some review help from @NixOS/darwin-maintainers please!
+Reopened.
