@@ -1,77 +1,51 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "mmfallacy" <mmfallacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sidguesser: init at 1.0.5
-Date: Thu, 09 Oct 2025 19:08:58 +0000
-Message-ID: <450402.patch.17ce8b4c1219@nixpkgs.nixlore.dev>
-In-Reply-To: <450402@nixpkgs.nixlore.dev>
-References: <450402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.xeno-nvim: init at 2025-08-27
+Date: Thu, 09 Oct 2025 19:10:50 +0000
+Message-ID: <450364.c3387178207@nixpkgs.nixlore.dev>
+In-Reply-To: <450364@nixpkgs.nixlore.dev>
+References: <450364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450402/commits/17ce8b4c121983c6e21d045cabc1ed5621aa2d7e
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450364#issuecomment-3387178207
+X-GitHub-Login: mmfallacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in contribution to #81418
----
- pkgs/by-name/si/sidguesser/package.nix | 51 ++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/si/sidguesser/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sidguesser/package.nix b/pkgs/by-name/si/sidguesser/package.nix
-new file mode 100644
-index 000000000000..f3ba1109de4e
---- /dev/null
-+++ b/pkgs/by-name/si/sidguesser/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  autoreconfHook,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sidguesser";
-+  version = "1.0.5";
-+
-+  src = fetchFromGitLab {
-+    group = "kalilinux";
-+    owner = "packages";
-+    repo = "sidguesser";
-+    # the kali patch release contains required build patches
-+    rev = "kali/${finalAttrs.version}-1kali2";
-+    hash = "sha256-8rLLXtgckU9fzBjW/h0BqpoiK+9ix4fLx251IhxHCnQ=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  # applying kalilinux build patches
-+  prePatch = ''
-+    for p in debian/patches/*.patch;do
-+      patch -p1 < "$p"
-+    done
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 sidguess $out/bin/sidguess
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Guesses SIDs/instances against an Oracle database according to a predefined dictionary file";
-+    homepage = "https://www.kali.org/tools/sidguesser/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ makefu ];
-+    mainProgram = "sidguess";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450364 --package vimPlugins.xeno-nvim`
+Commit: [`4e3b2b743072ad7d3e257a67bed446687c9d4740`](https://github.com/NixOS/nixpkgs/commit/4e3b2b743072ad7d3e257a67bed446687c9d4740) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e3b2b743072ad7d3e257a67bed446687c9d4740..pull/450364/head))
+Merge: [`0edeb84bfbc9406cb0d56343ff30790247dd905c`](https://github.com/NixOS/nixpkgs/commit/0edeb84bfbc9406cb0d56343ff30790247dd905c)
+
+Logs: https://github.com/mmfallacy/nixpkgs-review-gha/actions/runs/18386255274
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.xeno-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.xeno-nvim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.xeno-nvim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.xeno-nvim
