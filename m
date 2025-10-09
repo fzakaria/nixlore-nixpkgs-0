@@ -1,27 +1,53 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adlplug: fix cmake 4 compatibility
-Date: Thu, 09 Oct 2025 21:08:26 +0000
-Message-ID: <450403.rc2417963655@nixpkgs.nixlore.dev>
-In-Reply-To: <450403.rc2417938729@nixpkgs.nixlore.dev>
-References: <450403@nixpkgs.nixlore.dev> <450403.rc2417938729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.meta.pyrefly: init at 0.36.2
+Date: Thu, 09 Oct 2025 21:08:38 +0000
+Message-ID: <450445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450403#discussion_r2417963655
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450445
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/adlplug/package.nix b/pkgs/by-name/ad/adlplug/package.nix
-> @@ -52,6 +53,21 @@ stdenv.mkDerivation {
-> [...]
-> +  '';
-> +
-> +  patches = [
-> +    # fix for CMake v4, PR upstreams
-> +    (fetchpatch {
-> +      url = "https://github.com/jpcima/ADLplug/commit/17228e7435f0c3e4244fb8853835538807ca7505.patch";
-> +      hash = "sha256-Q1qXbbG7T13rS78nH0CDHN06OXVJsdGD+FZctcDf9wc=";
-> +    })
+## Things done
 
-I misunderstood the word "vendor", mb, thanks for pointing me in the right direction
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450445
+base-commit: c5199632e08b0d881ed783d287ac177c7a1b0830
