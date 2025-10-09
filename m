@@ -1,29 +1,21 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mender-cli: init at 1.12.0
-Date: Thu, 09 Oct 2025 21:26:05 +0000
-Message-ID: <449975.rc2417996842@nixpkgs.nixlore.dev>
-In-Reply-To: <449975.patch.844e63b1a7fd@nixpkgs.nixlore.dev>
-References: <449975@nixpkgs.nixlore.dev> <449975.patch.844e63b1a7fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: fix allowBitmaps option with recent fontconfig versions
+Date: Thu, 09 Oct 2025 21:29:10 +0000
+Message-ID: <449715.c3387546991@nixpkgs.nixlore.dev>
+In-Reply-To: <449715@nixpkgs.nixlore.dev>
+References: <449715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449975#discussion_r2417996842
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449715#issuecomment-3387546991
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mender-cli/package.nix b/pkgs/by-name/me/mender-cli/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    installShellCompletion --cmd mender-cli \
-> +      --bash <($out/bin/mender-cli completion bash) \
-> +      --fish <($out/bin/mender-cli completion fish) \
-> +      --zsh <($out/bin/mender-cli completion zsh) \
-> +  '';
-> +
-> +  meta = {
-> +    description = "A general-purpose CLI for the Mender backend";
+> > Anyways that new file that's getting generated 70-no-bitmaps-except-emoji.conf has to be either removed or modified in some way for bitmap fonts to work on nixos (outside a tty session)
+> 
+> 
+> 
+> I'm not sure how fontconfig should be configured, but `70-no-bitmaps-except-emoji.conf` lies right next to `70-yes-bitmaps.conf` and these files are present both in 2.16 and 2.17 version of `fontconfig`
 
-```suggestion
-    description = "General-purpose CLI for the Mender backend";
-```
+pretty sure I did not see `70-no-bitmaps-except-emoji.conf` in my filesystem in a generation from a few days ago.
