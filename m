@@ -1,53 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xemu: darwin support, add myself as maintainer
-Date: Thu, 09 Oct 2025 08:40:17 +0000
-Message-ID: <450201.c3384773420@nixpkgs.nixlore.dev>
-In-Reply-To: <450201@nixpkgs.nixlore.dev>
-References: <450201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix build on darwin
+Date: Thu, 09 Oct 2025 08:41:29 +0000
+Message-ID: <450213.c3384778863@nixpkgs.nixlore.dev>
+In-Reply-To: <450213@nixpkgs.nixlore.dev>
+References: <450213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450201#issuecomment-3384773420
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450213#issuecomment-3384778863
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 450201`
-Commit: [`55ff5b2203e7a851a06ee7272fed087fa8d93273`](https://github.com/NixOS/nixpkgs/commit/55ff5b2203e7a851a06ee7272fed087fa8d93273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ff5b2203e7a851a06ee7272fed087fa8d93273..pull/450201/head))
-Merge: [`76f18cb34e725e7e08319ef8e41bfee838ae9448`](https://github.com/NixOS/nixpkgs/commit/76f18cb34e725e7e08319ef8e41bfee838ae9448)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18369766432
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xemu
-- xemu.debug
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xemu
-- xemu.debug
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xemu
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xemu
+Thanks. Could you describe the failure, preferably in the commit message?
