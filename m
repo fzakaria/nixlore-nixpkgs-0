@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/blackbox-exporter: migrate to rfc42
-Date: Thu, 09 Oct 2025 17:56:54 +0000
-Message-ID: <448852.c3386951703@nixpkgs.nixlore.dev>
-In-Reply-To: <448852@nixpkgs.nixlore.dev>
-References: <448852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
+Date: Thu, 09 Oct 2025 18:07:03 +0000
+Message-ID: <448928.rc2417576573@nixpkgs.nixlore.dev>
+In-Reply-To: <448928.patch.4e10cdbaa495@nixpkgs.nixlore.dev>
+References: <448928@nixpkgs.nixlore.dev> <448928.patch.4e10cdbaa495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448852#issuecomment-3386951703
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#discussion_r2417576573
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I've seen that the example config uses secrets on many other places where not all seem to have "file" options.
+> diff --git a/pkgs/by-name/fr/freedink/package.nix b/pkgs/by-name/fr/freedink/package.nix
+> @@ -2,64 +2,105 @@
+> [...]
+>    intltool,
+>    fontconfig,
+>    libzip,
+>    zip,
+>    zlib,
+> +  glm,
+> +  cxxtest,
+> +  help2man,
 
-So, this sounds like a reason against this change?
+Please sort these into the rest of the list or add a comment above such as `# testing`. If you add the comment, split up the rest of the list in the same way.
