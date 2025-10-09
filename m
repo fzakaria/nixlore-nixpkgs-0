@@ -1,17 +1,17 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
-Date: Thu, 09 Oct 2025 05:04:01 +0000
-Message-ID: <448244.r3317231353@nixpkgs.nixlore.dev>
-In-Reply-To: <448244@nixpkgs.nixlore.dev>
-References: <448244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/serviio: add option to open firewall ports
+Date: Thu, 09 Oct 2025 05:12:10 +0000
+Message-ID: <448271.r3317245986@nixpkgs.nixlore.dev>
+In-Reply-To: <448271@nixpkgs.nixlore.dev>
+References: <448271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#pullrequestreview-3317231353
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448271#pullrequestreview-3317245986
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
