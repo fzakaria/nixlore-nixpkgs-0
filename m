@@ -1,55 +1,68 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "cyclopentane" <cyclopentane@aidoskyneen.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] airspy, soapyairspy: fix build with cmake 4
-Date: Thu, 09 Oct 2025 14:15:34 +0000
-Message-ID: <450305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] airspy: backport cmake < 3.5 fix
+Date: Thu, 09 Oct 2025 14:15:35 +0000
+Message-ID: <450305.patch.7a852a38b767@nixpkgs.nixlore.dev>
+In-Reply-To: <450305@nixpkgs.nixlore.dev>
+References: <450305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450305/commits/7a852a38b7679d25fab919a97afd5486ff5596fd
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Tracking issue: #445447
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Backports the commits that raise the minimum cmake version to
+3.10, so the newest version of cmake doesn't complain about having
+removed cmake < 3.5 compatibility anymore.
 ---
+ pkgs/by-name/ai/airspy/package.nix | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450305
-base-commit: 75f84dd4de0c531e1189b830230bc7f6c82e0a88
+diff --git a/pkgs/by-name/ai/airspy/package.nix b/pkgs/by-name/ai/airspy/package.nix
+index 7632f6edf218..7b6b27a8f47a 100644
+--- a/pkgs/by-name/ai/airspy/package.nix
++++ b/pkgs/by-name/ai/airspy/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   pkg-config,
+   libusb1,
+@@ -18,6 +19,22 @@ stdenv.mkDerivation rec {
+     sha256 = "1v7sfkkxc6f8ny1p9xrax1agkl6q583mjx8k0lrrwdz31rf9qgw9";
+   };
+ 
++  patches = [
++    # CMake < 3.5 fix. Remove upon next version bump.
++    (fetchpatch {
++      url = "https://github.com/airspy/airspyone_host/commit/7290309a663ced66e1e51dc65c1604e563752310.patch";
++      hash = "sha256-DZ7hYFBu9O2e6Fdx3yJdoCHoE1uVhzih0+OpiPTvkaI=";
++    })
++    (fetchpatch {
++      url = "https://github.com/airspy/airspyone_host/commit/3cf6f97976611c2ff6363f7927fe76c465995801.patch";
++      hash = "sha256-7LU3UvpvwQdDF8GPZw/W4Z2CSzUCNk47McNHti3YHP8=";
++    })
++    (fetchpatch {
++      url = "https://github.com/airspy/airspyone_host/commit/f467acd587617640741ecbfade819d10ecd032c2.patch";
++      hash = "sha256-qfJrxM1hq7NScxN++d9IH+fwFfXf/YwZZUDDOVbwIJk=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace airspy-tools/CMakeLists.txt --replace "/etc/udev/rules.d" "$out/etc/udev/rules.d"
+   '';
+@@ -30,7 +47,10 @@ stdenv.mkDerivation rec {
+   doInstallCheck = true;
+   buildInputs = [ libusb1 ];
+ 
+-  cmakeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "-DINSTALL_UDEV_RULES=ON" ];
++  cmakeFlags = lib.optionals stdenv.hostPlatform.isLinux [
++    "-DINSTALL_UDEV_RULES=ON"
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/airspy/airspyone_host";
