@@ -1,54 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka-unwrapped: 1.12.208 -> 1.12.209
-Date: Thu, 09 Oct 2025 08:44:11 +0000
-Message-ID: <450215.patch.82cdb3b6efa3@nixpkgs.nixlore.dev>
-In-Reply-To: <450215@nixpkgs.nixlore.dev>
-References: <450215@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_emacs:_adjust_URL_to_comment_in_Emacs=E2=80=99_NEWS?= =?utf-8?q?_file?=
+Date: Thu, 09 Oct 2025 08:45:53 +0000
+Message-ID: <450216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450215/commits/82cdb3b6efa3456ac0ae0941e3df5f208482a448
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450216
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/babashka/clojure-tools.nix | 4 ++--
- pkgs/development/interpreters/babashka/default.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+By using a tag instead of a branch we protect ourselves against code/docs reorganization upstream.
 
-diff --git a/pkgs/development/interpreters/babashka/clojure-tools.nix b/pkgs/development/interpreters/babashka/clojure-tools.nix
-index 2ee6a96572d5..82a508f9453d 100644
---- a/pkgs/development/interpreters/babashka/clojure-tools.nix
-+++ b/pkgs/development/interpreters/babashka/clojure-tools.nix
-@@ -7,10 +7,10 @@
- }:
- clojure.overrideAttrs (previousAttrs: {
-   pname = "babashka-clojure-tools";
--  version = "1.12.2.1565";
-+  version = "1.12.3.1577";
- 
-   src = fetchurl {
-     url = previousAttrs.src.url;
--    hash = "sha256-qj0RqgIL+pgbqdMnG+vCfHirazBVA8ro2zCKOlDzYXk=";
-+    hash = "sha256-u/hROuiLmHPpeBroaty1YLgSCcZv6Uy+ckKK85seusw=";
-   };
- })
-diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
-index 70e275887ec9..487aefa8a341 100644
---- a/pkgs/development/interpreters/babashka/default.nix
-+++ b/pkgs/development/interpreters/babashka/default.nix
-@@ -8,11 +8,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "babashka-unwrapped";
--  version = "1.12.208";
-+  version = "1.12.209";
- 
-   src = fetchurl {
-     url = "https://github.com/babashka/babashka/releases/download/v${finalAttrs.version}/babashka-${finalAttrs.version}-standalone.jar";
--    sha256 = "sha256-2tr+MM4CNYaLpVw2q5Hx4hXnUkV4fl5T3znmq8mFycU=";
-+    sha256 = "sha256-Br8e011Iy+fr+MrIIRtcga98VSDKDeyRfgVTPnjBMII=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+See #449491 for reference.
+
+Note: I’ve added @AndersonTorres as co-author since I’m merely adjusting the URL he provided on #408052.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450216
+base-commit: f16815c7683f77a7cd8f204d9d1aca84f5908f6f
