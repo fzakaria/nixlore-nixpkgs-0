@@ -1,17 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caps2esc: fix build with CMake 4
-Date: Thu, 09 Oct 2025 07:35:59 +0000
-Message-ID: <449805.r3317598829@nixpkgs.nixlore.dev>
-In-Reply-To: <449805@nixpkgs.nixlore.dev>
-References: <449805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix clang builds
+Date: Thu, 09 Oct 2025 07:38:34 +0000
+Message-ID: <449689.c3384553133@nixpkgs.nixlore.dev>
+In-Reply-To: <449689@nixpkgs.nixlore.dev>
+References: <449689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449805#pullrequestreview-3317598829
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3384553133
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+Do you have an idea what caused this regression? I tried building it on `nixos-unstable` (on Linux, with `stdenv` replaced for `clangStdenv`) and it is also 3.24.49 there and it still builds.
