@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare-legacy: drop
-Date: Thu, 09 Oct 2025 09:44:44 +0000
-Message-ID: <450113.r3318087659@nixpkgs.nixlore.dev>
-In-Reply-To: <450113@nixpkgs.nixlore.dev>
-References: <450113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xemu: darwin support, add myself as maintainer
+Date: Thu, 09 Oct 2025 09:45:12 +0000
+Message-ID: <450201.c3385042499@nixpkgs.nixlore.dev>
+In-Reply-To: <450201@nixpkgs.nixlore.dev>
+References: <450201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450113#pullrequestreview-3318087659
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450201#issuecomment-3385042499
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't have any Xbox games to try it out, but LGTM!
 
-lgtm!
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+https://github.com/user-attachments/assets/5da00e80-a7d8-4770-aa51-03170c7d85ad
