@@ -1,39 +1,25 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bitsandbytes: 0.47.0 -> 0.48.1, support rocm
-Date: Thu, 09 Oct 2025 08:25:06 +0000
-Message-ID: <443210.c3384717262@nixpkgs.nixlore.dev>
-In-Reply-To: <443210@nixpkgs.nixlore.dev>
-References: <443210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
+Date: Thu, 09 Oct 2025 10:21:07 +0000
+Message-ID: <443183.c3385185042@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443210#issuecomment-3384717262
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3385185042
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest & adjusted for cmake 4.
+>  Was I just completely ignored on this PR? I'm sure there's an argument to be made for packaging new versions before we have a use for them, but it would have been nice to actually have that discussion…
 
-Also after adding a few more libraries to their cmake config so they're actually resolved properly I didn't need to set ROCM_HOME.
-I'll throw a PR upstream at some point.
+@alyssais 
+I was under the impression that we don't need a new separate version either. I guess we can focus on removing the unnecessary versions. What do you think?
+Should we approach it per package? We can migrate each package that is using wasm-bindgen to the latest version in separate PRs. If a version is not used anymore we can remove it.
 
-Only remaining annoyance with their cmake config is some code is built with `g++` when it's been set to `lang hip`
-```
-bitsandbytes> [ 16%] Building CXX object CMakeFiles/bitsandbytes.dir/csrc/common.cpp.o
-bitsandbytes> [ 33%] Building CXX object CMakeFiles/bitsandbytes.dir/csrc/pythonInterface.cpp.o
-bitsandbytes> [ 50%] Building HIP object CMakeFiles/bitsandbytes.dir/csrc/kernels.hip.o
-bitsandbytes> [ 83%] Building HIP object CMakeFiles/bitsandbytes.dir/csrc/ops.hip.o
-bitsandbytes> [ 83%] Building CXX object CMakeFiles/bitsandbytes.dir/csrc/cpu_ops.cpp.o
-bitsandbytes> g++: error: language hip not recognized
-bitsandbytes> g++: error: language hip not recognized
-bitsandbytes> make[2]: *** [CMakeFiles/bitsandbytes.dir/build.make:79: CMakeFiles/bitsandbytes.dir/csrc/common.cpp.o] Error 1
-bitsandbytes> make[2]: *** Waiting for unfinished jobs....
-bitsandbytes> g++: error: language hip not recognized
-bitsandbytes> g++: error: language hip not recognized
-bitsandbytes> make[2]: *** [CMakeFiles/bitsandbytes.dir/build.make:107: CMakeFiles/bitsandbytes.dir/csrc/pythonInterface.cpp.o] Error 1
-bitsandbytes> g++: error: language hip not recognized
-bitsandbytes> g++: error: language hip not recognized
-bitsandbytes> make[2]: *** [CMakeFiles/bitsandbytes.dir/build.make:93: CMakeFiles/bitsandbytes.dir/csrc/cpu_ops.cpp.o] Error 1
-```
 
-Just setting C and CXX is a simple fix
+> happy to work on a PR to unify all the versions! If you know a good design, feel free to be assign me a ticket for it. my goal is to have a faster/better way to keep up with wasm-bindgen-cli updates, since nixpkgs has lagged behind in recent months which can sometimes be inconvenient for rust/wasm projects
+
+@insipx 
+I'm happy to help with that. If you want to split the task let me know. I can look into the packages that are using wasm-bindgen and see if we can patch them to use the latest.
