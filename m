@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openzl: init at 0.1.0
-Date: Thu, 09 Oct 2025 06:48:56 +0000
-Message-ID: <450160.rc2415733825@nixpkgs.nixlore.dev>
-In-Reply-To: <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
-References: <450160@nixpkgs.nixlore.dev> <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.83.109 -> 1.83.112
+Date: Thu, 09 Oct 2025 06:49:26 +0000
+Message-ID: <450179.merged.1759992566@nixpkgs.nixlore.dev>
+In-Reply-To: <450179@nixpkgs.nixlore.dev>
+References: <450179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450160#discussion_r2415733825
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450179
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openzl/package.nix b/pkgs/by-name/op/openzl/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Graph-based data compression framework";
-> +    homepage = "https://openzl.org";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = [ lib.maintainers.theoparis ];
-> +    platforms = lib.platforms.unix;
-> +    changelog = "https://github.com/facebook/openzl/blob/${finalAttrs.version}/CHANGELOG";
-
-```suggestion
-    changelog = "https://github.com/facebook/openzl/blob/${finalAttrs.src.tag}/CHANGELOG";
-```
+Merged into release-25.05 as b5bf4b24eb69ed1933d4dc8371429cd05f2a175d.
