@@ -1,17 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Thu, 09 Oct 2025 07:30:41 +0000
-Message-ID: <449689.rc2415834157@nixpkgs.nixlore.dev>
-In-Reply-To: <449689.rc2413082007@nixpkgs.nixlore.dev>
-References: <449689@nixpkgs.nixlore.dev> <449689.rc2413082007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger: fix cmake 4 compatibility
+Date: Thu, 09 Oct 2025 07:31:22 +0000
+Message-ID: <449829.c3384532374@nixpkgs.nixlore.dev>
+In-Reply-To: <449829@nixpkgs.nixlore.dev>
+References: <449829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#discussion_r2415834157
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449829#issuecomment-3384532374
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch b/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch
+> Bonjour, @GaetanLepage !
+> 
+> Thanks for the fix!
+> 
+> Please be aware of the recommendations offered in #445447 (especially point 3 at the top, further explained in @LordGrimmauld’s [comment](https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679)), and update accordingly if applicable.
 
-I agree on it being weird! Going to add a comment and report to upstream asap
+Thanks! For now, there has not been any fetchable patch upstream.
+
+I updated the tracking issue, marking `ledger` as fixed.
