@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] python311: 3.11.13 -> 3.11.14; python310: 3.10.18 -> 3.10.19
-Date: Thu, 09 Oct 2025 23:48:55 +0000
-Message-ID: <450494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311: 3.11.13 -> 3.11.14
+Date: Thu, 09 Oct 2025 23:48:56 +0000
+Message-ID: <450494.patch.9e79703f15f8@nixpkgs.nixlore.dev>
+In-Reply-To: <450494@nixpkgs.nixlore.dev>
+References: <450494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450494/commits/9e79703f15f806a9e8cfa64f5fb2eae534860605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #450480.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+https://docs.python.org/release/3.11.14/whatsnew/changelog.html
+(cherry picked from commit e4bf3d797627d8778cdefb49c6a2b9a3eba65b20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450494
-base-commit: 86aeb8a48968515e7e5625252e79137ccee0af8f
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 6d62a98d4ed8..9cf42b62f5dc 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -60,10 +60,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "11";
+-        patch = "13";
++        patch = "14";
+         suffix = "";
+       };
+-      hash = "sha256-j7X5+8dgn6giyzFUmIRXXbf9llfL/7iVELXXl1ljqDo=";
++      hash = "sha256-jT7Y7FyIwclfXlWGEqclRQ0kUoE92tXlj9saU7Egm3g=";
+       inherit passthruFun;
+     };
+ 
