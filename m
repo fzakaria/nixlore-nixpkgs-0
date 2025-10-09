@@ -1,29 +1,28 @@
 From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
-Date: Thu, 09 Oct 2025 04:45:19 +0000
-Message-ID: <448244.rc2415556255@nixpkgs.nixlore.dev>
-In-Reply-To: <448244.patch.352edc67de2d@nixpkgs.nixlore.dev>
-References: <448244@nixpkgs.nixlore.dev> <448244.patch.352edc67de2d@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 05:03:37 +0000
+Message-ID: <448244.c3384127208@nixpkgs.nixlore.dev>
+In-Reply-To: <448244@nixpkgs.nixlore.dev>
+References: <448244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#discussion_r2415556255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#issuecomment-3384127208
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fallout-ce/package.nix b/pkgs/by-name/fa/fallout-ce/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    assetDir="''${XDG_DATA_HOME:-$HOME/.local/share}/fallout-ce"
-> +    [ -d "$assetDir" ] || mkdir -p "$assetDir"
-> +    cd "$assetDir"
-> +
-> +    notice=0 fault=0
-> +    requiredFiles=(master.dat critter.dat)
-> +    for f in "''${requiredFiles[@]}"; do
-> +      if [ ! -f "$f" ] && [ ! -f "$(tr '[:lower:]' '[:upper:]' <<< "$f")" ]; then
+## `nixpkgs-review` result
 
-if my memory serves it's the game that has the case sensitivity, normalizing the check won't solve that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That might have changed though, I suggest experimenting.
+Command: `nixpkgs-review pr 448244`
+Commit: `374a46125acf62fccba8973d2cf992d8b30c7d4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fallout-ce
+- fallout2-ce
