@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.ventura-psychrometric-panel: 5.0.2 -> 5.0.3
-Date: Thu, 09 Oct 2025 06:29:01 +0000
-Message-ID: <450193.patch.9dade819d7be@nixpkgs.nixlore.dev>
-In-Reply-To: <450193@nixpkgs.nixlore.dev>
-References: <450193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.83.109 -> 1.83.112
+Date: Thu, 09 Oct 2025 06:30:58 +0000
+Message-ID: <450179.c3384311639@nixpkgs.nixlore.dev>
+In-Reply-To: <450179@nixpkgs.nixlore.dev>
+References: <450179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450193/commits/9dade819d7bebc21a851e16d60c11118a581a2da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450179#issuecomment-3384311639
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/ventura-psychrometric-panel/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/ventura-psychrometric-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/ventura-psychrometric-panel/default.nix
-index 1a0898f0d1a1..0290ba43d438 100644
---- a/pkgs/servers/monitoring/grafana/plugins/ventura-psychrometric-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/ventura-psychrometric-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "ventura-psychrometric-panel";
--  version = "5.0.2";
--  zipHash = "sha256-375akpkIh4aB2N0T+O++VKmQkuVVMpn8V1/wugbzThU=";
-+  version = "5.0.3";
-+  zipHash = "sha256-uGrLxbGNQa82dDhImZHaPAv0GbgV1SwgCHq6q4BjTUs=";
-   meta = with lib; {
-     description = "Grafana plugin to display air conditions on a psychrometric chart";
-     license = licenses.bsd3Lbnl;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450179`
+Commit: [`fd8f31bafd0ccb86fb46f0e60701df744282b58d`](https://github.com/NixOS/nixpkgs/commit/fd8f31bafd0ccb86fb46f0e60701df744282b58d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd8f31bafd0ccb86fb46f0e60701df744282b58d..pull/450179/head))
+Merge: [`c055cdb26deb5d1948b65e5cc1958c401825f725`](https://github.com/NixOS/nixpkgs/commit/c055cdb26deb5d1948b65e5cc1958c401825f725)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18367446354
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
