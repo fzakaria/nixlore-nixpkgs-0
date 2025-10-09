@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.35.0 -> 1.36.1
-Date: Thu, 09 Oct 2025 12:51:47 +0000
-Message-ID: <450038.c3385727870@nixpkgs.nixlore.dev>
-In-Reply-To: <450038@nixpkgs.nixlore.dev>
-References: <450038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openomf: fix build with cmake 4
+Date: Thu, 09 Oct 2025 13:00:36 +0000
+Message-ID: <449697.c3385763149@nixpkgs.nixlore.dev>
+In-Reply-To: <449697@nixpkgs.nixlore.dev>
+References: <449697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450038#issuecomment-3385727870
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449697#issuecomment-3385763149
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,40 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450038`
-Commit: [`45b46613aa66ad4a659cb3aefd436ddf7cefbc86`](https://github.com/NixOS/nixpkgs/commit/45b46613aa66ad4a659cb3aefd436ddf7cefbc86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45b46613aa66ad4a659cb3aefd436ddf7cefbc86..pull/450038/head))
-Merge: [`600cbd60811340589bc60f50a3c7542441681cf0`](https://github.com/NixOS/nixpkgs/commit/600cbd60811340589bc60f50a3c7542441681cf0)
+Command: `nixpkgs-review pr 449697`
+Commit: [`bbea0630e79b019c00e4a8971085245b2aeb0b92`](https://github.com/NixOS/nixpkgs/commit/bbea0630e79b019c00e4a8971085245b2aeb0b92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbea0630e79b019c00e4a8971085245b2aeb0b92..pull/449697/head))
+Merge: [`561465c6c9401af66e028f94cbca0c3f1ac5a229`](https://github.com/NixOS/nixpkgs/commit/561465c6c9401af66e028f94cbca0c3f1ac5a229)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372282604
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18376817240
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- victorialogs
-- vlagent
+- openomf
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- victorialogs
-- vlagent
+- openomf
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- victorialogs
-- vlagent
+- openomf
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- victorialogs
-- vlagent
+- openomf
