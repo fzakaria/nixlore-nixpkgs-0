@@ -1,74 +1,57 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ares: 145 -> 146
-Date: Thu, 09 Oct 2025 14:17:54 +0000
-Message-ID: <450308.patch.7ef31aacb395@nixpkgs.nixlore.dev>
-In-Reply-To: <450308@nixpkgs.nixlore.dev>
-References: <450308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libbladerf, soapybladerf: fix build for cmake 4
+Date: Thu, 09 Oct 2025 14:18:51 +0000
+Message-ID: <450309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450308/commits/7ef31aacb3958467eeb03a8844965f484d70dc15
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450309
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/ares/darwin-build-fixes.patch | 14 +++++++-------
- pkgs/by-name/ar/ares/package.nix              |  5 +++--
- 2 files changed, 10 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ar/ares/darwin-build-fixes.patch b/pkgs/by-name/ar/ares/darwin-build-fixes.patch
-index 96b07f2ee141..4457b36c5e8d 100644
---- a/pkgs/by-name/ar/ares/darwin-build-fixes.patch
-+++ b/pkgs/by-name/ar/ares/darwin-build-fixes.patch
-@@ -24,15 +24,15 @@ index 3777ac98a..07ff17009 100644
-      install(TARGETS ${target} BUNDLE DESTINATION "." COMPONENT Application)
-    endif()
- diff --git a/ruby/cmake/os-macos.cmake b/ruby/cmake/os-macos.cmake
--index 39c339428..dafb58c66 100644
-+index 7b594bb4a..18e886fe7 100644
- --- a/ruby/cmake/os-macos.cmake
- +++ b/ruby/cmake/os-macos.cmake
--@@ -43,7 +43,7 @@ target_link_libraries(
-+@@ -41,7 +41,7 @@ target_link_libraries(
-+ )
-+ 
-  if(SDL_FOUND)
--   target_link_libraries(
--     ruby
---    PRIVATE "$<LINK_LIBRARY:WEAK_FRAMEWORK,SDL::SDL>"
--+    PRIVATE "$<LINK_LIBRARY:WEAK_LIBRARY,SDL::SDL>"
--   )
-+-  target_link_libraries(ruby PRIVATE "$<LINK_LIBRARY:WEAK_FRAMEWORK,SDL::SDL>")
-++  target_link_libraries(ruby PRIVATE "$<LINK_LIBRARY:WEAK_LIBRARY,SDL::SDL>")
-  endif()
-  
-+ if(librashader_FOUND)
-diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
-index 84eaaf6f3d49..fadab7cce457 100644
---- a/pkgs/by-name/ar/ares/package.nix
-+++ b/pkgs/by-name/ar/ares/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ares";
--  version = "144";
-+  version = "146";
- 
-   src = fetchFromGitHub {
-     owner = "ares-emulator";
-     repo = "ares";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BpVyPdtsIUstLVf/HGO6vcAlLgJP5SgJbZtqEV/uJ2g=";
-+    hash = "sha256-DCHMr4nwTpZIY4t+c8XYfTQ3wzznmr83r4OdG2F0fWI=";
-   };
- 
-   nativeBuildInputs =
-@@ -82,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "ARES_BUILD_LOCAL" false)
-     (lib.cmakeBool "ARES_SKIP_DEPS" true)
-+    (lib.cmakeBool "ARES_BUILD_OFFICIAL" true)
-   ];
- 
-   postInstall =
+Version bump for libbladerf, and a backported fix for soapybladerf.
+
+Tracking issue: #445447
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450309
+base-commit: ea274a5ba069308e39e7da8cbb60930b98e214cb
