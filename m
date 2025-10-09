@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefect: 3.4.5 -> 3.4.22
-Date: Thu, 09 Oct 2025 02:06:45 +0000
-Message-ID: <450077.merged.1759975605@nixpkgs.nixlore.dev>
-In-Reply-To: <450077@nixpkgs.nixlore.dev>
-References: <450077@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnet-stage0-sdk-8.0.120
+Date: Thu, 09 Oct 2025 02:10:28 +0000
+Message-ID: <450138.c3383801186@nixpkgs.nixlore.dev>
+In-Reply-To: <450138@nixpkgs.nixlore.dev>
+References: <450138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450077
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450138#issuecomment-3383801186
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8616aec500a8d7f18ce1d95445bc41b6ec14d1e0.
+https://github.com/NixOS/nixpkgs/pull/449614 should fix this
