@@ -1,19 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Thu, 09 Oct 2025 07:05:28 +0000
-Message-ID: <449689.rc2415767480@nixpkgs.nixlore.dev>
-In-Reply-To: <449689.rc2413082007@nixpkgs.nixlore.dev>
-References: <449689@nixpkgs.nixlore.dev> <449689.rc2413082007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 37.0.1 -> 37.0.2
+Date: Thu, 09 Oct 2025 07:06:21 +0000
+Message-ID: <449582.r3317489274@nixpkgs.nixlore.dev>
+In-Reply-To: <449582@nixpkgs.nixlore.dev>
+References: <449582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#discussion_r2415767480
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449582#pullrequestreview-3317489274
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch b/pkgs/development/libraries/gtk/patches/3.0-clang-tests-sincos.patch
+Approved.
 
-If the upstream fix is incomplete, please mention it in the comment so that the patch is not just dropped on next bump.
+Everything is fine.
 
-Ideally, this fix should be upstreamed or at least reported as well (and also linked in the comment), so that we do not have to carry the patch forever.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449582`
+Commit: `04b4309fe65ec7a8824ebcf666043a97b3a226ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wasmtime
+- wasmtime.dev
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
