@@ -1,24 +1,18 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: remove setup-hook
-Date: Thu, 09 Oct 2025 16:39:17 +0000
-Message-ID: <445856.rc2417350824@nixpkgs.nixlore.dev>
-In-Reply-To: <445856.rc2386288079@nixpkgs.nixlore.dev>
-References: <445856@nixpkgs.nixlore.dev> <445856.rc2386288079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: fix building with gcc-15
+Date: Thu, 09 Oct 2025 16:56:52 +0000
+Message-ID: <445865.r3319845860@nixpkgs.nixlore.dev>
+In-Reply-To: <445865@nixpkgs.nixlore.dev>
+References: <445865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445856#discussion_r2417350824
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445865#pullrequestreview-3319845860
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-> @@ -2324,9 +2324,6 @@
->    "setup-hook-autopatchelfhook": [
->      "index.html#setup-hook-autopatchelfhook"
->    ],
-> -  "aws-c-common": [
-> -    "index.html#aws-c-common"
-> -  ],
+Please retarget to staging-nixos since this causes a rebuild of all nixos tests.
+Everything in there will usually be merged with the next kernel update, i.e. ~weekly.
 
-replace with `release-notes.html#aws-c-common` ?
+See also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests
