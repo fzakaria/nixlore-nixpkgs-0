@@ -1,59 +1,53 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "hotburger" <33610620+hotburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/searx: fix config file locations, modernize and harden service
-Date: Thu, 09 Oct 2025 21:35:41 +0000
-Message-ID: <450453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/searx: remove usage of with lib;
+Date: Thu, 09 Oct 2025 21:35:42 +0000
+Message-ID: <450453.patch.07a329f0ac55@nixpkgs.nixlore.dev>
+In-Reply-To: <450453@nixpkgs.nixlore.dev>
+References: <450453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453/commits/07a329f0ac5558f29e9772e0b8708d95a2b0e321
 X-GitHub-Login: alliumm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove usage of `with lib;`.
-- Fix config file not found errors by moving all config files to the same directory and pointing `SEARXNG_SETTINGS_PATH` to the directory instead of the main config file.
-- Apply strict systemd service hardening options.
-- Rename `sevices.searx.settingsFile` to `sevices.searx.settingsPath` to match what the option actually does.
-- Update outdated example limiter config.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/networking/searx.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450453
-base-commit: 93b9af4f8d0380d23de2e299108de7a217ee7e9d
+diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+index da48474d776c..16dec56fd3d9 100644
+--- a/nixos/modules/services/networking/searx.nix
++++ b/nixos/modules/services/networking/searx.nix
+@@ -5,10 +5,18 @@
+   pkgs,
+   ...
+ }:
+-
+-with lib;
+-
+ let
++  inherit (lib)
++    literalExpression
++    mkDefault
++    mkIf
++    mkOption
++    mkPackageOption
++    mkRenamedOptionModule
++    optionalAttrs
++    types
++    ;
++
+   runDir = "/run/searx";
+ 
+   cfg = config.services.searx;
+@@ -416,7 +424,7 @@ in
+     networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.settings.server.port ]; };
+   };
+ 
+-  meta.maintainers = with maintainers; [
++  meta.maintainers = with lib.maintainers; [
+     SuperSandro2000
+     _999eagle
+   ];
