@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.4.9 -> 0.4.10
-Date: Thu, 09 Oct 2025 22:14:56 +0000
-Message-ID: <450269.merged.1760048096@nixpkgs.nixlore.dev>
-In-Reply-To: <450269@nixpkgs.nixlore.dev>
-References: <450269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop Adjective-Object
+Date: Thu, 09 Oct 2025 22:15:04 +0000
+Message-ID: <450465.c3387641291@nixpkgs.nixlore.dev>
+In-Reply-To: <450465@nixpkgs.nixlore.dev>
+References: <450465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450269
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450465#issuecomment-3387641291
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a74bc03f4bf03c9a48ee43153169c96d820f235.
+Wha, you were pretty fast to answer :o
