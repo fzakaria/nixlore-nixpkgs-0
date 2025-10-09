@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Build Failures with CMake 4
-Date: Thu, 09 Oct 2025 21:40:25 +0000
-Message-ID: <445447.c3387573703@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 21:48:29 +0000
+Message-ID: <445447.c3387588984@nixpkgs.nixlore.dev>
 In-Reply-To: <445447@nixpkgs.nixlore.dev>
 References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3387573703
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3387588984
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no way of knowing what breaks ahead of time, except doing a dedicated hydra jobset. For which we did not have the people capable of performing that very specific (and time-intensive) task. If all people with the required skillset are busy doing other things, then there is simply no other way. Telling tales about what we should have done is easy, but it just does not work that way. People doing work for free is not guaranteed.
+@danwdart I added the packages you mentioned to the large list and marked your comment as resolved to not confuse people.
