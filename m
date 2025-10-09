@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.filesystem.listFilesRecursive: only flatten once
-Date: Thu, 09 Oct 2025 17:19:29 +0000
-Message-ID: <449744.r3319919480@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 17:21:47 +0000
+Message-ID: <449744.c3386842802@nixpkgs.nixlore.dev>
 In-Reply-To: <449744@nixpkgs.nixlore.dev>
 References: <449744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449744#pullrequestreview-3319919480
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449744#issuecomment-3386842802
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Follow-up PR to use your version, then?
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+(I tested last night and indeed got great results, even after trying to tweak it a lot to find tiny improvements).
