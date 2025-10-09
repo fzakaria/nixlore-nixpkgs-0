@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordpass: 6.3.15 -> 6.5.20
-Date: Thu, 09 Oct 2025 18:49:47 +0000
-Message-ID: <448962.merged.1760035787@nixpkgs.nixlore.dev>
-In-Reply-To: <448962@nixpkgs.nixlore.dev>
-References: <448962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
+Date: Thu, 09 Oct 2025 18:51:58 +0000
+Message-ID: <448928.rc2417689829@nixpkgs.nixlore.dev>
+In-Reply-To: <448928.rc2417576573@nixpkgs.nixlore.dev>
+References: <448928@nixpkgs.nixlore.dev> <448928.rc2417576573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448962
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#discussion_r2417689829
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6c1db7d4cdc582175923ed740c5517460ef5fb3.
+> diff --git a/pkgs/by-name/fr/freedink/package.nix b/pkgs/by-name/fr/freedink/package.nix
+> @@ -2,64 +2,105 @@
+> [...]
+>    intltool,
+>    fontconfig,
+>    libzip,
+>    zip,
+>    zlib,
+> +  glm,
+> +  cxxtest,
+> +  help2man,
+
+Thank you! There are so many unwritten rules in Nixpkgs!
