@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eduke32: 0-unstable-2025-09-13 -> 0-unstable-2025-10-17
-Date: Thu, 09 Oct 2025 06:20:38 +0000
-Message-ID: <450189.patch.c096940dd2fb@nixpkgs.nixlore.dev>
-In-Reply-To: <450189@nixpkgs.nixlore.dev>
-References: <450189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior2: fix build with cmake>=4
+Date: Thu, 09 Oct 2025 06:23:01 +0000
+Message-ID: <450177.c3384292567@nixpkgs.nixlore.dev>
+In-Reply-To: <450177@nixpkgs.nixlore.dev>
+References: <450177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450189/commits/c096940dd2fb69d51fa0ccd452b9b70ccfa34c4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450177#issuecomment-3384292567
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/eduke32/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ed/eduke32/package.nix b/pkgs/by-name/ed/eduke32/package.nix
-index 84fa68acfff0..5b449a5416a6 100644
---- a/pkgs/by-name/ed/eduke32/package.nix
-+++ b/pkgs/by-name/ed/eduke32/package.nix
-@@ -27,14 +27,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eduke32";
--  version = "0-unstable-2025-09-13";
-+  version = "0-unstable-2025-10-17";
- 
-   src = fetchFromGitLab {
-     domain = "voidpoint.io";
-     owner = "terminx";
-     repo = "eduke32";
--    rev = "e5aad188685d005f8ad65478384693fc0dc0c83f";
--    hash = "sha256-0iICExzsw/l/QjGJDJ6X+08+dzwsA+6tjaOWKNrXsjs=";
-+    rev = "227c11dee0abaa57bbc22b06f0002e064efa7191";
-+    hash = "sha256-bWty/eOq5dWltNREo9ba68pWDpBxOIfjJK1EtZ27l1U=";
-     deepClone = true;
-     leaveDotGit = true;
-     postFetch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450177`
+Commit: `b9fb68b627ac173fadc00a1fce965040d662a8af`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- syncall
+- syncall.dist
+
+  :white_check_mark: 21 packages built:
+
+- calcure
+- calcure.dist
+- gnomeExtensions.taskwhisperer
+- python312Packages.bugwarrior
+- python312Packages.bugwarrior.dist
+- python312Packages.tasklib
+- python312Packages.tasklib.dist
+- python312Packages.taskw
+- python312Packages.taskw-ng
+- python312Packages.taskw-ng.dist
+- python312Packages.taskw.dist
+- python313Packages.tasklib
+- python313Packages.tasklib.dist
+- python313Packages.taskw
+- python313Packages.taskw-ng
+- python313Packages.taskw-ng.dist
+- python313Packages.taskw.dist
+- tasknc
+- taskwarrior2
+- vit
+- vit.dist
