@@ -1,15 +1,30 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nirius: 0.4.3 -> 0.5.4
-Date: Thu, 09 Oct 2025 17:22:43 +0000
-Message-ID: <450266.merged.1760030563@nixpkgs.nixlore.dev>
-In-Reply-To: <450266@nixpkgs.nixlore.dev>
-References: <450266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.HsOpenSSL-x509-system: fix Mac runtime
+Date: Thu, 09 Oct 2025 17:22:55 +0000
+Message-ID: <450225.rc2417451734@nixpkgs.nixlore.dev>
+In-Reply-To: <450225.patch.4debea0de966@nixpkgs.nixlore.dev>
+References: <450225@nixpkgs.nixlore.dev> <450225.patch.4debea0de966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450266
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450225#discussion_r2417451734
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a15c476df4189a928914256eab95a3e105961ab.
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -108,6 +108,15 @@ self: super:
+>          + (drv.postPatch or "");
+>        }
+>      ) super.crypton-x509-system;
+> +    HsOpenSSL-x509-system = overrideCabal (
+> +      drv:
+> +      lib.optionalAttrs (!pkgs.stdenv.cc.nativeLibc) {
+> +        postPatch = ''
+> +          substituteInPlace OpenSSL/X509/SystemStore/MacOSX.hs --replace security /usr/bin/security
+
+`--replace` is deprecated, we should do:
+
+```suggestion
+          substituteInPlace OpenSSL/X509/SystemStore/MacOSX.hs --replace-fail security /usr/bin/security
+```
