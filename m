@@ -1,22 +1,17 @@
-From: "Soveu" <Soveu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: fix allowBitmaps option with recent fontconfig versions
-Date: Thu, 09 Oct 2025 21:37:27 +0000
-Message-ID: <449715.c3387567939@nixpkgs.nixlore.dev>
-In-Reply-To: <449715@nixpkgs.nixlore.dev>
-References: <449715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-cli: 1.0.26 -> 1.0.27
+Date: Thu, 09 Oct 2025 21:45:10 +0000
+Message-ID: <450041.r3320733301@nixpkgs.nixlore.dev>
+In-Reply-To: <450041@nixpkgs.nixlore.dev>
+References: <450041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449715#issuecomment-3387567939
-X-GitHub-Login: Soveu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450041#pullrequestreview-3320733301
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i do see them on my desktop PC, which I have not updated since monday
+Approved.
 
-```
-soveu@gaming /n/store> find . -name '70-no-bitmaps-except-emoji.conf'
-./5kwqwv0l273i2c21x834friv4pwj5q5z-fontconfig-2.16.0/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf
-./94migj77lfkqxjz8dzdicb68hgdiv53g-fontconfig-2.16.2/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf
-./lscizzvxksjpvqd0kjkd04q264qq22yr-fontconfig-2.16.2/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
