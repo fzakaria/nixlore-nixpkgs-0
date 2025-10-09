@@ -1,27 +1,57 @@
 From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfuzz: init at 0.7.0-unstable
-Date: Thu, 09 Oct 2025 06:16:16 +0000
-Message-ID: <450058.rc2415676142@nixpkgs.nixlore.dev>
-In-Reply-To: <450058.rc2414981687@nixpkgs.nixlore.dev>
-References: <450058@nixpkgs.nixlore.dev> <450058.rc2414981687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oscanner: init at 1.0.6
+Date: Thu, 09 Oct 2025 06:17:40 +0000
+Message-ID: <450188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450058#discussion_r2415676142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450188
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sf/sfuzz/package.nix b/pkgs/by-name/sf/sfuzz/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  version = "0.7.1-unstable-2023-08-17";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/apconole/Simple-Fuzzer.git";
-> +    rev = "e1b62bd";
-> +    hash = "sha256-E5DuDWTRU8CsUfvqGIt0w+MKICdUuuMn8ho0JKX399w=";
-> +  };
-> +
+add versionCheck
+in contribution to #81418
 
-what does this do? in the manual only strictDepsByDefault is described ( https://nixos.org/manual/nixpkgs/stable/#opt-strictDepsByDefault ) which is also not super helpful
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] versionCheckHook
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450188
+base-commit: f18aed0c4f9fb96236ce71fabf667a61b57c631d
