@@ -1,51 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.channels-redis: modernize
-Date: Thu, 09 Oct 2025 22:59:32 +0000
-Message-ID: <450483.patch.ba67692da30a@nixpkgs.nixlore.dev>
-In-Reply-To: <450483@nixpkgs.nixlore.dev>
-References: <450483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.13.1 -> 0.14.0
+Date: Thu, 09 Oct 2025 22:59:48 +0000
+Message-ID: <450098.c3387729889@nixpkgs.nixlore.dev>
+In-Reply-To: <450098@nixpkgs.nixlore.dev>
+References: <450098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450483/commits/ba67692da30ae557774e20b598c0bd2c5a907736
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450098#issuecomment-3387729889
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/channels-redis/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> fwiw this can go to `staging-nixos` these days (applies to everything with `10.rebuild-nixos-tests`).
+> 
+> Everything in there will usually be merged with the next kernel update, i.e. ~weekly.
+> 
+> See also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests
 
-diff --git a/pkgs/development/python-modules/channels-redis/default.nix b/pkgs/development/python-modules/channels-redis/default.nix
-index f596113b56eb..242520999b35 100644
---- a/pkgs/development/python-modules/channels-redis/default.nix
-+++ b/pkgs/development/python-modules/channels-redis/default.nix
-@@ -6,9 +6,8 @@
-   cryptography,
-   fetchFromGitHub,
-   msgpack,
--  pythonOlder,
--  redis,
-   setuptools,
-+  redis,
- }:
- 
- buildPythonPackage rec {
-@@ -16,8 +15,6 @@ buildPythonPackage rec {
-   version = "4.3.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "channels_redis";
-@@ -47,7 +44,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Redis-backed ASGI channel layer implementation";
-     homepage = "https://github.com/django/channels_redis/";
--    changelog = "https://github.com/django/channels_redis/blob/${version}/CHANGELOG.txt";
-+    changelog = "https://github.com/django/channels_redis/blob/${src.tag}/CHANGELOG.txt";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ mmai ];
-   };
+TIL! I did not know about this `staging-nixos` branch. Thanks @Ma27!
