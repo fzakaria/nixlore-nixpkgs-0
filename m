@@ -1,17 +1,17 @@
-From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdfarranger
-Date: Thu, 09 Oct 2025 15:44:29 +0000
-Message-ID: <449804.c3386390776@nixpkgs.nixlore.dev>
-In-Reply-To: <449804@nixpkgs.nixlore.dev>
-References: <449804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: fix build
+Date: Thu, 09 Oct 2025 15:48:20 +0000
+Message-ID: <450049.c3386413986@nixpkgs.nixlore.dev>
+In-Reply-To: <450049@nixpkgs.nixlore.dev>
+References: <450049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449804#issuecomment-3386390776
-X-GitHub-Login: michelealbrigo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450049#issuecomment-3386413986
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fixed by [#449438](https://github.com/NixOS/nixpkgs/pull/449438) Please don't open issues for things that were already fixed!
+I asked for a new release upstream, let's give them a few days. We can still implement a workaround if they don't respond.
 
-Which tools do I have, aside from checking if there are recent closed issues on the failing package or its dependency chain (img2pdf, here), to check for that?
+https://github.com/MaskRay/ccls/issues/987
