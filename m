@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yara-x: 1.7.1 -> 1.8.1
-Date: Thu, 09 Oct 2025 18:01:34 +0000
-Message-ID: <450380.patch.6944c579a259@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.yara-x: modernize
+Date: Thu, 09 Oct 2025 18:01:35 +0000
+Message-ID: <450380.patch.19cb164cda33@nixpkgs.nixlore.dev>
 In-Reply-To: <450380@nixpkgs.nixlore.dev>
 References: <450380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450380/commits/6944c579a259e98b09d9ae0ca93405b6f66d969b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450380/commits/19cb164cda33d65c98d13f9eb3795ee10aca7103
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Updated changelog URL to reflect correct version tag.
 ---
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/yara-x/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index ff7ded208f81..e0438541c9ac 100644
+index e0438541c9ac..1423429fc08f 100644
 --- a/pkgs/development/python-modules/yara-x/default.nix
 +++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,7 +9,7 @@
+@@ -3,17 +3,15 @@
+   buildPythonPackage,
+   rustPlatform,
+   fetchFromGitHub,
+-  pythonOlder,
+   pytestCheckHook,
+   pkgs,
  }:
++
  buildPythonPackage rec {
    pname = "yara-x";
--  version = "1.7.1";
-+  version = "1.8.1";
+   version = "1.8.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -18,14 +18,14 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "VirusTotal";
      repo = "yara-x";
-     tag = "v${version}";
--    hash = "sha256-Ux7BA5LH1HN7Kq84UQw7n7Ad/LmHekdWkLaUIxvp5g8=";
-+    hash = "sha256-dl2uxMo81K2ZEAfZk2OP0FXTY4lKGmzqZe0QQo/YIsA=";
+@@ -42,7 +40,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Official Python library for YARA-X";
+     homepage = "https://github.com/VirusTotal/yara-x/tree/main/py";
+-    changelog = "https://github.com/VirusTotal/yara-x/tree/v${version}/py";
++    changelog = "https://github.com/VirusTotal/yara-x/tree/${src.tag}/py";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ ivyfanchiang ];
    };
- 
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-o9m1zPDhn5ZxBonQMTFp19jUYMInwW9r/O8UwQpExqk=";
-+    hash = "sha256-+Bva1uch6fd6gl2MH2ss3S6Ea1QkvgVePhdUVUDuIE8=";
-   };
- 
-   nativeBuildInputs = [
