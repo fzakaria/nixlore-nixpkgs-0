@@ -1,19 +1,24 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taglib_extras: fix build with cmake 4
-Date: Thu, 09 Oct 2025 07:14:07 +0000
-Message-ID: <449768.c3384444572@nixpkgs.nixlore.dev>
-In-Reply-To: <449768@nixpkgs.nixlore.dev>
-References: <449768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: fix cmake 4 compatibility
+Date: Thu, 09 Oct 2025 07:14:38 +0000
+Message-ID: <449951.rc2415787854@nixpkgs.nixlore.dev>
+In-Reply-To: <449951.rc2415450594@nixpkgs.nixlore.dev>
+References: <449951@nixpkgs.nixlore.dev> <449951.rc2415450594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449768#issuecomment-3384444572
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449951#discussion_r2415787854
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your efforts, @ccicnce113424!
+> diff --git a/pkgs/by-name/ne/netcoredbg/package.nix b/pkgs/by-name/ne/netcoredbg/package.nix
+> @@ -52,6 +52,9 @@ let
+>        "-DCORECLR_DIR=${coreclr-src}/src/coreclr"
+>        "-DDOTNET_DIR=${dotnet-sdk}/share/dotnet"
+>        "-DBUILD_MANAGED=0"
+> +      # CMake 4 dropped support of versions lower than 3.5,
+> +      # versions lower than 3.10 are deprecated.
+> +      "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
 
-Please be aware of the recommendations offered in #445447 (especially point 3 at the top, further explained in @LordGrimmauld’s [comment](https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679)), and update accordingly if applicable :pray:.
-
-Also, @Prince213, take note of this, in case you come across related fixes. Thanks!
+I can do this later today.
