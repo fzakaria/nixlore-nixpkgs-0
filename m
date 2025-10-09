@@ -1,40 +1,17 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seer: 2.5 -> 2.6
-Date: Thu, 09 Oct 2025 13:48:30 +0000
-Message-ID: <450292.patch.7178a90bf0b5@nixpkgs.nixlore.dev>
-In-Reply-To: <450292@nixpkgs.nixlore.dev>
-References: <450292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvc4: fix build with CMake 4
+Date: Thu, 09 Oct 2025 13:49:21 +0000
+Message-ID: <450288.r3319083370@nixpkgs.nixlore.dev>
+In-Reply-To: <450288@nixpkgs.nixlore.dev>
+References: <450288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450292/commits/7178a90bf0b56e27e5544e075de73d6bdfd3db1d
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450288#pullrequestreview-3319083370
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/450250
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/development/tools/misc/seer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/seer/default.nix b/pkgs/development/tools/misc/seer/default.nix
-index 7b959c4fa102..e0f960ced322 100644
---- a/pkgs/development/tools/misc/seer/default.nix
-+++ b/pkgs/development/tools/misc/seer/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seer";
--  version = "2.5";
-+  version = "2.6";
- 
-   src = fetchFromGitHub {
-     owner = "epasveer";
-     repo = "seer";
-     rev = "v${version}";
--    sha256 = "sha256-+3yghoK8fAM6UFomv1Ga05kxwsLcoL2CpuIDXkFfWHc=";
-+    sha256 = "sha256-QXVsjTJYGE/7nTKldlOGN6AnW8OthrBJruVbb/HiPdg=";
-   };
- 
-   preConfigure = ''
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
