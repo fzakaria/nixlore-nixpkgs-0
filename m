@@ -1,30 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openzl: init at 0.1.0
-Date: Thu, 09 Oct 2025 05:30:19 +0000
-Message-ID: <450160.rc2415609980@nixpkgs.nixlore.dev>
-In-Reply-To: <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
-References: <450160@nixpkgs.nixlore.dev> <450160.patch.256234f33a2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] brave: 1.83.109 -> 1.83.112
+Date: Thu, 09 Oct 2025 05:30:41 +0000
+Message-ID: <450179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450160#discussion_r2415609980
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openzl/package.nix b/pkgs/by-name/op/openzl/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  };
-> +
-> +  postInstall =
-> +    if enableTools then
-> +      ''
-> +        mkdir -p $out/bin
-> +        cp cli/zli* $out/bin/zli
-> +        cp tools/sddl/sddl_compiler* $out/bin/sddl_compiler
+Bot-based backport to `release-25.05`, triggered by a label in #450128.
 
-```suggestion
-        install -D cli/zli* $out/bin/zli
-        install -D tools/sddl/sddl_compiler* $out/bin/sddl_compiler
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450179
+base-commit: d909da801cedfa6077086a94ff71d46620b4d690
