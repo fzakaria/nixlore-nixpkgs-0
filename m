@@ -1,346 +1,357 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bloodspilot-client: move to by-name, modernize
-Date: Thu, 09 Oct 2025 11:23:07 +0000
-Message-ID: <450247.patch.355e927e8cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bloodspilot-server: move to by-name, modernize
+Date: Thu, 09 Oct 2025 11:23:08 +0000
+Message-ID: <450247.patch.9924426fd0fa@nixpkgs.nixlore.dev>
 In-Reply-To: <450247@nixpkgs.nixlore.dev>
 References: <450247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450247/commits/355e927e8cb7d4128898a2afefde1a0a7e77ae2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450247/commits/9924426fd0fa60bd0b9053f71d895a918f1e17f3
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bloodspilot-sdl-window-fix.patch          | 95 +++++++++++++++++++
- .../by-name/bl/bloodspilot-client/package.nix | 47 +++++++++
- pkgs/games/xpilot/bloodspilot-client.nix      | 47 ---------
- .../xpilot/bloodspilot-sdl-window-fix.patch   | 95 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 5 files changed, 142 insertions(+), 143 deletions(-)
- create mode 100644 pkgs/by-name/bl/bloodspilot-client/bloodspilot-sdl-window-fix.patch
- create mode 100644 pkgs/by-name/bl/bloodspilot-client/package.nix
- delete mode 100644 pkgs/games/xpilot/bloodspilot-client.nix
- delete mode 100644 pkgs/games/xpilot/bloodspilot-sdl-window-fix.patch
+ .../bloodspilot-server-strcpy-fix.patch       | 40 ++++++++++++
+ .../by-name/bl/bloodspilot-server/package.nix | 34 ++++++++++
+ .../bl/bloodspilot-server/server-gcc5.patch   | 65 +++++++++++++++++++
+ .../bloodspilot-server-strcpy-fix.patch       | 40 ------------
+ pkgs/games/xpilot/bloodspilot-server.nix      | 34 ----------
+ pkgs/games/xpilot/server-gcc5.patch           | 65 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 7 files changed, 139 insertions(+), 141 deletions(-)
+ create mode 100644 pkgs/by-name/bl/bloodspilot-server/bloodspilot-server-strcpy-fix.patch
+ create mode 100644 pkgs/by-name/bl/bloodspilot-server/package.nix
+ create mode 100644 pkgs/by-name/bl/bloodspilot-server/server-gcc5.patch
+ delete mode 100644 pkgs/games/xpilot/bloodspilot-server-strcpy-fix.patch
+ delete mode 100644 pkgs/games/xpilot/bloodspilot-server.nix
+ delete mode 100644 pkgs/games/xpilot/server-gcc5.patch
 
-diff --git a/pkgs/by-name/bl/bloodspilot-client/bloodspilot-sdl-window-fix.patch b/pkgs/by-name/bl/bloodspilot-client/bloodspilot-sdl-window-fix.patch
+diff --git a/pkgs/by-name/bl/bloodspilot-server/bloodspilot-server-strcpy-fix.patch b/pkgs/by-name/bl/bloodspilot-server/bloodspilot-server-strcpy-fix.patch
 new file mode 100644
-index 000000000000..8ce71780a0f6
+index 000000000000..58b060808159
 --- /dev/null
-+++ b/pkgs/by-name/bl/bloodspilot-client/bloodspilot-sdl-window-fix.patch
-@@ -0,0 +1,95 @@
-+--- a/src/client/sdl/scrap.c	2012-09-02 11:25:23.000000000 +0200
-++++ b/src/client/sdl/scrap.c	2025-03-23 12:01:51.968751308 +0100
-+@@ -71,13 +71,13 @@
-+ #if defined(X11_SCRAP)
-+ /* * */
-+ static Display *SDL_Display;
-+-static Window SDL_Window;
-++static Window BloodsPilot_SDL_Window;
-+ static void (*Lock_Display) (void);
-+ static void (*Unlock_Display) (void);
++++ b/pkgs/by-name/bl/bloodspilot-server/bloodspilot-server-strcpy-fix.patch
+@@ -0,0 +1,40 @@
++Fortify catches a possible strcpy overcopy, throw more space at it
++
++--- a/src/server/contact.c	2010-05-24 14:51:41.000000000 +0200
+++++ b/src/server/contact.c	2025-03-23 12:15:36.426805646 +0100
++@@ -58,11 +58,11 @@
 + 
-+ #elif defined(WIN_SCRAP)
-+ /* * */
-+-static HWND SDL_Window;
-++static HWND BloodsPilot_SDL_Window;
++ struct queued_player {
++ 	struct queued_player *next;
++-	char real_name[MAX_CHARS];
++-	char nick_name[MAX_CHARS];
++-	char disp_name[MAX_CHARS];
++-	char host_name[MAX_CHARS];
++-	char host_addr[24];
+++	char real_name[MAX_CHARS + 32];
+++	char nick_name[MAX_CHARS + 32];
+++	char disp_name[MAX_CHARS + 32];
+++	char host_name[MAX_CHARS + 32];
+++	char host_addr[1056];
++ 	int32_t port;
++ 	team_t *team;
++ 	uint32_t version;
++@@ -271,12 +271,12 @@
++ 	uint32_t my_magic;
++ 	uint16_t port;
++ 	char ch;
++-	char real_name[MAX_CHARS];
++-	char disp_name[MAX_CHARS];
++-	char nick_name[MAX_CHARS];
++-	char host_name[MAX_CHARS];
++-	char host_addr[24];
++-	char str[MSG_LEN];
+++	char real_name[MAX_CHARS + 32 ];
+++	char disp_name[MAX_CHARS + 32 ];
+++	char nick_name[MAX_CHARS + 32 ];
+++	char host_name[MAX_CHARS + 32 ];
+++	char host_addr[1056];
+++	char str[MSG_LEN + 32];
 + 
-+ #elif defined(QNX_SCRAP)
-+ /* * */
-+@@ -274,7 +274,7 @@
-+ /* * */
-+ 		if (info.subsystem == SDL_SYSWM_X11) {
-+ 			SDL_Display = info.info.x11.display;
-+-			SDL_Window = info.info.x11.window;
-++			BloodsPilot_SDL_Window = info.info.x11.window;
-+ 			Lock_Display = info.info.x11.lock_func;
-+ 			Unlock_Display = info.info.x11.unlock_func;
-+ 
-+@@ -290,7 +290,7 @@
-+ 
-+ #elif defined(WIN_SCRAP)
-+ /* * */
-+-		SDL_Window = info.window;
-++		BloodsPilot_SDL_Window = info.window;
-+ 		retval = 0;
-+ 
-+ #elif defined(QNX_SCRAP)
-+@@ -310,12 +310,12 @@
-+ #if defined(X11_SCRAP)
-+ /* * */
-+ 	Lock_Display();
-+-	retval = (XGetSelectionOwner(SDL_Display, XA_PRIMARY) != SDL_Window);
-++	retval = (XGetSelectionOwner(SDL_Display, XA_PRIMARY) != BloodsPilot_SDL_Window);
-+ 	Unlock_Display();
-+ 
-+ #elif defined(WIN_SCRAP)
-+ /* * */
-+-	retval = (GetClipboardOwner() != SDL_Window);
-++	retval = (GetClipboardOwner() != BloodsPilot_SDL_Window);
-+ 
-+ #elif defined(QNX_SCRAP)
-+ /* * */
-+@@ -346,14 +346,14 @@
-+ 				(unsigned char *) dst, dstlen);
-+ 		free(dst);
-+ 		if (lost_scrap())
-+-			XSetSelectionOwner(SDL_Display, XA_PRIMARY, SDL_Window,
-++			XSetSelectionOwner(SDL_Display, XA_PRIMARY, BloodsPilot_SDL_Window,
-+ 					   CurrentTime);
-+ 		Unlock_Display();
-+ 	}
-+ 
-+ #elif defined(WIN_SCRAP)
-+ /* * */
-+-	if (OpenClipboard(SDL_Window)) {
-++	if (OpenClipboard(BloodsPilot_SDL_Window)) {
-+ 		HANDLE hMem;
-+ 
-+ 		hMem = GlobalAlloc((GMEM_MOVEABLE | GMEM_DDESHARE), dstlen);
-+@@ -441,7 +441,7 @@
-+ 		Lock_Display();
-+ 		owner = XGetSelectionOwner(SDL_Display, XA_PRIMARY);
-+ 		Unlock_Display();
-+-		if ((owner == None) || (owner == SDL_Window)) {
-++		if ((owner == None) || (owner == BloodsPilot_SDL_Window)) {
-+ 			owner = DefaultRootWindow(SDL_Display);
-+ 			selection1 = XA_CUT_BUFFER0;
-+ 		}
-+@@ -449,7 +449,7 @@
-+ 			int selection_response = 0;
-+ 			SDL_Event event;
-+ 
-+-			owner = SDL_Window;
-++			owner = BloodsPilot_SDL_Window;
-+ 			Lock_Display();
-+ 			selection1 = XInternAtom(SDL_Display, "SDL_SELECTION", False);
-+ 			XConvertSelection(SDL_Display, XA_PRIMARY, format,
-+@@ -485,7 +485,7 @@
-+ 
-+ #elif defined(WIN_SCRAP)
-+ /* * */
-+-	if (IsClipboardFormatAvailable(format) && OpenClipboard(SDL_Window)) {
-++	if (IsClipboardFormatAvailable(format) && OpenClipboard(BloodsPilot_SDL_Window)) {
-+ 		HANDLE hMem;
-+ 		char *src;
-+ 
-diff --git a/pkgs/by-name/bl/bloodspilot-client/package.nix b/pkgs/by-name/bl/bloodspilot-client/package.nix
++ 	/*
++ 	 * Someone connected to us, now try and decipher the message :)
+diff --git a/pkgs/by-name/bl/bloodspilot-server/package.nix b/pkgs/by-name/bl/bloodspilot-server/package.nix
 new file mode 100644
-index 000000000000..7436908119bb
+index 000000000000..bae259847895
 --- /dev/null
-+++ b/pkgs/by-name/bl/bloodspilot-client/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/bl/bloodspilot-server/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  libX11,
-+  SDL,
-+  libGLU,
-+  libGL,
 +  expat,
-+  zlib,
-+  SDL_ttf,
-+  SDL_image,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  version = "1.5.0";
-+  pname = "bloodspilot-client";
++  pname = "bloodspilot-xpilot-fxi-server";
++  version = "1.4.6";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/project/bloodspilot/client-sdl/v${finalAttrs.version}/bloodspilot-client-sdl-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-svOVg8b33cUpsesd9Xq8PRHvnZFKnxoA/cKqslVJlOM=";
++    url = "mirror://sourceforge/project/bloodspilot/server/server%20v${finalAttrs.version}/xpilot-${finalAttrs.version}fxi.tar.gz";
++    hash = "sha256-UYZGHrSkoQwJ4siaob2XGD8YoKHRPKCSfwa7CPW18DQ=";
 +  };
 +
-+  patches = [ ./bloodspilot-sdl-window-fix.patch ];
-+
 +  buildInputs = [
-+    libX11
-+    SDL
-+    SDL_ttf
-+    SDL_image
-+    libGLU
-+    libGL
 +    expat
-+    zlib
 +  ];
 +
-+  NIX_LDFLAGS = "-lX11";
++  patches = [
++    ./server-gcc5.patch
++    ./bloodspilot-server-strcpy-fix.patch
++  ];
 +
 +  meta = {
-+    description = "Multiplayer space combat game (client part)";
-+    mainProgram = "bloodspilot-client-sdl";
++    description = "Multiplayer X11 space combat game (server part)";
++    mainProgram = "xpilots";
 +    homepage = "http://bloodspilot.sf.net/";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ raskin ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/games/xpilot/bloodspilot-client.nix b/pkgs/games/xpilot/bloodspilot-client.nix
+diff --git a/pkgs/by-name/bl/bloodspilot-server/server-gcc5.patch b/pkgs/by-name/bl/bloodspilot-server/server-gcc5.patch
+new file mode 100644
+index 000000000000..5618399bfecd
+--- /dev/null
++++ b/pkgs/by-name/bl/bloodspilot-server/server-gcc5.patch
+@@ -0,0 +1,65 @@
++--- xpilot-1.4.6fxi/src/common/net.c	2016-02-09 00:20:43.531714342 +0000
+++++ xpilot-1.4.6fxi/src/common/net.c	2016-02-09 00:21:15.301331053 +0000
++@@ -608,9 +608,9 @@
++ }
++ 
++ #if STDVA
++-inline int32_t Packet_scanf(sockbuf_t *sbuf, const char *fmt, ...)
+++extern int32_t Packet_scanf(sockbuf_t *sbuf, const char *fmt, ...)
++ #else
++-inline int32_t Packet_scanf(va_alist)
+++extern int32_t Packet_scanf(va_alist)
++ va_dcl
++ #endif
++ {
++--- xpilot-1.4.6fxi/src/server/collision.c	2016-02-09 00:22:29.581784405 +0000
+++++ xpilot-1.4.6fxi/src/server/collision.c	2016-02-09 00:22:38.152952500 +0000
++@@ -71,7 +71,7 @@
++  * p: first object, q: second object
++  */
++ 
++-inline int32_t Collision_occured(int32_t p1x, int32_t p1y, int32_t p2x, int32_t p2y,
+++extern int32_t Collision_occured(int32_t p1x, int32_t p1y, int32_t p2x, int32_t p2y,
++ 		int32_t q1x, int32_t q1y, int32_t q2x, int32_t q2y, int32_t r)
++ {
++ 	int32_t fac1, fac2;	/* contraction between the distance between the x and y coordinates of objects */
++--- xpilot-1.4.6fxi/src/server/player.c	2016-02-09 00:25:29.546313808 +0000
+++++ xpilot-1.4.6fxi/src/server/player.c	2016-02-09 00:25:40.464527932 +0000
++@@ -1411,12 +1411,12 @@
++ 	return NULL;
++ }
++ 
++-inline bool Player_idle_timed_out(player_t *pl)
+++extern bool Player_idle_timed_out(player_t *pl)
++ {
++ 	return (frame_loops - pl->frame_last_busy > MAX_PLAYER_IDLE_TICKS && (NumPlayers > 1)) ? true : false;
++ }
++ 
++-inline bool Player_is_recovered(player_t *pl)
+++extern bool Player_is_recovered(player_t *pl)
++ {
++ 	return (pl->recovery_count <= 0.0) ? true : false;
++ }
++--- xpilot-1.4.6fxi/src/server/score.c	2016-02-09 00:21:45.659923025 +0000
+++++ xpilot-1.4.6fxi/src/server/score.c	2016-02-09 00:22:07.224345939 +0000
++@@ -24,17 +24,17 @@
++ char msg[MSG_LEN];
++ 
++ 
++-inline double Get_Score(player_t *pl)
+++extern double Get_Score(player_t *pl)
++ {
++     return pl->score;
++ }
++ 
++-inline void Score_set(player_t * pl, double score)
+++extern void Score_set(player_t * pl, double score)
++ {
++     pl->score = score;
++ }
++ 
++-inline void Score_add(player_t * pl, double score)
+++extern void Score_add(player_t * pl, double score)
++ {
++     pl->score += score;
++ }
+diff --git a/pkgs/games/xpilot/bloodspilot-server-strcpy-fix.patch b/pkgs/games/xpilot/bloodspilot-server-strcpy-fix.patch
 deleted file mode 100644
-index b87907a3a7f3..000000000000
---- a/pkgs/games/xpilot/bloodspilot-client.nix
+index 58b060808159..000000000000
+--- a/pkgs/games/xpilot/bloodspilot-server-strcpy-fix.patch
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,40 +0,0 @@
+-Fortify catches a possible strcpy overcopy, throw more space at it
+-
+---- a/src/server/contact.c	2010-05-24 14:51:41.000000000 +0200
+-+++ b/src/server/contact.c	2025-03-23 12:15:36.426805646 +0100
+-@@ -58,11 +58,11 @@
+- 
+- struct queued_player {
+- 	struct queued_player *next;
+--	char real_name[MAX_CHARS];
+--	char nick_name[MAX_CHARS];
+--	char disp_name[MAX_CHARS];
+--	char host_name[MAX_CHARS];
+--	char host_addr[24];
+-+	char real_name[MAX_CHARS + 32];
+-+	char nick_name[MAX_CHARS + 32];
+-+	char disp_name[MAX_CHARS + 32];
+-+	char host_name[MAX_CHARS + 32];
+-+	char host_addr[1056];
+- 	int32_t port;
+- 	team_t *team;
+- 	uint32_t version;
+-@@ -271,12 +271,12 @@
+- 	uint32_t my_magic;
+- 	uint16_t port;
+- 	char ch;
+--	char real_name[MAX_CHARS];
+--	char disp_name[MAX_CHARS];
+--	char nick_name[MAX_CHARS];
+--	char host_name[MAX_CHARS];
+--	char host_addr[24];
+--	char str[MSG_LEN];
+-+	char real_name[MAX_CHARS + 32 ];
+-+	char disp_name[MAX_CHARS + 32 ];
+-+	char nick_name[MAX_CHARS + 32 ];
+-+	char host_name[MAX_CHARS + 32 ];
+-+	char host_addr[1056];
+-+	char str[MSG_LEN + 32];
+- 
+- 	/*
+- 	 * Someone connected to us, now try and decipher the message :)
+diff --git a/pkgs/games/xpilot/bloodspilot-server.nix b/pkgs/games/xpilot/bloodspilot-server.nix
+deleted file mode 100644
+index a54b111a8117..000000000000
+--- a/pkgs/games/xpilot/bloodspilot-server.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  libX11,
--  SDL,
--  libGLU,
--  libGL,
 -  expat,
--  zlib,
--  SDL_ttf,
--  SDL_image,
 -}:
 -
 -stdenv.mkDerivation rec {
--  version = "1.5.0";
--  pname = "bloodspilot-client";
+-  pname = "bloodspilot-xpilot-fxi-server";
+-  version = "1.4.6";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/project/bloodspilot/client-sdl/v${version}/bloodspilot-client-sdl-${version}.tar.gz";
--    sha256 = "1qwl95av5an2zl01m7saj6fyy49xpixga7gbn4lwbpgpqs1rbwxj";
+-    url = "mirror://sourceforge/project/bloodspilot/server/server%20v${version}/xpilot-${version}fxi.tar.gz";
+-    sha256 = "0d7hnpshifq6gy9a0g6il6h1hgqqjyys36n8w84hr8d4nhg4d1ji";
 -  };
--
--  patches = [ ./bloodspilot-sdl-window-fix.patch ];
 -
 -  buildInputs = [
--    libX11
--    SDL
--    SDL_ttf
--    SDL_image
--    libGLU
--    libGL
 -    expat
--    zlib
 -  ];
 -
--  NIX_LDFLAGS = "-lX11";
+-  patches = [
+-    ./server-gcc5.patch
+-    ./bloodspilot-server-strcpy-fix.patch
+-  ];
 -
--  meta = {
--    description = "Multiplayer space combat game (client part)";
--    mainProgram = "bloodspilot-client-sdl";
+-  meta = with lib; {
+-    description = "Multiplayer X11 space combat game (server part)";
+-    mainProgram = "xpilots";
 -    homepage = "http://bloodspilot.sf.net/";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.raskin ];
--    platforms = lib.platforms.linux;
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.raskin ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/games/xpilot/bloodspilot-sdl-window-fix.patch b/pkgs/games/xpilot/bloodspilot-sdl-window-fix.patch
+diff --git a/pkgs/games/xpilot/server-gcc5.patch b/pkgs/games/xpilot/server-gcc5.patch
 deleted file mode 100644
-index 8ce71780a0f6..000000000000
---- a/pkgs/games/xpilot/bloodspilot-sdl-window-fix.patch
+index 5618399bfecd..000000000000
+--- a/pkgs/games/xpilot/server-gcc5.patch
 +++ /dev/null
-@@ -1,95 +0,0 @@
----- a/src/client/sdl/scrap.c	2012-09-02 11:25:23.000000000 +0200
--+++ b/src/client/sdl/scrap.c	2025-03-23 12:01:51.968751308 +0100
--@@ -71,13 +71,13 @@
-- #if defined(X11_SCRAP)
-- /* * */
-- static Display *SDL_Display;
---static Window SDL_Window;
--+static Window BloodsPilot_SDL_Window;
-- static void (*Lock_Display) (void);
-- static void (*Unlock_Display) (void);
+@@ -1,65 +0,0 @@
+---- xpilot-1.4.6fxi/src/common/net.c	2016-02-09 00:20:43.531714342 +0000
+-+++ xpilot-1.4.6fxi/src/common/net.c	2016-02-09 00:21:15.301331053 +0000
+-@@ -608,9 +608,9 @@
+- }
 - 
-- #elif defined(WIN_SCRAP)
-- /* * */
---static HWND SDL_Window;
--+static HWND BloodsPilot_SDL_Window;
+- #if STDVA
+--inline int32_t Packet_scanf(sockbuf_t *sbuf, const char *fmt, ...)
+-+extern int32_t Packet_scanf(sockbuf_t *sbuf, const char *fmt, ...)
+- #else
+--inline int32_t Packet_scanf(va_alist)
+-+extern int32_t Packet_scanf(va_alist)
+- va_dcl
+- #endif
+- {
+---- xpilot-1.4.6fxi/src/server/collision.c	2016-02-09 00:22:29.581784405 +0000
+-+++ xpilot-1.4.6fxi/src/server/collision.c	2016-02-09 00:22:38.152952500 +0000
+-@@ -71,7 +71,7 @@
+-  * p: first object, q: second object
+-  */
 - 
-- #elif defined(QNX_SCRAP)
-- /* * */
--@@ -274,7 +274,7 @@
-- /* * */
-- 		if (info.subsystem == SDL_SYSWM_X11) {
-- 			SDL_Display = info.info.x11.display;
---			SDL_Window = info.info.x11.window;
--+			BloodsPilot_SDL_Window = info.info.x11.window;
-- 			Lock_Display = info.info.x11.lock_func;
-- 			Unlock_Display = info.info.x11.unlock_func;
+--inline int32_t Collision_occured(int32_t p1x, int32_t p1y, int32_t p2x, int32_t p2y,
+-+extern int32_t Collision_occured(int32_t p1x, int32_t p1y, int32_t p2x, int32_t p2y,
+- 		int32_t q1x, int32_t q1y, int32_t q2x, int32_t q2y, int32_t r)
+- {
+- 	int32_t fac1, fac2;	/* contraction between the distance between the x and y coordinates of objects */
+---- xpilot-1.4.6fxi/src/server/player.c	2016-02-09 00:25:29.546313808 +0000
+-+++ xpilot-1.4.6fxi/src/server/player.c	2016-02-09 00:25:40.464527932 +0000
+-@@ -1411,12 +1411,12 @@
+- 	return NULL;
+- }
 - 
--@@ -290,7 +290,7 @@
+--inline bool Player_idle_timed_out(player_t *pl)
+-+extern bool Player_idle_timed_out(player_t *pl)
+- {
+- 	return (frame_loops - pl->frame_last_busy > MAX_PLAYER_IDLE_TICKS && (NumPlayers > 1)) ? true : false;
+- }
 - 
-- #elif defined(WIN_SCRAP)
-- /* * */
---		SDL_Window = info.window;
--+		BloodsPilot_SDL_Window = info.window;
-- 		retval = 0;
+--inline bool Player_is_recovered(player_t *pl)
+-+extern bool Player_is_recovered(player_t *pl)
+- {
+- 	return (pl->recovery_count <= 0.0) ? true : false;
+- }
+---- xpilot-1.4.6fxi/src/server/score.c	2016-02-09 00:21:45.659923025 +0000
+-+++ xpilot-1.4.6fxi/src/server/score.c	2016-02-09 00:22:07.224345939 +0000
+-@@ -24,17 +24,17 @@
+- char msg[MSG_LEN];
 - 
-- #elif defined(QNX_SCRAP)
--@@ -310,12 +310,12 @@
-- #if defined(X11_SCRAP)
-- /* * */
-- 	Lock_Display();
---	retval = (XGetSelectionOwner(SDL_Display, XA_PRIMARY) != SDL_Window);
--+	retval = (XGetSelectionOwner(SDL_Display, XA_PRIMARY) != BloodsPilot_SDL_Window);
-- 	Unlock_Display();
 - 
-- #elif defined(WIN_SCRAP)
-- /* * */
---	retval = (GetClipboardOwner() != SDL_Window);
--+	retval = (GetClipboardOwner() != BloodsPilot_SDL_Window);
+--inline double Get_Score(player_t *pl)
+-+extern double Get_Score(player_t *pl)
+- {
+-     return pl->score;
+- }
 - 
-- #elif defined(QNX_SCRAP)
-- /* * */
--@@ -346,14 +346,14 @@
-- 				(unsigned char *) dst, dstlen);
-- 		free(dst);
-- 		if (lost_scrap())
---			XSetSelectionOwner(SDL_Display, XA_PRIMARY, SDL_Window,
--+			XSetSelectionOwner(SDL_Display, XA_PRIMARY, BloodsPilot_SDL_Window,
-- 					   CurrentTime);
-- 		Unlock_Display();
-- 	}
+--inline void Score_set(player_t * pl, double score)
+-+extern void Score_set(player_t * pl, double score)
+- {
+-     pl->score = score;
+- }
 - 
-- #elif defined(WIN_SCRAP)
-- /* * */
---	if (OpenClipboard(SDL_Window)) {
--+	if (OpenClipboard(BloodsPilot_SDL_Window)) {
-- 		HANDLE hMem;
-- 
-- 		hMem = GlobalAlloc((GMEM_MOVEABLE | GMEM_DDESHARE), dstlen);
--@@ -441,7 +441,7 @@
-- 		Lock_Display();
-- 		owner = XGetSelectionOwner(SDL_Display, XA_PRIMARY);
-- 		Unlock_Display();
---		if ((owner == None) || (owner == SDL_Window)) {
--+		if ((owner == None) || (owner == BloodsPilot_SDL_Window)) {
-- 			owner = DefaultRootWindow(SDL_Display);
-- 			selection1 = XA_CUT_BUFFER0;
-- 		}
--@@ -449,7 +449,7 @@
-- 			int selection_response = 0;
-- 			SDL_Event event;
-- 
---			owner = SDL_Window;
--+			owner = BloodsPilot_SDL_Window;
-- 			Lock_Display();
-- 			selection1 = XInternAtom(SDL_Display, "SDL_SELECTION", False);
-- 			XConvertSelection(SDL_Display, XA_PRIMARY, format,
--@@ -485,7 +485,7 @@
-- 
-- #elif defined(WIN_SCRAP)
-- /* * */
---	if (IsClipboardFormatAvailable(format) && OpenClipboard(SDL_Window)) {
--+	if (IsClipboardFormatAvailable(format) && OpenClipboard(BloodsPilot_SDL_Window)) {
-- 		HANDLE hMem;
-- 		char *src;
-- 
+--inline void Score_add(player_t * pl, double score)
+-+extern void Score_add(player_t * pl, double score)
+- {
+-     pl->score += score;
+- }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d62dc543d9eb..a2941ea8f42c 100644
+index a2941ea8f42c..f322c7193c7f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13738,7 +13738,6 @@ with pkgs;
+@@ -13737,8 +13737,6 @@ with pkgs;
+   xonotic-glx-unwrapped = xonotic-glx.xonotic-unwrapped;
    xonotic-dedicated-unwrapped = xonotic-dedicated.xonotic-unwrapped;
  
-   bloodspilot-server = callPackage ../games/xpilot/bloodspilot-server.nix { };
--  bloodspilot-client = callPackage ../games/xpilot/bloodspilot-client.nix { };
- 
+-  bloodspilot-server = callPackage ../games/xpilot/bloodspilot-server.nix { };
+-
    inherit
      (callPackage ../games/quake2/yquake2 {
+     })
