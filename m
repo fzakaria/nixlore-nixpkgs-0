@@ -1,34 +1,17 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xss-lock: Patch cmake version for v4 compatibility
-Date: Thu, 09 Oct 2025 13:16:55 +0000
-Message-ID: <449882.c3385833204@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:17:18 +0000
+Message-ID: <449882.r3318932844@nixpkgs.nixlore.dev>
 In-Reply-To: <449882@nixpkgs.nixlore.dev>
 References: <449882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449882#issuecomment-3385833204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449882#pullrequestreview-3318932844
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449882`
-Commit: `336ad471ae076e36519ce0e4ca9c4210eb21570d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xss-lock
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xss-lock
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
