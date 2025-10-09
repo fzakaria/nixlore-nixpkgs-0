@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2025.09.29.00 -> 2025.10.06.00
-Date: Thu, 09 Oct 2025 04:47:21 +0000
-Message-ID: <450167.patch.5da2f2775ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <450167@nixpkgs.nixlore.dev>
-References: <450167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gbforth: unstable-2023-03-02 -> unstable-2025-10-08
+Date: Thu, 09 Oct 2025 04:50:16 +0000
+Message-ID: <450154.r3317213123@nixpkgs.nixlore.dev>
+In-Reply-To: <450154@nixpkgs.nixlore.dev>
+References: <450154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450167/commits/5da2f2775ee12fa370461a6f9b0708aa71bd9c21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450154#pullrequestreview-3317213123
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index f6c88abdc755..f530f36f1eb5 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2025.09.29.00";
-+  version = "2025.10.06.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
-     tag = "v${version}";
--    hash = "sha256-vZ4yKyvGvQOiUDV+i6c1pWURYoXBSjGZqTjAB0yDFDw=";
-+    hash = "sha256-J7ed4H7Z5sViX24p+tfOkdpdE979+yb0dIydoRJ7g3A=";
-   };
- 
--  cargoHash = "sha256-kNLspdJiJGcl4epqJzemqjP44aXfkzJs1EX9cZwAhE8=";
-+  cargoHash = "sha256-KEVGOEnqM6l6TsRnpnLvYFIY+7dsfoeZIMshfw4Qcws=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
