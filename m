@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] milkytracker: Fix build with CMake 4
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.57 -> 141.0.3537.71
 Date: Thu, 09 Oct 2025 20:31:20 +0000
-Message-ID: <450409.c3387402468@nixpkgs.nixlore.dev>
-In-Reply-To: <450409@nixpkgs.nixlore.dev>
-References: <450409@nixpkgs.nixlore.dev>
+Message-ID: <450428.c3387402467@nixpkgs.nixlore.dev>
+In-Reply-To: <450428@nixpkgs.nixlore.dev>
+References: <450428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450409#issuecomment-3387402468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450428#issuecomment-3387402467
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450409`
-Commit: [`c118127ced69189b03bab8a3f15acccade55c449`](https://github.com/NixOS/nixpkgs/commit/c118127ced69189b03bab8a3f15acccade55c449) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c118127ced69189b03bab8a3f15acccade55c449..pull/450409/head))
-Merge: [`9538d0625d2f2e3b33428d438cf7d786de8cdd07`](https://github.com/NixOS/nixpkgs/commit/9538d0625d2f2e3b33428d438cf7d786de8cdd07)
+Command: `nixpkgs-review pr 450428`
+Commit: [`7074991108148a626dafa243535052997a6a4d45`](https://github.com/NixOS/nixpkgs/commit/7074991108148a626dafa243535052997a6a4d45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7074991108148a626dafa243535052997a6a4d45..pull/450428/head))
+Merge: [`a203d6ed8e1d7946393cd307b6a3c446a0490a05`](https://github.com/NixOS/nixpkgs/commit/a203d6ed8e1d7946393cd307b6a3c446a0490a05)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18388128335
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18388125597
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- milkytracker
+- microsoft-edge
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- milkytracker
+:white_check_mark: *No rebuilds*
