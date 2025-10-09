@@ -1,48 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] somo: 1.1.0 -> 1.3.0
-Date: Thu, 09 Oct 2025 20:16:43 +0000
-Message-ID: <439590.c3387361831@nixpkgs.nixlore.dev>
-In-Reply-To: <439590@nixpkgs.nixlore.dev>
-References: <439590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
+Date: Thu, 09 Oct 2025 21:51:39 +0000
+Message-ID: <440033.rc2418034628@nixpkgs.nixlore.dev>
+In-Reply-To: <440033.rc2387243765@nixpkgs.nixlore.dev>
+References: <440033@nixpkgs.nixlore.dev> <440033.rc2387243765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439590#issuecomment-3387361831
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2418034628
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A fast and lightweight Prometheus exporter for qBittorrent.";
+> +    homepage = "https://github.com/martabal/qbittorrent-exporter";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [ typedrat ];
+> +    mainProgram = "qbit-exp";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439590`
-Commit: `9d52e9b87a93db6ee5a21a91b042f185bee7c933`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- somo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- somo
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- somo
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- somo
+This feels like a step too far to me.
