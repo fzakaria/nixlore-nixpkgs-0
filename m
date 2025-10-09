@@ -1,21 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: migrate to by-name
-Date: Thu, 09 Oct 2025 09:31:40 +0000
-Message-ID: <449896.c3384987141@nixpkgs.nixlore.dev>
-In-Reply-To: <449896@nixpkgs.nixlore.dev>
-References: <449896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
+Date: Thu, 09 Oct 2025 09:41:43 +0000
+Message-ID: <449925.rc2416176088@nixpkgs.nixlore.dev>
+In-Reply-To: <449925.rc2414648369@nixpkgs.nixlore.dev>
+References: <449925@nixpkgs.nixlore.dev> <449925.rc2414648369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449896#issuecomment-3384987141
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#discussion_r2416176088
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should an entry in `.git-blame-ignore-revs` be added for the migration commit?
+> diff --git a/pkgs/by-name/ra/raspi-utils/package.nix b/pkgs/by-name/ra/raspi-utils/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  cmakeFlags = [
+> +    # -DARM64=ON disables all targets that only build on 32-bit ARM; this allows
+> +    # the package to build on aarch64 and other architectures.
+> +    # May be unnecessary
+> +    (lib.cmakeBool "ARM64" stdenv.hostPlatform.isAarch64)
+> +    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}")
+> +  ];
+> +
 
-Btw `tqdm` is need to be installed to run the python script:
-```py
-#! /usr/bin/env nix-shell
-#! nix-shell -i python3 -p "python3.withPackages (ps: [ ps.tqdm ])"
-```
+The completions for pinctrl and vcgencmd end up in `share/bash-completion/completions/` (which is correct), but they don't have a `.bash` extension - is that okay?
