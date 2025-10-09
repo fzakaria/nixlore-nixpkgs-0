@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
-Date: Thu, 09 Oct 2025 09:55:11 +0000
-Message-ID: <449925.c3385085446@nixpkgs.nixlore.dev>
-In-Reply-To: <449925@nixpkgs.nixlore.dev>
-References: <449925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8..10}.vmr: fix darwin build
+Date: Thu, 09 Oct 2025 10:14:15 +0000
+Message-ID: <449614.r3318208376@nixpkgs.nixlore.dev>
+In-Reply-To: <449614@nixpkgs.nixlore.dev>
+References: <449614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#issuecomment-3385085446
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449614#pullrequestreview-3318208376
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`overlaycheck` and `kdtc` also want a cpp compiler at runtime.
+Approved.
+
+Reviewed-by: tymscar <tymscar@users.noreply.github.com>
