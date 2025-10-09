@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream: 2.5.0 -> 2.6.0
-Date: Thu, 09 Oct 2025 10:43:29 +0000
-Message-ID: <450036.c3385271789@nixpkgs.nixlore.dev>
-In-Reply-To: <450036@nixpkgs.nixlore.dev>
-References: <450036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/timesyncd: cleanup & make it bashless
+Date: Thu, 09 Oct 2025 10:44:49 +0000
+Message-ID: <449937.c3385276093@nixpkgs.nixlore.dev>
+In-Reply-To: <449937@nixpkgs.nixlore.dev>
+References: <449937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450036#issuecomment-3385271789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449937#issuecomment-3385276093
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450036`
-Commit: [`56f06eb445af30d6f29db20744f0394c8ee9b8a4`](https://github.com/NixOS/nixpkgs/commit/56f06eb445af30d6f29db20744f0394c8ee9b8a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56f06eb445af30d6f29db20744f0394c8ee9b8a4..pull/450036/head))
-Merge: [`d5171feac05944e121e0f0e8d040fc9a19969b12`](https://github.com/NixOS/nixpkgs/commit/d5171feac05944e121e0f0e8d040fc9a19969b12)
+Command: `nixpkgs-review pr 449937`
+Commit: [`ccf0b1426fcd5263cf01983841a76785ba514a2f`](https://github.com/NixOS/nixpkgs/commit/ccf0b1426fcd5263cf01983841a76785ba514a2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ccf0b1426fcd5263cf01983841a76785ba514a2f..pull/449937/head))
+Merge: [`2a13196078963814dc20d755c7c743430bf9849c`](https://github.com/NixOS/nixpkgs/commit/2a13196078963814dc20d755c7c743430bf9849c)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372249697
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372283986
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 2 packages blacklisted:
 
-- buildstream
-- buildstream.dist
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 2 packages blacklisted:
 
-- buildstream
-- buildstream.dist
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
