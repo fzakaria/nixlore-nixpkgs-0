@@ -1,58 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentoonz: force CMake compatibility
-Date: Thu, 09 Oct 2025 20:29:50 +0000
-Message-ID: <450433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentoonz: 1.7.1 -> 1.7.1.1
+Date: Thu, 09 Oct 2025 20:29:51 +0000
+Message-ID: <450433.patch.bfe3e58380c7@nixpkgs.nixlore.dev>
+In-Reply-To: <450433@nixpkgs.nixlore.dev>
+References: <450433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450433/commits/bfe3e58380c7ab25e0f5ec2dfd2e337b54bc2cea
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #450378
-
-Upstream is working on bumping the CMake version, but currently introduces build failures.
-[opentoonz/opentoonz/pull/6063](https://github.com/opentoonz/opentoonz/pull/6063)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opentoonz/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450433
-base-commit: 40b6f24c11873437ae24237e72b5425d2e8d4ec0
+diff --git a/pkgs/by-name/op/opentoonz/package.nix b/pkgs/by-name/op/opentoonz/package.nix
+index bf02ff0c8914..978f0fa3ac1e 100644
+--- a/pkgs/by-name/op/opentoonz/package.nix
++++ b/pkgs/by-name/op/opentoonz/package.nix
+@@ -24,13 +24,13 @@
+ }:
+ let
+   libtiff-ver = "4.0.3"; # The version in thirdparty/tiff-*
+-  opentoonz-ver = "1.7.1";
++  opentoonz-ver = "1.7.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "opentoonz";
+     repo = "opentoonz";
+     rev = "v${opentoonz-ver}";
+-    hash = "sha256-5iXOvh4QTv+G0fjEHU62u7QCee+jbvKhK0+fQXbdJis=";
++    hash = "sha256-tyRZoOBW2wJgNc0+J/LeQgOJUtQATkyA6KWLKkztujU=";
+   };
+ 
+   opentoonz-opencv = opencv.override {
