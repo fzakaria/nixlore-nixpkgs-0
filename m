@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catimg: use proper patch for cmake 4 compatibility
-Date: Thu, 09 Oct 2025 10:44:30 +0000
-Message-ID: <450222.c3385275130@nixpkgs.nixlore.dev>
-In-Reply-To: <450222@nixpkgs.nixlore.dev>
-References: <450222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comaps: 2025.08.31-15 -> 2025.10.16-1
+Date: Thu, 09 Oct 2025 10:44:32 +0000
+Message-ID: <450131.c3385275181@nixpkgs.nixlore.dev>
+In-Reply-To: <450131@nixpkgs.nixlore.dev>
+References: <450131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450222#issuecomment-3385275130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450131#issuecomment-3385275181
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450222`
-Commit: [`4ff790dc93c01e4a0bf6692f7d703cf355ff0feb`](https://github.com/NixOS/nixpkgs/commit/4ff790dc93c01e4a0bf6692f7d703cf355ff0feb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ff790dc93c01e4a0bf6692f7d703cf355ff0feb..pull/450222/head))
-Merge: [`2994925d619f55c3ca7e074c31583ae8df2648ab`](https://github.com/NixOS/nixpkgs/commit/2994925d619f55c3ca7e074c31583ae8df2648ab)
+Command: `nixpkgs-review pr 450131`
+Commit: [`169d3d8bff26010a2388dda3a954fdfc168d512a`](https://github.com/NixOS/nixpkgs/commit/169d3d8bff26010a2388dda3a954fdfc168d512a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/169d3d8bff26010a2388dda3a954fdfc168d512a..pull/450131/head))
+Merge: [`66476acfdfe22c02cc1bda7b4367959db09666e7`](https://github.com/NixOS/nixpkgs/commit/66476acfdfe22c02cc1bda7b4367959db09666e7)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372216900
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372255004
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- catimg
+- comaps
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- catimg
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- catimg
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- catimg
+- comaps
