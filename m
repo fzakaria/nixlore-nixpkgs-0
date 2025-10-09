@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chore: bump clusterctl 1.11.1 -> 1.11.2
-Date: Thu, 09 Oct 2025 13:25:02 +0000
-Message-ID: <449947.c3385868272@nixpkgs.nixlore.dev>
-In-Reply-To: <449947@nixpkgs.nixlore.dev>
-References: <449947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.29.1 -> 1.29.2
+Date: Thu, 09 Oct 2025 13:29:36 +0000
+Message-ID: <449953.c3385903838@nixpkgs.nixlore.dev>
+In-Reply-To: <449953@nixpkgs.nixlore.dev>
+References: <449953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449947#issuecomment-3385868272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449953#issuecomment-3385903838
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449947`
-Commit: [`eb9a506a2b3af90caf407cf4f914abb0911b6a27`](https://github.com/NixOS/nixpkgs/commit/eb9a506a2b3af90caf407cf4f914abb0911b6a27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb9a506a2b3af90caf407cf4f914abb0911b6a27..pull/449947/head))
-Merge: [`b304b41634e273c856f5dab7c5cd267e9f983c99`](https://github.com/NixOS/nixpkgs/commit/b304b41634e273c856f5dab7c5cd267e9f983c99)
+Command: `nixpkgs-review pr 449953`
+Commit: [`171333c504dd1e2b6d4287583588d04afb465540`](https://github.com/NixOS/nixpkgs/commit/171333c504dd1e2b6d4287583588d04afb465540) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/171333c504dd1e2b6d4287583588d04afb465540..pull/449953/head))
+Merge: [`1bb53e01e3326c3beff1b6aa944c914981f311af`](https://github.com/NixOS/nixpkgs/commit/1bb53e01e3326c3beff1b6aa944c914981f311af)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372288821
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372287435
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- clusterctl
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- clusterctl
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- clusterctl
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- clusterctl
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc
