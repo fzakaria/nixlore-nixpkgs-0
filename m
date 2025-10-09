@@ -1,17 +1,15 @@
-From: "Continous" <Continous@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Build Failures with CMake 4
-Date: Thu, 09 Oct 2025 21:34:22 +0000
-Message-ID: <445447.c3387559421@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 21:40:25 +0000
+Message-ID: <445447.c3387573703@nixpkgs.nixlore.dev>
 In-Reply-To: <445447@nixpkgs.nixlore.dev>
 References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3387559421
-X-GitHub-Login: Continous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3387573703
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a bit of an aside;
-
-Unstable being _unstable_ is kind of expected, but making such a large change _knowing_ it'd essentially break a huge chunk of the channel seems ill-advised. Perhaps it would have been better to have this tracking issue, and then push the update when most were complete? I don't like the idea that the unstable branch is meant to be broke on purpose.
+There is no way of knowing what breaks ahead of time, except doing a dedicated hydra jobset. For which we did not have the people capable of performing that very specific (and time-intensive) task. If all people with the required skillset are busy doing other things, then there is simply no other way. Telling tales about what we should have done is easy, but it just does not work that way. People doing work for free is not guaranteed.
