@@ -1,25 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercollider: fix cmake 4 build failure
-Date: Thu, 09 Oct 2025 12:07:48 +0000
-Message-ID: <450022.rc2416567351@nixpkgs.nixlore.dev>
-In-Reply-To: <450022.rc2415661771@nixpkgs.nixlore.dev>
-References: <450022@nixpkgs.nixlore.dev> <450022.rc2415661771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uv: 0.8.23 -> 0.9.0
+Date: Thu, 09 Oct 2025 12:07:49 +0000
+Message-ID: <449568.r3318648220@nixpkgs.nixlore.dev>
+In-Reply-To: <449568@nixpkgs.nixlore.dev>
+References: <449568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450022#discussion_r2416567351
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449568#pullrequestreview-3318648220
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-> @@ -41,6 +42,12 @@ mkDerivation rec {
->    patches = [
->      # add support for SC_DATA_DIR and SC_PLUGIN_DIR env vars to override compile-time values
->      ./supercollider-3.12.0-env-dirs.patch
-> +
-> +    # Fixes the build with CMake 4
-> +    (fetchpatch {
-> +      url = "https://github.com/supercollider/supercollider/commit/7d1f3fbe54e122889489a2f60bbc6cd6bb3bce28.patch";
+Approved.
 
-That doesn’t explain why?
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
