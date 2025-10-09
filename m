@@ -1,27 +1,75 @@
-From: "wadsaek" <wadsaek@users.noreply.github.com>
+From: "0xDracula" <0xDracula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcoredbg: fix build with cmake 4
-Date: Thu, 09 Oct 2025 11:51:42 +0000
-Message-ID: <450254.c3385514683@nixpkgs.nixlore.dev>
-In-Reply-To: <450254@nixpkgs.nixlore.dev>
-References: <450254@nixpkgs.nixlore.dev>
+Subject: Build failure: ctranslate
+Date: Thu, 09 Oct 2025 11:52:59 +0000
+Message-ID: <450258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450254#issuecomment-3385514683
-X-GitHub-Login: wadsaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450258
+X-GitHub-Login: 0xDracula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 450254`
-Commit: `01c16f85680789d3cd8ac8846840c6a6848d15d6`
+### Steps to reproduce
+
+update ctranslate
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+CMake Error at CMakeLists.txt:1 (cmake_minimum_required):
+Compatibility with CMake < 3.5 has been removed from CMake.
+
+Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+to tell CMake that the project requires at least <min> but has been updated
+to work with policies introduced by <max> or earlier.
+
+Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+
+Configuring incomplete, errors occurred!
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.8, NixOS, 25.11 (Xantusia), 25.11.20250921.554be64`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/yw0wijix50n0y2ii15sk8kvnwgalpq6f-source`
+
+### Notify maintainers
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- netcoredbg
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450258
