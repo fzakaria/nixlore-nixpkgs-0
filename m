@@ -1,207 +1,238 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lincity: move to by-name, modernize
-Date: Thu, 09 Oct 2025 14:29:49 +0000
-Message-ID: <450319.patch.436d1c7b23c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lincity-ng: move to by-name, modernize
+Date: Thu, 09 Oct 2025 14:29:50 +0000
+Message-ID: <450319.patch.9e538a05144d@nixpkgs.nixlore.dev>
 In-Reply-To: <450319@nixpkgs.nixlore.dev>
 References: <450319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450319/commits/436d1c7b23c5eca826da99964e361caa6d082f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450319/commits/9e538a05144d9d077065ea6312ae2cec613ad6c4
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lincity/package.nix | 80 +++++++++++++++++++++++++++++
- pkgs/games/lincity/default.nix      | 80 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 -
- 3 files changed, 80 insertions(+), 82 deletions(-)
- create mode 100644 pkgs/by-name/li/lincity/package.nix
- delete mode 100644 pkgs/games/lincity/default.nix
+ pkgs/by-name/li/lincity-ng/package.nix | 90 ++++++++++++++++++++++++++
+ pkgs/games/lincity/ng.nix              | 85 ------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  5 --
+ 4 files changed, 91 insertions(+), 90 deletions(-)
+ create mode 100644 pkgs/by-name/li/lincity-ng/package.nix
+ delete mode 100644 pkgs/games/lincity/ng.nix
 
-diff --git a/pkgs/by-name/li/lincity/package.nix b/pkgs/by-name/li/lincity/package.nix
+diff --git a/pkgs/by-name/li/lincity-ng/package.nix b/pkgs/by-name/li/lincity-ng/package.nix
 new file mode 100644
-index 000000000000..f029109c0109
+index 000000000000..d00a778bb8d2
 --- /dev/null
-+++ b/pkgs/by-name/li/lincity/package.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/li/lincity-ng/package.nix
+@@ -0,0 +1,90 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
-+  fetchpatch,
++  SDL2,
++  SDL2_gfx,
++  SDL2_image,
++  SDL2_mixer,
++  SDL2_ttf,
++  cmake,
++  fetchFromGitHub,
++  lib,
++  libGL,
++  libGLU,
++  libwebp,
++  libtiff,
 +  libX11,
-+  libXext,
++  libxml2,
++  libxmlxx5,
++  libxslt,
++  physfs_2,
++  pkg-config,
 +  xorgproto,
-+  libICE,
-+  libSM,
-+  libpng12,
 +  zlib,
++  gettext,
++  include-what-you-use,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lincity";
-+  version = "1.13.1";
++let
++  # https://github.com/lincity-ng/lincity-ng/issues/25
++  physfs = physfs_2;
++in
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/lincity/lincity-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-e0y9Ef/Uy+15oKrbJfKxw04lqCARgvuyWc4vRQ/lAV0=";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lincity-ng";
++  version = "2.13.1";
++
++  src = fetchFromGitHub {
++    owner = "lincity-ng";
++    repo = "lincity-ng";
++    tag = "lincity-ng-${finalAttrs.version}";
++    hash = "sha256-ACJVhMq2IEJNrbAdmkgHxQV0uKSXpwR8a/5jcrQS+oI=";
 +  };
 +
++  hardeningDisable = [ "format" ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    gettext
++    include-what-you-use
++    libxml2
++  ];
++
 +  buildInputs = [
-+    libICE
-+    libpng12
-+    libSM
++    SDL2
++    SDL2_gfx
++    SDL2_image
++    SDL2_mixer
++    SDL2_ttf
++    libGL
++    libGLU
 +    libX11
-+    libXext
++    libwebp
++    libtiff
++    libxmlxx5
++    libxml2
++    libxslt
++    physfs
 +    xorgproto
 +    zlib
 +  ];
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://sources.debian.net/data/main/l/lincity/1.13.1-13/debian/patches/extern-inline-functions-777982";
-+      hash = "sha256-4LKZuUztvfOUhkKwjZJnku1yfBVSqT5Uybx8MPkftxk=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.net/data/main/l/lincity/1.13.1-13/debian/patches/clang-ftbfs-757859";
-+      hash = "sha256-91mzptO37x1UfY6pa6CrEkSkfhu1KNJDqIB5zbi3GSU=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/fix-implicit-declarations-823432";
-+      hash = "sha256-S9TQ7KcmGGsQeTKLXqF/9FDXv/+WjrEPL4ly7DSki1s=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/fix-implicit-function-declarations-1066295";
-+      hash = "sha256-KlmXBWPI8lFWO8kPA78uG52DCs8NeGmNNFpZYfCwo5M=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/delay_timers";
-+      hash = "sha256-IxstC74R7kige0ormFLGEj4uzbJt/b8bLmygheN08II=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/map-max-draw";
-+      hash = "sha256-9qLPrmEKMMrSVwqtEvoiyjPPo1eLO3u6bCJslubmBJU=";
-+    })
++  cmakeFlags = [
++    "-DLIBXML2_LIBRARY=${lib.getLib libxml2}/lib/libxml2${stdenv.hostPlatform.extensions.sharedLibrary}"
++    "-DLIBXML2_XMLCATALOG_EXECUTABLE=${lib.getBin libxml2}/bin/xmlcatalog"
++    "-DLIBXML2_XMLLINT_EXECUTABLE=${lib.getBin libxml2}/bin/xmllint"
 +  ];
 +
-+  # Workaround build failure on -fno-common toolchains like upstream
-+  # gcc-10. Otherwise build fails as:
-+  #   ld: modules/.libs/libmodules.a(rocket_pad.o):/build/lincity-1.13.1/modules/../screen.h:23:
-+  #     multiple definition of `monthgraph_style'; ldsvguts.o:/build/lincity-1.13.1/screen.h:23: first defined here
-+  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+
-+  postPatch = ''
-+    sed -e 's@\[MPS_INFO_CHARS\]@[MPS_INFO_CHARS+8]@' -i mps.c -i mps.h
-+  '';
++  env.NIX_CFLAGS_COMPILE = "
++    -I${lib.getDev SDL2_image}/include/SDL2
++    -I${lib.getDev SDL2_mixer}/include/SDL2
++  ";
 +
 +  meta = {
-+    description = "City simulation game";
-+    mainProgram = "xlincity";
++    description = "City building game";
++    mainProgram = "lincity-ng";
 +    license = lib.licenses.gpl2Plus;
-+    homepage = "https://sourceforge.net/projects/lincity";
-+    maintainers = [ ];
-+    # ../lcintl.h:14:10: fatal error: 'libintl.h' file not found
-+    broken = stdenv.hostPlatform.isDarwin;
++    maintainers = with lib.maintainers; [ raskin ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/games/lincity/default.nix b/pkgs/games/lincity/default.nix
+diff --git a/pkgs/games/lincity/ng.nix b/pkgs/games/lincity/ng.nix
 deleted file mode 100644
-index c7129e771ab6..000000000000
---- a/pkgs/games/lincity/default.nix
+index 851df1936a27..000000000000
+--- a/pkgs/games/lincity/ng.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
+@@ -1,85 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
--  fetchpatch,
+-  SDL2,
+-  SDL2_gfx,
+-  SDL2_image,
+-  SDL2_mixer,
+-  SDL2_ttf,
+-  cmake,
+-  fetchFromGitHub,
+-  lib,
+-  libGL,
+-  libGLU,
+-  libwebp,
+-  libtiff,
 -  libX11,
--  libXext,
+-  libxml2,
+-  libxmlxx5,
+-  libxslt,
+-  physfs,
+-  pkg-config,
 -  xorgproto,
--  libICE,
--  libSM,
--  libpng12,
 -  zlib,
+-  gettext,
+-  include-what-you-use,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "lincity";
--  version = "1.13.1";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "lincity-ng";
+-  version = "2.13.1";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/lincity/${pname}-${version}.tar.gz";
--    sha256 = "0p81wl7labyfb6rgp0hi42l2akn3n7r2bnxal1wyvjylzw8vsk3v";
+-  src = fetchFromGitHub {
+-    owner = "lincity-ng";
+-    repo = "lincity-ng";
+-    rev = "lincity-ng-${finalAttrs.version}";
+-    hash = "sha256-ACJVhMq2IEJNrbAdmkgHxQV0uKSXpwR8a/5jcrQS+oI=";
 -  };
 -
+-  hardeningDisable = [ "format" ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    gettext
+-    include-what-you-use
+-    libxml2
+-  ];
+-
 -  buildInputs = [
--    libICE
--    libpng12
--    libSM
+-    SDL2
+-    SDL2_gfx
+-    SDL2_image
+-    SDL2_mixer
+-    SDL2_ttf
+-    libGL
+-    libGLU
 -    libX11
--    libXext
+-    libwebp
+-    libtiff
+-    libxmlxx5
+-    libxml2
+-    libxslt
+-    physfs
 -    xorgproto
 -    zlib
 -  ];
 -
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.net/data/main/l/lincity/1.13.1-13/debian/patches/extern-inline-functions-777982";
--      sha256 = "06dp3zwk0z5wr5a3xaaj2my75vcjcy98vc22hsag7ggd9jwrkcp0";
--    })
--    (fetchpatch {
--      url = "https://sources.debian.net/data/main/l/lincity/1.13.1-13/debian/patches/clang-ftbfs-757859";
--      sha256 = "098rnywcsyc0m11x4a5m3dza8i0jmfh6pacfgma1vvxpsfkb6ngp";
--    })
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/fix-implicit-declarations-823432";
--      hash = "sha256-S9TQ7KcmGGsQeTKLXqF/9FDXv/+WjrEPL4ly7DSki1s=";
--    })
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/fix-implicit-function-declarations-1066295";
--      hash = "sha256-KlmXBWPI8lFWO8kPA78uG52DCs8NeGmNNFpZYfCwo5M=";
--    })
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/delay_timers";
--      hash = "sha256-IxstC74R7kige0ormFLGEj4uzbJt/b8bLmygheN08II=";
--    })
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/l/lincity/1.13.1-16/debian/patches/map-max-draw";
--      hash = "sha256-9qLPrmEKMMrSVwqtEvoiyjPPo1eLO3u6bCJslubmBJU=";
--    })
+-  cmakeFlags = [
+-    "-DLIBXML2_LIBRARY=${lib.getLib libxml2}/lib/libxml2${stdenv.hostPlatform.extensions.sharedLibrary}"
+-    "-DLIBXML2_XMLCATALOG_EXECUTABLE=${lib.getBin libxml2}/bin/xmlcatalog"
+-    "-DLIBXML2_XMLLINT_EXECUTABLE=${lib.getBin libxml2}/bin/xmllint"
 -  ];
 -
--  # Workaround build failure on -fno-common toolchains like upstream
--  # gcc-10. Otherwise build fails as:
--  #   ld: modules/.libs/libmodules.a(rocket_pad.o):/build/lincity-1.13.1/modules/../screen.h:23:
--  #     multiple definition of `monthgraph_style'; ldsvguts.o:/build/lincity-1.13.1/screen.h:23: first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  postPatch = ''
--    sed -e 's@\[MPS_INFO_CHARS\]@[MPS_INFO_CHARS+8]@' -i mps.c -i mps.h
--  '';
+-  env.NIX_CFLAGS_COMPILE = "
+-    -I${lib.getDev SDL2_image}/include/SDL2
+-    -I${lib.getDev SDL2_mixer}/include/SDL2
+-  ";
 -
 -  meta = with lib; {
--    description = "City simulation game";
--    mainProgram = "xlincity";
+-    description = "City building game";
+-    mainProgram = "lincity-ng";
 -    license = licenses.gpl2Plus;
--    homepage = "https://sourceforge.net/projects/lincity";
--    maintainers = [ ];
--    # ../lcintl.h:14:10: fatal error: 'libintl.h' file not found
--    broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.linux;
 -  };
--}
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 166052187334..07523fecf88a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1443,6 +1443,7 @@ mapAliases {
+   Literate = literate; # Added 2024-06-12
+   littlenavmap = throw "littlenavmap has been removed as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
+   llama = walk; # Added 2023-01-23
++  lincity_ng = lib.warnOnInstantiate "lincity_ng has been renamed to lincity-ng" lincity-ng; # Added 2025-10-09
+ 
+   # Linux kernels
+   linux-rt_5_10 = linuxKernel.kernels.linux_rt_5_10;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a1c7a5c4ce0..3a1d306c71e2 100644
+index 3a1d306c71e2..c0cba39c6515 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13499,8 +13499,6 @@ with pkgs;
+@@ -13499,11 +13499,6 @@ with pkgs;
  
    legendary-gl = python3Packages.callPackage ../games/legendary-gl { };
  
--  lincity = callPackage ../games/lincity { };
+-  lincity_ng = callPackage ../games/lincity/ng.nix {
+-    # https://github.com/lincity-ng/lincity-ng/issues/25
+-    physfs = physfs_2;
+-  };
 -
-   lincity_ng = callPackage ../games/lincity/ng.nix {
-     # https://github.com/lincity-ng/lincity-ng/issues/25
-     physfs = physfs_2;
+   liquidwar = callPackage ../games/liquidwar {
+     guile = guile_2_0;
+   };
