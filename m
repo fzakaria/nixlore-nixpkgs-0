@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeradius: 3.2.7 -> 3.2.8
-Date: Thu, 09 Oct 2025 10:44:54 +0000
-Message-ID: <449965.c3385276360@nixpkgs.nixlore.dev>
-In-Reply-To: <449965@nixpkgs.nixlore.dev>
-References: <449965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zynaddsubfx: add cmakeFlags for CMake >= 3.5
+Date: Thu, 09 Oct 2025 10:45:01 +0000
+Message-ID: <450012.c3385276718@nixpkgs.nixlore.dev>
+In-Reply-To: <450012@nixpkgs.nixlore.dev>
+References: <450012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449965#issuecomment-3385276360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450012#issuecomment-3385276718
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449965`
-Commit: [`715103d0cf054cbf990c07fc8cc9c30b773001a6`](https://github.com/NixOS/nixpkgs/commit/715103d0cf054cbf990c07fc8cc9c30b773001a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/715103d0cf054cbf990c07fc8cc9c30b773001a6..pull/449965/head))
-Merge: [`dd4fa885b5d8d7c48de57d740c417b7c804e7623`](https://github.com/NixOS/nixpkgs/commit/dd4fa885b5d8d7c48de57d740c417b7c804e7623)
+Command: `nixpkgs-review pr 450012`
+Commit: [`a092e7b5913d92ab7043eb847fe5317743080530`](https://github.com/NixOS/nixpkgs/commit/a092e7b5913d92ab7043eb847fe5317743080530) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a092e7b5913d92ab7043eb847fe5317743080530..pull/450012/head))
+Merge: [`fe7d1f969508392da663a047b1442ac990c9e77c`](https://github.com/NixOS/nixpkgs/commit/fe7d1f969508392da663a047b1442ac990c9e77c)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372284779
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18372283172
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
-- freeradius
-- freeradius.dev
-- freeradius.doc
-- freeradius.man
+- zynaddsubfx
+- zynaddsubfx-fltk
+- zynaddsubfx-fltk.doc
+- zynaddsubfx-ntk
+- zynaddsubfx-ntk.doc
+- zynaddsubfx.doc
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
-- freeradius
-- freeradius.dev
-- freeradius.doc
-- freeradius.man
+- zynaddsubfx
+- zynaddsubfx-fltk
+- zynaddsubfx-fltk.doc
+- zynaddsubfx-ntk
+- zynaddsubfx-ntk.doc
+- zynaddsubfx.doc
