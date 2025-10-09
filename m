@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hassil: 3.2.0 -> 3.4.0
-Date: Thu, 09 Oct 2025 01:00:29 +0000
-Message-ID: <450110.r3316912495@nixpkgs.nixlore.dev>
-In-Reply-To: <450110@nixpkgs.nixlore.dev>
-References: <450110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] onetbb: Fix hwloc-related tests on !isx86
+Date: Thu, 09 Oct 2025 01:03:21 +0000
+Message-ID: <450089.c3383694323@nixpkgs.nixlore.dev>
+In-Reply-To: <450089@nixpkgs.nixlore.dev>
+References: <450089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450110#pullrequestreview-3316912495
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450089#issuecomment-3383694323
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+@qbisi It does use hwloc. I'll try it out
