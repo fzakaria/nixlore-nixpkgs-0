@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.9.0_=E2=86=92_3.10.0?=
-Date: Thu, 09 Oct 2025 21:20:05 +0000
-Message-ID: <449653.merged.1760044805@nixpkgs.nixlore.dev>
-In-Reply-To: <449653@nixpkgs.nixlore.dev>
-References: <449653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openomf: fix build with cmake 4
+Date: Thu, 09 Oct 2025 21:20:29 +0000
+Message-ID: <449697.c3387526481@nixpkgs.nixlore.dev>
+In-Reply-To: <449697@nixpkgs.nixlore.dev>
+References: <449697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449653
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449697#issuecomment-3387526481
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8b4c9475de97d7ac839c822337decf831fa9fd.
+Not needed after argtable merge. Verified off master with `nix build nixpkgs/master#openomf --impure`
