@@ -1,44 +1,47 @@
-From: "Morgan Jones" <me@numin.it>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openssh: simplify urlFor
-Date: Thu, 09 Oct 2025 06:53:52 +0000
-Message-ID: <450199.patch.02f2e3e5a39d@nixpkgs.nixlore.dev>
-In-Reply-To: <450199@nixpkgs.nixlore.dev>
-References: <450199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior2: fix build with cmake>=4
+Date: Thu, 09 Oct 2025 06:54:56 +0000
+Message-ID: <450177.c3384390140@nixpkgs.nixlore.dev>
+In-Reply-To: <450177@nixpkgs.nixlore.dev>
+References: <450177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450199/commits/02f2e3e5a39d0db838b1c98cf62066d87ae81453
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450177#issuecomment-3384390140
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 10.0p2 version special case was just for that one version;
-it's more legible to do it this way.
----
- pkgs/tools/networking/openssh/default.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 794b7cd9e673..0e78389a5f9a 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -9,18 +9,7 @@ let
-   common = opts: callPackage (import ./common.nix opts) { };
- 
-   # Gets the correct OpenSSH URL for a given version.
--  urlFor =
--    version:
--    let
--      urlVersion =
--        {
--          # 10.0p1 was accidentally released as 10.0p2:
--          # https://www.openwall.com/lists/oss-security/2025/04/09/6
--          "10.0p2" = "10.0p1";
--        }
--        .${version} or version;
--    in
--    "mirror://openbsd/OpenSSH/portable/openssh-${urlVersion}.tar.gz";
-+  urlFor = urlVersion: "mirror://openbsd/OpenSSH/portable/openssh-${urlVersion}.tar.gz";
- in
- {
-   openssh = common rec {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450177`
+Commit: `b9fb68b627ac173fadc00a1fce965040d662a8af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- calcure
+- calcure.dist
+- gnomeExtensions.taskwhisperer
+- python312Packages.bugwarrior
+- python312Packages.bugwarrior.dist
+- python312Packages.tasklib
+- python312Packages.tasklib.dist
+- python312Packages.taskw
+- python312Packages.taskw-ng
+- python312Packages.taskw-ng.dist
+- python312Packages.taskw.dist
+- python313Packages.tasklib
+- python313Packages.tasklib.dist
+- python313Packages.taskw
+- python313Packages.taskw-ng
+- python313Packages.taskw-ng.dist
+- python313Packages.taskw.dist
+- tasknc
+- taskwarrior2
+- vit
+- vit.dist
