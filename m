@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdePackages: Gear 25.08.1 -> 25.08.2
-Date: Thu, 09 Oct 2025 20:59:08 +0000
-Message-ID: <450440.merged.1760043548@nixpkgs.nixlore.dev>
-In-Reply-To: <450440@nixpkgs.nixlore.dev>
-References: <450440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.equinox: 0.13.1 -> 0.13.2
+Date: Thu, 09 Oct 2025 21:01:12 +0000
+Message-ID: <450252.merged.1760043672@nixpkgs.nixlore.dev>
+In-Reply-To: <450252@nixpkgs.nixlore.dev>
+References: <450252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450440
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450252
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 986b84c900f4cf071e612266126d24e8270ab5ca.
+Merged into master as cdc080accea0dbf6a67e0a015a327d3fc4957114.
