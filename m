@@ -1,25 +1,34 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.13.1 -> 0.14.0
-Date: Thu, 09 Oct 2025 15:08:06 +0000
-Message-ID: <450098.r3319429469@nixpkgs.nixlore.dev>
-In-Reply-To: <450098@nixpkgs.nixlore.dev>
-References: <450098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.17.2 -> 0.18.2
+Date: Thu, 09 Oct 2025 15:09:19 +0000
+Message-ID: <450178.r3319432547@nixpkgs.nixlore.dev>
+In-Reply-To: <450178@nixpkgs.nixlore.dev>
+References: <450178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450098#pullrequestreview-3319429469
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450178#pullrequestreview-3319432547
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Could you additionally check whether the python package builds?
-Last time we didnt do that, K900 ended up having to apply a staging patch to fix that.
+I've tested the exe locally, got an OAuth exception loading in my existing token. The same thing happens when following the OAUth login flow to generate a new token.
+```
+Unhanded Exception
+Invalid new token in OAuth2MessageFactory
+```
+Screenshot
 
-~~What is the protocol for backports?
-We could upgrade 0.13.1 -> 0.13.3 -> 0.14.0, then do a manual backport of the first upgrade.~~
+https://github.com/user-attachments/assets/3d7afdaf-3d43-4607-8450-57a603ea5f2b
 
-EDIT: ruff on release-25.05 is at 0.11.x, so we can't backport anyway. Going straight to 0.14 LGTM.
+It also hung when attempting to close the window, a `Ctrl+C` interrupt was also ignored, so I needed to kill the process.
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Both of these are issues I've seen in the past, so not related to this update.
+
+After the above issues, re-launching the app worked as normal and my login token was recognized. Therefore, I'm happy the exe is working as expected.
+
+R_ryantm has already built `nexusmods-app.tests` and run a nixpkgs-review, so LGTM.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
