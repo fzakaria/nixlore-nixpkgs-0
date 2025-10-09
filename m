@@ -1,17 +1,17 @@
-From: "dgalaavy" <dgalaavy@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.qiskit: 2.1.1 -> 2.2.1
-Date: Thu, 09 Oct 2025 14:05:35 +0000
-Message-ID: <449244.c3386039097@nixpkgs.nixlore.dev>
-In-Reply-To: <449244@nixpkgs.nixlore.dev>
-References: <449244@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Thu, 09 Oct 2025 14:05:36 +0000
+Message-ID: <449266.c3386039149@nixpkgs.nixlore.dev>
+In-Reply-To: <449266@nixpkgs.nixlore.dev>
+References: <449266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449244#issuecomment-3386039097
-X-GitHub-Login: dgalaavy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449266#issuecomment-3386039149
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also the following PR:
-#357208
-For me that PR works, Qiskit is installed fine, just the other packages like qiskit-aer are still broken
+suspect it was due to `prompt-toolkit` bump https://github.com/NixOS/nixpkgs/pull/443601
+upstream still uses 3.0.51
+will try pinning that
