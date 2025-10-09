@@ -1,44 +1,38 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coqPackages.rocq-elpi: 3.1.0 -> 3.2.0
-Date: Thu, 09 Oct 2025 11:45:40 +0000
-Message-ID: <450257.patch.bb1327e812d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coqPackages.coqeal: 2.1.0 -> 2.1.1
+Date: Thu, 09 Oct 2025 11:45:41 +0000
+Message-ID: <450257.patch.4f4d8243035d@nixpkgs.nixlore.dev>
 In-Reply-To: <450257@nixpkgs.nixlore.dev>
 References: <450257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450257/commits/bb1327e812d1eaaedc6376a2bafb5e5b801cc20a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450257/commits/4f4d8243035dfcf434752f62500f0435c4aead9b
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocq-modules/rocq-elpi/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/coq-modules/coqeal/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/rocq-modules/rocq-elpi/default.nix b/pkgs/development/rocq-modules/rocq-elpi/default.nix
-index dcc4e07cd68c..487d89931196 100644
---- a/pkgs/development/rocq-modules/rocq-elpi/default.nix
-+++ b/pkgs/development/rocq-modules/rocq-elpi/default.nix
-@@ -17,7 +17,7 @@ let
-       in
-       with lib.versions;
-       lib.switch rocq-core.rocq-version [
--        (case (range "9.0" "9.1") "3.3.0")
-+        (case (range "9.0" "9.1") "3.4.1")
-         (case (range "9.0" "9.1") "2.0.7")
-       ] { };
-   elpi = rocq-core.ocamlPackages.elpi.override { version = default-elpi-version; };
-@@ -36,10 +36,11 @@ let
-       in
-       with lib.versions;
-       lib.switch rocq-core.rocq-version [
--        (case (range "9.0" "9.1") "3.1.0")
-+        (case (range "9.0" "9.1") "3.2.0")
-         (case (range "9.0" "9.1") "2.6.0")
-         (case "9.0" "2.5.2")
-       ] null;
-+    release."3.2.0".sha256 = "sha256-FyYG/8lEyt1L/paMez8jYAnnUE+sxIp4Da5MztmwJ/c=";
-     release."3.1.0".sha256 = "sha256-ytGPGwJv+jmRT6uN0sg6q+xh8ND0PMIZ9ULB0Uwca1w=";
-     release."3.0.0".sha256 = "sha256-YMe2is7duGcvAHjM4joUE90EloibjSxqfZThsJhstdU=";
-     release."2.6.0".sha256 = "sha256-23BHq1NFUkI3ayXnGUwiGFySLyY3EuH4RyMgAhQqI4g=";
+diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
+index 1c7498e04dbc..3ada8a25b79a 100644
+--- a/pkgs/development/coq-modules/coqeal/default.nix
++++ b/pkgs/development/coq-modules/coqeal/default.nix
+@@ -30,6 +30,7 @@ let
+       lib.switch
+         [ coq.coq-version mathcomp.version ]
+         [
++          (case (range "8.20" "9.1") (isGe "2.3.0") "2.1.1")
+           (case (range "8.20" "9.1") (isGe "2.3.0") "2.1.0")
+           (case (range "8.16" "8.20") (isGe "2.1.0") "2.0.3")
+           (case (range "8.16" "8.20") (isGe "2.0.0") "2.0.1")
+@@ -43,6 +44,7 @@ let
+         ]
+         null;
+ 
++    release."2.1.1".sha256 = "sha256-nAQAX35W9br7dgrT9FqGyHYSzwgMiMsuD1d7SztQDwY=";
+     release."2.1.0".sha256 = "sha256-UoDxy2BKraDyRsO42GXRo26O74OF51biZQGkIMWLf8Y=";
+     release."2.0.3".sha256 = "sha256-5lDq7IWlEW0EkNzYPu+dA6KOvRgy53W/alikpDr/Kd0=";
+     release."2.0.1".sha256 = "sha256-d/IQ4IdS2tpyPewcGobj2S6m2HU+iXQmlvR+ITNIcjI=";
