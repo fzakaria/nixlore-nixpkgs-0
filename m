@@ -1,17 +1,17 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.30.0 -> 0.30.1
-Date: Thu, 09 Oct 2025 14:46:17 +0000
-Message-ID: <449956.r3319364760@nixpkgs.nixlore.dev>
-In-Reply-To: <449956@nixpkgs.nixlore.dev>
-References: <449956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2025-10-02
+Date: Thu, 09 Oct 2025 14:48:36 +0000
+Message-ID: <449925.c3386202510@nixpkgs.nixlore.dev>
+In-Reply-To: <449925@nixpkgs.nixlore.dev>
+References: <449925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449956#pullrequestreview-3319364760
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449925#issuecomment-3386202510
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> raspinfo tries to run a bunch of stuff (after adding bashNonInteractive to buildInputs, allowing the shebang to be patched):
 
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Hm maybe just not package that utility? Seems pretty raspbian-specific since if you are running NixOS on your pi then you may not be using sudo or apt.
