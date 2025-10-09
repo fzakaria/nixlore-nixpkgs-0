@@ -1,32 +1,60 @@
-From: "K900" <me@0upti.me>
+From: "Salty4life" <Salty4life@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asusctl: fix rog-control-center translations not loading
-Date: Thu, 09 Oct 2025 19:37:51 +0000
-Message-ID: <450411.patch.c6a2f21241bb@nixpkgs.nixlore.dev>
-In-Reply-To: <450411@nixpkgs.nixlore.dev>
-References: <450411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_r2modman_3.2.3_=E2=86=92_3.2.9?=
+Date: Thu, 09 Oct 2025 19:39:26 +0000
+Message-ID: <450412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450411/commits/c6a2f21241bb0f8fbd9f8a8db2df38da39e4990b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450412
+X-GitHub-Login: Salty4life
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asusctl/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
-index a1548ba20df7..4966a483c7c6 100644
---- a/pkgs/by-name/as/asusctl/package.nix
-+++ b/pkgs/by-name/as/asusctl/package.nix
-@@ -43,6 +43,9 @@ rustPlatform.buildRustPackage rec {
-       substituteInPlace $file --replace-fail /usr/share $out/share
-     done
- 
-+    substituteInPlace rog-control-center/src/main.rs \
-+      --replace-fail 'std::env::var("RUST_TRANSLATIONS").is_ok()' 'true'
-+
-     substituteInPlace data/asusd.rules --replace-fail /usr/bin/systemctl ${lib.getExe' systemd "systemctl"}
-     substituteInPlace data/asusd.service \
-       --replace-fail /usr/bin/asusd $out/bin/asusd \
+- Unstable (25.11)
+
+### Package name
+
+r2modman
+
+### Upstream version
+
+3.2.9
+
+### Nixpkgs version
+
+3.2.3
+
+### Changelog
+
+https://github.com/ebkr/r2modmanPlus/releases/tag/v3.2.9
+
+### Additional context
+
+It's been almost 2 weeks and the automatic system did not pick up this update
+
+### Notify maintainers
+
+
+@aidalgol @huantianad 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450412
