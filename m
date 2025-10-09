@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: avoid duplicate X-Robots-Tag header, remove option nginx.recommendedHttpHeaders
-Date: Thu, 09 Oct 2025 12:58:20 +0000
-Message-ID: <449186.r3318852258@nixpkgs.nixlore.dev>
-In-Reply-To: <449186@nixpkgs.nixlore.dev>
-References: <449186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsboat: fix build on darwin, use mkDerivation/cargoSetupHook
+Date: Thu, 09 Oct 2025 13:01:48 +0000
+Message-ID: <449525.c3385767594@nixpkgs.nixlore.dev>
+In-Reply-To: <449525@nixpkgs.nixlore.dev>
+References: <449525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449186#pullrequestreview-3318852258
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449525#issuecomment-3385767594
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+My last push rebased on the latest master & vendored the partial patch since it isn't merged yet.
