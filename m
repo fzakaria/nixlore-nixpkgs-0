@@ -1,57 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.equinox: 0.13.1 -> 0.13.2
-Date: Thu, 09 Oct 2025 11:42:35 +0000
-Message-ID: <450252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.equinox: 0.13.1 -> 0.13.2
+Date: Thu, 09 Oct 2025 11:42:36 +0000
+Message-ID: <450252.patch.77c782c61b17@nixpkgs.nixlore.dev>
+In-Reply-To: <450252@nixpkgs.nixlore.dev>
+References: <450252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450252/commits/77c782c61b178b0b3d8b6cd31fb533bf12e32bd3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/patrick-kidger/equinox/compare/v0.13.1...v0.13.2
+
 Changelog: https://github.com/patrick-kidger/equinox/releases/tag/v0.13.2
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/equinox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450252
-base-commit: 76e6a0d08cf00042bc24cb47b6dd53c61b5a97ff
+diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
+index bd32fa99bbb2..d21a6774342c 100644
+--- a/pkgs/development/python-modules/equinox/default.nix
++++ b/pkgs/development/python-modules/equinox/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "equinox";
+-  version = "0.13.1";
++  version = "0.13.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "patrick-kidger";
+     repo = "equinox";
+     tag = "v${version}";
+-    hash = "sha256-txgL5a+kKT28gAS8HianBgnnR+J25R2wrpRr8HEWCXA=";
++    hash = "sha256-d7IqRuohcZ3IYpbjm76Ir6I33zI5dnHvX5eX2WjSJQk=";
+   };
+ 
+   # Relax speed constraints on tests that can fail on busy builders
