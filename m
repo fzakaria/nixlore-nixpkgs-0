@@ -1,18 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Reimplement systemd environment
-Date: Thu, 09 Oct 2025 16:57:30 +0000
-Message-ID: <447729.r3319847701@nixpkgs.nixlore.dev>
-In-Reply-To: <447729@nixpkgs.nixlore.dev>
-References: <447729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarium: 25.2 -> 25.3
+Date: Thu, 09 Oct 2025 19:06:05 +0000
+Message-ID: <448016.merged.1760036765@nixpkgs.nixlore.dev>
+In-Reply-To: <448016@nixpkgs.nixlore.dev>
+References: <448016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447729#pullrequestreview-3319847701
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448016
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please retarget to staging-nixos since this causes a rebuild of all nixos tests.
-Everything in there will usually be merged with the next kernel update, i.e. ~weekly.
-
-See also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests
+Merged into master as a111c8eec4053d6b978b62398a28e8b5c6fc0e3b.
