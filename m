@@ -1,110 +1,77 @@
-From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] g-golf: init at 0.8.2
-Date: Thu, 09 Oct 2025 10:01:41 +0000
-Message-ID: <450231.patch.8df125fa8a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <450231@nixpkgs.nixlore.dev>
-References: <450231@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] various: replace `mkdir` in systemd units with `*Directory` equivalents
+Date: Thu, 09 Oct 2025 10:01:45 +0000
+Message-ID: <450232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450231/commits/8df125fa8a6b504a6d7272afd311b545db5cccd0
-X-GitHub-Login: jboynyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450232
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/g-/g-golf/package.nix | 85 ++++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/g-/g-golf/package.nix
+This PR goes over a few modules, and moves some of the `mkdir`, `chown`, `umask` and `cd` commands into equivalent systemd directives. For some units, this frees up the `ExecStartPre` script fully, for others it just moves the logic out of the way. It integrates better with systemd (required mounts automatically handled, `systemctl clean`, etc.), as well as just making the units more declarative.
 
-diff --git a/pkgs/by-name/g-/g-golf/package.nix b/pkgs/by-name/g-/g-golf/package.nix
-new file mode 100644
-index 000000000000..871aa69539ba
---- /dev/null
-+++ b/pkgs/by-name/g-/g-golf/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  glib,
-+  gobject-introspection,
-+  gtk3,
-+  guile,
-+  guile-lib,
-+  pkg-config,
-+  texinfo,
-+  xvfb-run,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "g-golf";
-+  version = "0.8.2";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/g-golf/g-golf-${finalAttrs.version}.tar.gz";
-+    sha256 = "sha256-eXO+RcHFckjPouX1rIhrlv712X0hLTx3s+uRnsLNHQM=";
-+  };
-+
-+  strictDeps = true;
-+
-+  propagatedNativeBuildInputs = [
-+    gobject-introspection
-+  ];
-+  nativeBuildInputs = [
-+    guile
-+    pkg-config
-+    texinfo # for makeinfo
-+  ];
-+  buildInputs = [
-+    guile
-+  ];
-+  postConfigure = ''
-+    substituteInPlace g-golf/init.scm \
-+      --replace-fail '"libgirepository-1.0"' '"${gobject-introspection}/lib/libgirepository-1.0.so"' \
-+      --replace-fail '"libglib-2.0"' '"${glib.out}/lib/libglib-2.0.so"' \
-+      --replace-fail '"libgobject-2.0"' '"${glib.out}/lib/libgobject-2.0.so"'
-+  '';
-+  postPatch = ''
-+    substituteInPlace configure \
-+      --replace-fail 'SITEDIR=' 'SITEDIR="${placeholder "out"}/${guile.siteDir}" #' \
-+      --replace-fail 'SITECCACHEDIR=' SITECCACHEDIR="${placeholder "out"}/${guile.siteCcacheDir}" #'
-+  '';
-+  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    xvfb-run
-+  ];
-+  checkInputs = [
-+    gtk3
-+    guile-lib
-+  ];
-+  preCheck = ''
-+    # In build environment, there is no /dev/tty
-+    substituteInPlace test-suite/tests/gobject.scm \
-+      --replace-warn /dev/tty /dev/null
-+  '';
-+  checkFlags = [
-+    "GUILE_EXTENSIONS_PATH=$GUILE_EXTENSIONS_PATH:${gtk3.out}/lib"
-+  ];
-+  checkPhase = ''
-+    runHook preCheck
-+    xvfb-run make check
-+    runHook postCheck
-+  '';
-+
-+  preFixup = ''
-+    substituteInPlace ${placeholder "out"}/${guile.siteDir}/g-golf/init.scm \
-+      --replace-fail '"libg-golf"' '"${placeholder "out"}/lib/libg-golf.so"'
-+  '';
-+
-+  meta = with lib; {
-+    description = "GNOME object library for Guile";
-+    homepage = "https://www.gnu.org/software/g-golf";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ jboy ];
-+    platforms = platforms.linux;
-+  };
-+})
+I have mostly avoided services which either use the existence of the `/var/lib/<name>` directory as a conditional for migration of old logic, and those with movable data directories.
+
+### Services with nixos tests
+
+- [ ] zerotierone
+- [X] lighttpd
+- [ ] spice-vdagentd
+- [ ] x2goserver
+- [ ] uptime
+- [X] nfs ([`nfs3.simple` fails for unrelated reasons](https://hydra.nixos.org/build/310059214))
+- [X] sssd
+- [ ] infinoted
+- [X] consul
+- [X] ente
+- [ ] selfoss
+- [X] matomo
+- [X] dnsmasq (enabled in a bunch of other tests, indirectly tests through e.g. `dnscrypt-proxy`)
+- [X] apcupsd
+- [ ] teamviewer
+
+`NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#nixosTests.lighttpd .#nixosTests.nfs4.simple .#nixosTests.nfs4.kerberos .\#nixosTests.sssd-legacy-config .#nixosTests.sssd-ldap .#nixosTests.consul .#nixosTests.ente .#nixosTests.matomo .#nixosTests.dnscrypt-proxy .#nixosTests.apcupsd`
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450232
+base-commit: 7e6a43022abbb360c4d9d17d540edbd006421893
