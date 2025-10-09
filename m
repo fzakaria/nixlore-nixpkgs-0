@@ -1,17 +1,15 @@
-From: "thesecretlifeofabunny" <thesecretlifeofabunny@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cosmic-greeter: Flashing underscore, fails to load login screen after recent update
-Date: Thu, 09 Oct 2025 06:00:36 +0000
-Message-ID: <448617.c3384245178@nixpkgs.nixlore.dev>
-In-Reply-To: <448617@nixpkgs.nixlore.dev>
-References: <448617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
+Date: Thu, 09 Oct 2025 08:34:29 +0000
+Message-ID: <448928.c3384751178@nixpkgs.nixlore.dev>
+In-Reply-To: <448928@nixpkgs.nixlore.dev>
+References: <448928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448617#issuecomment-3384245178
-X-GitHub-Login: thesecretlifeofabunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#issuecomment-3384751178
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currents having issues upgrading / testing this due to https://github.com/NixOS/nixpkgs/issues/445447
-
-Will try to shave off the issues tomorrow from my conf or wait for fixes upstream on those sorry
+Since I did changes that now allow this to build correctly on darwin, I might as well ask for some review help from @NixOS/darwin-maintainers please!
