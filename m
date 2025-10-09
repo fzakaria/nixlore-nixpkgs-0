@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ripser: disable failing tests on Darwin
-Date: Thu, 09 Oct 2025 22:59:46 +0000
-Message-ID: <448967.merged.1760050786@nixpkgs.nixlore.dev>
-In-Reply-To: <448967@nixpkgs.nixlore.dev>
-References: <448967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 1.5.11 -> 1.6.5
+Date: Thu, 09 Oct 2025 23:26:31 +0000
+Message-ID: <448767.c3387771591@nixpkgs.nixlore.dev>
+In-Reply-To: <448767@nixpkgs.nixlore.dev>
+References: <448767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448967
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448767#issuecomment-3387771591
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b5a9a76eb7ee2ea341dbb324f77dc1e7eaf3a2d.
+Will this work if set the sandbox to relaxed and set __noChroot?
