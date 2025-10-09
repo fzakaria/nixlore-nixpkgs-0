@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/profiles/bashless: init
-Date: Thu, 09 Oct 2025 21:52:15 +0000
-Message-ID: <435428.closed.1760046735@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 21:52:16 +0000
+Message-ID: <435428.reopened.1760046736@nixpkgs.nixlore.dev>
 In-Reply-To: <435428@nixpkgs.nixlore.dev>
 References: <435428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
