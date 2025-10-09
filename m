@@ -1,16 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: do not handle build exceptions in re-exec
-Date: Thu, 09 Oct 2025 17:48:42 +0000
-Message-ID: <450376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: do not handle build exceptions in re-exec
+Date: Thu, 09 Oct 2025 17:48:43 +0000
+Message-ID: <450376.patch.842d7ae411da@nixpkgs.nixlore.dev>
+In-Reply-To: <450376@nixpkgs.nixlore.dev>
+References: <450376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450376/commits/842d7ae411da007e37f280e8026800a492fba249
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Classic `nixos-rebuild` bails-out if re-exec fails, but `nixos-rebuild-ng` tries to keep going. The problem this is causing is that failures in re-exec evaluation almost always are errors in the user configuration, for example:
+Classic `nixos-rebuild` bails-out if re-exec fails, but
+`nixos-rebuild-ng` tries to keep going. The problem this is causing is
+that failures in re-exec evaluation almost always are errors in the user
+configuration, for example:
+
 ```diff
 diff --git i/modules/nixos/default.nix w/modules/nixos/default.nix
 index 1d8ef762..cb7e2c9d 100644
@@ -25,7 +31,9 @@ index 1d8ef762..cb7e2c9d 100644
    ];
  }
 ```
+
 And if you try to run, you get the following output:
+
 ```
 $ nixos-rebuild switch
 warning: Git tree '/etc/nixos' is dirty
@@ -80,46 +88,67 @@ error:
            15|   ];
 Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/etc/nixos#nixosConfigurations."blackrockshooter-nixos".config.system.build.toplevel' --no-link' returned non-zero exit status 1.
 ```
-The error is printed twice because we first try to eval (and fail) for re-exec and since we keep going the actual build also fails. Since classic `nixos-rebuild` bails out in the re-exec eval failure, it should be safe to not handle the exception here.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The error is printed twice because we first try to eval (and fail) for
+re-exec and since we keep going the actual build also fails. Since
+classic `nixos-rebuild` bails out in the re-exec eval failure, it should
+be safe to not handle the exception here.
 ---
+ .../src/nixos_rebuild/services.py             | 37 ++++++++-----------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450376
-base-commit: a2c17d7de3b93d7549b318dcb5b1d61515f40479
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+index 0e47f5f0cd50..d99089a44d34 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+@@ -4,7 +4,6 @@ import logging
+ import os
+ import sys
+ from pathlib import Path
+-from subprocess import CalledProcessError
+ from typing import Final
+ 
+ from . import nix, tmpdir
+@@ -26,26 +25,22 @@ def reexec(
+     flake_build_flags: Args,
+ ) -> None:
+     drv = None
+-    try:
+-        # Parsing the args here but ignore ask_sudo_password since it is not
+-        # needed and we would end up asking sudo password twice
+-        if flake := Flake.from_arg(args.flake, Remote.from_arg(args.target_host, None)):
+-            drv = nix.build_flake(
+-                NIXOS_REBUILD_ATTR,
+-                flake,
+-                flake_build_flags | {"no_link": True},
+-            )
+-        else:
+-            build_attr = BuildAttr.from_arg(args.attr, args.file)
+-            drv = nix.build(
+-                NIXOS_REBUILD_ATTR,
+-                build_attr,
+-                build_flags | {"no_out_link": True},
+-            )
+-    except CalledProcessError:
+-        logger.warning(
+-            "could not build a newer version of nixos-rebuild, using current version",
+-            exc_info=logger.isEnabledFor(logging.DEBUG),
++    # Parsing the args here but ignore ask_sudo_password since it is not
++    # needed and we would end up asking sudo password twice
++    if flake := Flake.from_arg(
++        args.flake, Remote.from_arg(args.target_host, ask_sudo_password=None)
++    ):
++        drv = nix.build_flake(
++            NIXOS_REBUILD_ATTR,
++            flake,
++            flake_build_flags | {"no_link": True},
++        )
++    else:
++        build_attr = BuildAttr.from_arg(args.attr, args.file)
++        drv = nix.build(
++            NIXOS_REBUILD_ATTR,
++            build_attr,
++            build_flags | {"no_out_link": True},
+         )
+ 
+     if drv:
