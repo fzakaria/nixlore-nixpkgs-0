@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad: 2025.9 -> 2025.10
-Date: Thu, 09 Oct 2025 12:51:07 +0000
-Message-ID: <450271.patch.fdce166af3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <450271@nixpkgs.nixlore.dev>
-References: <450271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keystone: fix build with cmake 4 & gcc15
+Date: Thu, 09 Oct 2025 12:51:25 +0000
+Message-ID: <450265.r3318822647@nixpkgs.nixlore.dev>
+In-Reply-To: <450265@nixpkgs.nixlore.dev>
+References: <450265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450271/commits/fdce166af3c2725bd2ecf43ce79210f9a250c889
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450265#pullrequestreview-3318822647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad/mullvad.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
-index eef9c46e164f..0b2e6129e93b 100644
---- a/pkgs/applications/networking/mullvad/mullvad.nix
-+++ b/pkgs/applications/networking/mullvad/mullvad.nix
-@@ -30,17 +30,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "mullvad";
--  version = "2025.9";
-+  version = "2025.10";
- 
-   src = fetchFromGitHub {
-     owner = "mullvad";
-     repo = "mullvadvpn-app";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-BfWPFkNXGDV0ql2hBXh+3hjyn7+pUXL3XzH8w8aIfKw=";
-+    hash = "sha256-1Noz+2qKCS4ObJfQu6ftx43rUAIu4wJg4aYyjVFYifo=";
-   };
- 
--  cargoHash = "sha256-kgtjLdTkCnLk27gYEjovPv5k5eHOqQdL8iERKhVDKNQ=";
-+  cargoHash = "sha256-+JUp3L8UaMnDYCky/2Yo62uh1bHU7+Vx7vmfRIDgZtk=";
- 
-   cargoBuildFlags = [
-     "-p mullvad-daemon --bin mullvad-daemon"
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
