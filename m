@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ffmpeg: switch default to ffmpeg_8
-Date: Thu, 09 Oct 2025 21:03:53 +0000
-Message-ID: <450436.closed.1760043833@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 21:03:54 +0000
+Message-ID: <450436.reopened.1760043834@nixpkgs.nixlore.dev>
 In-Reply-To: <450436@nixpkgs.nixlore.dev>
 References: <450436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
