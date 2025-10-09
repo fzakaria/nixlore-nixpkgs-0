@@ -1,28 +1,35 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Thu, 09 Oct 2025 08:09:55 +0000
-Message-ID: <449689.c3384664828@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 08:40:08 +0000
+Message-ID: <449689.c3384772993@nixpkgs.nixlore.dev>
 In-Reply-To: <449689@nixpkgs.nixlore.dev>
 References: <449689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3384664828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3384772993
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the source code of GTK 4, the following line appears to fix the compilation of the MRE:
-
 ```meson
-add_project_arguments('-D_GNU_SOURCE', language: 'c')
+    message('with -D_GNU_SOURCE: ' + (cc.has_header_symbol('math.h', 'sincos', args: '-D_GNU_SOURCE',) ? 'sincos present' : 'sincos missing'))
+    message('without -D_GNU_SOURCE: ' + (cc.has_header_symbol('math.h', 'sincos') ? 'sincos present' : 'sincos missing'))
 ```
 
-But that is also present in GTK 3.24 :woman_shrugging:
-https://gitlab.gnome.org/GNOME/gtk/-/commit/a223294605b037e114cbcf0827e941d7af991d40
+produces
 
-**Edit:** The line that errors does pass that define:
+```
+Header "math.h" has symbol "sincos" : YES 
+Message: with -D_GNU_SOURCE: sincos present
+Header "math.h" has symbol "sincos" : NO 
+Message: without -D_GNU_SOURCE: sincos missing
+```
+
+so that explains how it can work on clang sometimes.
+
+
+However the build command that fails does pass `-D_GNU_SOURCE` leaving me stumped:
 
 ```
 clang -Idocs/tools/doc-shooter.p -Idocs/tools -I../docs/tools -I. -I.. -Igdk -I../gdk -Igtk -I../gtk -I../tests -Igdk/x11 -I../gdk/x11 -I/nix/store/v91r1bkx0ln0yp015m3ij6ab2fz9qslk-glib-2.84.4-dev/include -I/nix/store/v91r1bkx0ln0yp015m3ij6ab2fz9qslk-glib-2.84.4-dev/include/glib-2.0 -I/nix/store/yhl8qmck6nmll6kcl83xsmw01ymlhwpb-glib-2.84.4/lib/glib-2.0/include -I/nix/store/v91r1bkx0ln0yp015m3ij6ab2fz9qslk-glib-2.84.4-dev/include/gio-unix-2.0 -I/nix/store/2wsfr9fm6xzy0nrmisxdb01si4d1lyd4-cairo-1.18.4-dev/include/cairo -I/nix/store/khbn41nwaxvkgcjpjcqrpzlisyxzsbbl-freetype-2.13.3-dev/include/freetype2 -I/nix/store/khbn41nwaxvkgcjpjcqrpzlisyxzsbbl-freetype-2.13.3-dev/include -I/nix/store/ip3idsqcapp5yna11fm7ggvpvf8sw33n-pango-1.56.3-dev/include/pango-1.0 -I/nix/store/w8zf8vl7gbjgpjn8d30bv83ivdcpxm9m-harfbuzz-11.2.1-dev/include/harfbuzz -I/nix/store/jxw17p0zgbsl58qn711g6rsf8wgliclz-fontconfig-2.17.1-dev/include -I/nix/store/i9372zki5yqmsb16q1snlpi1sg064pm6-fribidi-1.0.16-dev/include/fribidi -I/nix/store/5r72p05mricmydc7n0srgkdj5z6lawxi-gdk-pixbuf-2.42.12-dev/include/gdk-pixbuf-2.0 -I/nix/store/pmly14n540g9jw8zsbp6j48wqvbdq226-at-spi2-core-2.56.2-dev/include/atk-1.0 -I/nix/store/xvpzmlsn83jw0wkj4wkh1ldxx64s7n0f-libepoxy-1.5.10-dev/include -I/nix/store/51wg1n8kdlpyfb934yg609793c4ilsva-xorgproto-2024.1/include -I/nix/store/vz2145aibxnz34p1rn0k5anf7ymh147h-libXi-1.8.2-dev/include -I/nix/store/4k0bizp942g6ki03xr01d9w0w5m04406-libx11-1.8.12-dev/include -I/nix/store/pmly14n540g9jw8zsbp6j48wqvbdq226-at-spi2-core-2.56.2-dev/include/at-spi2-atk/2.0 -I/nix/store/82i2190vkjz9h3gl9kdmsc2vcdv9i4qs-libxrender-0.9.12-dev/include -I/nix/store/dffggwafgqzz0nb72hs448p22rq1zbij-libxext-1.3.6-dev/include -I/nix/store/1qn0i7v6djkqj1pb0cwhg9qs7kbxhijn-libxcursor-1.2.3-dev/include -I/nix/store/73dbqj4mq5dgrf3lcfswv9xqvb2q6917-libxfixes-6.0.1-dev/include -I/nix/store/hsywr8bmyr0aj0i8npx215nv0wfhx2bx-libXdamage-1.1.6-dev/include -I/nix/store/3611ab5a4i6rzqkn2s4c2yk5lk9l5cpy-libXcomposite-0.4.6-dev/include -I/nix/store/2qllrazs8hgcz40ik33ah3gxpq3jkza7-libxrandr-1.5.4-dev/include -fdiagnostics-color=always -Wall -Winvalid-pch -DG_LOG_USE_STRUCTURED=1 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_58 '-DGTK_VERSION="3.24.49"' -D_GNU_SOURCE -MD -MQ docs/tools/doc-shooter.p/.._.._tests_gtkgears.c.o -MF docs/tools/doc-shooter.p/.._.._tests_gtkgears.c.o.d -o docs/tools/doc-shooter.p/.._.._tests_gtkgears.c.o -c ../tests/gtkgears.c
-```
