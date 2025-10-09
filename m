@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.5.10 -> 2.6.1
-Date: Thu, 09 Oct 2025 17:44:26 +0000
-Message-ID: <450375.patch.b6961d6534c1@nixpkgs.nixlore.dev>
-In-Reply-To: <450375@nixpkgs.nixlore.dev>
-References: <450375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cutechess,cutemaze: move to by-name, modernize, add maintainer
+Date: Thu, 09 Oct 2025 17:47:25 +0000
+Message-ID: <450242.merged.1760032045@nixpkgs.nixlore.dev>
+In-Reply-To: <450242@nixpkgs.nixlore.dev>
+References: <450242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450375/commits/b6961d6534c138400363b83b98201d62dfd4e4ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450242
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 8791ec8783c7..aca03d19a668 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.5.10";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-AUvsH1ul+pkWQq2GKJTjsds7IPLQoDhWBcu4LN0HRg0=";
-+    hash = "sha256-fNFr1bdymPeclfICm0whAGBiUhBJHmW1m/MZWX7VOhI=";
-   };
- 
--  npmDepsHash = "sha256-zicJ9orYgnusTHrMX5rSrnsXA1ENjZZJKXvkqn8XLC4=";
-+  npmDepsHash = "sha256-WkO/cNPq19Kh6nWwK/J3CjjfFhzEiPunEPv94eMLuaM=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Merged into master as 95209be5c6c88eaf9f0cf2f2cdc527bf5032ba82.
