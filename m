@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.11.1 -> 0.11.2
-Date: Thu, 09 Oct 2025 20:44:29 +0000
-Message-ID: <450437.patch.305e68289360@nixpkgs.nixlore.dev>
-In-Reply-To: <450437@nixpkgs.nixlore.dev>
-References: <450437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior2: fix build with cmake>=4
+Date: Thu, 09 Oct 2025 20:44:45 +0000
+Message-ID: <450177.c3387436817@nixpkgs.nixlore.dev>
+In-Reply-To: <450177@nixpkgs.nixlore.dev>
+References: <450177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450437/commits/305e682893602347954df90a75c2116315fc90b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450177#issuecomment-3387436817
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bottom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Why would anyone have that directive more than once in a repo though?
 
-diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index e01af01180c0..158eb53b8d0d 100644
---- a/pkgs/by-name/bo/bottom/package.nix
-+++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bottom";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = "bottom";
-     tag = version;
--    hash = "sha256-qxs205EQ4cb4oIWWAHw2xuS78ViHCHUVcV3YjCTzoT0=";
-+    hash = "sha256-xX7W137OCMbdOsuFSv7lvKn67jDUKuKmtTSRt5Bb3i0=";
-   };
- 
--  cargoHash = "sha256-GQYnsnc1Yogt/sIuVWO7qlZ7DLzwLn8LvW09njY8COA=";
-+  cargoHash = "sha256-IG+6UUQhFanWjNprjwlPsFHfzxU+TGeNR82xiy+4bWg=";
- 
-   nativeBuildInputs = [
-     autoAddDriverRunpath
+i didn't look at the exact reason in taskwarrior - prusa slicer has a similar situation going on, over there the reason is vendored deps having their own cmake files. Which (by logic of being vendored) use whatever cmake things upstream-upstream defined. In the case of taskwarrior, this is probably not actually vendor deps, but there is legitimate scenarios.
