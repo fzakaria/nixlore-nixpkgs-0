@@ -1,15 +1,20 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat10: 10.1.46 -> 10.1.47
-Date: Thu, 09 Oct 2025 20:04:31 +0000
-Message-ID: <450262.merged.1760040271@nixpkgs.nixlore.dev>
-In-Reply-To: <450262@nixpkgs.nixlore.dev>
-References: <450262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tomcat10: 10.1.46 -> 10.1.47
+Date: Thu, 09 Oct 2025 20:05:14 +0000
+Message-ID: <450421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450262
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450421
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a78888e2a39c4760e2a47b66a600e60836bbbf6.
+Bot-based backport to `release-25.05`, triggered by a label in #450262.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450421
+base-commit: c269e7d5c2d3a28025fb3e8ddd01722a351ad67d
