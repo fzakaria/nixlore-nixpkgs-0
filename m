@@ -1,34 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cutemaze: add maintainer iedame
-Date: Thu, 09 Oct 2025 10:43:56 +0000
-Message-ID: <450242.patch.012d04fe3e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <450242@nixpkgs.nixlore.dev>
-References: <450242@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libdbm-251.25410.129 fails to build, blocking Goland 2025.2.2 and IDEA Ultimate 2025.2.2 installation
+Date: Thu, 09 Oct 2025 10:44:01 +0000
+Message-ID: <450236.c3385273580@nixpkgs.nixlore.dev>
+In-Reply-To: <450236@nixpkgs.nixlore.dev>
+References: <450236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450242/commits/012d04fe3e0c052e72e154e5839dd4d93997f8a4
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450236#issuecomment-3385273580
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cutemaze/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cu/cutemaze/package.nix b/pkgs/by-name/cu/cutemaze/package.nix
-index 6af04d14ba57..7569510e6dfd 100644
---- a/pkgs/by-name/cu/cutemaze/package.nix
-+++ b/pkgs/by-name/cu/cutemaze/package.nix
-@@ -49,7 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "cutemaze";
-     homepage = "https://gottcode.org/cutemaze/";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ dotlambda ];
-+    maintainers = with lib.maintainers; [
-+      dotlambda
-+      iedame
-+    ];
-     platforms = lib.platforms.unix;
-   };
- })
+The commit fixing libdbm (PR #449437) hasn't yet reached `nixos-unstable` and you are using that and not `master`. Please just wait for this to happen (or use `nixos-unstable-small`) meanwhile. You can track the process with https://nixpk.gs/pr-tracker.html?pr=449437
