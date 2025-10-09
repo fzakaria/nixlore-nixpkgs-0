@@ -1,118 +1,16 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpftrace: 0.23.5 -> 0.24.1
-Date: Thu, 09 Oct 2025 23:05:26 +0000
-Message-ID: <450486.patch.27bb09b95e10@nixpkgs.nixlore.dev>
-In-Reply-To: <450486@nixpkgs.nixlore.dev>
-References: <450486@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bpftrace
+Date: Thu, 09 Oct 2025 23:06:08 +0000
+Message-ID: <450444.c3387739492@nixpkgs.nixlore.dev>
+In-Reply-To: <450444@nixpkgs.nixlore.dev>
+References: <450444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450486/commits/27bb09b95e10375af32890aa4f0446f1c507d91f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450444#issuecomment-3387739492
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes build error due to updaded llvm.
-
-bpftrace 0.24.1 had a couple of regressions, so backport fix and
-temporarily raise ulimit in test.
-A better solution for ulimit will probably make it in 0.24.2 but
-that is likely harmless enough in practice so go ahead as is.
-
-Notes:
-- add new xxd build dep to fix build
-- INSTALL_TOOL_DOCS was removed, .txt files are now comments in scripts
-  themselves
-- USE_SYSTEM_LIBBPF is optional right now but needed on master, just set
-  it as there is no harm and next auto-update will be less work
----
- nixos/tests/bpf.nix                  |  7 ++++++-
- pkgs/by-name/bp/bpftrace/package.nix | 20 ++++++++++++++++----
- 2 files changed, 22 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/tests/bpf.nix b/nixos/tests/bpf.nix
-index 1390b75a72ca..63eaeea906e7 100644
---- a/nixos/tests/bpf.nix
-+++ b/nixos/tests/bpf.nix
-@@ -21,7 +21,12 @@
-     # simple BEGIN probe (user probe on bpftrace itself)
-     print(machine.succeed("bpftrace -e 'BEGIN { print(\"ok\\n\"); exit(); }'"))
-     # tracepoint
--    print(machine.succeed("bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit() }'"))
-+    # workaround: this needs more than the default of 1k FD to attach ~350 probes, bump fd limit
-+    # see https://github.com/bpftrace/bpftrace/issues/2110
-+    print(machine.succeed("""
-+        ulimit -n 2048
-+        bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit() }'
-+    """))
-     # kprobe
-     print(machine.succeed("bpftrace -e 'kprobe:schedule { print(probe); exit() }'"))
-     # BTF
-diff --git a/pkgs/by-name/bp/bpftrace/package.nix b/pkgs/by-name/bp/bpftrace/package.nix
-index 9503fafadfa8..8ca62fb0ea9f 100644
---- a/pkgs/by-name/bp/bpftrace/package.nix
-+++ b/pkgs/by-name/bp/bpftrace/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   llvmPackages,
-   elfutils,
-   bcc,
-@@ -16,20 +17,30 @@
-   flex,
-   bison,
-   util-linux,
-+  xxd,
-   nixosTests,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "bpftrace";
--  version = "0.23.5";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "bpftrace";
-     repo = "bpftrace";
-     rev = "v${version}";
--    hash = "sha256-Shtf4PSXxUV0Bd7ORYyP06lbWf3LE6BQi7WfTIGDOfk=";
-+    hash = "sha256-Wt1MXKOg48477HMszq1GAjs+ZELbfAfp+P2AYa+dg+Q=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "attach_tracepoint_with_enums.patch";
-+      url = "https://github.com/bpftrace/bpftrace/pull/4714.patch";
-+      includes = [ "src/ast/passes/clang_parser.cpp" ];
-+      hash = "sha256-xk+/eBNJJJSUqNTs0HFr0BAaqRB5B7CNWRSmnoBMTs0=";
-+    })
-+  ];
-+
-   buildInputs = with llvmPackages; [
-     llvm
-     libclang
-@@ -49,11 +60,12 @@ stdenv.mkDerivation rec {
-     bison
-     llvmPackages.llvm.dev
-     util-linux
-+    xxd
-   ];
- 
-   cmakeFlags = [
-     "-DLIBBCC_INCLUDE_DIRS=${bcc}/include"
--    "-DINSTALL_TOOL_DOCS=OFF"
-+    "-DUSE_SYSTEM_LIBBPF=ON"
-     "-DSYSTEM_INCLUDE_PATHS=${glibc.dev}/include"
-   ];
- 
-@@ -72,7 +84,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   passthru.tests = {
--    bpf = nixosTests.bpf;
-+    inherit (nixosTests) bpf;
-   };
- 
-   meta = {
+llvm pinned in https://github.com/NixOS/nixpkgs/pull/450486
+regression (bisected and) reported in https://github.com/bpftrace/bpftrace/issues/4713
