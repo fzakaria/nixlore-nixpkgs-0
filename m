@@ -1,53 +1,47 @@
-From: "savalet" <savalet@users.noreply.github.com>
+From: "savalet" <savinien.petitjean@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winbox4: 4.0beta30 -> 4.0beta33
-Date: Thu, 09 Oct 2025 14:06:16 +0000
-Message-ID: <450300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winbox4: 4.0beta30 -> 4.0beta33
+Date: Thu, 09 Oct 2025 14:06:17 +0000
+Message-ID: <450300.patch.ae322a3d9a7e@nixpkgs.nixlore.dev>
+In-Reply-To: <450300@nixpkgs.nixlore.dev>
+References: <450300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450300/commits/ae322a3d9a7efdf77c03fb621380056d7562a451
 X-GitHub-Login: savalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wi/winbox4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450300
-base-commit: bf8b4c9475de97d7ac839c822337decf831fa9fd
+diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
+index 3d1ca7922e82..555591192ecb 100644
+--- a/pkgs/by-name/wi/winbox4/package.nix
++++ b/pkgs/by-name/wi/winbox4/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ let
+   pname = "winbox";
+-  version = "4.0beta30";
++  version = "4.0beta33";
+ 
+   metaCommon = {
+     description = "Graphical configuration utility for RouterOS-based devices";
+@@ -23,13 +23,13 @@ let
+   x86_64-zip = callPackage ./build-from-zip.nix {
+     inherit pname version metaCommon;
+ 
+-    hash = "sha256-/o9ErRY8/b4IkfyDxVjOb5TamninybyR4xvijszpDd0=";
++    hash = "sha256-jGYqzmqH/0cbYoI5rGqSALzU8/dtDIKXCoFn9adDBZY=";
+   };
+ 
+   x86_64-dmg = callPackage ./build-from-dmg.nix {
+     inherit pname version metaCommon;
+ 
+-    hash = "sha256-wSwUvCyr5Q0B6I8zfACvVszPG+EvNEk/MEFYaMLa9dY=";
++    hash = "sha256-INMSKYGpXMBIF11Xaz+MLmCk78+rn7jf5BaFsErIG1E=";
+   };
+ in
+ (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
