@@ -1,19 +1,17 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: fix keytar issue on darwin
-Date: Thu, 09 Oct 2025 08:27:22 +0000
-Message-ID: <450202.r3317775303@nixpkgs.nixlore.dev>
-In-Reply-To: <450202@nixpkgs.nixlore.dev>
-References: <450202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-tool: 4.1.2 -> 4.1.3
+Date: Thu, 09 Oct 2025 08:29:02 +0000
+Message-ID: <450168.r3317780898@nixpkgs.nixlore.dev>
+In-Reply-To: <450168@nixpkgs.nixlore.dev>
+References: <450168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450202#pullrequestreview-3317775303
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450168#pullrequestreview-3317780898
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! I dont have access to a Darwin machine so let's see what CI says. Thanks.
-
-Reviewed-by: kiike <kiike@users.noreply.github.com>
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
