@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.7.7 -> 0.7.8
+Subject: Re: [PATCH 0/1] terraform-providers.google-beta: 7.5.0 -> 7.6.0
 Date: Thu, 09 Oct 2025 22:32:52 +0000
-Message-ID: <450410.merged.1760049172@nixpkgs.nixlore.dev>
-In-Reply-To: <450410@nixpkgs.nixlore.dev>
-References: <450410@nixpkgs.nixlore.dev>
+Message-ID: <450416.merged.1760049172@nixpkgs.nixlore.dev>
+In-Reply-To: <450416@nixpkgs.nixlore.dev>
+References: <450416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450416
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 758d3d015e7416de907f68b3e027cfa81d0b0c27.
+Merged into master as 1ca8e2343b3e5e28232ae778fa54aaf7a7670e65.
