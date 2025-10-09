@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: 1.13.0 -> 1.14.0
-Date: Thu, 09 Oct 2025 15:30:19 +0000
-Message-ID: <450264.merged.1760023819@nixpkgs.nixlore.dev>
-In-Reply-To: <450264@nixpkgs.nixlore.dev>
-References: <450264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: fix build with cmake 4
+Date: Thu, 09 Oct 2025 15:34:19 +0000
+Message-ID: <450254.c3386328361@nixpkgs.nixlore.dev>
+In-Reply-To: <450254@nixpkgs.nixlore.dev>
+References: <450254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450264
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450254#issuecomment-3386328361
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0978efbc7f786edd94da18a0098780143fb1392.
+Not testing darwin build since dotnet sdk is broken atm on darwin.
