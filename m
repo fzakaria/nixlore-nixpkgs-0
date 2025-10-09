@@ -1,13 +1,13 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openomf: fix build with cmake 4
-Date: Thu, 09 Oct 2025 13:00:36 +0000
-Message-ID: <449697.c3385763149@nixpkgs.nixlore.dev>
-In-Reply-To: <449697@nixpkgs.nixlore.dev>
-References: <449697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apvlv: 0.6.0 -> 0.7.0; fix build with CMake 4
+Date: Thu, 09 Oct 2025 13:03:24 +0000
+Message-ID: <450001.c3385773412@nixpkgs.nixlore.dev>
+In-Reply-To: <450001@nixpkgs.nixlore.dev>
+References: <450001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449697#issuecomment-3385763149
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450001#issuecomment-3385773412
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 449697`
-Commit: [`bbea0630e79b019c00e4a8971085245b2aeb0b92`](https://github.com/NixOS/nixpkgs/commit/bbea0630e79b019c00e4a8971085245b2aeb0b92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbea0630e79b019c00e4a8971085245b2aeb0b92..pull/449697/head))
-Merge: [`561465c6c9401af66e028f94cbca0c3f1ac5a229`](https://github.com/NixOS/nixpkgs/commit/561465c6c9401af66e028f94cbca0c3f1ac5a229)
+Command: `nixpkgs-review pr 450001`
+Commit: [`74994acd3902b34b707cf0410964224259bf7cf0`](https://github.com/NixOS/nixpkgs/commit/74994acd3902b34b707cf0410964224259bf7cf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74994acd3902b34b707cf0410964224259bf7cf0..pull/450001/head))
+Merge: [`08440d8d2495bea7dcb63231990c2a955fc2f59d`](https://github.com/NixOS/nixpkgs/commit/08440d8d2495bea7dcb63231990c2a955fc2f59d)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18376817240
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/18376990330
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- openomf
+- apvlv
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- openomf
+- apvlv
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
