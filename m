@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txtpbfmt: 0-unstable-2025-09-03 -> 0-unstable-2025-10-02
+Subject: Re: [PATCH 0/1] reindeer: 2025.09.29.00 -> 2025.10.06.00
 Date: Thu, 09 Oct 2025 22:05:06 +0000
-Message-ID: <450159.merged.1760047506@nixpkgs.nixlore.dev>
-In-Reply-To: <450159@nixpkgs.nixlore.dev>
-References: <450159@nixpkgs.nixlore.dev>
+Message-ID: <450167.merged.1760047506@nixpkgs.nixlore.dev>
+In-Reply-To: <450167@nixpkgs.nixlore.dev>
+References: <450167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450167
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57cf4891a01055e3412db91da0bb9e850dcd782b.
+Merged into master as aa1e5d2d05dd696dcfb82c71366c5ca6b06b1b56.
