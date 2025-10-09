@@ -1,20 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] nexusmods-app: minor cleanup
-Date: Thu, 09 Oct 2025 16:09:49 +0000
-Message-ID: <450351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nexusmods-app: switch back to `fetchFromGitHub`
+Date: Thu, 09 Oct 2025 16:09:50 +0000
+Message-ID: <450351.patch.af0ec80551d1@nixpkgs.nixlore.dev>
+In-Reply-To: <450351@nixpkgs.nixlore.dev>
+References: <450351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450351/commits/af0ec80551d140b5e316b6b0e7270648b2f1d3ce
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #449670.
+We switched to `fetchgit` because we needed to fetch git-LFS contend for
+some tests to build. Since then upstream has stopped using git-LFS and
+we have stopped fetching with it enabled, so we can switch back to
+`fetchFromGitHub`.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+I assume that when we disabled git-LFS, I wasn't aware `fetchFromGitHub`
+supported `fetchSubmodules`.
 
+(cherry picked from commit 9594f70d747d642d761542156d5638c9dae9c1ce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450351
-base-commit: 5eee8577511acff11fc515103aa7f419d11317dc
+ pkgs/by-name/ne/nexusmods-app/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+index fdaacf378941..c0248eabfd71 100644
+--- a/pkgs/by-name/ne/nexusmods-app/package.nix
++++ b/pkgs/by-name/ne/nexusmods-app/package.nix
+@@ -5,7 +5,7 @@
+   callPackage,
+   desktop-file-utils,
+   dotnetCorePackages,
+-  fetchgit,
++  fetchFromGitHub,
+   imagemagick,
+   lib,
+   xdg-utils,
+@@ -25,9 +25,10 @@ buildDotnetModule (finalAttrs: {
+   inherit pname;
+   version = "0.17.2";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/Nexus-Mods/NexusMods.App.git";
+-    rev = "refs/tags/v${finalAttrs.version}";
++  src = fetchFromGitHub {
++    owner = "Nexus-Mods";
++    repo = "NexusMods.App";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-2B5n1yN42birMJ1YaUU/KjzhHIJTv8nwrupc0ULc8Hc=";
+     fetchSubmodules = true;
+   };
+@@ -196,7 +197,7 @@ buildDotnetModule (finalAttrs: {
+   meta = {
+     mainProgram = "NexusMods.App";
+     homepage = "https://github.com/Nexus-Mods/NexusMods.App";
+-    changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/${finalAttrs.src.tag}";
+     license = [ lib.licenses.gpl3Plus ];
+     maintainers = with lib.maintainers; [
+       l0b0
