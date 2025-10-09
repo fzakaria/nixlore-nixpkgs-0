@@ -1,8 +1,8 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/61] apple-sdk: update darwinMinVersion to 14.0 and darwinSdkVersion to 14.4
-Date: Thu, 09 Oct 2025 17:20:00 +0000
-Message-ID: <447364.closed.1760030400@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 17:20:03 +0000
+Message-ID: <447364.reopened.1760030403@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
