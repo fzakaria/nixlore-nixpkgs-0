@@ -1,17 +1,29 @@
-From: "jeremystucki" <jeremystucki@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] immich: 1.144.1 -> 2.0.0
-Date: Thu, 09 Oct 2025 07:19:57 +0000
-Message-ID: <449973.c3384483655@nixpkgs.nixlore.dev>
-In-Reply-To: <449973@nixpkgs.nixlore.dev>
-References: <449973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acc: fix build with cmake 4
+Date: Thu, 09 Oct 2025 07:21:08 +0000
+Message-ID: <449710.rc2415808053@nixpkgs.nixlore.dev>
+In-Reply-To: <449710.patch.f97e0e3bd75e@nixpkgs.nixlore.dev>
+References: <449710@nixpkgs.nixlore.dev> <449710.patch.f97e0e3bd75e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449973#issuecomment-3384483655
-X-GitHub-Login: jeremystucki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449710#discussion_r2415808053
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> superseded by https://github.com/NixOS/nixpkgs/pull/450192
+> diff --git a/pkgs/by-name/ac/acc/package.nix b/pkgs/by-name/ac/acc/package.nix
+> @@ -18,6 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      # Don't force static builds
+>      ./disable-static.patch
+> +    (fetchpatch {
+> +      name = "cmake-fix-1";
+> +      url = "https://github.com/ZDoom/acc/commit/a0e7d2437c7f66a2b973537c2e854e2b91cd9c4c.patch";
 
-Was just about to push an update :)
+```suggestion
+      url = "https://github.com/ZDoom/acc/commit/a0e7d2437c7f66a2b973537c2e854e2b91cd9c4c.patch?full_index=1";
+```
+As per point 2.1 of #445447:
+
+> Don't forget to add ?full_index=1 to github patch fetching.
