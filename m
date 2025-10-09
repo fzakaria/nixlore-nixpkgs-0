@@ -1,19 +1,27 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: bloodhound-ce
-Date: Thu, 09 Oct 2025 05:52:31 +0000
-Message-ID: <427939.c3384231133@nixpkgs.nixlore.dev>
-In-Reply-To: <427939@nixpkgs.nixlore.dev>
-References: <427939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
+Date: Thu, 09 Oct 2025 16:35:09 +0000
+Message-ID: <428032.rc2417341765@nixpkgs.nixlore.dev>
+In-Reply-To: <428032.patch.f0fb6a65cf3b@nixpkgs.nixlore.dev>
+References: <428032@nixpkgs.nixlore.dev> <428032.patch.f0fb6a65cf3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427939#issuecomment-3384231133
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#discussion_r2417341765
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started working on a package for BloodHound-CE but it does not work yet.
+> diff --git a/pkgs/by-name/te/tev/package.nix b/pkgs/by-name/te/tev/package.nix
+> @@ -1,81 +1,91 @@
+> [...]
+> +    wayland
+> +    wayland-protocols
+> +    wayland-scanner
+> +    xorg.libX11
+> +    xorg.libXcursor
+> +    xorg.libXi
+> +    xorg.libXinerama
+> +    xorg.libXrandr
 
-Currently some build inputs are missing and need to get packaged.
-
-https://github.com/Red-Flake/packages/tree/master/pkgs/bloodhound-ce
+Better to have `with xorg; [ ]` for these packages as the original version did by the DRY principle.
