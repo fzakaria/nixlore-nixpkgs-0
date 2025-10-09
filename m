@@ -1,28 +1,17 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
-Date: Thu, 09 Oct 2025 18:28:52 +0000
-Message-ID: <448928.c3387056285@nixpkgs.nixlore.dev>
-In-Reply-To: <448928@nixpkgs.nixlore.dev>
-References: <448928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Thu, 09 Oct 2025 18:33:11 +0000
+Message-ID: <448942.c3387073346@nixpkgs.nixlore.dev>
+In-Reply-To: <448942@nixpkgs.nixlore.dev>
+References: <448942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#issuecomment-3387056285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3387073346
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Sorry, I forgot about this PR and opened #449821.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448928`
-Commit: `6710a85e7ccdbc0ceeef41241208e7b90c927b5c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- freedink
-- nixpkgs-manual
+@GaetanLepage no worries, we're all human. Could you see if you can get `docling-parse` to compile? I've submitted its prerequisites but still there's a compilation error where I can't isolate the cause.
