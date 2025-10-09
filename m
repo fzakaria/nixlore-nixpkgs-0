@@ -1,12 +1,12 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "Connor Baker" <ConnorBaker01@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/60] python3Packages.torch: fix condition and usage of static NCCL
-Date: Thu, 09 Oct 2025 22:40:39 +0000
-Message-ID: <450477.patch.71d8131ef7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/60] config: add and document {allow,block}listedLicenses
+Date: Thu, 09 Oct 2025 22:40:40 +0000
+Message-ID: <450477.patch.cfd67d990003@nixpkgs.nixlore.dev>
 In-Reply-To: <450477@nixpkgs.nixlore.dev>
 References: <450477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/71d8131ef7cef517b85478cb88788b2921b34836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/cfd67d990003775e31ed23000187a3740606430a
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/development/python-modules/torch/source/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix |  4 ++--
+ pkgs/top-level/config.nix          | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 61caaf420b57..436ff8ac3b1a 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -24,7 +24,7 @@
-   magma-hip,
-   magma-cuda-static,
-   # Use the system NCCL as long as we're targeting CUDA on a supported platform.
--  useSystemNccl ? (cudaSupport && !cudaPackages.nccl.meta.unsupported || rocmSupport),
-+  useSystemNccl ? (cudaSupport && cudaPackages.nccl.meta.available || rocmSupport),
-   MPISupport ? false,
-   mpi,
-   buildDocs ? false,
-@@ -580,7 +580,8 @@ buildPythonPackage rec {
-     ++ lists.optionals (cudaPackages ? cudnn) [ cudnn ]
-     ++ lists.optionals useSystemNccl [
-       # Some platforms do not support NCCL (i.e., Jetson)
--      nccl # Provides nccl.h AND a static copy of NCCL!
-+      (lib.getDev nccl) # Provides nccl.h
-+      (lib.getOutput "static" nccl) # Provides static library
-     ]
-     ++ [
-       cuda_profiler_api # <cuda_profiler_api.h>
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 1a3e65ea650d..c59e92e114ea 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -64,8 +64,8 @@ let
+     in
+     if envVar != "" then envVar != "0" else config.allowNonSource or true;
+ 
+-  allowlist = config.allowlistedLicenses or config.whitelistedLicenses or [ ];
+-  blocklist = config.blocklistedLicenses or config.blacklistedLicenses or [ ];
++  allowlist = config.allowlistedLicenses;
++  blocklist = config.blocklistedLicenses;
+ 
+   areLicenseListsValid =
+     if mutuallyExclusive allowlist blocklist then
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 09d31a2d117c..bf9419571158 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -229,6 +229,36 @@ let
+       '';
+     };
+ 
++    allowlistedLicenses = mkOption {
++      description = ''
++        Allow licenses that are specifically acceptable. `allowlistedLicenses` only applies to unfree licenses unless
++        `allowUnfree` is enabled. It is not a generic allowlist for all types of licenses.
++      '';
++      default = [ ];
++      type = types.listOf (types.attrsOf types.anything);
++      example = literalExpression ''
++        with lib.licenses; [
++          amd
++          wtfpl
++        ]
++      '';
++    };
++
++    blocklistedLicenses = mkOption {
++      description = ''
++        Block licenses that are specifically unacceptable. Unlike `allowlistedLicenses`, `blocklistedLicenses`
++        applies to all licenses.
++      '';
++      default = [ ];
++      type = types.listOf (types.attrsOf types.anything);
++      example = literalExpression ''
++        with lib.licenses; [
++          agpl3Only
++          gpl3Only
++        ]
++      '';
++    };
++
+     cudaSupport = mkMassRebuild {
+       feature = "build packages with CUDA support by default";
+     };
