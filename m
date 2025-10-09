@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] fallout-ce, fallout2-ce: move to by-name and modernize, add maintainer
-Date: Thu, 09 Oct 2025 08:41:52 +0000
-Message-ID: <448244.rc2416011850@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 08:44:29 +0000
+Message-ID: <448244.rc2416020186@nixpkgs.nixlore.dev>
 In-Reply-To: <448244.rc2415556255@nixpkgs.nixlore.dev>
 References: <448244@nixpkgs.nixlore.dev> <448244.rc2415556255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#discussion_r2416011850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448244#discussion_r2416020186
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for f in "''${requiredFiles[@]}"; do
 > +      if [ ! -f "$f" ] && [ ! -f "$(tr '[:lower:]' '[:upper:]' <<< "$f")" ]; then
 
-I did a lot of testing and it worked without any problems in linux and darwin. Older versions of the game might have problems, but latest (the only one I had) worked fine.
+For example the Steam version have master.dat and critter.dat in uppercase, sound folder names too. But as marcin pointed out the game can handle it just fine, without normalizing the check we had to rename those files manually.
