@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 37.0.1 -> 37.0.2
-Date: Thu, 09 Oct 2025 07:09:50 +0000
-Message-ID: <449582.merged.1759993790@nixpkgs.nixlore.dev>
-In-Reply-To: <449582@nixpkgs.nixlore.dev>
-References: <449582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger: fix cmake 4 compatibility
+Date: Thu, 09 Oct 2025 07:10:35 +0000
+Message-ID: <449829.c3384433990@nixpkgs.nixlore.dev>
+In-Reply-To: <449829@nixpkgs.nixlore.dev>
+References: <449829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449582
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449829#issuecomment-3384433990
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3be9627de2c071b5e3f56fe291374e4b8f2d5ca.
+Bonjour, @GaetanLepage !
+
+Thanks for the fix!
+
+Please be aware of the recommendations offered in #445447 (especially point 3 at the top, further explained in @LordGrimmauld’s [comment](https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679)), and update accordingly if applicable.
