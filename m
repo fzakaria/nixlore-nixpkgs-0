@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: do not handle build exceptions in re-exec
-Date: Thu, 09 Oct 2025 18:02:19 +0000
-Message-ID: <450376.closed.1760032939@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 18:02:21 +0000
+Message-ID: <450376.reopened.1760032941@nixpkgs.nixlore.dev>
 In-Reply-To: <450376@nixpkgs.nixlore.dev>
 References: <450376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
