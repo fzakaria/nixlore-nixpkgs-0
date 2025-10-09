@@ -1,15 +1,15 @@
 From: "Daviey" <Daviey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libtins-4.5
-Date: Thu, 09 Oct 2025 13:10:39 +0000
-Message-ID: <450198.c3385808539@nixpkgs.nixlore.dev>
-In-Reply-To: <450198@nixpkgs.nixlore.dev>
-References: <450198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argtable: 3.2.2 -> 3.3.1
+Date: Thu, 09 Oct 2025 13:12:18 +0000
+Message-ID: <450237.c3385814990@nixpkgs.nixlore.dev>
+In-Reply-To: <450237@nixpkgs.nixlore.dev>
+References: <450237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450198#issuecomment-3385808539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450237#issuecomment-3385814990
 X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created PR #450277 that patches libtins to update the CMake minimum required version to 3.10. Also submitted an upstream PR: https://github.com/mfontanini/libtins/pull/553
+Closing as this was already fixed by #450094 which has been merged. Thanks for the quick fix!
