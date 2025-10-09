@@ -1,53 +1,59 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xemu: darwin support, add myself as maintainer
-Date: Thu, 09 Oct 2025 08:29:17 +0000
-Message-ID: <450201.c3384731384@nixpkgs.nixlore.dev>
-In-Reply-To: <450201@nixpkgs.nixlore.dev>
-References: <450201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.12.0 -> 1.12.1
+Date: Thu, 09 Oct 2025 08:30:43 +0000
+Message-ID: <450212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450201#issuecomment-3384731384
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450212
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release notes: https://github.com/element-hq/element-web/releases/tag/v1.12.1
+Full changelog: https://github.com/element-hq/element-web/compare/v1.12.0...v1.12.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.12.1
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.12.0...v1.12.1
 
-Command: `nixpkgs-review pr 450201`
-Commit: [`55ff5b2203e7a851a06ee7272fed087fa8d93273`](https://github.com/NixOS/nixpkgs/commit/55ff5b2203e7a851a06ee7272fed087fa8d93273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ff5b2203e7a851a06ee7272fed087fa8d93273..pull/450201/head))
-Merge: [`76f18cb34e725e7e08319ef8e41bfee838ae9448`](https://github.com/NixOS/nixpkgs/commit/76f18cb34e725e7e08319ef8e41bfee838ae9448)
+## Things done
 
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18369570094
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- xemu
-- xemu.debug
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xemu
-- xemu.debug
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xemu
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xemu
+GitHub: https://github.com/NixOS/nixpkgs/pull/450212
+base-commit: f16815c7683f77a7cd8f204d9d1aca84f5908f6f
