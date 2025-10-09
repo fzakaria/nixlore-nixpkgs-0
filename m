@@ -1,61 +1,34 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "Oleksandr Usov" <a.s.usov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: Add /run/wrappers/bin to the script PATH. Some commands (e.g. smart) rely on being able to run sudo
-Date: Thu, 09 Oct 2025 02:25:53 +0000
-Message-ID: <450151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: When ZFS is calling external helper scripts (such as stuff from /etc/zfs/zpool.d or zfs_prepare_disk it uses reduced PATH. This fixes it to use NixOS system path, and not FHS.
+Date: Thu, 09 Oct 2025 02:25:54 +0000
+Message-ID: <450151.patch.5dc0eaf3a14f@nixpkgs.nixlore.dev>
+In-Reply-To: <450151@nixpkgs.nixlore.dev>
+References: <450151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450151/commits/5dc0eaf3a14fd9ce8012ce898812228c47a9265b
 X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently some of the zpool external helper commands are broken due to missed dependency on sudo.
-Simple example - run
-```
-> sudo -i
-> ZPOOL_SCRIPTS_AS_ROOT=1 zpool status -c smart
-```
-Currently this fails (you always get empty `-` values for all attributes), due to missing dependency on sudo.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/zfs/generic.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450151
-base-commit: 2cda5682deb5c9a845022abcd946c7560eb9d62e
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 9513e3e7a85d..dde56cb2684f 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -152,6 +152,11 @@ let
+                ]
+              }"
+ 
++          # substitute path that ZFS will pass on when calling external helper scripts (/etc/zfs/zpool.d/*, zfs_prepare_disk)
++          substituteInPlace ./lib/libzfs/libzfs_util.c \
++            --replace-fail \"PATH=/bin:/sbin:/usr/bin:/usr/sbin\" \
++            \"PATH=/run/wrappers/bin:/run/current-system/sw/bin:/run/current-system/sw/sbin\"
++
+           substituteInPlace ./config/zfs-build.m4 \
+             --replace-fail "bashcompletiondir=/etc/bash_completion.d" \
+               "bashcompletiondir=$out/share/bash-completion/completions"
