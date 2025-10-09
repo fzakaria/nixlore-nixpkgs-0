@@ -1,15 +1,29 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "heisfer" <heisfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_emacsPackages.org-jira_20250802.302_?= =?utf-8?q?=E2=86=92_20251004.1853?=
-Date: Thu, 09 Oct 2025 21:24:39 +0000
-Message-ID: <449908.c3387537518@nixpkgs.nixlore.dev>
-In-Reply-To: <449908@nixpkgs.nixlore.dev>
-References: <449908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mender-cli: init at 1.12.0
+Date: Thu, 09 Oct 2025 21:26:05 +0000
+Message-ID: <449975.rc2417996842@nixpkgs.nixlore.dev>
+In-Reply-To: <449975.patch.844e63b1a7fd@nixpkgs.nixlore.dev>
+References: <449975@nixpkgs.nixlore.dev> <449975.patch.844e63b1a7fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449908#issuecomment-3387537518
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449975#discussion_r2417996842
+X-GitHub-Login: heisfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should just use the auto-updated https://github.com/nix-community/emacs-overlay/.
+> diff --git a/pkgs/by-name/me/mender-cli/package.nix b/pkgs/by-name/me/mender-cli/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    installShellCompletion --cmd mender-cli \
+> +      --bash <($out/bin/mender-cli completion bash) \
+> +      --fish <($out/bin/mender-cli completion fish) \
+> +      --zsh <($out/bin/mender-cli completion zsh) \
+> +  '';
+> +
+> +  meta = {
+> +    description = "A general-purpose CLI for the Mender backend";
+
+```suggestion
+    description = "General-purpose CLI for the Mender backend";
+```
