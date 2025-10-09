@@ -1,55 +1,55 @@
-From: "mmfallacy" <mmfallacy@users.noreply.github.com>
+From: "mmfallacy" <31348500+mmfallacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.headhunter-nvim: init at 2025-10-06
-Date: Thu, 09 Oct 2025 16:51:59 +0000
-Message-ID: <450359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.headhunter-nvim: init at 2025-10-06
+Date: Thu, 09 Oct 2025 16:52:00 +0000
+Message-ID: <450359.patch.8fe82ddb016f@nixpkgs.nixlore.dev>
+In-Reply-To: <450359@nixpkgs.nixlore.dev>
+References: <450359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450359/commits/8fe82ddb016fba59b8840404daf483697928f33a
 X-GitHub-Login: mmfallacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds [StackInTheWild/headhunter.nvim](https://github.com/StackInTheWild/headhunter.nvim).
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450359
-base-commit: 4b3a7fbda14c1310e607b79caefe103cbffb1fa9
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 25b3ee546a76..0a28979f03cd 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6180,6 +6180,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  headhunter-nvim = buildVimPlugin {
++    pname = "headhunter.nvim";
++    version = "2025-10-06";
++    src = fetchFromGitHub {
++      owner = "StackInTheWild";
++      repo = "headhunter.nvim";
++      rev = "45eff1653c27a19c47c8a2dfed4897d4a434408d";
++      sha256 = "14p5kcn5drbfsklyvdajfgxyax6d5rpkn8qdnabibsqrw31bkj91";
++    };
++    meta.homepage = "https://github.com/StackInTheWild/headhunter.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   headlines-nvim = buildVimPlugin {
+     pname = "headlines.nvim";
+     version = "2024-09-13";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 86bbd10ad248..1b5814589140 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -473,6 +473,7 @@ https://github.com/mrcjkb/haskell-snippets.nvim/,HEAD,
+ https://github.com/neovimhaskell/haskell-vim/,,
+ https://github.com/wenzel-hoffman/haskell-with-unicode.vim/,HEAD,
+ https://github.com/travitch/hasksyn/,,
++https://github.com/StackInTheWild/headhunter.nvim/,HEAD,
+ https://github.com/lukas-reineke/headlines.nvim/,HEAD,
+ https://github.com/rebelot/heirline.nvim/,,
+ https://github.com/qvalentin/helm-ls.nvim/,HEAD,
