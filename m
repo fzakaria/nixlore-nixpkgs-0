@@ -1,39 +1,44 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.elpi: 3.3.0 -> 3.4.1
-Date: Thu, 09 Oct 2025 11:45:39 +0000
-Message-ID: <450257.patch.4903aed36e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] coqPackages.rocq-elpi: 3.1.0 -> 3.2.0
+Date: Thu, 09 Oct 2025 11:45:40 +0000
+Message-ID: <450257.patch.bb1327e812d1@nixpkgs.nixlore.dev>
 In-Reply-To: <450257@nixpkgs.nixlore.dev>
 References: <450257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450257/commits/4903aed36e1e74521ec5abf15653fc20723d9efb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450257/commits/bb1327e812d1eaaedc6376a2bafb5e5b801cc20a
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/elpi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/rocq-modules/rocq-elpi/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index 237308239be9..8375c0148af0 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -18,7 +18,7 @@
-   coqPackages,
-   version ?
-     if lib.versionAtLeast ocaml.version "4.13" then
--      "3.3.0"
-+      "3.4.1"
-     else if lib.versionAtLeast ocaml.version "4.08" then
-       "1.20.0"
-     else
-@@ -34,6 +34,7 @@ in
- 
- let
-   fetched = coqPackages.metaFetch {
-+    release."3.4.1".sha256 = "sha256-3rQPw91dHAqp61KTHk1UOEqh5syWrZZ1V1/1eE8cyI8=";
-     release."3.3.0".sha256 = "sha256:963f95eea48b8f853cca9cbe4db49f22343c58e88dc961bc1da303356ef50dcd";
-     release."3.0.1".sha256 = "sha256-r4B0xn6UCVslVW4dHiqq8NBMGfNz44kZy48KDWeGquc=";
-     release."2.0.7".sha256 = "sha256-gCM+vZK6vWlhSO1VMjiWHse23mvxVwRarhxwkIQK7e0=";
+diff --git a/pkgs/development/rocq-modules/rocq-elpi/default.nix b/pkgs/development/rocq-modules/rocq-elpi/default.nix
+index dcc4e07cd68c..487d89931196 100644
+--- a/pkgs/development/rocq-modules/rocq-elpi/default.nix
++++ b/pkgs/development/rocq-modules/rocq-elpi/default.nix
+@@ -17,7 +17,7 @@ let
+       in
+       with lib.versions;
+       lib.switch rocq-core.rocq-version [
+-        (case (range "9.0" "9.1") "3.3.0")
++        (case (range "9.0" "9.1") "3.4.1")
+         (case (range "9.0" "9.1") "2.0.7")
+       ] { };
+   elpi = rocq-core.ocamlPackages.elpi.override { version = default-elpi-version; };
+@@ -36,10 +36,11 @@ let
+       in
+       with lib.versions;
+       lib.switch rocq-core.rocq-version [
+-        (case (range "9.0" "9.1") "3.1.0")
++        (case (range "9.0" "9.1") "3.2.0")
+         (case (range "9.0" "9.1") "2.6.0")
+         (case "9.0" "2.5.2")
+       ] null;
++    release."3.2.0".sha256 = "sha256-FyYG/8lEyt1L/paMez8jYAnnUE+sxIp4Da5MztmwJ/c=";
+     release."3.1.0".sha256 = "sha256-ytGPGwJv+jmRT6uN0sg6q+xh8ND0PMIZ9ULB0Uwca1w=";
+     release."3.0.0".sha256 = "sha256-YMe2is7duGcvAHjM4joUE90EloibjSxqfZThsJhstdU=";
+     release."2.6.0".sha256 = "sha256-23BHq1NFUkI3ayXnGUwiGFySLyY3EuH4RyMgAhQqI4g=";
