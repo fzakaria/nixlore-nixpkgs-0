@@ -1,15 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seer: 2.5 -> 2.6
-Date: Thu, 09 Oct 2025 22:02:17 +0000
-Message-ID: <449612.merged.1760047337@nixpkgs.nixlore.dev>
-In-Reply-To: <449612@nixpkgs.nixlore.dev>
-References: <449612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caps2esc: fix build with CMake 4
+Date: Thu, 09 Oct 2025 22:05:06 +0000
+Message-ID: <449805.merged.1760047506@nixpkgs.nixlore.dev>
+In-Reply-To: <449805@nixpkgs.nixlore.dev>
+References: <449805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449805
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f5ad84f711da68f7a5798905c533860b942f749.
+Merged into master as 413e593f1e2022b2f11a09862bfa9382d4ca3495.
