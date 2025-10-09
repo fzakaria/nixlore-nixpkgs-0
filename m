@@ -1,37 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-swap: 156 -> 165
-Date: Thu, 09 Oct 2025 17:37:02 +0000
-Message-ID: <445207.c3386893297@nixpkgs.nixlore.dev>
-In-Reply-To: <445207@nixpkgs.nixlore.dev>
-References: <445207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix_2_29: drop
+Date: Thu, 09 Oct 2025 19:34:01 +0000
+Message-ID: <445335.c3387241931@nixpkgs.nixlore.dev>
+In-Reply-To: <445335@nixpkgs.nixlore.dev>
+References: <445335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445207#issuecomment-3386893297
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445335#issuecomment-3387241931
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hydra still needs to be fixed:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 445207`
-Commit: [`a9ff7996e9936153b64fd48f840238a1fd0a4ac9`](https://github.com/NixOS/nixpkgs/commit/a9ff7996e9936153b64fd48f840238a1fd0a4ac9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9ff7996e9936153b64fd48f840238a1fd0a4ac9..pull/445207/head))
-Merge: [`8329c596291939b7ea9ff48ebfeb2d0662e794fb`](https://github.com/NixOS/nixpkgs/commit/8329c596291939b7ea9ff48ebfeb2d0662e794fb)
-
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/18383846688
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- llama-swap
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- llama-swap
+```
+       >          7648|   hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_29; };
+```
