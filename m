@@ -1,12 +1,12 @@
-From: "Connor Baker" <ConnorBaker01@Gmail.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/60] blender: OptiX is under lib.licenses.nvidiaCudaRedist
-Date: Thu, 09 Oct 2025 22:40:41 +0000
-Message-ID: <450477.patch.d3467338b39d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/60] openmpi: fix CUDA paths in configureFlags
+Date: Thu, 09 Oct 2025 22:40:42 +0000
+Message-ID: <450477.patch.cbc88e28bc32@nixpkgs.nixlore.dev>
 In-Reply-To: <450477@nixpkgs.nixlore.dev>
 References: <450477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/d3467338b39d362df14b840ec2c3d1f064f74a8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450477/commits/cbc88e28bc32b943f4c858f63a4dd4e88ee4b242
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/bl/blender/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/op/openmpi/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index dc4f903ade7f..25d6eb947682 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -434,9 +434,7 @@ stdenv'.mkDerivation (finalAttrs: {
-     # They comment two licenses: GPLv2 and Blender License, but they
-     # say: "We've decided to cancel the BL offering for an indefinite period."
-     # OptiX, enabled with cudaSupport, is non-free.
--    license =
--      with lib.licenses;
--      [ gpl2Plus ] ++ lib.optional cudaSupport (unfree // { shortName = "NVidia OptiX EULA"; });
-+    license = with lib.licenses; [ gpl2Plus ] ++ lib.optional cudaSupport nvidiaCudaRedist;
- 
-     platforms = [
-       "aarch64-linux"
+diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
+index 2984c4c035d9..a437632e8d7a 100644
+--- a/pkgs/by-name/op/openmpi/package.nix
++++ b/pkgs/by-name/op/openmpi/package.nix
+@@ -123,8 +123,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
+     # https://github.com/openucx/ucx
+     # https://www.open-mpi.org/faq/?category=buildcuda
+-    (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
+-    (lib.withFeatureAs cudaSupport "cuda-libdir" "${cudaPackages.cuda_cudart.stubs}/lib")
++    # NOTE: Open MPI requires the header files specifically, which are in the `include` output.
++    (lib.withFeatureAs cudaSupport "cuda" (lib.getOutput "include" cudaPackages.cuda_cudart))
++    (lib.withFeatureAs cudaSupport "cuda-libdir" "${lib.getLib cudaPackages.cuda_cudart}/lib")
+     (lib.enableFeature cudaSupport "dlopen")
+     (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
+     (lib.withFeatureAs fabricSupport "ofi" (lib.getDev libfabric))
