@@ -1,15 +1,19 @@
-From: "Daviey" <Daviey@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: joplin-desktop
-Date: Thu, 09 Oct 2025 14:49:32 +0000
-Message-ID: <450249.c3386203726@nixpkgs.nixlore.dev>
-In-Reply-To: <450249@nixpkgs.nixlore.dev>
-References: <450249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvc4: fix build with CMake 4
+Date: Thu, 09 Oct 2025 14:50:29 +0000
+Message-ID: <450288.c3386204994@nixpkgs.nixlore.dev>
+In-Reply-To: <450288@nixpkgs.nixlore.dev>
+References: <450288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450249#issuecomment-3386203726
-X-GitHub-Login: Daviey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450288#issuecomment-3386204994
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried `nix build .#joplin-desktop` on current master (x86_64-linux) and the build succeeds, so I cannot reproduce the failure here. Looks like this might be specific to aarch64-darwin.
+The `substituteInPlace` approach using `--replace-fail` (as done in this PR) would provide the expected trigger when this no longer applies.
+
+Also, there is no upstream.
+
+So I’ll ignore the suggestions above and merge this as-is.
