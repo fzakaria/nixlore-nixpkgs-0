@@ -1,15 +1,27 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: build against system jemalloc
-Date: Thu, 09 Oct 2025 15:37:38 +0000
-Message-ID: <450335.c3386348901@nixpkgs.nixlore.dev>
-In-Reply-To: <450335@nixpkgs.nixlore.dev>
-References: <450335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh_{hpn,gssapi}: 10.0p2 -> 10.1p1
+Date: Thu, 09 Oct 2025 15:38:20 +0000
+Message-ID: <450199.rc2417177731@nixpkgs.nixlore.dev>
+In-Reply-To: <450199.rc2416648387@nixpkgs.nixlore.dev>
+References: <450199@nixpkgs.nixlore.dev> <450199.rc2416648387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450335#issuecomment-3386348901
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450199#discussion_r2417177731
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub Actions is having a Major Outage, which may be causing the failed checks: https://www.githubstatus.com
+> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+> @@ -93,21 +82,21 @@ in
+> [...]
+>      extraPatches = [
+>        ./ssh-keysign-8.5.patch
+>  
+>        (fetchpatch {
+>          name = "openssh-gssapi.patch";
+> -        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%2510.0p1-1/debian/patches/gssapi.patch";
+> -        hash = "sha256-7Q27tvtCY3b9evC3lbqEz4u7v5DcerjWZfhh8azIAQo=";
+> +        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-2/debian/patches/gssapi.patch";
+
+Let's just merge yours and I can delete the urlFor special casing when staging lands.
