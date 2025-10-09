@@ -1,57 +1,77 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sidguesser: init at 1.0.5
-Date: Thu, 09 Oct 2025 19:08:57 +0000
-Message-ID: <450402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sidguesser: init at 1.0.5
+Date: Thu, 09 Oct 2025 19:08:58 +0000
+Message-ID: <450402.patch.17ce8b4c1219@nixpkgs.nixlore.dev>
+In-Reply-To: <450402@nixpkgs.nixlore.dev>
+References: <450402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450402/commits/17ce8b4c121983c6e21d045cabc1ed5621aa2d7e
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add versionCheck
 in contribution to #81418
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] versionCheck
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/sidguesser/package.nix | 51 ++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/si/sidguesser/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450402
-base-commit: 9f42020a99f2e8e354dce061775cfffa3efaa6a3
+diff --git a/pkgs/by-name/si/sidguesser/package.nix b/pkgs/by-name/si/sidguesser/package.nix
+new file mode 100644
+index 000000000000..f3ba1109de4e
+--- /dev/null
++++ b/pkgs/by-name/si/sidguesser/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  autoreconfHook,
++  versionCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sidguesser";
++  version = "1.0.5";
++
++  src = fetchFromGitLab {
++    group = "kalilinux";
++    owner = "packages";
++    repo = "sidguesser";
++    # the kali patch release contains required build patches
++    rev = "kali/${finalAttrs.version}-1kali2";
++    hash = "sha256-8rLLXtgckU9fzBjW/h0BqpoiK+9ix4fLx251IhxHCnQ=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  # applying kalilinux build patches
++  prePatch = ''
++    for p in debian/patches/*.patch;do
++      patch -p1 < "$p"
++    done
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 sidguess $out/bin/sidguess
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Guesses SIDs/instances against an Oracle database according to a predefined dictionary file";
++    homepage = "https://www.kali.org/tools/sidguesser/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ makefu ];
++    mainProgram = "sidguess";
++  };
++})
