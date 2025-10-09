@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discord-rpc: fix build with CMake 4; various: disable discord-rpc
-Date: Thu, 09 Oct 2025 16:38:42 +0000
-Message-ID: <449212.merged.1760027922@nixpkgs.nixlore.dev>
-In-Reply-To: <449212@nixpkgs.nixlore.dev>
-References: <449212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/users-groups: move home directory creation to systemd-tmpfiles
+Date: Thu, 09 Oct 2025 16:57:43 +0000
+Message-ID: <449251.r3319848413@nixpkgs.nixlore.dev>
+In-Reply-To: <449251@nixpkgs.nixlore.dev>
+References: <449251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449212
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449251#pullrequestreview-3319848413
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3a7fbda14c1310e607b79caefe103cbffb1fa9.
+Please retarget to staging-nixos since this causes a rebuild of all nixos tests.
+Everything in there will usually be merged with the next kernel update, i.e. ~weekly.
+
+See also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests
