@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unified-memory-framework: init at 1.0.3
-Date: Thu, 09 Oct 2025 10:09:53 +0000
-Message-ID: <447643.rc2416260660@nixpkgs.nixlore.dev>
-In-Reply-To: <447643.rc2412723369@nixpkgs.nixlore.dev>
-References: <447643@nixpkgs.nixlore.dev> <447643.rc2412723369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shader-slang: 2025.17.2 -> 2025.18.2
+Date: Thu, 09 Oct 2025 11:56:15 +0000
+Message-ID: <447624.c3385530144@nixpkgs.nixlore.dev>
+In-Reply-To: <447624@nixpkgs.nixlore.dev>
+References: <447624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643#discussion_r2416260660
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447624#issuecomment-3385530144
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +  '';
-> +
-> +  # If included, jemalloc needs to be vendored, as they don't support using a pre-built version
-> +  # and they compile with specific flags that the nixpkgs version doesn't (and shouldn't) set.
-> +  # autoconf wants to write files, so we copy the source to the build directory
-> +  # where we can make it writable
-> +  preConfigure = lib.optionalString useJemalloc ''
-> +    cp -r ${jemalloc.src} /build/jemalloc
-
-/build is a configurable directory, I recommend using a relative directory instead.
+@samestep actually I think it's https://github.com/shader-slang/slang/pull/8369, which makes the glslang patch redundant! :confetti_ball:
