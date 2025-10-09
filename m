@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnswalk: init at 2.0.2
+Subject: Re: [PATCH 0/1] libtins: fix build with cmake 4
 Date: Thu, 09 Oct 2025 21:22:38 +0000
-Message-ID: <450208.c3387532396@nixpkgs.nixlore.dev>
-In-Reply-To: <450208@nixpkgs.nixlore.dev>
-References: <450208@nixpkgs.nixlore.dev>
+Message-ID: <450277.c3387532375@nixpkgs.nixlore.dev>
+In-Reply-To: <450277@nixpkgs.nixlore.dev>
+References: <450277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450208#issuecomment-3387532396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450277#issuecomment-3387532375
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,57 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450208`
-Commit: [`ac5015f22305cd8c3fa8d5fc2a406a3f6d463c31`](https://github.com/NixOS/nixpkgs/commit/ac5015f22305cd8c3fa8d5fc2a406a3f6d463c31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac5015f22305cd8c3fa8d5fc2a406a3f6d463c31..pull/450208/head))
-Merge: [`cd7bd559f77b2d635844dc960286628b941846e5`](https://github.com/NixOS/nixpkgs/commit/cd7bd559f77b2d635844dc960286628b941846e5)
+Command: `nixpkgs-review pr 450277`
+Commit: [`d96224c6176c270874be5d140db61e907b06b8d9`](https://github.com/NixOS/nixpkgs/commit/d96224c6176c270874be5d140db61e907b06b8d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d96224c6176c270874be5d140db61e907b06b8d9..pull/450277/head))
+Merge: [`a652797297cbff193e1d66c99154d31042563828`](https://github.com/NixOS/nixpkgs/commit/a652797297cbff193e1d66c99154d31042563828)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18388141338
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18388133307
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 4 packages failed to build:
 
-- dnswalk
+- mathematica
+- mathematica-cuda
+- mathematica-webdoc
+- mathematica-webdoc-cuda
+
+  :white_check_mark: 6 packages built:
+
+- compactor
+- dublin-traceroute
+- dublin-traceroute.dev
+- dublin-traceroute.lib
+- libtins
+- open5gs
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- dnswalk
+- compactor
+- dublin-traceroute
+- dublin-traceroute.dev
+- dublin-traceroute.lib
+- libtins
+- open5gs
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- dnswalk
+- compactor
+- libtins
+- open5gs
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- dnswalk
+- compactor
+- libtins
+- open5gs
