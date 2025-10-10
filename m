@@ -1,15 +1,17 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ltrace
-Date: Fri, 10 Oct 2025 20:45:22 +0000
-Message-ID: <449414.c3392266211@nixpkgs.nixlore.dev>
-In-Reply-To: <449414@nixpkgs.nixlore.dev>
-References: <449414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen: remove unused patch
+Date: Fri, 10 Oct 2025 20:51:43 +0000
+Message-ID: <449532.r3325895855@nixpkgs.nixlore.dev>
+In-Reply-To: <449532@nixpkgs.nixlore.dev>
+References: <449532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449414#issuecomment-3392266211
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449532#pullrequestreview-3325895855
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure this got fixed by #449551.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
