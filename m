@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vikrtd" <vikrtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 309.250918.1 -> 310.251008.0
-Date: Fri, 10 Oct 2025 03:54:55 +0000
-Message-ID: <450543.patch.2d3b4b9e3e73@nixpkgs.nixlore.dev>
-In-Reply-To: <450543@nixpkgs.nixlore.dev>
-References: <450543@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ffmpeg-full 7.1, as configured by handbrake
+Date: Fri, 10 Oct 2025 03:56:51 +0000
+Message-ID: <450339.c3388197547@nixpkgs.nixlore.dev>
+In-Reply-To: <450339@nixpkgs.nixlore.dev>
+References: <450339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450543/commits/2d3b4b9e3e73486146269a70f933477643a38ca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450339#issuecomment-3388197547
+X-GitHub-Login: vikrtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It looks like this was fixed by https://github.com/NixOS/nixpkgs/pull/444762
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index d58ed3cfdb02..3d7987579513 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "309.250918.1";
-+  version = "310.251008.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-cL9Q2d7U31nhrhR6oHLwlb/HJB/GfJDeH0G6JN+fIjY=";
-+    hash = "sha256-HMwfSMEEP3+CWSiThiEGbCkLiKndmLyt4KIZ4fPHCxM=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+https://hydra.nixos.org/build/309925652
