@@ -1,64 +1,59 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: remove workaround for local-ai
-Date: Fri, 10 Oct 2025 23:29:23 +0000
-Message-ID: <450840.patch.3084908a0790@nixpkgs.nixlore.dev>
-In-Reply-To: <450840@nixpkgs.nixlore.dev>
-References: <450840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgx_ulid 0.2.0 -> 0.2.1
+Date: Fri, 10 Oct 2025 23:30:20 +0000
+Message-ID: <450841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450840/commits/3084908a0790a885b3cb910ac0497456689705b4
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450841
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`local-ai` package is marked broken. It uses `overrideAttrs` to override
-`llama-cpp` package, which is not advised and puts maintenance burden on
-`llama-cpp` maintainers.
+Update pgx_ulid and add support for PostgreSQL 18.
 
-If and when the `local-ai` package is unbroken, it should stop using
-`overrideAttrs` on `llama-cpp`. Instead, if they still have to build
-against a non-standard `llama-cpp` revision, they should maintain the
-`llama-cpp` derivation on their own.
+See: [`CHANGELOG.md`](https://github.com/pksunkara/pgx_ulid/blob/master/CHANGELOG.md).
+
+I added myself as a maintainer (I hope that's okay with @myypo ), since this package is something we rely on at work and I want to volunteer myself to help out with it.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 13 -------------
- pkgs/by-name/lo/local-ai/package.nix  |  2 +-
- 2 files changed, 1 insertion(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 626336395493..4fd8d35ddd6f 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -91,19 +91,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
- 
-   patches = lib.optionals vulkanSupport [ ./disable_bfloat16.patch ];
- 
--  postPatch = ''
--    # Workaround for local-ai package which overrides this package to an older llama-cpp
--    if [ -f ./ggml/src/ggml-metal.m ]; then
--      substituteInPlace ./ggml/src/ggml-metal.m \
--        --replace-fail '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
--    fi
--
--    if [ -f ./ggml/src/ggml-metal/ggml-metal.m ]; then
--      substituteInPlace ./ggml/src/ggml-metal/ggml-metal.m \
--        --replace-fail '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
--    fi
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     ninja
-diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-index 4775b23875e4..7f166b3a1eb5 100644
---- a/pkgs/by-name/lo/local-ai/package.nix
-+++ b/pkgs/by-name/lo/local-ai/package.nix
-@@ -112,7 +112,7 @@ let
-           hash = "sha256-b9B5I3EbBFrkWc6RLXMWcCRKayyWjlGuQrogUcrISrc=";
-           fetchSubmodules = true;
-         };
--        postPatch = prev.postPatch + ''
-+        postPatch = ''
-           cd examples
-           cp -r --no-preserve=mode ${src}/backend/cpp/llama grpc-server
-           cp llava/clip* llava/llava.* grpc-server
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450841
+base-commit: 7102474911ada02bb60795528c1b1c9909e9574e
