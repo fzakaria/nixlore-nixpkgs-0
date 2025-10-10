@@ -1,25 +1,38 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs: bump elisp packages
-Date: Fri, 10 Oct 2025 09:53:34 +0000
-Message-ID: <450556.r3322282408@nixpkgs.nixlore.dev>
-In-Reply-To: <450556@nixpkgs.nixlore.dev>
-References: <450556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: fix CPU build with upstream oneDNN patches
+Date: Fri, 10 Oct 2025 09:54:58 +0000
+Message-ID: <450630.c3389143227@nixpkgs.nixlore.dev>
+In-Reply-To: <450630@nixpkgs.nixlore.dev>
+References: <450630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450556#pullrequestreview-3322282408
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450630#issuecomment-3389143227
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Verified following the established [procedure](https://github.com/NixOS/nixpkgs/pull/412569#issuecomment-2924461614), more or less the same way¹ I did [the last time](https://github.com/NixOS/nixpkgs/pull/435408#issuecomment-3227344730).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Everything checks out, ofc, including the removal of the newly failing package `procress` that you mentioned.
+Command: `nixpkgs-review pr 450630`
+Commit: `11dcb32fb23ef29e8d039e5edc7356f3c7e9ac03`
 
-👍
+---
+### `x86_64-linux`
 
-¹: I used `git-worktree` this time.
+  :white_check_mark: 12 packages built:
 
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
