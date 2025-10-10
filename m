@@ -1,20 +1,56 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Fri, 10 Oct 2025 08:32:37 +0000
-Message-ID: <450570.c3388871124@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monero-{cli,gui}: 0.18.4.2 -> 0.18.4.3
+Date: Fri, 10 Oct 2025 08:32:39 +0000
+Message-ID: <450613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3388871124
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450613
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, we're not doing this. Please fix the software that's affected - the fixes are in most cases trivial.
+monero-cli: 0.18.4.2 -> 0.18.4.3
+monero-gui: 0.18.4.2 -> 0.18.4.3
 
-I guess the main use-case for this would've been older nix-shells, not packages in nixpkgs.
+## Things done
 
-I agree that whenever possible we should update/patch packages to use CMake 4.x  
-but CMake 3.x is not EOL and still receiving updates from CMake (e.g. recently-released 3.31.9)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450613
+base-commit: fd665e4a285ef25e3d842553eed1f42cafa69287
