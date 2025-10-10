@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "crtschin" <crtschin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Fri, 10 Oct 2025 13:10:50 +0000
-Message-ID: <450570.c3390010812@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.hpqtypes: fix passing libpq as lib
+Date: Fri, 10 Oct 2025 13:17:06 +0000
+Message-ID: <450594.c3390047915@nixpkgs.nixlore.dev>
+In-Reply-To: <450594@nixpkgs.nixlore.dev>
+References: <450594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3390010812
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450594#issuecomment-3390047915
+X-GitHub-Login: crtschin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but it's leaving a lot of users who use nix-shell/env/etc in the lurch
+> log and hpqtypes-effectful should also be reasonably easy to fix I think, I'll take a look at those as well.
 
-What stops you from adding the same compatibility policy to your projects instead? These are really simple changes.
+Fixed `hpqtypes-effectful`, `log` is deprecated so I won't bother. How can I tell CI to ignore that one? Do I add it to the `broken.yaml` file?
