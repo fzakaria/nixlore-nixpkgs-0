@@ -1,13 +1,13 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu-go: 6.11.0 -> 6.13.1
-Date: Fri, 10 Oct 2025 22:10:19 +0000
-Message-ID: <450813.c3392460117@nixpkgs.nixlore.dev>
-In-Reply-To: <450813@nixpkgs.nixlore.dev>
-References: <450813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.4.0-qt6 -> 1.5.3-qt6
+Date: Fri, 10 Oct 2025 22:17:33 +0000
+Message-ID: <450779.c3392470901@nixpkgs.nixlore.dev>
+In-Reply-To: <450779@nixpkgs.nixlore.dev>
+References: <450779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450813#issuecomment-3392460117
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450779#issuecomment-3392470901
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450813`
-Commit: [`ce4e6da3123ccd6d3940ca1b6795b42d4253af7b`](https://github.com/NixOS/nixpkgs/commit/ce4e6da3123ccd6d3940ca1b6795b42d4253af7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce4e6da3123ccd6d3940ca1b6795b42d4253af7b..pull/450813/head))
-Merge: [`3b31a06f2be1a05603e777191fcec9fedf1e4ac6`](https://github.com/NixOS/nixpkgs/commit/3b31a06f2be1a05603e777191fcec9fedf1e4ac6)
+Command: `nixpkgs-review pr 450779`
+Commit: [`ebcbaef30cca42efa46c40e170c999fa9deccabb`](https://github.com/NixOS/nixpkgs/commit/ebcbaef30cca42efa46c40e170c999fa9deccabb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebcbaef30cca42efa46c40e170c999fa9deccabb..pull/450779/head))
+Merge: [`4656bd83aa41b47c39d75204f1f8f1e917daae70`](https://github.com/NixOS/nixpkgs/commit/4656bd83aa41b47c39d75204f1f8f1e917daae70)
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18419318142
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18419410029
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
+- mcpelauncher-client
+- mcpelauncher-ui-qt
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
+- mcpelauncher-client
+- mcpelauncher-ui-qt
