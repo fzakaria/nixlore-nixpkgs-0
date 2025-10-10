@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2025.7 -> 1.2025.8
-Date: Fri, 10 Oct 2025 04:58:08 +0000
-Message-ID: <450555.patch.6863ee61c0ff@nixpkgs.nixlore.dev>
-In-Reply-To: <450555@nixpkgs.nixlore.dev>
-References: <450555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
+Date: Fri, 10 Oct 2025 04:59:38 +0000
+Message-ID: <450240.c3388296480@nixpkgs.nixlore.dev>
+In-Reply-To: <450240@nixpkgs.nixlore.dev>
+References: <450240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450555/commits/6863ee61c0ff9edcd58c059e060fdbde55915bf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3388296480
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plantuml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> And also add the source version?
 
-diff --git a/pkgs/by-name/pl/plantuml/package.nix b/pkgs/by-name/pl/plantuml/package.nix
-index f948baa596f5..cfab4bda23af 100644
---- a/pkgs/by-name/pl/plantuml/package.nix
-+++ b/pkgs/by-name/pl/plantuml/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plantuml";
--  version = "1.2025.7";
-+  version = "1.2025.8";
- 
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml/releases/download/v${finalAttrs.version}/plantuml-pdf-${finalAttrs.version}.jar";
--    hash = "sha256-iimzT6g/W+E4V6AxiQtRDuPJhfmXLR6qx9gkB31N6H8=";
-+    hash = "sha256-KYOy8hJ62IBrLx78S2JLAMR2wuL18Ww+afVgPeKgWgQ=";
-   };
- 
-   nativeBuildInputs = [
+That was the plan but I can't build it. Will try today again.
