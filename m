@@ -1,15 +1,15 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stoat-desktop: init at 1.1.12; maintainers: add v3rm1n0
-Date: Fri, 10 Oct 2025 11:12:52 +0000
-Message-ID: <450455.c3389434045@nixpkgs.nixlore.dev>
-In-Reply-To: <450455@nixpkgs.nixlore.dev>
-References: <450455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.meta.pyrefly: init at 0.36.2
+Date: Fri, 10 Oct 2025 11:14:28 +0000
+Message-ID: <450445.c3389440728@nixpkgs.nixlore.dev>
+In-Reply-To: <450445@nixpkgs.nixlore.dev>
+References: <450445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450455#issuecomment-3389434045
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450445#issuecomment-3389440728
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And git squash them together
+This is probably due to the previous hash being a valid cache entry in your nix store, causing it do be used silently
