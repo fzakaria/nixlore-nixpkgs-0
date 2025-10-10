@@ -1,15 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pmount: Fix LUKS integration & update patches
-Date: Fri, 10 Oct 2025 00:08:24 +0000
-Message-ID: <433847.merged.1760054904@nixpkgs.nixlore.dev>
-In-Reply-To: <433847@nixpkgs.nixlore.dev>
-References: <433847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
+Date: Fri, 10 Oct 2025 18:37:43 +0000
+Message-ID: <433639.rc2421654677@nixpkgs.nixlore.dev>
+In-Reply-To: <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
+References: <433639@nixpkgs.nixlore.dev> <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433847
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2421654677
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41f28231d9c7b888255137ff6cdcae05a342062e.
+> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
+> @@ -0,0 +1,65 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  meson,
+> +  ninja,
+> +  pkg-config,
+> +  perl,
+
+```suggestion
+  perl,
+  nix-update-script,
+```
