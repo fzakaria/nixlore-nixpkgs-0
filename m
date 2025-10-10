@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Fri, 10 Oct 2025 14:40:11 +0000
-Message-ID: <450570.c3390533070@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rospo: 0.15.0 -> 0.15.1
+Date: Fri, 10 Oct 2025 14:40:33 +0000
+Message-ID: <450685.r3324004232@nixpkgs.nixlore.dev>
+In-Reply-To: <450685@nixpkgs.nixlore.dev>
+References: <450685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3390533070
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450685#pullrequestreview-3324004232
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The proposed fix - reaching into source packages to patch cmake files - is not reasonable to expect from maintainers.
+Approved.
 
-Yes, it is.
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
