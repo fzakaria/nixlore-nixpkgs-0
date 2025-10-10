@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stanza: 1.10.1 -> 1.11.0
-Date: Fri, 10 Oct 2025 05:42:08 +0000
-Message-ID: <450566.patch.f3c2212cd4d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.10.1 -> 1.11.0
+Date: Fri, 10 Oct 2025 05:52:33 +0000
+Message-ID: <450566.c3388384595@nixpkgs.nixlore.dev>
 In-Reply-To: <450566@nixpkgs.nixlore.dev>
 References: <450566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450566/commits/f3c2212cd4d5158abac3f09328222292ff9f2408
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450566#issuecomment-3388384595
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stanza/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
-index 2a692d6f23eb..fa2881306aab 100644
---- a/pkgs/development/python-modules/stanza/default.nix
-+++ b/pkgs/development/python-modules/stanza/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "stanza";
--  version = "1.10.1";
-+  version = "1.11.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "stanfordnlp";
-     repo = "stanza";
-     tag = "v${version}";
--    hash = "sha256-0uqEyiY+gX9P2r2H+qF4t8OUUumjikBZjk4psFf9l30=";
-+    hash = "sha256-zY2+8QuPJTX/HSkE/gKMCWpSanKpYSGZeeYgb4eFuuw=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450566 --checkout commit`
+Commit: `f3c2212cd4d5158abac3f09328222292ff9f2408`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
