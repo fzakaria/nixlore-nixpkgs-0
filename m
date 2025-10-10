@@ -1,36 +1,45 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mountain-duck: 5.0.2.28022 -> 5.0.4.28064
-Date: Fri, 10 Oct 2025 23:22:05 +0000
-Message-ID: <450837.patch.c160e4dc58b2@nixpkgs.nixlore.dev>
-In-Reply-To: <450837@nixpkgs.nixlore.dev>
-References: <450837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kftray: init at 0.27.30
+Date: Fri, 10 Oct 2025 23:22:54 +0000
+Message-ID: <450805.c3392569940@nixpkgs.nixlore.dev>
+In-Reply-To: <450805@nixpkgs.nixlore.dev>
+References: <450805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450837/commits/c160e4dc58b22590813a23062b338dade59e5f9d
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450805#issuecomment-3392569940
+X-GitHub-Login: Lunkentuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mountain-duck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#450805](https://github.com/NixOS/nixpkgs/pull/450805)
 
-diff --git a/pkgs/by-name/mo/mountain-duck/package.nix b/pkgs/by-name/mo/mountain-duck/package.nix
-index 903147d09706..b2c928db3105 100644
---- a/pkgs/by-name/mo/mountain-duck/package.nix
-+++ b/pkgs/by-name/mo/mountain-duck/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mountain-duck";
--  version = "5.0.2.28022";
-+  version = "5.0.4.28064";
- 
-   src = fetchurl {
-     url = "https://dist.mountainduck.io/Mountain%20Duck-${finalAttrs.version}.zip";
--    sha256 = "sha256-QismxRiDN6AfzaR8/WZq4O9Wj7knMXhGtIWjkhg/rAQ=";
-+    sha256 = "sha256-f69DBNj15dxkNxmFtoxA3d/bSpagpOX7l84fE4a/VWw=";
-   };
-   dontUnpack = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450805`
+Commit: [`981fa0720b92c1e18cf52705fa8854897558dc10`](https://github.com/NixOS/nixpkgs/commit/981fa0720b92c1e18cf52705fa8854897558dc10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/981fa0720b92c1e18cf52705fa8854897558dc10..pull/450805/head))
+Merge: [`f9998ce26aa1fd1a8437273a8ce557849bc6b2d7`](https://github.com/NixOS/nixpkgs/commit/f9998ce26aa1fd1a8437273a8ce557849bc6b2d7)
+
+Logs: https://github.com/Lunkentuss/nixpkgs-review-gha/actions/runs/18419990754
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kftray
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kftray
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
