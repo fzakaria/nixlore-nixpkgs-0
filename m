@@ -1,17 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-10-01 -> 1.21.1-unstable-2025-10-09
-Date: Fri, 10 Oct 2025 10:44:01 +0000
-Message-ID: <450640.r3322552343@nixpkgs.nixlore.dev>
-In-Reply-To: <450640@nixpkgs.nixlore.dev>
-References: <450640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.48.0 -> 1.49.0
+Date: Fri, 10 Oct 2025 10:44:34 +0000
+Message-ID: <450622.c3389318434@nixpkgs.nixlore.dev>
+In-Reply-To: <450622@nixpkgs.nixlore.dev>
+References: <450622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450640#pullrequestreview-3322552343
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450622#issuecomment-3389318434
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450622`
+Commit: `cbbe3c5738b25b1795e4ac4ce5b3c304fee2bf1b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
