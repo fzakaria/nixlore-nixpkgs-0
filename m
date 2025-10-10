@@ -1,15 +1,21 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2: building takes forever
-Date: Fri, 10 Oct 2025 14:13:28 +0000
-Message-ID: <450617.c3390381330@nixpkgs.nixlore.dev>
-In-Reply-To: <450617@nixpkgs.nixlore.dev>
-References: <450617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
+Date: Fri, 10 Oct 2025 14:14:11 +0000
+Message-ID: <450570.c3390385706@nixpkgs.nixlore.dev>
+In-Reply-To: <450570@nixpkgs.nixlore.dev>
+References: <450570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450617#issuecomment-3390381330
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3390385706
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I see from a short look, the github action you use actually doesn't respect the channel, but just uses the latest `nixpkgs` flakeref, which defaults to unstable. This is non obvious behavior. You could either change the local flake registry or (if the GHA allows this) use the actual channel or change the flakeref
+> There were no specific reasons given to make this change.
+
+From the PR summary:
+
+> CMake 3 is still useful for a lot of software.
+
+This is a reason. It should be enough. It is enough for PLENTY of software that has been and will be going into nixpkgs. Are we playing favorites here?
