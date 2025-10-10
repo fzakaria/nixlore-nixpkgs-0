@@ -1,34 +1,42 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] libsForQt5.quickflux: Fix CMake 4 compatibility
-Date: Fri, 10 Oct 2025 22:34:09 +0000
-Message-ID: <450821.patch.338973affa34@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] lomiri.teleports: Fix CMake 4 compatibility
+Date: Fri, 10 Oct 2025 22:34:10 +0000
+Message-ID: <450821.patch.9e32dc6ddb6c@nixpkgs.nixlore.dev>
 In-Reply-To: <450821@nixpkgs.nixlore.dev>
 References: <450821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821/commits/338973affa344c347e3a42de2710bc41817d2d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821/commits/9e32dc6ddb6c513a6567ff366baeadd5133162af
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/quickflux/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../lomiri/applications/teleports/default.nix       | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/libraries/quickflux/default.nix b/pkgs/development/libraries/quickflux/default.nix
-index be38b2f1b01a..47595751bf6b 100644
---- a/pkgs/development/libraries/quickflux/default.nix
-+++ b/pkgs/development/libraries/quickflux/default.nix
-@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace CMakeLists.txt \
-       --replace-fail 'quickflux STATIC' 'quickflux' \
-       --replace-fail 'DESTINATION include' 'DESTINATION ''${CMAKE_INSTALL_INCLUDEDIR}'
-+
-+    # Fix CMake 4 compat
-+    # https://github.com/benlau/quickflux/pull/37
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'cmake_minimum_required(VERSION 3.0.0)' 'cmake_minimum_required(VERSION 3.10)'
-   '';
+diff --git a/pkgs/desktops/lomiri/applications/teleports/default.nix b/pkgs/desktops/lomiri/applications/teleports/default.nix
+index 07818bcf22e5..590e7f2a6b5e 100644
+--- a/pkgs/desktops/lomiri/applications/teleports/default.nix
++++ b/pkgs/desktops/lomiri/applications/teleports/default.nix
+@@ -68,6 +68,19 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-zxxFvoj6jluGPCA9GQsxuYYweaSOVrkD01hZwCtq52U=";
+     })
  
-   strictDeps = true;
++    # Fix CMake 4 compatibility
++    # Remove when version > 1.21
++    (fetchpatch {
++      name = "0002-teleports-CMakeLists.txt-Support-building-with-CMake-4.patch";
++      url = "https://gitlab.com/ubports/development/apps/teleports/-/commit/ffb4e745889a473a208a86a29b7e439129930b01.patch";
++      hash = "sha256-EdcCHH/0Zq8wcF6UPyvy16wntDeSqTV9LWQat91LNRo=";
++    })
++    (fetchpatch {
++      name = "0003-teleports-libs-qtdlib-CMakeLists.txt-Support-building-with-CMake-4.patch";
++      url = "https://gitlab.com/ubports/development/apps/teleports/-/commit/fe7f0cb304ddaefae9f97917d3edc89de5f21b1f.patch";
++      hash = "sha256-yIc/l6iHb5qWI0QZOx8Hhd0lgEYyPozL+AjrmF2L89k=";
++    })
++
+     # Remove when https://gitlab.com/ubports/development/apps/teleports/-/merge_requests/586 merged & in release
+     ./1001-app-CMakeLists.txt-Drop-explicit-dependency-on-rlottie.patch
+   ];
