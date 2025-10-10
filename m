@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Fri, 10 Oct 2025 17:17:55 +0000
-Message-ID: <450602.rc2421320891@nixpkgs.nixlore.dev>
-In-Reply-To: <450602.rc2421303699@nixpkgs.nixlore.dev>
-References: <450602@nixpkgs.nixlore.dev> <450602.rc2421303699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirikali: 1.8.3 -> 1.8.4
+Date: Fri, 10 Oct 2025 17:18:16 +0000
+Message-ID: <450667.merged.1760116696@nixpkgs.nixlore.dev>
+In-Reply-To: <450667@nixpkgs.nixlore.dev>
+References: <450667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2421320891
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450667
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
-> @@ -49,13 +49,15 @@ buildPythonPackage {
-> [...]
->        version = "0.24.0";
->        src = fetchPypi {
->          inherit version;
->          inherit (tree-sitter) pname;
->          hash = "sha256-q9la9lyi9Pfso1Y0M5HtZp52Tzd0i1NSlG8A9/x45zQ=";
->        };
-> +      # No tests in the pypi source
-> +      doCheck = false;
-
-I can do this in a dedicated PR if preferred.
+Merged into master as 914b91000fedb1c42863ce6bd31dd9fa0d2802c2.
