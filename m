@@ -1,88 +1,57 @@
-From: "themg95" <themg95@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/swapDevices: swapon cannot find mkswap
-Date: Fri, 10 Oct 2025 18:23:10 +0000
-Message-ID: <450749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-25.05 backport] nodejs_24: 24.9.0 -> 24.10.0
+Date: Fri, 10 Oct 2025 18:24:16 +0000
+Message-ID: <450750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450749
-X-GitHub-Login: themg95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450750
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Backport of https://github.com/NixOS/nixpkgs/pull/450638 and https://github.com/NixOS/nixpkgs/pull/451258
 
-- Unstable (25.11)
+The diff diff comes from https://github.com/NixOS/nixpkgs/pull/434742 not being backported (and it won't be at this point).
 
-### Describe the bug
+## Things done
 
-After updating my system to the latest master branch, I started getting this error when rebuilding my system, and on reboot. I suspect that #447030 might be the culprit since I'm using btrfs.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-Oct 10 21:13:41 nixos systemd[1]: Activating swap /swapfile...
-Oct 10 21:13:41 nixos swapon[25195]: swapon: /swapfile: swap format pagesize does not match.
-Oct 10 21:13:41 nixos swapon[25195]: swapon: /swapfile: reinitializing the swap.
-Oct 10 21:13:41 nixos swapon[25200]: swapon: failed to execute mkswap: No such file or directory
-Oct 10 21:13:41 nixos systemd[1]: swapfile.swap: Swap process exited, code=exited, status=255/EXCEPTION
-Oct 10 21:13:41 nixos systemd[1]: swapfile.swap: Failed with result 'exit-code'.
-Oct 10 21:13:41 nixos systemd[1]: Failed to activate swap /swapfile.
-```
-
-I apologize if I'm doing something wrong while creating this issue
-
-### Steps to reproduce
-
-Create a swapfile with the `swapDevices.*.size` option while on the master branch. (And maybe also while using btrfs?)
-
-### Expected behaviour
-
-The mkswap command should be available to swapon
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.16.8-asahi, NixOS, 25.11 (Xantusia), 25.11.20251010.08a503f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/afhfh20fxlrlzcxicm9y6i001b8kw398-source`
-
-### Notify maintainers
-
-No maintainers listed
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/450749
+GitHub: https://github.com/NixOS/nixpkgs/pull/450750
+base-commit: 0df0999c836b1407fad3ae5f05a835659d1e93eb
