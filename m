@@ -1,15 +1,16 @@
-From: "semi710" <semi710@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnet-stage0-sdk-8.0.120
-Date: Fri, 10 Oct 2025 09:53:22 +0000
-Message-ID: <450138.c3389138300@nixpkgs.nixlore.dev>
-In-Reply-To: <450138@nixpkgs.nixlore.dev>
-References: <450138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.75.0 -> 1.76.0
+Date: Fri, 10 Oct 2025 10:05:57 +0000
+Message-ID: <450499.c3389175819@nixpkgs.nixlore.dev>
+In-Reply-To: <450499@nixpkgs.nixlore.dev>
+References: <450499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450138#issuecomment-3389138300
-X-GitHub-Login: semi710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450499#issuecomment-3389175819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@themakunga does `pre-commit` builds fine with #449614 ?
+Successfully created backport PR for `release-25.05`:
+- #450635
