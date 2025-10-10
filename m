@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: Fix broken build
-Date: Fri, 10 Oct 2025 13:07:10 +0000
-Message-ID: <449840.merged.1760101630@nixpkgs.nixlore.dev>
-In-Reply-To: <449840@nixpkgs.nixlore.dev>
-References: <449840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: fix build
+Date: Fri, 10 Oct 2025 13:07:54 +0000
+Message-ID: <450049.c3389994620@nixpkgs.nixlore.dev>
+In-Reply-To: <450049@nixpkgs.nixlore.dev>
+References: <450049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450049#issuecomment-3389994620
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9df961d823a8d58a6a832a6d2f89778341920d9c.
+> We can still implement a workaround if they don't respond.
+
+We already have that in the PR, we don't need to implement anything further.
+
+Also collecting one year of development in a new release might unlock the next problem.
