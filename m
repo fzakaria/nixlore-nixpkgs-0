@@ -1,17 +1,20 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picotool: 2.1.1 -> 2.2.0-a4
-Date: Fri, 10 Oct 2025 15:54:27 +0000
-Message-ID: <450680.r3324457394@nixpkgs.nixlore.dev>
-In-Reply-To: <450680@nixpkgs.nixlore.dev>
-References: <450680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] victoriametrics: 1.119.0 -> 1.120.0
+Date: Fri, 10 Oct 2025 15:55:05 +0000
+Message-ID: <450719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450680#pullrequestreview-3324457394
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.05`, triggered by a label in #419388.
 
-Please use patches or `substituteInPlace --replace-fail`, if possible. See https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679 for more info.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450719
+base-commit: a128baaa2a2caf0d8fab20a5f52ce44d90197b1d
