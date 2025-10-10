@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] netbox_4_4: init at 4.4.2
-Date: Fri, 10 Oct 2025 08:45:45 +0000
-Message-ID: <440403.closed.1760085945@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 08:45:46 +0000
+Message-ID: <440403.reopened.1760085946@nixpkgs.nixlore.dev>
 In-Reply-To: <440403@nixpkgs.nixlore.dev>
 References: <440403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
