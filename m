@@ -1,15 +1,17 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapyplutosdr: fix build for cmake 4
-Date: Fri, 10 Oct 2025 08:01:23 +0000
-Message-ID: <450312.c3388738525@nixpkgs.nixlore.dev>
-In-Reply-To: <450312@nixpkgs.nixlore.dev>
-References: <450312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.14 -> 2.0.16
+Date: Fri, 10 Oct 2025 08:02:22 +0000
+Message-ID: <450545.r3321855882@nixpkgs.nixlore.dev>
+In-Reply-To: <450545@nixpkgs.nixlore.dev>
+References: <450545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450312#issuecomment-3388738525
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450545#pullrequestreview-3321855882
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meanwhile, upstream applied the bump themselves, so I force-pushed a new commit backporting their patch.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
