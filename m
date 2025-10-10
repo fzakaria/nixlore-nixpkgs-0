@@ -1,8 +1,8 @@
 From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sdrpp: cmake build failure
-Date: Fri, 10 Oct 2025 17:35:11 +0000
-Message-ID: <450446.closed.1760117711@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 17:35:34 +0000
+Message-ID: <450446.reopened.1760117734@nixpkgs.nixlore.dev>
 In-Reply-To: <450446@nixpkgs.nixlore.dev>
 References: <450446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
