@@ -1,57 +1,35 @@
-From: "CrystalSplitter" <CrystalSplitter@users.noreply.github.com>
+From: "CrystalSplitter" <crystal@crystalwobsite.gay>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aseprite: Force minimum CMake Policy Version to 3.5
-Date: Fri, 10 Oct 2025 06:50:18 +0000
-Message-ID: <450575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aseprite: Force Minimum CMake Policy Version to 3.5
+Date: Fri, 10 Oct 2025 06:50:19 +0000
+Message-ID: <450575.patch.e4bc3683423d@nixpkgs.nixlore.dev>
+In-Reply-To: <450575@nixpkgs.nixlore.dev>
+References: <450575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450575/commits/e4bc3683423d57d2a3823677f64e09aedba1a578
 X-GitHub-Login: CrystalSplitter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set a CMake Variable to force the minimum CMake Policy Version to 3.5. This is a bit of a hack, but it builds fine, and hopefully Aseprite will update it anyways itself before this becomes an actual problem.
+This is a bit of a hack, but it builds fine, and
+hopefully Aseprite will update it anyways itself before
+this becomes an actual problem.
 
 Fixes Issue #450572
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests]. (none available?)
-  - [ ] [Package tests] at `passthru.tests`. (none available?)
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (none available?)
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/as/aseprite/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450575
-base-commit: f18aed0c4f9fb96236ce71fabf667a61b57c631d
+diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
+index 31350703b25e..ef4412988998 100644
+--- a/pkgs/by-name/as/aseprite/package.nix
++++ b/pkgs/by-name/as/aseprite/package.nix
+@@ -108,6 +108,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   cmakeFlags = [
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+     "-DENABLE_DESKTOP_INTEGRATION=ON"
+     "-DENABLE_UPDATER=OFF"
+     "-DUSE_SHARED_CMARK=ON"
