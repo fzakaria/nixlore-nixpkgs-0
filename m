@@ -1,17 +1,26 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
-Date: Fri, 10 Oct 2025 04:59:38 +0000
-Message-ID: <450240.c3388296480@nixpkgs.nixlore.dev>
-In-Reply-To: <450240@nixpkgs.nixlore.dev>
-References: <450240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fallout-ce, fallout2-ce: add darwin support
+Date: Fri, 10 Oct 2025 05:05:57 +0000
+Message-ID: <450547.c3388306149@nixpkgs.nixlore.dev>
+In-Reply-To: <450547@nixpkgs.nixlore.dev>
+References: <450547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3388296480
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450547#issuecomment-3388306149
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And also add the source version?
+https://github.com/user-attachments/assets/0285ae68-b52f-41fb-b2ac-a8037e956f6c
 
-That was the plan but I can't build it. Will try today again.
+For those testing: if you want to change to windowed mode, edit the f{1,2}_res.ini:
+```
+[MAIN]
+WINDOWED=1
+GRAPHICS_MODE=2
+SCALE_2X=1
+COLOUR_BITS=32
+SCR_WIDTH=1512
+SCR_HEIGHT=800
+```
