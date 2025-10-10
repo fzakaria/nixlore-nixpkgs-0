@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: fix build against cmake 4
-Date: Fri, 10 Oct 2025 10:12:59 +0000
-Message-ID: <449358.merged.1760091179@nixpkgs.nixlore.dev>
-In-Reply-To: <449358@nixpkgs.nixlore.dev>
-References: <449358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dislocker: fix build against CMake >= 4.0
+Date: Fri, 10 Oct 2025 10:56:13 +0000
+Message-ID: <449377.c3389357896@nixpkgs.nixlore.dev>
+In-Reply-To: <449377@nixpkgs.nixlore.dev>
+References: <449377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449358
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449377#issuecomment-3389357896
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eedd51a11ea0ab0a216f597bcd90bef183f091f1.
+Why are we using 0.7.3? This hasn't been updated since 2020.
+
+Can we not point at the lastest commit?
