@@ -1,31 +1,15 @@
-From: "akar1ngo" <akar1ngo@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libutp (transmission)
-Date: Fri, 10 Oct 2025 04:58:45 +0000
-Message-ID: <449062.c3388295221@nixpkgs.nixlore.dev>
-In-Reply-To: <449062@nixpkgs.nixlore.dev>
-References: <449062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocaml-ng.ocamlPackages_5_4: init at 5.4.0
+Date: Fri, 10 Oct 2025 06:41:15 +0000
+Message-ID: <449330.c3388504205@nixpkgs.nixlore.dev>
+In-Reply-To: <449330@nixpkgs.nixlore.dev>
+References: <449330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449062#issuecomment-3388295221
-X-GitHub-Login: akar1ngo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449330#issuecomment-3388504205
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, added the following to flake.nix:
-
-```nix
-pkgs = import nixpkgs {
-  system = "aarch64-darwin";
-  overlays = [ 
-    (final: prev: {
-      libutp = prev.libutp.overrideAttrs (final: prev: {
-        cmakeFlags = (prev.cmakeFlags or [ ]) ++ [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
-      });
-      transmission_3 = prev.transmission_3.overrideAttrs (final: prev: {
-        cmakeFlags = (prev.cmakeFlags or [ ]) ++ [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
-      });
-    })
-  ];
-};
-```
+Regarding notty, there is a new https://github.com/ocaml-community/notty-community/ package. I don't suggest replacing notty with that, but you might find the patches submitted there useful in the future for keeping compatibility.
