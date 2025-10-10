@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trigger-control: fix build with cmake 4 and other enhancements
-Date: Fri, 10 Oct 2025 10:46:38 +0000
-Message-ID: <450641.r3322566869@nixpkgs.nixlore.dev>
-In-Reply-To: <450641@nixpkgs.nixlore.dev>
-References: <450641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-10-01 -> 1.21.1-unstable-2025-10-09
+Date: Fri, 10 Oct 2025 10:47:02 +0000
+Message-ID: <450640.merged.1760093222@nixpkgs.nixlore.dev>
+In-Reply-To: <450640@nixpkgs.nixlore.dev>
+References: <450640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450641#pullrequestreview-3322566869
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450640
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as 71b7525ae21452fc9e1a2f449e561b88bc912035.
