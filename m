@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2025-09-19 -> 0-unstable-2025-10-03
-Date: Fri, 10 Oct 2025 20:46:40 +0000
-Message-ID: <450564.merged.1760129200@nixpkgs.nixlore.dev>
-In-Reply-To: <450564@nixpkgs.nixlore.dev>
-References: <450564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.newrelic: 3.69.0 -> 3.70.5
+Date: Fri, 10 Oct 2025 20:47:24 +0000
+Message-ID: <450569.merged.1760129244@nixpkgs.nixlore.dev>
+In-Reply-To: <450569@nixpkgs.nixlore.dev>
+References: <450569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450569
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6ea6b4fd404f8be37e06929e4b59d80231a015d.
+Merged into master as 655cac2807610a98ec83818d3806740d84ff2729.
