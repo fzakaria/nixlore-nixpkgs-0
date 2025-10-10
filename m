@@ -1,42 +1,40 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.9.0 -> 24.10.0
-Date: Fri, 10 Oct 2025 10:25:48 +0000
-Message-ID: <450638.patch.23f9169c4ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <450638@nixpkgs.nixlore.dev>
-References: <450638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.mypy-boto3-*: updates
+Date: Fri, 10 Oct 2025 10:27:07 +0000
+Message-ID: <450607.c3389257161@nixpkgs.nixlore.dev>
+In-Reply-To: <450607@nixpkgs.nixlore.dev>
+References: <450607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450638/commits/23f9169c4ccce521379e602cc82ed873a1f1b52b
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450607#issuecomment-3389257161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index f952c8374898..a4a22e4a2188 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -17,14 +17,16 @@ let
- 
-   gypPatches =
-     if stdenv.buildPlatform.isDarwin then
--      callPackage ./gyp-patches.nix { patch_tools = false; }
-+      [
-+        ./gyp-patches-set-fallback-value-for-CLT-darwin.patch
-+      ]
-     else
-       [ ];
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.9.0";
--  sha256 = "f17bc4cb01f59098c34a288c1bb109a778867c14eeb0ebbd608d0617b1193bbf";
-+  version = "24.10.0";
-+  sha256 = "f17e36cb2cc8c34a9215ba57b55ce791b102e293432ed47ad63cbaf15f78678f";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450607`
+Commit: `d126fc2c69916402161a0464cb7a92a001065a11`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.mypy-boto3-quicksight
+- python312Packages.mypy-boto3-quicksight.dist
+- python312Packages.mypy-boto3-wafv2
+- python312Packages.mypy-boto3-wafv2.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-quicksight
+- python313Packages.mypy-boto3-quicksight.dist
+- python313Packages.mypy-boto3-wafv2
+- python313Packages.mypy-boto3-wafv2.dist
