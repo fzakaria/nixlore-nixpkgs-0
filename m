@@ -1,17 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] swiftPackages.*: 5.8 -> 5.10.1
-Date: Fri, 10 Oct 2025 02:55:58 +0000
-Message-ID: <447292.c3388102112@nixpkgs.nixlore.dev>
-In-Reply-To: <447292@nixpkgs.nixlore.dev>
-References: <447292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.0.1.11 -> 4.1.0.10 for {aarch64,x86_64}-linux
+Date: Fri, 10 Oct 2025 07:28:17 +0000
+Message-ID: <447507.merged.1760081297@nixpkgs.nixlore.dev>
+In-Reply-To: <447507@nixpkgs.nixlore.dev>
+References: <447507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292#issuecomment-3388102112
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447507
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this version of Swift explicitly does not support macros (despite them being introduced in Swift 5.9) because macro support in the compiler requires swift-syntax, which can only be built when building Swift with a host Swift toolchain.
-
-In general this update is a stopgap solution until @reckenrode's upcoming/in-progress rewrite of the derivation, so my goal has been "no more broken than before". Especially given that #447364 has just been merged, I'd like to get this in so that Swift and its dependents can continue to build.
+Merged into release-25.05 as 872106a411643f96e2c9576d247cf96e7c8c1b97.
