@@ -1,61 +1,56 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: make wacom support optional
-Date: Fri, 10 Oct 2025 22:52:07 +0000
-Message-ID: <450827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: make wacom support optional
+Date: Fri, 10 Oct 2025 22:52:08 +0000
+Message-ID: <450827.patch.e92426ff58ba@nixpkgs.nixlore.dev>
+In-Reply-To: <450827@nixpkgs.nixlore.dev>
+References: <450827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450827/commits/e92426ff58ba3dd86a4c530bfd9588783000c3d9
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-i have switched my [laptop](https://github.com/finix-community/finix) over from `udev` to `mdevd` and it is working great :sunglasses:
-
-this involves building `libinput`, along with a number of other packages, with `libudev-zero` instead of `udev`... unfortunately `wacom` support in `libinput` doesn't work out of the box... likely not supported
-
 ---
+ pkgs/development/libraries/libinput/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-by adding a `wacomSupport` option then `nixpkgs` users can conveniently build `libinput.override { wacomSupport = false; udev = libudev-zero; };` and run their system with alternative device managers like `mdevd` - great for users on distros like `finix`, `void`, etc...
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450827
-base-commit: eda556d94b12c4da3bddd289b2f4dbeea89fc8c7
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 1a00fab8d27b..de543cf9a7c4 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -9,6 +9,7 @@
+   libevdev,
+   mtdev,
+   udev,
++  wacomSupport ? true,
+   libwacom,
+   documentationSupport ? false,
+   doxygen,
+@@ -85,7 +86,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libevdev
+     mtdev
+-    libwacom
+     (python3.withPackages (
+       pp: with pp; [
+         pp.libevdev # already in scope
+@@ -95,6 +95,9 @@ stdenv.mkDerivation rec {
+       ]
+     ))
+   ]
++  ++ lib.optionals wacomSupport [
++    libwacom
++  ]
+   ++ lib.optionals eventGUISupport [
+     # GUI event viewer
+     cairo
+@@ -116,6 +119,7 @@ stdenv.mkDerivation rec {
+     (mkFlag documentationSupport "documentation")
+     (mkFlag eventGUISupport "debug-gui")
+     (mkFlag testsSupport "tests")
++    (mkFlag wacomSupport "libwacom")
+     "--sysconfdir=/etc"
+     "--libexecdir=${placeholder "bin"}/libexec"
+   ];
