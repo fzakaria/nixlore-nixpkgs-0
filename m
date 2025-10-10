@@ -1,38 +1,55 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: fix CPU build with upstream oneDNN patches
-Date: Fri, 10 Oct 2025 09:54:58 +0000
-Message-ID: <450630.c3389143227@nixpkgs.nixlore.dev>
-In-Reply-To: <450630@nixpkgs.nixlore.dev>
-References: <450630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] legendsbrowser2: init at 2.0.10
+Date: Fri, 10 Oct 2025 09:57:48 +0000
+Message-ID: <450632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450630#issuecomment-3389143227
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450632
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I added [LegendsBrowser2](https://github.com/robertjanetzko/LegendsBrowser2) to the dwarf fortress packages. This supports Dwarf Fortress 0.47.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 450630`
-Commit: `11dcb32fb23ef29e8d039e5edc7356f3c7e9ac03`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450632
+base-commit: 25a4e66123ad8b6aed3ba9b12f998d9d5d530961
