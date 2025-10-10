@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.439 -> 0.0.441
-Date: Fri, 10 Oct 2025 20:47:40 +0000
-Message-ID: <450571.merged.1760129260@nixpkgs.nixlore.dev>
-In-Reply-To: <450571@nixpkgs.nixlore.dev>
-References: <450571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslls: fix cmake 4 compatibility
+Date: Fri, 10 Oct 2025 20:47:55 +0000
+Message-ID: <450784.c3392271781@nixpkgs.nixlore.dev>
+In-Reply-To: <450784@nixpkgs.nixlore.dev>
+References: <450784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450571
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450784#issuecomment-3392271781
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3b4d9a35aebf527a7b7ea86507b246c61383a35.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450784`
+Commit: `477c3cec7623a93b51072d1003876af65e53aad8`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glslls
