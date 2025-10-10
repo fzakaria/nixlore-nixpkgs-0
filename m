@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catimg: use proper patch for cmake 4 compatibility
-Date: Fri, 10 Oct 2025 08:37:27 +0000
-Message-ID: <450222.r3322015291@nixpkgs.nixlore.dev>
-In-Reply-To: <450222@nixpkgs.nixlore.dev>
-References: <450222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcal: 0.9.2 -> 0.9.3
+Date: Fri, 10 Oct 2025 08:38:52 +0000
+Message-ID: <450508.merged.1760085532@nixpkgs.nixlore.dev>
+In-Reply-To: <450508@nixpkgs.nixlore.dev>
+References: <450508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450222#pullrequestreview-3322015291
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450508
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as 178b31ca592d9370b7b6f17e66b426a6f1fe1573.
