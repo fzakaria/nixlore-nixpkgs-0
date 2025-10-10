@@ -1,15 +1,15 @@
-From: "thomastaylor312" <thomastaylor312@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vscode-extensions.rust-lang.rust-analyzer
-Date: Fri, 10 Oct 2025 05:08:00 +0000
-Message-ID: <450149.c3388309380@nixpkgs.nixlore.dev>
-In-Reply-To: <450149@nixpkgs.nixlore.dev>
-References: <450149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxai: 1.1.1 -> 1.1.2
+Date: Fri, 10 Oct 2025 05:30:27 +0000
+Message-ID: <450490.c3388348642@nixpkgs.nixlore.dev>
+In-Reply-To: <450490@nixpkgs.nixlore.dev>
+References: <450490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450149#issuecomment-3388309380
-X-GitHub-Login: thomastaylor312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450490#issuecomment-3388348642
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samestep I just ran into the same issue and I think this is related to #449891 which was fixed by #450202 which was an issue with clang compiling keytar
+@NixOS/nixpkgs-merge-bot merge
