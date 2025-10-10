@@ -1,58 +1,63 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fex: 2509.1 -> 2510
-Date: Fri, 10 Oct 2025 03:21:38 +0000
-Message-ID: <450537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fex: 2509.1 -> 2510, patch to build with LLVM 21
+Date: Fri, 10 Oct 2025 03:21:39 +0000
+Message-ID: <450537.patch.8eb559de30f2@nixpkgs.nixlore.dev>
+In-Reply-To: <450537@nixpkgs.nixlore.dev>
+References: <450537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450537/commits/8eb559de30f26afe8a8d329a1311eb9799392ea2
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release notes:
-
-- [Website blog post](https://fex-emu.com/FEX-2510/)
-- [Full GitHub release notes](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2510)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fe/fex/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450537
-base-commit: 843cc13bc27b489f628d0b24c423e109c3e55774
+diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+index 235b4260282c..25858a8a4a05 100644
+--- a/pkgs/by-name/fe/fex/package.nix
++++ b/pkgs/by-name/fe/fex/package.nix
+@@ -26,6 +26,7 @@
+   xorg,
+   withQt ? true,
+   qt6,
++  fetchpatch,
+ }:
+ 
+ let
+@@ -95,13 +96,13 @@ let
+ in
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   pname = "fex";
+-  version = "2509.1";
++  version = "2510";
+ 
+   src = fetchFromGitHub {
+     owner = "FEX-Emu";
+     repo = "FEX";
+     tag = "FEX-${finalAttrs.version}";
+-    hash = "sha256-eTm1ee8eS+OwzEUoklrrQDRIAJVX0FWBaWi2/TJrx48=";
++    hash = "sha256-C6Yeqo+KqA6OezxnpBAncTekOrPTgIq0vikQOmxaORA=";
+ 
+     leaveDotGit = true;
+     postFetch = ''
+@@ -127,6 +128,16 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  patches = [
++    # Backported fix of unit test build with LLVM 21.
++    # TODO: drop after next release
++    (fetchpatch {
++      name = "unittests-thunklibs-fix-build-with-llvm-21.patch";
++      url = "https://github.com/FEX-Emu/FEX/commit/5af2477d005bb0ab8b11633a678ed5f6121f81b6.patch";
++      hash = "sha256-QdJaexzBSOVaKc3h2uwPbX4iysqvGBDmWH938ZeXcdE=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace ThunkLibs/GuestLibs/CMakeLists.txt ThunkLibs/HostLibs/CMakeLists.txt \
+       --replace-fail "/usr/include/libdrm" "${devRootFS}/include/libdrm" \
