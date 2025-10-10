@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 25.10.0 -> 25.10.1
-Date: Fri, 10 Oct 2025 22:30:55 +0000
-Message-ID: <450820.patch.b8d2ae2e3186@nixpkgs.nixlore.dev>
-In-Reply-To: <450820@nixpkgs.nixlore.dev>
-References: <450820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-25.05] python312: 3.12.11 -> 3.12.12
+Date: Fri, 10 Oct 2025 22:33:12 +0000
+Message-ID: <450629.merged.1760135592@nixpkgs.nixlore.dev>
+In-Reply-To: <450629@nixpkgs.nixlore.dev>
+References: <450629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450820/commits/b8d2ae2e318622425d5b0086a2b88ce90a208ca9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450629
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index 73750185fcec..0a0666dbd724 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -19,11 +19,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "25.10.0";
-+  version = "25.10.1";
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-hBRVho+BsxGSc+8XGur0AX7iZ/li9p5mM5N87vh92KA=";
-+    hash = "sha256-fH8lLVp8u9cL8bWy2SJGZWdh9gbLMw5MZgw6M4rSr+4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging-25.05 as f2ecb84e9383443303550a9a2c1582fd33a6a00f.
