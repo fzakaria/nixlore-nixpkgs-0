@@ -1,17 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "semi710" <semi710@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: fix CPU build with upstream oneDNN patches
-Date: Fri, 10 Oct 2025 09:51:14 +0000
-Message-ID: <450369.c3389132103@nixpkgs.nixlore.dev>
-In-Reply-To: <450369@nixpkgs.nixlore.dev>
-References: <450369@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnet-stage0-sdk-8.0.120
+Date: Fri, 10 Oct 2025 09:53:22 +0000
+Message-ID: <450138.c3389138300@nixpkgs.nixlore.dev>
+In-Reply-To: <450138@nixpkgs.nixlore.dev>
+References: <450138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450369#issuecomment-3389132103
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450138#issuecomment-3389138300
+X-GitHub-Login: semi710
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pro tip: remember to stage your changes before doing a `git commit --amend --no-edit`, especially before a `git push --force`. Resumed in https://github.com/NixOS/nixpkgs/pull/450630
-
-Sorry! 😅
+@themakunga does `pre-commit` builds fine with #449614 ?
