@@ -1,15 +1,28 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libtins-4.5
-Date: Fri, 10 Oct 2025 08:28:25 +0000
-Message-ID: <450198.closed.1760084905@nixpkgs.nixlore.dev>
-In-Reply-To: <450198@nixpkgs.nixlore.dev>
-References: <450198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 06.01.02 -> 06.01.04
+Date: Fri, 10 Oct 2025 08:31:59 +0000
+Message-ID: <450299.c3388868635@nixpkgs.nixlore.dev>
+In-Reply-To: <450299@nixpkgs.nixlore.dev>
+References: <450299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450198
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450299#issuecomment-3388868635
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450299`
+Commit: `96a4ad93ae4a89b588780db26297af0e2b9dff55`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- remind
+- wyrd
