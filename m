@@ -1,17 +1,60 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "freddydumont" <freddydumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.8.1 -> 0.8.2
-Date: Fri, 10 Oct 2025 16:46:56 +0000
-Message-ID: <450721.c3391162430@nixpkgs.nixlore.dev>
-In-Reply-To: <450721@nixpkgs.nixlore.dev>
-References: <450721@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gdtoolkit_4.3.4_=E2=86=92_4.5.0?=
+Date: Fri, 10 Oct 2025 16:47:18 +0000
+Message-ID: <450732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450721#issuecomment-3391162430
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450732
+X-GitHub-Login: freddydumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered merge not permitted (#305350): 
-CommitterPR: pr author is not committer
-R-Ryantm Maintainer merge: qweered is not a package maintainer, valid maintainers are: xiaoxiangmoe, FlameFlag, taranarmo
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Package name
+
+gdtoolkit
+
+### Upstream version
+
+4.5.0
+
+### Nixpkgs version
+
+4.3.4
+
+### Changelog
+
+https://github.com/Scony/godot-gdscript-toolkit/releases/tag/4.5.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@squarepear 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450732
