@@ -1,17 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "sebaszv" <sebaszv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bitsandbytes: 0.47.0 -> 0.48.1, support rocm
-Date: Thu, 09 Oct 2025 15:56:07 +0000
-Message-ID: <443210.r3319619240@nixpkgs.nixlore.dev>
-In-Reply-To: <443210@nixpkgs.nixlore.dev>
-References: <443210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: add optional wrapping with filter utils; add optional `gnugrep` replacement symlinks
+Date: Fri, 10 Oct 2025 02:39:55 +0000
+Message-ID: <443087.c3388082389@nixpkgs.nixlore.dev>
+In-Reply-To: <443087@nixpkgs.nixlore.dev>
+References: <443087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443210#pullrequestreview-3319619240
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443087#issuecomment-3388082389
+X-GitHub-Login: sebaszv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+@numkem 
+@MikaelFangel 
+Sorry to ping again, but any idea what the hold-up is? This is the second time that I've had to rebase.
+Do you two have to approve again? Does someone with write privileges need to approve this as well?
+Many thanks 🙂
