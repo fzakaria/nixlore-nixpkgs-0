@@ -1,15 +1,19 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LAStools: 2.0.3 -> 2.0.3-unstable-2025-09-15 and fix build with cmake 4
-Date: Fri, 10 Oct 2025 16:30:52 +0000
-Message-ID: <450710.r3324659571@nixpkgs.nixlore.dev>
-In-Reply-To: <450710@nixpkgs.nixlore.dev>
-References: <450710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-25.05] victoriametrics: 1.119.0 -> 1.127.0
+Date: Fri, 10 Oct 2025 16:33:12 +0000
+Message-ID: <450723.r3324674066@nixpkgs.nixlore.dev>
+In-Reply-To: <450723@nixpkgs.nixlore.dev>
+References: <450723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450710#pullrequestreview-3324659571
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450723#pullrequestreview-3324674066
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+I checked the release notes, and found nothing breaking in there. So this is fine more me.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
