@@ -1,55 +1,42 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi.packages.kodi-platform: 17.1 -> 20250416
-Date: Fri, 10 Oct 2025 00:19:22 +0000
-Message-ID: <450503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi.packages.kodi-platform: 17.1 -> 20250416
+Date: Fri, 10 Oct 2025 00:19:23 +0000
+Message-ID: <450503.patch.8b0014749778@nixpkgs.nixlore.dev>
+In-Reply-To: <450503@nixpkgs.nixlore.dev>
+References: <450503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450503/commits/8b0014749778ed371c2bec6abcd0ba846c0de633
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-package was broken (see #394444) and hadn't been updated in forever, so took this as an opportunity to update it
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../video/kodi/addons/kodi-platform/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450503
-base-commit: 1bbbf7982bc26abb7f1167a75b4977fd7f9b8aae
+diff --git a/pkgs/applications/video/kodi/addons/kodi-platform/default.nix b/pkgs/applications/video/kodi/addons/kodi-platform/default.nix
+index 855538367d9b..0b4682ce94e3 100644
+--- a/pkgs/applications/video/kodi/addons/kodi-platform/default.nix
++++ b/pkgs/applications/video/kodi/addons/kodi-platform/default.nix
+@@ -6,15 +6,15 @@
+   libcec_platform,
+   tinyxml,
+ }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "kodi-platform";
+-  version = "17.1";
++  version = "20250416";
+ 
+   src = fetchFromGitHub {
+     owner = "xbmc";
+     repo = "kodi-platform";
+-    rev = "c8188d82678fec6b784597db69a68e74ff4986b5";
+-    sha256 = "1r3gs3c6zczmm66qcxh9mr306clwb3p7ykzb70r3jv5jqggiz199";
++    rev = "kodiplatform-${version}";
++    sha256 = "sha256-W9V6O+YmH2U7xyEvWgS30sHBlIqGaaIt9jKgJ4ePNbY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
