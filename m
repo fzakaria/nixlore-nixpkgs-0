@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feyngame: fix source reproducibility
-Date: Fri, 10 Oct 2025 03:02:50 +0000
-Message-ID: <450478.merged.1760065370@nixpkgs.nixlore.dev>
-In-Reply-To: <450478@nixpkgs.nixlore.dev>
-References: <450478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxai: 1.1.1 -> 1.1.2
+Date: Fri, 10 Oct 2025 03:04:28 +0000
+Message-ID: <450490.r3321200612@nixpkgs.nixlore.dev>
+In-Reply-To: <450490@nixpkgs.nixlore.dev>
+References: <450490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450478
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450490#pullrequestreview-3321200612
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10accf602e19a156e47b3cf3209d98b0e8b2d6b7.
+Approved.
+
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
