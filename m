@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_abc-verifier:_unstable-2023-10-13_=E2=86=92_0.5?= =?utf-8?q?5?=
-Date: Fri, 10 Oct 2025 10:11:08 +0000
-Message-ID: <450176.merged.1760091068@nixpkgs.nixlore.dev>
-In-Reply-To: <450176@nixpkgs.nixlore.dev>
-References: <450176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.105.0 -> 0.108.0
+Date: Fri, 10 Oct 2025 10:12:08 +0000
+Message-ID: <450385.merged.1760091128@nixpkgs.nixlore.dev>
+In-Reply-To: <450385@nixpkgs.nixlore.dev>
+References: <450385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450176
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450385
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edfd0f4185968dc7af56824c86f6f552a0d646b0.
+Merged into master as 4343cff91ef3ff0d1625b0efb3b993eab22eb105.
