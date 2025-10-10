@@ -1,69 +1,33 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frezze: init at 0.1.3
-Date: Fri, 10 Oct 2025 00:14:54 +0000
-Message-ID: <450501.patch.94f4e56464f3@nixpkgs.nixlore.dev>
-In-Reply-To: <450501@nixpkgs.nixlore.dev>
-References: <450501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.channels-redis: 4.2.1 -> 4.3.0
+Date: Fri, 10 Oct 2025 00:15:58 +0000
+Message-ID: <450483.c3387845910@nixpkgs.nixlore.dev>
+In-Reply-To: <450483@nixpkgs.nixlore.dev>
+References: <450483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450501/commits/94f4e56464f3ccee2e472fa47da90f662b124b9c
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450483#issuecomment-3387845910
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frezze/package.nix | 44 ++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/fr/frezze/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/frezze/package.nix b/pkgs/by-name/fr/frezze/package.nix
-new file mode 100644
-index 000000000000..4675b8568b27
---- /dev/null
-+++ b/pkgs/by-name/fr/frezze/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "frezze";
-+  version = "0.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "AbelHristodor";
-+    repo = "frezze";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zjZOqw7LEgdN4knjDDDFghi81ZJhgFn06OZrUSrKtSg=";
-+  };
-+
-+  cargoHash = "sha256-9oC14u/WTHUw3VGXsdZQDYN3jAR0Y+zig0ZRci+dl70=";
-+
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  # Ship the SQL migrations that frezze applies at startup
-+  postInstall = ''
-+    mkdir -p $out/share/frezze
-+    cp -r migrations $out/share/frezze/
-+    wrapProgram $out/bin/frezze \
-+      --set-default MIGRATIONS_PATH $out/share/frezze/migrations
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Block developers from merging anything on GitHub";
-+    homepage = "https://github.com/AbelHristodor/frezze";
-+    changelog = "https://github.com/AbelHristodor/frezze/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "frezze";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450483`
+Commit: `ba67692da30ae557774e20b598c0bd2c5a907736`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- authentik
+- paperless-ngx
+- paperless-ngx.dist
+- python312Packages.channels-redis
+- python312Packages.channels-redis.dist
+- python313Packages.channels-redis
+- python313Packages.channels-redis.dist
