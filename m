@@ -1,24 +1,36 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keystone: fix build with cmake 4 & gcc15
-Date: Fri, 10 Oct 2025 20:51:09 +0000
-Message-ID: <450265.c3392278846@nixpkgs.nixlore.dev>
-In-Reply-To: <450265@nixpkgs.nixlore.dev>
-References: <450265@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: spotify (Darwin)
+Date: Fri, 10 Oct 2025 21:06:36 +0000
+Message-ID: <450516.c3392309374@nixpkgs.nixlore.dev>
+In-Reply-To: <450516@nixpkgs.nixlore.dev>
+References: <450516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450265#issuecomment-3392278846
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450516#issuecomment-3392309374
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build errors on darwin seem to be caused by issues with the sandbox in other packages, based on these lines in the log:
-- x86_64-darwin:
-```
-error: derivation '/nix/store/04nmknfyw1mjr8kyn9b35hc99ccz6rb5-CLPS2C-Compiler-1.0.1.drv' specifies a sandbox profile, but this is only allowed when 'sandbox' is 'relaxed'
-```
-- aarch64-darwin:
-```
-error: derivation '/nix/store/n6azv6a3ih408illpw6b04vw792ha6k7-dotnet-stage0-vmr-8.0.20.drv' specifies a sandbox profile, but this is only allowed when 'sandbox' is 'relaxed'
-```
-It looks like all builds are aborted once this occurs, which then results in `nixpkgs-review` reporting them as failed.
+It changed versions using an -exact- timestamp?
+
+After some investigation, it appears the last commit before the one with the warning was for these timestamps:
+`2025-09-12-00:37:56`
+`2025-09-12-00:36:14` (this is an exact link for Spotify.dmg)
+However if you go here:
+https://web.archive.org/web/20250000000000*/https://download.scdn.co/SpotifyARM64.dmg
+You will see there are no timestamps for september 12, closest one is september 10.
+
+For that link to be reliable you have to create a snapshot, check it was succesfully created and copy the EXACT timestamp.
+
+For example:
+
+https://github.com/user-attachments/assets/5dcd359f-9ca1-49dd-afe0-da05c6d5b31b
+
+So this is an example of exact link:
+https://web.archive.org/web/20250910061349/https://download.scdn.co/SpotifyARM64.dmg
+`2025-09-10-06:13:49`
+
+TLDR: Last commit used non-exact timestamp, a new snapshot was created soon after it and now the link is serving that new snapshot.
+
+(It is also possible a timestamp used to exist and was deleted (not sure if that is a thing), so I asked the ones in that commit to see if that happened)
