@@ -1,37 +1,60 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Fri, 10 Oct 2025 14:33:45 +0000
-Message-ID: <450570.c3390500269@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
+Date: Fri, 10 Oct 2025 14:38:12 +0000
+Message-ID: <450602.rc2420581264@nixpkgs.nixlore.dev>
+In-Reply-To: <450602.rc2420190014@nixpkgs.nixlore.dev>
+References: <450602@nixpkgs.nixlore.dev> <450602.rc2420190014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3390500269
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2420581264
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Reintroducing CMake 3 and pinning it for packages will _push the whole additional work of getting rid of it to a single person_: The one person who is going to try to remove old, outdated CMake, when it is time. This person is highly likely one of these persons, who is working on staging stuff anyway, so it will just put even more work on these people.
+> diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+> @@ -1,26 +1,56 @@
+> [...]
+> +  preCheck = ''
+> +    # https://github.com/NixOS/nixpkgs/issues/255262#issuecomment-1721265871
+> +    rm -r tree_sitter
+> +  '';
+> +
+> +  disabledTests = [
+> +    # test fails in nix sandbox
+> +    "test_dot_graphs"
 
-I sympathize with this sentiment, but expunging a package that's useful to many people is the wrong way to go about this. And blocking this PR is a complete non-sequitur.
+> I assume this is for the sandbox on Darwin, as on Linux it builds fine without disabling this test (even when it was disabled the first time). If you can, please check if Darwin requires disabling this and either remove it or make it Darwin specific.
 
-This PR is also not the place to discuss how to lighten the staging team's load or who should be responsible for removing old packages. So I won't.
+I encountered this test failing on x86_64-linux, with:
+```
+=================================== FAILURES ===================================
+__________________________ TestParser.test_dot_graphs __________________________
 
-> I think the argument for removal was that it will be EOL during the lifetime of 25.11 and we can't make such a change on the stable branch then. At least that's what I understood.
+self = <tests.test_parser.TestParser testMethod=test_dot_graphs>
 
-This is not a good reason to throw out a build system that's in use. I don't think we have LTS releases, so how long do you estimate is the lifetime of a release? IOW if we err on the side of caution here, how long do you think we'd be plagued by cmake 3 in a stable release? And what do you think is the worst case outcome?
+    def test_dot_graphs(self):
+        from tempfile import TemporaryFile
+    
+        new_parse = ["graph {\n", 'label="new_parse"\n', "}\n"]
+        parser = Parser(self.python)
+        with TemporaryFile("w+") as f:
+            parser.print_dot_graphs(f)
+            parser.parse(b"foo")
+            f.seek(0)
+            lines = [f.readline(), f.readline(), f.readline()]
+>           self.assertListEqual(lines, new_parse)
+E           AssertionError: Lists differ: ['', '', ''] != ['graph {\n', 'label="new_parse"\n', '}\n']
+E           
+E           First differing element 0:
+E           ''
+E           'graph {\n'
+E           
+E           - ['', '', '']
+E           + ['graph {\n', 'label="new_parse"\n', '}\n']
 
-Would you agree that the advantage of EOL software is that it doesn't change anymore and thus won't need to be updated any more, thus making the support load non-existent?
-
----
-
-@wolfgangwalther 
-
-> There were specific reasons given not to make this change.
-
-Did I answer all your specific reasons in this comment?
-
-> There were no specific reasons given to make this change.
-
-As per my previous comment, there was a specific reason already in the initial PR summary. Do you disagree?
+tests/test_parser.py:500: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_parser.py::TestParser::test_dot_graphs - AssertionError: Lists differ: ['', '', ''] != ['graph {\n', 'label="new_par...
+========================= 1 failed, 58 passed in 0.14s =========================
+```
