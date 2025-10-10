@@ -1,17 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Soveu" <Soveu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] br-laser: fix build with cmake 4
-Date: Fri, 10 Oct 2025 16:45:10 +0000
-Message-ID: <450422.c3391151797@nixpkgs.nixlore.dev>
-In-Reply-To: <450422@nixpkgs.nixlore.dev>
-References: <450422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: fix allowBitmaps option
+Date: Fri, 10 Oct 2025 16:48:01 +0000
+Message-ID: <450484.c3391169412@nixpkgs.nixlore.dev>
+In-Reply-To: <450484@nixpkgs.nixlore.dev>
+References: <450484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450422#issuecomment-3391151797
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450484#issuecomment-3391169412
+X-GitHub-Login: Soveu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't this a duplicate of #448946?
+https://github.com/NixOS/nixpkgs/pull/449715#issuecomment-3387603875
 
-It is. Title is br-laser, but folder is br/brlaser so it is indeed a duplicate.
+> Is it present in /etc/fonts/conf.d? I don't think they get symlinked there in older revisions of nixpkgs.
+
+Interesting, I don't see it there, while it is present on my work laptop, so you were right
