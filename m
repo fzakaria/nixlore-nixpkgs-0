@@ -1,21 +1,55 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Fri, 10 Oct 2025 13:47:32 +0000
-Message-ID: <450570.c3390243222@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernelshark: fix build with cmake4
+Date: Fri, 10 Oct 2025 13:48:36 +0000
+Message-ID: <450681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3390243222
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450681
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What stops you from adding the same compatibility policy to your projects instead? These are really simple changes.
+Related to #445447.
 
-Sure, they might be, but I already have many "simple" work arounds in my nix-shells that add up. I also don't control all 3rd party builds I use. I _can_ work around this. But, again, since cmake3 seems to be an active, maintained version, I don't understand why. 
+## Things done
 
-Imperfect counter example: nixpkgs has jdk8-jdk24 - It's "simple" to update to jdk24 - jdk24 will run jdk8 bytecode and compile it, etc, etc. but jdk8 is maintained (probably forever :D).
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-You can make your consumers work around any issue, but in this instance I'm just not seeing why.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450681
+base-commit: 4d49a5ca803cf30bcb694ae19022f94e716725f5
