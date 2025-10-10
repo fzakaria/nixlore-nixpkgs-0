@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bato: 0.1.7 -> 0.2.1
-Date: Fri, 10 Oct 2025 23:08:49 +0000
-Message-ID: <450833.patch.4f7bc8e9298e@nixpkgs.nixlore.dev>
-In-Reply-To: <450833@nixpkgs.nixlore.dev>
-References: <450833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legendsbrowser2: init at 2.0.10
+Date: Fri, 10 Oct 2025 23:08:52 +0000
+Message-ID: <450632.c3392541604@nixpkgs.nixlore.dev>
+In-Reply-To: <450632@nixpkgs.nixlore.dev>
+References: <450632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450833/commits/4f7bc8e9298e70cb385eb13887ddbb1d2d0e3216
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450632#issuecomment-3392541604
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bato/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bato/package.nix b/pkgs/by-name/ba/bato/package.nix
-index f1d635ddd900..46de5d468ba6 100644
---- a/pkgs/by-name/ba/bato/package.nix
-+++ b/pkgs/by-name/ba/bato/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bato";
--  version = "0.1.7";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "doums";
-     repo = "bato";
-     rev = "v${version}";
--    hash = "sha256-i2gw8vXiKutq26ACzkVXH3kED7jAngSv2mNo9P3qXnA=";
-+    hash = "sha256-pq+i4NGl7yv+vmMoYVT9JRvOsuV7nBqXpsebgMcNEY0=";
-   };
- 
--  cargoHash = "sha256-bGbLQaYfNLem47iMPsNeKm4pP3+Pij9SJ3Nq5VWX3hE=";
-+  cargoHash = "sha256-ZVzIoq+s2Xw996NoQMIGHUqo2uXJMu9lXfY5Us9NMPg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450632`
+Commit: [`0f597590644447cce59f4a84b543df3e0ac61bac`](https://github.com/NixOS/nixpkgs/commit/0f597590644447cce59f4a84b543df3e0ac61bac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f597590644447cce59f4a84b543df3e0ac61bac..pull/450632/head))
+Merge: [`8f5ce103c521cfef2baf36b9cfbb3e5d2b8d89a6`](https://github.com/NixOS/nixpkgs/commit/8f5ce103c521cfef2baf36b9cfbb3e5d2b8d89a6)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18419418922
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dwarf-fortress-packages.legends-browser2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dwarf-fortress-packages.legends-browser2
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dwarf-fortress-packages.legends-browser2
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dwarf-fortress-packages.legends-browser2
