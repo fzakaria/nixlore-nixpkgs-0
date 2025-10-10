@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feyngame: fix source reproducibility
-Date: Fri, 10 Oct 2025 02:48:13 +0000
-Message-ID: <450478.r3321182381@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 02:52:18 +0000
+Message-ID: <450478.c3388097856@nixpkgs.nixlore.dev>
 In-Reply-To: <450478@nixpkgs.nixlore.dev>
 References: <450478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450478#pullrequestreview-3321182381
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450478#issuecomment-3388097856
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, but can you run nixpkgs-review on it ? (With --post-result flag)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 450478`
+Commit: `a102c81c16e4734f7cf9f8155c35493324ee8d3b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feyngame
