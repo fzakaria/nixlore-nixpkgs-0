@@ -1,59 +1,42 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.05] keycloak: 26.2.5 -> 26.3.5
-Date: Fri, 10 Oct 2025 20:27:12 +0000
-Message-ID: <450783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] keycloak: 26.2.5 -> 26.3.1
+Date: Fri, 10 Oct 2025 20:27:13 +0000
+Message-ID: <450783.patch.0bdb2952a138@nixpkgs.nixlore.dev>
+In-Reply-To: <450783@nixpkgs.nixlore.dev>
+References: <450783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450783/commits/0bdb2952a13881b2b0004007cc703820f410cbe1
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-- https://github.com/NixOS/nixpkgs/pull/423822/
-- https://github.com/NixOS/nixpkgs/pull/428714/
-- https://github.com/NixOS/nixpkgs/pull/435506/
-- https://github.com/NixOS/nixpkgs/pull/442385/
-- https://github.com/NixOS/nixpkgs/pull/445971/
-## Things done
+Release notes:
+- https://github.com/keycloak/keycloak/releases/tag/26.3.0
+- https://github.com/keycloak/keycloak/releases/tag/26.3.1
+Full list of changes: https://github.com/keycloak/keycloak/compare/26.2.5...26.3.1
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c3d25e49019df195eeb3fc6a62c6fe0b9dfbf4bd)
 ---
+ pkgs/by-name/ke/keycloak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450783
-base-commit: c16b77cad945d45e480e4951e7e326ad1d97818a
+diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
+index dc4968921a53..1a227750d7fd 100644
+--- a/pkgs/by-name/ke/keycloak/package.nix
++++ b/pkgs/by-name/ke/keycloak/package.nix
+@@ -24,11 +24,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "keycloak";
+-  version = "26.2.5";
++  version = "26.3.1";
+ 
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
+-    hash = "sha256-yXbHdznZlrz4T2+154cM+eAmPO/TR5kRCVVi26H66ok=";
++    hash = "sha256-M3YbS/aK9y4N2kZrm1wNT1ZaWAaUwaRn9QQ8fMdOV5g=";
+   };
+ 
+   nativeBuildInputs = [
