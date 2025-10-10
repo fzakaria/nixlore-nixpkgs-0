@@ -1,15 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
-Date: Thu, 09 Oct 2025 23:28:26 +0000
-Message-ID: <448942.c3387775223@nixpkgs.nixlore.dev>
-In-Reply-To: <448942@nixpkgs.nixlore.dev>
-References: <448942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sssd: migrate to rfc42-style settings
+Date: Fri, 10 Oct 2025 00:14:33 +0000
+Message-ID: <448955.r3320984536@nixpkgs.nixlore.dev>
+In-Reply-To: <448955@nixpkgs.nixlore.dev>
+References: <448955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3387775223
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448955#pullrequestreview-3320984536
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed https://github.com/docling-project/docling-parse/issues/172 for the compilation error.
+Approved.
+
+Diff looks good, tests are running
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
