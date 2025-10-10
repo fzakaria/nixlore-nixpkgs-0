@@ -1,54 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonata: modernize
-Date: Fri, 10 Oct 2025 19:04:43 +0000
-Message-ID: <450760.patch.5a75cbd9c0ef@nixpkgs.nixlore.dev>
-In-Reply-To: <450760@nixpkgs.nixlore.dev>
-References: <450760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysklogd: 1.5.1 -> 2.7.2, replace with maintained fork
+Date: Fri, 10 Oct 2025 19:06:52 +0000
+Message-ID: <450725.rc2421777155@nixpkgs.nixlore.dev>
+In-Reply-To: <450725.patch.dbac1d547068@nixpkgs.nixlore.dev>
+References: <450725@nixpkgs.nixlore.dev> <450725.patch.dbac1d547068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450760/commits/5a75cbd9c0ef91928b327c01bc4ef5a9dc806ceb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450725#discussion_r2421777155
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonata/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/sy/sysklogd/package.nix b/pkgs/by-name/sy/sysklogd/package.nix
+> @@ -1,52 +1,37 @@
+> [...]
+> -    platforms = platforms.linux;
+> -    license = licenses.gpl2Plus;
+> +  meta = {
+> +    description = "BSD syslog daemon with syslog()/syslogp() API replacement for Linux, RFC3164 + RFC5424";
+> +    homepage = "https://troglobit.com/projects/sysklogd/";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ aanderse ];
+> +    platforms = lib.platforms.unix;
 
-diff --git a/pkgs/by-name/so/sonata/package.nix b/pkgs/by-name/so/sonata/package.nix
-index 0e2f2ca7d74c..0c4c9fda7aba 100644
---- a/pkgs/by-name/so/sonata/package.nix
-+++ b/pkgs/by-name/so/sonata/package.nix
-@@ -15,7 +15,6 @@
- let
-   inherit (python3Packages)
-     buildPythonApplication
--    isPy3k
-     dbus-python
-     pygobject3
-     mpd2
-@@ -31,11 +30,9 @@ buildPythonApplication rec {
-     owner = "multani";
-     repo = "sonata";
-     tag = "v${version}";
--    sha256 = "sha256-80F2dVaRawnI0E+GzaxRUudaLWWHGUjICCEbXHVGy+E=";
-+    hash = "sha256-80F2dVaRawnI0E+GzaxRUudaLWWHGUjICCEbXHVGy+E=";
-   };
- 
--  disabled = !isPy3k;
--
-   nativeBuildInputs = [
-     gettext
-     gobject-introspection
-@@ -93,7 +90,9 @@ buildPythonApplication rec {
-        - Available in 24 languages
-     '';
-     homepage = "https://www.nongnu.org/sonata/";
--    license = lib.licenses.gpl3;
-+    changelog = "https://github.com/multani/sonata/blob/${src.tag}/CHANGELOG";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ ];
-     platforms = lib.platforms.linux;
-   };
- }
+seems to be a premature edit. mb replace with `lib.substractLists lib.platforms.darwin lib.platform.unix` (roughly `unix - darwin`, if Nix had such syntax) or even keep `lib.platforms.linux` (Nix doesn't support \*BSDs much, officially or not)
