@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] koodo-reader: 1.7.4 -> 2.0.9
-Date: Fri, 10 Oct 2025 15:26:56 +0000
-Message-ID: <447474.merged.1760110016@nixpkgs.nixlore.dev>
-In-Reply-To: <447474@nixpkgs.nixlore.dev>
-References: <447474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.dart-code.flutter: 3.118.0 -> 3.120.0
+Date: Fri, 10 Oct 2025 20:01:13 +0000
+Message-ID: <447471.merged.1760126473@nixpkgs.nixlore.dev>
+In-Reply-To: <447471@nixpkgs.nixlore.dev>
+References: <447471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447474
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447471
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 77a1ae71d19373783e0fed4121effc494ac0296e.
+Merged into master as 151ad2221f19cbbc659c74dd1d1dd0cb29588d7a.
