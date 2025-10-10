@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dislocker: fix build against CMake >= 4.0
-Date: Fri, 10 Oct 2025 12:46:43 +0000
-Message-ID: <449377.c3389904333@nixpkgs.nixlore.dev>
-In-Reply-To: <449377@nixpkgs.nixlore.dev>
-References: <449377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel: 0.12.3 -> 0.13.2
+Date: Fri, 10 Oct 2025 13:13:21 +0000
+Message-ID: <449260.r3323398362@nixpkgs.nixlore.dev>
+In-Reply-To: <449260@nixpkgs.nixlore.dev>
+References: <449260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449377#issuecomment-3389904333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449260#pullrequestreview-3323398362
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's the latest release. If someone wants to, we could update it to an unstable version.
+Approved.
+
+Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>
