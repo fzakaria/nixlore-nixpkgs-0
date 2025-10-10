@@ -1,23 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "heisfer" <heisfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpattern: add darwin support
-Date: Fri, 10 Oct 2025 10:53:28 +0000
-Message-ID: <450538.rc2419422149@nixpkgs.nixlore.dev>
-In-Reply-To: <450538.rc2418630224@nixpkgs.nixlore.dev>
-References: <450538@nixpkgs.nixlore.dev> <450538.rc2418630224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: init at 1.1.12; maintainers: add v3rm1n0
+Date: Fri, 10 Oct 2025 11:07:38 +0000
+Message-ID: <450455.rc2419473234@nixpkgs.nixlore.dev>
+In-Reply-To: <450455.rc2418095207@nixpkgs.nixlore.dev>
+References: <450455@nixpkgs.nixlore.dev> <450455.rc2418095207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450538#discussion_r2419422149
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450455#discussion_r2419473234
+X-GitHub-Login: heisfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fp/fpattern/package.nix b/pkgs/by-name/fp/fpattern/package.nix
+> diff --git a/pkgs/by-name/st/stoat-desktop/package.nix b/pkgs/by-name/st/stoat-desktop/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  postFixup = ''
+> +    makeWrapper ${electron}/bin/electron "$out/bin/stoat-desktop" \
+> +      --add-flags "$out/share/stoat-desktop/resources/app.asar" \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+> +  '';
+> +
+> +  meta = with lib; {
 
-That's alright!
-
-If it's being used by two derivations, then I'd suggest to keep this as derivation, but build the C source files.
-
-The resulting library should end up in `$out`, whilst the development headers should go into `$dev/include/`.
-
-More about this can be found here: https://nixos.org/manual/nixpkgs/unstable/#sec-multiple-outputs-
+this
