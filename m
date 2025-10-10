@@ -1,15 +1,23 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Kstars
-Date: Fri, 10 Oct 2025 08:23:32 +0000
-Message-ID: <449796.c3388824490@nixpkgs.nixlore.dev>
-In-Reply-To: <449796@nixpkgs.nixlore.dev>
-References: <449796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: migrate to by-name
+Date: Fri, 10 Oct 2025 08:25:26 +0000
+Message-ID: <449896.rc2418904400@nixpkgs.nixlore.dev>
+In-Reply-To: <449896.rc2418800942@nixpkgs.nixlore.dev>
+References: <449896@nixpkgs.nixlore.dev> <449896.rc2418800942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449796#issuecomment-3388824490
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449896#discussion_r2418904400
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, this specific build error should be fixed with #450310. I'll do a indi-version bump soon to fix the indi build and then it should be fixed.
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -249,7 +249,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+>  # Certificate Authorities
+>  pkgs/by-name/ca/cacert @ajs124 @lukegb @mweinelt
+>  pkgs/development/libraries/nss/ @ajs124 @lukegb @mweinelt
+> -pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+> +pkgs/development/python-modules/by-name/bu/buildcatrust/ @ajs124 @lukegb @mweinelt
+
+done
