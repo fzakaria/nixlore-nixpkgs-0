@@ -1,28 +1,24 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 06.01.02 -> 06.01.04
-Date: Fri, 10 Oct 2025 08:31:59 +0000
-Message-ID: <450299.c3388868635@nixpkgs.nixlore.dev>
-In-Reply-To: <450299@nixpkgs.nixlore.dev>
-References: <450299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: fix CPU build with upstream oneDNN patches
+Date: Fri, 10 Oct 2025 08:33:06 +0000
+Message-ID: <450369.rc2418927700@nixpkgs.nixlore.dev>
+In-Reply-To: <450369@nixpkgs.nixlore.dev>
+References: <450369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450299#issuecomment-3388868635
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450369#discussion_r2418927700
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -443,7 +453,6 @@ buildPythonPackage rec {
+>      (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
+>    ]
+>    ++ lib.optionals cpuSupport [
+> -    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ONEDNN" "${lib.getDev oneDNN}")
+>    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450299`
-Commit: `96a4ad93ae4a89b588780db26297af0e2b9dff55`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- remind
-- wyrd
+```suggestion
+```
