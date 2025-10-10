@@ -1,470 +1,55 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages_3_4.nokogiri: use llvmPackages_19.stdenv
-Date: Fri, 10 Oct 2025 01:11:39 +0000
-Message-ID: <450512.c3387947615@nixpkgs.nixlore.dev>
-In-Reply-To: <450512@nixpkgs.nixlore.dev>
-References: <450512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sagittarius-scheme: fix broken download link after recompiling, upgrade to 0.9.14
+Date: Fri, 10 Oct 2025 01:17:41 +0000
+Message-ID: <450515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450512#issuecomment-3387947615
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450515
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+sagittarius has moved to github.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 450512`
-Commit: `e07313660dc8306d699fc9d83175377ee4a80964`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 105 packages built:
-
-- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
-- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
-- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
-- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
-- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
-- rubyPackages.actionview (rubyPackages_3_3.actionview)
-- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
-- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
-- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
-- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
-- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
-- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
-- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
-- rubyPackages.loofah (rubyPackages_3_3.loofah)
-- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
-- rubyPackages.rails (rubyPackages_3_3.rails)
-- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
-- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
-- rubyPackages.railties (rubyPackages_3_3.railties)
-- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
-- solargraph (rubyPackages.solargraph)
-- rubyPackages_3_1.actioncable
-- rubyPackages_3_1.actionmailbox
-- rubyPackages_3_1.actionmailer
-- rubyPackages_3_1.actionpack
-- rubyPackages_3_1.actiontext
-- rubyPackages_3_1.actionview
-- rubyPackages_3_1.activestorage
-- rubyPackages_3_1.github-pages
-- rubyPackages_3_1.html-pipeline
-- rubyPackages_3_1.jbuilder
-- rubyPackages_3_1.jekyll-mentions
-- rubyPackages_3_1.jekyll-spaceship
-- rubyPackages_3_1.jemoji
-- rubyPackages_3_1.loofah
-- rubyPackages_3_1.nokogiri
-- rubyPackages_3_1.rails
-- rubyPackages_3_1.rails-dom-testing
-- rubyPackages_3_1.rails-html-sanitizer
-- rubyPackages_3_1.railties
-- rubyPackages_3_1.reverse_markdown
-- rubyPackages_3_1.solargraph
-- rubyPackages_3_2.actioncable
-- rubyPackages_3_2.actionmailbox
-- rubyPackages_3_2.actionmailer
-- rubyPackages_3_2.actionpack
-- rubyPackages_3_2.actiontext
-- rubyPackages_3_2.actionview
-- rubyPackages_3_2.activestorage
-- rubyPackages_3_2.github-pages
-- rubyPackages_3_2.html-pipeline
-- rubyPackages_3_2.jbuilder
-- rubyPackages_3_2.jekyll-mentions
-- rubyPackages_3_2.jekyll-spaceship
-- rubyPackages_3_2.jemoji
-- rubyPackages_3_2.loofah
-- rubyPackages_3_2.nokogiri
-- rubyPackages_3_2.rails
-- rubyPackages_3_2.rails-dom-testing
-- rubyPackages_3_2.rails-html-sanitizer
-- rubyPackages_3_2.railties
-- rubyPackages_3_2.reverse_markdown
-- rubyPackages_3_2.solargraph
-- rubyPackages_3_4.actioncable
-- rubyPackages_3_4.actionmailbox
-- rubyPackages_3_4.actionmailer
-- rubyPackages_3_4.actionpack
-- rubyPackages_3_4.actiontext
-- rubyPackages_3_4.actionview
-- rubyPackages_3_4.activestorage
-- rubyPackages_3_4.github-pages
-- rubyPackages_3_4.html-pipeline
-- rubyPackages_3_4.jbuilder
-- rubyPackages_3_4.jekyll-mentions
-- rubyPackages_3_4.jekyll-spaceship
-- rubyPackages_3_4.jemoji
-- rubyPackages_3_4.loofah
-- rubyPackages_3_4.nokogiri
-- rubyPackages_3_4.rails
-- rubyPackages_3_4.rails-dom-testing
-- rubyPackages_3_4.rails-html-sanitizer
-- rubyPackages_3_4.railties
-- rubyPackages_3_4.reverse_markdown
-- rubyPackages_3_4.solargraph
-- rubyPackages_3_5.actioncable
-- rubyPackages_3_5.actionmailbox
-- rubyPackages_3_5.actionmailer
-- rubyPackages_3_5.actionpack
-- rubyPackages_3_5.actiontext
-- rubyPackages_3_5.actionview
-- rubyPackages_3_5.activestorage
-- rubyPackages_3_5.github-pages
-- rubyPackages_3_5.html-pipeline
-- rubyPackages_3_5.jbuilder
-- rubyPackages_3_5.jekyll-mentions
-- rubyPackages_3_5.jekyll-spaceship
-- rubyPackages_3_5.jemoji
-- rubyPackages_3_5.loofah
-- rubyPackages_3_5.nokogiri
-- rubyPackages_3_5.rails
-- rubyPackages_3_5.rails-dom-testing
-- rubyPackages_3_5.rails-html-sanitizer
-- rubyPackages_3_5.railties
-- rubyPackages_3_5.reverse_markdown
-- rubyPackages_3_5.solargraph
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 105 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
-- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
-- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
-- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
-- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
-- rubyPackages.actionview (rubyPackages_3_3.actionview)
-- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
-- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
-- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
-- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
-- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
-- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
-- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
-- rubyPackages.loofah (rubyPackages_3_3.loofah)
-- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
-- rubyPackages.rails (rubyPackages_3_3.rails)
-- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
-- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
-- rubyPackages.railties (rubyPackages_3_3.railties)
-- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
-- solargraph (rubyPackages.solargraph)
-- rubyPackages_3_1.actioncable
-- rubyPackages_3_1.actionmailbox
-- rubyPackages_3_1.actionmailer
-- rubyPackages_3_1.actionpack
-- rubyPackages_3_1.actiontext
-- rubyPackages_3_1.actionview
-- rubyPackages_3_1.activestorage
-- rubyPackages_3_1.github-pages
-- rubyPackages_3_1.html-pipeline
-- rubyPackages_3_1.jbuilder
-- rubyPackages_3_1.jekyll-mentions
-- rubyPackages_3_1.jekyll-spaceship
-- rubyPackages_3_1.jemoji
-- rubyPackages_3_1.loofah
-- rubyPackages_3_1.nokogiri
-- rubyPackages_3_1.rails
-- rubyPackages_3_1.rails-dom-testing
-- rubyPackages_3_1.rails-html-sanitizer
-- rubyPackages_3_1.railties
-- rubyPackages_3_1.reverse_markdown
-- rubyPackages_3_1.solargraph
-- rubyPackages_3_2.actioncable
-- rubyPackages_3_2.actionmailbox
-- rubyPackages_3_2.actionmailer
-- rubyPackages_3_2.actionpack
-- rubyPackages_3_2.actiontext
-- rubyPackages_3_2.actionview
-- rubyPackages_3_2.activestorage
-- rubyPackages_3_2.github-pages
-- rubyPackages_3_2.html-pipeline
-- rubyPackages_3_2.jbuilder
-- rubyPackages_3_2.jekyll-mentions
-- rubyPackages_3_2.jekyll-spaceship
-- rubyPackages_3_2.jemoji
-- rubyPackages_3_2.loofah
-- rubyPackages_3_2.nokogiri
-- rubyPackages_3_2.rails
-- rubyPackages_3_2.rails-dom-testing
-- rubyPackages_3_2.rails-html-sanitizer
-- rubyPackages_3_2.railties
-- rubyPackages_3_2.reverse_markdown
-- rubyPackages_3_2.solargraph
-- rubyPackages_3_4.actioncable
-- rubyPackages_3_4.actionmailbox
-- rubyPackages_3_4.actionmailer
-- rubyPackages_3_4.actionpack
-- rubyPackages_3_4.actiontext
-- rubyPackages_3_4.actionview
-- rubyPackages_3_4.activestorage
-- rubyPackages_3_4.github-pages
-- rubyPackages_3_4.html-pipeline
-- rubyPackages_3_4.jbuilder
-- rubyPackages_3_4.jekyll-mentions
-- rubyPackages_3_4.jekyll-spaceship
-- rubyPackages_3_4.jemoji
-- rubyPackages_3_4.loofah
-- rubyPackages_3_4.nokogiri
-- rubyPackages_3_4.rails
-- rubyPackages_3_4.rails-dom-testing
-- rubyPackages_3_4.rails-html-sanitizer
-- rubyPackages_3_4.railties
-- rubyPackages_3_4.reverse_markdown
-- rubyPackages_3_4.solargraph
-- rubyPackages_3_5.actioncable
-- rubyPackages_3_5.actionmailbox
-- rubyPackages_3_5.actionmailer
-- rubyPackages_3_5.actionpack
-- rubyPackages_3_5.actiontext
-- rubyPackages_3_5.actionview
-- rubyPackages_3_5.activestorage
-- rubyPackages_3_5.github-pages
-- rubyPackages_3_5.html-pipeline
-- rubyPackages_3_5.jbuilder
-- rubyPackages_3_5.jekyll-mentions
-- rubyPackages_3_5.jekyll-spaceship
-- rubyPackages_3_5.jemoji
-- rubyPackages_3_5.loofah
-- rubyPackages_3_5.nokogiri
-- rubyPackages_3_5.rails
-- rubyPackages_3_5.rails-dom-testing
-- rubyPackages_3_5.rails-html-sanitizer
-- rubyPackages_3_5.railties
-- rubyPackages_3_5.reverse_markdown
-- rubyPackages_3_5.solargraph
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :x: 21 packages failed to build:
-
-- rubyPackages_3_1.actioncable
-- rubyPackages_3_1.actionmailbox
-- rubyPackages_3_1.actionmailer
-- rubyPackages_3_1.actionpack
-- rubyPackages_3_1.actiontext
-- rubyPackages_3_1.actionview
-- rubyPackages_3_1.activestorage
-- rubyPackages_3_1.github-pages
-- rubyPackages_3_1.html-pipeline
-- rubyPackages_3_1.jbuilder
-- rubyPackages_3_1.jekyll-mentions
-- rubyPackages_3_1.jekyll-spaceship
-- rubyPackages_3_1.jemoji
-- rubyPackages_3_1.loofah
-- rubyPackages_3_1.nokogiri
-- rubyPackages_3_1.rails
-- rubyPackages_3_1.rails-dom-testing
-- rubyPackages_3_1.rails-html-sanitizer
-- rubyPackages_3_1.railties
-- rubyPackages_3_1.reverse_markdown
-- rubyPackages_3_1.solargraph
-
-  :white_check_mark: 84 packages built:
-
-- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
-- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
-- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
-- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
-- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
-- rubyPackages.actionview (rubyPackages_3_3.actionview)
-- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
-- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
-- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
-- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
-- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
-- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
-- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
-- rubyPackages.loofah (rubyPackages_3_3.loofah)
-- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
-- rubyPackages.rails (rubyPackages_3_3.rails)
-- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
-- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
-- rubyPackages.railties (rubyPackages_3_3.railties)
-- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
-- solargraph (rubyPackages.solargraph)
-- rubyPackages_3_2.actioncable
-- rubyPackages_3_2.actionmailbox
-- rubyPackages_3_2.actionmailer
-- rubyPackages_3_2.actionpack
-- rubyPackages_3_2.actiontext
-- rubyPackages_3_2.actionview
-- rubyPackages_3_2.activestorage
-- rubyPackages_3_2.github-pages
-- rubyPackages_3_2.html-pipeline
-- rubyPackages_3_2.jbuilder
-- rubyPackages_3_2.jekyll-mentions
-- rubyPackages_3_2.jekyll-spaceship
-- rubyPackages_3_2.jemoji
-- rubyPackages_3_2.loofah
-- rubyPackages_3_2.nokogiri
-- rubyPackages_3_2.rails
-- rubyPackages_3_2.rails-dom-testing
-- rubyPackages_3_2.rails-html-sanitizer
-- rubyPackages_3_2.railties
-- rubyPackages_3_2.reverse_markdown
-- rubyPackages_3_2.solargraph
-- rubyPackages_3_4.actioncable
-- rubyPackages_3_4.actionmailbox
-- rubyPackages_3_4.actionmailer
-- rubyPackages_3_4.actionpack
-- rubyPackages_3_4.actiontext
-- rubyPackages_3_4.actionview
-- rubyPackages_3_4.activestorage
-- rubyPackages_3_4.github-pages
-- rubyPackages_3_4.html-pipeline
-- rubyPackages_3_4.jbuilder
-- rubyPackages_3_4.jekyll-mentions
-- rubyPackages_3_4.jekyll-spaceship
-- rubyPackages_3_4.jemoji
-- rubyPackages_3_4.loofah
-- rubyPackages_3_4.nokogiri
-- rubyPackages_3_4.rails
-- rubyPackages_3_4.rails-dom-testing
-- rubyPackages_3_4.rails-html-sanitizer
-- rubyPackages_3_4.railties
-- rubyPackages_3_4.reverse_markdown
-- rubyPackages_3_4.solargraph
-- rubyPackages_3_5.actioncable
-- rubyPackages_3_5.actionmailbox
-- rubyPackages_3_5.actionmailer
-- rubyPackages_3_5.actionpack
-- rubyPackages_3_5.actiontext
-- rubyPackages_3_5.actionview
-- rubyPackages_3_5.activestorage
-- rubyPackages_3_5.github-pages
-- rubyPackages_3_5.html-pipeline
-- rubyPackages_3_5.jbuilder
-- rubyPackages_3_5.jekyll-mentions
-- rubyPackages_3_5.jekyll-spaceship
-- rubyPackages_3_5.jemoji
-- rubyPackages_3_5.loofah
-- rubyPackages_3_5.nokogiri
-- rubyPackages_3_5.rails
-- rubyPackages_3_5.rails-dom-testing
-- rubyPackages_3_5.rails-html-sanitizer
-- rubyPackages_3_5.railties
-- rubyPackages_3_5.reverse_markdown
-- rubyPackages_3_5.solargraph
-
----
-### `aarch64-darwin`
-
-  :x: 21 packages failed to build:
-
-- rubyPackages_3_1.actioncable
-- rubyPackages_3_1.actionmailbox
-- rubyPackages_3_1.actionmailer
-- rubyPackages_3_1.actionpack
-- rubyPackages_3_1.actiontext
-- rubyPackages_3_1.actionview
-- rubyPackages_3_1.activestorage
-- rubyPackages_3_1.github-pages
-- rubyPackages_3_1.html-pipeline
-- rubyPackages_3_1.jbuilder
-- rubyPackages_3_1.jekyll-mentions
-- rubyPackages_3_1.jekyll-spaceship
-- rubyPackages_3_1.jemoji
-- rubyPackages_3_1.loofah
-- rubyPackages_3_1.nokogiri
-- rubyPackages_3_1.rails
-- rubyPackages_3_1.rails-dom-testing
-- rubyPackages_3_1.rails-html-sanitizer
-- rubyPackages_3_1.railties
-- rubyPackages_3_1.reverse_markdown
-- rubyPackages_3_1.solargraph
-
-  :white_check_mark: 84 packages built:
-
-- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
-- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
-- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
-- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
-- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
-- rubyPackages.actionview (rubyPackages_3_3.actionview)
-- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
-- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
-- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
-- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
-- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
-- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
-- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
-- rubyPackages.loofah (rubyPackages_3_3.loofah)
-- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
-- rubyPackages.rails (rubyPackages_3_3.rails)
-- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
-- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
-- rubyPackages.railties (rubyPackages_3_3.railties)
-- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
-- solargraph (rubyPackages.solargraph)
-- rubyPackages_3_2.actioncable
-- rubyPackages_3_2.actionmailbox
-- rubyPackages_3_2.actionmailer
-- rubyPackages_3_2.actionpack
-- rubyPackages_3_2.actiontext
-- rubyPackages_3_2.actionview
-- rubyPackages_3_2.activestorage
-- rubyPackages_3_2.github-pages
-- rubyPackages_3_2.html-pipeline
-- rubyPackages_3_2.jbuilder
-- rubyPackages_3_2.jekyll-mentions
-- rubyPackages_3_2.jekyll-spaceship
-- rubyPackages_3_2.jemoji
-- rubyPackages_3_2.loofah
-- rubyPackages_3_2.nokogiri
-- rubyPackages_3_2.rails
-- rubyPackages_3_2.rails-dom-testing
-- rubyPackages_3_2.rails-html-sanitizer
-- rubyPackages_3_2.railties
-- rubyPackages_3_2.reverse_markdown
-- rubyPackages_3_2.solargraph
-- rubyPackages_3_4.actioncable
-- rubyPackages_3_4.actionmailbox
-- rubyPackages_3_4.actionmailer
-- rubyPackages_3_4.actionpack
-- rubyPackages_3_4.actiontext
-- rubyPackages_3_4.actionview
-- rubyPackages_3_4.activestorage
-- rubyPackages_3_4.github-pages
-- rubyPackages_3_4.html-pipeline
-- rubyPackages_3_4.jbuilder
-- rubyPackages_3_4.jekyll-mentions
-- rubyPackages_3_4.jekyll-spaceship
-- rubyPackages_3_4.jemoji
-- rubyPackages_3_4.loofah
-- rubyPackages_3_4.nokogiri
-- rubyPackages_3_4.rails
-- rubyPackages_3_4.rails-dom-testing
-- rubyPackages_3_4.rails-html-sanitizer
-- rubyPackages_3_4.railties
-- rubyPackages_3_4.reverse_markdown
-- rubyPackages_3_4.solargraph
-- rubyPackages_3_5.actioncable
-- rubyPackages_3_5.actionmailbox
-- rubyPackages_3_5.actionmailer
-- rubyPackages_3_5.actionpack
-- rubyPackages_3_5.actiontext
-- rubyPackages_3_5.actionview
-- rubyPackages_3_5.activestorage
-- rubyPackages_3_5.github-pages
-- rubyPackages_3_5.html-pipeline
-- rubyPackages_3_5.jbuilder
-- rubyPackages_3_5.jekyll-mentions
-- rubyPackages_3_5.jekyll-spaceship
-- rubyPackages_3_5.jemoji
-- rubyPackages_3_5.loofah
-- rubyPackages_3_5.nokogiri
-- rubyPackages_3_5.rails
-- rubyPackages_3_5.rails-dom-testing
-- rubyPackages_3_5.rails-html-sanitizer
-- rubyPackages_3_5.railties
-- rubyPackages_3_5.reverse_markdown
-- rubyPackages_3_5.solargraph
+GitHub: https://github.com/NixOS/nixpkgs/pull/450515
+base-commit: 285966fd0763c0d6c095c0618a064dc83eb08150
