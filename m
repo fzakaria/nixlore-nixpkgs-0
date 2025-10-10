@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510091 -> 0.1.202510101
-Date: Fri, 10 Oct 2025 08:14:34 +0000
-Message-ID: <450604.c3388786712@nixpkgs.nixlore.dev>
-In-Reply-To: <450604@nixpkgs.nixlore.dev>
-References: <450604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 141.0.3537.57 -> 141.0.3537.71
+Date: Fri, 10 Oct 2025 08:19:00 +0000
+Message-ID: <450606.r3321936423@nixpkgs.nixlore.dev>
+In-Reply-To: <450606@nixpkgs.nixlore.dev>
+References: <450606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450604#issuecomment-3388786712
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450606#pullrequestreview-3321936423
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450604`
-Commit: `a140f56d2ca4ce4f87d3544277a5e88fb1a1e58d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
