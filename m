@@ -1,39 +1,47 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] lomiri.lomiri-settings-components: 1.1.2 -> 1.1.3
-Date: Fri, 10 Oct 2025 22:34:00 +0000
-Message-ID: <450821.patch.c2b0633149e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] process-cpp: Fix CMake 4 compatibility
+Date: Fri, 10 Oct 2025 22:34:01 +0000
+Message-ID: <450821.patch.5bdcd060ed65@nixpkgs.nixlore.dev>
 In-Reply-To: <450821@nixpkgs.nixlore.dev>
 References: <450821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821/commits/c2b0633149e78da3c24b4bd9e50753b69205773c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821/commits/5bdcd060ed65318bb981b18b98cc16bd17f2ac03
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes fix for CMake 4 compatibility
 ---
- .../lomiri/qml/lomiri-settings-components/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/process-cpp/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/desktops/lomiri/qml/lomiri-settings-components/default.nix b/pkgs/desktops/lomiri/qml/lomiri-settings-components/default.nix
-index f07fe1731d68..15ca36fbe5fd 100644
---- a/pkgs/desktops/lomiri/qml/lomiri-settings-components/default.nix
-+++ b/pkgs/desktops/lomiri/qml/lomiri-settings-components/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/pr/process-cpp/package.nix b/pkgs/by-name/pr/process-cpp/package.nix
+index eb9638e74ab1..a23b2cf8cee8 100644
+--- a/pkgs/by-name/pr/process-cpp/package.nix
++++ b/pkgs/by-name/pr/process-cpp/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch2,
+   testers,
+   gitUpdater,
+   cmake,
+@@ -30,6 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-settings-components";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-settings-components";
-     rev = finalAttrs.version;
--    hash = "sha256-H7G3dzzitdyahB/MwgtfRBpo+qMOhmQSzN4EGYculks=";
-+    hash = "sha256-WKLdTiTVfgX9IAVPsRGx7GWBbYMI9iICXevzrfuHPGc=";
-   };
- 
++  patches = [
++    # Fix compat with CMake 4
++    # Remove when version > 3.0.2
++    (fetchpatch2 {
++      name = "0001-process-cpp-Bump-cmake_minimum_required-to-version-3.10.patch";
++      url = "https://gitlab.com/ubports/development/core/lib-cpp/process-cpp/-/commit/c374b62cb79d668505c1c8dc55edddc938a573ba.diff";
++      hash = "sha256-2H6f+EAR7p4mb0ReNl8LaosPVF/CNRm+PiYV7tkOQ/w=";
++    })
++  ];
++
    postPatch = ''
+     substituteInPlace data/process-cpp.pc.in \
+       --replace-fail 'libdir=''${exec_prefix}' 'libdir=''${prefix}' \
