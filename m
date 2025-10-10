@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] authelia: 4.39.10 -> 4.39.12
-Date: Fri, 10 Oct 2025 20:32:07 +0000
-Message-ID: <450787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authelia: 4.39.10 -> 4.39.12
+Date: Fri, 10 Oct 2025 20:32:08 +0000
+Message-ID: <450787.patch.cacb1b10e5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <450787@nixpkgs.nixlore.dev>
+References: <450787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450787/commits/cacb1b10e5d6f30f0c4b64513ff9f1f76acf81b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #450360.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5e1770aef6e8ab1d1c2a499d2a7579d66b096c99)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450787
-base-commit: c16b77cad945d45e480e4951e7e326ad1d97818a
+ pkgs/servers/authelia/sources.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/authelia/sources.nix b/pkgs/servers/authelia/sources.nix
+index 692905815d37..e11ab232d1cf 100644
+--- a/pkgs/servers/authelia/sources.nix
++++ b/pkgs/servers/authelia/sources.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub }:
+ rec {
+   pname = "authelia";
+-  version = "4.39.10";
++  version = "4.39.12";
+ 
+   src = fetchFromGitHub {
+     owner = "authelia";
+     repo = "authelia";
+     rev = "v${version}";
+-    hash = "sha256-v6KxDfl/dG4FEC/6V2io5jYlS6FY/WemnZJ7tpikpyM=";
++    hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
+   };
+-  vendorHash = "sha256-Gvk5AX0kyIYyFmgvb/TGCIEycTjtdxNLHk9sbrU5Ybw=";
+-  pnpmDepsHash = "sha256-0evGB5UYphBCrVN3/hJfNXJvDGSz77Cm/s7XW7JNU/o=";
++  vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
++  pnpmDepsHash = "sha256-uRwSpy/aZA4hG2rEY8hlD8pXJ7lvNoIa6a3VSZuZgcs=";
+ }
