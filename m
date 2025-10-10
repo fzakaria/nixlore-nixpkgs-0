@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: 1.2.0-unstable-2025-07-09 -> 1.2.0-unstable-2025-10-01
-Date: Fri, 10 Oct 2025 20:23:36 +0000
-Message-ID: <450302.merged.1760127816@nixpkgs.nixlore.dev>
-In-Reply-To: <450302@nixpkgs.nixlore.dev>
-References: <450302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant: 1.15.4 -> 1.15.5
+Date: Fri, 10 Oct 2025 20:23:48 +0000
+Message-ID: <450336.r3325831308@nixpkgs.nixlore.dev>
+In-Reply-To: <450336@nixpkgs.nixlore.dev>
+References: <450336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450336#pullrequestreview-3325831308
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caf0038f117a4298683a3909a6b03f8b481409c6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
