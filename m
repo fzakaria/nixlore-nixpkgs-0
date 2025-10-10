@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homer: 25.09.1 -> 25.10.1
-Date: Fri, 10 Oct 2025 20:39:57 +0000
-Message-ID: <450467.merged.1760128797@nixpkgs.nixlore.dev>
-In-Reply-To: <450467@nixpkgs.nixlore.dev>
-References: <450467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.57.2 -> 1.58.0
+Date: Fri, 10 Oct 2025 20:40:09 +0000
+Message-ID: <450463.r3325870337@nixpkgs.nixlore.dev>
+In-Reply-To: <450463@nixpkgs.nixlore.dev>
+References: <450463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450463#pullrequestreview-3325870337
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9946bb7fcf67920fcd42c1fcc788d9344c82608d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
