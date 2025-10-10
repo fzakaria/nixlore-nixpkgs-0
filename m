@@ -1,45 +1,22 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mountain-duck: 5.0.2.28022 -> 5.0.4.28064
-Date: Fri, 10 Oct 2025 23:48:10 +0000
-Message-ID: <450837.c3392602321@nixpkgs.nixlore.dev>
-In-Reply-To: <450837@nixpkgs.nixlore.dev>
-References: <450837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolved: add support for DNS-SD configuration files
+Date: Fri, 10 Oct 2025 23:49:15 +0000
+Message-ID: <450842.c3392603725@nixpkgs.nixlore.dev>
+In-Reply-To: <450842@nixpkgs.nixlore.dev>
+References: <450842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450837#issuecomment-3392602321
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450842#issuecomment-3392603725
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I can't get `nixosTests.avahi-with-resolved` to pass because of the following error but it doesn't seem related to my work
+```
+one # bash: line 1: avahi-resolve-host-name: command not found
+```
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I think we'd want the user to know they have to open the firewall for UDP 5353 for mDNS to work properly, I was trying to find a good name for an additional field but maybe just documenting it is enough
 
-Command: `nixpkgs-review pr 450837`
-Commit: [`c160e4dc58b22590813a23062b338dade59e5f9d`](https://github.com/NixOS/nixpkgs/commit/c160e4dc58b22590813a23062b338dade59e5f9d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c160e4dc58b22590813a23062b338dade59e5f9d..pull/450837/head))
-Merge: [`12fa600d377bbb24de532bd1359edfb9a7e32a99`](https://github.com/NixOS/nixpkgs/commit/12fa600d377bbb24de532bd1359edfb9a7e32a99)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18420926965
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mountain-duck
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mountain-duck
+Is this change significant enough for inclusion in the release notes?
