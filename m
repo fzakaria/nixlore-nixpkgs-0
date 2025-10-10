@@ -1,33 +1,17 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ntirpc: clean up postPatch
-Date: Fri, 10 Oct 2025 13:03:21 +0000
-Message-ID: <450676.patch.c2e34d5c2316@nixpkgs.nixlore.dev>
-In-Reply-To: <450676@nixpkgs.nixlore.dev>
-References: <450676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
+Date: Fri, 10 Oct 2025 13:10:50 +0000
+Message-ID: <450570.c3390010812@nixpkgs.nixlore.dev>
+In-Reply-To: <450570@nixpkgs.nixlore.dev>
+References: <450570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450676/commits/c2e34d5c2316ff965654ba3d2e5b96befd46dcd0
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3390010812
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nt/ntirpc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> but it's leaving a lot of users who use nix-shell/env/etc in the lurch
 
-diff --git a/pkgs/by-name/nt/ntirpc/package.nix b/pkgs/by-name/nt/ntirpc/package.nix
-index d1330e83c59e..e3f99bcc380c 100644
---- a/pkgs/by-name/nt/ntirpc/package.nix
-+++ b/pkgs/by-name/nt/ntirpc/package.nix
-@@ -29,8 +29,8 @@ stdenv.mkDerivation rec {
-       "cmake_minimum_required(VERSION 2.6.3)" \
-       "cmake_minimum_required(VERSION 3.10)"
- 
--    substituteInPlace ntirpc/netconfig.h --replace "/etc/netconfig" "$out/etc/netconfig"
--    sed '1i#include <assert.h>' -i src/work_pool.c
-+    substituteInPlace ntirpc/netconfig.h --replace-fail \
-+      "/etc/netconfig" "$out/etc/netconfig"
-   '';
- 
-   nativeBuildInputs = [ cmake ];
+What stops you from adding the same compatibility policy to your projects instead? These are really simple changes.
