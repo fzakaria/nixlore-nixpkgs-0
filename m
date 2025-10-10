@@ -1,25 +1,17 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yggdrasil-jumper: 0.3.1 -> 0.4.1, update module
-Date: Thu, 09 Oct 2025 18:51:15 +0000
-Message-ID: <441480.rc2417688188@nixpkgs.nixlore.dev>
-In-Reply-To: <441480.rc2415311737@nixpkgs.nixlore.dev>
-References: <441480@nixpkgs.nixlore.dev> <441480.rc2415311737@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 00:19:38 +0000
+Message-ID: <441480.r3320990551@nixpkgs.nixlore.dev>
+In-Reply-To: <441480@nixpkgs.nixlore.dev>
+References: <441480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441480#discussion_r2417688188
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441480#pullrequestreview-3320990551
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil-jumper.nix b/nixos/modules/services/networking/yggdrasil-jumper.nix
-> @@ -114,10 +126,22 @@ in
->      let
->        cfg = config.services.yggdrasil-jumper;
->  
-> +      wg = cfg.detectWireguard && (cfg.settings ? wireguard) && cfg.settings.wireguard;
-> +      wgExtraPkgs = ifEnable wg (
+Approved.
 
-Fixed. Thanks!
-
-P.S. I also squashed the formatting commit, since it essentially touches the same lines.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
