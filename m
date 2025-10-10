@@ -1,27 +1,15 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "wispl" <wispl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tev: 1.29 -> 2.5.2
-Date: Thu, 09 Oct 2025 16:35:09 +0000
-Message-ID: <428032.rc2417341765@nixpkgs.nixlore.dev>
-In-Reply-To: <428032.patch.f0fb6a65cf3b@nixpkgs.nixlore.dev>
-References: <428032@nixpkgs.nixlore.dev> <428032.patch.f0fb6a65cf3b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: add enable option for fwupd refresh timer
+Date: Fri, 10 Oct 2025 17:48:33 +0000
+Message-ID: <427967.c3391505146@nixpkgs.nixlore.dev>
+In-Reply-To: <427967@nixpkgs.nixlore.dev>
+References: <427967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428032#discussion_r2417341765
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427967#issuecomment-3391505146
+X-GitHub-Login: wispl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tev/package.nix b/pkgs/by-name/te/tev/package.nix
-> @@ -1,81 +1,91 @@
-> [...]
-> +    wayland
-> +    wayland-protocols
-> +    wayland-scanner
-> +    xorg.libX11
-> +    xorg.libXcursor
-> +    xorg.libXi
-> +    xorg.libXinerama
-> +    xorg.libXrandr
-
-Better to have `with xorg; [ ]` for these packages as the original version did by the DRY principle.
+Hello, sorry for the ping, what is the update on this?
