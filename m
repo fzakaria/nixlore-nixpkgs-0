@@ -1,71 +1,80 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "D7TUN6" <D7TUN6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sdrpp: fix cmake 4 compatibility
-Date: Fri, 10 Oct 2025 17:03:22 +0000
-Message-ID: <450737.patch.67b4fb02ab37@nixpkgs.nixlore.dev>
-In-Reply-To: <450737@nixpkgs.nixlore.dev>
-References: <450737@nixpkgs.nixlore.dev>
+Subject: reaper: fails to launch on x86_64-linux
+Date: Fri, 10 Oct 2025 17:05:13 +0000
+Message-ID: <450738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450737/commits/67b4fb02ab376d670bfb4b1cc91cce08d02bcb51
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450738
+X-GitHub-Login: D7TUN6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdrpp/cmake4.patch | 27 +++++++++++++++++++++++++++
- pkgs/by-name/sd/sdrpp/package.nix  |  7 ++++++-
- 2 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/sd/sdrpp/cmake4.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sd/sdrpp/cmake4.patch b/pkgs/by-name/sd/sdrpp/cmake4.patch
-new file mode 100644
-index 000000000000..c40373d99f6b
---- /dev/null
-+++ b/pkgs/by-name/sd/sdrpp/cmake4.patch
-@@ -0,0 +1,27 @@
-+diff --git a/core/libcorrect/CMakeLists.txt b/core/libcorrect/CMakeLists.txt
-+index 7fce281d..b709255f 100644
-+--- a/core/libcorrect/CMakeLists.txt
-++++ b/core/libcorrect/CMakeLists.txt
-+@@ -1,4 +1,4 @@
-+-cmake_minimum_required(VERSION 2.8)
-++cmake_minimum_required(VERSION 3.13)
-+ project(Correct C)
-+ include(CheckLibraryExists)
-+ include(CheckIncludeFiles)
-+diff --git a/misc_modules/discord_integration/discord-rpc/CMakeLists.txt b/misc_modules/discord_integration/discord-rpc/CMakeLists.txt
-+index 1dc1c913..e9924677 100644
-+--- a/misc_modules/discord_integration/discord-rpc/CMakeLists.txt
-++++ b/misc_modules/discord_integration/discord-rpc/CMakeLists.txt
-+@@ -1,4 +1,4 @@
-+-cmake_minimum_required (VERSION 3.2.0)
-++cmake_minimum_required (VERSION 3.13)
-+ project (DiscordRPC)
-+ 
-+ include(GNUInstallDirs)
-+@@ -11,4 +11,4 @@ file(GLOB_RECURSE ALL_SOURCE_FILES
-+ 
-+ # add subdirs
-+ 
-+-add_subdirectory(src)
-+\ No newline at end of file
-++add_subdirectory(src)
-diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
-index 50f4db7b9528..19bba205f0b5 100644
---- a/pkgs/by-name/sd/sdrpp/package.nix
-+++ b/pkgs/by-name/sd/sdrpp/package.nix
-@@ -83,7 +83,12 @@ stdenv.mkDerivation rec {
-     hash = git_hash;
-   };
- 
--  patches = [ ./runtime-prefix.patch ];
-+  patches = [
-+    ./runtime-prefix.patch
-+    # CMake 4 dropped support of versions lower than 3.5,
-+    # versions lower than 3.10 are deprecated.
-+    ./cmake4.patch
-+  ];
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
+- Unstable (25.11)
+
+### Describe the bug
+
+When i try to launch reaper after last channel update it fails with error:
+
+`Error loading '/nix/store/0nk9kf7hbqprnk7d7gncr5cy3q3ajb54-reaper-7.47/opt/REAPER/libSwell.so': /nix/store/0nk9kf7hbqprnk7d7gncr5cy3q3ajb54-reaper-7.47/opt/REAPER/libSwell.so: undefined symbol: g_unichar_get_script`
+
+### Steps to reproduce
+
+1) Use nixos-unstable with 2dad7af78a18 commit
+2) Install reaper via environment.systemPackages
+3) Run it
+
+### Expected behaviour
+
+Reaper opens normally and i can start working
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.1-cachyos, NixOS, 25.11 (Xantusia), 25.11.20251007.c9b6fb7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/npsan903n6s1f30nrip3fvqkmx8fxwgg-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+@atinba @ilian @orivej @uniquepointer @viraptor
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450738
