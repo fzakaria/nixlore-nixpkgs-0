@@ -1,35 +1,34 @@
-From: "dramforever" <dramforever@live.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inkex: Skip .inx file related tests
-Date: Fri, 10 Oct 2025 07:55:40 +0000
-Message-ID: <450599.patch.3cb9ae95839d@nixpkgs.nixlore.dev>
-In-Reply-To: <450599@nixpkgs.nixlore.dev>
-References: <450599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.mkdocs-drawio-exporter: modernize, python313Packages.mkdocs-gitlab: modernize
+Date: Fri, 10 Oct 2025 07:56:40 +0000
+Message-ID: <450593.c3388725582@nixpkgs.nixlore.dev>
+In-Reply-To: <450593@nixpkgs.nixlore.dev>
+References: <450593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450599/commits/3cb9ae95839d79ade94123bf3ff22a2485f9a9ff
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450593#issuecomment-3388725582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These fail on libxml2 >= 2.15 because schematron support is disabled.
-These should not affect runtime functionality since it's just testing
-that files in inkex are well-formed.
----
- pkgs/development/python-modules/inkex/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
-index 534aa8ae551d..2a77286bd94d 100644
---- a/pkgs/development/python-modules/inkex/default.nix
-+++ b/pkgs/development/python-modules/inkex/default.nix
-@@ -72,6 +72,9 @@ buildPythonPackage {
-     "tests/test_inkex_gui_window.py"
-     # Failed to find pixmap 'image-missing' in /build/source/tests/data/
-     "tests/test_inkex_gui_pixmaps.py"
-+    # Fails with libxml2 >= 2.15 with "lxml.etree was compiled without Schematron support"
-+    "inkex/tester/test_inx_file.py"
-+    "tests/test_inkex_inx.py"
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450593`
+Commit: `7ffa8dc33e0209308d92e39e298ed06aab57477f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python312Packages.mkdocs-gitlab
+- python312Packages.mkdocs-gitlab.dist
+- python313Packages.mkdocs-drawio-exporter
+- python313Packages.mkdocs-drawio-exporter.dist
+- python313Packages.mkdocs-gitlab
+- python313Packages.mkdocs-gitlab.dist
