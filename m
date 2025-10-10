@@ -1,17 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lincity, lincity-ng: move to by-name, modernize, adopt
-Date: Fri, 10 Oct 2025 10:36:58 +0000
-Message-ID: <450319.c3389294216@nixpkgs.nixlore.dev>
-In-Reply-To: <450319@nixpkgs.nixlore.dev>
-References: <450319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueutil: 2.12.0 -> 2.13.0
+Date: Fri, 10 Oct 2025 10:51:41 +0000
+Message-ID: <450284.r3322595466@nixpkgs.nixlore.dev>
+In-Reply-To: <450284@nixpkgs.nixlore.dev>
+References: <450284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450319#issuecomment-3389294216
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450284#pullrequestreview-3322595466
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you want to add yourself as maintainer to `lincity-ng` too, you are welcome to.
+Approved.
 
-Thank you! I probably will do that later.
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
