@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.6.0 -> 4.6.1
-Date: Fri, 10 Oct 2025 07:50:34 +0000
-Message-ID: <449941.merged.1760082634@nixpkgs.nixlore.dev>
-In-Reply-To: <449941@nixpkgs.nixlore.dev>
-References: <449941@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pamix
+Date: Fri, 10 Oct 2025 07:59:46 +0000
+Message-ID: <449883.closed.1760083186@nixpkgs.nixlore.dev>
+In-Reply-To: <449883@nixpkgs.nixlore.dev>
+References: <449883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449941
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449883
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5243c528fafaafe7dcaf2f4599eef8ea582eb1fc.
+Closed.
