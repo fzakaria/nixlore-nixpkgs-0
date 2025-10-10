@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 6670 -> 6729
-Date: Fri, 10 Oct 2025 23:36:52 +0000
-Message-ID: <450836.c3392590054@nixpkgs.nixlore.dev>
-In-Reply-To: <450836@nixpkgs.nixlore.dev>
-References: <450836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: remove workaround for local-ai
+Date: Fri, 10 Oct 2025 23:38:25 +0000
+Message-ID: <450840.c3392591573@nixpkgs.nixlore.dev>
+In-Reply-To: <450840@nixpkgs.nixlore.dev>
+References: <450840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450836#issuecomment-3392590054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450840#issuecomment-3392591573
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 450836 --package llama-cpp.passthru.tests`
-Commit: `abf0f41b3f57c4a43fdf406dc5082d605b23e70c`
+Command: `nixpkgs-review pr 450840 --package llama-cpp.passthru.tests`
+Commit: `3084908a0790a885b3cb910ac0497456689705b4`
 
 ---
 ### `x86_64-linux`
