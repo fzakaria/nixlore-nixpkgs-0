@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: 0-unstable-2025-05-17 -> 0-unstable-2025-09-19
-Date: Fri, 10 Oct 2025 22:22:24 +0000
-Message-ID: <450639.c3392477874@nixpkgs.nixlore.dev>
-In-Reply-To: <450639@nixpkgs.nixlore.dev>
-References: <450639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu-go: 6.11.0 -> 6.13.1
+Date: Fri, 10 Oct 2025 22:22:49 +0000
+Message-ID: <450813.c3392478497@nixpkgs.nixlore.dev>
+In-Reply-To: <450813@nixpkgs.nixlore.dev>
+References: <450813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450639#issuecomment-3392477874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450813#issuecomment-3392478497
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 450639`
-Commit: [`7ea862664fcdf95b53910326292ced87adfed96c`](https://github.com/NixOS/nixpkgs/commit/7ea862664fcdf95b53910326292ced87adfed96c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ea862664fcdf95b53910326292ced87adfed96c..pull/450639/head))
-Merge: [`2862ec713edbe0df7e86086b1d4974ecc6af51b7`](https://github.com/NixOS/nixpkgs/commit/2862ec713edbe0df7e86086b1d4974ecc6af51b7)
+Command: `nixpkgs-review pr 450813`
+Commit: [`ce4e6da3123ccd6d3940ca1b6795b42d4253af7b`](https://github.com/NixOS/nixpkgs/commit/ce4e6da3123ccd6d3940ca1b6795b42d4253af7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce4e6da3123ccd6d3940ca1b6795b42d4253af7b..pull/450813/head))
+Merge: [`af858b3bfe96e86e6b249b84eba741b5b3c78d2d`](https://github.com/NixOS/nixpkgs/commit/af858b3bfe96e86e6b249b84eba741b5b3c78d2d)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18419419510
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18419403197
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- linux-wallpaperengine
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 3 packages built:
+
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
