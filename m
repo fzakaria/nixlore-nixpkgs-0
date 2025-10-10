@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dolibarr: support PostgreSQL + H2O
-Date: Fri, 10 Oct 2025 11:09:56 +0000
-Message-ID: <449173.rc2419485663@nixpkgs.nixlore.dev>
-In-Reply-To: <449173.patch.9427b8aeda42@nixpkgs.nixlore.dev>
-References: <449173@nixpkgs.nixlore.dev> <449173.patch.9427b8aeda42@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 11:12:23 +0000
+Message-ID: <449173.rc2419496868@nixpkgs.nixlore.dev>
+In-Reply-To: <449173.rc2419485663@nixpkgs.nixlore.dev>
+References: <449173@nixpkgs.nixlore.dev> <449173.rc2419485663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449173#discussion_r2419485663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449173#discussion_r2419496868
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > +    h2o = mkOption {
 
-Shouldn't we add en `enable` option instead of relying on `cfg.h2o != null`?
+EDIT: you wanted to mimic the `nginx` logic... Makes sense.
