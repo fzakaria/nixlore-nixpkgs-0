@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.99.0 -> 0.99.1
-Date: Fri, 10 Oct 2025 15:55:55 +0000
-Message-ID: <450261.merged.1760111755@nixpkgs.nixlore.dev>
-In-Reply-To: <450261@nixpkgs.nixlore.dev>
-References: <450261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.full: 1.0.16 -> 1.0.17
+Date: Fri, 10 Oct 2025 15:56:37 +0000
+Message-ID: <450553.r3324470422@nixpkgs.nixlore.dev>
+In-Reply-To: <450553@nixpkgs.nixlore.dev>
+References: <450553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450261
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450553#pullrequestreview-3324470422
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea8582f8cb4b827e386b5d3fd6b3b69555c744bb.
+Approved.
+
+Tested and works fine.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
