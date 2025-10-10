@@ -1,113 +1,77 @@
-From: "0xb10c" <b10c@b10c.me>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoind: 29.1 -> 30.0
-Date: Fri, 10 Oct 2025 07:21:49 +0000
-Message-ID: <450583.patch.c0dcd29d6dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <450583@nixpkgs.nixlore.dev>
-References: <450583@nixpkgs.nixlore.dev>
+Subject: Build failure: alglib
+Date: Fri, 10 Oct 2025 07:25:43 +0000
+Message-ID: <450584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450583/commits/c0dcd29d6dcfc6a39d64915d5952dab002aa6f97
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450584
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/bitcoin/default.nix           | 21 ++++++++-----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 10 insertions(+), 13 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
-index 2a1b52daceb7..f5b50ca22455 100644
---- a/pkgs/applications/blockchains/bitcoin/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin/default.nix
-@@ -12,10 +12,10 @@
-   libevent,
-   zeromq,
-   zlib,
--  db48,
-   sqlite,
-   qrencode,
-   libsystemtap,
-+  capnproto,
-   qtbase ? null,
-   qttools ? null,
-   python3,
-@@ -29,7 +29,7 @@
-   # The list can be found at https://github.com/bitcoin-core/guix.sigs/tree/main/builder-keys
-   builderKeys ? [
-     "152812300785C96444D3334D17565732E08E5E41" # achow101.gpg
--    "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
-+    #"9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
-     "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg
-     "6B002C6EA3F91B1B0DF0C9BC8F617F1200A6D25C" # glozow.gpg
-     "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg
-@@ -45,14 +45,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = if withGui then "bitcoin" else "bitcoind";
--  version = "29.1";
-+  version = "30.0";
- 
-   src = fetchurl {
-     urls = [
--      "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/bitcoin-${finalAttrs.version}.tar.gz"
--    ];
-+        "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/bitcoin-${finalAttrs.version}.tar.gz"
-+      ];
-     # hash retrieved from signed SHA256SUMS
--    sha256 = "067f624ae273b0d85a1554ffd7c098923351a647204e67034df6cc1dfacfa06b";
-+    sha256 = "9b472a4d51dfed9aa9d0ded2cb8c7bcb9267f8439a23a98f36eb509c1a5e6974";
-   };
- 
-   nativeBuildInputs = [
-@@ -71,11 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libevent
-     zeromq
-     zlib
-+    capnproto
-   ]
-   ++ lib.optionals enableTracing [ libsystemtap ]
-   ++ lib.optionals withWallet [ sqlite ]
--  # building with db48 (for legacy descriptor wallet support) is broken on Darwin
--  ++ lib.optionals (withWallet && !stdenv.hostPlatform.isDarwin) [ db48 ]
-   ++ lib.optionals withGui [
-     qrencode
-     qtbase
-@@ -93,12 +92,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       checksums = fetchurl {
-         url = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/SHA256SUMS";
--        hash = "sha256-teQ02vm875Isks9sBC2HV3Zo78W+UkXGH9zgyNhOnQs=";
-+        hash = "sha256-fakeq2av2nOnyKGJbe1yH9DK18lRF3+hbnIn6f2XVyM=";
-       };
- 
-       signatures = fetchurl {
-         url = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/SHA256SUMS.asc";
--        hash = "sha256-hyk57QyGJnrjuuGRmvfOhVAx9Nru93e8bfah5fSVcmg=";
-+        hash = "sha256-fakeJsektAxubVluXm6i6A+1OJ/qzJUxWKjzMHw591U=";
-       };
- 
-       verifyBuilderKeys =
-@@ -151,8 +150,6 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_BENCH" false)
-     (lib.cmakeBool "WITH_ZMQ" true)
--    # building with db48 (for legacy wallet support) is broken on Darwin
--    (lib.cmakeBool "WITH_BDB" (withWallet && !stdenv.hostPlatform.isDarwin))
-     (lib.cmakeBool "WITH_USDT" enableTracing)
-   ]
-   ++ lib.optionals (!finalAttrs.doCheck) [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4396829efcb..e1d6effc221a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13500,7 +13500,7 @@ with pkgs;
-     withGui = false;
-   };
- 
--  bitcoin = libsForQt5.callPackage ../applications/blockchains/bitcoin {
-+  bitcoin = qt6Packages.callPackage ../applications/blockchains/bitcoin {
-     withGui = true;
-     inherit (darwin) autoSignDarwinBinariesHook;
-   };
+- Unstable (25.11)
+
+### Steps to reproduce
+
+nix-shell -p alglib
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/308954119
+
+### Relevant log output
+```console
+CMake Error at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 has been removed from CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+```
+### Additional context
+
+Cmake 4 fix needed. Tracking bug: #445447
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.9-zen1, NixOS, 25.11 (Xantusia), 25.11pre870157.7df7ff7d8e00`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos"`
+ - channels(linus): `"home-manager, nixpkgs"`
+ - nixpkgs: `/nix/store/wbsaxnpxlhlnz7vb49sxyd1s4jcxyphi-nixos/nixos`
+
+### Notify maintainers
+
+@paperdigits
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450584
