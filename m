@@ -1,30 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpi4py: follow upstream checkPhase
-Date: Fri, 10 Oct 2025 23:18:32 +0000
-Message-ID: <449436.c3392562763@nixpkgs.nixlore.dev>
-In-Reply-To: <449436@nixpkgs.nixlore.dev>
-References: <449436@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox
+Date: Fri, 10 Oct 2025 23:44:48 +0000
+Message-ID: <449343.c3392598297@nixpkgs.nixlore.dev>
+In-Reply-To: <449343@nixpkgs.nixlore.dev>
+References: <449343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#issuecomment-3392562763
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449343#issuecomment-3392598297
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~cc @NixOS/darwin-core~~ sorry for the wrong pin.
-What's the diff between hydra darwin build machine, github darwin build machine, users' local darwin build machine.
-Why legacyPackages.aarch64-darwin.python313Packages.mpi4py failed only on hydra platform.
+looks like same issue as #450263 
 
-As far as i have tested, we can get hostname even in darwin sandbox enrionment via
-```
-python3 -c "import socket; print(socket.gethostname())"
-```
-I guess nix hdyra darwin build machine set their hostname to empty string with a blank placeholder ' '. That's why we failed in
-```
-host = socket.gethostname()
-addrinfo = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
-```
-cause the host string is ' ', and getaddrinfo complain host not provided.
-
-cc @NixOS/infra can we set hostname to localhost via `sudo scutil --set HostName 'localhost'` on enormous-catfish.mac.nixos.org
+seems like other distros applied [this](https://salsa.debian.org/pkg-virtualbox-team/virtualbox/-/blob/master/debian/patches/new-curl.patch?ref_type=heads) patch to fix it... though i'm not sure if that patch made it upstream or not yet, didn't look into it
