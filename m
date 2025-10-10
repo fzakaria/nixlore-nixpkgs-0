@@ -1,19 +1,29 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdrpp: 1.1.0-unstable-2024-01-22 -> 1.2.1-unstable-2025-10-09
-Date: Fri, 10 Oct 2025 17:10:33 +0000
-Message-ID: <450737.c3391282236@nixpkgs.nixlore.dev>
-In-Reply-To: <450737@nixpkgs.nixlore.dev>
-References: <450737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
+Date: Fri, 10 Oct 2025 17:13:25 +0000
+Message-ID: <450602.rc2421303699@nixpkgs.nixlore.dev>
+In-Reply-To: <450602.patch.447150af5019@nixpkgs.nixlore.dev>
+References: <450602@nixpkgs.nixlore.dev> <450602.patch.447150af5019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450737#issuecomment-3391282236
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2421303699
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the cherry-picked commit.
+> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
+> @@ -49,13 +49,15 @@ buildPythonPackage {
+> [...]
+>        version = "0.24.0";
+>        src = fetchPypi {
+>          inherit version;
+>          inherit (tree-sitter) pname;
+>          hash = "sha256-q9la9lyi9Pfso1Y0M5HtZp52Tzd0i1NSlG8A9/x45zQ=";
+>        };
+> +      # No tests in the pypi source
+> +      doCheck = false;
 
-~I'm marking this as draft until #449871 gets merged.~
+Fetching from github would also be fine, probably preferable. Assuming it has the required tag.
 
-The build will fail until #449871 gets merged. This shouldn't be a blocker as these pull requests don't collide.
+I only used fetchPypi because it matched what the base package was using at the time.
