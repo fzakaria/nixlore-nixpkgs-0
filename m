@@ -1,17 +1,17 @@
-From: "Allsimon" <Allsimon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
-Date: Fri, 10 Oct 2025 08:48:23 +0000
-Message-ID: <446904.c3388927518@nixpkgs.nixlore.dev>
-In-Reply-To: <446904@nixpkgs.nixlore.dev>
-References: <446904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README: mention GitHub team creation
+Date: Fri, 10 Oct 2025 15:50:12 +0000
+Message-ID: <446969.c3390881414@nixpkgs.nixlore.dev>
+In-Reply-To: <446969@nixpkgs.nixlore.dev>
+References: <446969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#issuecomment-3388927518
-X-GitHub-Login: Allsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446969#issuecomment-3390881414
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works :) 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-![IMG_1178(1)](https://github.com/user-attachments/assets/31d9690e-d755-4b56-bb8f-6e20d012df2b)
+https://discourse.nixos.org/t/nixpkgs-core-team-update-2025-10-10/70730/1
