@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irpf: 2025-1.6 -> 2025-1.7
-Date: Fri, 10 Oct 2025 16:29:38 +0000
-Message-ID: <450728.patch.3bf68389cd4b@nixpkgs.nixlore.dev>
-In-Reply-To: <450728@nixpkgs.nixlore.dev>
-References: <450728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LAStools: 2.0.3 -> 2.0.3-unstable-2025-09-15 and fix build with cmake 4
+Date: Fri, 10 Oct 2025 16:30:46 +0000
+Message-ID: <450710.rc2421144511@nixpkgs.nixlore.dev>
+In-Reply-To: <450710.patch.8f7a3ecc57b7@nixpkgs.nixlore.dev>
+References: <450710@nixpkgs.nixlore.dev> <450710.patch.8f7a3ecc57b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450728/commits/3bf68389cd4bbacfed8185b8d5d0a489e6ffa447
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450710#discussion_r2421144511
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irpf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/la/LAStools/package.nix b/pkgs/by-name/la/LAStools/package.nix
+> @@ -5,15 +5,15 @@
+> [...]
+> +  version = "2.0.3-unstable-2025-09-15";
+>  
+>    src = fetchFromGitHub {
+>      owner = "LAStools";
+>      repo = "LAStools";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-IyZjM8YvIVB0VPNuEhmHHw7EuKw5RanB2qhCnBD1fRY=";
+> +    rev = "718f0032e14499a0fa54f6ecef483ab98a6da286";
 
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index cbeab7c8d75a..b732787210f1 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "irpf";
--  version = "2025-1.6";
-+  version = "2025-1.7";
- 
-   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
-   # Para outros sistemas operacionais -> Multi
-@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
--      hash = "sha256-U2HweRi6acrmMT+9B1263mhGIn/84Z6JeqKP6XvTeXE=";
-+      hash = "sha256-VLB/Ni+sZ0Xugh3v7vb4rqTlAZz3eHU33lbljCX3Yic=";
-     };
- 
-   passthru.updateScript = writeScript "update-irpf" ''
+No, let's stay on a released version please. Let's use `fetchPatch` with [this URL](https://patch-diff.githubusercontent.com/raw/LAStools/LAStools/pull/234.diff). I didn't test but it looks like the fix we want. 
+
+In a comment, let's put a `# see https://patch-diff.githubusercontent.com/raw/LAStools/LAStools/pull/234`, and next time we update, we'll just have to remove that part.
