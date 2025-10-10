@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcard: 0.7.1 -> 0.7.2
-Date: Fri, 10 Oct 2025 00:36:01 +0000
-Message-ID: <450509.patch.a6deff0010ed@nixpkgs.nixlore.dev>
-In-Reply-To: <450509@nixpkgs.nixlore.dev>
-References: <450509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-handler: 0.3.16 -> 0.4.1
+Date: Fri, 10 Oct 2025 00:36:28 +0000
+Message-ID: <450504.c3387878934@nixpkgs.nixlore.dev>
+In-Reply-To: <450504@nixpkgs.nixlore.dev>
+References: <450504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450509/commits/a6deff0010edd4eacd18ff57d94da4b222e89239
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450504#issuecomment-3387878934
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qc/qcard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qc/qcard/package.nix b/pkgs/by-name/qc/qcard/package.nix
-index 2b16fc335a70..14445cc30fd9 100644
---- a/pkgs/by-name/qc/qcard/package.nix
-+++ b/pkgs/by-name/qc/qcard/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "qcard";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromSourcehut {
-     owner = "~psic4t";
-     repo = "qcard";
-     rev = version;
--    hash = "sha256-OwmJSeAOZTX7jMhoLHSIJa0jR8zCadISQF/PqFqltRY=";
-+    hash = "sha256-9LLinUIPzvNItzz4LZpUg0zIwzwtDC9k19BQb7Ers5Q=";
-   };
- 
-   vendorHash = null;
+@NixOS/nixpkgs-merge-bot merge
