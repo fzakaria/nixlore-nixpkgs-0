@@ -1,31 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-sse: backport patch for pytest-asyncio 1.0 compat
-Date: Fri, 10 Oct 2025 15:55:09 +0000
-Message-ID: <450703.c3390907716@nixpkgs.nixlore.dev>
-In-Reply-To: <450703@nixpkgs.nixlore.dev>
-References: <450703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.130.0 -> 2.130.1
+Date: Fri, 10 Oct 2025 15:56:35 +0000
+Message-ID: <450702.r3324469949@nixpkgs.nixlore.dev>
+In-Reply-To: <450702@nixpkgs.nixlore.dev>
+References: <450702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450703#issuecomment-3390907716
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450702#pullrequestreview-3324469949
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450703`
-Commit: `41511c92fd2592b4ea6127c599e39748a47c1ef7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.mcp_server
-- python312Packages.aiohttp-sse
-- python312Packages.aiohttp-sse.dist
-- python313Packages.aiohttp-sse
-- python313Packages.aiohttp-sse.dist
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
