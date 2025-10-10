@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyupgrade: 3.20.0 -> 3.21.0
-Date: Fri, 10 Oct 2025 20:40:36 +0000
-Message-ID: <450511.r3325871131@nixpkgs.nixlore.dev>
-In-Reply-To: <450511@nixpkgs.nixlore.dev>
-References: <450511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp: 1.36.0 -> 1.37.0
+Date: Fri, 10 Oct 2025 20:42:08 +0000
+Message-ID: <450489.merged.1760128928@nixpkgs.nixlore.dev>
+In-Reply-To: <450489@nixpkgs.nixlore.dev>
+References: <450489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450511#pullrequestreview-3325871131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450489
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 641df9828f299be68324c5b8f239b93aff65c86d.
