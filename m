@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.kodi-platform: 17.1 -> 20250416
-Date: Fri, 10 Oct 2025 00:27:18 +0000
-Message-ID: <450503.merged.1760056038@nixpkgs.nixlore.dev>
-In-Reply-To: <450503@nixpkgs.nixlore.dev>
-References: <450503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 25.09.30.01 -> 25.10.08.01
+Date: Fri, 10 Oct 2025 00:28:34 +0000
+Message-ID: <450506.c3387867081@nixpkgs.nixlore.dev>
+In-Reply-To: <450506@nixpkgs.nixlore.dev>
+References: <450506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450503
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450506#issuecomment-3387867081
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96c3e64479eed8a18310a3366f87890e72522061.
+@NixOS/nixpkgs-merge-bot merge
