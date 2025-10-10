@@ -1,55 +1,45 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernelshark: fix build with cmake4
-Date: Fri, 10 Oct 2025 13:48:36 +0000
-Message-ID: <450681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernelshark: fix build with cmake4
+Date: Fri, 10 Oct 2025 13:48:37 +0000
+Message-ID: <450681.patch.5ed8b2d0f168@nixpkgs.nixlore.dev>
+In-Reply-To: <450681@nixpkgs.nixlore.dev>
+References: <450681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450681/commits/5ed8b2d0f168494f6bfcf2b6f6c875588e17c78d
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #445447.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/trace-cmd/kernelshark.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450681
-base-commit: 4d49a5ca803cf30bcb694ae19022f94e716725f5
+diff --git a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
+index 5ab8049a50cf..003b2a006aa7 100644
+--- a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
++++ b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
+@@ -15,6 +15,7 @@
+   freefont_ttf,
+   wrapQtAppsHook,
+   qtwayland,
++  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -26,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-OT6ClyZRE+pxWwm+sfzvN3CnoCIyxcAiVsi1fdzaT4M=";
+   };
+ 
++  patches = [
++    # kernelshark: Allow building with CMake 4+
++    (fetchpatch {
++      url = "https://lore.kernel.org/linux-trace-devel/20251010131715.1123934-1-michal.sojka@cvut.cz/raw";
++      hash = "sha256-hT+EhauFlQGjhXyq7Z9FwjS3C+0Jlz6n5BDKCXwzBCc=";
++    })
++  ];
++
+   outputs = [ "out" ];
+ 
+   nativeBuildInputs = [
