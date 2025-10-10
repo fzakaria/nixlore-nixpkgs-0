@@ -1,16 +1,15 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Add /run/wrappers/bin to the script PATH. Some commands (e.g. smart) rely on being able to run sudo
-Date: Fri, 10 Oct 2025 08:07:03 +0000
-Message-ID: <450151.c3388759810@nixpkgs.nixlore.dev>
-In-Reply-To: <450151@nixpkgs.nixlore.dev>
-References: <450151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapyremote: fix build for cmake 4
+Date: Fri, 10 Oct 2025 08:07:29 +0000
+Message-ID: <450314.c3388761128@nixpkgs.nixlore.dev>
+In-Reply-To: <450314@nixpkgs.nixlore.dev>
+References: <450314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450151#issuecomment-3388759810
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450314#issuecomment-3388761128
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a bit of grepping the repo it seems I would need both /run/wrappers and current system/sbin to get these working.
-I’ll look through zfs scripts to see if there are any other dependencies / test all of them for the next PR
+The new commit is backporting the upstream patch now.
