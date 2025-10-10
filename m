@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 25.09.30.01 -> 25.10.08.01
-Date: Fri, 10 Oct 2025 00:28:41 +0000
-Message-ID: <450506.c3387867252@nixpkgs.nixlore.dev>
-In-Reply-To: <450506@nixpkgs.nixlore.dev>
-References: <450506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yara-x: 1.7.1 -> 1.8.1
+Date: Fri, 10 Oct 2025 00:29:43 +0000
+Message-ID: <450380.merged.1760056183@nixpkgs.nixlore.dev>
+In-Reply-To: <450380@nixpkgs.nixlore.dev>
+References: <450380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450506#issuecomment-3387867252
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450380
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Merged into master as 199e94e94e26a6cf0c2ffbc500087d1c02100ae6.
