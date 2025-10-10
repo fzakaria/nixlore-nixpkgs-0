@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-apt: 2.9.9 -> 3.1.0
-Date: Fri, 10 Oct 2025 23:49:43 +0000
-Message-ID: <450845.patch.85622c9ca4ef@nixpkgs.nixlore.dev>
-In-Reply-To: <450845@nixpkgs.nixlore.dev>
-References: <450845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wyoming: 1.7.2 -> 1.8.0
+Date: Fri, 10 Oct 2025 23:51:30 +0000
+Message-ID: <450844.c3392605961@nixpkgs.nixlore.dev>
+In-Reply-To: <450844@nixpkgs.nixlore.dev>
+References: <450844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450845/commits/85622c9ca4efd82c8ef2cd9d8ce2c5163deae054
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450844#issuecomment-3392605961
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-apt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-apt/default.nix b/pkgs/development/python-modules/python-apt/default.nix
-index 316a3f8eb9e3..9df487e14ac0 100644
---- a/pkgs/development/python-modules/python-apt/default.nix
-+++ b/pkgs/development/python-modules/python-apt/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "apt";
--  version = "2.9.9";
-+  version = "3.1.0";
- 
-   pyproject = true;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "apt-team";
-     repo = "python-apt";
-     tag = version;
--    hash = "sha256-3mRMqbhKy5CYwpSttq8MgXY147Ov3lPuZaTjUMtmHik=";
-+    hash = "sha256-ISvPBBvo6PGYsGS/tKsBEOAEviuFRj5rgydJ5BQ1f+4=";
-   };
- 
-   buildInputs = [ apt.dev ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450844`
+Commit: `d433c6fba11950459b959a31dadabcf0dedba170`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- home-assistant-component-tests.wyoming
+- python312Packages.swagger-ui-py
+- python312Packages.swagger-ui-py.dist
+- python312Packages.wyoming
+- python312Packages.wyoming.dist
+- python313Packages.swagger-ui-py
+- python313Packages.swagger-ui-py.dist
+- python313Packages.wyoming
+- python313Packages.wyoming.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+- wyoming-piper
+- wyoming-piper.dist
+- wyoming-satellite
+- wyoming-satellite.dist
