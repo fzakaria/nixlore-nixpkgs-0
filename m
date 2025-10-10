@@ -1,57 +1,35 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: disable shellcheck false positive
-Date: Fri, 10 Oct 2025 17:35:29 +0000
-Message-ID: <450744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: disable shellcheck false positive
+Date: Fri, 10 Oct 2025 17:35:30 +0000
+Message-ID: <450744.patch.28076435d80c@nixpkgs.nixlore.dev>
+In-Reply-To: <450744@nixpkgs.nixlore.dev>
+References: <450744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450744/commits/28076435d80ce1eb5e18f9484e19675eb80642a2
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The word splitting is really desired here. Actually a minor quoting issue remains due to potential variable substitution and glob expansion, but with the real qemu package this does not happen in practice.
+The word splitting is really desired here. Actually a minor quoting issue
+remains due to potential variable substitution and glob expansion, but with the
+real qemu package this does not happen in practice.
 
 Fixes: https://github.com/NixOS/nixpkgs/issues/449989
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/virtualisation/libvirtd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450744
-base-commit: 85b873a8174305d470e7b6fa34a3b573c098aa25
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index b4a5e1cebc49..afd75254cff8 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -480,6 +480,7 @@ in
+         ln -s --force ${cfg.qemu.package}/bin/qemu-pr-helper /run/${dirName}/nix-helpers/
+ 
+         # Symlink to OVMF firmware code and variable template images distributed with QEMU
++        # shellcheck disable=SC2046
+         cp -sfv $(
+           ${pkgs.jq}/bin/jq -rs \
+             '[.[] | .mapping.executable.filename, .mapping."nvram-template".filename] | unique | .[]' \
