@@ -1,19 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: fix configureNginx, set path per default, adjust nginx group
-Date: Fri, 10 Oct 2025 13:54:52 +0000
-Message-ID: <450350.r3323721601@nixpkgs.nixlore.dev>
-In-Reply-To: <450350@nixpkgs.nixlore.dev>
-References: <450350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.attrsets: remove deprecated names
+Date: Fri, 10 Oct 2025 14:06:56 +0000
+Message-ID: <450404.c3390345764@nixpkgs.nixlore.dev>
+In-Reply-To: <450404@nixpkgs.nixlore.dev>
+References: <450404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450350#pullrequestreview-3323721601
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450404#issuecomment-3390345764
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on my instance on 25.05. Works as expected.
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+I don't think we have a policy for this, but my personal preference is to not bother with release notes, because nobody reads them, and instead use `throw`'s, which are directly relevant to the people still using these functions (if any).
