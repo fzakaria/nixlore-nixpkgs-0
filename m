@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reproxy: fix build on x86_64-darwin
-Date: Fri, 10 Oct 2025 15:52:07 +0000
-Message-ID: <448459.merged.1760111527@nixpkgs.nixlore.dev>
-In-Reply-To: <448459@nixpkgs.nixlore.dev>
-References: <448459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fstrim: enable Persistent and RandomizedDelaySec
+Date: Fri, 10 Oct 2025 16:13:12 +0000
+Message-ID: <448477.c3390994563@nixpkgs.nixlore.dev>
+In-Reply-To: <448477@nixpkgs.nixlore.dev>
+References: <448477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448459
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448477#issuecomment-3390994563
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a31ccec1cb7806cd1ad0daeb5f542c15604124a7.
+I'm not denying that.
+
+But, in that case, just writing `Persistent=yes` in the config block is sufficient, right? I see no need for an option?
