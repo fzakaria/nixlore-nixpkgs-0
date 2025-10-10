@@ -1,22 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
-Date: Fri, 10 Oct 2025 06:29:00 +0000
-Message-ID: <448839.rc2418632545@nixpkgs.nixlore.dev>
-In-Reply-To: <448839.rc2404673293@nixpkgs.nixlore.dev>
-References: <448839@nixpkgs.nixlore.dev> <448839.rc2404673293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.2 -> 2.48.4
+Date: Fri, 10 Oct 2025 07:34:16 +0000
+Message-ID: <448942.c3388655019@nixpkgs.nixlore.dev>
+In-Reply-To: <448942@nixpkgs.nixlore.dev>
+References: <448942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#discussion_r2418632545
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448942#issuecomment-3388655019
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -1125,4 +1125,29 @@ optionalAttrs allowAliases aliases
->      else
->        throw "pkgs.formats.xml: Unknown format: ${format}";
->  
-> +  plist =
+> Filed [docling-project/docling-parse#172](https://github.com/docling-project/docling-parse/issues/172) for the compilation error.
 
-Yeah that's reasonable, this format is pretty much limited to Apple-related things.
+Thanks!
