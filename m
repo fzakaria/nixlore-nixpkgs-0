@@ -1,15 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.xknx: 3.9.0 -> 3.9.1
-Date: Fri, 10 Oct 2025 19:28:08 +0000
-Message-ID: <450755.merged.1760124488@nixpkgs.nixlore.dev>
-In-Reply-To: <450755@nixpkgs.nixlore.dev>
-References: <450755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meowhttp: init at 1.0
+Date: Fri, 10 Oct 2025 19:28:20 +0000
+Message-ID: <450762.rc2421854214@nixpkgs.nixlore.dev>
+In-Reply-To: <450762.patch.28400df3e934@nixpkgs.nixlore.dev>
+References: <450762@nixpkgs.nixlore.dev> <450762.patch.28400df3e934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450762#discussion_r2421854214
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130fd908d8624d27ec77c732cb4c90b3397d31ef.
+> diff --git a/pkgs/by-name/me/meowhttp/package.nix b/pkgs/by-name/me/meowhttp/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +stdenv.mkDerivation {
+> +  name = "meowhttp";
+> +  version = "1.0";
+> +  src = fetchFromGitHub {
+> +    owner = "maukkis";
+> +    repo = "meowHttp";
+> +    rev = "838228c4d2791867cc231c835eeffbc43b5b99bf";
+
+Tags will make it soother.
+
+https://github.com/maukkis/meowHttp/issues/1
