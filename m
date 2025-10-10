@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bpavuk" <bpavuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sdrangel: fix build
-Date: Fri, 10 Oct 2025 09:12:19 +0000
-Message-ID: <449871.c3389009509@nixpkgs.nixlore.dev>
-In-Reply-To: <449871@nixpkgs.nixlore.dev>
-References: <449871@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: brlaser and allegro (lutris) - CMake compatibility error
+Date: Fri, 10 Oct 2025 09:15:12 +0000
+Message-ID: <449623.c3389018743@nixpkgs.nixlore.dev>
+In-Reply-To: <449623@nixpkgs.nixlore.dev>
+References: <449623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#issuecomment-3389009509
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449623#issuecomment-3389018743
+X-GitHub-Login: bpavuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In one PR is okay. Could you rebase on `master` in a few minutes (in around 3mins) to have all the changes
+> I would suggest to use this issue to collect all the build failures with this issue
+
+https://github.com/NixOS/nixpkgs/issues/445447
