@@ -1,91 +1,98 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.maison: 2.0.0 -> 2.0.2
-Date: Fri, 10 Oct 2025 06:53:01 +0000
-Message-ID: <450576.patch.b9e92a663752@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.yamlfix: 1.16.1 -> 1.18.0
+Date: Fri, 10 Oct 2025 06:53:02 +0000
+Message-ID: <450576.patch.2c11db3de471@nixpkgs.nixlore.dev>
 In-Reply-To: <450576@nixpkgs.nixlore.dev>
 References: <450576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450576/commits/b9e92a6637521aadbca1093aec58c46344fc4dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450576/commits/2c11db3de471f021596ef7715b0dcfb94fa18f67
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dbatten5/maison/releases/tag/v2.0.2
+Changelog: https://github.com/lyz-code/yamlfix/blob/1.18.0/CHANGELOG.md
 ---
- .../python-modules/maison/default.nix         | 33 +++++++++----------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+ .../python-modules/yamlfix/default.nix        | 29 +++++--------------
+ 1 file changed, 8 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/maison/default.nix b/pkgs/development/python-modules/maison/default.nix
-index 72abcafee704..8202ab42651a 100644
---- a/pkgs/development/python-modules/maison/default.nix
-+++ b/pkgs/development/python-modules/maison/default.nix
-@@ -1,51 +1,50 @@
- {
-   lib,
-   buildPythonPackage,
--  click,
+diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
+index fb48b1960281..1c1cda272d74 100644
+--- a/pkgs/development/python-modules/yamlfix/default.nix
++++ b/pkgs/development/python-modules/yamlfix/default.nix
+@@ -5,38 +5,25 @@
    fetchFromGitHub,
--  poetry-core,
-+  loguru,
-+  platformdirs,
-   pydantic,
+   maison,
+   pdm-backend,
++  pydantic,
+   pytest-freezegun,
+   pytest-xdist,
    pytestCheckHook,
 -  pythonOlder,
--  toml,
-+  setuptools,
-+  typer,
-+  typing-extensions,
+   ruyaml,
+   setuptools,
+   writableTmpDirAsHomeHook,
  }:
+-let
+-  maison143 = maison.overridePythonAttrs (old: rec {
+-    version = "1.4.3";
+-    src = fetchFromGitHub {
+-      owner = "dbatten5";
+-      repo = "maison";
+-      tag = "v${version}";
+-      hash = "sha256-2hUmk91wr5o2cV3un2nMoXDG+3GT7SaIOKY+QaZY3nw=";
+-    };
+-  });
+-in
  
  buildPythonPackage rec {
-   pname = "maison";
--  version = "2.0.0";
-+  version = "2.0.2";
+   pname = "yamlfix";
+-  version = "1.16.1";
++  version = "1.18.0";
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
 -
    src = fetchFromGitHub {
-     owner = "dbatten5";
-     repo = "maison";
-     tag = "v${version}";
--    hash = "sha256-1hsnSYDoCO5swWm3B4R5eXs0Mn4s8arlCQKfsS1OWRk=";
-+    hash = "sha256-F0mxOeLFDCiPhhKaaUy4qV//Pb2JXCtOLNB1uW2KWZY=";
+     owner = "lyz-code";
+     repo = "yamlfix";
+     tag = version;
+-    hash = "sha256-RRpU6cxb3a3g6RrJbUCxY7YC87HHbGkhOFtE3hf8HdA=";
++    hash = "sha256-g2X9fBUS5wbQJbP29V5pWwrQ1+P/Y8euK4Rv7C6r3WM=";
    };
  
--  pythonRelaxDeps = [ "pydantic" ];
-+  build-system = [ setuptools ];
+   build-system = [
+@@ -46,12 +33,11 @@ buildPythonPackage rec {
  
--  nativeBuildInputs = [
--    poetry-core
-+  dependencies = [
-+    loguru
-+    platformdirs
-+    typer
-+    typing-extensions
+   dependencies = [
+     click
+-    maison143
++    maison
++    pydantic
+     ruyaml
    ];
  
--  propagatedBuildInputs = [
--    click
-+  checkInputs = [
-     pydantic
--    toml
-+    pytestCheckHook
-   ];
- 
--  checkInputs = [ pytestCheckHook ];
+-  pythonRelaxDeps = [ "maison" ];
 -
-   pythonImportsCheck = [ "maison" ];
+   nativeCheckInputs = [
+     pytest-freezegun
+     pytest-xdist
+@@ -63,14 +49,15 @@ buildPythonPackage rec {
  
-   meta = with lib; {
-     description = "Library to read settings from config files";
--    mainProgram = "maison";
-     homepage = "https://github.com/dbatten5/maison";
-     changelog = "https://github.com/dbatten5/maison/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "maison";
+   pytestFlags = [
+     "-Wignore::DeprecationWarning"
++    "-Wignore::ResourceWarning"
+   ];
+ 
+   meta = {
+     description = "Python YAML formatter that keeps your comments";
+     homepage = "https://github.com/lyz-code/yamlfix";
+-    changelog = "https://github.com/lyz-code/yamlfix/blob/${version}/CHANGELOG.md";
+-    mainProgram = "yamlfix";
++    changelog = "https://github.com/lyz-code/yamlfix/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ koozz ];
++    mainProgram = "yamlfix";
    };
  }
