@@ -1,15 +1,27 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.webdataset: 1.0.2 -> 0.3.2
-Date: Fri, 10 Oct 2025 14:56:49 +0000
-Message-ID: <450540.closed.1760108209@nixpkgs.nixlore.dev>
-In-Reply-To: <450540@nixpkgs.nixlore.dev>
-References: <450540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpattern: add darwin support
+Date: Fri, 10 Oct 2025 15:03:46 +0000
+Message-ID: <450538.rc2420717274@nixpkgs.nixlore.dev>
+In-Reply-To: <450538.rc2419982569@nixpkgs.nixlore.dev>
+References: <450538@nixpkgs.nixlore.dev> <450538.rc2419982569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450540
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450538#discussion_r2420717274
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/fp/fpattern/package.nix b/pkgs/by-name/fp/fpattern/package.nix
+> @@ -8,25 +8,41 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-/QvMQCmoocaXfDm3/c3IAPyfZqR6d7IiJ9UoFKZTpVI=";
+>    };
+>  
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    $CC $CFLAGS -c *.c
+> +    $AR rcs libfpattern.a *.o
+
+TIL. Thanks
