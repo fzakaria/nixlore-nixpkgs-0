@@ -1,17 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvdpau-va-gl: 0.4.2 -> 0.4.2-unstable-2025-05-18
-Date: Fri, 10 Oct 2025 17:08:09 +0000
-Message-ID: <450735.c3391269322@nixpkgs.nixlore.dev>
-In-Reply-To: <450735@nixpkgs.nixlore.dev>
-References: <450735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.13.1 -> 0.14.0
+Date: Fri, 10 Oct 2025 17:08:37 +0000
+Message-ID: <450677.rc2421286083@nixpkgs.nixlore.dev>
+In-Reply-To: <450677.rc2421192365@nixpkgs.nixlore.dev>
+References: <450677@nixpkgs.nixlore.dev> <450677.rc2421192365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450735#issuecomment-3391269322
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450677#discussion_r2421286083
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which one?
+> diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+> @@ -35,14 +41,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    env = {
+>      GEN_ARTIFACTS = "artifacts";
+>      OPENSSL_NO_VENDOR = true;
+> -    # to not have "unknown hash" in help output
+>      TYPST_VERSION = finalAttrs.version;
 
-I don't see any patches added to the package.
+OK, removed!
