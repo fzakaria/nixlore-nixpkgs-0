@@ -1,43 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wyoming: 1.7.2 -> 1.8.0
-Date: Fri, 10 Oct 2025 23:51:30 +0000
-Message-ID: <450844.c3392605961@nixpkgs.nixlore.dev>
-In-Reply-To: <450844@nixpkgs.nixlore.dev>
-References: <450844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nakama: disable telemetry by default
+Date: Fri, 10 Oct 2025 23:52:38 +0000
+Message-ID: <450822.rc2422289170@nixpkgs.nixlore.dev>
+In-Reply-To: <450822.patch.cd428fac1913@nixpkgs.nixlore.dev>
+References: <450822@nixpkgs.nixlore.dev> <450822.patch.cd428fac1913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450844#issuecomment-3392605961
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450822#discussion_r2422289170
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/na/nakama/package.nix b/pkgs/by-name/na/nakama/package.nix
+> @@ -19,6 +19,12 @@ buildGoModule rec {
+>  
+>    subPackages = [ "." ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace main.go \
+> +      --replace-fail  "os.Getenv(\"NAKAMA_TELEMETRY\") != \"0\"" \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450844`
-Commit: `d433c6fba11950459b959a31dadabcf0dedba170`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- home-assistant-component-tests.wyoming
-- python312Packages.swagger-ui-py
-- python312Packages.swagger-ui-py.dist
-- python312Packages.wyoming
-- python312Packages.wyoming.dist
-- python313Packages.swagger-ui-py
-- python313Packages.swagger-ui-py.dist
-- python313Packages.wyoming
-- python313Packages.wyoming.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
-- wyoming-openwakeword
-- wyoming-openwakeword.dist
-- wyoming-piper
-- wyoming-piper.dist
-- wyoming-satellite
-- wyoming-satellite.dist
+Btw this would be easier to read:
+```suggestion
+      --replace-fail  'os.Getenv("NAKAMA_TELEMETRY") != "0"' \
+```
