@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upsies: 2025.09.20 -> 2025.10.09
-Date: Fri, 10 Oct 2025 00:16:11 +0000
-Message-ID: <450502.patch.7565c6460df2@nixpkgs.nixlore.dev>
-In-Reply-To: <450502@nixpkgs.nixlore.dev>
-References: <450502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.channels-redis: 4.2.1 -> 4.3.0
+Date: Fri, 10 Oct 2025 00:16:45 +0000
+Message-ID: <450483.r3320986937@nixpkgs.nixlore.dev>
+In-Reply-To: <450483@nixpkgs.nixlore.dev>
+References: <450483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450502/commits/7565c6460df234ed340ab83b0e22dede46f847e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450483#pullrequestreview-3320986937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upsies/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
-index e77e7798a8ac..70a99363ef04 100644
---- a/pkgs/by-name/up/upsies/package.nix
-+++ b/pkgs/by-name/up/upsies/package.nix
-@@ -17,7 +17,7 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "upsies";
--  version = "2025.09.20";
-+  version = "2025.10.09";
-   pyproject = true;
- 
-   src = fetchFromGitea {
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "plotski";
-     repo = "upsies";
-     tag = "v${version}";
--    hash = "sha256-g6LS/kJ13IfmDxPJ6hnX4rSxr6TroPM+sIwQeqdHNVs=";
-+    hash = "sha256-mFGeN1ic0jTuamKG1QK30rz5OklwEN5Gykk93IOvUco=";
-   };
- 
-   patches = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
