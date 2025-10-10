@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: 1.2.0-unstable-2025-07-09 -> 1.2.0-unstable-2025-10-01
-Date: Fri, 10 Oct 2025 20:20:25 +0000
-Message-ID: <450302.r3325822926@nixpkgs.nixlore.dev>
-In-Reply-To: <450302@nixpkgs.nixlore.dev>
-References: <450302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] variant-lite: 2.0.0 -> 3.0.0
+Date: Fri, 10 Oct 2025 20:21:20 +0000
+Message-ID: <450243.merged.1760127680@nixpkgs.nixlore.dev>
+In-Reply-To: <450243@nixpkgs.nixlore.dev>
+References: <450243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450302#pullrequestreview-3325822926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450243
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f367f22bdbfc5dfbcba43012fa470a33266126e7.
