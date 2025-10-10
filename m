@@ -1,17 +1,33 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Build Failures with CMake 4
-Date: Fri, 10 Oct 2025 14:26:14 +0000
-Message-ID: <445447.c3390459172@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 16:08:29 +0000
+Message-ID: <445447.c3390973505@nixpkgs.nixlore.dev>
 In-Reply-To: <445447@nixpkgs.nixlore.dev>
 References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3390459172
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3390973505
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hey you need to updated cmake to 4 in your project **because Nix said so**
+Nixpkgs core team member here, but speaking only in a personal capacity – and I drove this update, so I’m unavoidably biased.
 
-They don't need to upgrade to cmake 4, nixpkgs is bumping the minimum version to 3.10 (that's from 2017),  3.5 is from 2016, so in most of the cases is just that someone copied the CMakeLists.txt from an older project.
+I agree with @SuperSandro2000 here. It’s indeed not great for a bunch of packages to regress in release channels, even on unstable. Unfortunately, our current tooling and processes mean that we can’t avoid it other than by skipping updates of major packages entirely, which causes its own issues over time.
+
+Note that CMake has built‐in compatibility with old versions. CMake 4 supports emulating old versions all the way back to 3.5 from 2016 – so in fact we do have `cmake_3_5`, `cmake_3_6`, `cmake_3_7`, … already. The *only* breaking change they made was to drop support for compatibility with decade‐old versions. The reason so many packages are failing is that they requested compatibility with an older version than that, despite it having been warned about for some time previously. In other words – what we’re seeing here is an unfortunate *consequence* of version pinning at scale, not a reason to do more of it. Adjusting the minimum version allows you to “pin” packages all the way back to CMake 3.5.
+
+@biodranik, @K900, @nim65s, @LunNova and I collectively fixed over 50 regressions before merging the update into `staging`, including building the graphical installer ISO, all KDE packages, and our personal systems. In all cases except a couple, the only fix required was to increase the minimum version – often by pulling in an upstream update or patch. The packages were failing largely do not depend on any behaviour that was changed up to CMake 3.5, and there is no inherent compatibility issue with any breaking changes. If we had patched CMake to automatically raise the minimum version to 3.5 instead of erroring out, I expect barely anyone would have noticed the fallout – it would have been much smaller than the average major version bump we land. However, we don’t diverge from upstream like that without very good reason – CMake is very dedicated to backwards compatibility, but even they decided it was time to drop support for compatibility emulation of versions from a decade ago. We can’t avoid keeping up with the wider ecosystem and sometimes that means we have to catch up ourselves when we’re behind upstreams, or help push those upstreams forward when they’re lagging. (This is another reason packages which are completely unmaintained upstream are a huge pain to deal with…)
+
+We only find out exactly what has regressed when `staging-next` starts building packages – and holding back the merge of `staging-next` also delays a bunch of security fixes, so we can’t do it for too long if nothing critical is broken. Unfortunately, every user has a slightly different set of vital packages.
+
+A separate jobset just to assess your fallout from CMake 4 would have allowed the triage to happen at a more gradual pace. We have limited capacity on Hydra, though, along with no automated way to notify package maintainers of build regressions – and the listed maintainers often aren’t the people who do work on a package in practice. As the [Haskell maintainers have found](https://discourse.nixos.org/t/call-for-contributions-we-are-updating-to-ghc-9-10-3/67756/6?u=emily), it’s usually only a handful of people doing the fixes no matter who you notify – and though they do an admirable job of avoiding regressions, their package set is more tightly scoped, and there’s only so many packages you can bump the CMake minimum policy version on before you start to lose your mind, especially when in many cases nobody else is maintaining them and it’s unclear if they’re even being used. Ultimately, the judgement call was made that it would be better to merge it into `staging` with the amount of fixing and damage assessment that had been done, given the trivial nature of almost every individual fix and the fact that it’d otherwise miss an entire six‐month release cycle – during which other packages could start to expect new features in CMake 4.
+
+And honestly, part of why quite so many regressions have landed in the channel this time is because some regular `staging` cycle participants, myself included, were too burnt out by the simultaneous governance crisis to spend much time on triage. That’s what happens when the work falls on a couple handfuls of people who are only human.
+
+Would it have been better to merge earlier in the release cycle? Yep, but it stalled out for months precisely because nobody wanted to take on the task of single‐handedly fixing all the regressions. We have Zero Hydra Failures coming up, so it is likely that they will get fixed more quickly than they would if this was merged months ago.
+
+Anyway, I don’t mean to say that anyone is wrong to be frustrated by it – I find the limitations of our current processes frustrating, too. But unfortunately I think the best thing anyone can to do help prevent regressions like these right now is to help out with triage and fixes on `staging-next` before they reach the channel; there’s just not enough people participating in that process right now.
+
+Serendipitously, the Nixpkgs core team were already planning to mention in [our latest update](https://discourse.nixos.org/t/nixpkgs-core-team-update-2025-10-10/70730) that automating notification of regressions and triage is something we consider a priority for sustainability. That will need some fairly boring work across multiple pieces of our infrastructure and will need to be scaled up carefully, but it should help make these big updates less awful in future if people are up for helping out with the work to make it happen. Ultimately though, we’ll still rely on package maintainers being available to fix problems in a timely manner – once the scope of regressions exceeds what a handful of people can handle by themselves, it’s important that packages have active maintainers, and we’ll still have to move the core of Nixpkgs forward even when they’re not available. That’ll inevitably mean some packages failing to build. Implementing [RFC 0180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md) should help here, by allowing us to drop packages that aren’t getting adequate maintenance while still giving users a notification period that someone needs to step up to take care of them.
