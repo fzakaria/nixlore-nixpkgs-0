@@ -1,47 +1,53 @@
-From: "kha20240826" <kha20240826@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2: building takes forever
-Date: Fri, 10 Oct 2025 09:36:22 +0000
-Message-ID: <450617.c3389086863@nixpkgs.nixlore.dev>
-In-Reply-To: <450617@nixpkgs.nixlore.dev>
-References: <450617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alisthelper: 0.2.0-unstable-2025-01-04 -> 0.2.0-unstable-2025-08-05
+Date: Fri, 10 Oct 2025 09:36:43 +0000
+Message-ID: <450625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450617#issuecomment-3389086863
-X-GitHub-Login: kha20240826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450625
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After 26 minutes build we finally have logs
-```
- error: builder for '/nix/store/bvwaf7d8a2m49kpsmfjlmsng80fpbiyj-awscli2-2.30.6.drv' failed with exit code 1;
-       last 25 log lines:
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestMixedPromptTypeWizardApplication::test_can_answer_buffer_prompt_followed_by_select_prompt - AssertionError: assert {} == {'buffer_inpu...ect_answer_1'}
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptWithDataConvertWizardApplication::test_can_convert_integers - AssertionError: assert {} == {'buffer_input_int': 100}
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptWithDataConvertWizardApplication::test_can_convert_bool - AssertionError: assert {} == {'buffer_inpu...input_int': 0}
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptWithDataConvertWizardApplication::test_show_error_and_stop_on_incorrect_input - AssertionError: assert '' == 'Encountered ... datatype int'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptWithDataConvertWizardApplication::test_clear_error_and_go_on_after_correction - AssertionError: assert '' == 'Encountered ... datatype int'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestApiCallWizardApplication::test_uses_choices_from_api_call - AssertionError: assert {} == {'choose_poli...'policy1_arn'}
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestDetailsWizardApplication::test_get_details_for_choice - assert '' == '{\n    "poli..._document"\n}'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestDetailsWizardApplication::test_can_switch_focus_to_details_panel - AttributeError: 'NoneType' object has no attribute 'name'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestDetailsWizardApplication::test_can_toggle_save_panel - AttributeError: 'NoneType' object has no attribute 'name'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestDetailsWizardApplication::test_can_set_details_toolbar_text - AttributeError: 'ToolbarView' object has no attribute 'alternative_content'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPreviewWizardApplication::test_details_panel_visible_by_default - AssertionError: assert 'details_buffer' in []
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPreviewWizardApplication::test_get_details_for_choice - AssertionError: assert '' == 'First option details'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPreviewWizardApplication::test_get_details_for_second_choice - AssertionError: assert '' == 'Second option details'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestSharedConfigWizardApplication::test_uses_choices_from_api_call - AssertionError: assert {} == {'choose_profile': 'profile1'}
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestRunWizardApplication::test_run_wizard_execute - AssertionError: expected call not found.
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestRunWizardApplication::test_run_wizard_captures_and_displays_errors - AssertionError: assert '' == 'Encountered ...creating role'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestRunWizardApplication::test_can_change_answers_on_run_wizard_failure - AssertionError: assert ConditionalContainer(<prompt_toolkit.layout.containe...
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestRunWizardApplication::test_can_switch_exception_panel - AssertionError: assert 'error_bar' in []
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestRunWizardApplication::test_toolbar_has_exception_panel_hot_key - AttributeError: 'ToolbarView' object has no attribute 'alternative_content'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptCompletionWizardApplication::test_show_completions_for_buffer_text - AttributeError: 'NoneType' object has no attribute 'completions'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptCompletionWizardApplication::test_choose_completion_on_Enter_and_stays_on_the_same_prompt - AssertionError: assert '' == 'file1'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptCompletionWizardApplication::test_switch_completions_on_tab - AssertionError: assert '' == 'file2'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestPromptCompletionWizardApplication::test_switch_completions_on_back_tab - AssertionError: assert '' == 'file1'
-       > FAILED tests/unit/customizations/wizard/test_app.py::TestSaveDetailsWizard::test_file_saved_to_disk - assert '' == '{\n    "foo": "bar"\n}'
-       > = 44 failed, 4124 passed, 1 skipped, 2 deselected, 3 warnings in 1516.90s (0:25:16) =
-       For full logs, run 'nix log /nix/store/bvwaf7d8a2m49kpsmfjlmsng80fpbiyj-awscli2-2.30.6.drv'.
-Error: Error Error: Command failed: /home/runner/work/_actions/workflow/nix-shell-action/v3/dist/wrapper.sh, action may still succeed though
-Error: Command failed: /home/runner/work/_actions/workflow/nix-shell-action/v3/dist/wrapper.sh
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450625
+base-commit: 782b5990913f2ea1fc56cfd432bd3753cb1e66dd
