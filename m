@@ -1,24 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sdrangel: fix build
-Date: Fri, 10 Oct 2025 17:41:12 +0000
-Message-ID: <449871.r3324994467@nixpkgs.nixlore.dev>
-In-Reply-To: <449871@nixpkgs.nixlore.dev>
-References: <449871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potreeconverter: fix build with cmake 4
+Date: Fri, 10 Oct 2025 17:52:08 +0000
+Message-ID: <449912.c3391523317@nixpkgs.nixlore.dev>
+In-Reply-To: <449912@nixpkgs.nixlore.dev>
+References: <449912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#pullrequestreview-3324994467
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449912#issuecomment-3391523317
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-"CMAKE_POLICY_VERSION_MINIMUM" should be set to 3.10 as suggested in the Tracker issue.
-
-And patches are preferred over cmake flags, but I am fine with both.
-
-Those aren't blockers for me.
-Everything else looks good to me.
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+cmake4 tracking issue for visibility: https://github.com/NixOS/nixpkgs/issues/445447 (i tried to link it via the PR settings but that would have had some bad side effects)
