@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usacloud: 1.16.1 -> 1.16.2
-Date: Fri, 10 Oct 2025 07:11:40 +0000
-Message-ID: <450581.patch.541d3900084d@nixpkgs.nixlore.dev>
-In-Reply-To: <450581@nixpkgs.nixlore.dev>
-References: <450581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.32.5 -> 3.32.7
+Date: Fri, 10 Oct 2025 07:12:13 +0000
+Message-ID: <450574.c3388588492@nixpkgs.nixlore.dev>
+In-Reply-To: <450574@nixpkgs.nixlore.dev>
+References: <450574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450581/commits/541d3900084de7ea24e07b0753c9617018e7bdde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450574#issuecomment-3388588492
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usacloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/us/usacloud/package.nix b/pkgs/by-name/us/usacloud/package.nix
-index 4f08ec58086f..945109a7dfa9 100644
---- a/pkgs/by-name/us/usacloud/package.nix
-+++ b/pkgs/by-name/us/usacloud/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "usacloud";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "sacloud";
-     repo = "usacloud";
-     tag = "v${version}";
--    hash = "sha256-+aFtj9sJIiBakWcOA4hJ9yoPPBsKC+3xCWFNAXNVGQQ=";
-+    hash = "sha256-AZX3vOlKnSJlquZcDhWnVViji2+B41ApLxCDBU277+U=";
-   };
- 
--  vendorHash = "sha256-MWemCBnMtPnVK5ZXLtJdymWVTnYRXr8EkK08Atdi1Nc=";
-+  vendorHash = "sha256-pCmu/mhh0k3J9fhuWbGS7AzLfCqVO0MytfoYQJ2EwqE=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450574`
+Commit: [`3edd562cf95264870444917fcb913e804cf94cb9`](https://github.com/NixOS/nixpkgs/commit/3edd562cf95264870444917fcb913e804cf94cb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3edd562cf95264870444917fcb913e804cf94cb9..pull/450574/head))
+Merge: [`2693ae1377cd014e066eafac6a050b8342fd51b5`](https://github.com/NixOS/nixpkgs/commit/2693ae1377cd014e066eafac6a050b8342fd51b5)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18398998615
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
