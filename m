@@ -1,13 +1,13 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
-Date: Fri, 10 Oct 2025 18:21:32 +0000
-Message-ID: <449426.rc2421584168@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 18:22:38 +0000
+Message-ID: <449426.rc2421588754@nixpkgs.nixlore.dev>
 In-Reply-To: <449426.rc2421567979@nixpkgs.nixlore.dev>
 References: <449426@nixpkgs.nixlore.dev> <449426.rc2421567979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2421584168
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2421588754
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            '';
 > +          }))
 
-Probably best to create a separate PR adding this patch to networkmanagerapplet.
+IMO such a change would be in scope for this PR.
