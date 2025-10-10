@@ -1,15 +1,26 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: 2.9.0.56191 -> 2.9.1.58121
-Date: Fri, 10 Oct 2025 07:03:29 +0000
-Message-ID: <450552.merged.1760079809@nixpkgs.nixlore.dev>
-In-Reply-To: <450552@nixpkgs.nixlore.dev>
-References: <450552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fallout-ce, fallout2-ce: add darwin support
+Date: Fri, 10 Oct 2025 07:03:44 +0000
+Message-ID: <450547.rc2418706558@nixpkgs.nixlore.dev>
+In-Reply-To: <450547.patch.7dbf768c9048@nixpkgs.nixlore.dev>
+References: <450547@nixpkgs.nixlore.dev> <450547.patch.7dbf768c9048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450552
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450547#discussion_r2418706558
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 816fbab9de252483fd4bc81a4be1dbb6285bbaf4.
+> diff --git a/pkgs/by-name/fa/fallout-ce/package.nix b/pkgs/by-name/fa/fallout-ce/package.nix
+> @@ -41,6 +41,9 @@ let
+>  
+>      exec @out@/libexec/fallout-ce "$@"
+>    '';
+> +
+> +  osx_arch =
+> +    if stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin then "arm64" else "x86_64";
+
+```suggestion
+  osx_arch = stdenv.hostPlatform.darwinArch;
+```
