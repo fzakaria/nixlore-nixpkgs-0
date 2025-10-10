@@ -1,51 +1,53 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seq-cli: 2024.3.922 -> 2025.2.02447
-Date: Fri, 10 Oct 2025 17:44:44 +0000
-Message-ID: <450741.c3391487089@nixpkgs.nixlore.dev>
-In-Reply-To: <450741@nixpkgs.nixlore.dev>
-References: <450741@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [25.05] simplex-chat-desktop: 6.3.3 -> 6.4.6
+Date: Fri, 10 Oct 2025 17:45:24 +0000
+Message-ID: <450745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450741#issuecomment-3391487089
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450745
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 450741`
-Commit: [`aa0559c2cb58be04162289ace4d39e2137248444`](https://github.com/NixOS/nixpkgs/commit/aa0559c2cb58be04162289ace4d39e2137248444) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa0559c2cb58be04162289ace4d39e2137248444..pull/450741/head))
-Merge: [`49afa601b88bc42ad0e2ea149dd85ad060dd2d41`](https://github.com/NixOS/nixpkgs/commit/49afa601b88bc42ad0e2ea149dd85ad060dd2d41)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18413936145
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- seq-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seq-cli
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- seq-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- seq-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/450745
+base-commit: 0df0999c836b1407fad3ae5f05a835659d1e93eb
