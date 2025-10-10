@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.48.0 -> 1.49.0
-Date: Fri, 10 Oct 2025 10:45:16 +0000
-Message-ID: <450622.c3389320676@nixpkgs.nixlore.dev>
-In-Reply-To: <450622@nixpkgs.nixlore.dev>
-References: <450622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trigger-control: fix build with cmake 4 and other enhancements
+Date: Fri, 10 Oct 2025 10:46:38 +0000
+Message-ID: <450641.r3322566869@nixpkgs.nixlore.dev>
+In-Reply-To: <450641@nixpkgs.nixlore.dev>
+References: <450641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450622#issuecomment-3389320676
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450641#pullrequestreview-3322566869
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
