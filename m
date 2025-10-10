@@ -1,23 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons: fix update scripts
-Date: Fri, 10 Oct 2025 07:49:34 +0000
-Message-ID: <450498.r3321804227@nixpkgs.nixlore.dev>
-In-Reply-To: <450498@nixpkgs.nixlore.dev>
-References: <450498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libad9361: fix build for cmake 4
+Date: Fri, 10 Oct 2025 07:49:41 +0000
+Message-ID: <450307.rc2418808841@nixpkgs.nixlore.dev>
+In-Reply-To: <450307.rc2418019975@nixpkgs.nixlore.dev>
+References: <450307@nixpkgs.nixlore.dev> <450307.rc2418019975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450498#pullrequestreview-3321804227
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450307#discussion_r2418808841
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libad9361/package.nix b/pkgs/by-name/li/libad9361/package.nix
+> @@ -21,6 +22,13 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ libiio ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/analogdevicesinc/libad9361-iio/pull/133/commits/81e91e78c8736f20efedf28de12820b5750735f4.patch";
 
-Tested updating a few addons and now it works, whereas it previously didn't.
-
-**PS:** these are a few fixes that you can include in this PR:
-- updating `reviewer-refocus-card` bumped the version from `0-unstable-2022-12-24` to `0.3.0-unstable-2022-12-24`. They are the same release, but you might want to include the change here so we don't get a PR from r-ryantm for this in the future.
-- `pass2fail` also needs `extraArgs = [ "--version=branch" ];`, else it will attempt to update to the tag.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Alright, let's use the other PR then for simplicity.
