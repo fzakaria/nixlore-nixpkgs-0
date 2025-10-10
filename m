@@ -1,74 +1,46 @@
-From: "mofrim" <mofrim@posteo.de>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] external-editor-revived: init at 1.2.0
-Date: Fri, 10 Oct 2025 00:00:41 +0000
-Message-ID: <450497.patch.7db13770c99b@nixpkgs.nixlore.dev>
-In-Reply-To: <450497@nixpkgs.nixlore.dev>
-References: <450497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ankiAddons: fix update scripts
+Date: Fri, 10 Oct 2025 00:01:04 +0000
+Message-ID: <450498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450497/commits/7db13770c99ba589e2bbaaa6d24a1614e40b6e06
-X-GitHub-Login: mofrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450498
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../native-messaging.json                     |  9 ++++++
- .../ex/external-editor-revived/package.nix    | 32 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/ex/external-editor-revived/native-messaging.json
- create mode 100644 pkgs/by-name/ex/external-editor-revived/package.nix
+nix-update previously identified `anki-utils.nix` as every add-on's source file. I've diffed the outputs of all add-ons before and after this change to confirm there are no real differences.
 
-diff --git a/pkgs/by-name/ex/external-editor-revived/native-messaging.json b/pkgs/by-name/ex/external-editor-revived/native-messaging.json
-new file mode 100644
-index 000000000000..f1a7c6ed0c0d
---- /dev/null
-+++ b/pkgs/by-name/ex/external-editor-revived/native-messaging.json
-@@ -0,0 +1,9 @@
-+{
-+  "name": "external_editor_revived",
-+  "description": "Edit emails in external editors such as Vim, Neovim, Emacs, etc.",
-+  "path": "@OUT@/bin/external-editor-revived",
-+  "type": "stdio",
-+  "allowed_extensions": [
-+    "external-editor-revived@tsundere.moe"
-+  ]
-+}
-diff --git a/pkgs/by-name/ex/external-editor-revived/package.nix b/pkgs/by-name/ex/external-editor-revived/package.nix
-new file mode 100644
-index 000000000000..0bffe733b87f
---- /dev/null
-+++ b/pkgs/by-name/ex/external-editor-revived/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "external-editor-revived";
-+  version = "1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Frederick888";
-+    repo = "external-editor-revived";
-+    tag = "v${version}";
-+    sha256 = "sha256-K5agRpFJ8iqvPnx3IIMTvrkObT/GB962EtdvWf7Eq4w=";
-+  };
-+
-+  cargoHash = "sha256-QYSsdEBNwjpR7lppyOcsc0F8ombBY+dlFRY1GO/D8so=";
-+
-+  postInstall = ''
-+    mkdir -p "$out/lib/mozilla/native-messaging-hosts"
-+    substitute '${./native-messaging.json}' "$out/lib/mozilla/native-messaging-hosts/external_editor_revived.json" \
-+      --replace-fail "@OUT@" "$out"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Native messaging host for the Thunderbird addon allowing to edit mails in external programs";
-+    homepage = "https://github.com/Frederick888/external-editor-revived";
-+    license = with licenses; [ gpl3Only ];
-+    maintainers = with maintainers; [ mofrim ];
-+    mainProgram = "external-editor-revived";
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450498
+base-commit: 89c2b2330e733d6cdb5eae7b899326930c2c0648
