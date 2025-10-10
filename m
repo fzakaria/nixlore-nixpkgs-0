@@ -1,39 +1,37 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.mpi4py: follow upstream checkPhase
-Date: Fri, 10 Oct 2025 23:08:13 +0000
-Message-ID: <449436.c3392540438@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 23:08:32 +0000
+Message-ID: <449436.c3392541100@nixpkgs.nixlore.dev>
 In-Reply-To: <449436@nixpkgs.nixlore.dev>
 References: <449436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#issuecomment-3392540438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#issuecomment-3392541100
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+leagacyPackages.aarch64-darwin.python313Packages.mpi4py build failed on hydra
+```
+> hydra-check python313Packages.mpi4py -a "aarch64-darwin"
+Build Status for python313Packages.mpi4py.aarch64-darwin on jobset nixpkgs/trunk
+https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.mpi4py.aarch64-darwin
+✖ (Failed)     python3.13-mpi4py-4.1.0  2025-10-10  https://hydra.nixos.org/build/309938784
+✔              python3.13-mpi4py-4.1.0  2025-10-07  https://hydra.nixos.org/build/309140449
+```
+However i can build it on aarch64-darwin locally either with sandbox enabled or disabled.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The failed test testJoin live in test/test_dynproc will run only when MPI.COMM_WORLD.Get_size>=2, that's why the test did not fail with previous pytestCheckHook but now failed with `mpiexec -n 2`.
 
-Command: `nixpkgs-review pr 449436 -p python313Packages.mpi4py`
-Commit: [`47fffffa17d6de1139aa114bf61d1d3415c29bbe`](https://github.com/NixOS/nixpkgs/commit/47fffffa17d6de1139aa114bf61d1d3415c29bbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47fffffa17d6de1139aa114bf61d1d3415c29bbe..pull/449436/head))
-Merge: [`e950a546380dffd65f79bd6dc9ff24f85d16afc1`](https://github.com/NixOS/nixpkgs/commit/e950a546380dffd65f79bd6dc9ff24f85d16afc1)
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18420290954
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.mpi4py
-- python313Packages.mpi4py.dist (python313Packages.mpi4py.dist.dist)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.mpi4py
-- python313Packages.mpi4py.dist (python313Packages.mpi4py.dist.dist)
+The traceback
+```
+Traceback (most recent call last):
+  File "/private/tmp/nix-build-python3.13-mpi4py-4.1.0.drv-0/source/test/test_dynproc.py", line 167, in testJoin
+    addrinfo = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+  File "/nix/store/xjpv7j44jn7mifw8r69p7shrsh1aqmnf-python3-3.13.7/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+```
+imply we are missing hostname in sandbox environment.
