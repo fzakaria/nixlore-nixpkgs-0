@@ -1,55 +1,37 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "Andrew Zah" <zah@andrewzah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] legendsbrowser2: init at 2.0.10
-Date: Fri, 10 Oct 2025 09:57:48 +0000
-Message-ID: <450632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add andrewzah
+Date: Fri, 10 Oct 2025 09:57:49 +0000
+Message-ID: <450632.patch.3ffc09ad365a@nixpkgs.nixlore.dev>
+In-Reply-To: <450632@nixpkgs.nixlore.dev>
+References: <450632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450632/commits/3ffc09ad365abc69ebf887b2f879bced35eec67c
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added [LegendsBrowser2](https://github.com/robertjanetzko/LegendsBrowser2) to the dwarf fortress packages. This supports Dwarf Fortress 0.47.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450632
-base-commit: 25a4e66123ad8b6aed3ba9b12f998d9d5d530961
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a07d0e41b379..daf7882b7e1e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1644,6 +1644,14 @@
+     githubId = 106511;
+     name = "Andrew Kelley";
+   };
++  andrewzah = {
++    name = "Andrew Zah";
++    github = "andrewzah";
++    githubId = 9789467;
++    email = "nix@andrewzah.com";
++    matrix = "@andrewzah:matrix.abare.party";
++    keys = [ { fingerprint = "D87B D9DC F11B ACD6 CDB4 0CB2 1373 2FB1 3E61 E0BE"; } ];
++  };
+   Andy3153 = {
+     name = "Andrei Dobrete";
+     email = "andy3153@protonmail.com";
