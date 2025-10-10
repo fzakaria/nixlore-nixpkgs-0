@@ -1,19 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fstrim: enable Persistent and RandomizedDelaySec
-Date: Fri, 10 Oct 2025 16:21:03 +0000
-Message-ID: <448477.c3391031215@nixpkgs.nixlore.dev>
-In-Reply-To: <448477@nixpkgs.nixlore.dev>
-References: <448477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] poco: apply patch for CVE-2025-6375
+Date: Fri, 10 Oct 2025 16:45:12 +0000
+Message-ID: <448540.r3324740614@nixpkgs.nixlore.dev>
+In-Reply-To: <448540@nixpkgs.nixlore.dev>
+References: <448540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448477#issuecomment-3391031215
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448540#pullrequestreview-3324740614
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> they could do `systemd.services.fstrim.serviceConfig.Persistent = lib.mkForce false`.
+Approved.
 
-Couldn't we set it as  `systemd.services.fstrim.serviceConfig.Persistent = lib.mkDefault true` in the module, so that users don't need to use `lib.mkForce`?
+Thank you!
 
-Aside that IMHO its a good idea to flip the default, tho i also see that we should not replicate all options in the modules.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
