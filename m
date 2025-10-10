@@ -1,26 +1,29 @@
-From: "raehik" <raehik@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.HsOpenSSL-x509-system: fix Mac runtime
-Date: Fri, 10 Oct 2025 11:18:42 +0000
-Message-ID: <450225.rc2419529768@nixpkgs.nixlore.dev>
-In-Reply-To: <450225.rc2417451734@nixpkgs.nixlore.dev>
-References: <450225@nixpkgs.nixlore.dev> <450225.rc2417451734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pagefind: update wasm-bindgen-cli dependency to the latest version
+Date: Fri, 10 Oct 2025 11:22:27 +0000
+Message-ID: <450285.rc2419552945@nixpkgs.nixlore.dev>
+In-Reply-To: <450285.rc2418976659@nixpkgs.nixlore.dev>
+References: <450285@nixpkgs.nixlore.dev> <450285.rc2418976659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450225#discussion_r2419529768
-X-GitHub-Login: raehik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450285#discussion_r2419552945
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-> @@ -108,6 +108,15 @@ self: super:
->          + (drv.postPatch or "");
->        }
->      ) super.crypton-x509-system;
-> +    HsOpenSSL-x509-system = overrideCabal (
-> +      drv:
-> +      lib.optionalAttrs (!pkgs.stdenv.cc.nativeLibc) {
-> +        postPatch = ''
-> +          substituteInPlace OpenSSL/X509/SystemStore/MacOSX.hs --replace security /usr/bin/security
+> diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
+> @@ -12,7 +12,7 @@
+>    python3,
+>    rustc,
+>    versionCheckHook,
+> -  wasm-bindgen-cli_0_2_92,
+> +  wasm-bindgen-cli,
 
-Gotcha. There are a number more `--replace` calls in this file (and no `--replace-fail`s): shall I go ahead and replace (heh) them all?
+> Why is wasm-bindgen-cli an exception and we are keeping multiple versions in tree? Although I understand that having to patch the applications that depend on wasm-bindgen-cli every time it is updated, can create a maintenance burden.
+
+Because most packages are not guaranteed to break all dependents when they are updated.
+
+> Another question that might be off topic, there's a packaged called teleport that has 3 versions. Each one is using a different version of wasm-bindgen-cli. Can we investigate to see if it's necessary to keep every version of teleport?
+
+That's a question for the maintainers.
