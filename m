@@ -1,38 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312: 3.12.11 -> 3.12.12
-Date: Fri, 10 Oct 2025 09:43:51 +0000
-Message-ID: <450629.patch.20d75e78e77c@nixpkgs.nixlore.dev>
-In-Reply-To: <450629@nixpkgs.nixlore.dev>
-References: <450629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyssh: 0.2.1 -> 0.3.0
+Date: Fri, 10 Oct 2025 09:49:07 +0000
+Message-ID: <450618.c3389126125@nixpkgs.nixlore.dev>
+In-Reply-To: <450618@nixpkgs.nixlore.dev>
+References: <450618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450629/commits/20d75e78e77cccc8df5ede1371008b68167c60c6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450618#issuecomment-3389126125
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.12.12/whatsnew/changelog.html
-
-(cherry picked from commit 236ccf8c358ec7cceb0f6427047a012ac4482d66)
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 6d62a98d4ed8..80dfa7ee545b 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -21,10 +21,10 @@
-         sourceVersion = {
-           major = "3";
-           minor = "12";
--          patch = "11";
-+          patch = "12";
-           suffix = "";
-         };
--        hash = "sha256-wwuyS38emhmxG1WlRkNPdOc5u0wnGj46gP9DgNSfets=";
-+        hash = "sha256-+4WhNBSwKMSboYu9UjwtBVowtWsYuSzkVOosUe3GVsQ=";
-       };
-     };
- 
+@NixOS/nixpkgs-merge-bot merge
