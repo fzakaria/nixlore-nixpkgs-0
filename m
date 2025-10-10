@@ -1,53 +1,105 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
-Date: Fri, 10 Oct 2025 12:17:11 +0000
-Message-ID: <450661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] superfile: 1.3.3 -> 1.6.0#450661
+Date: Fri, 10 Oct 2025 12:17:12 +0000
+Message-ID: <450661.patch.15232e7ad0f7@nixpkgs.nixlore.dev>
+In-Reply-To: <450661@nixpkgs.nixlore.dev>
+References: <450661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450661/commits/15232e7ad0f79e85450558b7414dd61e5280af39
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/superfile/package.nix | 50 ++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450661
-base-commit: 99ce514ef8b49ab870f1ef5fb10e4467f3960be1
+diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
+index 2e99634fed01..2c2a1665495d 100644
+--- a/pkgs/by-name/su/superfile/package.nix
++++ b/pkgs/by-name/su/superfile/package.nix
+@@ -6,53 +6,61 @@
+   nix-update-script,
+   writableTmpDirAsHomeHook,
+   exiftool,
++  zoxide,
+ }:
+-let
+-  version = "1.3.3";
+-  tag = "v${version}";
+-in
+-buildGoModule {
++
++buildGoModule (finalAttrs: {
+   pname = "superfile";
+-  inherit version;
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "yorukot";
+     repo = "superfile";
+-    inherit tag;
+-    hash = "sha256-A1SWsBcPtGNbSReslp5L3Gg4hy3lDSccqGxFpLfVPrk=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JETdQ42vGPnpviCAR29BSdBTG+huWRr5syN5NysnAlo=";
+   };
+ 
+-  vendorHash = "sha256-sqt0BzJW1nu6gYAhscrXlTAbwIoUY7JAOuzsenHpKEI=";
++  vendorHash = "sha256-d2Yo8fWJ2fj7RJrnktljY6TkEPq6Tnbdh2BM4DIAr0E=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+   ];
+ 
+-  nativeBuildInputs = [ exiftool ];
++  # TestLayout test does not support parallel testing
++  enableParallelBuilding = false;
+ 
+-  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++  __structuredAttrs = true;
+ 
+-  # Upstream notes that this could be flaky, and it consistently fails for me.
+-  checkFlags = [
+-    "-skip=^TestReturnDirElement/Sort_by_Date$"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Only failing on nix darwin. I suspect this is due to the way
+-    # darwin handles file permissions.
+-    "-skip=^TestCompressSelectedFiles"
++  nativeBuildInputs = [
++    exiftool
++    zoxide
+   ];
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
++  preCheck = ''
++    mkdir -p $HOME/.local/share/superfile
++
++    # TestLayout expects at least one entry
++    touch "$HOME/test-file"
++
++    # TestFileDelete/Move_to_trash needs .Trash available
++    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p "$HOME/.Trash"
++    ''}
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Pretty fancy and modern terminal file manager";
+     homepage = "https://github.com/yorukot/superfile";
+-    changelog = "https://github.com/yorukot/superfile/blob/${tag}/changelog.md";
++    changelog = "https://github.com/yorukot/superfile/blob/${finalAttrs.src.tag}/changelog.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       redyf
+     ];
+     mainProgram = "superfile";
+   };
+-}
++})
