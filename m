@@ -1,42 +1,40 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] OpenVPN: tidy systemd restart-after-sleep unit
-Date: Fri, 10 Oct 2025 11:16:03 +0000
-Message-ID: <450653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openvpn: tidy systemd restart-after-sleep unit
+Date: Fri, 10 Oct 2025 11:16:04 +0000
+Message-ID: <450653.patch.0794eb223b67@nixpkgs.nixlore.dev>
+In-Reply-To: <450653@nixpkgs.nixlore.dev>
+References: <450653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450653/commits/0794eb223b679ae5e541cd5a321bb0a4be1ea92b
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On reviewing my PR #345993, I spotted I'd failed to remove a now-unneeded package and failed to update the systemd unit description, so tidy that up.
-
-## Things done
-
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+On reviewing my PR #345993, I spotted I'd failed to remove a
+now-unneeded package and failed to update the systemd unit description,
+so tidy that up.
 ---
+ nixos/modules/services/networking/openvpn.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450653
-base-commit: ab48615bf47e4ca2cbe9624069b9d086688261b2
+diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+index 0bd9d2a2f474..92eb774eab01 100644
+--- a/nixos/modules/services/networking/openvpn.nix
++++ b/nixos/modules/services/networking/openvpn.nix
+@@ -85,13 +85,12 @@ let
+   restartService = optionalAttrs cfg.restartAfterSleep {
+     openvpn-restart = {
+       wantedBy = [ "sleep.target" ];
+-      path = [ pkgs.procps ];
+       script =
+         let
+           unitNames = map (n: "openvpn-${n}.service") (builtins.attrNames cfg.servers);
+         in
+         "systemctl try-restart ${lib.escapeShellArgs unitNames}";
+-      description = "Sends a signal to OpenVPN process to trigger a restart after return from sleep";
++      description = "Restart system OpenVPN connections when returning from sleep";
+     };
+   };
+ 
