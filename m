@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslls: fix cmake 4 compatibility
-Date: Fri, 10 Oct 2025 20:47:55 +0000
-Message-ID: <450784.c3392271781@nixpkgs.nixlore.dev>
-In-Reply-To: <450784@nixpkgs.nixlore.dev>
-References: <450784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.6.3 -> 2.6.4
+Date: Fri, 10 Oct 2025 20:48:10 +0000
+Message-ID: <450590.r3325888319@nixpkgs.nixlore.dev>
+In-Reply-To: <450590@nixpkgs.nixlore.dev>
+References: <450590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450784#issuecomment-3392271781
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450590#pullrequestreview-3325888319
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450784`
-Commit: `477c3cec7623a93b51072d1003876af65e53aad8`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glslls
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
