@@ -1,103 +1,34 @@
-From: "umbrageodotus" <aestolfo@gmail.com>
+From: "SkrOYC" <SkrOYC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.examples: Add LLVM x86-64 UCRT platform and clean up
-Date: Fri, 10 Oct 2025 20:58:14 +0000
-Message-ID: <450796.patch.7d034687f2e7@nixpkgs.nixlore.dev>
-In-Reply-To: <450796@nixpkgs.nixlore.dev>
-References: <450796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] droid: init at 0.19.5
+Date: Fri, 10 Oct 2025 20:58:16 +0000
+Message-ID: <450797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796/commits/7d034687f2e7f87a3b460c687d3b670fe3fe0c44
-X-GitHub-Login: umbrageodotus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450797
+X-GitHub-Login: SkrOYC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Eveeifyeve <88671402+Eveeifyeve@users.noreply.github.com>
----
- lib/systems/examples.nix         | 31 ++++++++++++++++++++++++-------
- pkgs/top-level/release-cross.nix | 11 ++++++-----
- 2 files changed, 30 insertions(+), 12 deletions(-)
+Factory Droid CLI is an AI-powered development assistant. This package wraps the pre-built, multi-platform binary distributed by Factory.
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index d05c05910523..64f329f2a3db 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -341,32 +341,49 @@ rec {
-   # Windows
-   #
- 
--  # 32 bit mingw-w64
--  mingw32 = {
-+  # mingw-w64 with MSVCRT for i686
-+  mingw-msvcrt-i686 = {
-     config = "i686-w64-mingw32";
-     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
-   };
- 
--  # 64 bit mingw-w64
--  mingwW64 = {
-+  # mingw-w64 with MSVCRT for x86_64
-+  mingw-msvcrt-x86_64 = {
-     # That's the triplet they use in the mingw-w64 docs.
-     config = "x86_64-w64-mingw32";
-     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
-   };
- 
--  ucrt64 = {
-+  # mingw-w64 with UCRT for x86_64, default compiler
-+  mingw-ucrt-x86_64 = {
-     config = "x86_64-w64-mingw32";
-     libc = "ucrt"; # This distinguishes the mingw (non posix) toolchain
-   };
- 
--  # LLVM-based mingw-w64 for ARM
--  ucrtAarch64 = {
-+  # mingw-w64 with UCRT for x86_64, LLVM
-+  mingw-ucrt-x86_64-llvm = {
-+    config = "x86_64-w64-mingw32";
-+    libc = "ucrt";
-+    rust.rustcTarget = "x86_64-pc-windows-gnullvm";
-+    useLLVM = true;
-+  };
-+
-+  # mingw-w64 with ucrt for Aarch64, default compiler (which is LLVM
-+  # because GCC does not support this platform yet).
-+  mingw-ucrt-aarch64 = {
-     config = "aarch64-w64-mingw32";
-     libc = "ucrt";
-     rust.rustcTarget = "aarch64-pc-windows-gnullvm";
-     useLLVM = true;
-   };
- 
-+  # mingw-64 back compat
-+  # TODO: Warn after 26.05, and remove after 26.11.
-+  mingw32 = mingw-msvcrt-i686;
-+  mingwW64 = mingw-msvcrt-x86_64;
-+  ucrt64 = mingw-ucrt-x86_64;
-+  ucrtAarch64 = mingw-ucrt-aarch64;
-+
-   # Target the MSVC ABI
-   x86_64-windows = {
-     config = "x86_64-pc-windows-msvc";
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 7f2696a23828..95d30e66077a 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -205,11 +205,12 @@ in
-     }
-   );
- 
--  # Test some cross builds on 32 bit mingw-w64
--  crossMingw32 = mapTestOnCross systems.examples.mingw32 windowsCommon;
--
--  # Test some cross builds on 64 bit mingw-w64
--  crossMingwW64 = mapTestOnCross systems.examples.mingwW64 windowsCommon;
-+  # Test some cross builds on various mingw-w64 platforms
-+  crossMingw32 = mapTestOnCross systems.examples.mingw-msvcrt-i686 windowsCommon;
-+  cross-mingw-msvcrt-x86_64 = mapTestOnCross systems.examples.mingw-msvcrt-x86_64 windowsCommon;
-+  cross-mingw-ucrt-x86_64 = mapTestOnCross systems.examples.mingw-ucrt-x86_64 windowsCommon;
-+  cross-mingw-ucrt-x86_64-llvm = mapTestOnCross systems.examples.mingw-ucrt-x86_64-llvm windowsCommon;
-+  cross-mingw-ucrt-aarch64 = mapTestOnCross systems.examples.mingw-ucrt-aarch64 windowsCommon;
- 
-   x86_64-cygwin = mapTestOnCross systems.examples.x86_64-cygwin cygwinCommon;
- 
+This package is marked as `unfree` due to its proprietary license.
+
+### Technical Details
+
+*   **Binary Nature:** The upstream binary is a single executable that contains the Bun JavaScript runtime and the Droid application logic.
+*   **Packaging Fix:** The standard Nix build process (specifically stripping and auto-patchelf) corrupted the binary, causing it to fall back to the underlying Bun CLI help. This was fixed by setting `dontStrip = true;` and removing `autoPatchelfHook`.
+*   **Dependencies:** The package uses the Nixpkgs `ripgrep` package and `makeWrapper` to ensure `ripgrep` is available on the Droid CLI's PATH, which is a runtime requirement based on the upstream installation script.
+*   **Maintenance:** Includes an `update.sh` script to easily bump the version and update the four platform hashes.
+
+---
+**PR Checklist Items (for the PR body):**
+
+- [x] Tested using sandboxing (Assumed default on Linux)
+- [x] Built on platform(s): `x86_64-linux`
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (Not applicable for this new CLI package)
+- [ ] Tested compilation of all pkgs that depend on this change using `nixpkgs-review` (Not applicable as this is a new package)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450797
+base-commit: fb7be45758983892b7bf844ee7322399574c95e4
