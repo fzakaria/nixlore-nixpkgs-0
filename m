@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interstellar: 0.9.3 -> 0.10.1
-Date: Fri, 10 Oct 2025 22:00:54 +0000
-Message-ID: <450651.merged.1760133654@nixpkgs.nixlore.dev>
-In-Reply-To: <450651@nixpkgs.nixlore.dev>
-References: <450651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
+Date: Fri, 10 Oct 2025 22:00:59 +0000
+Message-ID: <450796.rc2422159285@nixpkgs.nixlore.dev>
+In-Reply-To: <450796.rc2422086454@nixpkgs.nixlore.dev>
+References: <450796@nixpkgs.nixlore.dev> <450796.rc2422086454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450651
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#discussion_r2422159285
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06a54ed442bbda509ef660465e870045398f0216.
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -369,7 +369,14 @@ rec {
+>      libc = "ucrt"; # This distinguishes the mingw (non posix) toolchain
+>    };
+>  
+> -  # LLVM-based mingw-w64 for ARM
+> +  # LLVM-based urct64s
+> +  clang64 = {
+
+I still think it's too unambiguously
