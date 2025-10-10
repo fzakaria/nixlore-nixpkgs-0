@@ -1,19 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.14 -> 2.0.16
-Date: Fri, 10 Oct 2025 08:48:58 +0000
-Message-ID: <450545.r3322057215@nixpkgs.nixlore.dev>
-In-Reply-To: <450545@nixpkgs.nixlore.dev>
-References: <450545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pagefind: update wasm-bindgen-cli dependency to the latest version
+Date: Fri, 10 Oct 2025 08:50:51 +0000
+Message-ID: <450285.rc2418976659@nixpkgs.nixlore.dev>
+In-Reply-To: <450285.patch.f7a6455cc39f@nixpkgs.nixlore.dev>
+References: <450285@nixpkgs.nixlore.dev> <450285.patch.f7a6455cc39f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450545#pullrequestreview-3322057215
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450285#discussion_r2418976659
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
+> @@ -12,7 +12,7 @@
+>    python3,
+>    rustc,
+>    versionCheckHook,
+> -  wasm-bindgen-cli_0_2_92,
+> +  wasm-bindgen-cli,
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Should probably still be an explicit version given it'll break next time we update.
