@@ -1,103 +1,72 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mruby: apply patch for CVE-2025-7207
-Date: Fri, 10 Oct 2025 22:17:41 +0000
-Message-ID: <450791.c3392471123@nixpkgs.nixlore.dev>
-In-Reply-To: <450791@nixpkgs.nixlore.dev>
-References: <450791@nixpkgs.nixlore.dev>
+Subject: Tracking issue: removing deprecated gold linker from binutils
+Date: Fri, 10 Oct 2025 22:17:53 +0000
+Message-ID: <450815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450791#issuecomment-3392471123
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450815
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is a top-level issue to track ongoing work to remove the `gold` linker bundled with `binutils` due to upstream deprecation. The following list is high-level progress; skip ahead for discussion or refer to the [Discourse thread](https://discourse.nixos.org/t/removing-gold-from-nixpkgs/70496) for additional context.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 450791`
-Commit: [`4d9e5f64b7a7a56aa3092f960b3c459cc71db1e0`](https://github.com/NixOS/nixpkgs/commit/4d9e5f64b7a7a56aa3092f960b3c459cc71db1e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d9e5f64b7a7a56aa3092f960b3c459cc71db1e0..pull/450791/head))
-Merge: [`745f5f11b19c492f6796d8f76d0a7907d0fa3883`](https://github.com/NixOS/nixpkgs/commit/745f5f11b19c492f6796d8f76d0a7907d0fa3883)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18419405462
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mruby
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mruby
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mruby
+- [ ] Migrate `gold`-dependent packages
+  - [ ] GHC/Haskell
+        Note that this is probably the most impacted by `gold` removal; it's sort of everywhere in the Haskell building libraries. I don't have any horse in the race as far as `ld.bfd` or `lld` goes, but it'd be ideal to not end up with slower link times than with `gold`.
+    - [ ] @trofi is looking into performance regressions by just using `ld.bfd` as a fallback (maybe we can just use it?)
+    - [ ] @TeofilC has [existing work](https://github.com/NixOS/nixpkgs/pull/416089) to use `lld` which may come into play. We should reuse that work to the extent it's useful (thanks @TeofilC!)
+  - [x] Swift
+    - [x] @reckenrode suggests waiting for linker changes here until an in-progress migration for the Swift infrastructure is complete. The tighter coupling with clang  means that the situation may look very different by the time that migration is done, we'll defer to @reckenrode
+  - [x] `pagmo2` (/cc @costrouc)
+  - [x] `foundationdb` (/cc @lostnet @thoughtpolice)
+  - [x] veloren
+- [ ] Not necessarily dependent but warrants eyes after a ripgrep
+  - [ ] Patches for mongo, `rocm-modules/6/llvm`
+- [ ] Remove `gold`
+  - [ ] Probably deserves a release notes entry since this feels like a breaking change
 
 ---
 
-Error logs: `x86_64-darwin`
+## Summary
 
-mruby
-<pre>Skip: UnboundMethod#source_location (mrbgems: mruby-method)
-Skip: Binding#source_location (mrbgems: mruby-binding)
-Skip: GC in rescue =&gt; backtrace isn&#x27;t available (core)
-Skip: Method call in rescue =&gt; backtrace isn&#x27;t available (core)
-  Total: 1606
-     OK: 1589
-     KO: 0
-  Crash: 7
-Warning: 0
-   Skip: 10
-   Time: 0.47 seconds
-rake aborted!
-Command failed with status (1): [build/host/bin/mrbtest]
-/nix/build/nix-11961-2588909402/source/lib/mruby/build.rb:460:in `run_test&#x27;
-/nix/build/nix-11961-2588909402/source/tasks/test.rake:52:in `block (2 levels) in &lt;top (required)&gt;&#x27;
-/nix/build/nix-11961-2588909402/source/tasks/test.rake:3:in `block in &lt;top (required)&gt;&#x27;
-/nix/store/9lhv6l6xjblm09pcsjgnb16rgp3yb5aq-rake-13.2.1/lib/ruby/gems/3.3.0/gems/rake-13.2.1/exe/rake:27:in `&lt;top (required)&gt;&#x27;
-Tasks: TOP =&gt; test:run =&gt; test:run:lib:host
-(See full trace by running task with --trace)
-make: *** [Makefile:10: test] Error 1</pre>
+The maintainers of `binutils` are sunsetting the `gold` linker as the maintainers for that project are no long actively contributing to it ([mailing list note](https://lists.gnu.org/archive/html/info-gnu/2025-02/msg00001.html)). While there's no abject breakage or outstanding vulnerabilities against `gold`, the removal of bundled `gold` in `binutils` means that we're (at time of writing) prevented from moving onto `binutils` 2.45. I recently [backported patches to `binutils` 2.44 with fixes](https://github.com/NixOS/nixpkgs/pull/449376) but that's obviously not very sustainable for long.
+
+It's late in the release cycle to do this for 25.11 but we should get moving on this so that we can remove `gold` in a timely manner without breaking things and any packages going haywire, so this issue will serve to track progress.
+
+NB: I (@tylerjl) have no special experience with `binutils` or `gold`, I just consider this some toil I'm capable of orchestrating while more-capable maintainers do more important things 🙂 I have no attachment to this effort so I'm not at all opposed to delegating any or all of this to someone who has more experience with the toolchain.
+
+## Plan
+
+The [Discourse thread](https://discourse.nixos.org/t/removing-gold-from-nixpkgs/70496) contains most of the discussion for context, but broadly:
+
+- We can't stay on `gold`, so we need to remove it after migrating impacted packages.
+- The default `ld.bfd` linker is the fallback but _may_ impact performance for impacted packages.
+- We'll need to migrate packages to either a fallback like `ld.bfd` and validate the slowdown impact isn't problematic or do some legwork to move those packages onto potentially-better-performing linkers like `lld` or `mold`.
+
+Thus the plan is:
+- Migrate impacted packages
+- Remove `gold` once nothing else depends on it
+
+### Performance
+
+As a small note here, whether I attempt to change linkers or someone else does, we'll need to benchmark (at least to some degree) to ensure we don't bloat link-times. A simple CLI benchmark against both strategies is probably fine; as long as we have some sort of idea of the impact. `lld` is more widely-used these days and might be suitable; `mold` is also supposed to be pretty performant.
+
+## Coordinating
+
+A few folks have volunteered for various packages which I'm grateful for and will consider those delegated unless I hear otherwise. Please just say so here if you want to claim work on a package and I'll track it, otherwise I'll make progress as I'm able to.
+
+I'll try and nudge this along as I'm able as a low-key organized effort.
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+#### Status as of `Tue, 1 Sep 2026 16:40:01 +0000`
 
-- mruby
+- @trofi [has reported `ld.bfd` link-times to upstream and seeing nice results back](https://sourceware.org/PR33530)
+- @TeofilC [has reopened their PR for GHC `lld` support](https://github.com/NixOS/nixpkgs/pull/416089). Addressing feedback from @sternenseemann is next.
+- One time-sensitive question I'm not sure about is whether it's worth trying to add a warning assertion anywhere to make the deprecation less bumpy, but `binutils` is at the root of the dependency tree for so many packages and already enables `gold` by default so I'd think it'd just create a lot of noise for everbody be default and we should probably just remove it with a release note when it does eventually happen.
+- This [swift 6.x PR](https://github.com/NixOS/nixpkgs/pull/557896) will obviate swift's dependency on `gold`
 
 ---
-
-Error logs: `aarch64-darwin`
-
-mruby
-<pre>Skip: UnboundMethod#source_location (mrbgems: mruby-method)
-Skip: Binding#source_location (mrbgems: mruby-binding)
-Skip: GC in rescue =&gt; backtrace isn&#x27;t available (core)
-Skip: Method call in rescue =&gt; backtrace isn&#x27;t available (core)
-  Total: 1606
-     OK: 1589
-     KO: 0
-  Crash: 7
-Warning: 0
-   Skip: 10
-   Time: 0.05 seconds
-rake aborted!
-Command failed with status (1): [build/host/bin/mrbtest]
-/nix/build/nix-14582-2474281768/source/lib/mruby/build.rb:460:in `run_test&#x27;
-/nix/build/nix-14582-2474281768/source/tasks/test.rake:52:in `block (2 levels) in &lt;top (required)&gt;&#x27;
-/nix/build/nix-14582-2474281768/source/tasks/test.rake:3:in `block in &lt;top (required)&gt;&#x27;
-/nix/store/0ka469krrl6vqmkg7bhwx2kiizkqj6lg-rake-13.2.1/lib/ruby/gems/3.3.0/gems/rake-13.2.1/exe/rake:27:in `&lt;top (required)&gt;&#x27;
-Tasks: TOP =&gt; test:run =&gt; test:run:lib:host
-(See full trace by running task with --trace)
-make: *** [Makefile:10: test] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/450815
