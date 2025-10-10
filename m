@@ -1,44 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaper: 7.47 -> 7.54
-Date: Fri, 10 Oct 2025 07:36:33 +0000
-Message-ID: <450592.patch.fc2ec7208685@nixpkgs.nixlore.dev>
-In-Reply-To: <450592@nixpkgs.nixlore.dev>
-References: <450592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.heapdict: modernize
+Date: Fri, 10 Oct 2025 07:43:15 +0000
+Message-ID: <450588.c3388684599@nixpkgs.nixlore.dev>
+In-Reply-To: <450588@nixpkgs.nixlore.dev>
+References: <450588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450592/commits/fc2ec720868598f95d8f6f7ed63e4f91ac9af4b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450588#issuecomment-3388684599
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/reaper/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
-index ce4d4abc9a07..54e266f8ce1a 100644
---- a/pkgs/applications/audio/reaper/default.nix
-+++ b/pkgs/applications/audio/reaper/default.nix
-@@ -38,17 +38,17 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "reaper";
--  version = "7.47";
-+  version = "7.54";
- 
-   src = fetchurl {
-     url = url_for_platform version stdenv.hostPlatform.qemuArch;
-     hash =
-       if stdenv.hostPlatform.isDarwin then
--        "sha256-exVal9bXNNRaAVTz+c+cugs9TZ8GB8yyCA6jkeW8ipQ="
-+        "sha256-1C7FfFULm7ZYdKHU/x5BcoiISRoySvFDqRjJZ+OiqLc="
-       else
-         {
--          x86_64-linux = "sha256-sbkUEGecqw5Fbl5Ev8pwlE5nMxNz8bf90d641S3cT8Y=";
--          aarch64-linux = "sha256-8VNmIUa4c/cGVlegx9joD6tX1cTDBWnM2GklCINsJa0=";
-+          x86_64-linux = "sha256-DOhWauKjIv5cah+6yO/ZkHQ6X0qcyxxWD6B2xH/zm4c=";
-+          aarch64-linux = "sha256-TD6kHAzNBSDQxmT23VJwCUcfblp4DffOaKhKVPSAg6w=";
-         }
-         .${stdenv.hostPlatform.system};
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450588`
+Commit: `e964a9153811e8a014788f5cbec147517babe4f8`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- napari (python312Packages.napari)
+- napari.dist (python312Packages.napari.dist)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cachey
+- python312Packages.cachey.dist
+- python312Packages.heapdict
+- python312Packages.heapdict.dist
+- python313Packages.cachey
+- python313Packages.cachey.dist
+- python313Packages.heapdict
+- python313Packages.heapdict.dist
