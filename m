@@ -1,31 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audit: 4.1.2-unstable-2025-09-06 -> 4.1.2
-Date: Fri, 10 Oct 2025 11:16:13 +0000
-Message-ID: <450654.patch.6fc00b221180@nixpkgs.nixlore.dev>
-In-Reply-To: <450654@nixpkgs.nixlore.dev>
-References: <450654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenVPN: tidy systemd restart-after-sleep unit
+Date: Fri, 10 Oct 2025 11:20:31 +0000
+Message-ID: <450653.c3389469858@nixpkgs.nixlore.dev>
+In-Reply-To: <450653@nixpkgs.nixlore.dev>
+References: <450653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450654/commits/6fc00b221180ead36e7c634b3458de6f63114988
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450653#issuecomment-3389469858
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index 215cda4ba459..8ce8c587fb6f 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -27,7 +27,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audit";
--  version = "4.1.2-unstable-2025-09-06"; # fixes to non-static builds right after 4.1.2 release
-+  version = "4.1.2"; # fixes to non-static builds right after 4.1.2 release
- 
-   src = fetchFromGitHub {
-     owner = "linux-audit";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450653`
+Commit: `92203db45d0271afcefbe0970f5f7da979dc8708`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
