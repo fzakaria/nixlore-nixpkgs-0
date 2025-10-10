@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fallout-ce, fallout2-ce: add darwin support
-Date: Fri, 10 Oct 2025 07:09:16 +0000
-Message-ID: <450547.rc2418717570@nixpkgs.nixlore.dev>
-In-Reply-To: <450547.patch.7dbf768c9048@nixpkgs.nixlore.dev>
-References: <450547@nixpkgs.nixlore.dev> <450547.patch.7dbf768c9048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] vault: 1.19.4 -> 1.20.4
+Date: Fri, 10 Oct 2025 07:12:41 +0000
+Message-ID: <450117.r3321675272@nixpkgs.nixlore.dev>
+In-Reply-To: <450117@nixpkgs.nixlore.dev>
+References: <450117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450547#discussion_r2418717570
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450117#pullrequestreview-3321675272
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fallout-ce/package.nix b/pkgs/by-name/fa/fallout-ce/package.nix
-> @@ -66,22 +69,39 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      --replace-fail "add_subdirectory(\"third_party/sdl2\")" "find_package(SDL2 REQUIRED)"
->    '';
->  
->    installPhase = ''
->      runHook preInstall
->  
-> +    runHook postInstallLinux
-> +    runHook postInstallDarwin
+Approved.
 
-It looks like `postInstallLinux` and `postInstallDarwin` are doing what an install phase should do, and we also lose the ability to override `postInstall`. Why not just put the logic in `installPhase`?
+LGTM
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
