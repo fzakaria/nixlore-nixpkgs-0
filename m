@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: 5.7.2 -> 6.0.0
-Date: Fri, 10 Oct 2025 22:49:17 +0000
-Message-ID: <450826.patch.fb0290f763a4@nixpkgs.nixlore.dev>
-In-Reply-To: <450826@nixpkgs.nixlore.dev>
-References: <450826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: update mbedtls version
+Date: Fri, 10 Oct 2025 22:51:17 +0000
+Message-ID: <450824.c3392519598@nixpkgs.nixlore.dev>
+In-Reply-To: <450824@nixpkgs.nixlore.dev>
+References: <450824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450826/commits/fb0290f763a44d4d36dc49b692f7b618f04a189c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450824#issuecomment-3392519598
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index c7a3a404ecd4..6248ad5aad49 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (final: {
-   pname = "glaze";
--  version = "5.7.2";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${final.version}";
--    hash = "sha256-lj4VjPBZql6lfIcXKzZ2hXe9dtonZHj2DqwMrX3q1dI=";
-+    hash = "sha256-4bEBnPLp7v6Jrd8h6q5LJc93om2VP3ZqB4JNSpKzPao=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450824`
+Commit: [`6dfd73bd03c7e5a3e64249ee9f960b738eefd125`](https://github.com/NixOS/nixpkgs/commit/6dfd73bd03c7e5a3e64249ee9f960b738eefd125) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6dfd73bd03c7e5a3e64249ee9f960b738eefd125..pull/450824/head))
+Merge: [`75bb5dbed90aa7b4f952ad37d343c079fb9c2f3d`](https://github.com/NixOS/nixpkgs/commit/75bb5dbed90aa7b4f952ad37d343c079fb9c2f3d)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/18420143560
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-450824-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/c5x3vqpcf58hv530rzxjypbls1l1fkgh-lutris-0.5.19 \
+  /nix/store/diqq65l92s70s980ii9h61i2yxi71dl9-lutris-0.5.19
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lutris
+- lutris-free
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
