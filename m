@@ -1,15 +1,19 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plexamp: 4.12.4 -> 4.13.0
-Date: Fri, 10 Oct 2025 03:22:25 +0000
-Message-ID: <450328.c3388140950@nixpkgs.nixlore.dev>
-In-Reply-To: <450328@nixpkgs.nixlore.dev>
-References: <450328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: build against system jemalloc
+Date: Fri, 10 Oct 2025 03:26:14 +0000
+Message-ID: <450335.r3321227122@nixpkgs.nixlore.dev>
+In-Reply-To: <450335@nixpkgs.nixlore.dev>
+References: <450335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450328#issuecomment-3388140950
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450335#pullrequestreview-3321227122
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fu bot
+Approved.
+
+Seems good. Thanks for the fix.
+
+Reviewed-by: cybardev <cybardev@users.noreply.github.com>
