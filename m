@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: virtualisation.libvirtd.enable=true shellcheck error
-Date: Fri, 10 Oct 2025 16:49:03 +0000
-Message-ID: <449989.c3391175198@nixpkgs.nixlore.dev>
-In-Reply-To: <449989@nixpkgs.nixlore.dev>
-References: <449989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.0.6 -> 3.0.7
+Date: Fri, 10 Oct 2025 16:49:12 +0000
+Message-ID: <449959.merged.1760114952@nixpkgs.nixlore.dev>
+In-Reply-To: <449959@nixpkgs.nixlore.dev>
+References: <449959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449989#issuecomment-3391175198
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449959
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes
+Merged into master as beedb201843215cb72929c7483b3e0e43e56d011.
