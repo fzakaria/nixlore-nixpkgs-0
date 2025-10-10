@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meowhttp: init at 1.0
-Date: Fri, 10 Oct 2025 19:29:48 +0000
-Message-ID: <450762.rc2421858875@nixpkgs.nixlore.dev>
-In-Reply-To: <450762.patch.28400df3e934@nixpkgs.nixlore.dev>
-References: <450762@nixpkgs.nixlore.dev> <450762.patch.28400df3e934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 141.0.7390.65 -> 141.0.7390.76
+Date: Fri, 10 Oct 2025 19:29:56 +0000
+Message-ID: <450742.merged.1760124596@nixpkgs.nixlore.dev>
+In-Reply-To: <450742@nixpkgs.nixlore.dev>
+References: <450742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450762#discussion_r2421858875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450742
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meowhttp/package.nix b/pkgs/by-name/me/meowhttp/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    clang
-> +    cmake
-> +    gnumake
-> +    openssl
-> +  ];
-> +
-> +  meta = {
-> +    description = "a simple C++ library to send https and wss requests";
-
-```suggestion
-    description = "C++ library to send https and wss requests";
-```
+Merged into master as e2841c946056c9f44afacce909c913171659e135.
