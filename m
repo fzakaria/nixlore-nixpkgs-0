@@ -1,64 +1,470 @@
-From: "Winterer, Mathis Aaron" <mrmagic223325@fedora.email>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.table-chinese: 1.8.12 -> 1.8.14
-Date: Fri, 10 Oct 2025 01:04:42 +0000
-Message-ID: <450514.patch.9baf12164158@nixpkgs.nixlore.dev>
-In-Reply-To: <450514@nixpkgs.nixlore.dev>
-References: <450514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages_3_4.nokogiri: use llvmPackages_19.stdenv
+Date: Fri, 10 Oct 2025 01:11:39 +0000
+Message-ID: <450512.c3387947615@nixpkgs.nixlore.dev>
+In-Reply-To: <450512@nixpkgs.nixlore.dev>
+References: <450512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450514/commits/9baf121641586a3a57e86599420e806f5bde2304
-X-GitHub-Login: mrmagic223325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450512#issuecomment-3387947615
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ibus-table-chinese/default.nix            | 24 ++++++-------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-index c87a32d9715d..da38f195e10d 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-@@ -10,26 +10,16 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--let
-+stdenv.mkDerivation {
-+  pname = "ibus-table-chinese";
-+  version = "1.8.14";
-+
-   src = fetchFromGitHub {
-     owner = "mike-fabian";
-     repo = "ibus-table-chinese";
--    rev = "3a416012f3b898fe17225925f59d0672a8a0c0db";
--    sha256 = "sha256-KA4jRSlQ78IeP7od3VtgdR58Z/6psNkMCVwvg3vhFIM=";
-+    rev = "44301450e681c23d60301747856c74b5b9d1312e";
-+    sha256 = "sha256-CvODJhQTzqR58IlaL8cIP9Z1gcC8PfkfU0HWdq0Jjms=";
-   };
--in
--stdenv.mkDerivation {
--  pname = "ibus-table-chinese";
--  version = "1.8.12";
--
--  inherit src;
--
--  postConfigure = ''
--    substituteInPlace cmake_install.cmake --replace-fail /var/empty $out
--    substituteInPlace CMakeLists.txt --replace-fail /var/empty $out
--  '';
--  # Fails otherwise with "no such file or directory: <table>.txt"
--  dontUseCmakeBuildDir = true;
- 
-   nativeBuildInputs = [
-     cmake
-@@ -46,7 +36,7 @@ stdenv.mkDerivation {
-   meta = {
-     isIbusEngine = true;
-     description = "Chinese tables for IBus-Table";
--    homepage = "https://github.com/definite/ibus-table-chinese";
-+    homepage = "https://github.com/mike-fabian/ibus-table-chinese";
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ pneumaticat ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450512`
+Commit: `e07313660dc8306d699fc9d83175377ee4a80964`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 105 packages built:
+
+- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
+- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
+- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
+- rubyPackages.actionview (rubyPackages_3_3.actionview)
+- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
+- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
+- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
+- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
+- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
+- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
+- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
+- rubyPackages.loofah (rubyPackages_3_3.loofah)
+- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
+- rubyPackages.rails (rubyPackages_3_3.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_3_3.railties)
+- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages_3_1.actioncable
+- rubyPackages_3_1.actionmailbox
+- rubyPackages_3_1.actionmailer
+- rubyPackages_3_1.actionpack
+- rubyPackages_3_1.actiontext
+- rubyPackages_3_1.actionview
+- rubyPackages_3_1.activestorage
+- rubyPackages_3_1.github-pages
+- rubyPackages_3_1.html-pipeline
+- rubyPackages_3_1.jbuilder
+- rubyPackages_3_1.jekyll-mentions
+- rubyPackages_3_1.jekyll-spaceship
+- rubyPackages_3_1.jemoji
+- rubyPackages_3_1.loofah
+- rubyPackages_3_1.nokogiri
+- rubyPackages_3_1.rails
+- rubyPackages_3_1.rails-dom-testing
+- rubyPackages_3_1.rails-html-sanitizer
+- rubyPackages_3_1.railties
+- rubyPackages_3_1.reverse_markdown
+- rubyPackages_3_1.solargraph
+- rubyPackages_3_2.actioncable
+- rubyPackages_3_2.actionmailbox
+- rubyPackages_3_2.actionmailer
+- rubyPackages_3_2.actionpack
+- rubyPackages_3_2.actiontext
+- rubyPackages_3_2.actionview
+- rubyPackages_3_2.activestorage
+- rubyPackages_3_2.github-pages
+- rubyPackages_3_2.html-pipeline
+- rubyPackages_3_2.jbuilder
+- rubyPackages_3_2.jekyll-mentions
+- rubyPackages_3_2.jekyll-spaceship
+- rubyPackages_3_2.jemoji
+- rubyPackages_3_2.loofah
+- rubyPackages_3_2.nokogiri
+- rubyPackages_3_2.rails
+- rubyPackages_3_2.rails-dom-testing
+- rubyPackages_3_2.rails-html-sanitizer
+- rubyPackages_3_2.railties
+- rubyPackages_3_2.reverse_markdown
+- rubyPackages_3_2.solargraph
+- rubyPackages_3_4.actioncable
+- rubyPackages_3_4.actionmailbox
+- rubyPackages_3_4.actionmailer
+- rubyPackages_3_4.actionpack
+- rubyPackages_3_4.actiontext
+- rubyPackages_3_4.actionview
+- rubyPackages_3_4.activestorage
+- rubyPackages_3_4.github-pages
+- rubyPackages_3_4.html-pipeline
+- rubyPackages_3_4.jbuilder
+- rubyPackages_3_4.jekyll-mentions
+- rubyPackages_3_4.jekyll-spaceship
+- rubyPackages_3_4.jemoji
+- rubyPackages_3_4.loofah
+- rubyPackages_3_4.nokogiri
+- rubyPackages_3_4.rails
+- rubyPackages_3_4.rails-dom-testing
+- rubyPackages_3_4.rails-html-sanitizer
+- rubyPackages_3_4.railties
+- rubyPackages_3_4.reverse_markdown
+- rubyPackages_3_4.solargraph
+- rubyPackages_3_5.actioncable
+- rubyPackages_3_5.actionmailbox
+- rubyPackages_3_5.actionmailer
+- rubyPackages_3_5.actionpack
+- rubyPackages_3_5.actiontext
+- rubyPackages_3_5.actionview
+- rubyPackages_3_5.activestorage
+- rubyPackages_3_5.github-pages
+- rubyPackages_3_5.html-pipeline
+- rubyPackages_3_5.jbuilder
+- rubyPackages_3_5.jekyll-mentions
+- rubyPackages_3_5.jekyll-spaceship
+- rubyPackages_3_5.jemoji
+- rubyPackages_3_5.loofah
+- rubyPackages_3_5.nokogiri
+- rubyPackages_3_5.rails
+- rubyPackages_3_5.rails-dom-testing
+- rubyPackages_3_5.rails-html-sanitizer
+- rubyPackages_3_5.railties
+- rubyPackages_3_5.reverse_markdown
+- rubyPackages_3_5.solargraph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 105 packages built:
+
+- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
+- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
+- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
+- rubyPackages.actionview (rubyPackages_3_3.actionview)
+- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
+- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
+- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
+- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
+- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
+- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
+- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
+- rubyPackages.loofah (rubyPackages_3_3.loofah)
+- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
+- rubyPackages.rails (rubyPackages_3_3.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_3_3.railties)
+- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages_3_1.actioncable
+- rubyPackages_3_1.actionmailbox
+- rubyPackages_3_1.actionmailer
+- rubyPackages_3_1.actionpack
+- rubyPackages_3_1.actiontext
+- rubyPackages_3_1.actionview
+- rubyPackages_3_1.activestorage
+- rubyPackages_3_1.github-pages
+- rubyPackages_3_1.html-pipeline
+- rubyPackages_3_1.jbuilder
+- rubyPackages_3_1.jekyll-mentions
+- rubyPackages_3_1.jekyll-spaceship
+- rubyPackages_3_1.jemoji
+- rubyPackages_3_1.loofah
+- rubyPackages_3_1.nokogiri
+- rubyPackages_3_1.rails
+- rubyPackages_3_1.rails-dom-testing
+- rubyPackages_3_1.rails-html-sanitizer
+- rubyPackages_3_1.railties
+- rubyPackages_3_1.reverse_markdown
+- rubyPackages_3_1.solargraph
+- rubyPackages_3_2.actioncable
+- rubyPackages_3_2.actionmailbox
+- rubyPackages_3_2.actionmailer
+- rubyPackages_3_2.actionpack
+- rubyPackages_3_2.actiontext
+- rubyPackages_3_2.actionview
+- rubyPackages_3_2.activestorage
+- rubyPackages_3_2.github-pages
+- rubyPackages_3_2.html-pipeline
+- rubyPackages_3_2.jbuilder
+- rubyPackages_3_2.jekyll-mentions
+- rubyPackages_3_2.jekyll-spaceship
+- rubyPackages_3_2.jemoji
+- rubyPackages_3_2.loofah
+- rubyPackages_3_2.nokogiri
+- rubyPackages_3_2.rails
+- rubyPackages_3_2.rails-dom-testing
+- rubyPackages_3_2.rails-html-sanitizer
+- rubyPackages_3_2.railties
+- rubyPackages_3_2.reverse_markdown
+- rubyPackages_3_2.solargraph
+- rubyPackages_3_4.actioncable
+- rubyPackages_3_4.actionmailbox
+- rubyPackages_3_4.actionmailer
+- rubyPackages_3_4.actionpack
+- rubyPackages_3_4.actiontext
+- rubyPackages_3_4.actionview
+- rubyPackages_3_4.activestorage
+- rubyPackages_3_4.github-pages
+- rubyPackages_3_4.html-pipeline
+- rubyPackages_3_4.jbuilder
+- rubyPackages_3_4.jekyll-mentions
+- rubyPackages_3_4.jekyll-spaceship
+- rubyPackages_3_4.jemoji
+- rubyPackages_3_4.loofah
+- rubyPackages_3_4.nokogiri
+- rubyPackages_3_4.rails
+- rubyPackages_3_4.rails-dom-testing
+- rubyPackages_3_4.rails-html-sanitizer
+- rubyPackages_3_4.railties
+- rubyPackages_3_4.reverse_markdown
+- rubyPackages_3_4.solargraph
+- rubyPackages_3_5.actioncable
+- rubyPackages_3_5.actionmailbox
+- rubyPackages_3_5.actionmailer
+- rubyPackages_3_5.actionpack
+- rubyPackages_3_5.actiontext
+- rubyPackages_3_5.actionview
+- rubyPackages_3_5.activestorage
+- rubyPackages_3_5.github-pages
+- rubyPackages_3_5.html-pipeline
+- rubyPackages_3_5.jbuilder
+- rubyPackages_3_5.jekyll-mentions
+- rubyPackages_3_5.jekyll-spaceship
+- rubyPackages_3_5.jemoji
+- rubyPackages_3_5.loofah
+- rubyPackages_3_5.nokogiri
+- rubyPackages_3_5.rails
+- rubyPackages_3_5.rails-dom-testing
+- rubyPackages_3_5.rails-html-sanitizer
+- rubyPackages_3_5.railties
+- rubyPackages_3_5.reverse_markdown
+- rubyPackages_3_5.solargraph
+
+---
+### `x86_64-darwin`
+
+  :x: 21 packages failed to build:
+
+- rubyPackages_3_1.actioncable
+- rubyPackages_3_1.actionmailbox
+- rubyPackages_3_1.actionmailer
+- rubyPackages_3_1.actionpack
+- rubyPackages_3_1.actiontext
+- rubyPackages_3_1.actionview
+- rubyPackages_3_1.activestorage
+- rubyPackages_3_1.github-pages
+- rubyPackages_3_1.html-pipeline
+- rubyPackages_3_1.jbuilder
+- rubyPackages_3_1.jekyll-mentions
+- rubyPackages_3_1.jekyll-spaceship
+- rubyPackages_3_1.jemoji
+- rubyPackages_3_1.loofah
+- rubyPackages_3_1.nokogiri
+- rubyPackages_3_1.rails
+- rubyPackages_3_1.rails-dom-testing
+- rubyPackages_3_1.rails-html-sanitizer
+- rubyPackages_3_1.railties
+- rubyPackages_3_1.reverse_markdown
+- rubyPackages_3_1.solargraph
+
+  :white_check_mark: 84 packages built:
+
+- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
+- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
+- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
+- rubyPackages.actionview (rubyPackages_3_3.actionview)
+- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
+- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
+- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
+- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
+- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
+- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
+- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
+- rubyPackages.loofah (rubyPackages_3_3.loofah)
+- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
+- rubyPackages.rails (rubyPackages_3_3.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_3_3.railties)
+- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages_3_2.actioncable
+- rubyPackages_3_2.actionmailbox
+- rubyPackages_3_2.actionmailer
+- rubyPackages_3_2.actionpack
+- rubyPackages_3_2.actiontext
+- rubyPackages_3_2.actionview
+- rubyPackages_3_2.activestorage
+- rubyPackages_3_2.github-pages
+- rubyPackages_3_2.html-pipeline
+- rubyPackages_3_2.jbuilder
+- rubyPackages_3_2.jekyll-mentions
+- rubyPackages_3_2.jekyll-spaceship
+- rubyPackages_3_2.jemoji
+- rubyPackages_3_2.loofah
+- rubyPackages_3_2.nokogiri
+- rubyPackages_3_2.rails
+- rubyPackages_3_2.rails-dom-testing
+- rubyPackages_3_2.rails-html-sanitizer
+- rubyPackages_3_2.railties
+- rubyPackages_3_2.reverse_markdown
+- rubyPackages_3_2.solargraph
+- rubyPackages_3_4.actioncable
+- rubyPackages_3_4.actionmailbox
+- rubyPackages_3_4.actionmailer
+- rubyPackages_3_4.actionpack
+- rubyPackages_3_4.actiontext
+- rubyPackages_3_4.actionview
+- rubyPackages_3_4.activestorage
+- rubyPackages_3_4.github-pages
+- rubyPackages_3_4.html-pipeline
+- rubyPackages_3_4.jbuilder
+- rubyPackages_3_4.jekyll-mentions
+- rubyPackages_3_4.jekyll-spaceship
+- rubyPackages_3_4.jemoji
+- rubyPackages_3_4.loofah
+- rubyPackages_3_4.nokogiri
+- rubyPackages_3_4.rails
+- rubyPackages_3_4.rails-dom-testing
+- rubyPackages_3_4.rails-html-sanitizer
+- rubyPackages_3_4.railties
+- rubyPackages_3_4.reverse_markdown
+- rubyPackages_3_4.solargraph
+- rubyPackages_3_5.actioncable
+- rubyPackages_3_5.actionmailbox
+- rubyPackages_3_5.actionmailer
+- rubyPackages_3_5.actionpack
+- rubyPackages_3_5.actiontext
+- rubyPackages_3_5.actionview
+- rubyPackages_3_5.activestorage
+- rubyPackages_3_5.github-pages
+- rubyPackages_3_5.html-pipeline
+- rubyPackages_3_5.jbuilder
+- rubyPackages_3_5.jekyll-mentions
+- rubyPackages_3_5.jekyll-spaceship
+- rubyPackages_3_5.jemoji
+- rubyPackages_3_5.loofah
+- rubyPackages_3_5.nokogiri
+- rubyPackages_3_5.rails
+- rubyPackages_3_5.rails-dom-testing
+- rubyPackages_3_5.rails-html-sanitizer
+- rubyPackages_3_5.railties
+- rubyPackages_3_5.reverse_markdown
+- rubyPackages_3_5.solargraph
+
+---
+### `aarch64-darwin`
+
+  :x: 21 packages failed to build:
+
+- rubyPackages_3_1.actioncable
+- rubyPackages_3_1.actionmailbox
+- rubyPackages_3_1.actionmailer
+- rubyPackages_3_1.actionpack
+- rubyPackages_3_1.actiontext
+- rubyPackages_3_1.actionview
+- rubyPackages_3_1.activestorage
+- rubyPackages_3_1.github-pages
+- rubyPackages_3_1.html-pipeline
+- rubyPackages_3_1.jbuilder
+- rubyPackages_3_1.jekyll-mentions
+- rubyPackages_3_1.jekyll-spaceship
+- rubyPackages_3_1.jemoji
+- rubyPackages_3_1.loofah
+- rubyPackages_3_1.nokogiri
+- rubyPackages_3_1.rails
+- rubyPackages_3_1.rails-dom-testing
+- rubyPackages_3_1.rails-html-sanitizer
+- rubyPackages_3_1.railties
+- rubyPackages_3_1.reverse_markdown
+- rubyPackages_3_1.solargraph
+
+  :white_check_mark: 84 packages built:
+
+- rubyPackages.actioncable (rubyPackages_3_3.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_3_3.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_3_3.actionmailer)
+- rubyPackages.actionpack (rubyPackages_3_3.actionpack)
+- rubyPackages.actiontext (rubyPackages_3_3.actiontext)
+- rubyPackages.actionview (rubyPackages_3_3.actionview)
+- rubyPackages.activestorage (rubyPackages_3_3.activestorage)
+- rubyPackages.github-pages (rubyPackages_3_3.github-pages)
+- rubyPackages.html-pipeline (rubyPackages_3_3.html-pipeline)
+- rubyPackages.jbuilder (rubyPackages_3_3.jbuilder)
+- rubyPackages.jekyll-mentions (rubyPackages_3_3.jekyll-mentions)
+- rubyPackages.jekyll-spaceship (rubyPackages_3_3.jekyll-spaceship)
+- rubyPackages.jemoji (rubyPackages_3_3.jemoji)
+- rubyPackages.loofah (rubyPackages_3_3.loofah)
+- rubyPackages.nokogiri (rubyPackages_3_3.nokogiri)
+- rubyPackages.rails (rubyPackages_3_3.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_3_3.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_3_3.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_3_3.railties)
+- rubyPackages.reverse_markdown (rubyPackages_3_3.reverse_markdown)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages_3_2.actioncable
+- rubyPackages_3_2.actionmailbox
+- rubyPackages_3_2.actionmailer
+- rubyPackages_3_2.actionpack
+- rubyPackages_3_2.actiontext
+- rubyPackages_3_2.actionview
+- rubyPackages_3_2.activestorage
+- rubyPackages_3_2.github-pages
+- rubyPackages_3_2.html-pipeline
+- rubyPackages_3_2.jbuilder
+- rubyPackages_3_2.jekyll-mentions
+- rubyPackages_3_2.jekyll-spaceship
+- rubyPackages_3_2.jemoji
+- rubyPackages_3_2.loofah
+- rubyPackages_3_2.nokogiri
+- rubyPackages_3_2.rails
+- rubyPackages_3_2.rails-dom-testing
+- rubyPackages_3_2.rails-html-sanitizer
+- rubyPackages_3_2.railties
+- rubyPackages_3_2.reverse_markdown
+- rubyPackages_3_2.solargraph
+- rubyPackages_3_4.actioncable
+- rubyPackages_3_4.actionmailbox
+- rubyPackages_3_4.actionmailer
+- rubyPackages_3_4.actionpack
+- rubyPackages_3_4.actiontext
+- rubyPackages_3_4.actionview
+- rubyPackages_3_4.activestorage
+- rubyPackages_3_4.github-pages
+- rubyPackages_3_4.html-pipeline
+- rubyPackages_3_4.jbuilder
+- rubyPackages_3_4.jekyll-mentions
+- rubyPackages_3_4.jekyll-spaceship
+- rubyPackages_3_4.jemoji
+- rubyPackages_3_4.loofah
+- rubyPackages_3_4.nokogiri
+- rubyPackages_3_4.rails
+- rubyPackages_3_4.rails-dom-testing
+- rubyPackages_3_4.rails-html-sanitizer
+- rubyPackages_3_4.railties
+- rubyPackages_3_4.reverse_markdown
+- rubyPackages_3_4.solargraph
+- rubyPackages_3_5.actioncable
+- rubyPackages_3_5.actionmailbox
+- rubyPackages_3_5.actionmailer
+- rubyPackages_3_5.actionpack
+- rubyPackages_3_5.actiontext
+- rubyPackages_3_5.actionview
+- rubyPackages_3_5.activestorage
+- rubyPackages_3_5.github-pages
+- rubyPackages_3_5.html-pipeline
+- rubyPackages_3_5.jbuilder
+- rubyPackages_3_5.jekyll-mentions
+- rubyPackages_3_5.jekyll-spaceship
+- rubyPackages_3_5.jemoji
+- rubyPackages_3_5.loofah
+- rubyPackages_3_5.nokogiri
+- rubyPackages_3_5.rails
+- rubyPackages_3_5.rails-dom-testing
+- rubyPackages_3_5.rails-html-sanitizer
+- rubyPackages_3_5.railties
+- rubyPackages_3_5.reverse_markdown
+- rubyPackages_3_5.solargraph
