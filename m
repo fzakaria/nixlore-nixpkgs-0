@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.14.901 -> 2.14.902
-Date: Fri, 10 Oct 2025 16:43:50 +0000
-Message-ID: <450731.patch.b2a043abfa30@nixpkgs.nixlore.dev>
-In-Reply-To: <450731@nixpkgs.nixlore.dev>
-References: <450731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.13.1 -> 0.14.0
+Date: Fri, 10 Oct 2025 16:43:54 +0000
+Message-ID: <450677.rc2421199042@nixpkgs.nixlore.dev>
+In-Reply-To: <450677.rc2421192365@nixpkgs.nixlore.dev>
+References: <450677@nixpkgs.nixlore.dev> <450677.rc2421192365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450731/commits/b2a043abfa309952e1cda3829e7fadbb4a6e0242
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450677#discussion_r2421199042
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+> @@ -35,14 +41,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    env = {
+>      GEN_ARTIFACTS = "artifacts";
+>      OPENSSL_NO_VENDOR = true;
+> -    # to not have "unknown hash" in help output
+>      TYPST_VERSION = finalAttrs.version;
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 84544689460b..04c3e720ee80 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.14.901";
-+  version = "2.14.902";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-WbOtW36UrJCliEI4TW+8+iOF8ZUJmuP0JqvsdrJkLlc=";
-+    hash = "sha256-DOrc5QHxwF8QokHm9Hg5IfqmODxD/bTA2UuOpgvNMx0=";
-   };
- 
-   postPatch = ''
+Why ?
