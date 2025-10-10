@@ -1,38 +1,17 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiobookshelf: 2.29.0 -> 2.30.0
-Date: Fri, 10 Oct 2025 00:49:18 +0000
-Message-ID: <450513.patch.14291cf21689@nixpkgs.nixlore.dev>
-In-Reply-To: <450513@nixpkgs.nixlore.dev>
-References: <450513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warsow, warsow-engine: drop
+Date: Fri, 10 Oct 2025 01:03:26 +0000
+Message-ID: <450281.r3321044092@nixpkgs.nixlore.dev>
+In-Reply-To: <450281@nixpkgs.nixlore.dev>
+References: <450281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450513/commits/14291cf21689994f65f833fedba694fd8d4ebb79
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450281#pullrequestreview-3321044092
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/advplyr/audiobookshelf/releases/tag/v2.30.0
----
- pkgs/by-name/au/audiobookshelf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index 5afc714b5bf8..ec4aaf09a963 100644
---- a/pkgs/by-name/au/audiobookshelf/package.nix
-+++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -15,10 +15,10 @@
- 
- let
-   source = {
--    version = "2.29.0";
--    hash = "sha256-Vewznln5Ny8SWfOfyusnDcO9CsTwWrOTP+W8ynnSdR0=";
--    npmDepsHash = "sha256-zk2Xw3lpy/ZBZZKSsMgdIHrKGB7yl9GYtewn9ME1guc=";
--    clientNpmDepsHash = "sha256-mDS/onnotiBTFihoSMSccF/mrdTduZj5DZfQpyzMoDY=";
-+    version = "2.30.0";
-+    hash = "sha256-4nmKTB/EUiyoOzti0BjbKrfnu3CA9XJnekgxFporVyI=";
-+    npmDepsHash = "sha256-apr7s6GeYAAYg5n9gJjG9MVRPXJnpJoIvVyyAFw3Als=";
-+    clientNpmDepsHash = "sha256-+yDIgQENUmUcxytym8Ke4M6CJ915BvdhgtQFc+ykiD8=";
-   };
- 
-   src = fetchFromGitHub {
+Reviewed-by: qweered <qweered@users.noreply.github.com>
