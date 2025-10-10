@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_emacs:_adjust_URL_to_comment_in_Emacs=E2=80=99_?= =?utf-8?q?NEWS_file?=
-Date: Fri, 10 Oct 2025 16:24:16 +0000
-Message-ID: <450216.merged.1760113456@nixpkgs.nixlore.dev>
-In-Reply-To: <450216@nixpkgs.nixlore.dev>
-References: <450216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: init at 1.1.12; maintainers: add v3rm1n0
+Date: Fri, 10 Oct 2025 16:28:05 +0000
+Message-ID: <450455.c3391063744@nixpkgs.nixlore.dev>
+In-Reply-To: <450455@nixpkgs.nixlore.dev>
+References: <450455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450216
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450455#issuecomment-3391063744
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58b37d983dca87dc0c23264fb3567f607c103d03.
+Version update and 2 separate commits is done I'll work on the aliasas tomorrow as well as try to make that ugly 1.1.9 commit disappear.
+
+But thanks guys for your tips I appreciate it
