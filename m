@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages_3_4.nokogiri: use llvmPackages_19.stdenv
-Date: Fri, 10 Oct 2025 00:41:31 +0000
-Message-ID: <450512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages_3_4.nokogiri: use llvmPackages_19.stdenv
+Date: Fri, 10 Oct 2025 00:41:32 +0000
+Message-ID: <450512.patch.9d4e5e1dc0ac@nixpkgs.nixlore.dev>
+In-Reply-To: <450512@nixpkgs.nixlore.dev>
+References: <450512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450512/commits/9d4e5e1dc0ac64c9927ea8a256c4502a1e5541f0
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,27 @@ There are some issues with the latest switch to llvm 21 when building
 the gem. Stick to previous default (19) for now.
 
 Fixes #449970
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450512
-base-commit: 870493f9a8cb0b074ae5b411b2f232015db19a65
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index cda51cac1213..8cb97b6f56ea 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -123,6 +123,7 @@
+   libsysprof-capture,
+   imlib2,
+   autoSignDarwinBinariesHook,
++  llvmPackages_19,
+ }@args:
+ 
+ let
+@@ -818,6 +819,7 @@ in
+         ];
+       }
+       // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++        stdenv = llvmPackages_19.stdenv;
+         buildInputs = [ libxml2 ];
+ 
+         # libxml 2.12 upgrade requires these fixes
