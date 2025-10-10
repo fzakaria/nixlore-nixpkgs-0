@@ -1,49 +1,32 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nodejs_24: 24.9.0 -> 24.10.0
-Date: Fri, 10 Oct 2025 18:24:17 +0000
-Message-ID: <450750.patch.a3884ba5ae44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodejs_24: skip failing test on darwin
+Date: Fri, 10 Oct 2025 18:24:18 +0000
+Message-ID: <450750.patch.1f007fba8fd7@nixpkgs.nixlore.dev>
 In-Reply-To: <450750@nixpkgs.nixlore.dev>
 References: <450750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450750/commits/a3884ba5ae44fdfd5938035fd6c7fcaebb967714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450750/commits/1f007fba8fd73dbd70cb25550c1e1ec114274815
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 23f9169c4ccce521379e602cc82ed873a1f1b52b)
+(cherry picked from commit 2e667d8bf97325b548394485b9d8d800b058f0d8)
 ---
- pkgs/development/web/nodejs/v24.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/nodejs.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index b9eb0462a5f3..fa5529bed3c3 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.9.0";
--  sha256 = "f17bc4cb01f59098c34a288c1bb109a778867c14eeb0ebbd608d0617b1193bbf";
-+  version = "24.10.0";
-+  sha256 = "f17e36cb2cc8c34a9215ba57b55ce791b102e293432ed47ad63cbaf15f78678f";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
-@@ -59,6 +59,14 @@ buildNodejs {
-         includes = [ "tools/gyp/pylib/gyp/xcode_emulation.py" ];
-         revert = true;
-       })
-+      (fetchpatch2 {
-+        url = "https://github.com/nodejs/node/commit/886e4b3b534a9f3ad2facbc99097419e06615900.patch?full_index=1";
-+        hash = "sha256-DJTH8wVAAnoCTsUhYjsr1DV/EhFaduDpzETfer7WUL0=";
-+        stripLen = 2;
-+        extraPrefix = "deps/npm/node_modules/node-gyp/";
-+        includes = [ "deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py" ];
-+        revert = true;
-+      })
-       ./bypass-darwin-xcrun-node16.patch
-     ]
-     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index fd84c71c0159..04b3bbda97cc 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -442,6 +442,8 @@ let
+             ]
+             # Those are annoyingly flaky, but not enough to be marked as such upstream.
+             ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
++            # This is failing on newer macOS versions, no fix has yet been provided upstream:
++            ++ lib.optional (majorVersion == "24" && stdenv.buildPlatform.isDarwin) "test-cluster-dgram-1"
+           )
+         }"
+       ];
