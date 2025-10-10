@@ -1,64 +1,55 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sdrpp: 1.1.0-unstable-2024-01-22 -> 1.2.1-unstable-2025-10-09
-Date: Fri, 10 Oct 2025 17:03:20 +0000
-Message-ID: <450737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sdrpp: 1.1.0-unstable-2024-01-22 -> 1.2.1-unstable-2025-10-09
+Date: Fri, 10 Oct 2025 17:03:21 +0000
+Message-ID: <450737.patch.c5413c6277ee@nixpkgs.nixlore.dev>
+In-Reply-To: <450737@nixpkgs.nixlore.dev>
+References: <450737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450737/commits/c5413c6277ee682cd04bafd3f87802bcb447a85b
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Resolves #450446
-See #445447
-
-Depends on 5ea500c431ef0136bddb8e5fd6282dbe7b5e9794 from #449871 (airspyhf update)
-
-Hey, I've updated SDRPlusPlus to the newest unsable version and fixed the cmake build issue.
-I wanted to create a pull request upstream, bet they do not allow code changes in their pull requests, so I added the patch here.
-I've bumped the minimum cmake version to 3.13 as this is, what upstream uses.
-
-~I've cherry picked a commit of #449871. I don't know, what happens when this gets merged (regarding merge conflicts etc.).~
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sd/sdrpp/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450737
-base-commit: 0015e09cae662b3ad71763b8b250a2cde49455f6
+diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
+index 847fea651aae..50f4db7b9528 100644
+--- a/pkgs/by-name/sd/sdrpp/package.nix
++++ b/pkgs/by-name/sd/sdrpp/package.nix
+@@ -69,15 +69,18 @@ stdenv.mkDerivation rec {
+   # SDR++ uses a rolling release model.
+   # Choose a git hash from head and use the date from that commit as
+   # version qualifier
+-  git_hash = "27ab5bf3c194169ddf60ca312723fce96149cc8e";
+-  git_date = "2024-01-22";
+-  version = "1.1.0-unstable-" + git_date;
++  git_rev = "4658a1ade6707dee6f2ae09ba9eb71097223ea93";
++  git_hash = "sha256-UxYAcqOMPQYdUbL2636LpOGbCaxHjLiJhsH62s+0AZU=";
++  git_date = "2025-10-09";
++  version_number = "1.2.1";
++
++  version = "${version_number}-unstable-" + git_date;
+ 
+   src = fetchFromGitHub {
+     owner = "AlexandreRouma";
+     repo = "SDRPlusPlus";
+-    rev = git_hash;
+-    hash = "sha256-R4xWeqdHEAaje37VQaGlg+L2iYIOH4tXMHvZkZq4SDU=";
++    rev = git_rev;
++    hash = git_hash;
+   };
+ 
+   patches = [ ./runtime-prefix.patch ];
+@@ -90,7 +93,7 @@ stdenv.mkDerivation rec {
+       --replace "codec2.h" "codec2/codec2.h"
+     # Since the __TIME_ and __DATE__ is canonicalized in the build,
+     # use our qualified version shown in the programs window title.
+-    substituteInPlace core/src/version.h --replace "1.1.0" "$version"
++    substituteInPlace core/src/version.h --replace-fail "${version_number}" "$version"
+   '';
+ 
+   nativeBuildInputs = [
