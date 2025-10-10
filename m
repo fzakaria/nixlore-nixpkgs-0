@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Fri, 10 Oct 2025 13:37:42 +0000
-Message-ID: <450570.reopened.1760103462@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.alarmo: 1.10.11 -> 1.10.12
+Date: Fri, 10 Oct 2025 13:38:42 +0000
+Message-ID: <450605.merged.1760103522@nixpkgs.nixlore.dev>
+In-Reply-To: <450605@nixpkgs.nixlore.dev>
+References: <450605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450605
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 870493f9a8cb0b074ae5b411b2f232015db19a65.
