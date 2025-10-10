@@ -1,15 +1,15 @@
-From: "CrystalSplitter" <CrystalSplitter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aseprite: Fails to build on unstable due to TinyEXIF CMake Configuration Error
-Date: Fri, 10 Oct 2025 21:12:12 +0000
-Message-ID: <450572.c3392320492@nixpkgs.nixlore.dev>
-In-Reply-To: <450572@nixpkgs.nixlore.dev>
-References: <450572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: 1.10.0 -> 1.11.0
+Date: Fri, 10 Oct 2025 21:12:16 +0000
+Message-ID: <450759.merged.1760130736@nixpkgs.nixlore.dev>
+In-Reply-To: <450759@nixpkgs.nixlore.dev>
+References: <450759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450572#issuecomment-3392320492
-X-GitHub-Login: CrystalSplitter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450759
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, we would have bumped this to CMake Minimum version 3.10 rather than 3.5, but again, hoping that aseprite upstream fixes this in the long term before we hit this issue.
+Merged into master as 6f88108b78de4f434f376953b372e50f37d713e6.
