@@ -1,28 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpattern: add darwin support
-Date: Fri, 10 Oct 2025 16:23:08 +0000
-Message-ID: <450538.rc2421110931@nixpkgs.nixlore.dev>
-In-Reply-To: <450538.rc2419982569@nixpkgs.nixlore.dev>
-References: <450538@nixpkgs.nixlore.dev> <450538.rc2419982569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_emacs:_adjust_URL_to_comment_in_Emacs=E2=80=99_?= =?utf-8?q?NEWS_file?=
+Date: Fri, 10 Oct 2025 16:24:16 +0000
+Message-ID: <450216.merged.1760113456@nixpkgs.nixlore.dev>
+In-Reply-To: <450216@nixpkgs.nixlore.dev>
+References: <450216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450538#discussion_r2421110931
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450216
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fp/fpattern/package.nix b/pkgs/by-name/fp/fpattern/package.nix
-> @@ -8,25 +8,41 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    tag = "v${finalAttrs.version}";
->      hash = "sha256-/QvMQCmoocaXfDm3/c3IAPyfZqR6d7IiJ9UoFKZTpVI=";
->    };
->  
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    $CC $CFLAGS -c *.c
-> +    $AR rcs libfpattern.a *.o
-
-I really wish nix/nixpkgs had better documentation......
-I am working on this, I was able to build using .so libraries but the games didn't launch correctly with the libraries. Unfortunately I can't find good examples or documentation to help.
+Merged into master as 58b37d983dca87dc0c23264fb3567f607c103d03.
