@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/litestream: fix test by changing grafana host
-Date: Fri, 10 Oct 2025 19:21:43 +0000
-Message-ID: <450623.c3391984361@nixpkgs.nixlore.dev>
-In-Reply-To: <450623@nixpkgs.nixlore.dev>
-References: <450623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.clarifai-grpc: 11.8.6 -> 11.9.3
+Date: Fri, 10 Oct 2025 19:22:49 +0000
+Message-ID: <450701.c3391990159@nixpkgs.nixlore.dev>
+In-Reply-To: <450701@nixpkgs.nixlore.dev>
+References: <450701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450623#issuecomment-3391984361
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450701#issuecomment-3391990159
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-450623-to-release-25.05 origin/release-25.05
-cd .worktree/backport-450623-to-release-25.05
-git switch --create backport-450623-to-release-25.05
-git cherry-pick -x 7a9291fdb611017b78a22e88d524ca5c48af291a
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450701`
+Commit: `a62802c6372250cdde1c2f0606a4d493f204c1dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.clarifai
+- python312Packages.clarifai-grpc
+- python312Packages.clarifai-grpc.dist
+- python312Packages.clarifai.dist
+- python313Packages.clarifai
+- python313Packages.clarifai-grpc
+- python313Packages.clarifai-grpc.dist
+- python313Packages.clarifai.dist
