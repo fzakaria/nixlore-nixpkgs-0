@@ -1,35 +1,17 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirtd: disable shellcheck false positive
-Date: Fri, 10 Oct 2025 17:35:30 +0000
-Message-ID: <450744.patch.28076435d80c@nixpkgs.nixlore.dev>
-In-Reply-To: <450744@nixpkgs.nixlore.dev>
-References: <450744@nixpkgs.nixlore.dev>
+Subject: Re: awscli2: building takes forever
+Date: Fri, 10 Oct 2025 17:38:31 +0000
+Message-ID: <450617.c3391454729@nixpkgs.nixlore.dev>
+In-Reply-To: <450617@nixpkgs.nixlore.dev>
+References: <450617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450744/commits/28076435d80ce1eb5e18f9484e19675eb80642a2
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450617#issuecomment-3391454729
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The word splitting is really desired here. Actually a minor quoting issue
-remains due to potential variable substitution and glob expansion, but with the
-real qemu package this does not happen in practice.
+This really doesn't help without further context and no this change in itself doesn't need to be backported **for this reason**, as a older version is on 25.05. If there is a feature based reason, yes, we can maybe backport it.
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/449989
----
- nixos/modules/virtualisation/libvirtd.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index b4a5e1cebc49..afd75254cff8 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -480,6 +480,7 @@ in
-         ln -s --force ${cfg.qemu.package}/bin/qemu-pr-helper /run/${dirName}/nix-helpers/
- 
-         # Symlink to OVMF firmware code and variable template images distributed with QEMU
-+        # shellcheck disable=SC2046
-         cp -sfv $(
-           ${pkgs.jq}/bin/jq -rs \
-             '[.[] | .mapping.executable.filename, .mapping."nvram-template".filename] | unique | .[]' \
+I'll close this issue for now, and we then see if the flaky build solves itself with the newer version. Hydra already has succeeding builds (https://hydra.nixos.org/job/nixpkgs/trunk/awscli2.x86_64-linux) with the new version.
