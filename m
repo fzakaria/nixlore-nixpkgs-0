@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arti: 1.5.0 -> 1.6.0
-Date: Thu, 09 Oct 2025 23:19:09 +0000
-Message-ID: <449948.merged.1760051949@nixpkgs.nixlore.dev>
-In-Reply-To: <449948@nixpkgs.nixlore.dev>
-References: <449948@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rubyPackages_3_3.nokogiri
+Date: Fri, 10 Oct 2025 00:03:38 +0000
+Message-ID: <449970.c3387825029@nixpkgs.nixlore.dev>
+In-Reply-To: <449970@nixpkgs.nixlore.dev>
+References: <449970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449948
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3387825029
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 086b8fb31f8cbab212aa093fd4aa672970ff3212.
+For what it's worth, I bisected it to:
+```
+cabe58b6d6921a523307426616f6cd5c94d65079 is the first bad commit
+commit cabe58b6d6921a523307426616f6cd5c94d65079
+Author: Tristan Ross <tristan.ross@midstall.com>
+Date:   Fri May 16 15:08:18 2025 -0700
+
+    llvmPackages: llvmPackages_19 -> llvmPackages_21
+
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
