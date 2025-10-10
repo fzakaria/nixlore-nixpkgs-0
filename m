@@ -1,16 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
-Date: Fri, 10 Oct 2025 11:27:22 +0000
-Message-ID: <450240.c3389511464@nixpkgs.nixlore.dev>
-In-Reply-To: <450240@nixpkgs.nixlore.dev>
-References: <450240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 10.18.0 -> 10.18.2
+Date: Fri, 10 Oct 2025 11:28:53 +0000
+Message-ID: <450550.r3322790404@nixpkgs.nixlore.dev>
+In-Reply-To: <450550@nixpkgs.nixlore.dev>
+References: <450550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3389511464
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450550#pullrequestreview-3322790404
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my current approach fails on darwin on testing, tried to fix without success
-https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18404654703/job/52441675806
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
