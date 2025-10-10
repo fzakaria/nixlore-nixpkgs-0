@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
-Date: Thu, 09 Oct 2025 02:24:40 +0000
-Message-ID: <439314.c3383821567@nixpkgs.nixlore.dev>
-In-Reply-To: <439314@nixpkgs.nixlore.dev>
-References: <439314@nixpkgs.nixlore.dev>
+Subject: Re: rust: replace-workspace-value fails for missing key
+Date: Fri, 10 Oct 2025 06:59:26 +0000
+Message-ID: <439477.c3388555740@nixpkgs.nixlore.dev>
+In-Reply-To: <439477@nixpkgs.nixlore.dev>
+References: <439477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3383821567
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439477#issuecomment-3388555740
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuing discussion in issue
+The fix has been merged into main
