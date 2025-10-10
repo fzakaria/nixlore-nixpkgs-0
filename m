@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2025.08_=E2=86=92_2025.10?=
-Date: Fri, 10 Oct 2025 04:29:16 +0000
-Message-ID: <448205.merged.1760070556@nixpkgs.nixlore.dev>
-In-Reply-To: <448205@nixpkgs.nixlore.dev>
-References: <448205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 28.4.0 -> 28.5.0
+Date: Fri, 10 Oct 2025 05:23:14 +0000
+Message-ID: <448248.c3388335219@nixpkgs.nixlore.dev>
+In-Reply-To: <448248@nixpkgs.nixlore.dev>
+References: <448248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448205
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448248#issuecomment-3388335219
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a940972a05fbaad712ad3f9a12ad65be59909c6.
+28.5.1 released
