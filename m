@@ -1,17 +1,17 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] victoriametrics: 1.119.0 -> 1.127.0
-Date: Fri, 10 Oct 2025 16:26:33 +0000
-Message-ID: <450723.c3391056451@nixpkgs.nixlore.dev>
-In-Reply-To: <450723@nixpkgs.nixlore.dev>
-References: <450723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: 4.32c -> 4.34c
+Date: Fri, 10 Oct 2025 16:28:05 +0000
+Message-ID: <450573.c3391063752@nixpkgs.nixlore.dev>
+In-Reply-To: <450573@nixpkgs.nixlore.dev>
+References: <450573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450723#issuecomment-3391056451
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450573#issuecomment-3391063752
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, i just forgot to put the backport label too often and ended up just cherrypicking the 'queue' into a single PR.
+Thanks! You might be right that it's good to pin LLVM. It was unpinned in the past because afl++ supported quite a range but it's probably good to pin it again, and maybe also pass it through.
 
-Regarding victorialogs, i could take a look at backporting any missing PRs later
+Was already reading through the afl++ diff the other day but glad you were quicker. It looks a bit weird (first we replace it somewhere and then match on what we did replace) but I feel it's fine to do it like this.
