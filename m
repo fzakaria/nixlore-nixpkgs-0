@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] victoriametrics: 1.119.0 -> 1.120.0
-Date: Fri, 10 Oct 2025 15:55:05 +0000
-Message-ID: <450719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: 1.119.0 -> 1.120.0
+Date: Fri, 10 Oct 2025 15:55:06 +0000
+Message-ID: <450719.patch.1080cc12d8ef@nixpkgs.nixlore.dev>
+In-Reply-To: <450719@nixpkgs.nixlore.dev>
+References: <450719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450719/commits/1080cc12d8efe2c1efe7485971d74fcb500ed98c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #419388.
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.120.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.119.0...v1.120.0
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7891319ca81736c66ebd56d1d95a6941f74c5096)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/450719
-base-commit: a128baaa2a2caf0d8fab20a5f52ce44d90197b1d
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index 5d9cd54783a6..ce2dbc4b2cc1 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.119.0";
++  version = "1.120.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Gc3B3JmTbINdPJ8PIhcuQhFD+FoxNOskoBEcDoMAUUk=";
++    hash = "sha256-tU3rRdYpP0uO0SeIuYarHwJu80m/iRVbYtlbON1WeSQ=";
+   };
+ 
+   vendorHash = null;
