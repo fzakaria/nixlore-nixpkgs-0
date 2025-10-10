@@ -1,18 +1,17 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sdrangel: fix build
-Date: Fri, 10 Oct 2025 16:33:22 +0000
-Message-ID: <449871.c3391088383@nixpkgs.nixlore.dev>
-In-Reply-To: <449871@nixpkgs.nixlore.dev>
-References: <449871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove usages of obsolete pie hardening flag
+Date: Fri, 10 Oct 2025 16:42:52 +0000
+Message-ID: <449771.rc2421194844@nixpkgs.nixlore.dev>
+In-Reply-To: <449771.patch.4a6e2ebd8a50@nixpkgs.nixlore.dev>
+References: <449771@nixpkgs.nixlore.dev> <449771.patch.4a6e2ebd8a50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#issuecomment-3391088383
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449771#discussion_r2421194844
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sdrpp` is already failing on `master` without my changes, see #445447
-I haven't tried but probably simply bumping it is enough, there is already an open PR for that: https://github.com/NixOS/nixpkgs/pull/420930
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
 
-I've tried running `nixpkgs-review` also for `aarch64-linux` but I ran out of memory :(
+This change is a separate commit from the treewide.
