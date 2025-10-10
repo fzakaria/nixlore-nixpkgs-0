@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.32.5 -> 3.32.7
-Date: Fri, 10 Oct 2025 07:19:22 +0000
-Message-ID: <450574.merged.1760080762@nixpkgs.nixlore.dev>
-In-Reply-To: <450574@nixpkgs.nixlore.dev>
-References: <450574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoind: 29.1 -> 30.0
+Date: Fri, 10 Oct 2025 07:21:48 +0000
+Message-ID: <450583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450574
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450583
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03ebd6691c22aae1c3434ceecb76d519fcab6298.
+wip for testing
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450583
+base-commit: 3d359bbda48b4d25b65007b944c09f09ff00e8e9
