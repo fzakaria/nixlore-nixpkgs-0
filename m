@@ -1,24 +1,20 @@
-From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
-Date: Sat, 11 Oct 2025 05:19:23 +0000
-Message-ID: <450796.rc2422501437@nixpkgs.nixlore.dev>
-In-Reply-To: <450796.rc2422086454@nixpkgs.nixlore.dev>
-References: <450796@nixpkgs.nixlore.dev> <450796.rc2422086454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] kimai: fix bundled assets missing
+Date: Sat, 11 Oct 2025 05:21:05 +0000
+Message-ID: <450902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#discussion_r2422501437
-X-GitHub-Login: umbrageodotus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -369,7 +369,14 @@ rec {
->      libc = "ucrt"; # This distinguishes the mingw (non posix) toolchain
->    };
->  
-> -  # LLVM-based mingw-w64 for ARM
-> +  # LLVM-based urct64s
-> +  clang64 = {
+Bot-based backport to `release-25.05`, triggered by a label in #442987.
 
-Plus it follows the official naming conventions...
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450902
+base-commit: 7e297ddff44a3cc93673bb38d0374df8d0ad73e4
