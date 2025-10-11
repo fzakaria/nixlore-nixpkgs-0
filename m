@@ -1,18 +1,19 @@
-From: "DemiMarie" <DemiMarie@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix-shell` produces errors like `0=SOMETHING: invalid identifier`
-Date: Fri, 10 Oct 2025 23:59:47 +0000
-Message-ID: <450847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrtag: 0.18.0 -> 0.19.0
+Date: Sat, 11 Oct 2025 00:05:44 +0000
+Message-ID: <450585.r3326325838@nixpkgs.nixlore.dev>
+In-Reply-To: <450585@nixpkgs.nixlore.dev>
+References: <450585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450847
-X-GitHub-Login: DemiMarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450585#pullrequestreview-3326325838
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running under Konsole, I somethings get errors like `bash: 0=something: invalid identifier` from `nix-shell`, causing the shell to not start.  I think the “something” is usually `a` but don’t remember exactly.
+Approved.
 
-I believe the problem is always reproducible for a given package unless nixpkgs is upgraded.
+seems to work no problem
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/450847
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
