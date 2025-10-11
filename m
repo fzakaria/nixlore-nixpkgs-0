@@ -1,44 +1,15 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
-Date: Sat, 11 Oct 2025 10:30:02 +0000
-Message-ID: <449426.c3393164851@nixpkgs.nixlore.dev>
-In-Reply-To: <449426@nixpkgs.nixlore.dev>
-References: <449426@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pamixer
+Date: Sat, 11 Oct 2025 11:02:09 +0000
+Message-ID: <449068.c3393207233@nixpkgs.nixlore.dev>
+In-Reply-To: <449068@nixpkgs.nixlore.dev>
+References: <449068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#issuecomment-3393164851
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449068#issuecomment-3393207233
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 14 packages built:
-
-- budgie-control-center
-- budgie-control-center.debug
-- firewalld-gui
-- gnome-control-center
-- gnome-control-center.debug
-- networkmanagerapplet
-- networkmanagerapplet.man
-- pantheon.elementary-greeter
-- pantheon.switchboard-plug-network
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- phosh
-- phosh-mobile-settings
+Looks like #449312 has landed in `nixos-unstable` and this can be closed
