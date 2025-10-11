@@ -1,23 +1,17 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glyr: fix build
-Date: Sat, 11 Oct 2025 08:23:41 +0000
-Message-ID: <450785.rc2422607900@nixpkgs.nixlore.dev>
-In-Reply-To: <450785.rc2422274120@nixpkgs.nixlore.dev>
-References: <450785@nixpkgs.nixlore.dev> <450785.rc2422274120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh_hpn, openssh_gssapi: 10.1p1 -> 10.2p1
+Date: Sat, 11 Oct 2025 08:24:12 +0000
+Message-ID: <450673.c3393059259@nixpkgs.nixlore.dev>
+In-Reply-To: <450673@nixpkgs.nixlore.dev>
+References: <450673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450785#discussion_r2422607900
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450673#issuecomment-3393059259
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glyr/package.nix b/pkgs/by-name/gl/glyr/package.nix
-> @@ -30,6 +33,10 @@ stdenv.mkDerivation rec {
->      curl
->    ];
->  
-> +  cmakeFlags = [
-> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+Looks like the gssapi patch changed, but only trivially. HPN patch is the same.
 
-Since the upstream package appears to be unmaintained, I believe it is pointless to attempt to fix it upstream, but I have created a corresponding patch.
+https://salsa.debian.org/ssh-team/openssh/-/commit/504529b47323ca7b49f457d04095fa7404eaa7c3#1ffa7e11e7d4de13f26fda74a0414cff47e96b03
