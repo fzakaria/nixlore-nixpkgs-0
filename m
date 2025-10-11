@@ -1,38 +1,17 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] materialgram: 6.1.0.1 -> 6.2.3.1
-Date: Sat, 11 Oct 2025 12:22:39 +0000
-Message-ID: <450980.patch.ea9da87b9730@nixpkgs.nixlore.dev>
-In-Reply-To: <450980@nixpkgs.nixlore.dev>
-References: <450980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
+Date: Sat, 11 Oct 2025 12:24:49 +0000
+Message-ID: <450864.rc2422775024@nixpkgs.nixlore.dev>
+In-Reply-To: <450864.rc2422679485@nixpkgs.nixlore.dev>
+References: <450864@nixpkgs.nixlore.dev> <450864.rc2422679485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450980/commits/ea9da87b9730151ef0335298613dd1e1ceacbfe9
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2422775024
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/materialgram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/get-teams.sh b/ci/get-teams.sh
 
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index e633c3b29908..23250c7b9066 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -11,13 +11,13 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "6.1.0.1";
-+      version = "6.2.3.1";
- 
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
-+        hash = "sha256-wWg45n6Da/f2j3rT8PNNEN5uuX8rMzZNbHAA2wL8NLA=";
-         tag = "v${finalAttrs.version}";
--        hash = "sha256-LUmO2KONOhfi0i1ABu3nB2RSgybF/cBWw8Pk6ULGza4=";
-         fetchSubmodules = true;
-       };
- 
+I'm not enthusiastic about that, and I don't see a policy against the introduction of bash scripts. In line with our [policy against style-based reviews](https://github.com/NixOS/nixpkgs/blob/fe584505f5ca13f40ff73f6617b3c1349b2d10eb/CONTRIBUTING.md?plain=1#L686-L690), leaving this as bash should be fine.
