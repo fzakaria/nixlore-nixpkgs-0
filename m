@@ -1,55 +1,96 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lastools: fix compilation with cmake4
-Date: Sat, 11 Oct 2025 18:26:36 +0000
-Message-ID: <451082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lastools: fix compilation with cmake4
+Date: Sat, 11 Oct 2025 18:26:37 +0000
+Message-ID: <451082.patch.171d27058829@nixpkgs.nixlore.dev>
+In-Reply-To: <451082@nixpkgs.nixlore.dev>
+References: <451082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451082/commits/171d27058829a46b432ffc4b29c423c5d9cb85f2
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I rebased the upstream patch linked in the patches section. I do hope I did that correctly. It does build and las2txt works. Lasinfo seems to work, but does segfault at the end just as the 25.05 version does ;-)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/la/LAStools/cmake.diff  | 57 ++++++++++++++++++++++++++++
+ pkgs/by-name/la/LAStools/package.nix |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/la/LAStools/cmake.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451082
-base-commit: ed79f4bf13c5784b71ff07aad8357ffee9a16f32
+diff --git a/pkgs/by-name/la/LAStools/cmake.diff b/pkgs/by-name/la/LAStools/cmake.diff
+new file mode 100644
+index 000000000000..a28719d01b80
+--- /dev/null
++++ b/pkgs/by-name/la/LAStools/cmake.diff
+@@ -0,0 +1,57 @@
++diff --git i/CMakeLists.txt w/CMakeLists.txt
++index 6a0ea6e..70de632 100644
++--- i/CMakeLists.txt
+++++ w/CMakeLists.txt
++@@ -1,4 +1,4 @@
++-cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
+++cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
++ set(CMAKE_SUPPRESS_REGENERATION true)
++ set(CMAKE_CXX_STANDARD 17)
++ project("LAStools" CXX C)
++diff --git i/LASlib/CMakeLists.txt w/LASlib/CMakeLists.txt
++index 5efb193..907b381 100644
++--- i/LASlib/CMakeLists.txt
+++++ w/LASlib/CMakeLists.txt
++@@ -1,4 +1,4 @@
++-cmake_minimum_required(VERSION 2.8 FATAL_ERROR)
+++cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
++ set(CMAKE_SUPPRESS_REGENERATION true)
++ project("LASlib")
++ 
++diff --git i/LASlib/src/CMakeLists.txt w/LASlib/src/CMakeLists.txt
++index 51dca48..28242e6 100644
++--- i/LASlib/src/CMakeLists.txt
+++++ w/LASlib/src/CMakeLists.txt
++@@ -70,7 +70,7 @@ file(GLOB_RECURSE LAS_INCLUDES
++ 
++ add_library(LASlib ${LAS_SRC} ${LAZ_SRC_FULL})
++ set_property(TARGET LASlib PROPERTY POSITION_INDEPENDENT_CODE ON)
++-set_property(TARGET LASlib PROPERTY CXX_STANDARD 11)
+++set_property(TARGET LASlib PROPERTY CXX_STANDARD 14)
++ 
++ if (BUILD_SHARED_LIBS)
++ 	target_compile_definitions(LASlib PRIVATE "COMPILE_AS_DLL")
++diff --git i/src/CMakeLists.txt w/src/CMakeLists.txt
++index ebdf98a..3b66b82 100644
++--- i/src/CMakeLists.txt
+++++ w/src/CMakeLists.txt
++@@ -5,6 +5,7 @@ add_definitions(-DNDEBUG )
++ 
++ include_directories(../LASzip/src)
++ include_directories(../LASlib/inc)
+++include_directories(.)
++ 
++ set(GEOPROJECTION_TARGETS
++ 	laszip
++diff --git i/src/geoprojectionconverter.cpp w/src/geoprojectionconverter.cpp
++index 1e3298d..5306c32 100644
++--- i/src/geoprojectionconverter.cpp
+++++ w/src/geoprojectionconverter.cpp
++@@ -33,6 +33,7 @@
++ */
++ #include "geoprojectionconverter.hpp"
++ 
+++#include <algorithm>
++ #include <math.h>
++ #include <stdio.h>
++ #include <stdlib.h>
+diff --git a/pkgs/by-name/la/LAStools/package.nix b/pkgs/by-name/la/LAStools/package.nix
+index 4a26359d0972..6c8ffce71017 100644
+--- a/pkgs/by-name/la/LAStools/package.nix
++++ b/pkgs/by-name/la/LAStools/package.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./drop-64-suffix.patch # necessary to prevent '64' from being appended to the names of the executables
++    # https://github.com/lastools/LAStools/pull/234
++    ./cmake.diff
+   ];
+ 
+   hardeningDisable = [
