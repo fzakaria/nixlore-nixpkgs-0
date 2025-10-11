@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chisel: 1.10.1 -> 1.11.3
-Date: Sat, 11 Oct 2025 08:00:18 +0000
-Message-ID: <450928.patch.988e9384c940@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chisel: update meta
+Date: Sat, 11 Oct 2025 08:00:19 +0000
+Message-ID: <450928.patch.998a8cec7680@nixpkgs.nixlore.dev>
 In-Reply-To: <450928@nixpkgs.nixlore.dev>
 References: <450928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450928/commits/988e9384c940bcf584446dad39aeab7f4ee811be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450928/commits/998a8cec7680c08138b6ea4b92b37a9ea4880121
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chisel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ch/chisel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chisel/package.nix b/pkgs/by-name/ch/chisel/package.nix
-index 9ebca5d016d6..680e7fad3852 100644
+index 680e7fad3852..dfa72d947bfc 100644
 --- a/pkgs/by-name/ch/chisel/package.nix
 +++ b/pkgs/by-name/ch/chisel/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "chisel";
--  version = "1.10.1";
-+  version = "1.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "jpillora";
-     repo = "chisel";
-     tag = "v${version}";
--    hash = "sha256-b3r4D/P7D3kfIyMd1s/ntciY04qMrvSTru9+HjAOrnA=";
-+    hash = "sha256-JrDRcp0gImG/5b/BC0KWM2IqJrS2mzO+ZX6kbTtQYlM=";
+@@ -35,8 +35,8 @@ buildGoModule rec {
+       used to provide a secure endpoint into your network.
+     '';
+     homepage = "https://github.com/jpillora/chisel";
+-    changelog = "https://github.com/jpillora/chisel/releases/tag/v${version}";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/jpillora/chisel/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
    };
- 
--  vendorHash = "sha256-+11Pd/QCxoLLkeazmU9/vnPBaB2MZXmx4cEZRDnyRcQ=";
-+  vendorHash = "sha256-2H+YHqYE1xm+7qDG3jfFpwS9FbYkbwJ6uso2At2BZcU=";
- 
-   ldflags = [
-     "-s"
+ }
