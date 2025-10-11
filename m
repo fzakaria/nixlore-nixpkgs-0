@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motoc: 0.3.4 -> 0.3.5
-Date: Sat, 11 Oct 2025 15:16:14 +0000
-Message-ID: <451028.patch.9879ca9598da@nixpkgs.nixlore.dev>
-In-Reply-To: <451028@nixpkgs.nixlore.dev>
-References: <451028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nhc: 0.6.0 -> 0.7.0
+Date: Sat, 11 Oct 2025 15:18:59 +0000
+Message-ID: <451009.merged.1760195939@nixpkgs.nixlore.dev>
+In-Reply-To: <451009@nixpkgs.nixlore.dev>
+References: <451009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451028/commits/9879ca9598dadd9f8ce187381b3e07fd2d01448a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451009
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/motoc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/motoc/package.nix b/pkgs/by-name/mo/motoc/package.nix
-index ff1c38554986..19e7dfb6a7af 100644
---- a/pkgs/by-name/mo/motoc/package.nix
-+++ b/pkgs/by-name/mo/motoc/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "motoc";
--  version = "0.3.4";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "galister";
-     repo = "motoc";
-     tag = "v${version}";
--    hash = "sha256-CAKgh9uddDhaFp2O62o1nNZ/ZWJbCR/7dMaI9V992Xk=";
-+    hash = "sha256-ozC7Az7G7qGsGURJ6UaM6VZH4PEUTknYDPShtXEKmrA=";
-   };
- 
--  cargoHash = "sha256-RDzPvHlXuNLv3GiaGSYCyvbhdmxQkjUtwPq/e5NloOg=";
-+  cargoHash = "sha256-Owv0OTbBpsd6xvadVOu3F3JAmo6SPdwzT3MOAP54nPY=";
- 
-   buildInputs = [
-     openxr-loader
+Merged into master as ee8528b3b7343f42335738845b1127736e31df98.
