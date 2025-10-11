@@ -1,57 +1,43 @@
-From: "mstruebing" <mstruebing@users.noreply.github.com>
+From: =?utf-8?q?Max_Str=C3=BCbing?= <mxstrbng@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-search-cli: 0.2-unstable-2024-09-24 -> 0.3-unstable-2025-12-03
-Date: Sat, 11 Oct 2025 13:19:06 +0000
-Message-ID: <450993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-search-cli: 0.2-unstable-2024-09-24 -> 0.3-unstable-2025-12-03
+Date: Sat, 11 Oct 2025 13:19:07 +0000
+Message-ID: <450993.patch.0edccff9ede4@nixpkgs.nixlore.dev>
+In-Reply-To: <450993@nixpkgs.nixlore.dev>
+References: <450993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450993/commits/0edccff9ede4e9efe0ac0b94fb0cfcf3b2b73a31
 X-GitHub-Login: mstruebing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-search-cli: 0.2-unstable-2024-09-24 -> v0.3+commit.8ecb614
-
-Update the nix-search-cli package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ni/nix-search-cli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450993
-base-commit: 9ebfe6d2a73f14e4cb4b346356934214297eef7a
+diff --git a/pkgs/by-name/ni/nix-search-cli/package.nix b/pkgs/by-name/ni/nix-search-cli/package.nix
+index e5198fb28a7c..8a6ba783cb83 100644
+--- a/pkgs/by-name/ni/nix-search-cli/package.nix
++++ b/pkgs/by-name/ni/nix-search-cli/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule {
+   pname = "nix-search-cli";
+-  version = "0.2-unstable-2024-09-24";
++  version = "0.3-unstable-2025-12-03";
+ 
+   src = fetchFromGitHub {
+     owner = "peterldowns";
+     repo = "nix-search-cli";
+-    rev = "7d6b4c501ee448dc2e5c123aa4c6d9db44a6dd12";
+-    hash = "sha256-0Zms/QVCUKxILLLJYsaodSW64DJrVr/yB13SnNL8+Wg=";
++    rev = "ab0d5156c1e3b383c250ff273639cd3dea6de2d9";
++    hash = "sha256-NGL9jj4y16+d0Es7aK1oxqAimZn7sdJDAxVkcY3CTcg=";
+   };
+ 
+-  vendorHash = "sha256-RZuB0aRiMSccPhX30cGKBBEMCSvmC6r53dWaqDYbmyA=";
++  vendorHash = "sha256-VlJ2OuHOTqIJeGUm2NbBiz33i8QTxaZnnm0JkVGkw1U=";
+ 
+   passthru.updateScript = unstableGitUpdater { };
+ 
