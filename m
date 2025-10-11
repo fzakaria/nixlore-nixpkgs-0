@@ -1,34 +1,74 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox: fix curl 8.16 upgrade breakage
-Date: Sat, 11 Oct 2025 01:45:15 +0000
-Message-ID: <450867.patch.1a41cc3687c5@nixpkgs.nixlore.dev>
-In-Reply-To: <450867@nixpkgs.nixlore.dev>
-References: <450867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
+Date: Sat, 11 Oct 2025 01:46:28 +0000
+Message-ID: <450865.c3392729608@nixpkgs.nixlore.dev>
+In-Reply-To: <450865@nixpkgs.nixlore.dev>
+References: <450865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450867/commits/1a41cc3687c5aedbb6464c897e900e9724570a11
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450865#issuecomment-3392729608
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virtualbox/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index f8f4c285cd15..f61db1225a89 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -260,6 +260,11 @@ stdenv.mkDerivation (finalAttrs: {
-       ./qt-dependency-paths.patch
-       # https://github.com/NixOS/nixpkgs/issues/123851
-       ./fix-audio-driver-loading.patch
-+      # curl 8.16 upgrade breakage
-+      (fetchpatch {
-+        url = "https://salsa.debian.org/pkg-virtualbox-team/virtualbox/-/raw/dbf9a6ef75380ebd2705df0198c6ac8073d0b4cb/debian/patches/new-curl.patch";
-+        hash = "sha256-WWnCWdXlJo9jTr8yXA0NxcDQBScryuu/53wyX0rhszk=";
-+      })
-     ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450865 --package pkgsStatic.openssh`
+Commit: `192545a4d0719a90421303d7ae70f2e7631ebf3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.openssh
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pkgsStatic.openssh
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pkgsStatic.openssh
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pkgsStatic.openssh
+
+---
+
+Error logs: `aarch64-linux`
+
+pkgsStatic.openssh
+<pre>shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/sshd
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-keyscan
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/scp
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-keygen
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-agent
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-add
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/sftp
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/ssh-pkcs11-helper
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/sftp-server
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/ssh-sk-helper
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/ssh-keysign
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/sshd-auth
+shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/sshd-session
+checking for references to /build/ in /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2...
+gzipping man pages under /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/share/man/
+patching script interpreter paths in /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2
+/nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-copy-id: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/ld6fjsa95cr6kqdxby9maj0ag8fd7pis-bash-interactive-static-aarch64-unknown-linux-musl-5.3p3/bin/sh&quot;
+stripping (with command aarch64-unknown-linux-musl-strip and flags -S -p) in  /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin
+Running phase: installCheckPhase</pre>
