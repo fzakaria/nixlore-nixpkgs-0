@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero-{cli,gui}: 0.18.4.2 -> 0.18.4.3
-Date: Sat, 11 Oct 2025 20:02:54 +0000
-Message-ID: <450613.r3327564803@nixpkgs.nixlore.dev>
-In-Reply-To: <450613@nixpkgs.nixlore.dev>
-References: <450613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiceberg: fix pytestFlags to skip correct warning
+Date: Sat, 11 Oct 2025 20:05:43 +0000
+Message-ID: <450984.merged.1760213143@nixpkgs.nixlore.dev>
+In-Reply-To: <450984@nixpkgs.nixlore.dev>
+References: <450984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450613#pullrequestreview-3327564803
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450984
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good. Built and tested connecting to a remote note and synchronizing the wallet.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 13b60abe0ff1ca61ce352a06eba12d360603afce.
