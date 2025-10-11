@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlist: skip failing test on x86_64-darwin
-Date: Sat, 11 Oct 2025 15:32:59 +0000
-Message-ID: <451018.merged.1760196779@nixpkgs.nixlore.dev>
-In-Reply-To: <451018@nixpkgs.nixlore.dev>
-References: <451018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] emacs: bump elisp packages
+Date: Sat, 11 Oct 2025 15:34:12 +0000
+Message-ID: <450556.merged.1760196852@nixpkgs.nixlore.dev>
+In-Reply-To: <450556@nixpkgs.nixlore.dev>
+References: <450556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451018
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450556
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b36273ae69e5fab3632beab87dc1f4a99f9420c5.
+Merged into master as 098292adb31909e9c0aa58c964ab4c7730851082.
