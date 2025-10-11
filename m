@@ -1,92 +1,46 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gcovr: build from source, enable tests
-Date: Sat, 11 Oct 2025 16:09:06 +0000
-Message-ID: <451042.patch.83aa556af332@nixpkgs.nixlore.dev>
-In-Reply-To: <451042@nixpkgs.nixlore.dev>
-References: <451042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
+Date: Sat, 11 Oct 2025 16:11:01 +0000
+Message-ID: <450865.c3393459804@nixpkgs.nixlore.dev>
+In-Reply-To: <450865@nixpkgs.nixlore.dev>
+References: <450865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451042/commits/83aa556af332abcaba29ca610d499d76488790ad
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450865#issuecomment-3393459804
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcovr/package.nix | 44 ++++++++++++++++++++++++-------
- 1 file changed, 34 insertions(+), 10 deletions(-)
+Can't confirm this works on staging because `aarch64-linux` `pkgsStatic.openssl` fails some tests. 
+#451044
 
-diff --git a/pkgs/by-name/gc/gcovr/package.nix b/pkgs/by-name/gc/gcovr/package.nix
-index e56391df68d6..d7efae7c4556 100644
---- a/pkgs/by-name/gc/gcovr/package.nix
-+++ b/pkgs/by-name/gc/gcovr/package.nix
-@@ -1,7 +1,10 @@
- {
-+  stdenv,
-   lib,
-   python3Packages,
--  fetchPypi,
-+  fetchFromGitHub,
-+  writableTmpDirAsHomeHook,
-+  gitMinimal,
- }:
- 
- python3Packages.buildPythonPackage rec {
-@@ -11,9 +14,11 @@ python3Packages.buildPythonPackage rec {
- 
-   disabled = python3Packages.pythonOlder "3.9";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-jqDPIxdrECnyjbZ51xLKZHezgHCXw3VcE1vcU7Uc+nI=";
-+  src = fetchFromGitHub {
-+    owner = "gcovr";
-+    repo = "gcovr";
-+    tag = version;
-+    hash = "sha256-v3jNODYD9qa3mwttfuldhhIHrfR5LcsZ+WNWiOWb35E=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -44,17 +49,36 @@ python3Packages.buildPythonPackage rec {
-       ++ lib.optionals (pythonOlder "3.11") [ tomli ]
-     );
- 
--  # There are no unit tests in the pypi tarball. Most of the unit tests on the
--  # github repository currently only work with gcc5, so we just disable them.
--  # See also: https://github.com/gcovr/gcovr/issues/206
--  # Despite the CI passing many GCC version, ~300 tests are failing on nixos
--  doCheck = false;
--
-   pythonImportsCheck = [
-     "gcovr"
-     "gcovr.configuration"
-   ];
- 
-+  preCheck = ''
-+    rm -rf src # this causes some pycache issues
-+    rm -rf admin/bump_version.py
-+    export CC_REFERENCE="gcc-${lib.versions.major stdenv.cc.version}"
-+  '';
-+
-+  nativeCheckInputs = with python3Packages; [
-+    writableTmpDirAsHomeHook
-+    pytestCheckHook
-+    pytest-timeout
-+    yaxmldiff
-+    nox
-+    requests
-+    gitMinimal
-+  ];
-+
-+  disabledTests = [
-+    # too fragile
-+    "test_build"
-+    "test_example"
-+    # assert 40 == 30 on log levels
-+    "test_multiple_output_formats_to_stdout"
-+    "test_multiple_output_formats_to_stdout_1"
-+  ];
-+
-   meta = {
-     description = "Python script for summarizing gcov data";
-     homepage = "https://www.gcovr.com/";
+```
+02-test_errstr.t ......................... 
+# The results of this test will end up in test-runs/test_errstr
+1..137
+../../util/wrap.pl ../../apps/openssl errstr 80000005 => 0
+not ok 1 - match 'I/O error' (80000005) with one of ( 'Input/output error', 'reason(5)' )
+
+#   Failed test 'match 'I/O error' (80000005) with one of ( 'Input/output error', 'reason(5)' )'
+#   at test/recipes/02-test_errstr.t line 77.
+../../util/wrap.pl ../../apps/openssl errstr 8000007a => 0
+not ok 2 - match 'Quota exceeded' (8000007a) with one of ( 'Disk quota exceeded', 'reason(122)' )
+
+#   Failed test 'match 'Quota exceeded' (8000007a) with one of ( 'Disk quota exceeded', 'reason(122)' )'
+#   at test/recipes/02-test_errstr.t line 77.
+../../util/wrap.pl ../../apps/openssl errstr 80000009 => 0
+ok 3 - match 'Bad file descriptor' (80000009) with one of ( 'Bad file descriptor', 'reason(9)' )
+../../util/wrap.pl ../../apps/openssl errstr 80000028 => 0
+not ok 4 - match 'Symbolic link loop' (80000028) with one of ( 'Too many levels of symbolic links', 'reason(40)' )
+openssl-static-aarch64-unknown-linux-musl> Test Summary Report
+openssl-static-aarch64-unknown-linux-musl> -------------------
+openssl-static-aarch64-unknown-linux-musl> 02-test_errstr.t                       (Wstat: 18688 (exited 73) Tests: 137 Failed: 73)
+openssl-static-aarch64-unknown-linux-musl>   Failed tests:  1-2, 4, 10-11, 14, 16, 18-22, 25-28, 30
+openssl-static-aarch64-unknown-linux-musl>                 37-38, 40-43, 47-49, 52-53, 56, 59, 61
+openssl-static-aarch64-unknown-linux-musl>                 63-65, 67-68, 70, 72-73, 75, 81-82, 87-88
+openssl-static-aarch64-unknown-linux-musl>                 90-94, 96, 98-99, 101-102, 104-106, 108
+openssl-static-aarch64-unknown-linux-musl>                 111-112, 114, 116-119, 121-123, 128, 130-133
+openssl-static-aarch64-unknown-linux-musl>   Non-zero exit status: 73
+openssl-static-aarch64-unknown-linux-musl> Files=350, Tests=4025, 684 wallclock secs ( 7.16 usr  2.51 sys + 529.42 cusr 351.89 csys = 890.98 CPU)
+```
