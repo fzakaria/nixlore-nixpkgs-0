@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: 059 -> 059-unstable-2025-02-20
-Date: Sat, 11 Oct 2025 13:21:53 +0000
-Message-ID: <446792.c3393325760@nixpkgs.nixlore.dev>
-In-Reply-To: <446792@nixpkgs.nixlore.dev>
-References: <446792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.regex: 2025.7.34 -> 2025.9.18
+Date: Sat, 11 Oct 2025 17:05:38 +0000
+Message-ID: <446701.merged.1760202338@nixpkgs.nixlore.dev>
+In-Reply-To: <446701@nixpkgs.nixlore.dev>
+References: <446701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446792#issuecomment-3393325760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5936
+Merged into staging as 75548e2ff0cfc888d12e27fccd77cc87ca325eee.
