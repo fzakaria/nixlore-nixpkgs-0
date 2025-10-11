@@ -1,16 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/timesyncd: cleanup & make it bashless
-Date: Sat, 11 Oct 2025 08:35:04 +0000
-Message-ID: <449937.c3393066312@nixpkgs.nixlore.dev>
-In-Reply-To: <449937@nixpkgs.nixlore.dev>
-References: <449937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: fix build against CMake >= 3.5
+Date: Sat, 11 Oct 2025 08:44:16 +0000
+Message-ID: <449868.c3393072540@nixpkgs.nixlore.dev>
+In-Reply-To: <449868@nixpkgs.nixlore.dev>
+References: <449868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449937#issuecomment-3393066312
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449868#issuecomment-3393072540
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused minor eval failure. Proposed the possible fix as:
-- https://github.com/NixOS/nixpkgs/pull/450935
+A simple fix isn't enough
+
+```
+       > * Stk Mallets                 : not found, please install libstk0-dev (or similar) ;if you require the Mallets instrument
+       > * VST-instrument hoster       : not found, please install (lib)wine-dev (or similar) - 64 bit systems additionally need gcc-multilib and g++-multilib
+       > * VST-effect hoster           : not found, please install (lib)wine-dev (or similar) - 64 bit systems additionally need gcc-multilib and g++-multilib
+
+```
