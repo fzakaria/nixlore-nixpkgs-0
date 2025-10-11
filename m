@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wordpress_6_7: 6.7.2 -> 6.7.3
-Date: Sat, 11 Oct 2025 11:02:56 +0000
-Message-ID: <450948.merged.1760180576@nixpkgs.nixlore.dev>
-In-Reply-To: <450948@nixpkgs.nixlore.dev>
-References: <450948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2025.09 -> 2025.10.2
+Date: Sat, 11 Oct 2025 11:05:04 +0000
+Message-ID: <450718.merged.1760180704@nixpkgs.nixlore.dev>
+In-Reply-To: <450718@nixpkgs.nixlore.dev>
+References: <450718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450948
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450718
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 36537b1498d0d9941885242a22a19ca345957ec1.
+Merged into master as 419b46cb8d7a35c0303b4335d4b55b4924050c02.
