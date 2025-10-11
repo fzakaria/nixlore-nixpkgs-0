@@ -1,15 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: mark broken
-Date: Sat, 11 Oct 2025 07:09:13 +0000
-Message-ID: <450214.c3393007188@nixpkgs.nixlore.dev>
-In-Reply-To: <450214@nixpkgs.nixlore.dev>
-References: <450214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ups: ups-killpower add logging, fix command permission
+Date: Sat, 11 Oct 2025 07:10:42 +0000
+Message-ID: <450541.c3393008072@nixpkgs.nixlore.dev>
+In-Reply-To: <450541@nixpkgs.nixlore.dev>
+References: <450541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450214#issuecomment-3393007188
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450541#issuecomment-3393008072
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to mark it broken only for Linux? After all, webkitgtk is a Linux-only dependency. Happy to open a PR, just wanted to coordinate first.
+I'll do some more thinking, but in the meantime I'd like to mention that UPS shutdown worked in NixOS 24.11 (thanks to 21529d18130c52ac7b00fd461b182686ce9a66d1), but was probably broken with the permission error in NixOS 25.05 due to 710e189c6e3d4a8d04fd040b70353819c541080a. I'd like to have a hotfix that can be backported to NixOS 25.05.
