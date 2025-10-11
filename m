@@ -1,79 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] python3Packages.python-ldap: 3.4.4 -> 3.4.5
-Date: Sat, 11 Oct 2025 14:39:00 +0000
-Message-ID: <450863.c3393389271@nixpkgs.nixlore.dev>
-In-Reply-To: <450863@nixpkgs.nixlore.dev>
-References: <450863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agdaPackages.agdarsec: drop
+Date: Sat, 11 Oct 2025 14:39:17 +0000
+Message-ID: <451015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450863#issuecomment-3393389271
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451015
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Cc @turion as the sole substantial contributor.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Has been marked broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
 
-Command: `nixpkgs-review pr 450863`
-Commit: `a753a94bd714125583bb7da397f66a9d79419957`
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
+* [x] 0 rebuilds verified
+* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- oncall
-- oncall.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 2 packages failed to build:
-
-- odoo17
-- odoo17.dist
-
-  :white_check_mark: 43 packages built:
-
-- adenum
-- autofs5
-- calibre-web
-- calibre-web.dist
-- canaille
-- canaille.dist
-- conpass
-- conpass.dist
-- freeipa
-- ldapmonitor
-- mealie
-- mealie.dist
-- mediagoblin
-- mediagoblin.dist
-- odoo
-- odoo.dist
-- odoo16
-- odoo16.dist
-- powerdns-admin
-- python312Packages.django-auth-ldap
-- python312Packages.django-auth-ldap.dist
-- python312Packages.dogtag-pki
-- python312Packages.dogtag-pki.dist
-- python312Packages.flask-simpleldap
-- python312Packages.flask-simpleldap.dist
-- python312Packages.ldappool
-- python312Packages.ldappool.dist
-- python312Packages.python-ldap
-- python312Packages.python-ldap.dist
-- python313Packages.django-auth-ldap
-- python313Packages.django-auth-ldap.dist
-- python313Packages.dogtag-pki
-- python313Packages.dogtag-pki.dist
-- python313Packages.flask-simpleldap
-- python313Packages.flask-simpleldap.dist
-- python313Packages.ldappool
-- python313Packages.ldappool.dist
-- python313Packages.python-ldap
-- python313Packages.python-ldap.dist
-- seahub
-- silenthound
-- sssd
-- tandoor-recipes
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451015
+base-commit: 1669a7c4c5a25315a0bc6a498963ba7abfcd7f1a
