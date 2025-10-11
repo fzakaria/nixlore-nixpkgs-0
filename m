@@ -1,60 +1,24 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: opencode 0.14.6 -> 0.14.7
-Date: Sat, 11 Oct 2025 01:32:08 +0000
-Message-ID: <450866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
+Date: Sat, 11 Oct 2025 01:33:16 +0000
+Message-ID: <450796.rc2422360953@nixpkgs.nixlore.dev>
+In-Reply-To: <450796.rc2422086454@nixpkgs.nixlore.dev>
+References: <450796@nixpkgs.nixlore.dev> <450796.rc2422086454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450866
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#discussion_r2422360953
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -369,7 +369,14 @@ rec {
+>      libc = "ucrt"; # This distinguishes the mingw (non posix) toolchain
+>    };
+>  
+> -  # LLVM-based mingw-w64 for ARM
+> +  # LLVM-based urct64s
+> +  clang64 = {
 
-- Unstable (25.11)
-
-### Package name
-
-opencode
-
-### Upstream version
-
-0.14.7
-
-### Nixpkgs version
-
-0.14.6
-
-### Changelog
-
-https://github.com/sst/opencode/releases/tag/v0.14.7
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@zestsystem @delafthi
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/450866
+we shouldn't call it `*msy2*`, because things with msys2 in the name are like cygwin. (It is confusing that msys2 is a specific thing, a cygwin fork, and a distro of both msys2 and non-msys2 things.)
