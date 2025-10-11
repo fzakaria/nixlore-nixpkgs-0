@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CuboCore.libcprime: fix against cmake-4
-Date: Sat, 11 Oct 2025 11:59:09 +0000
-Message-ID: <450976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CuboCore.libcprime: fix against cmake-4
+Date: Sat, 11 Oct 2025 11:59:10 +0000
+Message-ID: <450976.patch.7aa148c41d70@nixpkgs.nixlore.dev>
+In-Reply-To: <450976@nixpkgs.nixlore.dev>
+References: <450976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450976/commits/7aa148c41d70a194388b1be06a3c096e3399f11d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,33 @@ Without the change the build fails as https://hydra.nixos.org/build/309809196:
 
   CMake Error at CMakeLists.txt:2 (cmake_minimum_required):
     Compatibility with CMake < 3.5 has been removed from CMake.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../misc/cubocore-packages/libcprime/default.nix          | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450976
-base-commit: 0e764501ad655945b7db7238539ccdd4aeb08d4c
+diff --git a/pkgs/applications/misc/cubocore-packages/libcprime/default.nix b/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
+index 28f426b274b1..7bfde551bb3d 100644
+--- a/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch,
+   libnotify,
+   cmake,
+   ninja,
+@@ -21,6 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./0001-fix-application-dirs.patch
++
++    # cmake-4 support
++    (fetchpatch {
++      name = "cmake-4.patch";
++      url = "https://gitlab.com/cubocore/libcprime/-/commit/505931e9634d1b55ea97bdaa0f68dcd51faaea39.patch";
++      hash = "sha256-toWG78tW6qOETTMb63/WtSyIiGkJ00RlPyGTqrWPnLY=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
