@@ -1,64 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] home-assistant: 2025.10.1 -> 2025.10.2
-Date: Sat, 11 Oct 2025 03:57:06 +0000
-Message-ID: <450890.patch.2eaf1d0272fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.homeassistant-stubs: 2025.10.1 -> 2025.10.2
+Date: Sat, 11 Oct 2025 03:57:07 +0000
+Message-ID: <450890.patch.75d010dc8fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <450890@nixpkgs.nixlore.dev>
 References: <450890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450890/commits/2eaf1d0272fa2d455d1aa13858d2c5ee02f276f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450890/commits/75d010dc8fd31f233003c9e888a7d177ba694878
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2025.10.1...2025.10.2
+Diff: https://github.com/KapJI/homeassistant-stubs/compare/2025.10.1...2025.10.2
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2025.10.2
+Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.10.2
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8e56ef1c9be6..aa0f36aeb8c9 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index fb08bb681361..771bd9b3981e 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
- {
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
 -  version = "2025.10.1";
 +  version = "2025.10.2";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 4676768278d0..876bd80e051a 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -330,7 +330,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+   pyproject = true;
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2025.10.1";
-+  hassVersion = "2025.10.2";
- 
- in
- python.pkgs.buildPythonApplication rec {
-@@ -351,13 +351,13 @@ python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      tag = version;
--    hash = "sha256-1C7Lg/pL1C+pUoo4RiL1TVECTqtEn6jnZ6muLohYPcw=";
-+    hash = "sha256-Y9StuiDaICKgqRrYc8d0i/Ey6R78J/5tvk/0qGVeZPQ=";
+-    hash = "sha256-uLr6ZBasZNsCqD2DmOV/zestPW0lak9MSvvvUVWgUqQ=";
++    hash = "sha256-iLQm7ERY5S9rMuk0RCLmGNxHiwIAAckuUvAjeKPvu1Q=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cVARVLg80wVkruSed7ywrnK+lutLWbMJL2MBIwAapBA=";
-+    hash = "sha256-tIUImUHGh8nrf0IuSOjSuV718B0SIS/oL6yLnyu8gOE=";
-   };
- 
-   build-system = with python.pkgs; [
+   build-system = [
