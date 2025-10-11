@@ -1,26 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sdrangel: fix build
-Date: Sat, 11 Oct 2025 15:29:59 +0000
-Message-ID: <449871.rc2422961467@nixpkgs.nixlore.dev>
-In-Reply-To: <449871.rc2422927432@nixpkgs.nixlore.dev>
-References: <449871@nixpkgs.nixlore.dev> <449871.rc2422927432@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_emacsPackages.org-jira_20250802.302_?= =?utf-8?q?=E2=86=92_20251004.1853?=
+Date: Sat, 11 Oct 2025 15:34:13 +0000
+Message-ID: <449908.closed.1760196853@nixpkgs.nixlore.dev>
+In-Reply-To: <449908@nixpkgs.nixlore.dev>
+References: <449908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#discussion_r2422961467
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449908
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/airspyhf/package.nix b/pkgs/by-name/ai/airspyhf/package.nix
-> @@ -7,15 +7,15 @@
->    libusb1,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
->    pname = "airspyhf";
-> -  version = "1.6.8";
-> +  version = "unstable-2025-07-12";
-
-My bad, sorry! Changing it right now
+Closed.
