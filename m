@@ -1,33 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chisel: update meta
-Date: Sat, 11 Oct 2025 08:00:19 +0000
-Message-ID: <450928.patch.998a8cec7680@nixpkgs.nixlore.dev>
-In-Reply-To: <450928@nixpkgs.nixlore.dev>
-References: <450928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: 1.9.6 -> 1.9.7
+Date: Sat, 11 Oct 2025 08:01:36 +0000
+Message-ID: <450766.r3326796965@nixpkgs.nixlore.dev>
+In-Reply-To: <450766@nixpkgs.nixlore.dev>
+References: <450766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450928/commits/998a8cec7680c08138b6ea4b92b37a9ea4880121
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450766#pullrequestreview-3326796965
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chisel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ch/chisel/package.nix b/pkgs/by-name/ch/chisel/package.nix
-index 680e7fad3852..dfa72d947bfc 100644
---- a/pkgs/by-name/ch/chisel/package.nix
-+++ b/pkgs/by-name/ch/chisel/package.nix
-@@ -35,8 +35,8 @@ buildGoModule rec {
-       used to provide a secure endpoint into your network.
-     '';
-     homepage = "https://github.com/jpillora/chisel";
--    changelog = "https://github.com/jpillora/chisel/releases/tag/v${version}";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/jpillora/chisel/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Small upstream changelog, builds and test succeeds.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450766`
+Commit: `8c4ab456b1d0dfe9ec3a2c71cc2ed3a6ca1a25f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nebula
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
