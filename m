@@ -1,42 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vals: 0.42.2 -> 0.42.4
-Date: Sat, 11 Oct 2025 20:51:20 +0000
-Message-ID: <451119.patch.08f7f4b8b7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <451119@nixpkgs.nixlore.dev>
-References: <451119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: support for linux-aarch64 and Darwin platforms
+Date: Sat, 11 Oct 2025 20:52:19 +0000
+Message-ID: <451064.c3393651273@nixpkgs.nixlore.dev>
+In-Reply-To: <451064@nixpkgs.nixlore.dev>
+References: <451064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451119/commits/08f7f4b8b7e172aa37dd799e6b2e76656b94dcd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451064#issuecomment-3393651273
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vals/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/va/vals/package.nix b/pkgs/by-name/va/vals/package.nix
-index dce3c9bdbd4f..e8191271ee92 100644
---- a/pkgs/by-name/va/vals/package.nix
-+++ b/pkgs/by-name/va/vals/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "vals";
--  version = "0.42.2";
-+  version = "0.42.4";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "helmfile";
-     repo = "vals";
--    sha256 = "sha256-NdK7toICK9NJ6H8trCYJCEFE0weYH1Ban7dSlG1SM/c=";
-+    sha256 = "sha256-a81U6AOzgD4GwQ1vhfFD2CquvmWOyvIzVMDIFg4rXgE=";
-   };
- 
--  vendorHash = "sha256-FjTxef9LHQopxiJYJFcAWcGJk5byVcEBlQFUssbfYwY=";
-+  vendorHash = "sha256-O2lW3hs16osGSTcj3rc4tmK4YjCZZkYzEtcJP2uxa/A=";
- 
-   proxyVendor = true;
- 
+I've never used that package (nor the `undmg`, since it's my first time using _.dmg_ in Nix), and I can't tell if that helps or not…
+Are you able to test first the `unzip` fix (I think it's better as defined above), and if it still errors out, maybe we can try the `_7zz` package you mentioned. Thank you for your support. :)
