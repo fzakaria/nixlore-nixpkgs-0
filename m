@@ -1,82 +1,95 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] nixos/tests/victorialogs: init
-Date: Sat, 11 Oct 2025 21:21:24 +0000
-Message-ID: <451137.patch.72c1ad759992@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] victorialogs: 1.24.0 -> 1.25.0
+Date: Sat, 11 Oct 2025 21:21:25 +0000
+Message-ID: <451137.patch.34c5e33a0d62@nixpkgs.nixlore.dev>
 In-Reply-To: <451137@nixpkgs.nixlore.dev>
 References: <451137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451137/commits/72c1ad75999227b13aa40b478ad6f5e3cb0036f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451137/commits/34c5e33a0d62c197ffc9cb69fbed68cf41944da7
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f9e587d444f7fbab1d10bacaff787051a4f31e9)
----
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/victorialogs.nix             | 26 ++++++++++++++++++++++++
- pkgs/by-name/vi/victorialogs/package.nix |  5 +++++
- 3 files changed, 32 insertions(+)
- create mode 100644 nixos/tests/victorialogs.nix
+also migrate to new repository
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1c64ff4bda80..cfe872840b75 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1458,6 +1458,7 @@ in
-   vector = handleTest ./vector { };
-   velocity = runTest ./velocity.nix;
-   vengi-tools = handleTest ./vengi-tools.nix { };
-+  victorialogs = runTest ./victorialogs.nix;
-   victoriametrics = handleTest ./victoriametrics { };
-   vikunja = handleTest ./vikunja.nix { };
-   virtualbox = handleTestOn [ "x86_64-linux" ] ./virtualbox.nix { };
-diff --git a/nixos/tests/victorialogs.nix b/nixos/tests/victorialogs.nix
-new file mode 100644
-index 000000000000..9545b61c402f
---- /dev/null
-+++ b/nixos/tests/victorialogs.nix
-@@ -0,0 +1,26 @@
-+{ lib, ... }:
-+{
-+  name = "victorialogs";
-+  meta.maintainers = with lib.maintainers; [ marie ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      services.victorialogs.enable = true;
-+
-+      services.journald.upload = {
-+        enable = true;
-+        settings = {
-+          Upload.URL = "http://localhost:9428/insert/journald";
-+        };
-+      };
-+      environment.systemPackages = [ pkgs.curl ];
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("victorialogs.service")
-+
-+    machine.succeed("echo 'meow' | systemd-cat -p info")
-+    machine.wait_until_succeeds("curl --fail http://localhost:9428/select/logsql/query -d 'query=\"meow\"' | grep meow")
-+  '';
-+}
+(cherry picked from commit b46c0f29b4d2026eb234e30ca31fdfe6b52a0c6f)
+---
+ pkgs/by-name/vi/victorialogs/package.nix | 33 +++++-------------------
+ 1 file changed, 6 insertions(+), 27 deletions(-)
+
 diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index a6b2105685cb..a84434bc9520 100644
+index a84434bc9520..13d2cbcba14a 100644
 --- a/pkgs/by-name/vi/victorialogs/package.nix
 +++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -56,6 +56,11 @@ buildGoModule (finalAttrs: {
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "VictoriaLogs";
+-  version = "1.24.0";
++  version = "1.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+-    repo = "VictoriaMetrics";
+-    tag = "v${finalAttrs.version}-victorialogs";
+-    hash = "sha256-E52hvxazzbz9FcPFZFcRHs2vVg6fJJQ8HsieQovQSi4=";
++    repo = "VictoriaLogs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KhXB+37uK08dDYXtnaPDS7gP/gBGZ0gqyR0u572QOx8=";
+   };
+ 
+   vendorHash = null;
+@@ -28,31 +28,12 @@ buildGoModule (finalAttrs: {
+     "app/vlogscli"
+   ];
+ 
+-  postPatch = ''
+-    # main module (github.com/VictoriaMetrics/VictoriaMetrics) does not contain package
+-    # github.com/VictoriaMetrics/VictoriaMetrics/app/vmui/packages/vmui/web
+-    #
+-    # This appears to be some kind of test server for development purposes only.
+-    # rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
+-
+-    # Increase timeouts in tests to prevent failure on heavily loaded builders
+-    substituteInPlace lib/storage/storage_test.go \
+-      --replace-fail "time.After(10 " "time.After(120 " \
+-      --replace-fail "time.NewTimer(30 " "time.NewTimer(120 " \
+-      --replace-fail "time.NewTimer(time.Second * 10)" "time.NewTimer(time.Second * 120)" \
+-  '';
+-
+   ldflags = [
+     "-s"
+     "-w"
+     "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${finalAttrs.version}"
+   ];
+ 
+-  preCheck = ''
+-    # `lib/querytracer/tracer_test.go` expects `buildinfo.Version` to be unset
+-    export ldflags=''${ldflags//=${finalAttrs.version}/=}
+-  '';
+-
    __darwinAllowLocalNetworking = true;
  
    passthru = {
-+    tests = {
-+      inherit (nixosTests)
-+        victorialogs
-+        ;
-+    };
-     updateScript = nix-update-script {
-       extraArgs = [ "--version-regex=(.*)-victorialogs" ];
+@@ -61,9 +42,7 @@ buildGoModule (finalAttrs: {
+         victorialogs
+         ;
      };
+-    updateScript = nix-update-script {
+-      extraArgs = [ "--version-regex=(.*)-victorialogs" ];
+-    };
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {
+@@ -71,7 +50,7 @@ buildGoModule (finalAttrs: {
+     description = "User friendly log database from VictoriaMetrics";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ marie ];
+-    changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/${finalAttrs.src.tag}";
+     mainProgram = "victoria-logs";
+   };
+ })
