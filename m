@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] svxlink: migrate to by-name, modernize
-Date: Sat, 11 Oct 2025 18:31:54 +0000
-Message-ID: <448338.c3393573649@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 18:34:07 +0000
+Message-ID: <448338.r3327521879@nixpkgs.nixlore.dev>
 In-Reply-To: <448338@nixpkgs.nixlore.dev>
 References: <448338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448338#issuecomment-3393573649
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448338#pullrequestreview-3327521879
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5937
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
