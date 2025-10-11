@@ -1,40 +1,100 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openrgb: bump mbedtls
-Date: Sat, 11 Oct 2025 10:41:17 +0000
-Message-ID: <450962.patch.3362e3c6d77c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openrgb: build with Qt 6
+Date: Sat, 11 Oct 2025 10:41:18 +0000
+Message-ID: <450962.patch.84cf4f711664@nixpkgs.nixlore.dev>
 In-Reply-To: <450962@nixpkgs.nixlore.dev>
 References: <450962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450962/commits/3362e3c6d77c6e2e0b6859bf490b2e3467aca342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450962/commits/84cf4f711664d3e4a2fdaf63fc99e2f1755ca579
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openrgb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/openrgb/package.nix         | 15 +++++++++++----
+ pkgs/by-name/op/openrgb/qlist-include.patch | 16 ++++++++++++++++
+ 2 files changed, 27 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/op/openrgb/qlist-include.patch
 
 diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-index 48bacfdf5f7f..ca7a1e2afc0d 100644
+index ca7a1e2afc0d..ce3a74baa29f 100644
 --- a/pkgs/by-name/op/openrgb/package.nix
 +++ b/pkgs/by-name/op/openrgb/package.nix
-@@ -7,7 +7,7 @@
+@@ -2,13 +2,13 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  libsForQt5,
+   libusb1,
    hidapi,
    pkg-config,
    coreutils,
--  mbedtls_2,
-+  mbedtls,
+   mbedtls,
    symlinkJoin,
++  kdePackages,
  }:
  
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,21 +22,24 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-XBLj4EfupyeVHRc0pVI7hrXFoCNJ7ak2yO0QSfhBsGU=";
+   };
  
++  patches = [
++    ./qlist-include.patch
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+   ]
+-  ++ (with libsForQt5; [
++  ++ (with kdePackages; [
+     qmake
+     wrapQtAppsHook
+   ]);
+ 
+   buildInputs = [
+-
      libusb1
      hidapi
--    mbedtls_2
-+    mbedtls
+     mbedtls
    ]
-   ++ (with libsForQt5; [
+-  ++ (with libsForQt5; [
++  ++ (with kdePackages; [
      qtbase
+     qttools
+     qtwayland
+@@ -57,6 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
++  qmakeFlags = [
++    "QT_TOOL.lrelease.binary=${lib.getDev kdePackages.qttools}/bin/lrelease"
++  ];
++
+   passthru.withPlugins =
+     plugins:
+     let
+diff --git a/pkgs/by-name/op/openrgb/qlist-include.patch b/pkgs/by-name/op/openrgb/qlist-include.patch
+new file mode 100644
+index 000000000000..52fb6772cf71
+--- /dev/null
++++ b/pkgs/by-name/op/openrgb/qlist-include.patch
+@@ -0,0 +1,16 @@
++Commit ID: 2fa7aa0ec87d9878293033db0e86bb62cddc47df
++Change ID: mvrytuwvnokxyvmuworxptmtqpqpppxq
++Author   : Marie Ramlow <me@nycode.dev> (2025-10-11 12:10:21)
++Committer: Marie Ramlow <me@nycode.dev> (2025-10-11 12:17:20)
++
++    OpenRGBFont: add QList include
++
++diff --git a/qt/OpenRGBFont.cpp b/qt/OpenRGBFont.cpp
++index 628bd35281..db1ab5fb76 100644
++--- a/qt/OpenRGBFont.cpp
+++++ b/qt/OpenRGBFont.cpp
++@@ -1,3 +1,4 @@
+++#include <QStringList>
++ #include "OpenRGBFont.h"
++ #include <QFontDatabase>
++ 
