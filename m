@@ -1,41 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "python311Packages.matplotlib: disable Tk on Python 3.11"
-Date: Sat, 11 Oct 2025 15:49:35 +0000
-Message-ID: <451036.patch.c3dd2c7888dc@nixpkgs.nixlore.dev>
-In-Reply-To: <451036@nixpkgs.nixlore.dev>
-References: <451036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vrcx: make more overridable
+Date: Sat, 11 Oct 2025 15:49:37 +0000
+Message-ID: <451037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451036/commits/c3dd2c7888dc536a31bb31b540c92ae6cb1fb72f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 22412a6ab0448c78663d60277cc0a47a3f1987f4.
----
- pkgs/development/python-modules/matplotlib/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #443865.
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 926dd2467971..4c23466b9880 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -4,7 +4,6 @@
-   fetchPypi,
-   buildPythonPackage,
-   isPyPy,
--  pythonAtLeast,
-   pythonOlder,
- 
-   # build-system
-@@ -53,8 +52,7 @@
- 
-   # Tk
-   # Darwin has its own "MacOSX" backend, PyPy has tkagg backend and does not support tkinter
--  # tkinter fails to build on Python 3.11
--  enableTk ? (!stdenv.hostPlatform.isDarwin && !isPyPy && pythonAtLeast "3.12"),
-+  enableTk ? (!stdenv.hostPlatform.isDarwin && !isPyPy),
-   tkinter,
- 
-   # Qt
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451037
+base-commit: bafe987a29b8bea2edbb3aba76b51464b3d222f0
