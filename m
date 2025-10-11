@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.agdarsec: drop
-Date: Sat, 11 Oct 2025 15:01:09 +0000
-Message-ID: <451015.c3393403091@nixpkgs.nixlore.dev>
-In-Reply-To: <451015@nixpkgs.nixlore.dev>
-References: <451015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linphonePackages.{linphone-desktop,linphone-sdk}: update
+Date: Sat, 11 Oct 2025 15:03:28 +0000
+Message-ID: <450989.merged.1760195008@nixpkgs.nixlore.dev>
+In-Reply-To: <450989@nixpkgs.nixlore.dev>
+References: <450989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451015#issuecomment-3393403091
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450989
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the package instead in https://github.com/NixOS/nixpkgs/pull/451024.
+Merged into master as f84bf9b679e4b8524ab2a90cf854a4f691739457.
