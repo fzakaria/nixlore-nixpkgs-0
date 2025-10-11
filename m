@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.vscode-yaml: 1.19.0 -> 1.19.1
-Date: Sat, 11 Oct 2025 06:51:43 +0000
-Message-ID: <450905.merged.1760165503@nixpkgs.nixlore.dev>
-In-Reply-To: <450905@nixpkgs.nixlore.dev>
-References: <450905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lxd-image-server: set `reloadTriggers` in systemd unit, split `script`
+Date: Sat, 11 Oct 2025 06:51:49 +0000
+Message-ID: <450916.r3326735566@nixpkgs.nixlore.dev>
+In-Reply-To: <450916@nixpkgs.nixlore.dev>
+References: <450916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450905
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450916#pullrequestreview-3326735566
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c4c632b9fc35f8321d93aad50c9b0b5e2da9f0.
+Approved.
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
