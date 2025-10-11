@@ -1,24 +1,16 @@
-From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
-Date: Sat, 11 Oct 2025 21:32:27 +0000
-Message-ID: <450796.rc2423141695@nixpkgs.nixlore.dev>
-In-Reply-To: <450796.rc2422086454@nixpkgs.nixlore.dev>
-References: <450796@nixpkgs.nixlore.dev> <450796.rc2422086454@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: curl-impersonate-ff
+Date: Sat, 11 Oct 2025 21:35:46 +0000
+Message-ID: <450649.c3393673620@nixpkgs.nixlore.dev>
+In-Reply-To: <450649@nixpkgs.nixlore.dev>
+References: <450649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#discussion_r2423141695
-X-GitHub-Login: umbrageodotus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450649#issuecomment-3393673620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -369,7 +369,14 @@ rec {
->      libc = "ucrt"; # This distinguishes the mingw (non posix) toolchain
->    };
->  
-> -  # LLVM-based mingw-w64 for ARM
-> +  # LLVM-based urct64s
-> +  clang64 = {
-
-Could that be another PR, though? Just so I don't break shit.
+Why do we have `curl-impersonate-chrome` *and* `curl-impersonate-ff` if the former is newer and can impersonate both browsers?
+cc @GGG-KILLER @Myaats
