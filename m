@@ -1,31 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] natscli: update changelog URL
-Date: Sat, 11 Oct 2025 14:51:07 +0000
-Message-ID: <451021.patch.a564b07b823c@nixpkgs.nixlore.dev>
-In-Reply-To: <451021@nixpkgs.nixlore.dev>
-References: <451021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libui-ng: only build native arch on darwin
+Date: Sat, 11 Oct 2025 14:52:15 +0000
+Message-ID: <451014.c3393397629@nixpkgs.nixlore.dev>
+In-Reply-To: <451014@nixpkgs.nixlore.dev>
+References: <451014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451021/commits/a564b07b823cc3944a309670748b240783f1d8f0
-X-GitHub-Login: Sander-Mirck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451014#issuecomment-3393397629
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/natscli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/natscli/package.nix b/pkgs/by-name/na/natscli/package.nix
-index 776ed76d257c..4288ac816353 100644
---- a/pkgs/by-name/na/natscli/package.nix
-+++ b/pkgs/by-name/na/natscli/package.nix
-@@ -41,7 +41,7 @@ buildGoModule rec {
-   meta = {
-     description = "NATS Command Line Interface";
-     homepage = "https://github.com/nats-io/natscli";
--    changelog = "https://github.com/nats-io/natscli/releases/tag/v${version}";
-+    changelog = "https://github.com/nats-io/natscli/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "nats";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451014`
+Commit: [`045897456f7c1c2e5e1e609f3d54da8bc3d32e12`](https://github.com/NixOS/nixpkgs/commit/045897456f7c1c2e5e1e609f3d54da8bc3d32e12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/045897456f7c1c2e5e1e609f3d54da8bc3d32e12..pull/451014/head))
+Merge: [`9acc0c9f57abfd063bb0f77a3964e5aa196e55ba`](https://github.com/NixOS/nixpkgs/commit/9acc0c9f57abfd063bb0f77a3964e5aa196e55ba)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18430816605
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libui-ng
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libui-ng
