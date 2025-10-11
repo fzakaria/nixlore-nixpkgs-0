@@ -1,74 +1,56 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
-Date: Sat, 11 Oct 2025 01:46:28 +0000
-Message-ID: <450865.c3392729608@nixpkgs.nixlore.dev>
-In-Reply-To: <450865@nixpkgs.nixlore.dev>
-References: <450865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh: split out dev and man outputs
+Date: Sat, 11 Oct 2025 01:47:28 +0000
+Message-ID: <450868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450865#issuecomment-3392729608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450868
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Splitting `dev` allows to reduce the closure size for static build from
+150MB to 75MB.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 450865 --package pkgsStatic.openssh`
-Commit: `192545a4d0719a90421303d7ae70f2e7631ebf3c`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pkgsStatic.openssh
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsStatic.openssh
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- pkgsStatic.openssh
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- pkgsStatic.openssh
-
----
-
-Error logs: `aarch64-linux`
-
-pkgsStatic.openssh
-<pre>shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/sshd
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-keyscan
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/scp
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-keygen
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-agent
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-add
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/sftp
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/ssh-pkcs11-helper
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/sftp-server
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/ssh-sk-helper
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/ssh-keysign
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/sshd-auth
-shrinking /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec/sshd-session
-checking for references to /build/ in /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2...
-gzipping man pages under /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/share/man/
-patching script interpreter paths in /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2
-/nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin/ssh-copy-id: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/ld6fjsa95cr6kqdxby9maj0ag8fd7pis-bash-interactive-static-aarch64-unknown-linux-musl-5.3p3/bin/sh&quot;
-stripping (with command aarch64-unknown-linux-musl-strip and flags -S -p) in  /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/libexec /nix/store/d5v6hizz3nq190sf5v7y746b7dky68hz-openssh-static-aarch64-unknown-linux-musl-10.0p2/bin
-Running phase: installCheckPhase</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/450868
+base-commit: 997a3b9ee76cbd3fe7e85e0d94c671b7d2f9079f
