@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigfetch: 0.23.0 -> 0.24.0
-Date: Sat, 11 Oct 2025 19:12:36 +0000
-Message-ID: <451084.merged.1760209956@nixpkgs.nixlore.dev>
-In-Reply-To: <451084@nixpkgs.nixlore.dev>
-References: <451084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winboat: init at 0.8.7
+Date: Sat, 11 Oct 2025 19:15:37 +0000
+Message-ID: <451068.r3327538120@nixpkgs.nixlore.dev>
+In-Reply-To: <451068@nixpkgs.nixlore.dev>
+References: <451068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451084
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451068#pullrequestreview-3327538120
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f429232c179078abe6c8f1086db9d73f82251661.
+Approved.
+
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
