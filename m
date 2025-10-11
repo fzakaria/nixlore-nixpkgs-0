@@ -1,65 +1,70 @@
-From: "Fugi" <me@fugi.dev>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: use clang_20 to fix darwin build
-Date: Sat, 11 Oct 2025 09:00:27 +0000
-Message-ID: <450940.patch.04f905fae910@nixpkgs.nixlore.dev>
-In-Reply-To: <450940@nixpkgs.nixlore.dev>
-References: <450940@nixpkgs.nixlore.dev>
+Subject: ollama: attempts illegal instruction execution
+Date: Sat, 11 Oct 2025 09:06:31 +0000
+Message-ID: <450941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450940/commits/04f905fae910b999f9a501e5d2af121ecc7cf049
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450941
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joplin-desktop/buildPlugin.nix | 6 ++++++
- pkgs/by-name/jo/joplin-desktop/package.nix     | 2 ++
- 2 files changed, 8 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/buildPlugin.nix b/pkgs/by-name/jo/joplin-desktop/buildPlugin.nix
-index 4ef26f8e1fb1..40b2d68d036a 100644
---- a/pkgs/by-name/jo/joplin-desktop/buildPlugin.nix
-+++ b/pkgs/by-name/jo/joplin-desktop/buildPlugin.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  stdenv,
-   fetchzip,
-   npm-lockfile-fix,
-   buildNpmPackage,
-+  clang_20,
- 
-   name,
-   url,
-@@ -22,6 +24,10 @@ buildNpmPackage {
-     '';
-   };
- 
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    clang_20 # clang_21 breaks keytar
-+  ];
-+
-   postPatch = ''
-     sed -i '/preinstall/d' package.json
-   '';
-diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-index 8c90b9572407..ec93ead2a33d 100644
---- a/pkgs/by-name/jo/joplin-desktop/package.nix
-+++ b/pkgs/by-name/jo/joplin-desktop/package.nix
-@@ -19,6 +19,7 @@
-   callPackage,
-   runCommand,
-   libGL,
-+  clang_20,
- }:
- 
- let
-@@ -99,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     xcbuild
-     buildPackages.cctools
-+    clang_20 # clang_21 breaks keytar, sqlite
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     copyDesktopItems
+- Unstable (25.11)
+
+### Describe the bug
+
+Attempting to run ollama on my GPU results in a SIGILL
+
+### Steps to reproduce
+
+TODO
+
+### Expected behaviour
+
+No SIGILL
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+https://gist.github.com/Pandapip1/d4c0271d6a2c8ac7014ee84d9e4a7039
+```
+
+### Additional context
+
+Sorry for the TODOs so far, I'm away from my server and haven't set up a way to remote access
+
+### System metadata
+
+TODO
+
+### Notify maintainers
+
+@abysssol @dit7ya @elohmeier @prusnak
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450941
