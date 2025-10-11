@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libsForQt5.rlottie-qml,lomiri.teleports}: Fix dependency on rlottie being built via CMake
-Date: Sat, 11 Oct 2025 10:38:54 +0000
-Message-ID: <448838.merged.1760179134@nixpkgs.nixlore.dev>
-In-Reply-To: <448838@nixpkgs.nixlore.dev>
-References: <448838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib, indi-3rdparty: 2.1.5.1 -> 2.1.6
+Date: Sat, 11 Oct 2025 11:26:31 +0000
+Message-ID: <448800.c3393221262@nixpkgs.nixlore.dev>
+In-Reply-To: <448800@nixpkgs.nixlore.dev>
+References: <448800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448838
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448800#issuecomment-3393221262
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8b151594ee9261d569248a7701540a76385366.
+Closed in favor of #450734
