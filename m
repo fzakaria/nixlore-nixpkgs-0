@@ -1,63 +1,107 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vaultwarden_1.33.2_=E2=86=92_1.34.3?=
-Date: Sat, 11 Oct 2025 15:23:04 +0000
-Message-ID: <451030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.samplerate: 0.2.1 -> 0.2.2
+Date: Sat, 11 Oct 2025 15:23:15 +0000
+Message-ID: <451023.c3393421717@nixpkgs.nixlore.dev>
+In-Reply-To: <451023@nixpkgs.nixlore.dev>
+References: <451023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451030
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451023#issuecomment-3393421717
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-vaultwarden
-
-### Upstream version
-
-1.34.3
-
-### Nixpkgs version
-
-1.33.2
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-Vaultwarden 1.34.0 introduced a important fix: https://github.com/dani-garcia/vaultwarden/issues/5699
-
-TLDR: Versions <1.34.0 are unable make any accounts when using the Bitwarden App for Android / iOS due to a missing Vaultwarden endpoint that the Bitwarden app needs.
-
-Nix 25.05 is using the broken 1.33.2 :/. It would be possible to update it on the current stable channel of Nixpkgs?
-
-### Notify maintainers
-
-@dotlambda @SuperSandro2000
+Command: `nixpkgs-review pr 451023`
+Commit: `5c3510ca8af9bc5f88a62c180a18048521c4700d`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 2 packages marked as broken and skipped:
 
-### I assert that this issue is relevant for Nixpkgs
+- ledfx
+- ledfx.dist
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  :white_check_mark: 76 packages built:
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/451030
+- beets (beetsPackages.beets, beetsPackages.beets-stable, python313Packages.beets)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist, python313Packages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc, python313Packages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man, python313Packages.beets.man)
+- calibre
+- exo
+- exo.dist
+- pianotrans
+- pianotrans.dist
+- piper-tts
+- piper-tts.dist
+- pitivi
+- python312Packages.beetcamp
+- python312Packages.beetcamp.dist
+- python312Packages.beets
+- python312Packages.beets.dist
+- python312Packages.beets.doc
+- python312Packages.beets.man
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.samplerate
+- python312Packages.samplerate.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.beetcamp
+- python313Packages.beetcamp.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
+- python313Packages.librosa
+- python313Packages.librosa.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.piano-transcription-inference
+- python313Packages.piano-transcription-inference.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.samplerate
+- python313Packages.samplerate.dist
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-datasets.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
+- python313Packages.torch-audiomentations
+- python313Packages.torch-audiomentations.dist
+- python313Packages.torchcrepe
+- python313Packages.torchcrepe.dist
+- python313Packages.torchlibrosa
+- python313Packages.torchlibrosa.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- supergee
+- tts
+- tts.dist
+- unbook
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-piper
+- wyoming-piper.dist
