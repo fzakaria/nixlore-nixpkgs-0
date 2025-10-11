@@ -1,17 +1,17 @@
-From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-drivers: 4.15.4 -> 4.16.0
-Date: Sat, 11 Oct 2025 11:30:02 +0000
-Message-ID: <450968.r3327006840@nixpkgs.nixlore.dev>
-In-Reply-To: <450968@nixpkgs.nixlore.dev>
-References: <450968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himitsu-firefox: drop
+Date: Sat, 11 Oct 2025 11:33:38 +0000
+Message-ID: <450892.r3327008638@nixpkgs.nixlore.dev>
+In-Reply-To: <450892@nixpkgs.nixlore.dev>
+References: <450892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968#pullrequestreview-3327006840
-X-GitHub-Login: Keksgesicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450892#pullrequestreview-3327008638
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Keksgesicht <Keksgesicht@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
