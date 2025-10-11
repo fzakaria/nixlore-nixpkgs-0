@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-agent: 1.13.1 -> 1.14.1
-Date: Sat, 11 Oct 2025 13:52:41 +0000
-Message-ID: <450943.merged.1760190761@nixpkgs.nixlore.dev>
-In-Reply-To: <450943@nixpkgs.nixlore.dev>
-References: <450943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtbase: build with jemalloc
+Date: Sat, 11 Oct 2025 13:56:27 +0000
+Message-ID: <450577.c3393352735@nixpkgs.nixlore.dev>
+In-Reply-To: <450577@nixpkgs.nixlore.dev>
+References: <450577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450943
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450577#issuecomment-3393352735
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ba452ec47d89e33a26d5ebec944febadc85873d.
+I would also add that glibc's allocator is very bad with typical allocation behavior of multi-threaded C++ apps, sometimes allocating GBs and never releasing. Partially thanks to the default being 8 malloc arenas per CPU core/thread on 64 bit platforms. Jemalloc should be way better.
