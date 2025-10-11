@@ -1,17 +1,21 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: curl-impersonate-ff
-Date: Sat, 11 Oct 2025 21:50:21 +0000
-Message-ID: <450649.c3393680863@nixpkgs.nixlore.dev>
-In-Reply-To: <450649@nixpkgs.nixlore.dev>
-References: <450649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
+Date: Sat, 11 Oct 2025 21:59:15 +0000
+Message-ID: <450804.r3327616121@nixpkgs.nixlore.dev>
+In-Reply-To: <450804@nixpkgs.nixlore.dev>
+References: <450804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450649#issuecomment-3393680863
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#pullrequestreview-3327616121
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why do we have `curl-impersonate-chrome` *and* `curl-impersonate-ff` if the former is newer and can impersonate both browsers?
+Approved.
 
-Because it only became able to do so in the latest release (and I'm not sure if it can impersonate FF properly still since they use the patched chrome version for it).
+I manually built `nextcloud31Packages.apps` and `nextcloud32Packages.apps`.
+Everything but hmr_enabler built successfully, see https://github.com/NixOS/nixpkgs/pull/435943#issuecomment-3393680204.
+I also ran `nixosTests.nextcloud`.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
