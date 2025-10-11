@@ -1,57 +1,34 @@
-From: "Kaweees" <Kaweees@users.noreply.github.com>
+From: "Miguel Villa Floran" <miguel.villafloran@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zenoh-plugin-dds: init at 1.4.0
-Date: Sat, 11 Oct 2025 00:24:50 +0000
-Message-ID: <450850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add kaweees
+Date: Sat, 11 Oct 2025 00:24:51 +0000
+Message-ID: <450850.patch.b0740c1d9998@nixpkgs.nixlore.dev>
+In-Reply-To: <450850@nixpkgs.nixlore.dev>
+References: <450850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450850/commits/b0740c1d99981fb914750288451b8185383977f8
 X-GitHub-Login: Kaweees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the following plugin for [Zenoh](https://zenoh.io/):
-
-dds for routing Data Distribution Service (DDS)-compliant data
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450850
-base-commit: 4dbdfa67e050478619a7dfb0d0fe0d1ce02c64b3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 624948159bb7..34147f3bc32c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13261,6 +13261,11 @@
+     github = "katrinafyi";
+     githubId = 39479354;
+   };
++  kaweees = {
++    github = "kaweees";
++    githubId = 49963287;
++    name = "Miguel Villa Floran";
++  };
+   kayhide = {
+     email = "kayhide@gmail.com";
+     github = "kayhide";
