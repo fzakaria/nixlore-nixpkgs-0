@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gap: 4.14.0 -> 4.15.1
-Date: Sat, 11 Oct 2025 12:46:26 +0000
-Message-ID: <447048.c3393284437@nixpkgs.nixlore.dev>
-In-Reply-To: <447048@nixpkgs.nixlore.dev>
-References: <447048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivan: 059 -> 059-unstable-2025-02-20
+Date: Sat, 11 Oct 2025 13:21:53 +0000
+Message-ID: <446792.c3393325760@nixpkgs.nixlore.dev>
+In-Reply-To: <446792@nixpkgs.nixlore.dev>
+References: <446792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447048#issuecomment-3393284437
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446792#issuecomment-3393325760
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current status: Waiting for GAP 4.15.1, which fixes some regressions.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5936
