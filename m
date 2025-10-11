@@ -1,31 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Daviey" <Daviey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libglycin: Add gnome to maintainers
-Date: Sat, 11 Oct 2025 15:06:48 +0000
-Message-ID: <451025.patch.e51f3054a653@nixpkgs.nixlore.dev>
-In-Reply-To: <451025@nixpkgs.nixlore.dev>
-References: <451025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kexec-tools: fix build with LLVM linker
+Date: Sat, 11 Oct 2025 15:08:15 +0000
+Message-ID: <451026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451025/commits/e51f3054a653791a620925c1d5a11beadae5d3b7
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451026
+X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be used by mutter and gdk-pixbuf.
----
- pkgs/by-name/li/libglycin/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index 01892f909ca5..74f78c18fa7a 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -121,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl21Plus
-     ];
-     maintainers = with lib.maintainers; [ normalcea ];
-+    teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.linux;
-     pkgConfigModules = [
-       "glycin-1"
+Backports upstream fix for kexec-tools failing to build with newer LLVM linkers.
+
+## Problem
+
+The kexec_test target was failing to link with ld.lld:
+```
+x86_64-unknown-linux-gnu-ld.lld: error: section '.text' address (0x10000) is smaller than image base (0x400000); specify --image-base
+```
+
+Newer versions of ld.lld use a default image base of 0x400000, but kexec_test needs sections placed at 0x10000.
+
+## Solution
+
+Backports upstream commit [efb97b509b1a](https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=efb97b509b1a43fce8fe150135cf8167aa0db440) by Khem Raj, which provides a linker script that:
+- Sets the image base to 0x10000
+- Explicitly orders sections to avoid overlaps with .note.gnu.property
+- Works with both ld.bfd and LLD 21+
+
+This fix will be included in the upcoming kexec-tools 2.0.32 release.
+
+Fixes #450670
+
+## Testing
+
+Built successfully on x86_64-linux with LLVM toolchain.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451026
+base-commit: ee8528b3b7343f42335738845b1127736e31df98
