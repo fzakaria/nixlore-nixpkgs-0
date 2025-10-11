@@ -1,83 +1,48 @@
 From: "Martin Woods" <weti.sobe@pen-net.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tuxedo-drivers: 4.15.4 -> 4.16.0
-Date: Sat, 11 Oct 2025 10:59:54 +0000
-Message-ID: <450968.patch.8d87bb479de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tuxedo-drivers: added wetisobe to the maintainers
+Date: Sat, 11 Oct 2025 10:59:55 +0000
+Message-ID: <450968.patch.d41fe6300e93@nixpkgs.nixlore.dev>
 In-Reply-To: <450968@nixpkgs.nixlore.dev>
 References: <450968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968/commits/8d87bb479de558819a33bb47b89427feddf98794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968/commits/d41fe6300e934d98848f9ec655746baf78d8b0e8
 X-GitHub-Login: wetisobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/tuxedo-drivers/default.nix    |  6 +++---
- .../linux/tuxedo-drivers/no-cp-etc-usr.patch         | 12 ------------
- .../os-specific/linux/tuxedo-drivers/no-cp-usr.patch | 12 ++++++++++++
- 3 files changed, 15 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/tuxedo-drivers/no-cp-etc-usr.patch
- create mode 100644 pkgs/os-specific/linux/tuxedo-drivers/no-cp-usr.patch
+ maintainers/maintainer-list.nix                   | 6 ++++++
+ pkgs/os-specific/linux/tuxedo-drivers/default.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a07d0e41b379..dd14e7916dab 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27747,6 +27747,12 @@
+     githubId = 43357387;
+     keys = [ { fingerprint = "F844 80B2 0CA9 D6CC C7F5  2479 A776 D2AD 099E 8BC0"; } ];
+   };
++  wetisobe = {
++    name = "Martin Woods";
++    github = "wetisobe";
++    email = "weti.sobe@pen-net.de";
++    githubId = 172606048;
++  };
+   wetrustinprize = {
+     email = "git@wetrustinprize.com";
+     github = "wetrustinprize";
 diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
-index 2023553cd3db..ad86e6220e40 100644
+index ad86e6220e40..db9efc0dc13a 100644
 --- a/pkgs/os-specific/linux/tuxedo-drivers/default.nix
 +++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
-@@ -13,17 +13,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tuxedo-drivers-${kernel.version}";
--  version = "4.15.4";
-+  version = "4.16.0";
- 
-   src = fetchFromGitLab {
-     group = "tuxedocomputers";
-     owner = "development/packages";
-     repo = "tuxedo-drivers";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WJeju+czbCw03ALW7yzGAFENCEAvDdKqHvedchd7NVY=";
-+    hash = "sha256-NjKhr8wsnoKSFx5kEXVaQ2SQzAX8XG8ENpYKOSMB2yc=";
+@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+       keksgesicht
+       xaverdh
+       XBagon
++      wetisobe
+     ];
+     platforms = lib.platforms.linux;
    };
- 
--  patches = [ ./no-cp-etc-usr.patch ];
-+  patches = [ ./no-cp-usr.patch ];
- 
-   postInstall = ''
-     echo "Running postInstallhook"
-diff --git a/pkgs/os-specific/linux/tuxedo-drivers/no-cp-etc-usr.patch b/pkgs/os-specific/linux/tuxedo-drivers/no-cp-etc-usr.patch
-deleted file mode 100644
-index 9e94a43d60c5..000000000000
---- a/pkgs/os-specific/linux/tuxedo-drivers/no-cp-etc-usr.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 75a6bc1..6021d42 100644
----- a/Makefile
--+++ b/Makefile
--@@ -30,7 +30,6 @@ all:
-- 
-- install: all
-- 	make -C $(KDIR) M=$(PWD) $(MAKEFLAGS) modules_install
---	cp -r etc usr /
-- 
-- clean:
-- 	make -C $(KDIR) M=$(PWD) $(MAKEFLAGS) clean
-diff --git a/pkgs/os-specific/linux/tuxedo-drivers/no-cp-usr.patch b/pkgs/os-specific/linux/tuxedo-drivers/no-cp-usr.patch
-new file mode 100644
-index 000000000000..124b79c98a17
---- /dev/null
-+++ b/pkgs/os-specific/linux/tuxedo-drivers/no-cp-usr.patch
-@@ -0,0 +1,12 @@
-+diff --git a/Makefile b/Makefile
-+index 75a6bc1..6021d42 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -30,7 +30,6 @@ all:
-+ 
-+ install: all
-+ 	make -C $(KDIR) M=$(PWD) $(MAKEFLAGS) modules_install
-+-	cp -r usr /
-+ 
-+ clean:
-+ 	make -C $(KDIR) M=$(PWD) $(MAKEFLAGS) clean
