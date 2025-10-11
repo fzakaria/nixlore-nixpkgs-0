@@ -1,27 +1,29 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solvespace: fix cmake build for versions before 3.2
+Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
 Date: Sat, 11 Oct 2025 09:40:13 +0000
-Message-ID: <450801.c3393116402@nixpkgs.nixlore.dev>
-In-Reply-To: <450801@nixpkgs.nixlore.dev>
-References: <450801@nixpkgs.nixlore.dev>
+Message-ID: <450864.rc2422688936@nixpkgs.nixlore.dev>
+In-Reply-To: <450864.patch.6d89dcd57701@nixpkgs.nixlore.dev>
+References: <450864@nixpkgs.nixlore.dev> <450864.patch.6d89dcd57701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450801#issuecomment-3393116402
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2422688936
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+> @@ -0,0 +1,6508 @@
+> [...]
+> +      "emilazy": 18535642,
+> +      "wolfgangwalther": 9132420
+> +    },
+> +    "name": "Nixpkgs core",
+> +    "parent": null,
+> +    "permission": "admin"
+> +  },
+> +  "nixpkgs-maintainers": {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think we should exclude the maintainer team itself - this just blows up the file massively.
 
-Command: `nixpkgs-review pr 450801`
-Commit: `2986957552b6aa7bda60ddc6692e3bcd8f886922`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- solvespace
+(although I'm not sure whether it might be useful for the maintainer part of my idea to replace rfc39)
