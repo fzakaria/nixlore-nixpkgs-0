@@ -1,17 +1,19 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2025-10-02 -> 0-unstable-2025-10-09
-Date: Sat, 11 Oct 2025 11:12:59 +0000
-Message-ID: <450912.r3326998320@nixpkgs.nixlore.dev>
-In-Reply-To: <450912@nixpkgs.nixlore.dev>
-References: <450912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrgb: bump mbedtls, build with Qt 6
+Date: Sat, 11 Oct 2025 11:13:33 +0000
+Message-ID: <450962.c3393213538@nixpkgs.nixlore.dev>
+In-Reply-To: <450962@nixpkgs.nixlore.dev>
+References: <450962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450912#pullrequestreview-3326998320
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450962#issuecomment-3393213538
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> While you are at it, could you update the package and the plugins as well? There is rc2 as far as I know.
+> 
+> Make sure plugins and the main package work together.
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+That sounds more like a task for a separate PR, I don't think we should be shipping rc versions?
