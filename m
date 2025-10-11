@@ -1,15 +1,28 @@
-From: "Sander-Mirck" <Sander-Mirck@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natscli: 0.2.2 -> 0.3.0
-Date: Sat, 11 Oct 2025 14:51:47 +0000
-Message-ID: <449585.c3393397383@nixpkgs.nixlore.dev>
-In-Reply-To: <449585@nixpkgs.nixlore.dev>
-References: <449585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sdrangel: fix build
+Date: Sat, 11 Oct 2025 15:01:53 +0000
+Message-ID: <449871.rc2422927432@nixpkgs.nixlore.dev>
+In-Reply-To: <449871.patch.947fe263f2f9@nixpkgs.nixlore.dev>
+References: <449871@nixpkgs.nixlore.dev> <449871.patch.947fe263f2f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449585#issuecomment-3393397383
-X-GitHub-Login: Sander-Mirck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#discussion_r2422927432
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had some problems with my local git, it did some weird things. I had to create an other PR, I'm sorry for that. https://github.com/NixOS/nixpkgs/pull/451021
+> diff --git a/pkgs/by-name/ai/airspyhf/package.nix b/pkgs/by-name/ai/airspyhf/package.nix
+> @@ -7,15 +7,15 @@
+>    libusb1,
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation {
+>    pname = "airspyhf";
+> -  version = "1.6.8";
+> +  version = "unstable-2025-07-12";
+
+```suggestion
+  version = "1.6.8-unstable-2025-07-12";
+```
