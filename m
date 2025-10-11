@@ -1,15 +1,19 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] victoriametrics: 1.119.0 -> 1.127.0
-Date: Sat, 11 Oct 2025 08:24:44 +0000
-Message-ID: <450723.c3393059570@nixpkgs.nixlore.dev>
-In-Reply-To: <450723@nixpkgs.nixlore.dev>
-References: <450723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 12.3.0 -> 12.4.0
+Date: Sat, 11 Oct 2025 08:26:16 +0000
+Message-ID: <450648.r3326836798@nixpkgs.nixlore.dev>
+In-Reply-To: <450648@nixpkgs.nixlore.dev>
+References: <450648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450723#issuecomment-3393059570
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450648#pullrequestreview-3326836798
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build victoriametrics, victoriametrics.passthru.tests
+Approved.
+
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
