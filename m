@@ -1,15 +1,15 @@
-From: "Vazgen005" <Vazgen005@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.4.0-qt6 -> 1.5.3-qt6
-Date: Sat, 11 Oct 2025 19:28:11 +0000
-Message-ID: <450779.c3393609712@nixpkgs.nixlore.dev>
-In-Reply-To: <450779@nixpkgs.nixlore.dev>
-References: <450779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.2.1 -> 6.3.0
+Date: Sat, 11 Oct 2025 19:28:20 +0000
+Message-ID: <450985.r3327549871@nixpkgs.nixlore.dev>
+In-Reply-To: <450985@nixpkgs.nixlore.dev>
+References: <450985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450779#issuecomment-3393609712
-X-GitHub-Login: Vazgen005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450985#pullrequestreview-3327549871
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No sound in game.
+Changes requested.
