@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-mux-ctrl: fix for CMake 4
-Date: Sat, 11 Oct 2025 18:31:35 +0000
-Message-ID: <451059.c3393573366@nixpkgs.nixlore.dev>
-In-Reply-To: <451059@nixpkgs.nixlore.dev>
-References: <451059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entwine: 3.1.1 -> 3.2.0
+Date: Sat, 11 Oct 2025 18:34:59 +0000
+Message-ID: <451072.c3393575678@nixpkgs.nixlore.dev>
+In-Reply-To: <451072@nixpkgs.nixlore.dev>
+References: <451072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451059#issuecomment-3393573366
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451072#issuecomment-3393575678
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got an `SSL_ERROR_RX_UNEXPECTED_NEW_SESSION_TICKET` on firefox, but it does seems to work via curl!
+Please update the PR title accordingly.
