@@ -1,37 +1,42 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.ffmpy: remove uv patch
-Date: Sat, 11 Oct 2025 06:33:29 +0000
-Message-ID: <450911.patch.88f245ca0ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uv: 0.9.0 -> 0.9.2
+Date: Sat, 11 Oct 2025 06:33:30 +0000
+Message-ID: <450911.patch.ebd7ce5ea406@nixpkgs.nixlore.dev>
 In-Reply-To: <450911@nixpkgs.nixlore.dev>
 References: <450911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450911/commits/88f245ca0ce03dc5477a2b7eee2abbe542c0d521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450911/commits/ebd7ce5ea406e351f0a85a0dc4e10587b28e2dc7
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ffmpy/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
-index d32f91464da2..9703bc808f45 100644
---- a/pkgs/development/python-modules/ffmpy/default.nix
-+++ b/pkgs/development/python-modules/ffmpy/default.nix
-@@ -25,14 +25,6 @@ buildPythonPackage rec {
-     hash = "sha256-XFC7f8wdIsySIn4qXqo61GmRcaF0QciLYN5lwhzlIuA=";
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 230079fc6aba..878b11a3735a 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,16 +18,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.9.0";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-YDpaDArhw0QmJ7fmoNZAewOQx+cMnxW+xhdCL3zQ9GI=";
++    hash = "sha256-qT5A3nzYkbzjqv8rk93zAcBlhYsI5SkMUYavsxp5QJg=";
    };
  
--  patches = [
--    (fetchpatch2 {
--      name = "uv-build.patch";
--      url = "https://github.com/Ch00k/ffmpy/commit/11a053d11939b488ce7ac362589372904218a798.patch?full_index=1";
--      hash = "sha256-78D64uSX03zp2VM7h3hg493Vtow8fh+tQWXkzVgokDA=";
--    })
--  ];
--
-   postPatch =
-     # Default to store ffmpeg.
-     ''
+-  cargoHash = "sha256-eHkEUG2Er6qN8JcUaEyJSec6L9cMI4EebNrdv4UJIUk=";
++  cargoHash = "sha256-3IMOAYRxyMPSJSWnZJ344jHC7nS6TE2CouCr4eTYeaw=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
