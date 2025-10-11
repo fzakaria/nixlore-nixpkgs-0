@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.3.0 -> 0.3.9
-Date: Sat, 11 Oct 2025 15:38:59 +0000
-Message-ID: <450548.merged.1760197139@nixpkgs.nixlore.dev>
-In-Reply-To: <450548@nixpkgs.nixlore.dev>
-References: <450548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: 3.16.0 -> 3.21.0
+Date: Sat, 11 Oct 2025 15:39:29 +0000
+Message-ID: <450535.c3393433982@nixpkgs.nixlore.dev>
+In-Reply-To: <450535@nixpkgs.nixlore.dev>
+References: <450535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450548
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450535#issuecomment-3393433982
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14fd0d884ad21f7f31aa74a92e4c141dc34a97a9.
+Squash commits please.
