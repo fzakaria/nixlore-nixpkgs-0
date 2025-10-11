@@ -1,23 +1,51 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/90] various: replace `types.str` -> `types.path`
-Date: Sat, 11 Oct 2025 17:51:23 +0000
-Message-ID: <450933.c3393544003@nixpkgs.nixlore.dev>
-In-Reply-To: <450933@nixpkgs.nixlore.dev>
-References: <450933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: 0.1.7 -> 0.1.8
+Date: Sat, 11 Oct 2025 17:51:26 +0000
+Message-ID: <450974.c3393544035@nixpkgs.nixlore.dev>
+In-Reply-To: <450974@nixpkgs.nixlore.dev>
+References: <450974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933#issuecomment-3393544003
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450974#issuecomment-3393544035
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this may not be a problem TODAY when you do `toString x`. But if somebody changes this on a refactor to `"${x}"`, you get the copy behavior
+## `nixpkgs-review` result for [#450974](https://github.com/NixOS/nixpkgs/pull/450974)
 
-Wouldn't this happen with `types.str` as well, unless you discard context somewhere else?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> There's `types.pathWith` for the use-case you're describing.
+Command: `nixpkgs-review pr 450974`
+Commit: [`a7d6b257f942f906d2d6b8b312cfc7075f50bd32`](https://github.com/NixOS/nixpkgs/commit/a7d6b257f942f906d2d6b8b312cfc7075f50bd32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7d6b257f942f906d2d6b8b312cfc7075f50bd32..pull/450974/head))
+Merge: [`ff027493b319b804e656b44bff0fc5e781f17b31`](https://github.com/NixOS/nixpkgs/commit/ff027493b319b804e656b44bff0fc5e781f17b31)
 
-It doesn't really fit, because if you set `inStore = false` then it will disallow anything in the store no matter whether the provided value is a nix path or a string. That is probably fine for most of the `dataDir` options, but it is quite handy to be able to create a dummy password files in nixos tests.
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/18432572028
 
-It would be nice if there was some type disallowing nix paths but still allowing you to provide files from the nix store through a string with context or some extra "I know what I'm doing" filter. I recognize that `types.path` might make it easier for unsuspecting users to copy files to the nix store.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bulletty
