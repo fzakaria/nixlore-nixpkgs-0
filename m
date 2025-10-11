@@ -1,55 +1,67 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tenstorrent: init
-Date: Sat, 11 Oct 2025 02:24:31 +0000
-Message-ID: <450873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tenstorrent: init
+Date: Sat, 11 Oct 2025 02:24:32 +0000
+Message-ID: <450873.patch.47348f554eb7@nixpkgs.nixlore.dev>
+In-Reply-To: <450873@nixpkgs.nixlore.dev>
+References: <450873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450873/commits/47348f554eb71fa9b466cbc542c2981821d20664
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds easy hardware support for Tenstorrent hardware.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/hardware/tenstorrent.nix | 29 ++++++++++++++++++++++++++
+ nixos/modules/module-list.nix          |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 nixos/modules/hardware/tenstorrent.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450873
-base-commit: 70d95f98d1da105bbfdf67f7c17f71f814ef7d13
+diff --git a/nixos/modules/hardware/tenstorrent.nix b/nixos/modules/hardware/tenstorrent.nix
+new file mode 100644
+index 000000000000..7c3fa2b92cb0
+--- /dev/null
++++ b/nixos/modules/hardware/tenstorrent.nix
+@@ -0,0 +1,29 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
++let
++  inherit (lib) mkEnableOption mkIf;
++  inherit (config.boot.kernelPackages) tt-kmd;
++
++  cfg = config.hardware.tenstorrent;
++in
++{
++  options.hardware.tenstorrent.enable = mkEnableOption "Tenstorrent driver & utilities";
++
++  config = mkIf cfg.enable {
++    boot = {
++      extraModulePackages = [ tt-kmd ];
++      kernelModules = [ "tenstorrent" ];
++    };
++
++    services.udev.packages = [
++      tt-kmd
++    ];
++
++    # TODO: add tt-smi to environment.systemPackages once https://github.com/NixOS/nixpkgs/pull/444714 is merged
++    # TODO: add tt-system-tools to environment.systemPackages once https://github.com/NixOS/nixpkgs/pull/444748 is merged
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cda428430449..a8ebddbd019d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -109,6 +109,7 @@
+   ./hardware/sheep-net.nix
+   ./hardware/steam-hardware.nix
+   ./hardware/system-76.nix
++  ./hardware/tenstorrent.nix
+   ./hardware/tuxedo-drivers.nix
+   ./hardware/ubertooth.nix
+   ./hardware/uinput.nix
