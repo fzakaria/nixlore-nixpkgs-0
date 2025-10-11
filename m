@@ -1,15 +1,18 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: Fix RiscV cross-compilation
-Date: Sat, 11 Oct 2025 10:44:54 +0000
-Message-ID: <450961.c3393193461@nixpkgs.nixlore.dev>
-In-Reply-To: <450961@nixpkgs.nixlore.dev>
-References: <450961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
+Date: Sat, 11 Oct 2025 10:45:26 +0000
+Message-ID: <450804.c3393194471@nixpkgs.nixlore.dev>
+In-Reply-To: <450804@nixpkgs.nixlore.dev>
+References: <450804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450961#issuecomment-3393193461
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#issuecomment-3393194471
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest to use `fetchPatch` here  and get the patch directly from upstream, unless the local version has additional modifications
+> Done. Next is testing for me, then I'm satisfied.
+
+Tested on my NC instance (v32 + gpoddersync).
+Works fine!
