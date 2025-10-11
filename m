@@ -1,19 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasma-applet-resources-monitor: init at 3.1.1
-Date: Fri, 10 Oct 2025 18:02:38 +0000
-Message-ID: <443059.c3391577194@nixpkgs.nixlore.dev>
-In-Reply-To: <443059@nixpkgs.nixlore.dev>
-References: <443059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.3
+Date: Sat, 11 Oct 2025 18:22:42 +0000
+Message-ID: <443247.c3393567238@nixpkgs.nixlore.dev>
+In-Reply-To: <443247@nixpkgs.nixlore.dev>
+References: <443247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443059#issuecomment-3391577194
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443247#issuecomment-3393567238
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no, it's not
-1. Ofborg's Darwin machines are always busy, it's a rare luck to see those jobs start before merge (and many folks use Nixpkgs-review-gha to build on demand, which uses less busy Github's resources). Also KDE is unavailable on Mac, so it doesn't matter anyway.
-2. `1 workflow awaiting approval` is just another marker of first-timers (i don't remember if it's shown only for non-maintainers (as in `lib.maintainers`) or for non-contributors too)
+@n8henrie Here's update to 2.3.0. ~However, I'm still unable to run the macOS application.~ Now, that I executed the binary within the applications folder, the macOS application starts successfully.
 
-there's nothing blocking here
+```sh
+> open result/Applications/Espanso.app
+_LSOpenURLsWithCompletionHandler() failed with error -10810.
+```
+
+Completion works fine, though, when starting from the binary.
