@@ -1,59 +1,89 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] uitest: init at 0-unstable-2024-05-26
-Date: Sat, 11 Oct 2025 19:31:20 +0000
-Message-ID: <451098.patch.ba8b10fc811f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] wstsound: init at 0.3.0-unstable-2025-07-21
+Date: Sat, 11 Oct 2025 19:31:21 +0000
+Message-ID: <451098.patch.b87fcf0b64df@nixpkgs.nixlore.dev>
 In-Reply-To: <451098@nixpkgs.nixlore.dev>
 References: <451098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/ba8b10fc811f1a0852e4c3341155bdffdeac479b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/b87fcf0b64df333a9f6bd8c596e9f79601b907b8
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ui/uitest/package.nix | 34 ++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ui/uitest/package.nix
+ pkgs/by-name/ws/wstsound/package.nix | 64 ++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ws/wstsound/package.nix
 
-diff --git a/pkgs/by-name/ui/uitest/package.nix b/pkgs/by-name/ui/uitest/package.nix
+diff --git a/pkgs/by-name/ws/wstsound/package.nix b/pkgs/by-name/ws/wstsound/package.nix
 new file mode 100644
-index 000000000000..9eff2ef5b47f
+index 000000000000..2464faaf69ed
 --- /dev/null
-+++ b/pkgs/by-name/ui/uitest/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/ws/wstsound/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
 +  cmake,
++  gtest,
 +  tinycmmc,
++  libmodplug,
++  libogg,
++  libvorbis,
++  mpg123,
++  openal,
++  opusfile,
++  libopus,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "uitest";
-+  version = "0-unstable-2024-05-26";
++  pname = "wstsound";
++  version = "0.3.0-unstable-2025-07-21";
 +
 +  src = fetchFromGitHub {
-+    owner = "Grumbel";
-+    repo = "uitest";
-+    rev = "d845427140cbcbce99bb6c72919199ac5f033784";
-+    sha256 = "sha256-xD2Ecs9hW3lcQW6RNcjVhGX/eor2RbCHHXohTafC9y0=";
++    owner = "WindstilleTeam";
++    repo = "wstsound";
++    rev = "2c7b00dc1af52432185dc28c4ae87c09c9f4f444";
++    sha256 = "sha256-fus1ydypnDDHsQwMkYyZuRikZLbZXLlc/cY8Qol5Hwo=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ tinycmmc ];
++  buildInputs = [
++    gtest
++    tinycmmc
++  ];
++  propagatedBuildInputs = [
++    libmodplug
++    libogg
++    libvorbis
++    mpg123
++    openal
++    opusfile
++    libopus
++  ];
++
++  cmakeFlags = [
++    "-DWARNINGS=ON"
++    "-DWERROR=ON"
++    "-DBUILD_TESTS=ON"
++    "-DBUILD_EXTRA=ON"
++  ];
++
++  # Test "openal_info fails"
++  doCheck = false;
 +
 +  postPatch = ''
 +    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
++      --replace-fail "COMMAND openal_info" "COMMAND openal-info"
 +  '';
 +
 +  meta = {
-+    description = "Simple testing framework for interactive tests";
++    description = "Windstille Sound Library";
 +    maintainers = [ lib.maintainers.SchweGELBin ];
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl3;
++    license = lib.licenses.free;
 +  };
 +}
