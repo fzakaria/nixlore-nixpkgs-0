@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owi: 0.2-unstable-2025-09-25 -> 0.2-unstable-2025-10-09
-Date: Sat, 11 Oct 2025 02:32:11 +0000
-Message-ID: <450875.patch.4887a5bd8c80@nixpkgs.nixlore.dev>
-In-Reply-To: <450875@nixpkgs.nixlore.dev>
-References: <450875@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xbyak is affected by cmake4
+Date: Sat, 11 Oct 2025 02:38:04 +0000
+Message-ID: <450874.c3392795722@nixpkgs.nixlore.dev>
+In-Reply-To: <450874@nixpkgs.nixlore.dev>
+References: <450874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450875/commits/4887a5bd8c804533eadf27339417893a2c08c38a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450874#issuecomment-3392795722
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I don't think xbyak is broken as seen here: https://hydra.nixos.org/build/309210042
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index c21d43e056b4..2c28ae6c87aa 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -15,14 +15,14 @@ let
- in
- ocamlPackages.buildDunePackage {
-   pname = "owi";
--  version = "0.2-unstable-2025-09-25";
-+  version = "0.2-unstable-2025-10-09";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "owi";
--    rev = "3c5ea7f07bf0c530286870bfb37010e44b75677d";
-+    rev = "8500bc99a5a88515a019b1dc0d736152ab7d1767";
-     fetchSubmodules = true;
--    hash = "sha256-3YGNm60ro9DzjxnjRpE2b1fde4tCxo+y8DM8nS73Hwc=";
-+    hash = "sha256-vskIVgtgUpjuJFzweDg6w2/ml31/6HQWMEjE08KibmM=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+shiboken2 is currently broken though that renderdoc needs.
+Fixed commit: https://github.com/NixOS/nixpkgs/pull/449160/commits/21120692bf1992569fcf4b9d4fc5b6ecc174199e
+
+Or renderdoc could be removed from buildInputs.
