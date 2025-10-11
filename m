@@ -1,22 +1,61 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tenstorrent: init
-Date: Sat, 11 Oct 2025 03:13:21 +0000
-Message-ID: <450873.rc2422440240@nixpkgs.nixlore.dev>
-In-Reply-To: <450873.rc2422430313@nixpkgs.nixlore.dev>
-References: <450873@nixpkgs.nixlore.dev> <450873.rc2422430313@nixpkgs.nixlore.dev>
+Subject: Update Request: uv 0.9.0 -> 0.9.2
+Date: Sat, 11 Oct 2025 03:13:31 +0000
+Message-ID: <450881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450873#discussion_r2422440240
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450881
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -109,6 +109,7 @@
->    ./hardware/sheep-net.nix
->    ./hardware/steam-hardware.nix
->    ./hardware/system-76.nix
-> +  ./hardware/tenstorrent.nix
+### Nixpkgs version
 
-Done
+- Unstable (25.11)
+
+### Package name
+
+uv
+
+### Upstream version
+
+0.9.2
+
+### Nixpkgs version
+
+0.9.0
+
+### Changelog
+
+https://github.com/astral-sh/uv/releases/tag/0.9.1
+https://github.com/astral-sh/uv/releases/tag/0.9.2
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bengsparks @GaetanLepage @Prince213
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450881
