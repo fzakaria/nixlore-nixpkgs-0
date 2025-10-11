@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueutil: 2.12.0 -> 2.13.0
-Date: Sat, 11 Oct 2025 09:16:32 +0000
-Message-ID: <450284.merged.1760174192@nixpkgs.nixlore.dev>
-In-Reply-To: <450284@nixpkgs.nixlore.dev>
-References: <450284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 1.3.2 -> 1.4.1
+Date: Sat, 11 Oct 2025 09:52:41 +0000
+Message-ID: <450253.c3393123325@nixpkgs.nixlore.dev>
+In-Reply-To: <450253@nixpkgs.nixlore.dev>
+References: <450253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450284
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450253#issuecomment-3393123325
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab6a5ee712f9ba9a61c203394530cac12ef6bb64.
+Superseded by #444225.
