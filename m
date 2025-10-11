@@ -1,59 +1,52 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pynut2: fix build
-Date: Sat, 11 Oct 2025 22:28:37 +0000
-Message-ID: <451158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pynut2: fix build
+Date: Sat, 11 Oct 2025 22:28:38 +0000
+Message-ID: <451158.patch.650299d09646@nixpkgs.nixlore.dev>
+In-Reply-To: <451158@nixpkgs.nixlore.dev>
+References: <451158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451158/commits/650299d09646e9137acb6526b21680bcdbdc2071
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves the following hydra failures:
-- https://hydra.nixos.org/build/309148152
-- https://hydra.nixos.org/build/309148151
-- https://hydra.nixos.org/build/309148153
-- https://hydra.nixos.org/build/309148149
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pynut2/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451158
-base-commit: ebf587f91e01917edb0aacf9e7ff7996a5fbfbd8
+diff --git a/pkgs/development/python-modules/pynut2/default.nix b/pkgs/development/python-modules/pynut2/default.nix
+index 44c687f12592..a00f3d32dcfb 100644
+--- a/pkgs/development/python-modules/pynut2/default.nix
++++ b/pkgs/development/python-modules/pynut2/default.nix
+@@ -3,12 +3,14 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   requests,
++  standard-telnetlib,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pynut2";
+   version = "2.1.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mezz64";
+@@ -17,7 +19,12 @@ buildPythonPackage rec {
+     sha256 = "1lg7n1frndfgw73s0ssl1h7kc6zxm7fpiwlc6v6d60kxzaj1dphx";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [
++    requests
++    standard-telnetlib
++  ];
+ 
+   pythonImportsCheck = [ "pynut2.nut2" ];
+ 
