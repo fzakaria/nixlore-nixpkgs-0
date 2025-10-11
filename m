@@ -1,12 +1,12 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lastools: fix compilation with cmake4
-Date: Sat, 11 Oct 2025 20:34:42 +0000
-Message-ID: <451082.rc2423123529@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 20:35:32 +0000
+Message-ID: <451082.rc2423123715@nixpkgs.nixlore.dev>
 In-Reply-To: <451082.rc2423079905@nixpkgs.nixlore.dev>
 References: <451082@nixpkgs.nixlore.dev> <451082.rc2423079905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451082#discussion_r2423123529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451082#discussion_r2423123715
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/lastools/LAStools/pull/234
 > +    ./cmake.diff
 
-This patch does not apply cleanly any more, see the description of the pull request.
+More accurately, this patch never applied correctly into the released version.
