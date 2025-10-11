@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinyproxy: remove with lib
-Date: Sat, 11 Oct 2025 21:06:51 +0000
-Message-ID: <451125.r3327586788@nixpkgs.nixlore.dev>
-In-Reply-To: <451125@nixpkgs.nixlore.dev>
-References: <451125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: fix cmake 4 failure on arrow-cpp
+Date: Sat, 11 Oct 2025 21:07:32 +0000
+Message-ID: <451124.c3393659399@nixpkgs.nixlore.dev>
+In-Reply-To: <451124@nixpkgs.nixlore.dev>
+References: <451124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451125#pullrequestreview-3327586788
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451124#issuecomment-3393659399
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See also https://github.com/NixOS/nixpkgs/pull/451118 from a few minutes ago :)
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+CMake 4 is in `master` now, so `staging` is probably the wrong target branch here?
