@@ -1,15 +1,15 @@
-From: "Daviey" <Daviey@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kexec-tools: fix build with LLVM linker
-Date: Sat, 11 Oct 2025 15:24:52 +0000
-Message-ID: <451026.c3393422819@nixpkgs.nixlore.dev>
-In-Reply-To: <451026@nixpkgs.nixlore.dev>
-References: <451026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.biliass: 2.2.2 -> 2.1.0
+Date: Sat, 11 Oct 2025 15:27:09 +0000
+Message-ID: <451027.c3393424307@nixpkgs.nixlore.dev>
+In-Reply-To: <451027@nixpkgs.nixlore.dev>
+References: <451027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451026#issuecomment-3393422819
-X-GitHub-Login: Daviey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451027#issuecomment-3393424307
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed hash mismatch - updated to the correct hash reported by CI.
+https://github.com/NixOS/nixpkgs/pull/449798
