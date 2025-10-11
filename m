@@ -1,55 +1,109 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "Kieran Klukas" <me@dunkirk.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidraw: 1.3.2 -> 1.4.1
-Date: Sat, 11 Oct 2025 15:39:44 +0000
-Message-ID: <451032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidraw: 1.3.2 -> 1.4.1
+Date: Sat, 11 Oct 2025 15:39:45 +0000
+Message-ID: <451032.patch.e34d04444be0@nixpkgs.nixlore.dev>
+In-Reply-To: <451032@nixpkgs.nixlore.dev>
+References: <451032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451032/commits/e34d04444be07fca1ce791c128ebfb5a1dcbc580
 X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped rapidraw to `1.4.1` and fixed the package on darwin systems where `webkitgtk` and `libappindicator` aren't needed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/rapidraw/package.nix | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451032
-base-commit: ec665c3ccf7de8618be35d38d9ea990ec82adc7c
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index bafcc3aea287..2a1c187ee1a6 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   fetchNpmDeps,
+   rustPlatform,
+@@ -34,20 +35,21 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rapidraw";
+-  version = "1.3.2";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "CyberTimon";
+     repo = "RapidRAW";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-j9Mpg3o90/PdKlSpJEePcnXZoO2BfnGtJEielM/5/uQ=";
++    hash = "sha256-aDOE2VXStPx4POQoSxoQbLwdBmt3LuMPxSZ8ZshE7Fc=";
++    fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-emwlK16NgeTYyQevWD4baHUxMP5xWJsKpQp/q5krAhQ=";
++  cargoHash = "sha256-+7CK2KxUMQ56CBVVb2esM+9ntJ7SzpVb2OmQ3mM5vNU=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-MULxH6gmHC58XdQe4ePvHcXP7/7fYNHgGHHltkODQ6w=";
++    hash = "sha256-QaPGXb26pDQLBJfYZoWt3jDeCdwameGkBvrTzhRMxYs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -64,11 +66,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     nodejs_20
+     glib-networking
+     openssl
+-    webkitgtk_4_1
+     gtk3
+     glib
+     gdk-pixbuf
+-    libappindicator
+     cairo
+     pango
+     xorg.libX11
+@@ -90,6 +90,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libheif
+     onnxruntime
+     wrapGAppsHook4
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    webkitgtk_4_1
++    libappindicator
+   ];
+ 
+   cargoRoot = "src-tauri";
+@@ -101,7 +105,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+     # Configure Tauri to use lowercase binary name
+     substituteInPlace src-tauri/tauri.conf.json \
+-      --replace '  "identifier": "com.rapidraw.app",' '  "identifier": "com.rapidraw.app", "mainBinaryName": "rapidraw",'
++      --replace-fail '  "identifier": "io.github.CyberTimon.RapidRAW",' '  "identifier": "io.github.CyberTimon.RapidRAW", "mainBinaryName": "rapidraw",'
++
++    # Disable downloading of ONNX runtime library this is correctly linked during postInstall
++    substituteInPlace src-tauri/build.rs \
++      --replace-fail 'if !is_valid' 'if false'
+   '';
+ 
+   dontWrapGApps = true;
+@@ -109,7 +117,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # needs to be declared twice annoyingly
+   ORT_STRATEGY = "system";
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     # Patch the .desktop file to set the Categories field
+     sed -i '/^Categories=/c\Categories=Graphics;Photography' "$out/share/applications/RapidRAW.desktop"
+ 
+@@ -123,7 +131,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rm -rf $out/lib/RapidRAW/resources/libonnxruntime.dylib
+   '';
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     wrapGApp $out/bin/rapidraw \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+       --set ORT_STRATEGY "system" \
