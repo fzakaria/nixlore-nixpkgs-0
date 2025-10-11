@@ -1,38 +1,34 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: disable tests for musl
-Date: Sat, 11 Oct 2025 16:15:36 +0000
-Message-ID: <451044.patch.3bb3789069a0@nixpkgs.nixlore.dev>
-In-Reply-To: <451044@nixpkgs.nixlore.dev>
-References: <451044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decent-sampler: 1.13.10 -> 1.13.12
+Date: Sat, 11 Oct 2025 16:17:21 +0000
+Message-ID: <450964.c3393467988@nixpkgs.nixlore.dev>
+In-Reply-To: <450964@nixpkgs.nixlore.dev>
+References: <450964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451044/commits/3bb3789069a07a5e46da1ad3cf45018be5c52993
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450964#issuecomment-3393467988
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_errstr fails, seems to expect specific glibc messages
+## `nixpkgs-review` result
 
-../../util/wrap.pl ../../apps/openssl errstr 80000005 => 0
-not ok 1 - match 'I/O error' (80000005) with one of ( 'Input/output error', 'reason(5)' )
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-../../util/wrap.pl ../../apps/openssl errstr 8000007a => 0
-not ok 2 - match 'Quota exceeded' (8000007a) with one of ( 'Disk quota exceeded', 'reason(122)' )
+Command: `nixpkgs-review pr 450964`
+Commit: [`4363be924dffd7d9a2d4a67ba487f8a51604296e`](https://github.com/NixOS/nixpkgs/commit/4363be924dffd7d9a2d4a67ba487f8a51604296e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4363be924dffd7d9a2d4a67ba487f8a51604296e..pull/450964/head))
+Merge: [`c0a62d7813b73b0905f7d5072959defa44a14505`](https://github.com/NixOS/nixpkgs/commit/c0a62d7813b73b0905f7d5072959defa44a14505)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18431747183
+
 ---
- pkgs/development/libraries/openssl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index b3a5a654494d..935ad51dc24f 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -244,7 +244,7 @@ let
- 
-       enableParallelBuilding = true;
- 
--      doCheck = true;
-+      doCheck = !stdenv.buildPlatform.isMusl;
-       preCheck = ''
-         patchShebangs util
-       '';
+  :white_check_mark: 1 package built:
+
+- decent-sampler
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
