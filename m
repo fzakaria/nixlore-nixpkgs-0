@@ -1,43 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codebook: 0.3.11 -> 0.3.13
-Date: Sat, 11 Oct 2025 16:28:06 +0000
-Message-ID: <451047.patch.60ff50f1bc76@nixpkgs.nixlore.dev>
-In-Reply-To: <451047@nixpkgs.nixlore.dev>
-References: <451047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] immich: fix thumbnail generation for raw photos
+Date: Sat, 11 Oct 2025 16:28:55 +0000
+Message-ID: <451048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451047/commits/60ff50f1bc76f625a55d1eb463ebc1f8b2eda40c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codebook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+fixes https://github.com/NixOS/nixpkgs/issues/450972
+cc @ISibboI @iedame @illode
 
-diff --git a/pkgs/by-name/co/codebook/package.nix b/pkgs/by-name/co/codebook/package.nix
-index 3a0a44b01b9f..fc04d5d9194e 100644
---- a/pkgs/by-name/co/codebook/package.nix
-+++ b/pkgs/by-name/co/codebook/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codebook";
--  version = "0.3.11";
-+  version = "0.3.13";
- 
-   src = fetchFromGitHub {
-     owner = "blopker";
-     repo = "codebook";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4jK5wmYnkQ0WDSSBmWL155fqFwG3SQENWvQuKdsfHF0=";
-+    hash = "sha256-46RSHbr9vVyVYXAV/+A6PSz2qokDwQjY51jnIQ11Dls=";
-   };
- 
-   buildAndTestSubdir = "crates/codebook-lsp";
--  cargoHash = "sha256-FV7Ux+UuM57McQLqKYjgSvCbPCnM7ZOzX/jFEmtOz2o=";
-+  cargoHash = "sha256-/7ci8of8KfD7ne3XjXA+tVq1x3HmQWKWh1wO4zA0Elg=";
- 
-   # Integration tests require internet access for dictionaries
-   doCheck = false;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451048
+base-commit: 64761e8410ce652f000f8f4588af64c871d2c01f
