@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smithy: init at 1.62.0
-Date: Sat, 11 Oct 2025 19:47:54 +0000
-Message-ID: <447158.c3393620244@nixpkgs.nixlore.dev>
-In-Reply-To: <447158@nixpkgs.nixlore.dev>
-References: <447158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.21.8 -> 1.21.9
+Date: Sat, 11 Oct 2025 19:53:06 +0000
+Message-ID: <447544.merged.1760212386@nixpkgs.nixlore.dev>
+In-Reply-To: <447544@nixpkgs.nixlore.dev>
+References: <447544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158#issuecomment-3393620244
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447544
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(sorry for the spam, that was a testing accident)
+Merged into master as 575034b99c78ec2b9300aaf558534c840ff4b564.
