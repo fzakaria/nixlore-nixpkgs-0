@@ -1,20 +1,78 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xbyak is affected by cmake4
-Date: Sat, 11 Oct 2025 02:38:04 +0000
-Message-ID: <450874.c3392795722@nixpkgs.nixlore.dev>
-In-Reply-To: <450874@nixpkgs.nixlore.dev>
-References: <450874@nixpkgs.nixlore.dev>
+Subject: Build failure: libopenglrecorder
+Date: Sat, 11 Oct 2025 02:44:13 +0000
+Message-ID: <450876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450874#issuecomment-3392795722
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450876
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think xbyak is broken as seen here: https://hydra.nixos.org/build/309210042
+### Nixpkgs version
 
-shiboken2 is currently broken though that renderdoc needs.
-Fixed commit: https://github.com/NixOS/nixpkgs/pull/449160/commits/21120692bf1992569fcf4b9d4fc5b6ecc174199e
+- Unstable (25.11)
 
-Or renderdoc could be removed from buildInputs.
+### Steps to reproduce
+
+nix-shell -p superTuxKart
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+TODO
+
+### Relevant log output
+```console
+libopenglrecorder> CMake Error at CMakeLists.txt:1 (cmake_minimum_required):
+libopenglrecorder>   Compatibility with CMake < 3.5 has been removed from CMake.
+libopenglrecorder> 
+libopenglrecorder>   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+libopenglrecorder>   to tell CMake that the project requires at least <min> but has been updated
+libopenglrecorder>   to work with policies introduced by <max> or earlier.
+libopenglrecorder> 
+libopenglrecorder>   Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+libopenglrecorder> 
+libopenglrecorder> 
+libopenglrecorder> -- Configuring incomplete, errors occurred!
+```
+### Additional context
+
+https://github.com/NixOS/nixpkgs/issues/445447
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.1-cachyos, NixOS, 25.11 (Xantusia), 25.11.20251009.0b4defa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/3mpwmcgcjld1jxr5r0allm3c0qkxvcfx-source`
+
+### Notify maintainers
+
+@OPNA2608
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/450876
