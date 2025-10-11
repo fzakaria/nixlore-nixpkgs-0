@@ -1,17 +1,41 @@
-From: "Tygo-van-den-Hurk" <Tygo-van-den-Hurk@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergogen: 4.2.1 -> 4.3.0
-Date: Fri, 11 Dec 2026 06:47:41 +0000
-Message-ID: <600516.r6294281952@nixpkgs.nixlore.dev>
-In-Reply-To: <600516@nixpkgs.nixlore.dev>
-References: <600516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvoro: drop
+Date: Sat, 11 Oct 2025 16:59:20 +0000
+Message-ID: <451056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600516#pullrequestreview-6294281952
-X-GitHub-Login: Tygo-van-den-Hurk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451056
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Has been marked broken 2023, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
 
-Reviewed-by: Tygo-van-den-Hurk <Tygo-van-den-Hurk@users.noreply.github.com>
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
+* [x] 0 rebuilds verified
+* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451056
+base-commit: 5ab1acb7da474b2958f0ef63cdddbcc5f7ad1f10
