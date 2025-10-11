@@ -1,15 +1,27 @@
-From: "AndreiRegiani" <AndreiRegiani@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keet: 2.4.1 -> 2.5.2
-Date: Sat, 11 Oct 2025 05:11:59 +0000
-Message-ID: <447337.c3392921351@nixpkgs.nixlore.dev>
-In-Reply-To: <447337@nixpkgs.nixlore.dev>
-References: <447337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/bird-lg: init
+Date: Sat, 11 Oct 2025 08:20:26 +0000
+Message-ID: <447460.rc2422605135@nixpkgs.nixlore.dev>
+In-Reply-To: <447460.patch.40af8b4641fb@nixpkgs.nixlore.dev>
+References: <447460@nixpkgs.nixlore.dev> <447460.patch.40af8b4641fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447337#issuecomment-3392921351
-X-GitHub-Login: AndreiRegiani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447460#discussion_r2422605135
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ready to merge?
+> diff --git a/nixos/tests/bird-lg.nix b/nixos/tests/bird-lg.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    };
+> +  };
+> +in
+> +{
+> +  name = "bird-lg";
+> +  meta = {
+> +    maintainers = [
+> +      pkgs.lib.maintainers.e1mo
+
+You can actually get `lib` as argument for the file.
