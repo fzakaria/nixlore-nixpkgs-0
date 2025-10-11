@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] swiftPackages.*: 5.8 -> 5.10.1
-Date: Sat, 11 Oct 2025 20:48:59 +0000
-Message-ID: <447292.rc2423127179@nixpkgs.nixlore.dev>
-In-Reply-To: <447292.patch.483fd74afca4@nixpkgs.nixlore.dev>
-References: <447292@nixpkgs.nixlore.dev> <447292.patch.483fd74afca4@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 20:52:31 +0000
+Message-ID: <447292.rc2423128314@nixpkgs.nixlore.dev>
+In-Reply-To: <447292.patch.6e1a464f8255@nixpkgs.nixlore.dev>
+References: <447292@nixpkgs.nixlore.dev> <447292.patch.6e1a464f8255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292#discussion_r2423127179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292#discussion_r2423128314
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/swiftpm/patches/disable-xctest.patch b/pkgs/development/compilers/swift/swiftpm/patches/disable-xctest.patch
-> @@ -3,35 +3,12 @@ command-line runner available, so disable support.
+> diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
+> @@ -314,7 +314,12 @@ let
 > [...]
-> -@@ -134,6 +137,7 @@ do {
-> -     exit(1)
-> - }
-> - 
-> -+#endif // nix
-> - #else
-> - 
-> - #if os(Windows)
+>      name = "swift-crypto";
+> -    src = generated.sources.swift-crypto;
+> +    src = fetchgit {
+> +      url = "https://github.com/apple/swift-crypto.git";
+> +      rev = "95ba0316a9b733e92bb6b071255ff46263bbe7dc"; # 3.15.1, as opposed to the pinned version of 3.0.0
+> +      sha256 = "sha256-RzoUBx4l12v0ZamSIAEpHHCRQXxJkXJCwVBEj7Qwg9I=";
+> +      fetchSubmodules = true;
+> +    };
 
-Do we know what happened with this code? Are we confident removing it isn’t going to break anything? (I’m fine with a shrug as an answer, since it’s probably not load‐bearing and we’re throwing this stuff out next release anyway. Just checking if you happen to know.)
+Non‐blocking nit just FYI: `fetchFromGitHub` supports `fetchSubmodules` natively, so you don’t have to fall back to `fetchgit`.
