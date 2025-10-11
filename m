@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigfetch: 0.23.0 -> 0.24.0
-Date: Sat, 11 Oct 2025 19:09:25 +0000
-Message-ID: <451084.c3393598555@nixpkgs.nixlore.dev>
-In-Reply-To: <451084@nixpkgs.nixlore.dev>
-References: <451084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winboat: init at 0.8.7
+Date: Sat, 11 Oct 2025 19:09:50 +0000
+Message-ID: <451068.c3393598742@nixpkgs.nixlore.dev>
+In-Reply-To: <451068@nixpkgs.nixlore.dev>
+References: <451068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451084#issuecomment-3393598555
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451068#issuecomment-3393598742
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+`libvirt.enable` doesn't seem necessary, it's set to false on my PC and my winboat/Windows installation is completing right now.
