@@ -1,17 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.14.6 -> 0.14.7
-Date: Sat, 11 Oct 2025 05:11:55 +0000
-Message-ID: <450899.c3392921291@nixpkgs.nixlore.dev>
-In-Reply-To: <450899@nixpkgs.nixlore.dev>
-References: <450899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
+Date: Sat, 11 Oct 2025 05:13:55 +0000
+Message-ID: <450796.rc2422497676@nixpkgs.nixlore.dev>
+In-Reply-To: <450796.rc2422086454@nixpkgs.nixlore.dev>
+References: <450796@nixpkgs.nixlore.dev> <450796.rc2422086454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450899#issuecomment-3392921291
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#discussion_r2422497676
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i didn't expect node_modules hash to be platform specific, i can only compute for aarch64-linux and x86_64-linux
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -369,7 +369,14 @@ rec {
+>      libc = "ucrt"; # This distinguishes the mingw (non posix) toolchain
+>    };
+>  
+> -  # LLVM-based mingw-w64 for ARM
+> +  # LLVM-based urct64s
+> +  clang64 = {
 
-can wait for ofborg to give correct hash
+It doesn't say what kind of 64-bit ISA it is. @Ericson2314's suggestion is best imo.
