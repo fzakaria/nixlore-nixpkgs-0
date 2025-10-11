@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pvs-studio:_7.36.91321.455_=E2=86=92_7.38.97034?= =?utf-8?q?.608?=
-Date: Sat, 11 Oct 2025 17:09:44 +0000
-Message-ID: <448013.merged.1760202584@nixpkgs.nixlore.dev>
-In-Reply-To: <448013@nixpkgs.nixlore.dev>
-References: <448013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/rke2: merge code with nixos/k3s
+Date: Sat, 11 Oct 2025 17:17:28 +0000
+Message-ID: <447847.c3393520142@nixpkgs.nixlore.dev>
+In-Reply-To: <447847@nixpkgs.nixlore.dev>
+References: <447847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447847#issuecomment-3393520142
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 356a9023d8a97739ec3fa8a76f3d142a0db4f35e.
+Thanks for your contribution @azey7f !
+
+Especially with your latest update fixing `autoDeployCharts` for larger charts in rke2, I'm really looking forward to getting this merged.
+
+All tests run successfully on my machine :+1:
