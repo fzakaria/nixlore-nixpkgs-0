@@ -1,19 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Vazgen005" <Vazgen005@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.14.6 -> 0.14.7
-Date: Sat, 11 Oct 2025 20:09:07 +0000
-Message-ID: <450899.r3327566815@nixpkgs.nixlore.dev>
-In-Reply-To: <450899@nixpkgs.nixlore.dev>
-References: <450899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.4.0-qt6 -> 1.5.3-qt6
+Date: Sat, 11 Oct 2025 20:13:15 +0000
+Message-ID: <450779.c3393632433@nixpkgs.nixlore.dev>
+In-Reply-To: <450779@nixpkgs.nixlore.dev>
+References: <450779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450899#pullrequestreview-3327566815
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450779#issuecomment-3393632433
+X-GitHub-Login: Vazgen005
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+https://minecraft-linux.github.io/troubleshooting/index.html#no-audio--music
