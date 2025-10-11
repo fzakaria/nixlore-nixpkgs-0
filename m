@@ -1,19 +1,20 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wordpress_6_7: 6.7.2 -> 6.7.3
-Date: Sat, 11 Oct 2025 10:44:18 +0000
-Message-ID: <450948.r3326981716@nixpkgs.nixlore.dev>
-In-Reply-To: <450948@nixpkgs.nixlore.dev>
-References: <450948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
+Date: Sat, 11 Oct 2025 10:44:33 +0000
+Message-ID: <450804.c3393193107@nixpkgs.nixlore.dev>
+In-Reply-To: <450804@nixpkgs.nixlore.dev>
+References: <450804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450948#pullrequestreview-3326981716
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#issuecomment-3393193107
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Command: `nixpkgs-review pr 450804`
+Commit: `55160731f4fa8d2d80920166f96d40d1f02a3dbb`
