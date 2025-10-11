@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pinocchio: 3.7.0 -> 3.8.0
-Date: Sat, 11 Oct 2025 07:29:25 +0000
-Message-ID: <450923.patch.b9cd18e4aa91@nixpkgs.nixlore.dev>
-In-Reply-To: <450923@nixpkgs.nixlore.dev>
-References: <450923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
+Date: Sat, 11 Oct 2025 07:32:21 +0000
+Message-ID: <450864.rc2422562648@nixpkgs.nixlore.dev>
+In-Reply-To: <450864.patch.c0c66842579a@nixpkgs.nixlore.dev>
+References: <450864@nixpkgs.nixlore.dev> <450864.patch.c0c66842579a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450923/commits/b9cd18e4aa91ef4e2f8e5b73edbab85348c43d37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2422562648
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinocchio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/team.yml b/.github/workflows/team.yml
+> @@ -0,0 +1,70 @@
+> +name: sync
+> +
+> +on:
+> +  schedule:
+> +    # Every Tuesday at 19:42 (randomly chosen)
 
-diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
-index 3d58ce177cd8..366f17d77374 100644
---- a/pkgs/by-name/pi/pinocchio/package.nix
-+++ b/pkgs/by-name/pi/pinocchio/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pinocchio";
--  version = "3.7.0";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = "pinocchio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MykHbHSXY/eJ1+8v0hptiXeVmglU9/wImimiuByw0tE=";
-+    hash = "sha256-2oMP653fJ7Msk+IB8whRk2L8xkAmRdDeMLPJyyD99OQ=";
-   };
- 
-   outputs = [
+https://xkcd.com/221/
