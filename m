@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpi4py: follow upstream checkPhase
-Date: Sat, 11 Oct 2025 00:25:28 +0000
-Message-ID: <449436.c3392657608@nixpkgs.nixlore.dev>
-In-Reply-To: <449436@nixpkgs.nixlore.dev>
-References: <449436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renderdoc+pyside2: Fix CMake 4 and add aarch64
+Date: Sat, 11 Oct 2025 03:19:31 +0000
+Message-ID: <449160.r3326572401@nixpkgs.nixlore.dev>
+In-Reply-To: <449160@nixpkgs.nixlore.dev>
+References: <449160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#issuecomment-3392657608
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449160#pullrequestreview-3326572401
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the PTR records for all Macs.
-```
->>> host = socket.gethostname()
->>> host
-'enormous-catfish.mac.nixos.org'
->>> addrinfo = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
->>> addrinfo
-[(<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 6, '', ('142.132.140.199', 0))]
+Approved.
+
+Reviewed-by: ShyAssassin <ShyAssassin@users.noreply.github.com>
