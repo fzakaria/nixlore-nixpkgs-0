@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quick-lint-js: cleanup, fix CMake 4 compatibility
-Date: Sat, 11 Oct 2025 19:58:24 +0000
-Message-ID: <450952.r3327563291@nixpkgs.nixlore.dev>
-In-Reply-To: <450952@nixpkgs.nixlore.dev>
-References: <450952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 7.1.0 -> 7.1.1
+Date: Sat, 11 Oct 2025 19:59:27 +0000
+Message-ID: <450814.merged.1760212767@nixpkgs.nixlore.dev>
+In-Reply-To: <450814@nixpkgs.nixlore.dev>
+References: <450814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450952#pullrequestreview-3327563291
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450814
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as da8f7822ca356e28542fb5c6ca1fc24e89cbd38c.
