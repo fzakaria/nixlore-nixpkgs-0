@@ -1,31 +1,40 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/90] nixos/owncast: `types.str` -> `types.path` for path options
-Date: Sat, 11 Oct 2025 08:15:57 +0000
-Message-ID: <450933.patch.b6fb6b3df1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/90] nixos/outline: `types.str` -> `types.path` for path options
+Date: Sat, 11 Oct 2025 08:15:58 +0000
+Message-ID: <450933.patch.391514876439@nixpkgs.nixlore.dev>
 In-Reply-To: <450933@nixpkgs.nixlore.dev>
 References: <450933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933/commits/b6fb6b3df1e689a647189d346cbf98b67b521303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933/commits/3915148764393645c151a92bcf5d460b656e6851
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/owncast.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-apps/outline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/owncast.nix b/nixos/modules/services/misc/owncast.nix
-index fcb3deed6fe6..eb698f54ed37 100644
---- a/nixos/modules/services/misc/owncast.nix
-+++ b/nixos/modules/services/misc/owncast.nix
-@@ -14,7 +14,7 @@ in
-     enable = lib.mkEnableOption "owncast, a video live streaming solution";
+diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+index e61ef35df28e..a572975cef83 100644
+--- a/nixos/modules/services/web-apps/outline.nix
++++ b/nixos/modules/services/web-apps/outline.nix
+@@ -69,7 +69,7 @@ in
+     #
  
-     dataDir = lib.mkOption {
+     secretKeyFile = lib.mkOption {
 -      type = lib.types.str;
 +      type = lib.types.path;
-       default = "/var/lib/owncast";
+       default = "/var/lib/outline/secret_key";
        description = ''
-         The directory where owncast stores its data files. If left as the default value this directory will automatically be created before the owncast server starts, otherwise the sysadmin is responsible for ensuring the directory exists with appropriate ownership and permissions.
+         File path that contains the application secret key. It must be 32
+@@ -79,7 +79,7 @@ in
+     };
+ 
+     utilsSecretFile = lib.mkOption {
+-      type = lib.types.str;
++      type = lib.types.path;
+       default = "/var/lib/outline/utils_secret";
+       description = ''
+         File path that contains the utility secret key. If the file does not
