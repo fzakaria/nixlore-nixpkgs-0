@@ -1,33 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.tkinter: mark broken
-Date: Sat, 11 Oct 2025 03:35:53 +0000
-Message-ID: <450886.patch.2c574b9c4c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.matplotlib: disable Tk on Python 3.11
+Date: Sat, 11 Oct 2025 03:35:54 +0000
+Message-ID: <450886.patch.22412a6ab044@nixpkgs.nixlore.dev>
 In-Reply-To: <450886@nixpkgs.nixlore.dev>
 References: <450886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450886/commits/2c574b9c4c6f97074c24d4019cf1279a5613134b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450886/commits/22412a6ab0448c78663d60277cc0a47a3f1987f4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to build with
-
-    fatal error: tommath.h: No such file or directory
+The tkinter package fails to build on Python 3.11.
 ---
- pkgs/development/python-modules/tkinter/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/matplotlib/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
-index afc6d765a498..7933c994356a 100644
---- a/pkgs/development/python-modules/tkinter/default.nix
-+++ b/pkgs/development/python-modules/tkinter/default.nix
-@@ -86,6 +86,7 @@ buildPythonPackage {
-   pythonImportsCheck = [ "tkinter" ];
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 4c23466b9880..926dd2467971 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   buildPythonPackage,
+   isPyPy,
++  pythonAtLeast,
+   pythonOlder,
  
-   meta = {
-+    broken = pythonOlder "3.12"; # tommath.h: No such file or directory
-     # Based on first sentence from https://docs.python.org/3/library/tkinter.html
-     description = "Standard Python interface to the Tcl/Tk GUI toolkit";
-     longDescription = ''
+   # build-system
+@@ -52,7 +53,8 @@
+ 
+   # Tk
+   # Darwin has its own "MacOSX" backend, PyPy has tkagg backend and does not support tkinter
+-  enableTk ? (!stdenv.hostPlatform.isDarwin && !isPyPy),
++  # tkinter fails to build on Python 3.11
++  enableTk ? (!stdenv.hostPlatform.isDarwin && !isPyPy && pythonAtLeast "3.12"),
+   tkinter,
+ 
+   # Qt
