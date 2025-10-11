@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mympd: 22.1.0 -> 22.1.1
-Date: Sat, 11 Oct 2025 13:36:05 +0000
-Message-ID: <451000.patch.98c47a618c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <451000@nixpkgs.nixlore.dev>
-References: <451000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
+Date: Sat, 11 Oct 2025 13:39:20 +0000
+Message-ID: <450804.rc2422852777@nixpkgs.nixlore.dev>
+In-Reply-To: <450804.patch.2c98eb6bb8fb@nixpkgs.nixlore.dev>
+References: <450804@nixpkgs.nixlore.dev> <450804.patch.2c98eb6bb8fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451000/commits/98c47a618c4dcf1de5dd931c70abb1661f4d0b68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#discussion_r2422852777
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mympd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
+> @@ -109,6 +109,16 @@
+>        "agpl"
+>      ]
+>    },
+> +  "gpoddersync": {
+> +    "hash": "sha256-sRbfbybE+/GocBm5IA4ws0v33Zn65VypwjLoiSGXb8k=",
+> +    "url": "https://github.com/thrillfall/nextcloud-gpodder/releases/download/3.13/gpoddersync.tar.gz",
+> +    "version": "3.12.0",
 
-diff --git a/pkgs/by-name/my/mympd/package.nix b/pkgs/by-name/my/mympd/package.nix
-index 7b9bb067acec..e6157a23c26f 100644
---- a/pkgs/by-name/my/mympd/package.nix
-+++ b/pkgs/by-name/my/mympd/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mympd";
--  version = "22.1.0";
-+  version = "22.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "jcorporation";
-     repo = "myMPD";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-/PJdyrdJnVm6qYW7O6l2qsv5QlRa37FGZPTGGv4RIgs=";
-+    sha256 = "sha256-EMKr4haye49P4M8/tAAA/IfWP4LqDB6Bp9QQHzYQ3pc=";
-   };
- 
-   nativeBuildInputs = [
+Are these out of sync?
