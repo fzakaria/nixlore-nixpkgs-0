@@ -1,62 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-ldap: 3.4.4 -> 3.4.5
-Date: Sat, 11 Oct 2025 01:14:48 +0000
-Message-ID: <450863.patch.a753a94bd714@nixpkgs.nixlore.dev>
-In-Reply-To: <450863@nixpkgs.nixlore.dev>
-References: <450863@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
+Date: Sat, 11 Oct 2025 01:15:03 +0000
+Message-ID: <450864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450863/commits/a753a94bd714125583bb7da397f66a9d79419957
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-3.4.5
+This implements the basis of https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3366610483 by:
+- Adding a workflow that runs weekly to synchronise all teams with Nixpkgs access to the `maintainers/github-teams.json` file
+- Populating the `.members`, `.shortName` and `.description` of `lib.teams` that have `.github` set based on `github-teams.json`
+- Adding an automatically populated `.githubMaintainer` field containing contact information of the GitHub team maintainers, making it easier to know who to ask to join such a team
 
-Fixes: CVE-2025-61911, CVE-2025-61912
-(cherry picked from commit 8619190cc709019cfcd9d56e341d626e17768bbe)
+In order to bring the state of `lib.teams` in sync with GitHub, I compared the outputs of the two and made two commits to update either `lib.teams` or `github-teams.json`, see commit messages for details.
+
+## TODO
+
+- [x] Test the workflow: https://github.com/infinisil-test-org/nixpkgs/pull/47
+- [x] Make all the changes listed in the "maintainers/github-teams.json: Manual adjustment of necessary changes" commit subject
+- [x] Make sure `lib/tests/teams.nix` works
+- [x] Code owners (especially for `maintainers/github-teams.json`, somebody needs to merge the updates)
+- [x] Docs
+- [x] Check performance
+- [x] Test that CI fails when a GitHub user part of a team doesn't have a maintainers entry 
+
 ---
- .../python-modules/python-ldap/default.nix          | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
-index 3ef438678abb..4ac1ade56c3e 100644
---- a/pkgs/development/python-modules/python-ldap/default.nix
-+++ b/pkgs/development/python-modules/python-ldap/default.nix
-@@ -1,9 +1,7 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   distutils,
-@@ -23,18 +21,21 @@
- 
- buildPythonPackage rec {
-   pname = "python-ldap";
--  version = "3.4.4";
-+  version = "3.4.5";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "python-ldap";
-     repo = "python-ldap";
-     tag = "python-ldap-${version}";
--    hash = "sha256-v1cWoRGxbvvFnHqnwoIfmiQQcxfaA8Bf3+M5bE5PtuU=";
-+    hash = "sha256-olRu5HacRKaAcNbQczA+UCbDxhySUOO7qH0KdWlSbT0=";
-   };
- 
-+  postPatch = ''
-+    # unused in 3.4.5; https://github.com/python-ldap/python-ldap/pull/597
-+    sed -i "/setuptools-scm/d" pyproject.toml
-+  '';
-+
-   build-system = [
-     distutils
-     setuptools
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450864
+base-commit: 7eef49b53a6dcae362ce38eec8e8db232243b802
