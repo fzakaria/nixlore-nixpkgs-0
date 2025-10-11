@@ -1,19 +1,51 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: 3.10.0 -> 3.11.0-rc.0
-Date: Sat, 11 Oct 2025 07:52:29 +0000
-Message-ID: <449024.c3393036295@nixpkgs.nixlore.dev>
-In-Reply-To: <449024@nixpkgs.nixlore.dev>
-References: <449024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
+Date: Sat, 11 Oct 2025 09:38:54 +0000
+Message-ID: <448928.c3393115774@nixpkgs.nixlore.dev>
+In-Reply-To: <448928@nixpkgs.nixlore.dev>
+References: <448928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449024#issuecomment-3393036295
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#issuecomment-3393115774
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's not update to a release candidate.
+## `nixpkgs-review` result
 
-I guess this is a bug in the update script, but not even sure why woodpecker needs a custom update script given the updates are github releases?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-*edit* I guess it's because the default update script can't update common.nix
+Command: `nixpkgs-review pr 448928`
+Commit: [`4e10cdbaa495227b1e8cf30125631ed636dcf7b0`](https://github.com/NixOS/nixpkgs/commit/4e10cdbaa495227b1e8cf30125631ed636dcf7b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e10cdbaa495227b1e8cf30125631ed636dcf7b0..pull/448928/head))
+Merge: [`54e7fa6c2ca6cd44eebb8e7e11ace5ee5266f3e9`](https://github.com/NixOS/nixpkgs/commit/54e7fa6c2ca6cd44eebb8e7e11ace5ee5266f3e9)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18427548340
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freedink
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freedink
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- freedink
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- freedink
