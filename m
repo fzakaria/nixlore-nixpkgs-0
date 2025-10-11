@@ -1,43 +1,115 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magnetophonDSP.ConstantDetuneChorus: drop
-Date: Sat, 11 Oct 2025 15:19:09 +0000
-Message-ID: <451029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magnetophonDSP.ConstantDetuneChorus: drop
+Date: Sat, 11 Oct 2025 15:19:10 +0000
+Message-ID: <451029.patch.913713568f29@nixpkgs.nixlore.dev>
+In-Reply-To: <451029@nixpkgs.nixlore.dev>
+References: <451029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451029/commits/913713568f29baff30182d11d00c55ad813177d4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @magnetophon as the sole active substantial contributor.
+Has been marked broken for at least a full release cycle.
 
-Has been marked broken since 2023, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
-
-* Package drops:
-  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
-* [x] 0 rebuilds verified
-* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
-* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Dropping per RFC 180.
 ---
+ .../ConstantDetuneChorus/default.nix          | 48 -------------------
+ pkgs/top-level/all-packages.nix               | 27 ++++++-----
+ 2 files changed, 15 insertions(+), 60 deletions(-)
+ delete mode 100644 pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451029
-base-commit: ee8528b3b7343f42335738845b1127736e31df98
+diff --git a/pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix b/pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix
+deleted file mode 100644
+index b10cb501e12e..000000000000
+--- a/pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  faust2jaqt,
+-  faust2lv2,
+-}:
+-stdenv.mkDerivation rec {
+-  pname = "constant-detune-chorus";
+-  version = "0.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "magnetophon";
+-    repo = "constant-detune-chorus";
+-    rev = "V${version}";
+-    sha256 = "1sipmc25fr7w7xqx1r0y6i2zwfkgszzwvhk1v15mnsb3cqvk8ybn";
+-  };
+-
+-  buildInputs = [
+-    faust2jaqt
+-    faust2lv2
+-  ];
+-
+-  dontWrapQtApps = true;
+-
+-  buildPhase = ''
+-    faust2jaqt -time -vec -t 99999 ConstantDetuneChorus.dsp
+-    faust2lv2  -time -vec -t 99999 -gui ConstantDetuneChorus.dsp
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    for f in $(find . -executable -type f); do
+-      cp $f $out/bin/
+-    done
+-    mkdir -p $out/lib/lv2
+-    cp -r ConstantDetuneChorus.lv2/ $out/lib/lv2
+-  '';
+-
+-  meta = {
+-    description = "Chorus algorithm that maintains constant and symmetric detuning depth (in cents), regardless of modulation rate. For jack and lv2";
+-    homepage = "https://github.com/magnetophon/constant-detune-chorus";
+-    license = lib.licenses.gpl3;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    # ERROR3 : n is NaN in an Interval
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7929573bb49d..59bfacca95d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11826,18 +11826,21 @@ with pkgs;
+ 
+   magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
+ 
+-  magnetophonDSP = lib.recurseIntoAttrs {
+-    CharacterCompressor = callPackage ../applications/audio/magnetophonDSP/CharacterCompressor { };
+-    CompBus = callPackage ../applications/audio/magnetophonDSP/CompBus { };
+-    ConstantDetuneChorus = callPackage ../applications/audio/magnetophonDSP/ConstantDetuneChorus { };
+-    faustCompressors = callPackage ../applications/audio/magnetophonDSP/faustCompressors { };
+-    LazyLimiter = callPackage ../applications/audio/magnetophonDSP/LazyLimiter { };
+-    MBdistortion = callPackage ../applications/audio/magnetophonDSP/MBdistortion { };
+-    pluginUtils = callPackage ../applications/audio/magnetophonDSP/pluginUtils { };
+-    RhythmDelay = callPackage ../applications/audio/magnetophonDSP/RhythmDelay { };
+-    VoiceOfFaust = callPackage ../applications/audio/magnetophonDSP/VoiceOfFaust { };
+-    shelfMultiBand = callPackage ../applications/audio/magnetophonDSP/shelfMultiBand { };
+-  };
++  magnetophonDSP =
++    lib.recurseIntoAttrs {
++      CharacterCompressor = callPackage ../applications/audio/magnetophonDSP/CharacterCompressor { };
++      CompBus = callPackage ../applications/audio/magnetophonDSP/CompBus { };
++      faustCompressors = callPackage ../applications/audio/magnetophonDSP/faustCompressors { };
++      LazyLimiter = callPackage ../applications/audio/magnetophonDSP/LazyLimiter { };
++      MBdistortion = callPackage ../applications/audio/magnetophonDSP/MBdistortion { };
++      pluginUtils = callPackage ../applications/audio/magnetophonDSP/pluginUtils { };
++      RhythmDelay = callPackage ../applications/audio/magnetophonDSP/RhythmDelay { };
++      VoiceOfFaust = callPackage ../applications/audio/magnetophonDSP/VoiceOfFaust { };
++      shelfMultiBand = callPackage ../applications/audio/magnetophonDSP/shelfMultiBand { };
++    }
++    // lib.optionalAttrs config.allowAliases {
++      ConstantDetuneChorus = throw "magnetophonDSP.ConstantDetuneChorus has been removed because it has been marked as broken since 2023."; # Added 2025-10-11
++    };
+ 
+   mastodon-bot = nodePackages.mastodon-bot;
+ 
