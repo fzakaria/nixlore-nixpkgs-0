@@ -1,39 +1,68 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pocl: 7.0-unstable-2025-09-30 -> 7.1
-Date: Sat, 11 Oct 2025 10:51:23 +0000
-Message-ID: <450965.patch.a9c117801477@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pocl: use lib.mapAttrsToList in cmakeFlags
+Date: Sat, 11 Oct 2025 10:51:24 +0000
+Message-ID: <450965.patch.f9f12c53c4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <450965@nixpkgs.nixlore.dev>
 References: <450965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450965/commits/a9c11780147765e5116ce603e5715fd503cb9d67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450965/commits/f9f12c53c4d7b95350abb78f206dc2a98c4b4d1c
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pocl/package.nix | 39 +++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
-index 24289dcd6eba..02757f7d4557 100644
+index 02757f7d4557..db4feefae1b2 100644
 --- a/pkgs/by-name/po/pocl/package.nix
 +++ b/pkgs/by-name/po/pocl/package.nix
-@@ -41,13 +41,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pocl";
--  version = "7.0-unstable-2025-09-30";
-+  version = "7.1";
+@@ -56,24 +56,27 @@ stdenv.mkDerivation (finalAttrs: {
+       "static_cast<size_t>(Dev.getInfo<CL_DEVICE_GLOBAL_MEM_SIZE>())"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "pocl";
-     repo = "pocl";
--    rev = "f24d07da32bdd639538d3016cad2ab920cd16ce3";
--    hash = "sha256-D7sMZ2B7Ex840ZhM07nrdnlek0HhI5GkvUNA4k5hsPk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bS6vTIjLO7YLs7qYLKW0cYYbEJ/hRS/+IjjAKbkj8ac=";
-   };
+-  cmakeFlags = [
+-    # avoid the runtime linker pulling in a different llvm e.g. from graphics drivers
+-    (lib.cmakeBool "STATIC_LLVM" true)
+-    (lib.cmakeBool "ENABLE_POCL_BUILDING" false)
+-    (lib.cmakeBool "POCL_ICD_ABSOLUTE_PATH" true)
+-    (lib.cmakeBool "ENABLE_ICD" true)
+-    (lib.cmakeBool "ENABLE_REMOTE_CLIENT" true)
+-    (lib.cmakeBool "ENABLE_REMOTE_SERVER" true)
+-    (lib.cmakeFeature "CLANG" "${clangWrapped}/bin/clang")
+-    (lib.cmakeFeature "CLANGXX" "${clangWrapped}/bin/clang++")
+-  ]
+-  # Only x86_64 supports "distro" which allows runtime detection of SSE/AVX
+-  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+-    (lib.cmakeFeature "KERNELLIB_HOST_CPU_VARIANTS" "distro")
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
+-    (lib.cmakeFeature "LLC_HOST_CPU" "generic")
+-  ];
++  cmakeFlags =
++    (lib.mapAttrsToList lib.cmakeBool {
++      # avoid the runtime linker pulling in a different llvm e.g. from graphics drivers
++      "STATIC_LLVM" = true;
++      "ENABLE_POCL_BUILDING" = false;
++      "POCL_ICD_ABSOLUTE_PATH" = true;
++      "ENABLE_ICD" = true;
++      "ENABLE_REMOTE_CLIENT" = true;
++      "ENABLE_REMOTE_SERVER" = true;
++    })
++    ++ (lib.mapAttrsToList lib.cmakeFeature {
++      "CLANG" = "${clangWrapped}/bin/clang";
++      "CLANGXX" = "${clangWrapped}/bin/clang++";
++    })
++    # Only x86_64 supports "distro" which allows runtime detection of SSE/AVX
++    ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++      (lib.cmakeFeature "KERNELLIB_HOST_CPU_VARIANTS" "distro")
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
++      (lib.cmakeFeature "LLC_HOST_CPU" "generic")
++    ];
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+   nativeBuildInputs = [
+     cmake
