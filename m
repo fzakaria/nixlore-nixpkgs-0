@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 25.07.2 -> 25.07.3
-Date: Sat, 11 Oct 2025 06:41:23 +0000
-Message-ID: <450507.merged.1760164883@nixpkgs.nixlore.dev>
-In-Reply-To: <450507@nixpkgs.nixlore.dev>
-References: <450507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: mark broken
+Date: Sat, 11 Oct 2025 07:09:13 +0000
+Message-ID: <450214.c3393007188@nixpkgs.nixlore.dev>
+In-Reply-To: <450214@nixpkgs.nixlore.dev>
+References: <450214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450507
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450214#issuecomment-3393007188
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96001b73d417b1f69241f5628c0f4862793502d1.
+Would it be possible to mark it broken only for Linux? After all, webkitgtk is a Linux-only dependency. Happy to open a PR, just wanted to coordinate first.
