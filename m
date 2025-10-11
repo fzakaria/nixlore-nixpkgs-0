@@ -1,124 +1,95 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] fetchRadiclePatch: init
-Date: Sat, 11 Oct 2025 19:30:17 +0000
-Message-ID: <451097.patch.714e4933f210@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] radicle-job: init at 0.3.0
+Date: Sat, 11 Oct 2025 19:30:18 +0000
+Message-ID: <451097.patch.64108afa7ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <451097@nixpkgs.nixlore.dev>
 References: <451097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451097/commits/714e4933f210053e6070bee84a67d93b667a5e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451097/commits/64108afa7ad5f16e9d0f3b5653b730deba9136b2
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2ec9234e8f7017ee4831ad010e9fd70118fa905)
+(cherry picked from commit 96c041100901a7760d2c2d037adea101aa09c68e)
 ---
- doc/build-helpers/fetchers.chapter.md         | 15 +++++++
- doc/redirects.json                            |  3 ++
- .../fetchradiclepatch/default.nix             | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 4 files changed, 62 insertions(+)
- create mode 100644 pkgs/build-support/fetchradiclepatch/default.nix
+ pkgs/by-name/ra/radicle-job/package.nix | 56 +++++++++++++++++++++++++
+ pkgs/by-name/ra/radicle-job/update.sh   |  5 +++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/ra/radicle-job/package.nix
+ create mode 100755 pkgs/by-name/ra/radicle-job/update.sh
 
-diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-index 6ff09e67e7e1..103f617d8cea 100644
---- a/doc/build-helpers/fetchers.chapter.md
-+++ b/doc/build-helpers/fetchers.chapter.md
-@@ -904,6 +904,21 @@ fetchFromRadicle {
- }
- ```
- 
-+## `fetchRadiclePatch` {#fetchradiclepatch}
-+
-+`fetchRadiclePatch` works very similarly to `fetchFromRadicle` with almost the same arguments
-+expected. However, instead of a `rev` or `tag` argument, a `revision` argument is expected, which
-+contains the full revision id of the Radicle patch to fetch.
-+
-+```nix
-+fetchRadiclePatch {
-+  seed = "rosa.radicle.xyz";
-+  repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"; # radicle-explorer
-+  revision = "d97d872386c70607beda2fb3fc2e60449e0f4ce4"; # patch: d77e064
-+  hash = "sha256-ttnNqj0lhlSP6BGzEhhUOejKkkPruM9yMwA5p9Di4bk=";
-+}
-+```
-+
- ## `requireFile` {#requirefile}
- 
- `requireFile` allows requesting files that cannot be fetched automatically, but whose content is known.
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 5c8b5e2262ac..43f97a73ce34 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -1594,6 +1594,9 @@
-   "fetchfromradicle": [
-     "index.html#fetchfromradicle"
-   ],
-+  "fetchradiclepatch": [
-+    "index.html#fetchradiclepatch"
-+  ],
-   "requirefile": [
-     "index.html#requirefile"
-   ],
-diff --git a/pkgs/build-support/fetchradiclepatch/default.nix b/pkgs/build-support/fetchradiclepatch/default.nix
+diff --git a/pkgs/by-name/ra/radicle-job/package.nix b/pkgs/by-name/ra/radicle-job/package.nix
 new file mode 100644
-index 000000000000..22f9ea6c4817
+index 000000000000..e479ae276bc0
 --- /dev/null
-+++ b/pkgs/build-support/fetchradiclepatch/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ra/radicle-job/package.nix
+@@ -0,0 +1,56 @@
 +{
-+  fetchFromRadicle,
-+  jq,
 +  lib,
++  rustPlatform,
++  fetchFromRadicle,
++  fetchRadiclePatch,
++  radicle-node,
++  gitMinimal,
++  versionCheckHook,
 +}:
 +
-+lib.makeOverridable (
-+  {
-+    revision,
-+    postFetch ? "",
-+    nativeBuildInputs ? [ ],
-+    ...
-+  }@args:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "radicle-job";
++  version = "0.3.0";
 +
-+  assert lib.assertMsg (
-+    !args ? rev && !args ? tag
-+  ) "fetchRadiclePatch does not accept `rev` or `tag` arguments.";
++  src = fetchFromRadicle {
++    seed = "iris.radicle.xyz";
++    repo = "z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
++    tag = "releases/v${finalAttrs.version}";
++    hash = "sha256-6UrkKyIdSM5lSYNF/A3xIf3FGiM2pB/5s7F49jtn0KE=";
++  };
 +
-+  fetchFromRadicle (
-+    {
-+      nativeBuildInputs = [ jq ] ++ nativeBuildInputs;
-+      rev = revision;
-+      leaveDotGit = true;
-+      postFetch = ''
-+        { read -r head; read -r base; } < <(jq -r '.oid, .base' $out/0)
-+        git -C $out fetch --depth=1 "$url" "$base" "$head"
-+        git -C $out diff "$base" "$head" > patch
-+        rm -r $out
-+        mv patch $out
-+        ${postFetch}
-+      '';
-+    }
-+    // removeAttrs args [
-+      "revision"
-+      "postFetch"
-+      "nativeBuildInputs"
-+      "leaveDotGit"
-+    ]
-+  )
-+  // {
-+    inherit revision;
-+  }
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78424b90ecca..4892888a05a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -730,6 +730,7 @@ with pkgs;
-   fetchFromRepoOrCz = callPackage ../build-support/fetchrepoorcz { };
- 
-   fetchFromRadicle = callPackage ../build-support/fetchradicle { };
-+  fetchRadiclePatch = callPackage ../build-support/fetchradiclepatch { };
- 
-   fetchgx = callPackage ../build-support/fetchgx { };
- 
++  patches = [
++    # https://app.radicle.xyz/nodes/rosa.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/patches/dac4fef89d07fe609dd5d3d75ea57f76f1cca3dc
++    (fetchRadiclePatch {
++      inherit (finalAttrs.src) seed repo;
++      revision = "dac4fef89d07fe609dd5d3d75ea57f76f1cca3dc";
++      hash = "sha256-oFUkiBIqAa/DWqlTZw0LzHbgK/uhWik8qbRcGcGpkDY=";
++    })
++  ];
++
++  cargoHash = "sha256-5GjLqs4ol7lUE96KwtE7W3lxL9H/A/0yDpiMDiLQDeY=";
++
++  nativeCheckInputs = [
++    radicle-node
++    gitMinimal
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/rad-job";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Create, update, and query Radicle Job Collaborative Objects";
++    homepage = "https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M";
++    changelog = "https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/tree/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "rad-job";
++  };
++})
+diff --git a/pkgs/by-name/ra/radicle-job/update.sh b/pkgs/by-name/ra/radicle-job/update.sh
+new file mode 100755
+index 000000000000..ee4d674ef0cc
+--- /dev/null
++++ b/pkgs/by-name/ra/radicle-job/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils gnugrep common-updater-scripts nix-update
++
++version=$(list-git-tags | grep -oP '^releases/v\K\d+\.\d+\.\d+$' | sort -rV | head -1)
++nix-update --version="$version" radicle-job
