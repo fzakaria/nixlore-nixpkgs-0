@@ -1,19 +1,15 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 12.3.0 -> 12.4.0
-Date: Sat, 11 Oct 2025 08:26:16 +0000
-Message-ID: <450648.r3326836798@nixpkgs.nixlore.dev>
-In-Reply-To: <450648@nixpkgs.nixlore.dev>
-References: <450648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh_hpn, openssh_gssapi: 10.1p1 -> 10.2p1
+Date: Sat, 11 Oct 2025 08:27:51 +0000
+Message-ID: <450673.merged.1760171271@nixpkgs.nixlore.dev>
+In-Reply-To: <450673@nixpkgs.nixlore.dev>
+References: <450673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450648#pullrequestreview-3326836798
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450673
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+Merged into master as 45716e15255c487517db4e66c258af97f6bebfcc.
