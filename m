@@ -1,63 +1,18 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sdrangel: fix build
-Date: Sat, 11 Oct 2025 15:56:50 +0000
-Message-ID: <449871.c3393446375@nixpkgs.nixlore.dev>
-In-Reply-To: <449871@nixpkgs.nixlore.dev>
-References: <449871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraspberrypi: 0-unstable-2022-06-16 -> 0-unstable-2024-12-23
+Date: Sat, 11 Oct 2025 16:36:16 +0000
+Message-ID: <449772.c3393483641@nixpkgs.nixlore.dev>
+In-Reply-To: <449772@nixpkgs.nixlore.dev>
+References: <449772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871#issuecomment-3393446375
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449772#issuecomment-3393483641
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Didn't notice you also were working on fixing the cmake4 issue
+We prefer to use `patches` (or `substituteInPlace`) instead of cmake flags, for ease of futur debugging https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449871`
-Commit: `7d0808ab3845edb076f673c796798610e4ba2323`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- sdrpp
-
-  :white_check_mark: 8 packages built:
-
-- airspyhf
-- aptdec
-- cm256cc
-- dab_lib
-- dsdcc
-- mbelib
-- satdump
-- sdrangel
-
----
-
-Error logs: `x86_64-linux`
-
-sdrpp
-<pre>-- Detecting C compiler ABI info - done
--- Check for working C compiler: /nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/gcc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /nix/store/dmypp1h4ldn0vfk3fi6yfyf5yxp9yz0k-gcc-wrapper-14.3.0/bin/g++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
-CMake Error at core/libcorrect/CMakeLists.txt:1 (cmake_minimum_required):
-  Compatibility with CMake &lt; 3.5 has been removed from CMake.
-
-  Update the VERSION argument &lt;min&gt; value.  Or, use the &lt;min&gt;...&lt;max&gt; syntax
-  to tell CMake that the project requires at least &lt;min&gt; but has been updated
-  to work with policies introduced by &lt;max&gt; or earlier.
-
-  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
-
--- Configuring incomplete, errors occurred!</pre>
+But since the original repo got archived, there's an argument for the cmake flag, so let's leave it up to maintainers
