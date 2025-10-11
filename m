@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] python3Packages.python-ldap: 3.4.4 -> 3.4.5
-Date: Sat, 11 Oct 2025 14:42:15 +0000
-Message-ID: <450863.merged.1760193735@nixpkgs.nixlore.dev>
-In-Reply-To: <450863@nixpkgs.nixlore.dev>
-References: <450863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolved: add support for DNS-SD configuration files
+Date: Sat, 11 Oct 2025 14:44:14 +0000
+Message-ID: <450842.c3393392203@nixpkgs.nixlore.dev>
+In-Reply-To: <450842@nixpkgs.nixlore.dev>
+References: <450842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450863
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450842#issuecomment-3393392203
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d84f22a509077b8ed323eb02349fa943cf73d447.
+I believe this slightly conflicts with #445089, but not inherently - just that the added `multicastDns` option will be moved.
