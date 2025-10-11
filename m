@@ -1,19 +1,19 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surface-control: 0.4.8-1 -> 0.4.9-1
-Date: Sat, 11 Oct 2025 14:15:43 +0000
-Message-ID: <450800.r3327241867@nixpkgs.nixlore.dev>
-In-Reply-To: <450800@nixpkgs.nixlore.dev>
-References: <450800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.7.4 -> 5.8.0
+Date: Sat, 11 Oct 2025 14:18:37 +0000
+Message-ID: <451002.r3327245350@nixpkgs.nixlore.dev>
+In-Reply-To: <451002@nixpkgs.nixlore.dev>
+References: <451002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450800#pullrequestreview-3327241867
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451002#pullrequestreview-3327245350
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>
