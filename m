@@ -1,21 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake3: init at 3.31.7
-Date: Sat, 11 Oct 2025 15:57:18 +0000
-Message-ID: <450570.c3393446678@nixpkgs.nixlore.dev>
-In-Reply-To: <450570@nixpkgs.nixlore.dev>
-References: <450570@nixpkgs.nixlore.dev>
+Subject: Re: immich: Thumbnail generation fails 100% of the time on raw photos with error "samples_per_pixel not a whole number of bytes"
+Date: Sat, 11 Oct 2025 15:59:39 +0000
+Message-ID: <450972.c3393448580@nixpkgs.nixlore.dev>
+In-Reply-To: <450972@nixpkgs.nixlore.dev>
+References: <450972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450570#issuecomment-3393446678
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450972#issuecomment-3393448580
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am sorry if it came across as authoritative, @bjornfor. I think it is generally better for PRs to have a clear yes‐or‐no outcome rather than stalling out indefinitely, but I also recognize that we currently do not have clear criteria for when those judgement calls can be made, and I also wouldn’t want to override community consensus.
+I'm actually getting a similar error:
+```
+Oct 11 00:00:08 rudolf immich[1255955]: Error: VipsJpeg: premature end of JPEG image
+Oct 11 00:00:08 rudolf immich[1255955]:     at Sharp.toBuffer (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/node_modules/.pnpm/sharp@0.34.3/node_modules/sharp/lib/output.js:163:17)
+Oct 11 00:00:08 rudolf immich[1255955]:     at MediaRepository.decodeImage (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/dist/repositories/media.repository.js:105:68)
+Oct 11 00:00:08 rudolf immich[1255955]:     at MediaService.decodeImage (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/dist/services/media.service.js:177:59)
+Oct 11 00:00:08 rudolf immich[1255955]:     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+Oct 11 00:00:08 rudolf immich[1255955]:     at async MediaService.generateImageThumbnails (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/dist/services/media.service.js:189:44)
+Oct 11 00:00:08 rudolf immich[1255955]:     at async MediaService.handleGenerateThumbnails (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/dist/services/media.service.js:116:25)
+Oct 11 00:00:08 rudolf immich[1255955]:     at async JobService.onJobStart (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/dist/services/job.service.js:198:28)
+Oct 11 00:00:08 rudolf immich[1255955]:     at async EventRepository.onEvent (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/dist/repositories/event.repository.js:126:13)
+Oct 11 00:00:08 rudolf immich[1255955]:     at async /nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/node_modules/.pnpm/bullmq@5.58.5/node_modules/bullmq/dist/cjs/classes/worker.js:498:32
+Oct 11 00:00:08 rudolf immich[1255955]:     at async Worker.retryIfFailed (/nix/store/7zxbnvnjf35vyik5b0wx2fch62sdkcbz-immich-1.144.1/lib/node_modules/immich/node_modules/.pnpm/bullmq@5.58.5/node_modules/bullmq/dist/cjs/classes/worker.js:776:24)
+```
+I initially thought reverting this change might fix it:
+https://github.com/NixOS/nixpkgs/commit/5456b77d6c28c848d394b2a1c2164ce19de5ec95#diff-37e15ffb322220df0f8aa5fa22304a1f5bfc9347ce6cd0d6e33f1a0b1190998aL150-L152
+But since my error doesn't involve TIFF images I'm unsure.
 
-In this case, my core argument is: **CMake’s version compatibility mechanism already offers us the ability to pin the behaviour of old versions down to 3.5.** It requires a single flag to do so, which is no more complicated than switching the `cmake` dependency to a versioned pin would be. Therefore, this PR would not eliminate the need to do these version‐pinning fixes – the fallout consists almost entirely of needing to pin a version, which would still be required after this PR – and would not make the fixes being done any simpler, and so there is no reason to go against the written guideline against packaging multiple versions. It did not seem like this was taken into full consideration in the discussion, so I hoped that explaining CMake 4’s native compatibility mechanism with CMake 3 versions back to 2016 would clarify why this copied package does not seem necessary and would not mitigate the fallout more than our existing options.
-
-If you feel that CMake’s built‐in version compatibility is inadequate to meet the need then that would be a counterargument here. For instance, if there were a meaningful number of packages that depended on the actual behaviour of CMake versions older than 3.5 from a decade ago, rather than simply having an outdated pin, then the old version would add value that cannot be achieved with the compatibility flag. My experience from having put weeks of work into the CMake 4 migration with a few other contributors was that we only ran into one or two packages like this, and the fixes to the CMake files were trivial in those cases and already sent upstream by others, so the “effective fallout” was very limited and wouldn’t meet our usual bar – the packages we ran into only required “pinning” down to CMake 3.5 or 3.10, with very few exceptions.
-
-If more people run into cases like these, though, then there would be an argument to assess the trade‐off of the burden of patching them vs. the maintenance of two CMake packages and the likely addition of unnecessary pins to it across the tree that would complicate future clean‐up. Again, though, my judgement here was based on my perception that, in the cases I have seen, *we can already pin CMake 3 behaviour* without any additional package and as simply as pinning a dependency would be, and so the practical need this package would add is already being met.
+EDIT: Never mind, my error is probably unrelated.
