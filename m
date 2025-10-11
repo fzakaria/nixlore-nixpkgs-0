@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.12.12 -> 1.12.16
-Date: Sat, 11 Oct 2025 23:10:28 +0000
-Message-ID: <451155.merged.1760224228@nixpkgs.nixlore.dev>
-In-Reply-To: <451155@nixpkgs.nixlore.dev>
-References: <451155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sat, 11 Oct 2025 23:11:15 +0000
+Message-ID: <451168.rc2423202963@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.patch.89ace76ff11e@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.patch.89ace76ff11e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451155
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423202963
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1078c468e8873a4460dde391db65d71892653765.
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -0,0 +1,249 @@
+> [...]
+> +      )
+> +      return `[Queued](${resp.enqueuePullRequest.mergeQueueEntry.mergeQueue.url}) for merge`
+> +    } catch (e) {
+> +      log('Enqueing failed', e.response.errors[0].message)
+> +    }
+> +
+> +    // Enqueing doesn't work if there is no merge queue for the target branch, in
+> +    // which case we merge directly.
+
+Not needed once merge queues are enabled on `staging` and `staging-next`, right?
