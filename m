@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leo-editor: 6.8.6.1 -> 6.8.7
-Date: Sat, 11 Oct 2025 19:45:19 +0000
-Message-ID: <451102.patch.14de17dfe4ee@nixpkgs.nixlore.dev>
-In-Reply-To: <451102@nixpkgs.nixlore.dev>
-References: <451102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockatrice: move to by-name, modernize
+Date: Sat, 11 Oct 2025 19:50:39 +0000
+Message-ID: <451096.c3393621430@nixpkgs.nixlore.dev>
+In-Reply-To: <451096@nixpkgs.nixlore.dev>
+References: <451096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451102/commits/14de17dfe4eee0de7441a4a9ce5b1c2d06948bd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451096#issuecomment-3393621430
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leo-editor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/leo-editor/package.nix b/pkgs/by-name/le/leo-editor/package.nix
-index 669d500df467..9422e4f37580 100644
---- a/pkgs/by-name/le/leo-editor/package.nix
-+++ b/pkgs/by-name/le/leo-editor/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "leo-editor";
--  version = "6.8.6.1";
-+  version = "6.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "leo-editor";
-     repo = "leo-editor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3ojiIjsGJpPgVSUi0QhIddqwsDxfRWxhxAQ5YmzwZiQ=";
-+    hash = "sha256-GbbSPZQEPufRcF2aLjr9vEVLZlUIgAEP1QkaNILwJV4=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451096`
+Commit: [`d2e658a37c13960c15961d5aec85f69b05088939`](https://github.com/NixOS/nixpkgs/commit/d2e658a37c13960c15961d5aec85f69b05088939) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2e658a37c13960c15961d5aec85f69b05088939..pull/451096/head))
+Merge: [`45162ad6ebd7b9e693bcb5fcd42a0ebd9ddc77a5`](https://github.com/NixOS/nixpkgs/commit/45162ad6ebd7b9e693bcb5fcd42a0ebd9ddc77a5)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18433885880
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cockatrice
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cockatrice
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
