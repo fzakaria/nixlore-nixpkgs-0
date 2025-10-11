@@ -1,55 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curseofwar, curseofwar-sdl: move to by-name, modernize
-Date: Sat, 11 Oct 2025 16:12:34 +0000
-Message-ID: <451040.c3393461561@nixpkgs.nixlore.dev>
-In-Reply-To: <451040@nixpkgs.nixlore.dev>
-References: <451040@nixpkgs.nixlore.dev>
+Subject: Re: immich: Thumbnail generation fails 100% of the time on raw photos with error "samples_per_pixel not a whole number of bytes"
+Date: Sat, 11 Oct 2025 16:14:38 +0000
+Message-ID: <450972.c3393464849@nixpkgs.nixlore.dev>
+In-Reply-To: <450972@nixpkgs.nixlore.dev>
+References: <450972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451040#issuecomment-3393461561
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450972#issuecomment-3393464849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 451040`
-Commit: [`f2a5dbbe2838770e1f7924185d37775dc62d26e4`](https://github.com/NixOS/nixpkgs/commit/f2a5dbbe2838770e1f7924185d37775dc62d26e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2a5dbbe2838770e1f7924185d37775dc62d26e4..pull/451040/head))
-Merge: [`999e2fd1720fe8b09fbebfd1c63e654e402818fe`](https://github.com/NixOS/nixpkgs/commit/999e2fd1720fe8b09fbebfd1c63e654e402818fe)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18431601504
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- curseofwar
-- curseofwar-sdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- curseofwar
-- curseofwar-sdl
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- curseofwar
-- curseofwar-sdl
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- curseofwar
-- curseofwar-sdl
+Can you check whether reverting the following change fixes it?
+https://github.com/NixOS/nixpkgs/commit/5456b77d6c28c848d394b2a1c2164ce19de5ec95#diff-37e15ffb322220df0f8aa5fa22304a1f5bfc9347ce6cd0d6e33f1a0b1190998aL150-L152
+It should be sufficient to test this using
+```nix
+services.immich.package = pkgs.immich.override {
+  vips = pkgs.vips.overrideAttrs (prev: {
+    mesonFlags = prev.mesonFlags ++ [ "-Dtiff=disabled" ];
+  });
+};
+```
