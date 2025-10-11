@@ -1,28 +1,22 @@
-From: "guiguid" <guiguid@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: Support Community Nodes in the n8n Module
-Date: Sat, 11 Oct 2025 08:15:50 +0000
-Message-ID: <435198.c3393054068@nixpkgs.nixlore.dev>
-In-Reply-To: <435198@nixpkgs.nixlore.dev>
-References: <435198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.fabricmanager: deprecate phases
+Date: Sat, 11 Oct 2025 18:49:23 +0000
+Message-ID: <435076.rc2423086240@nixpkgs.nixlore.dev>
+In-Reply-To: <435076.rc2293274348@nixpkgs.nixlore.dev>
+References: <435076@nixpkgs.nixlore.dev> <435076.rc2293274348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435198#issuecomment-3393054068
-X-GitHub-Login: guiguid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435076#discussion_r2423086240
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can also use this workaround :
-```nix
-  #https://github.com/jhakonen/nixos-config/blob/71e3518c15bbb0e26029adb66363b93ae08b614b/modules/features/n8n.nix#L21
-  systemd.services.n8n.serviceConfig.ExecStartPre = pkgs.writeShellScript "n8n-pre-start.sh" ''
-    set -euo pipefail
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+> @@ -26,11 +26,6 @@ stdenv.mkDerivation rec {
+>      inherit sha256;
+>    };
+>  
+> -  phases = [
 
-    mkdir -p "$N8N_USER_FOLDER"/.n8n/nodes
-    pushd "$N8N_USER_FOLDER"/.n8n/nodes
-      ${pkgs.nodejs}/bin/npm install -y ${lib.escapeShellArgs [
-      "n8n-nodes-imap-enhanced"
-    ]}
-    popd
-  '';
-```
+ping @edwtjo & @SuperSandro2000
