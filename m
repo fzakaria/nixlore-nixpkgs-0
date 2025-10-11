@@ -1,15 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winetricks: apply patch to make WINE_BIN and WINESERVER_BIN overridable
-Date: Fri, 10 Oct 2025 20:42:29 +0000
-Message-ID: <431117.c3392259567@nixpkgs.nixlore.dev>
-In-Reply-To: <431117@nixpkgs.nixlore.dev>
-References: <431117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
+Date: Sat, 11 Oct 2025 09:43:58 +0000
+Message-ID: <431371.rc2422691505@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.rc2413067265@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.rc2413067265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431117#issuecomment-3392259567
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2422691505
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe using `$(which wine)` and `$(which wineserver)` is better?
+> diff --git a/pkgs/by-name/di/dingtalk/update.sh b/pkgs/by-name/di/dingtalk/update.sh
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +set -euo pipefail
+> +
+> +cd "$(dirname "${BASH_SOURCE[0]}")"
+> +
+> +# Linux aarch64
+> +LINUX_AARCH64_URL="https://www.dingtalk.com/win/d/qd=linux_arm64"
+> +LINUX_AARCH64_ACTUAL_URL=$(curl -sI "$LINUX_AARCH64_URL" | grep -i location | head -1 | sed 's/location: //i' | tr -d '\r')
+
+Done at `ef1a529f4ef5`
