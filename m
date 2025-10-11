@@ -1,22 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rubyPackages_3_3.nokogiri
-Date: Sat, 11 Oct 2025 21:24:50 +0000
-Message-ID: <449970.c3393668100@nixpkgs.nixlore.dev>
-In-Reply-To: <449970@nixpkgs.nixlore.dev>
-References: <449970@nixpkgs.nixlore.dev>
+Subject: Re: Nixos no longer boots since kernel 6.17
+Date: Sat, 11 Oct 2025 21:40:36 +0000
+Message-ID: <449939.c3393676152@nixpkgs.nixlore.dev>
+In-Reply-To: <449939@nixpkgs.nixlore.dev>
+References: <449939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3393668100
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3393676152
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a bit research. Looks like it's a known and repeating thing.
+Yep, tpm is enabled by default on basically every oem device, since windows uses that for disk encryption. No idea if it can be disabled on microsoft devices - your best chance would be looking into the system firmware (last item in your boot-menu).
 
-Maybe the platforms for some Ruby gems changed or there's an issue somewhere within a build system, but it's hard to guess without having access to a Mac system.
+Besides that your system looks as clean as mine, besides mine using the lanzaboote stub... I guess that one's not the culprit. 
 
-https://stackoverflow.com/questions/72036588/ruby-gem-nokogiri-version-1-12-5-install-error-gumbo-h-file-not-found
-https://forums.gentoo.org/viewtopic-p-8870257.html?sid=697d5289f530c0c3992653527a7e9d0d
-https://groups.google.com/g/nokogiri-talk/c/KP5fjvXaOS8
-https://bugs.gentoo.org/947917
+In case you need it: `boot.kernelPackages = pkgs.linuxPackages_6_16;`
