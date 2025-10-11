@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ANDROID_HOME is not actually deprecated, ANDROID_SDK_ROOT is.
-Date: Sat, 11 Oct 2025 20:55:47 +0000
-Message-ID: <448975.c3393652860@nixpkgs.nixlore.dev>
-In-Reply-To: <448975@nixpkgs.nixlore.dev>
-References: <448975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unicode-slugify: drop
+Date: Sat, 11 Oct 2025 21:23:44 +0000
+Message-ID: <448893.merged.1760217824@nixpkgs.nixlore.dev>
+In-Reply-To: <448893@nixpkgs.nixlore.dev>
+References: <448893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448975#issuecomment-3393652860
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448893
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/issues-with-creating-a-flutter-nix-develop-shell/70517/14
+Merged into master as f39f8ea6a3239eb13a648f710e7efb7a8309e471.
