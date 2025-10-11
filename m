@@ -1,12 +1,12 @@
 From: "Xinyang Li" <lixinyang411@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oidc-agent: 5.3.2 -> 5.3.3
-Date: Sat, 11 Oct 2025 16:19:09 +0000
-Message-ID: <451045.patch.d3562bc5392b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oidc-agent: Upgrade to webkitgtk_4_1
+Date: Sat, 11 Oct 2025 16:19:10 +0000
+Message-ID: <451045.patch.73d9fdf825b1@nixpkgs.nixlore.dev>
 In-Reply-To: <451045@nixpkgs.nixlore.dev>
 References: <451045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451045/commits/d3562bc5392be6e6f7d314089932c0651ac5f2ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451045/commits/73d9fdf825b1abfbf2b1c8b9d61c678652fd0682
 X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: dudeami0 <dudeami0@gmail.com>
 ---
- pkgs/by-name/oi/oidc-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/oi/oidc-agent/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/oi/oidc-agent/package.nix b/pkgs/by-name/oi/oidc-agent/package.nix
-index 6d5ab0b030fa..6675f55aa26d 100644
+index 6675f55aa26d..8646bd831025 100644
 --- a/pkgs/by-name/oi/oidc-agent/package.nix
 +++ b/pkgs/by-name/oi/oidc-agent/package.nix
-@@ -15,13 +15,13 @@
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   curl,
+-  webkitgtk_4_0,
++  webkitgtk_4_1,
+   libmicrohttpd,
+   libsecret,
+   qrencode,
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "oidc-agent";
--  version = "5.3.2";
-+  version = "5.3.3";
+   buildInputs = [
+     curl
+-    webkitgtk_4_0
++    webkitgtk_4_1
+     libmicrohttpd
+     libsecret
+     qrencode
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+     "BIN_PATH=$(out)"
+     "PROMPT_BIN_PATH=$(out)"
+     "LIB_PATH=$(out)/lib"
++    "WEBKITGTK=webkit2gtk-4.1"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "indigo-dc";
-     repo = "oidc-agent";
-     rev = "v${version}";
--    hash = "sha256-G2E6/mMP8d9s6JsIlFwMQ8sm4FCF8Gm8OqrsTPjPUrA=";
-+    hash = "sha256-PV1aswfvEMtsgHWKfdtIo/BV+MHKKdul2vjFdyoT2Ic=";
-   };
+   installTargets = [
+@@ -56,7 +57,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     # Override with patched binary to be used by help2man
+     cp -r $out/bin/* bin
+-    make install_man PREFIX=$out MAN_PATH=$out/share/man PROMPT_MAN_PATH=$out/share/man
++    make install_man PREFIX=$out MAN_PATH=$out/share/man PROMPT_MAN_PATH=$out/share/man WEBKITGTK=webkit2gtk-4.1
+   '';
  
-   nativeBuildInputs = [
+   passthru.updateScript = nix-update-script { };
