@@ -1,45 +1,45 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockatrice: move to by-name, modernize
-Date: Sat, 11 Oct 2025 19:50:39 +0000
-Message-ID: <451096.c3393621430@nixpkgs.nixlore.dev>
-In-Reply-To: <451096@nixpkgs.nixlore.dev>
-References: <451096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unixODBCDrivers.mysql: drop
+Date: Sat, 11 Oct 2025 19:50:46 +0000
+Message-ID: <451103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451096#issuecomment-3393621430
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451103
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Has been broken since 2016(!) (1a3f7d553d4b5fe78f5f186a08ded841a85c45a1).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md). There have been updates since 2016, but clearly no one uses this, so it's not worth the effort, I think.
 
-Command: `nixpkgs-review pr 451096`
-Commit: [`d2e658a37c13960c15961d5aec85f69b05088939`](https://github.com/NixOS/nixpkgs/commit/d2e658a37c13960c15961d5aec85f69b05088939) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2e658a37c13960c15961d5aec85f69b05088939..pull/451096/head))
-Merge: [`45162ad6ebd7b9e693bcb5fcd42a0ebd9ddc77a5`](https://github.com/NixOS/nixpkgs/commit/45162ad6ebd7b9e693bcb5fcd42a0ebd9ddc77a5)
+## Things done
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18433885880
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
+* [x] 0 rebuilds verified
+* [X] `rg unixODBCDrivers` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- cockatrice
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockatrice
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451103
+base-commit: dc614c4331bb74af2165e987958ef10c044ab018
