@@ -1,64 +1,56 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] strutcpp: init at 0-unstable-2025-07-21
-Date: Sat, 11 Oct 2025 19:31:18 +0000
-Message-ID: <451098.patch.28de29eff9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] tinygettext: init at 0.1.0-unstable-2025-05-07
+Date: Sat, 11 Oct 2025 19:31:19 +0000
+Message-ID: <451098.patch.98f024e65ecd@nixpkgs.nixlore.dev>
 In-Reply-To: <451098@nixpkgs.nixlore.dev>
 References: <451098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/28de29eff9f61bd6704fa5097c27796d2d91c549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/98f024e65ecd091eda17983141cd591e3391de70
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/strutcpp/package.nix | 39 ++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/st/strutcpp/package.nix
+ pkgs/by-name/ti/tinygettext/package.nix | 31 +++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tinygettext/package.nix
 
-diff --git a/pkgs/by-name/st/strutcpp/package.nix b/pkgs/by-name/st/strutcpp/package.nix
+diff --git a/pkgs/by-name/ti/tinygettext/package.nix b/pkgs/by-name/ti/tinygettext/package.nix
 new file mode 100644
-index 000000000000..f15f2bfaa1be
+index 000000000000..7ea1ea0fc1b9
 --- /dev/null
-+++ b/pkgs/by-name/st/strutcpp/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/ti/tinygettext/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
 +  cmake,
-+  gtest,
 +  tinycmmc,
++  libiconv,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "strutcpp";
-+  version = "0-unstable-2025-07-21";
++  pname = "tinygettext";
++  version = "0.1.0-unstable-2025-05-07";
 +
 +  src = fetchFromGitHub {
-+    owner = "Grumbel";
-+    repo = "strutcpp";
-+    rev = "3c9cbf6cd0e09b34e464a0ff01aca99290d79870";
-+    sha256 = "sha256-pyLNbjvhGjEOGcj4Krtcm/Rms2rvBfWD1lqrEmm7gnI=";
++    owner = "tinygettext";
++    repo = "tinygettext";
++    rev = "ef4164639004d7de5bf8ab28ed0e85ea521b7c5e";
++    sha256 = "sha256-if+uiVzDA3J+0HM6bVcXvm4lk82TmQmFHG4MtaxIFCk=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    gtest
-+    tinycmmc
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_TESTS=ON"
-+  ];
-+
-+  doCheck = true;
++  buildInputs = [ tinycmmc ];
++  propagatedBuildInputs = [ libiconv ];
 +
 +  meta = {
-+    description = "Collection of string utilities";
++    description = "A simple gettext replacement that works directly on .po files";
 +    maintainers = [ lib.maintainers.SchweGELBin ];
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.free;
++    license = lib.licenses.zlib;
 +  };
 +}
