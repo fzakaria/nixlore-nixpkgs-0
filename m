@@ -1,63 +1,41 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sunpy: 7.0.1 -> 7.0.2, unbreak; python3Packages.astropy-extension-helpers: merge into python3Packages.extension-helpers
-Date: Sat, 11 Oct 2025 19:18:59 +0000
-Message-ID: <451089.c3393603137@nixpkgs.nixlore.dev>
-In-Reply-To: <451089@nixpkgs.nixlore.dev>
-References: <451089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.{elegy,treeo,treex}: drop
+Date: Sat, 11 Oct 2025 19:20:48 +0000
+Message-ID: <451092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451089#issuecomment-3393603137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451092
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Have been marked broken since 2023, and upstreams are archived for treeo and treex and inactive for elegy. Dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
+* [x] 0 rebuilds verified
+* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 451089`
-Commit: [`ff02edbebfd65078a6b29533d8cd4d99eab48cee`](https://github.com/NixOS/nixpkgs/commit/ff02edbebfd65078a6b29533d8cd4d99eab48cee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff02edbebfd65078a6b29533d8cd4d99eab48cee..pull/451089/head))
-Merge: [`1da7f2414861b4f1b5701ff2101b6bda5d6ade52`](https://github.com/NixOS/nixpkgs/commit/1da7f2414861b4f1b5701ff2101b6bda5d6ade52)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18433583781
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.sunpy
-- python312Packages.sunpy.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.sunpy
-- python312Packages.sunpy.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.sunpy
-- python312Packages.sunpy.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.sunpy
-- python312Packages.sunpy.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/451092
+base-commit: dc614c4331bb74af2165e987958ef10c044ab018
