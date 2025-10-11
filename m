@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picotool: 2.1.1 -> 2.2.0-a4
-Date: Sat, 11 Oct 2025 10:56:36 +0000
-Message-ID: <450680.merged.1760180196@nixpkgs.nixlore.dev>
-In-Reply-To: <450680@nixpkgs.nixlore.dev>
-References: <450680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Fix RiscV cross-compilation
+Date: Sat, 11 Oct 2025 10:56:45 +0000
+Message-ID: <450961.c3393204402@nixpkgs.nixlore.dev>
+In-Reply-To: <450961@nixpkgs.nixlore.dev>
+References: <450961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450680
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450961#issuecomment-3393204402
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 275b4e435f1370019a1358c4f012419c83fa8f12.
+@onny My two cents: both approaches have pros and cons. In this case, since the patch comes from a well-maintained upstream (Debian Salsa) and is part of the repo history, the link should be stable enough. Using `fetchPatch` keeps the diff visible and avoids bloating the repo.
+
+If the patch were from a temporary MR or personal fork, then bundling it would make sense — but here `fetchPatch` is the cleaner option, imho
