@@ -1,61 +1,57 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beets: 2.4.0 -> 2.5.0
-Date: Sat, 11 Oct 2025 22:34:46 +0000
-Message-ID: <451161.patch.adc035fad24b@nixpkgs.nixlore.dev>
-In-Reply-To: <451161@nixpkgs.nixlore.dev>
-References: <451161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcodegen: 2.42.0 -> 2.44.1
+Date: Sat, 11 Oct 2025 22:37:32 +0000
+Message-ID: <451162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451161/commits/adc035fad24bb95976859816f69dc3d2f239bfd6
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451162
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/builtin-plugins.nix | 1 +
- pkgs/tools/audio/beets/common.nix          | 1 +
- pkgs/tools/audio/beets/default.nix         | 4 ++--
- 3 files changed, 4 insertions(+), 2 deletions(-)
+Updates XcodeGen to 2.44.1. Closes #437854.
 
-diff --git a/pkgs/tools/audio/beets/builtin-plugins.nix b/pkgs/tools/audio/beets/builtin-plugins.nix
-index 3961eec1e0df..21b949affbb4 100644
---- a/pkgs/tools/audio/beets/builtin-plugins.nix
-+++ b/pkgs/tools/audio/beets/builtin-plugins.nix
-@@ -180,4 +180,5 @@
-   _typing = {
-     testPaths = [ ];
-   };
-+  _utils = { };
- }
-diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-index 2fee2461ab53..29fdaa91ebcb 100644
---- a/pkgs/tools/audio/beets/common.nix
-+++ b/pkgs/tools/audio/beets/common.nix
-@@ -88,6 +88,7 @@ python3Packages.buildPythonApplication {
- 
-   build-system = [
-     python3Packages.poetry-core
-+    python3Packages.poetry-dynamic-versioning
-   ];
- 
-   dependencies =
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 67e59ba8c7ea..f08a874426cf 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -31,12 +31,12 @@ lib.makeExtensible (
- 
-     beets-stable = callPackage ./common.nix rec {
-       inherit python3Packages extraPatches;
--      version = "2.4.0";
-+      version = "2.5.0";
-       src = fetchFromGitHub {
-         owner = "beetbox";
-         repo = "beets";
-         tag = "v${version}";
--        hash = "sha256-BM4NW8iukw9+zLD2cfAETmFYNAiNPUn9cLrkVlCE+jM=";
-+        hash = "sha256-YZvS9oB+v+48i1avQcs6ClnYz4aMqJQ2e6cBiZ4ULb0=";
-       };
-     };
- 
+Note that this depends on the (just merged!) #447292, which is (as of the time of writing) uncached, so `nixpkgs-review` will do a *lot* more building than you might expect.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451162
+base-commit: ebf587f91e01917edb0aacf9e7ff7996a5fbfbd8
