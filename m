@@ -1,29 +1,51 @@
 From: "Bazinga9000" <Bazinga9000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jugglinglab: add desktop entry
-Date: Sat, 11 Oct 2025 22:44:09 +0000
-Message-ID: <444855.rc2423195160@nixpkgs.nixlore.dev>
-In-Reply-To: <444855.rc2423060255@nixpkgs.nixlore.dev>
-References: <444855@nixpkgs.nixlore.dev> <444855.rc2423060255@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 23:19:16 +0000
+Message-ID: <444855.c3393728190@nixpkgs.nixlore.dev>
+In-Reply-To: <444855@nixpkgs.nixlore.dev>
+References: <444855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444855#discussion_r2423195160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444855#issuecomment-3393728190
 X-GitHub-Login: Bazinga9000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/jugglinglab/package.nix b/pkgs/by-name/ju/jugglinglab/package.nix
-> @@ -65,6 +72,21 @@ maven.buildMavenPackage rec {
-> [...]
-> +      comment = "Juggling visualizer";
-> +      categories = [
-> +        "Simulation"
-> +        "Sports"
-> +        "Graphics"
-> +      ];
-> +    })
-> +  ];
+## `nixpkgs-review` result for [#444855](https://github.com/NixOS/nixpkgs/pull/444855)
 
-Upstream has a commit (https://github.com/jkboyce/jugglinglab/commit/eeead54fcb1c23e2a9a76967ecc687417e6cc0d0) not in this release that changes the entry, so I thought it prudent to generate a new known good entry that wouldn't need to be changed in a future update. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I suppose it's better to just defer to upstream whenever possible though (and the required change would be a single character anyways) so I've switched to using the upstream entry.
+Command: `nixpkgs-review pr 444855`
+Commit: [`f8194fa5aa7aeba26ba373d8c99fb5770cb4e64f`](https://github.com/NixOS/nixpkgs/commit/f8194fa5aa7aeba26ba373d8c99fb5770cb4e64f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8194fa5aa7aeba26ba373d8c99fb5770cb4e64f..pull/444855/head))
+Merge: [`1641f2b9a3a1e26deed087434005054d06d59f87`](https://github.com/NixOS/nixpkgs/commit/1641f2b9a3a1e26deed087434005054d06d59f87)
+
+Logs: https://github.com/Bazinga9000/nixpkgs-review-gha/actions/runs/18435731778
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jugglinglab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jugglinglab
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jugglinglab
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jugglinglab
