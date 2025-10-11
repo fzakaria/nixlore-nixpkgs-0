@@ -1,23 +1,19 @@
-From: "krostar" <krostar@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Sun, 05 Oct 2025 10:03:17 +0000
-Message-ID: <426828.c3368914717@nixpkgs.nixlore.dev>
-In-Reply-To: <426828@nixpkgs.nixlore.dev>
-References: <426828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp: 20.0.0 -> 22.0.0, python3Packages.pyarrow: 20.0.0 -> 22.0.0
+Date: Sat, 11 Oct 2025 19:35:45 +0000
+Message-ID: <426611.c3393614820@nixpkgs.nixlore.dev>
+In-Reply-To: <426611@nixpkgs.nixlore.dev>
+References: <426611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-3368914717
-X-GitHub-Login: krostar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426611#issuecomment-3393614820
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone 👋
+~~Hi! `arrow-cpp` will soon fail to build on `staging-next` because it uses an old mimalloc version, which sets the CMake minimum version to 3.0. That is not supported by CMake 4 and, thus, the build will fail (see #445447).~~
 
-I’ve been following this PR with interest — KDL support in nixpkgs looks like a great addition!
+~~This PR bumps the mimalloc version, skipping that problem altogether. So, it would be nice if this could be marked as "ready for review" :)~~
 
-I was wondering if there’s any consensus forming (or if decisions are still needed) around the remaining blocking points — for example, namespace placement (pkgs.formats vs lib.kdl vs pkgs.kdl), naming conventions, or related topics.
-
-Could a maintainer share whether there’s a clear direction, or what the decision-making process might look like to help move this PR forward?
-
-Also, is there anything missing in the PR that you would like help with @sodiboo? I’d be happy to contribute if there’s something I can do to help it progress.
+EDIT: Nevermind, it appears that this problem only affects arrow-cpp < 20.0.0, such as ceph's arrow-cpp version, which is unrelated to this PR, sorry.
