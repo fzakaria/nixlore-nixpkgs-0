@@ -1,56 +1,59 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] tinygettext: init at 0.1.0-unstable-2025-05-07
-Date: Sat, 11 Oct 2025 19:31:19 +0000
-Message-ID: <451098.patch.98f024e65ecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] uitest: init at 0-unstable-2024-05-26
+Date: Sat, 11 Oct 2025 19:31:20 +0000
+Message-ID: <451098.patch.ba8b10fc811f@nixpkgs.nixlore.dev>
 In-Reply-To: <451098@nixpkgs.nixlore.dev>
 References: <451098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/98f024e65ecd091eda17983141cd591e3391de70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/ba8b10fc811f1a0852e4c3341155bdffdeac479b
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tinygettext/package.nix | 31 +++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ti/tinygettext/package.nix
+ pkgs/by-name/ui/uitest/package.nix | 34 ++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ui/uitest/package.nix
 
-diff --git a/pkgs/by-name/ti/tinygettext/package.nix b/pkgs/by-name/ti/tinygettext/package.nix
+diff --git a/pkgs/by-name/ui/uitest/package.nix b/pkgs/by-name/ui/uitest/package.nix
 new file mode 100644
-index 000000000000..7ea1ea0fc1b9
+index 000000000000..9eff2ef5b47f
 --- /dev/null
-+++ b/pkgs/by-name/ti/tinygettext/package.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/ui/uitest/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
 +  cmake,
 +  tinycmmc,
-+  libiconv,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "tinygettext";
-+  version = "0.1.0-unstable-2025-05-07";
++  pname = "uitest";
++  version = "0-unstable-2024-05-26";
 +
 +  src = fetchFromGitHub {
-+    owner = "tinygettext";
-+    repo = "tinygettext";
-+    rev = "ef4164639004d7de5bf8ab28ed0e85ea521b7c5e";
-+    sha256 = "sha256-if+uiVzDA3J+0HM6bVcXvm4lk82TmQmFHG4MtaxIFCk=";
++    owner = "Grumbel";
++    repo = "uitest";
++    rev = "d845427140cbcbce99bb6c72919199ac5f033784";
++    sha256 = "sha256-xD2Ecs9hW3lcQW6RNcjVhGX/eor2RbCHHXohTafC9y0=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
 +  buildInputs = [ tinycmmc ];
-+  propagatedBuildInputs = [ libiconv ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
++  '';
 +
 +  meta = {
-+    description = "A simple gettext replacement that works directly on .po files";
++    description = "Simple testing framework for interactive tests";
 +    maintainers = [ lib.maintainers.SchweGELBin ];
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.zlib;
++    license = lib.licenses.gpl3;
 +  };
 +}
