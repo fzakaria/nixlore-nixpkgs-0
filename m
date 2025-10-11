@@ -1,34 +1,27 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.parse: Default glibc ppc64 to ELFv1 ABI
-Date: Sat, 11 Oct 2025 19:06:38 +0000
-Message-ID: <451088.patch.37492033ebac@nixpkgs.nixlore.dev>
-In-Reply-To: <451088@nixpkgs.nixlore.dev>
-References: <451088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winboat: init at 0.8.7
+Date: Sat, 11 Oct 2025 19:06:49 +0000
+Message-ID: <451068.rc2423091774@nixpkgs.nixlore.dev>
+In-Reply-To: <451068.rc2423090394@nixpkgs.nixlore.dev>
+References: <451068@nixpkgs.nixlore.dev> <451068.rc2423090394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451088/commits/37492033ebaca346bc3d16ac02b18170378105a6
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451068#discussion_r2423091774
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/parse.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wi/winboat/package.nix b/pkgs/by-name/wi/winboat/package.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    # copy data and guest_server into parent folder
+> +    cp -r $out/share/winboat/resources/data $out/share/winboat/data
+> +    cp -r $out/share/winboat/resources/guest_server $out/share/winboat/guest_server
+> +
+> +    makeWrapper ${electron}/bin/electron $out/bin/winboat \
+> +      --add-flag "$out/share/winboat/resources/app.asar" \
+> +      --suffix PATH : "${usbutils}/bin" \
+> +      ''${gappsWrapperArgs[@]}
 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index bbb0fa9d5582..c76aa592fc28 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -919,9 +919,9 @@ rec {
-           else if isLinux parsed || isWindows parsed then
-             if isAarch32 parsed then
-               if versionAtLeast (parsed.cpu.version or "0") "6" then abis.gnueabihf else abis.gnueabi
--            # Default ppc64 BE to ELFv2
-+            # Default ppc64 BE to ELFv1
-             else if isPower64 parsed && isBigEndian parsed then
--              abis.gnuabielfv2
-+              abis.gnuabielfv1
-             else
-               abis.gnu
-           else
+true, I had them lined up in my config but forgot to port it in here. Will also add the flags for NIXOS_OZONE_WL
