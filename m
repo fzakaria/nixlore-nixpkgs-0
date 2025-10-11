@@ -1,15 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 3.1.1 -> 3.2.2
-Date: Sat, 11 Oct 2025 00:09:51 +0000
-Message-ID: <439667.r3326325034@nixpkgs.nixlore.dev>
-In-Reply-To: <439667@nixpkgs.nixlore.dev>
-References: <439667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
+Date: Sat, 11 Oct 2025 08:28:43 +0000
+Message-ID: <440033.rc2422612011@nixpkgs.nixlore.dev>
+In-Reply-To: <440033.rc2387243765@nixpkgs.nixlore.dev>
+References: <440033@nixpkgs.nixlore.dev> <440033.rc2387243765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439667#pullrequestreview-3326325034
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2422612011
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added some comments, the package needs some modernizing but limiting this PR to the update should be fine, I will open a PR with some changes to the package later.
+> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A fast and lightweight Prometheus exporter for qBittorrent.";
+> +    homepage = "https://github.com/martabal/qbittorrent-exporter";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [ typedrat ];
+> +    mainProgram = "qbit-exp";
+
+That's alright, I changed it so the module could use lib.getExe. But it's not necessary.
