@@ -1,42 +1,29 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sphinx-intl: fix build
-Date: Sat, 11 Oct 2025 23:08:59 +0000
-Message-ID: <451172.patch.66e75c60ec33@nixpkgs.nixlore.dev>
-In-Reply-To: <451172@nixpkgs.nixlore.dev>
-References: <451172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sat, 11 Oct 2025 23:10:15 +0000
+Message-ID: <451168.rc2423202695@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.patch.89ace76ff11e@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.patch.89ace76ff11e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451172/commits/66e75c60ec33e2fd74f6751284ec17b04eb7b64b
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423202695
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-intl/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -0,0 +1,249 @@
+> [...]
+> +      )
+> +      return 'Enabled Auto Merge'
+> +    } catch (e) {
+> +      log('Auto Merge failed', e.response.errors[0].message)
+> +    }
+> +
+> +    // Auto-merge doesn't work if the target branch has already run all CI, in which
+> +    // case the PR must either be enqueued or merged explicitly.
 
-diff --git a/pkgs/development/python-modules/sphinx-intl/default.nix b/pkgs/development/python-modules/sphinx-intl/default.nix
-index d99b107cc747..d7a25e8ab7a2 100644
---- a/pkgs/development/python-modules/sphinx-intl/default.nix
-+++ b/pkgs/development/python-modules/sphinx-intl/default.nix
-@@ -6,6 +6,7 @@
-   babel,
-   click,
-   setuptools,
-+  setuptools-scm,
-   sphinx,
-   pytestCheckHook,
-   mock,
-@@ -23,7 +24,10 @@ buildPythonPackage rec {
-     hash = "sha256-5Ro+UG9pwwp656fYyCsna6P4s9Gb86Tu3Qm2WUI7tsE=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     babel
+Wow…
+
+One problem with auto‐merge is that it will just spin there forever if e.g. eval fails. Not sure if that’s something we need to handle here, but it’s not great UX. I guess it’s the same for committers anyway…
