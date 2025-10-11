@@ -1,20 +1,110 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] vrcx: make more overridable
-Date: Sat, 11 Oct 2025 15:49:37 +0000
-Message-ID: <451037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vrcx: make overridable
+Date: Sat, 11 Oct 2025 15:49:38 +0000
+Message-ID: <451037.patch.dde0028ad289@nixpkgs.nixlore.dev>
+In-Reply-To: <451037@nixpkgs.nixlore.dev>
+References: <451037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037/commits/dde0028ad289aaab7e9e43fc527ff98cc114b77a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #443865.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 991df1e96a49faf4d071b05559a8c55098c02ec7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451037
-base-commit: bafe987a29b8bea2edbb3aba76b51464b3d222f0
+ pkgs/by-name/vr/vrcx/package.nix | 53 +++++++++++++++-----------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
+index c6f81c42fc2e..20cd2f40a8ff 100644
+--- a/pkgs/by-name/vr/vrcx/package.nix
++++ b/pkgs/by-name/vr/vrcx/package.nix
+@@ -11,10 +11,12 @@
+   stdenv,
+ }:
+ let
+-  pname = "vrcx";
+-  version = "2025.09.10";
+   dotnet = dotnetCorePackages.dotnet_9;
+   electron = electron_37;
++in
++buildNpmPackage (finalAttrs: {
++  pname = "vrcx";
++  version = "2025.09.10";
+ 
+   src = fetchFromGitHub {
+     owner = "vrcx-team";
+@@ -23,29 +25,6 @@ let
+     hash = "sha256-7axYnsImG+VllQE1rhr8NmuMCm5t3bgNYGIIn9j2wMk=";
+   };
+ 
+-  backend = buildDotnetModule {
+-    inherit version src;
+-    pname = "${pname}-backend";
+-
+-    dotnet-sdk = dotnet.sdk;
+-    dotnet-runtime = dotnet.runtime;
+-    projectFile = "Dotnet/VRCX-Electron.csproj";
+-
+-    nugetDeps = ./deps.json;
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/build/Electron
+-      cp -r build/Electron/* $out/build/Electron/
+-
+-      runHook postInstall
+-    '';
+-  };
+-in
+-buildNpmPackage {
+-  inherit pname version src;
+-
+   npmDepsHash = "sha256-VFYWXPhZrg3q2PW4kWfVr5/DY8W6Uf1mvnwfB4mVBrs=";
+   npmFlags = [ "--ignore-scripts" ];
+   makeCacheWritable = true;
+@@ -76,7 +55,7 @@ buildNpmPackage {
+     mkdir -p "$out/share/vrcx"
+     cp -r build/*-unpacked/resources "$out/share/vrcx/"
+     mkdir -p "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
+-    cp -r ${backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
++    cp -r ${finalAttrs.passthru.backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
+ 
+     makeWrapper '${electron}/bin/electron' "$out/bin/vrcx"  \
+       --add-flags "--ozone-platform-hint=auto"              \
+@@ -107,7 +86,25 @@ buildNpmPackage {
+   ];
+ 
+   passthru = {
+-    inherit backend;
++    backend = buildDotnetModule {
++      pname = "${finalAttrs.pname}-backend";
++      inherit (finalAttrs) version src;
++
++      dotnet-sdk = dotnet.sdk;
++      dotnet-runtime = dotnet.runtime;
++      projectFile = "Dotnet/VRCX-Electron.csproj";
++
++      nugetDeps = ./deps.json;
++
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out/build/Electron
++        cp -r build/Electron/* $out/build/Electron/
++
++        runHook postInstall
++      '';
++    };
+   };
+ 
+   meta = {
+@@ -126,4 +123,4 @@ buildNpmPackage {
+     platforms = lib.platforms.linux;
+     broken = !stdenv.hostPlatform.isx86_64;
+   };
+-}
++})
