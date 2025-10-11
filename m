@@ -1,15 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dolibarr: support PostgreSQL + H2O
-Date: Sat, 11 Oct 2025 09:52:46 +0000
-Message-ID: <449173.c3393123388@nixpkgs.nixlore.dev>
-In-Reply-To: <449173@nixpkgs.nixlore.dev>
-References: <449173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
+Date: Sat, 11 Oct 2025 10:29:30 +0000
+Message-ID: <449426.rc2422717559@nixpkgs.nixlore.dev>
+In-Reply-To: <449426.rc2421567979@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev> <449426.rc2421567979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449173#issuecomment-3393123388
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2422717559
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage yes, I have ran it on my home server the since I opened this merge request. I am not (yet) super familiar with the software itself, but I have been able to do the basic CRUD I would expect without any surprises.
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -94,11 +94,21 @@ in
+> [...]
+>          ]
+> +        # Hide nm-applet in COSMIC in favor of COSMIC's built-in network manager applet
+> +        ++ [
+> +          (networkmanagerapplet.overrideAttrs (oldAttrs: {
+> +            postPatch = (oldAttrs.postPatch or "") + ''
+> +              sed -i '/^NotShowIn=/ s/;*$/;COSMIC;/' nm-applet.desktop.in
+> +            '';
+> +          }))
+
+Done :heavy_check_mark:
