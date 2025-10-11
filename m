@@ -1,49 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libglycin: Move paths patch from glycin-loaders
-Date: Sat, 11 Oct 2025 17:21:02 +0000
-Message-ID: <451025.c3393523044@nixpkgs.nixlore.dev>
-In-Reply-To: <451025@nixpkgs.nixlore.dev>
-References: <451025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/90] various: replace `types.str` -> `types.path`
+Date: Sat, 11 Oct 2025 17:22:11 +0000
+Message-ID: <450933.c3393523878@nixpkgs.nixlore.dev>
+In-Reply-To: <450933@nixpkgs.nixlore.dev>
+References: <450933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451025#issuecomment-3393523044
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933#issuecomment-3393523878
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+>  Is the problem that the user now also would be allowed to write nix paths, accidentally including the file into the nix store?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Yes, but it's even worse: this may not be a problem TODAY when you do `toString x`. But if somebody changes this on a refactor to `"${x}"`, you get the copy behavior.
 
-Command: `nixpkgs-review pr 451025`
-Commit: [`e51f3054a653791a620925c1d5a11beadae5d3b7`](https://github.com/NixOS/nixpkgs/commit/e51f3054a653791a620925c1d5a11beadae5d3b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e51f3054a653791a620925c1d5a11beadae5d3b7..pull/451025/head))
-Merge: [`fdee96197bd92018cbef483200bafa2003456352`](https://github.com/NixOS/nixpkgs/commit/fdee96197bd92018cbef483200bafa2003456352)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18431745871
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- authenticator
-- fractal
-- glycin-loaders
-- libglycin
-- loupe
-- recordbox
-- snapshot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- authenticator
-- fractal
-- glycin-loaders
-- libglycin
-- loupe
-- recordbox
-- snapshot
+There's `types.pathWith` for the use-case you're describing.
