@@ -1,96 +1,53 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.9.3 -> 0.9.4
-Date: Sat, 11 Oct 2025 21:33:23 +0000
-Message-ID: <451133.c3393672455@nixpkgs.nixlore.dev>
-In-Reply-To: <451133@nixpkgs.nixlore.dev>
-References: <451133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl-impersonate-chrome: add meta.changelog
+Date: Sat, 11 Oct 2025 21:34:11 +0000
+Message-ID: <451143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451133#issuecomment-3393672455
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451143
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 451133`
-Commit: [`268c9db93a85e438c30d783fc028ba361b1a3a8f`](https://github.com/NixOS/nixpkgs/commit/268c9db93a85e438c30d783fc028ba361b1a3a8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/268c9db93a85e438c30d783fc028ba361b1a3a8f..pull/451133/head))
-Merge: [`ce890b228bb391e7f5bfea807832aac30597ba14`](https://github.com/NixOS/nixpkgs/commit/ce890b228bb391e7f5bfea807832aac30597ba14)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/18434928003
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-451133-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/ahjpyvlpg0wqgca4ljbj6s9d3wimjy04-jjui-0.9.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-451133-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/q23gaqlyn0j5qxyvyp6sph6zigh7blgd-jjui-0.9.4
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-451133-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/4cdwqgg5si9wn001ia172dzhzwwm95dg-jjui-0.9.4
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-451133-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/02xk3zsadm2mlryi39qa4l8xm89mwz3q-jjui-0.9.4
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jjui
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- jjui
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jjui
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jjui
-
----
-All is all well and good.
+GitHub: https://github.com/NixOS/nixpkgs/pull/451143
+base-commit: 7751d8d634dae3deec322b25b6f905b3665fee52
