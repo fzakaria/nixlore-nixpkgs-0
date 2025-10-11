@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgtap: 1.3.3 -> 1.3.4
-Date: Sat, 11 Oct 2025 15:52:22 +0000
-Message-ID: <451039.patch.4b6965adbfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <451039@nixpkgs.nixlore.dev>
-References: <451039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.3.2 -> 1.4.1
+Date: Sat, 11 Oct 2025 15:53:58 +0000
+Message-ID: <451032.c3393444499@nixpkgs.nixlore.dev>
+In-Reply-To: <451032@nixpkgs.nixlore.dev>
+References: <451032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451039/commits/4b6965adbfd6ed64f7392088d6915bc67b21c162
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451032#issuecomment-3393444499
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgtap.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgtap.nix b/pkgs/servers/sql/postgresql/ext/pgtap.nix
-index 7ecf3313a809..2bae99603e03 100644
---- a/pkgs/servers/sql/postgresql/ext/pgtap.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgtap.nix
-@@ -12,13 +12,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgtap";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "theory";
-     repo = "pgtap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YgvfLGF7pLVcCKD66NnWAydDxtoYHH1DpLiYTEKHJ0E=";
-+    hash = "sha256-SKac6JJmH/z7G1GmQYATMNfywsDIHjNdskzn2MT3kBg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451032`
+Commit: `42bb55bb0c55af05dbf4b02f90d4c94759ab2b7b`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- rapidraw
+
+---
+
+Error logs: `x86_64-linux`
+
+rapidraw
+<pre>   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+79 |   pub fn subview_padded(&self, offset: u64, size: u64) -> std::io::Result<PaddedBuf<'_>> {
+   |                                                                                    ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> rawler/src/rawsource.rs:104:35
+    |
+104 |   pub fn subview_until_eof_padded(&self, offset: u64) -> std::io::Result<PaddedBuf> {
+    |                                   ^^^^^ the lifetime is elided here      --------- the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+104 |   pub fn subview_until_eof_padded(&self, offset: u64) -> std::io::Result<PaddedBuf<'_>> {
+    |                                                                                   ++++
+
+warning: `rawler` (lib) generated 9 warnings
+       Error failed to build app:</pre>
