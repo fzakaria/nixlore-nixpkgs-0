@@ -1,28 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-js-debug: fix build failure caused by clang_21 on darwin
-Date: Sat, 11 Oct 2025 14:29:12 +0000
-Message-ID: <450967.c3393382644@nixpkgs.nixlore.dev>
-In-Reply-To: <450967@nixpkgs.nixlore.dev>
-References: <450967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.47 -> 7.54
+Date: Sat, 11 Oct 2025 14:29:57 +0000
+Message-ID: <450592.r3327258819@nixpkgs.nixlore.dev>
+In-Reply-To: <450592@nixpkgs.nixlore.dev>
+References: <450592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450967#issuecomment-3393382644
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450592#pullrequestreview-3327258819
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works.
 
-Command: `nixpkgs-review pr 450967`
-Commit: `281ba2f31482dc9aa8cdb4a7796148ed27f6c16c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- vscode-js-debug
+Reviewed-by: liff <liff@users.noreply.github.com>
