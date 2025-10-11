@@ -1,53 +1,65 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: fix build of cabal-macosx
-Date: Sat, 11 Oct 2025 02:17:39 +0000
-Message-ID: <450870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: fix build of cabal-macosx
+Date: Sat, 11 Oct 2025 02:17:40 +0000
+Message-ID: <450870.patch.72a9e526cca9@nixpkgs.nixlore.dev>
+In-Reply-To: <450870@nixpkgs.nixlore.dev>
+References: <450870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450870/commits/72a9e526cca97ae6005c1e330d30bcbd9213b448
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix     | 2 --
+ 3 files changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450870
-base-commit: f538f7665572461ed9145c47602f4795a7f2db00
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9ac0952076b6..243609aecb2e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1712,6 +1712,14 @@ with haskellLib;
+         }
+       );
+ 
++  # https://github.com/danfran/cabal-macosx/pull/19
++  cabal-macosx = appendPatch (fetchpatch {
++    name = "support-cabal-3.14.patch";
++    url = "https://github.com/danfran/cabal-macosx/commit/24ef850a4c743e525433a6f9eaa3f8924408db10.patch";
++    excludes = [ ".gitignore" ];
++    sha256 = "sha256-ORonk31yStWH0I83B4hCpnap7KK4o49UVrwdrZjCRaU=";
++  }) super.cabal-macosx;
++
+   # 2020-06-24: Jailbreaking because of restrictive test dep bounds
+   # Upstream issue: https://github.com/kowainik/trial/issues/62
+   trial = doJailbreak super.trial;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 1012f06cdb83..4c55d4ed1c62 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -672,7 +672,6 @@ broken-packages:
+   - cabal-install-bundle # failure in job https://hydra.nixos.org/build/233194629 at 2023-09-02
+   - cabal-install-ghc72 # failure in job https://hydra.nixos.org/build/233246160 at 2023-09-02
+   - cabal-install-ghc74 # failure in job https://hydra.nixos.org/build/233226625 at 2023-09-02
+-  - cabal-macosx # failure in job https://hydra.nixos.org/build/307517203 at 2025-09-19
+   - cabal-meta # failure in job https://hydra.nixos.org/build/233194466 at 2023-09-02
+   - cabal-mon # failure in job https://hydra.nixos.org/build/233217320 at 2023-09-02
+   - cabal-nirvana # failure in job https://hydra.nixos.org/build/233222083 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index cd719b95d2f8..e87c28b11b8b 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -124899,9 +124899,7 @@ self: {
+       ];
+       description = "Cabal support for creating Mac OSX application bundles";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "macosx-app";
+-      broken = true;
+     }
+   ) { };
+ 
