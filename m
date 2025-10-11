@@ -1,19 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-js-debug: fix build failure caused by clang_21 on darwin
-Date: Sat, 11 Oct 2025 15:00:22 +0000
-Message-ID: <450967.r3327278843@nixpkgs.nixlore.dev>
-In-Reply-To: <450967@nixpkgs.nixlore.dev>
-References: <450967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: skip failing test on x86_64-darwin
+Date: Sat, 11 Oct 2025 15:00:37 +0000
+Message-ID: <451018.c3393402575@nixpkgs.nixlore.dev>
+In-Reply-To: <451018@nixpkgs.nixlore.dev>
+References: <451018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450967#pullrequestreview-3327278843
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451018#issuecomment-3393402575
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I agree with this change. However, seeing from the code, the reason for this test failure might be the performance overhead caused by simulating `x86_64-darwin` on `aarch64-darwin`.
 
-awesome, thank you!
-
-Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
+https://github.com/OpenListTeam/OpenList/blob/2bfbad28743d6ce70dbf504f1af84f321c36a6e2/pkg/task/task_test.go#L37-L63
