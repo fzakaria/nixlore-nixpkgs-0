@@ -1,33 +1,23 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] workflows/bot: retry failed merges
-Date: Sat, 11 Oct 2025 22:56:20 +0000
-Message-ID: <451168.patch.89ace76ff11e@nixpkgs.nixlore.dev>
-In-Reply-To: <451168@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sat, 11 Oct 2025 22:58:17 +0000
+Message-ID: <451168.rc2423199671@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.patch.eea09eb9d320@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.patch.eea09eb9d320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168/commits/89ace76ff11eebb7b0ab167df5b7b35f6b9629ae
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423199671
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By not keeping the node_id in the comments resulting from a failed
-merge, these merges will be automatically retried.
----
- ci/github-script/merge.js | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+> @@ -3,7 +3,7 @@
+>  # access to the GitHub API. This means that it should not evaluate user input in
+>  # a way that allows code injection.
+>  
+> -name: Labels
+> +name: Bot
 
-diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-index b08e2b4e2fdc..3c7576d659bb 100644
---- a/ci/github-script/merge.js
-+++ b/ci/github-script/merge.js
-@@ -230,6 +230,8 @@ async function handleMerge({
-       try {
-         body.push(`:heavy_check_mark: ${await merge()} (#306934)`)
-       } catch (e) {
-+        // Remove the HTML comment with node_id reference to allow retrying this merge on the next run.
-+        body.shift()
-         body.push(`:x: Merge failed with: ${e} (#371492)`)
-       }
-     } else {
+I think this isn’t a super useful/descriptive name. I realize that a highly descriptive one might be hard though. How do you feel about “Lifecycle”?
