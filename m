@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jugglinglab: add desktop entry
-Date: Sat, 11 Oct 2025 05:57:28 +0000
-Message-ID: <444855.c3392957004@nixpkgs.nixlore.dev>
-In-Reply-To: <444855@nixpkgs.nixlore.dev>
-References: <444855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tt-topology: init at 1.2.13
+Date: Sat, 11 Oct 2025 08:00:08 +0000
+Message-ID: <444742.rc2422580363@nixpkgs.nixlore.dev>
+In-Reply-To: <444742@nixpkgs.nixlore.dev>
+References: <444742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444855#issuecomment-3392957004
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444742#discussion_r2422580363
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/tt-topology/default.nix b/pkgs/development/python-modules/tt-topology/default.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2584
+```suggestion
+    homepage = "https://github.com/tenstorrent/tt-topology";
+    changelog = "https://github.com/tenstorrent/tt-topology/blob/${src.tag}/CHANGELOG.md";
+```
