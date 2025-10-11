@@ -1,76 +1,108 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] migra: drop
-Date: Sat, 11 Oct 2025 17:23:58 +0000
-Message-ID: <451065.patch.f36935002e66@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.sqlbag: drop
+Date: Sat, 11 Oct 2025 17:23:59 +0000
+Message-ID: <451065.patch.de619debe565@nixpkgs.nixlore.dev>
 In-Reply-To: <451065@nixpkgs.nixlore.dev>
 References: <451065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451065/commits/f36935002e6676d3a2eeef13731d62e7e515a0a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451065/commits/de619debe565a43f49a42501b6dabe734bc291e2
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has transitively been marked broken for at least a full release cycle.
+Has been marked broken for at least a full release cycle.
 
 Dropping per RFC 180.
 ---
- pkgs/by-name/mi/migra/package.nix | 62 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 62 deletions(-)
- delete mode 100644 pkgs/by-name/mi/migra/package.nix
+ .../python-modules/sqlbag/default.nix         | 92 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 94 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sqlbag/default.nix
 
-diff --git a/pkgs/by-name/mi/migra/package.nix b/pkgs/by-name/mi/migra/package.nix
+diff --git a/pkgs/development/python-modules/sqlbag/default.nix b/pkgs/development/python-modules/sqlbag/default.nix
 deleted file mode 100644
-index 0829c79e0493..000000000000
---- a/pkgs/by-name/mi/migra/package.nix
+index f3cf77bbb993..000000000000
+--- a/pkgs/development/python-modules/sqlbag/default.nix
 +++ /dev/null
-@@ -1,62 +0,0 @@
+@@ -1,92 +0,0 @@
 -{
 -  lib,
--  python3,
+-  buildPythonPackage,
 -  fetchFromGitHub,
+-  psycopg2,
+-  pymysql,
+-  sqlalchemy,
+-  six,
+-  flask,
+-  pendulum,
+-  packaging,
+-  setuptools,
+-  poetry-core,
+-  pytestCheckHook,
+-  pytest-xdist,
+-  pytest-sugar,
 -  postgresql,
 -  postgresqlTestHook,
 -}:
--python3.pkgs.buildPythonApplication rec {
--  pname = "migra";
--  version = "3.0.1647431138";
+-buildPythonPackage {
+-  pname = "sqlbag";
+-  version = "0.1.1617247075";
 -  format = "pyproject";
 -
 -  src = fetchFromGitHub {
 -    owner = "djrobstep";
--    repo = "migra";
--    rev = version;
--    hash = "sha256-LSCJA5Ym1LuV3EZl6gnl9jTHGc8A1LXmR1fj0ZZc+po=";
+-    repo = "sqlbag";
+-    # no tags on github, version patch number is unix time.
+-    rev = "eaaeec4158ffa139fba1ec30d7887f4d836f4120";
+-    hash = "sha256-lipgnkqrzjzqwbhtVcWDQypBNzq6Dct/qoM8y/FNiNs=";
 -  };
 -
--  nativeBuildInputs = [
--    python3.pkgs.poetry-core
--  ];
+-  nativeBuildInputs = [ poetry-core ];
 -
--  propagatedBuildInputs = with python3.pkgs; [
--    schemainspect
+-  propagatedBuildInputs = [
+-    sqlalchemy
 -    six
--    sqlbag
+-    packaging
+-
+-    psycopg2
+-    pymysql
+-
+-    setuptools # needed for 'pkg_resources'
 -  ];
 -
--  nativeCheckInputs = with python3.pkgs; [
+-  nativeCheckInputs = [
 -    pytestCheckHook
+-    pytest-xdist
+-    pytest-sugar
+-
 -    postgresql
 -    postgresqlTestHook
+-
+-    flask
+-    pendulum
 -  ];
+-
 -  preCheck = ''
 -    export PGUSER="nixbld";
 -  '';
+-
+-  enabledTestPaths = [
+-    "tests"
+-  ];
+-
 -  disabledTests = [
 -    # These all fail with "List argument must consist only of tuples or dictionaries":
--    # See this issue: https://github.com/djrobstep/migra/issues/232
--    "test_excludeschema"
--    "test_fixtures"
--    "test_rls"
--    "test_singleschema"
+-    # Related issue: https://github.com/djrobstep/sqlbag/issues/14
+-    "test_basic"
+-    "test_createdrop"
+-    "test_errors_and_messages"
+-    "test_flask_integration"
+-    "test_orm_stuff"
+-    "test_pendulum_for_time_types"
+-    "test_transaction_separation"
 -  ];
 -
 -  pytestFlags = [
@@ -78,26 +110,38 @@ index 0829c79e0493..000000000000
 -    "-svv"
 -  ];
 -
--  enabledTestPaths = [
--    "tests"
--  ];
+-  pythonImportsCheck = [ "sqlbag" ];
 -
 -  meta = with lib; {
--    description = "Like diff but for PostgreSQL schemas";
--    homepage = "https://github.com/djrobstep/migra";
+-    description = "Handy python code for doing database things";
+-    homepage = "https://github.com/djrobstep/sqlbag";
 -    license = with licenses; [ unlicense ];
 -    maintainers = with maintainers; [ bpeetz ];
+-    broken = true; # Fails to build against the current flask version
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8880d26a6e64..e4c1eb9ed5ae 100644
+index e4c1eb9ed5ae..c9d0816d57b7 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1743,6 +1743,7 @@ mapAliases {
-   midori = throw "'midori' original project has been abandonned upstream and the package was broken for a while in nixpkgs"; # Added 2025-05-19
-   midori-unwrapped = midori; # Added 2025-05-19
-   MIDIVisualizer = midivisualizer; # Added 2024-06-12
-+  migra = throw "migra has been removed because it has transitively been marked as broken since May 2024, and is unmaintained upstream."; # Added 2025-10-11
-   mihomo-party = throw "'mihomo-party' has been removed due to upstream license violation"; # Added 2025-08-20
-   mikutter = throw "'mikutter' has been removed because the package was broken and had no maintainers"; # Added 2024-10-01
-   mime-types = mailcap; # Added 2022-01-21
+@@ -2489,6 +2489,7 @@ mapAliases {
+   spring = throw "spring has been removed, as it had been broken since 2023 (it was a game; maybe you’re thinking of spring-boot-cli?)"; # Added 2025-09-16
+   springLobby = throw "springLobby has been removed, as it had been broken since 2023"; # Added 2025-09-16
+   spring-boot = throw "'spring-boot' has been renamed to/replaced by 'spring-boot-cli'"; # Converted to throw 2024-10-17
++  sqlbag = throw "sqlbag has been removed because it has been marked as broken since May 2024."; # Added 2025-10-11
+   sqldeveloper = throw "sqldeveloper was dropped due to being severely out-of-date and having a dependency on JavaFX for Java 8, which we do not support"; # Added 2024-11-02
+   srvc = throw "'srvc' has been removed, as it was broken and unmaintained"; # Added 2024-09-09
+   ssm-agent = amazon-ssm-agent; # Added 2023-10-17
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c7753ea9a20..07252b28a3b7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17512,8 +17512,6 @@ self: super: with self; {
+ 
+   sqlalchemy_1_4 = callPackage ../development/python-modules/sqlalchemy/1_4.nix { };
+ 
+-  sqlbag = callPackage ../development/python-modules/sqlbag { };
+-
+   sqlcipher3 = callPackage ../development/python-modules/sqlcipher3 { };
+ 
+   sqlcipher3-binary = callPackage ../development/python-modules/sqlcipher3-binary { };
