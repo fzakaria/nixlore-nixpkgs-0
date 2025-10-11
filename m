@@ -1,95 +1,88 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] victorialogs: 1.24.0 -> 1.25.0
-Date: Sat, 11 Oct 2025 21:21:25 +0000
-Message-ID: <451137.patch.34c5e33a0d62@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] vlagent: init at 1.25.0
+Date: Sat, 11 Oct 2025 21:21:26 +0000
+Message-ID: <451137.patch.9a424c5a5748@nixpkgs.nixlore.dev>
 In-Reply-To: <451137@nixpkgs.nixlore.dev>
 References: <451137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451137/commits/34c5e33a0d62c197ffc9cb69fbed68cf41944da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451137/commits/9a424c5a57481e03513f891eb5470d928fa722a4
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also migrate to new repository
-
-(cherry picked from commit b46c0f29b4d2026eb234e30ca31fdfe6b52a0c6f)
+(cherry picked from commit 4faaa9ab9e359ff08594e12533706831eebe0e12)
 ---
- pkgs/by-name/vi/victorialogs/package.nix | 33 +++++-------------------
- 1 file changed, 6 insertions(+), 27 deletions(-)
+ pkgs/by-name/vi/victorialogs/package.nix | 25 +++++++++++++++---------
+ pkgs/by-name/vl/vlagent/package.nix      | 11 +++++++++++
+ 2 files changed, 27 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/by-name/vl/vlagent/package.nix
 
 diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index a84434bc9520..13d2cbcba14a 100644
+index 13d2cbcba14a..69f5c39f6c8b 100644
 --- a/pkgs/by-name/vi/victorialogs/package.nix
 +++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -8,13 +8,13 @@
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nixosTests,
++  withServer ? true,
++  withVlAgent ? false,
+ }:
  
  buildGoModule (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.24.0";
-+  version = "1.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
--    repo = "VictoriaMetrics";
--    tag = "v${finalAttrs.version}-victorialogs";
--    hash = "sha256-E52hvxazzbz9FcPFZFcRHs2vVg6fJJQ8HsieQovQSi4=";
-+    repo = "VictoriaLogs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KhXB+37uK08dDYXtnaPDS7gP/gBGZ0gqyR0u572QOx8=";
-   };
+@@ -19,14 +21,16 @@ buildGoModule (finalAttrs: {
  
    vendorHash = null;
-@@ -28,31 +28,12 @@ buildGoModule (finalAttrs: {
-     "app/vlogscli"
-   ];
  
--  postPatch = ''
--    # main module (github.com/VictoriaMetrics/VictoriaMetrics) does not contain package
--    # github.com/VictoriaMetrics/VictoriaMetrics/app/vmui/packages/vmui/web
--    #
--    # This appears to be some kind of test server for development purposes only.
--    # rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
--
--    # Increase timeouts in tests to prevent failure on heavily loaded builders
--    substituteInPlace lib/storage/storage_test.go \
--      --replace-fail "time.After(10 " "time.After(120 " \
--      --replace-fail "time.NewTimer(30 " "time.NewTimer(120 " \
--      --replace-fail "time.NewTimer(time.Second * 10)" "time.NewTimer(time.Second * 120)" \
--  '';
--
+-  subPackages = [
+-    "app/victoria-logs"
+-    "app/vlinsert"
+-    "app/vlselect"
+-    "app/vlstorage"
+-    "app/vlogsgenerator"
+-    "app/vlogscli"
+-  ];
++  subPackages =
++    lib.optionals withServer [
++      "app/victoria-logs"
++      "app/vlinsert"
++      "app/vlselect"
++      "app/vlstorage"
++      "app/vlogsgenerator"
++      "app/vlogscli"
++    ]
++    ++ lib.optionals withVlAgent [ "app/vlagent" ];
+ 
    ldflags = [
      "-s"
-     "-w"
-     "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${finalAttrs.version}"
-   ];
- 
--  preCheck = ''
--    # `lib/querytracer/tracer_test.go` expects `buildinfo.Version` to be unset
--    export ldflags=''${ldflags//=${finalAttrs.version}/=}
--  '';
--
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
-@@ -61,9 +42,7 @@ buildGoModule (finalAttrs: {
-         victorialogs
-         ;
-     };
--    updateScript = nix-update-script {
--      extraArgs = [ "--version-regex=(.*)-victorialogs" ];
--    };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
-@@ -71,7 +50,7 @@ buildGoModule (finalAttrs: {
+@@ -49,7 +53,10 @@ buildGoModule (finalAttrs: {
+     homepage = "https://docs.victoriametrics.com/victorialogs/";
      description = "User friendly log database from VictoriaMetrics";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ marie ];
--    changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/${finalAttrs.src.tag}";
-+    changelog = "https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/${finalAttrs.src.tag}";
+-    maintainers = with lib.maintainers; [ marie ];
++    maintainers = with lib.maintainers; [
++      marie
++      shawn8901
++    ];
+     changelog = "https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/${finalAttrs.src.tag}";
      mainProgram = "victoria-logs";
    };
- })
+diff --git a/pkgs/by-name/vl/vlagent/package.nix b/pkgs/by-name/vl/vlagent/package.nix
+new file mode 100644
+index 000000000000..0f5247645107
+--- /dev/null
++++ b/pkgs/by-name/vl/vlagent/package.nix
+@@ -0,0 +1,11 @@
++{ lib, victorialogs }:
++
++# This package is build out of the victorialogs package.
++# so no separate update prs are needed for vlagent
++# nixpkgs-update: no auto update
++lib.addMetaAttrs { mainProgram = "vlagent"; } (
++  victorialogs.override {
++    withServer = false;
++    withVlAgent = true;
++  }
++)
