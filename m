@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tt-topology: init at 1.2.13
-Date: Sat, 11 Oct 2025 16:31:57 +0000
-Message-ID: <444742.rc2423029706@nixpkgs.nixlore.dev>
-In-Reply-To: <444742.rc2422967858@nixpkgs.nixlore.dev>
-References: <444742@nixpkgs.nixlore.dev> <444742.rc2422967858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tt-burnin: init at 0.2.4
+Date: Sat, 11 Oct 2025 16:32:38 +0000
+Message-ID: <444750.rc2423030278@nixpkgs.nixlore.dev>
+In-Reply-To: <444750.rc2423029121@nixpkgs.nixlore.dev>
+References: <444750@nixpkgs.nixlore.dev> <444750.rc2423029121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444742#discussion_r2423029706
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444750#discussion_r2423030278
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tt-topology/default.nix b/pkgs/development/python-modules/tt-topology/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  build-system = [
-> +    setuptools
-> +    setuptools-scm
-> +  ];
-> +
-> +  dependencies = [
-> +    black
+> diff --git a/pkgs/development/python-modules/tt-burnin/default.nix b/pkgs/development/python-modules/tt-burnin/default.nix
 
-Add them to `pythonRemoveDeps` (if they are indeed not required at runtime).
+Doesn't work, `doCheck` still gets enabled.
