@@ -1,51 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynamips: fix build with CMake 4
-Date: Sat, 11 Oct 2025 21:17:12 +0000
-Message-ID: <451121.c3393664369@nixpkgs.nixlore.dev>
-In-Reply-To: <451121@nixpkgs.nixlore.dev>
-References: <451121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freecad: dependencies cleanup
+Date: Sat, 11 Oct 2025 21:18:05 +0000
+Message-ID: <451074.rc2423135810@nixpkgs.nixlore.dev>
+In-Reply-To: <451074.rc2423133611@nixpkgs.nixlore.dev>
+References: <451074@nixpkgs.nixlore.dev> <451074.rc2423133611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451121#issuecomment-3393664369
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451074#discussion_r2423135810
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -120,9 +117,11 @@ freecad-utils.makeCustomizable (
+> [...]
+>  
+> +    # uncheck 'Legacy Netgen' as it is known broken on linux platform
+> +    # https://github.com/FreeCAD/FreeCAD/pull/23387
+>      postPatch = ''
+> -      substituteInPlace src/Mod/Fem/femmesh/gmshtools.py \
+> -        --replace-fail 'self.gmsh_bin = "gmsh"' 'self.gmsh_bin = "${lib.getExe gmsh}"'
+> +      substituteInPlace src/Mod/Fem/Gui/Resources/ui/DlgSettingsNetgen.ui \
+> +      --replace-fail "true" "false"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 451121`
-Commit: [`c6521a17e339e5c93ca88ce63c62da0ecef865aa`](https://github.com/NixOS/nixpkgs/commit/c6521a17e339e5c93ca88ce63c62da0ecef865aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6521a17e339e5c93ca88ce63c62da0ecef865aa..pull/451121/head))
-Merge: [`593eaff7cac70d721bbd01716d6205a93158b554`](https://github.com/NixOS/nixpkgs/commit/593eaff7cac70d721bbd01716d6205a93158b554)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18434650126
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dynamips
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dynamips
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dynamips
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dynamips
+This DlgSettingsNetgen.ui is specified for 'Legacy Netgen' checkbox, there will be no other true/false in this file.
+Also, i think we can remove this substitution by v1.2. There won't be any other changes to DlgSettingsNetgen.ui between v1.0.2 ... v1.2
