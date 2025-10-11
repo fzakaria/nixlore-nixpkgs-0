@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.33.0 -> 2.35.0
-Date: Sat, 11 Oct 2025 22:29:27 +0000
-Message-ID: <451146.c3393704476@nixpkgs.nixlore.dev>
-In-Reply-To: <451146@nixpkgs.nixlore.dev>
-References: <451146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: update aarch64 hash
+Date: Sat, 11 Oct 2025 22:30:08 +0000
+Message-ID: <451154.c3393704798@nixpkgs.nixlore.dev>
+In-Reply-To: <451154@nixpkgs.nixlore.dev>
+References: <451154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451146#issuecomment-3393704476
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451154#issuecomment-3393704798
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its dependency `tensorflow-probability` is broken, but I suggest to merge the bump nonetheless.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5938
