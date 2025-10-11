@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conduit: fix reproducibility by not leaking kernel version
-Date: Sat, 11 Oct 2025 14:57:07 +0000
-Message-ID: <450843.merged.1760194627@nixpkgs.nixlore.dev>
-In-Reply-To: <450843@nixpkgs.nixlore.dev>
-References: <450843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obb: drop
+Date: Sat, 11 Oct 2025 14:59:54 +0000
+Message-ID: <451013.r3327278564@nixpkgs.nixlore.dev>
+In-Reply-To: <451013@nixpkgs.nixlore.dev>
+References: <451013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450843
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451013#pullrequestreview-3327278564
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afcdbbf7f0b263a75531b0034913b1255a97ebf3.
+Approved.
+
+Agreed. Thank you!
+
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
