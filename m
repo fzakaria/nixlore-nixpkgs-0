@@ -1,84 +1,64 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.shinycat: init at 0.2.8
-Date: Sat, 11 Oct 2025 17:57:51 +0000
-Message-ID: <451078.patch.9339e431fa70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.shiny: 1.4.0 -> 1.5.0
+Date: Sat, 11 Oct 2025 17:57:52 +0000
+Message-ID: <451078.patch.977249a63038@nixpkgs.nixlore.dev>
 In-Reply-To: <451078@nixpkgs.nixlore.dev>
 References: <451078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451078/commits/9339e431fa702fbbff54a7c8288306fe3522cad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451078/commits/977249a630381d77c67bc588e7031e009fb6d449
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shinychat/default.nix      | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/shinychat/default.nix
+ pkgs/development/python-modules/shiny/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shinychat/default.nix b/pkgs/development/python-modules/shinychat/default.nix
-new file mode 100644
-index 000000000000..550d8b086c5f
---- /dev/null
-+++ b/pkgs/development/python-modules/shinychat/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
-+  htmltools,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "shinychat";
-+  version = "0.2.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "posit-dev";
-+    repo = "shinychat";
-+    tag = "py/v${version}";
-+    hash = "sha256-thdLaZ+rnD8yumxhjXOLhufcSBD0oNKOWSxxDdJ9tNU=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    htmltools
-+  ];
-+
-+  pythonRemoveDeps = [ "shiny" ];
-+
-+  pythonImportsCheck = [ "shinychat" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Chat UI component for Shiny for Python";
-+    homepage = "https://posit-dev.github.io/shinychat";
-+    changelog = "https://github.com/posit-dev/shinychat/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f5db002b880..3516b9117786 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16750,6 +16750,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
+index 561ee8039b88..42d13743533e 100644
+--- a/pkgs/development/python-modules/shiny/default.nix
++++ b/pkgs/development/python-modules/shiny/default.nix
+@@ -19,9 +19,11 @@
+   narwhals,
+   orjson,
+   packaging,
++  platformdirs,
+   prompt-toolkit,
+   python-multipart,
+   questionary,
++  shinychat,
+   starlette,
+   typing-extensions,
+   uvicorn,
+@@ -48,14 +50,14 @@
  
-   shiny = callPackage ../development/python-modules/shiny { };
+ buildPythonPackage rec {
+   pname = "shiny";
+-  version = "1.4.0";
++  version = "1.5.0";
+   pyproject = true;
  
-+  shinychat = callPackage ../development/python-modules/shinychat { };
-+
-   shippinglabel = callPackage ../development/python-modules/shippinglabel { };
+   src = fetchFromGitHub {
+     owner = "posit-dev";
+     repo = "py-shiny";
+     tag = "v${version}";
+-    hash = "sha256-SsMZ+aiGFtP6roTiuBZWnHqPso3ZiWLgBToaTLiC2ko=";
++    hash = "sha256-zRKfSY0rE+jzwYUcrRTIFW3OVmavhMDbAQEpry46zCI=";
+   };
  
-   shiv = callPackage ../development/python-modules/shiv { };
+   build-system = [
+@@ -74,10 +76,12 @@ buildPythonPackage rec {
+     narwhals
+     orjson
+     packaging
++    platformdirs
+     prompt-toolkit
+     python-multipart
+     questionary
+     setuptools
++    shinychat
+     starlette
+     typing-extensions
+     uvicorn
