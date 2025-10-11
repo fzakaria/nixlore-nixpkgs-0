@@ -1,20 +1,17 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang_21 breaks many darwin packages
-Date: Sat, 11 Oct 2025 11:00:18 +0000
-Message-ID: <450969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mqttx: 1.11.1 -> 1.12.1
+Date: Sat, 11 Oct 2025 11:00:34 +0000
+Message-ID: <450647.r3326993254@nixpkgs.nixlore.dev>
+In-Reply-To: <450647@nixpkgs.nixlore.dev>
+References: <450647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450969
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450647#pullrequestreview-3326993254
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**clang_21** breaks many darwin packages.
+Approved.
 
-I thought we should fix clang_21 problems instead of using clang_20.
-
-For example, see these PRs. https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+clang+
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/450969
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
