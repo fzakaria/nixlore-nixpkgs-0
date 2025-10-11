@@ -1,15 +1,31 @@
-From: "seikeundso" <seikeundso@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rpki-client: init at 9.6
-Date: Sat, 11 Oct 2025 07:52:32 +0000
-Message-ID: <446920.c3393036328@nixpkgs.nixlore.dev>
-In-Reply-To: <446920@nixpkgs.nixlore.dev>
-References: <446920@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 08:16:55 +0000
+Message-ID: <446920.rc2422602940@nixpkgs.nixlore.dev>
+In-Reply-To: <446920.patch.9d92fd53206c@nixpkgs.nixlore.dev>
+References: <446920@nixpkgs.nixlore.dev> <446920.patch.9d92fd53206c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446920#issuecomment-3393036328
-X-GitHub-Login: seikeundso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446920#discussion_r2422602940
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything else that needs to be done for this package? :)
+> diff --git a/pkgs/by-name/rp/rpki-client/package.nix b/pkgs/by-name/rp/rpki-client/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  openssl,
+> +  rsync,
+> +  m4,
+> +  bison,
+> +}:
+> +
+> +let
+> +  openbsd = fetchFromGitHub {
+
+```suggestion
+  version = "9.6";
+
+  openbsd = fetchFromGitHub {
+```
