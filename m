@@ -1,15 +1,16 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] invidious: pass configuration in INVIDIOUS_CONFIG as YAML
-Date: Sat, 11 Oct 2025 23:26:51 +0000
-Message-ID: <448855.c3393731241@nixpkgs.nixlore.dev>
-In-Reply-To: <448855@nixpkgs.nixlore.dev>
-References: <448855@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: automatic certificate renewal fails with outdated .lego files
+Date: Sat, 11 Oct 2025 23:30:20 +0000
+Message-ID: <448921.c3393732856@nixpkgs.nixlore.dev>
+In-Reply-To: <448921@nixpkgs.nixlore.dev>
+References: <448921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#issuecomment-3393731241
-X-GitHub-Login: alliumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448921#issuecomment-3393732856
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if I'm missing something here, but why would preserving JSON as the config format improve backwards compatability if YAML is a superset of JSON?
+This happened again after a system update, and now deleting `/var/lib/acme/.lego/<domain>` doesn't work for me either.
+But deleting the whole `/var/lib/acme/.lego` directory fixed it, can you try that @mikatammi ?
