@@ -1,98 +1,82 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] victorialogs: init at 1.24.0
-Date: Sat, 11 Oct 2025 21:21:23 +0000
-Message-ID: <451137.patch.a74f670215a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nixos/tests/victorialogs: init
+Date: Sat, 11 Oct 2025 21:21:24 +0000
+Message-ID: <451137.patch.72c1ad759992@nixpkgs.nixlore.dev>
 In-Reply-To: <451137@nixpkgs.nixlore.dev>
 References: <451137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451137/commits/a74f670215a35856e3fbe698e7e86550cefa2944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451137/commits/72c1ad75999227b13aa40b478ad6f5e3cb0036f7
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2e8fd782141e0ebd2d2ec30947b254e1ad30313)
+(cherry picked from commit 3f9e587d444f7fbab1d10bacaff787051a4f31e9)
 ---
- pkgs/by-name/vi/victorialogs/package.nix | 72 ++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/vi/victorialogs/package.nix
+ nixos/tests/all-tests.nix                |  1 +
+ nixos/tests/victorialogs.nix             | 26 ++++++++++++++++++++++++
+ pkgs/by-name/vi/victorialogs/package.nix |  5 +++++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 nixos/tests/victorialogs.nix
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1c64ff4bda80..cfe872840b75 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1458,6 +1458,7 @@ in
+   vector = handleTest ./vector { };
+   velocity = runTest ./velocity.nix;
+   vengi-tools = handleTest ./vengi-tools.nix { };
++  victorialogs = runTest ./victorialogs.nix;
+   victoriametrics = handleTest ./victoriametrics { };
+   vikunja = handleTest ./vikunja.nix { };
+   virtualbox = handleTestOn [ "x86_64-linux" ] ./virtualbox.nix { };
+diff --git a/nixos/tests/victorialogs.nix b/nixos/tests/victorialogs.nix
 new file mode 100644
-index 000000000000..a6b2105685cb
+index 000000000000..9545b61c402f
 --- /dev/null
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -0,0 +1,72 @@
++++ b/nixos/tests/victorialogs.nix
+@@ -0,0 +1,26 @@
++{ lib, ... }:
 +{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  nixosTests,
-+}:
++  name = "victorialogs";
++  meta.maintainers = with lib.maintainers; [ marie ];
 +
-+buildGoModule (finalAttrs: {
-+  pname = "VictoriaLogs";
-+  version = "1.24.0";
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.victorialogs.enable = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "VictoriaMetrics";
-+    repo = "VictoriaMetrics";
-+    tag = "v${finalAttrs.version}-victorialogs";
-+    hash = "sha256-E52hvxazzbz9FcPFZFcRHs2vVg6fJJQ8HsieQovQSi4=";
-+  };
-+
-+  vendorHash = null;
-+
-+  subPackages = [
-+    "app/victoria-logs"
-+    "app/vlinsert"
-+    "app/vlselect"
-+    "app/vlstorage"
-+    "app/vlogsgenerator"
-+    "app/vlogscli"
-+  ];
-+
-+  postPatch = ''
-+    # main module (github.com/VictoriaMetrics/VictoriaMetrics) does not contain package
-+    # github.com/VictoriaMetrics/VictoriaMetrics/app/vmui/packages/vmui/web
-+    #
-+    # This appears to be some kind of test server for development purposes only.
-+    # rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
-+
-+    # Increase timeouts in tests to prevent failure on heavily loaded builders
-+    substituteInPlace lib/storage/storage_test.go \
-+      --replace-fail "time.After(10 " "time.After(120 " \
-+      --replace-fail "time.NewTimer(30 " "time.NewTimer(120 " \
-+      --replace-fail "time.NewTimer(time.Second * 10)" "time.NewTimer(time.Second * 120)" \
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${finalAttrs.version}"
-+  ];
-+
-+  preCheck = ''
-+    # `lib/querytracer/tracer_test.go` expects `buildinfo.Version` to be unset
-+    export ldflags=''${ldflags//=${finalAttrs.version}/=}
-+  '';
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version-regex=(.*)-victorialogs" ];
++      services.journald.upload = {
++        enable = true;
++        settings = {
++          Upload.URL = "http://localhost:9428/insert/journald";
++        };
++      };
++      environment.systemPackages = [ pkgs.curl ];
 +    };
-+  };
 +
-+  meta = {
-+    homepage = "https://docs.victoriametrics.com/victorialogs/";
-+    description = "User friendly log database from VictoriaMetrics";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "victoria-logs";
-+  };
-+})
++  testScript = ''
++    machine.wait_for_unit("victorialogs.service")
++
++    machine.succeed("echo 'meow' | systemd-cat -p info")
++    machine.wait_until_succeeds("curl --fail http://localhost:9428/select/logsql/query -d 'query=\"meow\"' | grep meow")
++  '';
++}
+diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+index a6b2105685cb..a84434bc9520 100644
+--- a/pkgs/by-name/vi/victorialogs/package.nix
++++ b/pkgs/by-name/vi/victorialogs/package.nix
+@@ -56,6 +56,11 @@ buildGoModule (finalAttrs: {
+   __darwinAllowLocalNetworking = true;
+ 
+   passthru = {
++    tests = {
++      inherit (nixosTests)
++        victorialogs
++        ;
++    };
+     updateScript = nix-update-script {
+       extraArgs = [ "--version-regex=(.*)-victorialogs" ];
+     };
