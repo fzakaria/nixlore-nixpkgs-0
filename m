@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromit-mpx: fix build on CMake 4.0
-Date: Sat, 11 Oct 2025 20:46:30 +0000
-Message-ID: <451113.r3327579139@nixpkgs.nixlore.dev>
-In-Reply-To: <451113@nixpkgs.nixlore.dev>
-References: <451113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: support for linux-aarch64 and Darwin platforms
+Date: Sat, 11 Oct 2025 20:47:20 +0000
+Message-ID: <451064.c3393648887@nixpkgs.nixlore.dev>
+In-Reply-To: <451064@nixpkgs.nixlore.dev>
+References: <451064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451113#pullrequestreview-3327579139
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451064#issuecomment-3393648887
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix, other than avoiding fetching the patch, this looks good.
+Have you tried `_7zz` instead of undmg? That error is also new for me but I recall seeing that once and I believe I switched to that.
