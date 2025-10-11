@@ -1,19 +1,21 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.{lix_2_93,git}.perl-bindings: init
-Date: Sat, 11 Oct 2025 06:39:33 +0000
-Message-ID: <435681.c3392984906@nixpkgs.nixlore.dev>
-In-Reply-To: <435681@nixpkgs.nixlore.dev>
-References: <435681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.8.5 -> 2.8.11, add completion, adopt
+Date: Sat, 11 Oct 2025 21:49:05 +0000
+Message-ID: <435943.c3393680204@nixpkgs.nixlore.dev>
+In-Reply-To: <435943@nixpkgs.nixlore.dev>
+References: <435943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435681#issuecomment-3392984906
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435943#issuecomment-3393680204
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not planning to invest any effort in fixing nix-serve against lix or changing the lix perl bindings, personally.
-
-Just took me a bit to wrap my head around all this, given that I'm simultaneously on *nixos-unstable* and *nixos-25.05*, and the CI failures I experienced on the former being new. However as you explained it does turn out that *nix-serve* did in fact not work on unstable, so fixing these attrs won't actually fix any software as far as I can tell (since *hydra* is a whole different story altogether).
-
-Never mind my earlier comments then ^^"
+This broke `nextcloud31Packages.apps.hmr_enabler.composerVendor`:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/w5fwl8xl9b6gbc0mdik2pjg5ggig2dfs-hmr_enabler-composer-vendor-0.drv':
+         specified: sha256-H+yxviMYc6AuerhYtcHRluRWdS1mmqcSMlN2Q24G1m8=
+            got:    sha256-KWvHgPeTLy/a6NusLpKBgYJWjSzc+MNF7cE5u31JqKs=
+```
+cc @onny
