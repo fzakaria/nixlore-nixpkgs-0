@@ -1,77 +1,62 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] priocpp: init at 0.0.0-unstable-2025-07-21
-Date: Sat, 11 Oct 2025 19:31:17 +0000
-Message-ID: <451098.patch.c9e543976052@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] strutcpp: init at 0-unstable-2025-07-21
+Date: Sat, 11 Oct 2025 19:31:18 +0000
+Message-ID: <451098.patch.28de29eff9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <451098@nixpkgs.nixlore.dev>
 References: <451098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/c9e543976052fedfed7780ca1c05cbdcbf8120f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098/commits/28de29eff9f61bd6704fa5097c27796d2d91c549
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/priocpp/package.nix | 54 +++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/pr/priocpp/package.nix
+ pkgs/by-name/st/strutcpp/package.nix | 39 ++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/st/strutcpp/package.nix
 
-diff --git a/pkgs/by-name/pr/priocpp/package.nix b/pkgs/by-name/pr/priocpp/package.nix
+diff --git a/pkgs/by-name/st/strutcpp/package.nix b/pkgs/by-name/st/strutcpp/package.nix
 new file mode 100644
-index 000000000000..d2518f9bee89
+index 000000000000..f15f2bfaa1be
 --- /dev/null
-+++ b/pkgs/by-name/pr/priocpp/package.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/st/strutcpp/package.nix
+@@ -0,0 +1,39 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
 +  cmake,
-+  pkg-config,
-+  fmt,
 +  gtest,
-+  logmich,
 +  tinycmmc,
-+  jsoncpp,
-+  sexp-cpp,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "priocpp";
-+  version = "0.0.0-unstable-2025-07-21";
++  pname = "strutcpp";
++  version = "0-unstable-2025-07-21";
 +
 +  src = fetchFromGitHub {
 +    owner = "Grumbel";
-+    repo = "priocpp";
-+    rev = "b2664449adcaed93f609e3ea1fb68f8295390ce9";
-+    sha256 = "sha256-tn0UNK+rQQPpSgTexOKyROOvX6ynEHFUj+gk11dlh/8=";
++    repo = "strutcpp";
++    rev = "3c9cbf6cd0e09b34e464a0ff01aca99290d79870";
++    sha256 = "sha256-pyLNbjvhGjEOGcj4Krtcm/Rms2rvBfWD1lqrEmm7gnI=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+  propagatedBuildInputs = [
-+    fmt
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [
 +    gtest
-+    logmich
 +    tinycmmc
-+    jsoncpp
-+    sexp-cpp
 +  ];
 +
 +  cmakeFlags = [
-+    "-DBUILD_EXTRA=ON"
 +    "-DBUILD_TESTS=ON"
-+    "-DPRIO_USE_JSONCPP=ON"
-+    "-DPRIO_USE_SEXPCPP=ON"
 +  ];
 +
 +  doCheck = true;
 +
 +  meta = {
-+    description = "Property I/O for C++";
++    description = "Collection of string utilities";
 +    maintainers = [ lib.maintainers.SchweGELBin ];
 +    platforms = lib.platforms.linux;
 +    license = lib.licenses.free;
