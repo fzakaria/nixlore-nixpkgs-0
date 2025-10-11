@@ -1,33 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyinstaller-versionfile: fix build
-Date: Sat, 11 Oct 2025 22:22:31 +0000
-Message-ID: <451156.patch.c98e04fffc47@nixpkgs.nixlore.dev>
-In-Reply-To: <451156@nixpkgs.nixlore.dev>
-References: <451156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages.apps.hmr_enabler: fix vendorHash
+Date: Sat, 11 Oct 2025 22:22:42 +0000
+Message-ID: <451148.c3393700842@nixpkgs.nixlore.dev>
+In-Reply-To: <451148@nixpkgs.nixlore.dev>
+References: <451148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451156/commits/c98e04fffc4702cfaf90415b8592fcdaa10e7692
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451148#issuecomment-3393700842
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyinstaller-versionfile/default.nix        | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-index 2962ea7b3004..295894446e06 100644
---- a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-+++ b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-@@ -20,6 +20,10 @@ buildPythonPackage rec {
-     hash = "sha256-UNrXP5strO6LIkIM3etBo1+Vm+1lR5wF0VfKtZYRoYc=";
-   };
- 
-+  preBuild = ''
-+    touch requirements.txt
-+  '';
-+
-   propagatedBuildInputs = [
-     packaging
-     jinja2
+Now the question is, as always, does anybody have the old store-path so we can make sure this is just a tooling problem and not something worse?
