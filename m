@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nebula: 1.9.6 -> 1.9.7
-Date: Sat, 11 Oct 2025 08:05:30 +0000
-Message-ID: <450929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: 1.9.6 -> 1.9.7
+Date: Sat, 11 Oct 2025 08:05:31 +0000
+Message-ID: <450766.c3393046355@nixpkgs.nixlore.dev>
+In-Reply-To: <450766@nixpkgs.nixlore.dev>
+References: <450766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450766#issuecomment-3393046355
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #450766.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450929
-base-commit: 54fb1628f3fa26e0e22a60e464fb3b380f6080cf
+Successfully created backport PR for `release-25.05`:
+- #450929
