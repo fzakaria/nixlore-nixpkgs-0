@@ -1,53 +1,39 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pocl: 7.0-unstable-2025-09-30 -> 7.1; cleanup
-Date: Sat, 11 Oct 2025 10:51:22 +0000
-Message-ID: <450965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pocl: 7.0-unstable-2025-09-30 -> 7.1
+Date: Sat, 11 Oct 2025 10:51:23 +0000
+Message-ID: <450965.patch.a9c117801477@nixpkgs.nixlore.dev>
+In-Reply-To: <450965@nixpkgs.nixlore.dev>
+References: <450965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450965/commits/a9c11780147765e5116ce603e5715fd503cb9d67
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/po/pocl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450965
-base-commit: 2c9baf8fa14ba226acbf1b509193083e0dc218c6
+diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
+index 24289dcd6eba..02757f7d4557 100644
+--- a/pkgs/by-name/po/pocl/package.nix
++++ b/pkgs/by-name/po/pocl/package.nix
+@@ -41,13 +41,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pocl";
+-  version = "7.0-unstable-2025-09-30";
++  version = "7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pocl";
+     repo = "pocl";
+-    rev = "f24d07da32bdd639538d3016cad2ab920cd16ce3";
+-    hash = "sha256-D7sMZ2B7Ex840ZhM07nrdnlek0HhI5GkvUNA4k5hsPk=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bS6vTIjLO7YLs7qYLKW0cYYbEJ/hRS/+IjjAKbkj8ac=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
