@@ -1,72 +1,55 @@
-From: "Arif Er" <arifer612@proton.me>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/etesync-dav: refactor hardcoded data directory to a user option
-Date: Sat, 11 Oct 2025 08:12:52 +0000
-Message-ID: <450932.patch.ae6371d0bed0@nixpkgs.nixlore.dev>
-In-Reply-To: <450932@nixpkgs.nixlore.dev>
-References: <450932@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/90] various: replace `types.str` -> `types.path`
+Date: Sat, 11 Oct 2025 08:15:23 +0000
+Message-ID: <450933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450932/commits/ae6371d0bed071c571ba13e1534437e2e8aa4e0c
-X-GitHub-Login: arifer612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit refactors the hardcoded ETESYNC_DATA_DIR value to a declarative user
-option, defaulting to /var/lib/etesync-dav. This exists because the user should
-be allowed to declaratively configure the (name of the) directory where the data
-files for EteSync-DAV should go.
----
- nixos/modules/services/misc/etesync-dav.nix | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Built `htmlDocs.nixosManual.x86_64-linux` to ensure eval is still good.
 
-diff --git a/nixos/modules/services/misc/etesync-dav.nix b/nixos/modules/services/misc/etesync-dav.nix
-index a65af995036e..86fb6ecf8370 100644
---- a/nixos/modules/services/misc/etesync-dav.nix
-+++ b/nixos/modules/services/misc/etesync-dav.nix
-@@ -13,6 +13,19 @@ in
- 
-     package = lib.mkPackageOption pkgs "etesync-dav" { };
- 
-+    dataDir = lib.mkOption {
-+      type = lib.types.str // {
-+        check =
-+          dir:
-+          if (lib.hasPrefix "/var/lib/" dir) then
-+            true
-+          else
-+            throw "The option config.services.etesync-dav.dataDir has to be a directory in \"/var/lib/\", not ${dir}.";
-+      };
-+      default = "/var/lib/etesync-dav";
-+      description = "Directory to store the EteSync-DAV data.";
-+    };
-+
-     host = lib.mkOption {
-       type = lib.types.str;
-       default = "localhost";
-@@ -71,21 +84,21 @@ in
-         ETESYNC_LISTEN_ADDRESS = cfg.host;
-         ETESYNC_LISTEN_PORT = toString cfg.port;
-         ETESYNC_URL = cfg.apiUrl;
--        ETESYNC_DATA_DIR = "/var/lib/etesync-dav";
-+        ETESYNC_DATA_DIR = cfg.dataDir;
-       };
- 
-       serviceConfig = {
-         Type = "simple";
-         DynamicUser = true;
--        StateDirectory = "etesync-dav";
-+        StateDirectory = (lib.strings.removePrefix "/var/lib/" cfg.dataDir);
-         ExecStart = "${cfg.package}/bin/etesync-dav";
-         ExecStartPre = lib.mkIf (cfg.sslCertificate != null || cfg.sslCertificateKey != null) (
-           pkgs.writers.writeBash "etesync-dav-copy-keys" ''
-             ${lib.optionalString (cfg.sslCertificate != null) ''
--              cp ${toString cfg.sslCertificate} $STATE_DIRECTORY/etesync.crt
-+              cp ${toString cfg.sslCertificate} ${cfg.dataDir}/etesync.crt
-             ''}
-             ${lib.optionalString (cfg.sslCertificateKey != null) ''
--              cp ${toString cfg.sslCertificateKey} $STATE_DIRECTORY/etesync.key
-+              cp ${toString cfg.sslCertificateKey} ${cfg.dataDir}/etesync.key
-             ''}
-           ''
-         );
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450933
+base-commit: 95cf4c94a4f3617a67f49004e8d5acbcb0bea60b
