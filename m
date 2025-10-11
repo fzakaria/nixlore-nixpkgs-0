@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
-Date: Sat, 11 Oct 2025 17:27:40 +0000
-Message-ID: <450872.closed.1760203660@nixpkgs.nixlore.dev>
-In-Reply-To: <450872@nixpkgs.nixlore.dev>
-References: <450872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev24 -> 1.8.dev25
+Date: Sat, 11 Oct 2025 17:37:03 +0000
+Message-ID: <451052.c3393533891@nixpkgs.nixlore.dev>
+In-Reply-To: <451052@nixpkgs.nixlore.dev>
+References: <451052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450872
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451052#issuecomment-3393533891
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is again incorrect, but closing it will just cause another PR to be opened. We need either #443368 or to manually disable automatic updates.
