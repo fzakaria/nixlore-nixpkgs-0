@@ -1,15 +1,17 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solvespace: fix cmake build for versions before 3.2
-Date: Sat, 11 Oct 2025 18:57:34 +0000
-Message-ID: <450801.closed.1760209054@nixpkgs.nixlore.dev>
-In-Reply-To: <450801@nixpkgs.nixlore.dev>
-References: <450801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pimsync: 0.4.4 -> 0.5.4
+Date: Sat, 11 Oct 2025 18:59:24 +0000
+Message-ID: <450789.r3327529945@nixpkgs.nixlore.dev>
+In-Reply-To: <450789@nixpkgs.nixlore.dev>
+References: <450789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450801
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450789#pullrequestreview-3327529945
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>
