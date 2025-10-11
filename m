@@ -1,56 +1,53 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debian-devscripts: 2.25.15+deb13u1 -> 2.25.19
-Date: Sat, 11 Oct 2025 09:31:27 +0000
-Message-ID: <450946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debian-devscripts: 2.25.15+deb13u1 -> 2.25.19
+Date: Sat, 11 Oct 2025 09:31:28 +0000
+Message-ID: <450946.patch.df216223b36d@nixpkgs.nixlore.dev>
+In-Reply-To: <450946@nixpkgs.nixlore.dev>
+References: <450946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450946/commits/df216223b36d0fdfa1f28548869996a4f3343db9
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://salsa.debian.org/debian/devscripts/-/tags/v2.25.19
-https://salsa.debian.org/debian/devscripts/-/compare/v2.25.15+deb13u1...v2.25.19
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/de/debian-devscripts/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450946
-base-commit: ab6a5ee712f9ba9a61c203394530cac12ef6bb64
+diff --git a/pkgs/by-name/de/debian-devscripts/package.nix b/pkgs/by-name/de/debian-devscripts/package.nix
+index 089ea98cbbfe..f0c27ba249f0 100644
+--- a/pkgs/by-name/de/debian-devscripts/package.nix
++++ b/pkgs/by-name/de/debian-devscripts/package.nix
+@@ -30,14 +30,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "debian-devscripts";
+-  version = "2.25.15+deb13u1";
++  version = "2.25.19";
+ 
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "debian";
+     repo = "devscripts";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-szyVLpeIQozPXwBgL4nIYog4znUzweIt8q7nczo5q+g=";
++    hash = "sha256-xRWWdM2l1F1Z7U+ThxWvH5wL2ZY+sR8+Jx6h/7mo9dQ=";
+   };
+ 
+   patches = [
+@@ -136,7 +136,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s pts-subscribe $out/bin/pts-unsubscribe
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
++  };
+ 
+   meta = {
+     description = "Debian package maintenance scripts";
