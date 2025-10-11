@@ -1,21 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rvvm: 0.6 -> 0.6-unstable-2025-10-02, add dramforever as maintainer, add updateScript
-Date: Sat, 11 Oct 2025 07:49:39 +0000
-Message-ID: <450920.rc2422574626@nixpkgs.nixlore.dev>
-In-Reply-To: <450920.patch.f15b920bae66@nixpkgs.nixlore.dev>
-References: <450920@nixpkgs.nixlore.dev> <450920.patch.f15b920bae66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.9.0 -> 0.9.2
+Date: Sat, 11 Oct 2025 07:51:17 +0000
+Message-ID: <450911.r3326784747@nixpkgs.nixlore.dev>
+In-Reply-To: <450911@nixpkgs.nixlore.dev>
+References: <450911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450920#discussion_r2422574626
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450911#pullrequestreview-3326784747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rv/rvvm/package.nix b/pkgs/by-name/rv/rvvm/package.nix
-> @@ -64,7 +60,10 @@ stdenv.mkDerivation rec {
->        mpl20
->      ];
->      platforms = platforms.linux ++ platforms.darwin;
+Approved.
 
-Oh, I should probably gate some deps with `lib.meta.availableOn`
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
