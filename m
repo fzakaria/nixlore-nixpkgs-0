@@ -1,16 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libraspberrypi: 0-unstable-2022-06-16 -> 0-unstable-2024-12-23
-Date: Sat, 11 Oct 2025 13:07:17 +0000
-Message-ID: <449772.r3327144494@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 13:14:02 +0000
+Message-ID: <449772.c3393319634@nixpkgs.nixlore.dev>
 In-Reply-To: <449772@nixpkgs.nixlore.dev>
 References: <449772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449772#pullrequestreview-3327144494
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449772#issuecomment-3393319634
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer patches over cmake flags in archived repos, that is were #450828 has an advantage.
-But the version update looks good to me.
+I have no opinion on which solution is better.
+
+But we definitely need to merge one of these to resolve the build failure
