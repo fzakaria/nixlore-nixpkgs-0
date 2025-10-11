@@ -1,28 +1,57 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mstruebing" <mstruebing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Sat, 11 Oct 2025 13:18:03 +0000
-Message-ID: <450864.rc2422833316@nixpkgs.nixlore.dev>
-In-Reply-To: <450864.rc2422679485@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev> <450864.rc2422679485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-search-cli: 0.2-unstable-2024-09-24 -> 0.3-unstable-2025-12-03
+Date: Sat, 11 Oct 2025 13:19:06 +0000
+Message-ID: <450993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2422833316
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450993
+X-GitHub-Login: mstruebing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/get-teams.sh b/ci/get-teams.sh
+nix-search-cli: 0.2-unstable-2024-09-24 -> v0.3+commit.8ecb614
 
-> "Value judgement" here is how you might value the testability/development workflow of node better, but I value the simplicity/runnability of bash more. There's more arguments to be made for either, but there's no clear winner, and our [community values](https://nixos.org/values/) also don't give a clear direction on this.
+Update the nix-search-cli package.
 
-This is no value judgement. Testability or the development workflow are not even the primary reasons, why we started the migration - we didn't have any of that initially, and testability was actually *worse* than with bash scripts.
+## Things done
 
-The main reasons were:
-- Writing CI stuff in bash is more risky in terms of injection - while this *can* be abused with github-script, too, it's far less likely because it's not common at all.
-- Reducing the dependency footprint on other actions is easier to do when we use github-script throughout - because some thing are much easier to implement in github-script compared to bash.
-- Not sure whether there were more, it's been a while. But in general, the github-script code is also much easier to read and understand, especially when things become more complex.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I have worked hard over months to increase the quality of GHA CI and one part of that was to rewrite stuff in github-script. Merging in new bash code works *against* all these goals.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-(this also applies to adding a new 3rd party dependency in `peter-evans/create-pull-request`, which we should not do if not absolutely required)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450993
+base-commit: 9ebfe6d2a73f14e4cb4b346356934214297eef7a
