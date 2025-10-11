@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] rocmPackages: clean up, reduce closure sizes
-Date: Sat, 11 Oct 2025 05:26:55 +0000
-Message-ID: <444860.r3326677427@nixpkgs.nixlore.dev>
-In-Reply-To: <444860@nixpkgs.nixlore.dev>
-References: <444860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jugglinglab: add desktop entry
+Date: Sat, 11 Oct 2025 05:57:28 +0000
+Message-ID: <444855.c3392957004@nixpkgs.nixlore.dev>
+In-Reply-To: <444855@nixpkgs.nixlore.dev>
+References: <444855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860#pullrequestreview-3326677427
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444855#issuecomment-3392957004
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2584
