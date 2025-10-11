@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedink: 1.08.20121209 -> 109.6, add maintainer
-Date: Sat, 11 Oct 2025 09:38:55 +0000
-Message-ID: <448928.r3326928800@nixpkgs.nixlore.dev>
-In-Reply-To: <448928@nixpkgs.nixlore.dev>
-References: <448928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: 3.10.0 -> 3.11.0-rc.0
+Date: Sat, 11 Oct 2025 09:45:31 +0000
+Message-ID: <449024.closed.1760175931@nixpkgs.nixlore.dev>
+In-Reply-To: <449024@nixpkgs.nixlore.dev>
+References: <449024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448928#pullrequestreview-3326928800
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449024
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Closed without merging.
