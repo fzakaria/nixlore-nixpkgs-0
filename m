@@ -1,23 +1,25 @@
-From: "Daviey" <Daviey@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conduit: fix reproducibility by not leaking kernel version
-Date: Sat, 11 Oct 2025 14:31:19 +0000
-Message-ID: <450843.rc2422906498@nixpkgs.nixlore.dev>
-In-Reply-To: <450843.rc2422683625@nixpkgs.nixlore.dev>
-References: <450843@nixpkgs.nixlore.dev> <450843.rc2422683625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
+Date: Sat, 11 Oct 2025 14:32:11 +0000
+Message-ID: <450804.rc2422906745@nixpkgs.nixlore.dev>
+In-Reply-To: <450804.rc2422852777@nixpkgs.nixlore.dev>
+References: <450804@nixpkgs.nixlore.dev> <450804.rc2422852777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450843#discussion_r2422906498
-X-GitHub-Login: Daviey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#discussion_r2422906745
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/conduit/package.nix b/pkgs/by-name/co/conduit/package.nix
-> @@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    cmakeFlags = [
-> +    # Don't leak kernel version into the build output for reproducibility
-> +    "-DCMAKE_SYSTEM_VERSION="
+> diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
+> @@ -109,6 +109,16 @@
+>        "agpl"
+>      ]
+>    },
+> +  "gpoddersync": {
+> +    "hash": "sha256-sRbfbybE+/GocBm5IA4ws0v33Zn65VypwjLoiSGXb8k=",
+> +    "url": "https://github.com/thrillfall/nextcloud-gpodder/releases/download/3.13/gpoddersync.tar.gz",
+> +    "version": "3.12.0",
 
-Good thinking!
+Fixed in last push
