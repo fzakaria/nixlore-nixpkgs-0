@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python313Packages.aioamazondevices: 6.2.8 -> 6.4.0
-Date: Sat, 11 Oct 2025 03:45:37 +0000
-Message-ID: <450580.reopened.1760154337@nixpkgs.nixlore.dev>
-In-Reply-To: <450580@nixpkgs.nixlore.dev>
-References: <450580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: Unpin icu, fix build
+Date: Sat, 11 Oct 2025 03:46:45 +0000
+Message-ID: <450887.r3326594670@nixpkgs.nixlore.dev>
+In-Reply-To: <450887@nixpkgs.nixlore.dev>
+References: <450887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450580
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450887#pullrequestreview-3326594670
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: somasis <somasis@users.noreply.github.com>
