@@ -1,27 +1,21 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dolibarr: support PostgreSQL + H2O
-Date: Sat, 11 Oct 2025 09:40:36 +0000
-Message-ID: <449173.rc2422689038@nixpkgs.nixlore.dev>
-In-Reply-To: <449173.rc2422616280@nixpkgs.nixlore.dev>
-References: <449173@nixpkgs.nixlore.dev> <449173.rc2422616280@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 09:48:12 +0000
+Message-ID: <449173.r3326934940@nixpkgs.nixlore.dev>
+In-Reply-To: <449173@nixpkgs.nixlore.dev>
+References: <449173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449173#discussion_r2422689038
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449173#pullrequestreview-3326934940
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
-> @@ -427,17 +519,23 @@ in
-> [...]
-> +        users = {
-> +          dolibarr = mkIf (cfg.user == "dolibarr") {
-> +            isSystemUser = true;
-> +            group = cfg.group;
-> +          };
-> +        }
-> +        // lib.optionalAttrs (cfg.h2o != null) {
-> +          "${config.services.h2o.group}".extraGroups = [ cfg.group ];
+Approved.
 
-Yes, this was a mistake.
+LGTM! Thanks for this!
+
+Have you been able to deploy it and test it on a real system?
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
