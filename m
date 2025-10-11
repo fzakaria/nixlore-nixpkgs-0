@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.auditwheel: 6.4.0 -> 6.4.2
-Date: Wed, 08 Oct 2025 20:08:02 +0000
-Message-ID: <430603.merged.1759954082@nixpkgs.nixlore.dev>
-In-Reply-To: <430603@nixpkgs.nixlore.dev>
-References: <430603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh{,_hpn,_gssapi}: use PAM_RHOST patch from fedora
+Date: Sat, 11 Oct 2025 08:04:39 +0000
+Message-ID: <430737.c3393045751@nixpkgs.nixlore.dev>
+In-Reply-To: <430737@nixpkgs.nixlore.dev>
+References: <430737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430603
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430737#issuecomment-3393045751
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89cdcd12c48b97beace9a9738f39796c635ae0a5.
+This will be fixed by #450658.
