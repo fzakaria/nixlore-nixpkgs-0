@@ -1,39 +1,101 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Sat, 11 Oct 2025 01:15:03 +0000
-Message-ID: <450864@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] maintainers/scripts/feature-freeze-teams.pl: Use GitHub CLI
+Date: Sat, 11 Oct 2025 01:15:04 +0000
+Message-ID: <450864.patch.264ca1239775@nixpkgs.nixlore.dev>
+In-Reply-To: <450864@nixpkgs.nixlore.dev>
+References: <450864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864/commits/264ca123977512396408e9ccd69fc5326e7dac5b
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This implements the basis of https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3366610483 by:
-- Adding a workflow that runs weekly to synchronise all teams with Nixpkgs access to the `maintainers/github-teams.json` file
-- Populating the `.members`, `.shortName` and `.description` of `lib.teams` that have `.github` set based on `github-teams.json`
-- Adding an automatically populated `.githubMaintainer` field containing contact information of the GitHub team maintainers, making it easier to know who to ask to join such a team
-
-In order to bring the state of `lib.teams` in sync with GitHub, I compared the outputs of the two and made two commits to update either `lib.teams` or `github-teams.json`, see commit messages for details.
-
-## TODO
-
-- [x] Test the workflow: https://github.com/infinisil-test-org/nixpkgs/pull/47
-- [x] Make all the changes listed in the "maintainers/github-teams.json: Manual adjustment of necessary changes" commit subject
-- [x] Make sure `lib/tests/teams.nix` works
-- [x] Code owners (especially for `maintainers/github-teams.json`, somebody needs to merge the updates)
-- [x] Docs
-- [x] Check performance
-- [x] Test that CI fails when a GitHub user part of a team doesn't have a maintainers entry 
-
+Makes it much easier and less involved to run
 ---
+ maintainers/scripts/feature-freeze-teams.pl | 39 ++++++---------------
+ 1 file changed, 10 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/450864
-base-commit: 7eef49b53a6dcae362ce38eec8e8db232243b802
+diff --git a/maintainers/scripts/feature-freeze-teams.pl b/maintainers/scripts/feature-freeze-teams.pl
+index 7d7574837ed7..4fdd8aab8f2b 100755
+--- a/maintainers/scripts/feature-freeze-teams.pl
++++ b/maintainers/scripts/feature-freeze-teams.pl
+@@ -1,11 +1,11 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i perl -p perl -p perlPackages.JSON perlPackages.LWPUserAgent perlPackages.LWPProtocolHttps perlPackages.TermReadKey
++#!nix-shell -i perl -p perl -p perlPackages.JSON github-cli
+ 
+ # This script generates a list of teams to ping for the Feature Freeze announcement on Discourse.
+ # It's intended to be used by Release Managers before creating such posts.
+ #
+-# The script interactively reads a GitHub username and a corresponding GitHub Personal Access token.
+-# This is required to access the GitHub Teams API so the token needs at least the read:org privilege.
++# The script uses the credentials from the GitHub CLI (gh)
++# This is required to access the GitHub Teams API so it needs at least the read:org privilege.
+ 
+ ## no critic (InputOutput::RequireCheckedSyscalls, InputOutput::ProhibitBacktickOperators)
+ use strict;
+@@ -14,39 +14,21 @@ use Carp;
+ use Cwd 'abs_path';
+ use File::Basename;
+ use JSON qw(decode_json);
+-use LWP::UserAgent;
+-use Term::ReadKey qw(ReadLine ReadMode);
+ 
+ sub github_team_members {
+-    my ($team_name, $username, $token) = @_;
++    my ($team_name) = @_;
+     my @ret;
+ 
+-    my $req = HTTP::Request->new('GET', "https://api.github.com/orgs/NixOS/teams/$team_name/members", [ 'Accept' => 'application/vnd.github.v3+json' ]);
+-    $req->authorization_basic($username, $token);
+-    my $response = LWP::UserAgent->new->request($req);
+-
+-    if ($response->is_success) {
+-        my $content = decode_json($response->decoded_content);
+-        foreach (@{$content}) {
+-            push @ret, $_->{'login'};
+-        }
+-    } else {
+-        print {*STDERR} "!! Requesting members of GitHub Team '$team_name' failed: " . $response->status_line;
++    my $content = decode_json(`gh api orgs/NixOS/teams/$team_name/members`);
++    foreach (@{$content}) {
++        push @ret, $_->{'login'};
+     }
+ 
+     return \@ret;
+ }
+ 
+-# Read GitHub credentials
+-print {*STDERR} 'GitHub username: ';
+-my $github_user = ReadLine(0);
+-ReadMode('noecho');
+-print {*STDERR} 'GitHub personal access token (no echo): ';
+-my $github_token = ReadLine(0);
+-ReadMode('restore');
+-print {*STDERR} "\n";
+-chomp $github_user;
+-chomp $github_token;
++`gh auth status` or die "`gh` comes from `pkgs.github-cli`, or in one command:
++nix-shell -p github-cli --run 'gh auth login'\n";
+ 
+ # Read nix output
+ my $nix_version = `nix --version`;
+@@ -60,7 +42,6 @@ if ($nix_version =~ m/2[.]3[.]/msx) {
+ my $data = decode_json($out);
+ 
+ # Process teams
+-print {*STDERR} "\n";
+ while (my ($team_nix_key, $team_config) = each %{$data}) {
+     # Ignore teams that don't want to be or can't be pinged
+     if (not defined $team_config->{enableFeatureFreezePing} or not $team_config->{enableFeatureFreezePing}) {
+@@ -76,7 +57,7 @@ while (my ($team_nix_key, $team_config) = each %{$data}) {
+     my @github_members;
+     if (defined $team_config->{github}) {
+         print {*STDERR} " \@NixOS/$team_config->{github}";
+-        push @github_members, @{github_team_members($team_config->{github}, $github_user, $github_token)};
++        push @github_members, @{github_team_members($team_config->{github})};
+     }
+     my %github_members = map { $_ => 1 } @github_members;
+     # Members
