@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Sat, 11 Oct 2025 16:52:08 +0000
-Message-ID: <450602.c3393496934@nixpkgs.nixlore.dev>
-In-Reply-To: <450602@nixpkgs.nixlore.dev>
-References: <450602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vrcx: make more overridable
+Date: Sat, 11 Oct 2025 16:52:48 +0000
+Message-ID: <451037.r3327469025@nixpkgs.nixlore.dev>
+In-Reply-To: <451037@nixpkgs.nixlore.dev>
+References: <451037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#issuecomment-3393496934
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037#pullrequestreview-3327469025
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The amount of rebuilds is below the standard amount of rebuilds necessitating going through staging, and from my knowledge of the packages that depend on `python3.pkgs.tree-sitter`, these packages are not very expensive to build, so I think I'll keep it targeting `master`, also to keep things simpler.
+Approved.
+
+Reviewed-by: ShyAssassin <ShyAssassin@users.noreply.github.com>
