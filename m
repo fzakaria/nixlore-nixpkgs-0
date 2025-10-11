@@ -1,20 +1,15 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
-Date: Sat, 11 Oct 2025 10:44:33 +0000
-Message-ID: <450804.c3393193107@nixpkgs.nixlore.dev>
-In-Reply-To: <450804@nixpkgs.nixlore.dev>
-References: <450804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-cli: 2.3.8 -> 2.3.13
+Date: Sat, 11 Oct 2025 10:44:41 +0000
+Message-ID: <450903.merged.1760179481@nixpkgs.nixlore.dev>
+In-Reply-To: <450903@nixpkgs.nixlore.dev>
+References: <450903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#issuecomment-3393193107
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450903
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450804`
-Commit: `55160731f4fa8d2d80920166f96d40d1f02a3dbb`
+Merged into master as 2c9baf8fa14ba226acbf1b509193083e0dc218c6.
