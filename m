@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2025.2.1.3 -> 2025.2.1.5
-Date: Sat, 11 Oct 2025 03:05:48 +0000
-Message-ID: <450879.patch.f679da704aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <450879@nixpkgs.nixlore.dev>
-References: <450879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
+Date: Sat, 11 Oct 2025 03:12:17 +0000
+Message-ID: <450865.c3392844065@nixpkgs.nixlore.dev>
+In-Reply-To: <450865@nixpkgs.nixlore.dev>
+References: <450865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450879/commits/f679da704aa507fcfc8d66cdce22f615bab22273
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450865#issuecomment-3392844065
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index dcf89cbac870..bf552b073508 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -24,8 +24,8 @@ let
-     sha256Hash = "sha256-KrKUsA7wFeI7IBa9VOp+MERqWIiMnNzLFO8oF0rCiIw=";
-   };
-   latestVersion = {
--    version = "2025.2.1.3"; # "Android Studio Otter | 2025.2.1 Canary 3"
--    sha256Hash = "sha256-McgPREXfErJ6vcHPKlAC4EVf61QedMV6J643LM5N7Wg=";
-+    version = "2025.2.1.5"; # "Android Studio Otter | 2025.2.1 Canary 5"
-+    sha256Hash = "sha256-Slpp29OMpG4i/9ykYBF/KMwnBgOTSuqObZrfdcMfDbQ=";
-   };
- in
- {
+aarch64 is broken because of `pie` hardening. I could drop it here but since staging is fixing it [here](https://github.com/NixOS/nixpkgs/pull/449771/files#diff-052b5c96818e738eebe85a5b54a4bc08defaf604f70c43807854f33df318b4b2) it's probably better to leave it untouched to avoid a risk of unnecessary conflicts on merge.
