@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.meta.pyrefly: init at 0.36.2
-Date: Sat, 11 Oct 2025 10:31:25 +0000
-Message-ID: <450445.c3393167470@nixpkgs.nixlore.dev>
-In-Reply-To: <450445@nixpkgs.nixlore.dev>
-References: <450445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK31/wxGTK32: disable withWebKit on RiscV
+Date: Sat, 11 Oct 2025 10:38:25 +0000
+Message-ID: <450355.closed.1760179105@nixpkgs.nixlore.dev>
+In-Reply-To: <450355@nixpkgs.nixlore.dev>
+References: <450355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450445#issuecomment-3393167470
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450355
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't believe you tested this extension.
+Closed without merging.
