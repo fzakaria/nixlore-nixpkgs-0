@@ -1,24 +1,41 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
-Date: Sat, 11 Oct 2025 15:50:25 +0000
-Message-ID: <450804.c3393441780@nixpkgs.nixlore.dev>
-In-Reply-To: <450804@nixpkgs.nixlore.dev>
-References: <450804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agdaPackages.generic: drop
+Date: Sat, 11 Oct 2025 15:50:56 +0000
+Message-ID: <451038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#issuecomment-3393441780
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451038
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why are there two commits?
+Has been marked broken since 2021, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
 
-Because you asked me to run https://github.com/NixOS/nixpkgs/pull/450804#pullrequestreview-3326158313, which touches other packages.
-Without further context, abiding the https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md (since it touches other packages), that's what made sense to me.
+* Package drops:
+  * [X] `pkgs/top-level/aliases.nix` (or language-specific alias) entry added.
+* [ ] <s>0 rebuilds verified</s> Rebuilds docs.
+* [X] <s>`rg ${pname}`</s> `rg 'agda.*generic'` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Is there some documented instruction I've missed somewhere?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-I can just squash the commits, but I'm awaiting https://github.com/thrillfall/nextcloud-gpodder/pull/206 as [requested by you](https://github.com/NixOS/nixpkgs/pull/450804#discussion_r2422967792).
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451038
+base-commit: 64e9e151e34be8ce0d6dc419711100496595f928
