@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walker: 0.13.26 -> 2.2.0
-Date: Sat, 11 Oct 2025 11:53:17 +0000
-Message-ID: <449843.c3393236249@nixpkgs.nixlore.dev>
-In-Reply-To: <449843@nixpkgs.nixlore.dev>
-References: <449843@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rubyPackages_3_3.nokogiri
+Date: Sat, 11 Oct 2025 11:54:10 +0000
+Message-ID: <449970.c3393236833@nixpkgs.nixlore.dev>
+In-Reply-To: <449970@nixpkgs.nixlore.dev>
+References: <449970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449843#issuecomment-3393236249
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3393236833
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/450973
+@felixsinger maybe a longshot but do you have any ideas here?
