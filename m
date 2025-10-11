@@ -1,19 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phd2: fix build, use system libraries
-Date: Sat, 11 Oct 2025 17:59:48 +0000
-Message-ID: <450835.c3393549339@nixpkgs.nixlore.dev>
-In-Reply-To: <450835@nixpkgs.nixlore.dev>
-References: <450835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: skip pre-releases in update script
+Date: Sat, 11 Oct 2025 18:01:02 +0000
+Message-ID: <450931.merged.1760205662@nixpkgs.nixlore.dev>
+In-Reply-To: <450931@nixpkgs.nixlore.dev>
+References: <450931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450835#issuecomment-3393549339
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450931
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Very most likely, cmake4 didn't broke the build, but still thanks for the patch.
-
-It broke the bundled gtest which had `cmake_minimum_required(VERSION 2.6.2)`. That is why I changed it to use the system packages where possible.
-
-Thanks for merging it!
+Merged into master as ce2aa679249cd4bc89a756db02e2e4d6c4d47f87.
