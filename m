@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.11 -> 2.0.13
-Date: Sat, 11 Oct 2025 18:47:47 +0000
-Message-ID: <450398.closed.1760208467@nixpkgs.nixlore.dev>
-In-Reply-To: <450398@nixpkgs.nixlore.dev>
-References: <450398@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libreoffice-unwrapped
+Date: Sat, 11 Oct 2025 19:16:46 +0000
+Message-ID: <450114.c3393602079@nixpkgs.nixlore.dev>
+In-Reply-To: <450114@nixpkgs.nixlore.dev>
+References: <450114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450398
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450114#issuecomment-3393602079
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It seems to be fixed on current master (0b4defa2584313f3b781240b29d61f6f9f7e0df3). The hydra link in your description also confirms it.
