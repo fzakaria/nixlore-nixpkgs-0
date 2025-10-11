@@ -1,110 +1,17 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vrcx: make overridable
-Date: Sat, 11 Oct 2025 15:49:38 +0000
-Message-ID: <451037.patch.dde0028ad289@nixpkgs.nixlore.dev>
-In-Reply-To: <451037@nixpkgs.nixlore.dev>
-References: <451037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tkinter: mark broken
+Date: Sat, 11 Oct 2025 15:49:48 +0000
+Message-ID: <450886.c3393441385@nixpkgs.nixlore.dev>
+In-Reply-To: <450886@nixpkgs.nixlore.dev>
+References: <450886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037/commits/dde0028ad289aaab7e9e43fc527ff98cc114b77a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450886#issuecomment-3393441385
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 991df1e96a49faf4d071b05559a8c55098c02ec7)
----
- pkgs/by-name/vr/vrcx/package.nix | 53 +++++++++++++++-----------------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+> This is presumably unnecessary since #442184 was merged?
 
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index c6f81c42fc2e..20cd2f40a8ff 100644
---- a/pkgs/by-name/vr/vrcx/package.nix
-+++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -11,10 +11,12 @@
-   stdenv,
- }:
- let
--  pname = "vrcx";
--  version = "2025.09.10";
-   dotnet = dotnetCorePackages.dotnet_9;
-   electron = electron_37;
-+in
-+buildNpmPackage (finalAttrs: {
-+  pname = "vrcx";
-+  version = "2025.09.10";
- 
-   src = fetchFromGitHub {
-     owner = "vrcx-team";
-@@ -23,29 +25,6 @@ let
-     hash = "sha256-7axYnsImG+VllQE1rhr8NmuMCm5t3bgNYGIIn9j2wMk=";
-   };
- 
--  backend = buildDotnetModule {
--    inherit version src;
--    pname = "${pname}-backend";
--
--    dotnet-sdk = dotnet.sdk;
--    dotnet-runtime = dotnet.runtime;
--    projectFile = "Dotnet/VRCX-Electron.csproj";
--
--    nugetDeps = ./deps.json;
--
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out/build/Electron
--      cp -r build/Electron/* $out/build/Electron/
--
--      runHook postInstall
--    '';
--  };
--in
--buildNpmPackage {
--  inherit pname version src;
--
-   npmDepsHash = "sha256-VFYWXPhZrg3q2PW4kWfVr5/DY8W6Uf1mvnwfB4mVBrs=";
-   npmFlags = [ "--ignore-scripts" ];
-   makeCacheWritable = true;
-@@ -76,7 +55,7 @@ buildNpmPackage {
-     mkdir -p "$out/share/vrcx"
-     cp -r build/*-unpacked/resources "$out/share/vrcx/"
-     mkdir -p "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
--    cp -r ${backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
-+    cp -r ${finalAttrs.passthru.backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
- 
-     makeWrapper '${electron}/bin/electron' "$out/bin/vrcx"  \
-       --add-flags "--ozone-platform-hint=auto"              \
-@@ -107,7 +86,25 @@ buildNpmPackage {
-   ];
- 
-   passthru = {
--    inherit backend;
-+    backend = buildDotnetModule {
-+      pname = "${finalAttrs.pname}-backend";
-+      inherit (finalAttrs) version src;
-+
-+      dotnet-sdk = dotnet.sdk;
-+      dotnet-runtime = dotnet.runtime;
-+      projectFile = "Dotnet/VRCX-Electron.csproj";
-+
-+      nugetDeps = ./deps.json;
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p $out/build/Electron
-+        cp -r build/Electron/* $out/build/Electron/
-+
-+        runHook postInstall
-+      '';
-+    };
-   };
- 
-   meta = {
-@@ -126,4 +123,4 @@ buildNpmPackage {
-     platforms = lib.platforms.linux;
-     broken = !stdenv.hostPlatform.isx86_64;
-   };
--}
-+})
+Oops. Reverting in https://github.com/NixOS/nixpkgs/pull/451036.
