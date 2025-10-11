@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/90] nixos/riemann-dash: `types.str` -> `types.path` for path options
-Date: Sat, 11 Oct 2025 08:15:51 +0000
-Message-ID: <450933.patch.fbd4cecdde7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/90] nixos/readarr: `types.str` -> `types.path` for path options
+Date: Sat, 11 Oct 2025 08:15:52 +0000
+Message-ID: <450933.patch.9e14860befc6@nixpkgs.nixlore.dev>
 In-Reply-To: <450933@nixpkgs.nixlore.dev>
 References: <450933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933/commits/fbd4cecdde7f621bc67f4ba230a0b61ff1c693d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933/commits/9e14860befc6f1070b84b1942a744d2702f6cd86
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/riemann-dash.nix | 2 +-
+ nixos/modules/services/misc/servarr/readarr.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/monitoring/riemann-dash.nix b/nixos/modules/services/monitoring/riemann-dash.nix
-index 1a713ab7e72f..5b5bfcb53846 100644
---- a/nixos/modules/services/monitoring/riemann-dash.nix
-+++ b/nixos/modules/services/monitoring/riemann-dash.nix
-@@ -39,7 +39,7 @@ in
-         '';
-       };
+diff --git a/nixos/modules/services/misc/servarr/readarr.nix b/nixos/modules/services/misc/servarr/readarr.nix
+index 3933ec0305f4..c8cffe8038d8 100644
+--- a/nixos/modules/services/misc/servarr/readarr.nix
++++ b/nixos/modules/services/misc/servarr/readarr.nix
+@@ -14,7 +14,7 @@ in
+       enable = lib.mkEnableOption "Readarr, a Usenet/BitTorrent ebook downloader";
+ 
        dataDir = lib.mkOption {
 -        type = lib.types.str;
 +        type = lib.types.path;
-         default = "/var/riemann-dash";
-         description = ''
-           Location of the riemann-base dir. The dashboard configuration file is
+         default = "/var/lib/readarr/";
+         description = "The directory where Readarr stores its data files.";
+       };
