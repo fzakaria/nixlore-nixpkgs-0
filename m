@@ -1,15 +1,15 @@
-From: "0hlov3" <0hlov3@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: KDF config is required
-Date: Sat, 11 Oct 2025 03:50:49 +0000
-Message-ID: <449803.closed.1760154649@nixpkgs.nixlore.dev>
-In-Reply-To: <449803@nixpkgs.nixlore.dev>
-References: <449803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hipblaslt: stop inlining war and peace in asm comments
+Date: Sat, 11 Oct 2025 04:44:47 +0000
+Message-ID: <449985.c3392905533@nixpkgs.nixlore.dev>
+In-Reply-To: <449985@nixpkgs.nixlore.dev>
+References: <449985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449803
-X-GitHub-Login: 0hlov3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449985#issuecomment-3392905533
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+My man.... That's why my build was taking too long and way too much space.
