@@ -1,27 +1,44 @@
 From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
-Date: Sat, 11 Oct 2025 10:29:30 +0000
-Message-ID: <449426.rc2422717559@nixpkgs.nixlore.dev>
-In-Reply-To: <449426.rc2421567979@nixpkgs.nixlore.dev>
-References: <449426@nixpkgs.nixlore.dev> <449426.rc2421567979@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 10:30:02 +0000
+Message-ID: <449426.c3393164851@nixpkgs.nixlore.dev>
+In-Reply-To: <449426@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2422717559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#issuecomment-3393164851
 X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -94,11 +94,21 @@ in
-> [...]
->          ]
-> +        # Hide nm-applet in COSMIC in favor of COSMIC's built-in network manager applet
-> +        ++ [
-> +          (networkmanagerapplet.overrideAttrs (oldAttrs: {
-> +            postPatch = (oldAttrs.postPatch or "") + ''
-> +              sed -i '/^NotShowIn=/ s/;*$/;COSMIC;/' nm-applet.desktop.in
-> +            '';
-> +          }))
+## `nixpkgs-review` result
 
-Done :heavy_check_mark:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 14 packages built:
+
+- budgie-control-center
+- budgie-control-center.debug
+- firewalld-gui
+- gnome-control-center
+- gnome-control-center.debug
+- networkmanagerapplet
+- networkmanagerapplet.man
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
