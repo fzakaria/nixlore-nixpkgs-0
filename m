@@ -1,40 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/90] nixos/ollama: `types.str` -> `types.path` for path options
-Date: Sat, 11 Oct 2025 08:15:24 +0000
-Message-ID: <450933.patch.8d1ab2a201dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/90] nixos/nzbhydra2: `types.str` -> `types.path` for path options
+Date: Sat, 11 Oct 2025 08:15:25 +0000
+Message-ID: <450933.patch.465de571dad4@nixpkgs.nixlore.dev>
 In-Reply-To: <450933@nixpkgs.nixlore.dev>
 References: <450933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933/commits/8d1ab2a201dc9bd683dcb8fbc33e553a38d55b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450933/commits/465de571dad4c4548e8b9437ea6fdd76dfa4559c
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/ollama.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/nzbhydra2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index 6c45952b8ce7..2cb7e6fafc0e 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -63,7 +63,7 @@ in
-       };
+diff --git a/nixos/modules/services/misc/nzbhydra2.nix b/nixos/modules/services/misc/nzbhydra2.nix
+index 5636f1a422a1..eab48ff8ec6b 100644
+--- a/nixos/modules/services/misc/nzbhydra2.nix
++++ b/nixos/modules/services/misc/nzbhydra2.nix
+@@ -14,7 +14,7 @@ in
+       enable = lib.mkEnableOption "NZBHydra2, Usenet meta search";
  
-       home = lib.mkOption {
--        type = types.str;
-+        type = types.path;
-         default = "/var/lib/ollama";
-         example = "/home/foo";
-         description = ''
-@@ -71,7 +71,7 @@ in
-         '';
+       dataDir = lib.mkOption {
+-        type = lib.types.str;
++        type = lib.types.path;
+         default = "/var/lib/nzbhydra2";
+         description = "The directory where NZBHydra2 stores its data files.";
        };
-       models = lib.mkOption {
--        type = types.str;
-+        type = types.path;
-         default = "${cfg.home}/models";
-         defaultText = "\${config.services.ollama.home}/models";
-         example = "/path/to/ollama/models";
