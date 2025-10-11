@@ -1,17 +1,15 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vrcx: make more overridable
-Date: Sat, 11 Oct 2025 16:52:48 +0000
-Message-ID: <451037.r3327469025@nixpkgs.nixlore.dev>
-In-Reply-To: <451037@nixpkgs.nixlore.dev>
-References: <451037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phd2: fix build, use system libraries
+Date: Sat, 11 Oct 2025 16:53:46 +0000
+Message-ID: <450835.merged.1760201626@nixpkgs.nixlore.dev>
+In-Reply-To: <450835@nixpkgs.nixlore.dev>
+References: <450835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037#pullrequestreview-3327469025
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450835
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ShyAssassin <ShyAssassin@users.noreply.github.com>
+Merged into master as b19fee0dc0d4ef5b3a887e3dcd7390f29b0e0df9.
