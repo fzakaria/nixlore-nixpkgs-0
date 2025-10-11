@@ -1,115 +1,63 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magnetophonDSP.ConstantDetuneChorus: drop
-Date: Sat, 11 Oct 2025 15:19:10 +0000
-Message-ID: <451029.patch.913713568f29@nixpkgs.nixlore.dev>
-In-Reply-To: <451029@nixpkgs.nixlore.dev>
-References: <451029@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vaultwarden_1.33.2_=E2=86=92_1.34.3?=
+Date: Sat, 11 Oct 2025 15:23:04 +0000
+Message-ID: <451030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451029/commits/913713568f29baff30182d11d00c55ad813177d4
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451030
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been marked broken for at least a full release cycle.
+### Nixpkgs version
 
-Dropping per RFC 180.
+- Stable (25.05)
+
+### Package name
+
+vaultwarden
+
+### Upstream version
+
+1.34.3
+
+### Nixpkgs version
+
+1.33.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Vaultwarden 1.34.0 introduced a important fix: https://github.com/dani-garcia/vaultwarden/issues/5699
+
+TLDR: Versions <1.34.0 are unable make any accounts when using the Bitwarden App for Android / iOS due to a missing Vaultwarden endpoint that the Bitwarden app needs.
+
+Nix 25.05 is using the broken 1.33.2 :/. It would be possible to update it on the current stable channel of Nixpkgs?
+
+### Notify maintainers
+
+@dotlambda @SuperSandro2000
+
 ---
- .../ConstantDetuneChorus/default.nix          | 48 -------------------
- pkgs/top-level/all-packages.nix               | 27 ++++++-----
- 2 files changed, 15 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix
 
-diff --git a/pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix b/pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix
-deleted file mode 100644
-index b10cb501e12e..000000000000
---- a/pkgs/applications/audio/magnetophonDSP/ConstantDetuneChorus/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  faust2jaqt,
--  faust2lv2,
--}:
--stdenv.mkDerivation rec {
--  pname = "constant-detune-chorus";
--  version = "0.1.3";
--
--  src = fetchFromGitHub {
--    owner = "magnetophon";
--    repo = "constant-detune-chorus";
--    rev = "V${version}";
--    sha256 = "1sipmc25fr7w7xqx1r0y6i2zwfkgszzwvhk1v15mnsb3cqvk8ybn";
--  };
--
--  buildInputs = [
--    faust2jaqt
--    faust2lv2
--  ];
--
--  dontWrapQtApps = true;
--
--  buildPhase = ''
--    faust2jaqt -time -vec -t 99999 ConstantDetuneChorus.dsp
--    faust2lv2  -time -vec -t 99999 -gui ConstantDetuneChorus.dsp
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    for f in $(find . -executable -type f); do
--      cp $f $out/bin/
--    done
--    mkdir -p $out/lib/lv2
--    cp -r ConstantDetuneChorus.lv2/ $out/lib/lv2
--  '';
--
--  meta = {
--    description = "Chorus algorithm that maintains constant and symmetric detuning depth (in cents), regardless of modulation rate. For jack and lv2";
--    homepage = "https://github.com/magnetophon/constant-detune-chorus";
--    license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.magnetophon ];
--    # ERROR3 : n is NaN in an Interval
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7929573bb49d..59bfacca95d8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11826,18 +11826,21 @@ with pkgs;
- 
-   magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
- 
--  magnetophonDSP = lib.recurseIntoAttrs {
--    CharacterCompressor = callPackage ../applications/audio/magnetophonDSP/CharacterCompressor { };
--    CompBus = callPackage ../applications/audio/magnetophonDSP/CompBus { };
--    ConstantDetuneChorus = callPackage ../applications/audio/magnetophonDSP/ConstantDetuneChorus { };
--    faustCompressors = callPackage ../applications/audio/magnetophonDSP/faustCompressors { };
--    LazyLimiter = callPackage ../applications/audio/magnetophonDSP/LazyLimiter { };
--    MBdistortion = callPackage ../applications/audio/magnetophonDSP/MBdistortion { };
--    pluginUtils = callPackage ../applications/audio/magnetophonDSP/pluginUtils { };
--    RhythmDelay = callPackage ../applications/audio/magnetophonDSP/RhythmDelay { };
--    VoiceOfFaust = callPackage ../applications/audio/magnetophonDSP/VoiceOfFaust { };
--    shelfMultiBand = callPackage ../applications/audio/magnetophonDSP/shelfMultiBand { };
--  };
-+  magnetophonDSP =
-+    lib.recurseIntoAttrs {
-+      CharacterCompressor = callPackage ../applications/audio/magnetophonDSP/CharacterCompressor { };
-+      CompBus = callPackage ../applications/audio/magnetophonDSP/CompBus { };
-+      faustCompressors = callPackage ../applications/audio/magnetophonDSP/faustCompressors { };
-+      LazyLimiter = callPackage ../applications/audio/magnetophonDSP/LazyLimiter { };
-+      MBdistortion = callPackage ../applications/audio/magnetophonDSP/MBdistortion { };
-+      pluginUtils = callPackage ../applications/audio/magnetophonDSP/pluginUtils { };
-+      RhythmDelay = callPackage ../applications/audio/magnetophonDSP/RhythmDelay { };
-+      VoiceOfFaust = callPackage ../applications/audio/magnetophonDSP/VoiceOfFaust { };
-+      shelfMultiBand = callPackage ../applications/audio/magnetophonDSP/shelfMultiBand { };
-+    }
-+    // lib.optionalAttrs config.allowAliases {
-+      ConstantDetuneChorus = throw "magnetophonDSP.ConstantDetuneChorus has been removed because it has been marked as broken since 2023."; # Added 2025-10-11
-+    };
- 
-   mastodon-bot = nodePackages.mastodon-bot;
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/451030
