@@ -1,20 +1,17 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages_3_4.nokogiri: use llvmPackages_19.stdenv
-Date: Sat, 11 Oct 2025 10:19:27 +0000
-Message-ID: <450512.c3393146606@nixpkgs.nixlore.dev>
-In-Reply-To: <450512@nixpkgs.nixlore.dev>
-References: <450512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davix: fix minimum cmake version error
+Date: Sat, 11 Oct 2025 10:29:11 +0000
+Message-ID: <450320.c3393163218@nixpkgs.nixlore.dev>
+In-Reply-To: <450320@nixpkgs.nixlore.dev>
+References: <450320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450512#issuecomment-3393146606
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450320#issuecomment-3393163218
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For those affected, you can use this PR as input in your flake and overlay `defaultGemConfig` from it to avoid the problem while this is being reviewed.对于受影响的用户，您可以在您的 flake 中使用此 PR 作为输入，并从中覆盖 `defaultGemConfig` ，以避免在审查期间出现问题。
+@ShamrockLee, I would suggest to upgrade davix instead, including also the patch for CMake 4 support that is already in the `devel` branch:
 
-thanks
-
-work well
-`nixpkgs.url = "github:NixOS/nixpkgs/pull/450512/head";`
+  * https://github.com/NixOS/nixpkgs/pull/450957
