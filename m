@@ -1,50 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/immich: test thumbnail generation from PEF format
-Date: Sat, 11 Oct 2025 16:28:57 +0000
-Message-ID: <451048.patch.a6c712b2619f@nixpkgs.nixlore.dev>
-In-Reply-To: <451048@nixpkgs.nixlore.dev>
-References: <451048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-cli: 0.2-unstable-2024-09-24 -> 0.3-unstable-2025-12-03
+Date: Sat, 11 Oct 2025 16:30:22 +0000
+Message-ID: <450993.c3393478561@nixpkgs.nixlore.dev>
+In-Reply-To: <450993@nixpkgs.nixlore.dev>
+References: <450993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451048/commits/a6c712b2619f46881462a63b4e5cf2ca04b01d56
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450993#issuecomment-3393478561
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This previously failed: https://github.com/NixOS/nixpkgs/issues/450972
----
- nixos/tests/web-apps/immich.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
-index e9b3c38961fd..fddc681620f1 100644
---- a/nixos/tests/web-apps/immich.nix
-+++ b/nixos/tests/web-apps/immich.nix
-@@ -27,6 +27,12 @@
-           notifications.smtp.transport.password = "/etc/shadow";
-         };
-       };
-+
-+      # licensed under  CC0 1.0: https://github.com/NixOS/nixpkgs/issues/450972#issuecomment-3393545531
-+      environment.etc.photos.source = pkgs.fetchzip {
-+        url = "https://github.com/user-attachments/files/22865871/IMGP5923.zip";
-+        hash = "sha256-ux0IG1qCB1s8GKsZp9R0rvwEZxeXm5FnuS9kYstKVmo=";
-+      };
-     };
- 
-   testScript = ''
-@@ -57,6 +63,13 @@
-     res = machine.succeed("immich server-info")
-     print(res)
- 
-+    with subtest("Test thumbnail generation from PEF format"):
-+      res = machine.succeed("immich upload --json-output /etc/photos/IMGP5923.PEF | tail -n +4")
-+      asset_id = json.loads(res)["newAssets"][0]["id"]
-+      machine.wait_until_succeeds(f"""
-+        curl -fI -X GET -H 'Cookie: immich_access_token={token}' http://localhost:2283/api/assets/{asset_id}/thumbnail
-+      """)
-+
-     machine.succeed("""
-       curl -f -X PUT -H 'Cookie: immich_access_token=%s' --json '{ "command": "start" }' http://localhost:2283/api/jobs/backupDatabase
-     """ % token)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450993`
+Commit: [`593c252b900c0cb0fc21846a39c70957681727dd`](https://github.com/NixOS/nixpkgs/commit/593c252b900c0cb0fc21846a39c70957681727dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/593c252b900c0cb0fc21846a39c70957681727dd..pull/450993/head))
+Merge: [`aaea300e67dad064492672d8ec88be29fd93d7a9`](https://github.com/NixOS/nixpkgs/commit/aaea300e67dad064492672d8ec88be29fd93d7a9)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18431746707
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-search-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-search-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nix-search-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nix-search-cli
