@@ -1,45 +1,69 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semtools: 1.2.0 -> 3.0.0
-Date: Sat, 11 Oct 2025 00:14:00 +0000
-Message-ID: <450848.c3392635840@nixpkgs.nixlore.dev>
-In-Reply-To: <450848@nixpkgs.nixlore.dev>
-References: <450848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: add plugin support
+Date: Sat, 11 Oct 2025 00:16:04 +0000
+Message-ID: <450849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450848#issuecomment-3392635840
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450849
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: test failed, to rerun pass `--lib`
-error: Cannot build '/nix/store/1xhsrkbq09vf9gxnvbhmsi6x4dln8il5-semtools-1.3.1.drv'.
-       Reason: builder failed with exit code 101.
-       Output paths:
-         /nix/store/6i104l2lgm6hbmj6rdmcdfa12hznlfwz-semtools-1.3.1
-       Last 25 log lines:
-       > test workspace::tests::test_workspace_active_no_workspace ... ok
-       > test workspace::tests::test_workspace_config_default ... ok
-       > test workspace::tests::test_workspace_config_path ... ok
-       > test workspace::tests::test_workspace_config_serialization ... ok
-       > test workspace::tests::test_workspace_open_with_defaults ... ok
-       > test workspace::tests::test_workspace_root_path ... ok
-       > test workspace::tests::test_workspace_save_and_open ... FAILED
-       > test workspace::tests::test_workspace_set_and_get_active ... ok
-       > test workspace::store::tests::test_upsert_replaces_existing ... ok
-       >
-       > failures:
-       >
-       > ---- workspace::tests::test_workspace_save_and_open stdout ----
-       >
-       > thread 'workspace::tests::test_workspace_save_and_open' panicked at src/workspace/mod.rs:225:26:
-       > Failed to save workspace: Permission denied (os error 13)
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       >
-       >
-       > failures:
-       >     workspace::tests::test_workspace_save_and_open
-       >
-       > test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-       >
-       > error: test failed, to rerun pass `--lib`
+Fixes:
+```
+$ COMPOSE_BAKE=true docker compose build
+WARN[0000] Docker Compose is configured to build using Bake, but buildx isn't installed
+...
+```
+Thanks to deep analysis in the issue (#424333), I was able to patch docker compose, so it hopefully can correctly find other plugins now.
+
+Though turns out my docker compose had an unrelated issue, and after fixing that, I tried testing it with and without this fix, and even without the fix, even though it gives a warning, it still used buildx.
+
+Looks like this PR only fixes this warning, but I decided to still create a Draft PR, maybe if someone has actual problems with compose build as a result of this warning, then it can be useful.
+
+Also passing other plugins inside compose plugin seems like a hack, maybe some one has a better idea how to do that.
+
+Resolves #424333
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450849
+base-commit: 6376f2528178bc74d309cb3ff779912e64f72ad5
