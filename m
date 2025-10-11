@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unicode-slugify: drop
-Date: Sat, 11 Oct 2025 21:23:44 +0000
-Message-ID: <448893.merged.1760217824@nixpkgs.nixlore.dev>
-In-Reply-To: <448893@nixpkgs.nixlore.dev>
-References: <448893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgit: 2.11 -> 2.12
+Date: Sat, 11 Oct 2025 21:26:41 +0000
+Message-ID: <448913.c3393669130@nixpkgs.nixlore.dev>
+In-Reply-To: <448913@nixpkgs.nixlore.dev>
+References: <448913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448893
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448913#issuecomment-3393669130
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f39f8ea6a3239eb13a648f710e7efb7a8309e471.
+> I'm getting the following error:
+> 
+> ```
+> Cannot mix incompatible Qt library (6.9.1) with this library (6.9.2)
+> ```
+
+Could it be that the wrong Qt version gets picked up from your local environment? I can run without problems.
