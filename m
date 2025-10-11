@@ -1,132 +1,109 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.treex: drop
-Date: Sat, 11 Oct 2025 19:20:50 +0000
-Message-ID: <451092.patch.70b22d92d5ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.treeo: drop
+Date: Sat, 11 Oct 2025 19:20:51 +0000
+Message-ID: <451092.patch.f320beeea56a@nixpkgs.nixlore.dev>
 In-Reply-To: <451092@nixpkgs.nixlore.dev>
 References: <451092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451092/commits/70b22d92d5edd35682571e078961727f1aabda24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451092/commits/f320beeea56ae02fc9a85b95504d151a4c19db4f
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has transitively been marked broken for at least a full release cycle.
+Has been marked broken for at least a full release cycle.
 
 Dropping per RFC 180.
 ---
- .../python-modules/treex/default.nix          | 77 -------------------
+ .../python-modules/treeo/default.nix          | 54 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 79 deletions(-)
- delete mode 100644 pkgs/development/python-modules/treex/default.nix
+ 3 files changed, 1 insertion(+), 56 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/treeo/default.nix
 
-diff --git a/pkgs/development/python-modules/treex/default.nix b/pkgs/development/python-modules/treex/default.nix
+diff --git a/pkgs/development/python-modules/treeo/default.nix b/pkgs/development/python-modules/treeo/default.nix
 deleted file mode 100644
-index 3f76b078f17f..000000000000
---- a/pkgs/development/python-modules/treex/default.nix
+index 27716b9fd31e..000000000000
+--- a/pkgs/development/python-modules/treeo/default.nix
 +++ /dev/null
-@@ -1,77 +0,0 @@
+@@ -1,54 +0,0 @@
 -{
 -  buildPythonPackage,
--  cloudpickle,
--  dm-haiku,
--  einops,
 -  fetchFromGitHub,
--  flax,
--  hypothesis,
+-  fetchpatch,
+-  jax,
 -  jaxlib,
--  keras,
 -  lib,
 -  poetry-core,
--  pytestCheckHook,
--  pyyaml,
--  rich,
--  tensorflow,
--  treeo,
--  torchmetrics,
--  torch,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "treex";
--  version = "0.6.11";
+-  pname = "treeo";
+-  # Note that there is a version 0.4.0, but it was released in error. At the
+-  # time of writing (2022-03-29), v0.0.11 is the latest as reported on GitHub
+-  # and PyPI.
+-  version = "0.4.0";
 -  format = "pyproject";
 -
 -  src = fetchFromGitHub {
 -    owner = "cgarciae";
--    repo = "treex";
+-    repo = "treeo";
 -    tag = version;
--    hash = "sha256-ObOnbtAT4SlrwOms1jtn7/XKZorGISGY6VuhQlC3DaQ=";
+-    hash = "sha256-0py7sKjq6WqdsZwTq61jqaIbULTfwtpz29TTpt8M2Zw=";
 -  };
 -
--  # At the time of writing (2022-03-29), rich is currently at version 11.0.0.
--  # The treeo dependency is compatible with a patch, but not marked as such in
--  # treex. See https://github.com/cgarciae/treex/issues/68.
--  pythonRelaxDeps = [
--    "certifi"
--    "flax"
--    "rich"
--    "treeo"
+-  # See https://github.com/cgarciae/treex/issues/68.
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/cgarciae/treeo/pull/14/commits/022915da2b3bf76406a7c79d1b4593bee7956f16.patch";
+-      hash = "sha256-WGxJqqrf2g0yZe30RyG1xxbloiqj1awuf1Y4eh5y+z0=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/cgarciae/treeo/pull/14/commits/99f9488bd0c977780844fd79743167b0010d359b.patch";
+-      hash = "sha256-oKDYs+Ah0QXkhiJysIudQ6VLIiUiIcnQisxYp6GJuTc=";
+-    })
 -  ];
 -
--  nativeBuildInputs = [
--    poetry-core
--  ];
+-  nativeBuildInputs = [ poetry-core ];
 -
--  buildInputs = [ jaxlib ];
+-  # jax is not declared in the dependencies, but is necessary.
+-  propagatedBuildInputs = [ jax ];
 -
--  propagatedBuildInputs = [
--    einops
--    flax
--    pyyaml
--    rich
--    treeo
--    torch
--  ];
--
--  nativeCheckInputs = [
--    cloudpickle
--    dm-haiku
--    hypothesis
--    keras
--    pytestCheckHook
--    tensorflow
--    torchmetrics
--  ];
--
--  pythonImportsCheck = [ "treex" ];
+-  nativeCheckInputs = [ jaxlib ];
+-  pythonImportsCheck = [ "treeo" ];
 -
 -  meta = with lib; {
--    description = "Pytree Module system for Deep Learning in JAX";
--    homepage = "https://github.com/cgarciae/treex";
+-    description = "Small library for creating and manipulating custom JAX Pytree classes";
+-    homepage = "https://github.com/cgarciae/treeo";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ ndl ];
+-    # obsolete as of 2023-02-27 and not updated for more than a year as of 2023-08
+-    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index ef1478fcfe39..c171810b57bf 100644
+index c171810b57bf..bc295da5d9e6 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
 @@ -838,6 +838,7 @@ mapAliases {
    transip = throw "transip has been removed because it is no longer maintained. TransIP SOAP V5 API was marked as deprecated"; # added 2023-02-27
    py-tree-sitter = throw "Was merged with tree-sitter."; # added 2024-03-20
    transmissionrpc = throw "transmissionrpc has been removed because it no longer builds and is unmaintained"; # added 2024-10-12
-+  treex = throw "treex has been removed because it has transitively been marked as broken since 2023."; # Added 2025-10-11
++  treeo = throw "treeo has been removed because it has been marked as broken since 2023."; # Added 2025-10-11
+   treex = throw "treex has been removed because it has transitively been marked as broken since 2023."; # Added 2025-10-11
    trezor_agent = trezor-agent; # Added 2024-01-07
    tumpa = throw "tumpa was promoted to a top-level attribute"; # added 2022-11-19
-   tvdb_api = tvdb-api; # added 2023-10-20
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7d1eb23f942..e0b79cbcf6c0 100644
+index e0b79cbcf6c0..d5c763515b94 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18751,8 +18751,6 @@ self: super: with self; {
+@@ -18747,8 +18747,6 @@ self: super: with self; {
  
+   treelog = callPackage ../development/python-modules/treelog { };
+ 
+-  treeo = callPackage ../development/python-modules/treeo { };
+-
    treescope = callPackage ../development/python-modules/treescope { };
  
--  treex = callPackage ../development/python-modules/treex { };
--
    treq = callPackage ../development/python-modules/treq { };
- 
-   trevorproxy = callPackage ../development/python-modules/trevorproxy { };
