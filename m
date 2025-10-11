@@ -1,44 +1,15 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gromit-mpx: fix build on CMake 4.0
-Date: Sat, 11 Oct 2025 20:27:42 +0000
-Message-ID: <451113.patch.b663e5c52f4a@nixpkgs.nixlore.dev>
-In-Reply-To: <451113@nixpkgs.nixlore.dev>
-References: <451113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.50.5 -> 0.50.202510093-windowsjob
+Date: Sat, 11 Oct 2025 20:29:06 +0000
+Message-ID: <451101.c3393640254@nixpkgs.nixlore.dev>
+In-Reply-To: <451101@nixpkgs.nixlore.dev>
+References: <451101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451113/commits/b663e5c52f4ae4512fa0ababc5fb43ac9f1206c2
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451101#issuecomment-3393640254
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gromit-mpx/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/gr/gromit-mpx/package.nix b/pkgs/by-name/gr/gromit-mpx/package.nix
-index 26ffbe98473e..e76f80fa95f1 100644
---- a/pkgs/by-name/gr/gromit-mpx/package.nix
-+++ b/pkgs/by-name/gr/gromit-mpx/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   cmake,
-   pkg-config,
-   gtk3,
-@@ -30,6 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-jHw4V2ZvfpT3PUihe/O+9BPsv+udFg5seMbYmxOz8Yk=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/bk138/gromit-mpx/commit/e3b501d497374da083b97d0b3bbd40c5c766d2d1.patch?full_index=1";
-+      hash = "sha256-MJFwwYuvIZeLJBi4p/JQ6qJo6fntj2Q7y+ufap/MGdY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Hmm, there are a lot of fixes in the release, but I have absolutely no idea why they released this, I suppose, a hotfix Windows release under this version. The next release version wil be something like 0.50.6 and the version numbers will stop making sense. I am not sure if we should merge it. We may ask the developers whether there will be a normal release in the near future and wait for that instead... If we do not care about the version numbers, it should be fine.
