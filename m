@@ -1,40 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calls: 48.2 -> 49.1.1
-Date: Sat, 11 Oct 2025 00:49:32 +0000
-Message-ID: <450855.patch.5913bbf90b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <450855@nixpkgs.nixlore.dev>
-References: <450855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-ldap: 3.4.4 -> 3.4.5
+Date: Sat, 11 Oct 2025 00:50:02 +0000
+Message-ID: <450778.c3392688264@nixpkgs.nixlore.dev>
+In-Reply-To: <450778@nixpkgs.nixlore.dev>
+References: <450778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450855/commits/5913bbf90b9afc11ee2d5bf25fdf4b1246fb6429
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450778#issuecomment-3392688264
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
-index c785ae2d70ba..5c21a92baee2 100644
---- a/pkgs/by-name/ca/calls/package.nix
-+++ b/pkgs/by-name/ca/calls/package.nix
-@@ -36,7 +36,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calls";
--  version = "48.2";
-+  version = "49.1.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "calls";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-S1YWFkwK1tcIUOfyOxlEFtKcLlRDiSKf4iUGnb+VlG8=";
-+    hash = "sha256-fqvfzdk1szNFm4aRRGNDaA/AmjJdQjBsMhvEolEetE0=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450778`
+Commit: `7049f5746edd5af1287ee629dae6eb58bb849827`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- oncall
+- oncall.dist
+
+  :x: 6 packages failed to build:
+
+- mealie
+- mealie.dist
+- odoo16
+- odoo16.dist
+- odoo17
+- odoo17.dist
+
+  :white_check_mark: 38 packages built:
+
+- adenum
+- autofs5
+- calibre-web
+- calibre-web.dist
+- conpass
+- conpass.dist
+- freeipa
+- ldapmonitor
+- mediagoblin
+- mediagoblin.dist
+- odoo
+- odoo.dist
+- powerdns-admin
+- python312Packages.django-auth-ldap
+- python312Packages.django-auth-ldap.dist
+- python312Packages.dogtag-pki
+- python312Packages.dogtag-pki.dist
+- python312Packages.flask-simpleldap
+- python312Packages.flask-simpleldap.dist
+- python312Packages.ldappool
+- python312Packages.ldappool.dist
+- python312Packages.python-ldap
+- python312Packages.python-ldap.dist
+- python312Packages.sss
+- python313Packages.django-auth-ldap
+- python313Packages.django-auth-ldap.dist
+- python313Packages.dogtag-pki
+- python313Packages.dogtag-pki.dist
+- python313Packages.flask-simpleldap
+- python313Packages.flask-simpleldap.dist
+- python313Packages.ldappool
+- python313Packages.ldappool.dist
+- python313Packages.python-ldap
+- python313Packages.python-ldap.dist
+- python313Packages.sss
+- silenthound
+- sssd
+- tandoor-recipes
