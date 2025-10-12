@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: don't depend on async-timeout
-Date: Sun, 12 Oct 2025 15:17:41 +0000
-Message-ID: <451195.r3328864721@nixpkgs.nixlore.dev>
-In-Reply-To: <451195@nixpkgs.nixlore.dev>
-References: <451195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.18.1 -> 7.18.3
+Date: Sun, 12 Oct 2025 15:21:05 +0000
+Message-ID: <451202.merged.1760282465@nixpkgs.nixlore.dev>
+In-Reply-To: <451202@nixpkgs.nixlore.dev>
+References: <451202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451195#pullrequestreview-3328864721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451202
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as a13a6615301b420fa952a4bb8bd84064ce182cf0.
