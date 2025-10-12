@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Sun, 12 Oct 2025 05:58:18 +0000
-Message-ID: <450602.rc2423350799@nixpkgs.nixlore.dev>
-In-Reply-To: <450602.rc2421308024@nixpkgs.nixlore.dev>
-References: <450602@nixpkgs.nixlore.dev> <450602.rc2421308024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: Unpin icu, fix build
+Date: Sun, 12 Oct 2025 06:10:16 +0000
+Message-ID: <450887.c3393970551@nixpkgs.nixlore.dev>
+In-Reply-To: <450887@nixpkgs.nixlore.dev>
+References: <450887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2423350799
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450887#issuecomment-3393970551
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
-> @@ -49,13 +49,15 @@ buildPythonPackage {
->      pyyaml
->      # keymap-drawer currently requires tree-sitter 0.24.0
->      # See https://github.com/caksoylar/keymap-drawer/issues/183
-> -    (tree-sitter.overrideAttrs rec {
-> +    (tree-sitter.overridePythonAttrs rec {
-
-> I can use `overrideAttrs` and `doInstallCheck = false;`
-
-I'd suggest `overrideAttrs` as switching to `overridePythonAttrs` is an unnecessary diff, but we still want `doCheck = false`.
-
-`doCheck` controls the checkPhase (where we run pytest) while `doInstallCheck` controls the installCheckPhase, which is for testing the finished package (e.g. versionCheckHook runs in installCheckPhase).
+broke `pamixer`. fix is here, if anyone can spare a review: https://github.com/NixOS/nixpkgs/pull/451245
