@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengothic: fix build with cmake4
-Date: Sun, 12 Oct 2025 20:02:08 +0000
-Message-ID: <451382.c3395307070@nixpkgs.nixlore.dev>
-In-Reply-To: <451382@nixpkgs.nixlore.dev>
-References: <451382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: 3.4.2 -> 4.1.1
+Date: Sun, 12 Oct 2025 20:06:31 +0000
+Message-ID: <451380.c3395310517@nixpkgs.nixlore.dev>
+In-Reply-To: <451380@nixpkgs.nixlore.dev>
+References: <451380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451382#issuecomment-3395307070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451380#issuecomment-3395310517
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,52 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451382`
-Commit: [`679cb08da2f33b4c196551d89f7e2d816dee6382`](https://github.com/NixOS/nixpkgs/commit/679cb08da2f33b4c196551d89f7e2d816dee6382) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/679cb08da2f33b4c196551d89f7e2d816dee6382..pull/451382/head))
-Merge: [`6660c69891353c502647128d73102fcb600b5e47`](https://github.com/NixOS/nixpkgs/commit/6660c69891353c502647128d73102fcb600b5e47)
+Command: `nixpkgs-review pr 451380`
+Commit: [`3d32ae648d015931b3bbc7ac3f70cbc46a8418bf`](https://github.com/NixOS/nixpkgs/commit/3d32ae648d015931b3bbc7ac3f70cbc46a8418bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d32ae648d015931b3bbc7ac3f70cbc46a8418bf..pull/451380/head))
+Merge: [`5b54cee723d54b897aa7f422243c5976ad6742f1`](https://github.com/NixOS/nixpkgs/commit/5b54cee723d54b897aa7f422243c5976ad6742f1)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18448708768
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18448709252
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- opengothic
-- opengothic.dev
+- monophony
+- monophony.dist
+- python312Packages.mprisify
+- python312Packages.mprisify.dist
+- python313Packages.mprisify
+- python313Packages.mprisify.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- opengothic
-- opengothic.dev
+- monophony
+- monophony.dist
+- python312Packages.mprisify
+- python312Packages.mprisify.dist
+- python313Packages.mprisify
+- python313Packages.mprisify.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mprisify
+- python312Packages.mprisify.dist
+- python313Packages.mprisify
+- python313Packages.mprisify.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mprisify
+- python312Packages.mprisify.dist
+- python313Packages.mprisify
+- python313Packages.mprisify.dist
