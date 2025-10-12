@@ -1,51 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libcst: 1.8.4 -> 1.8.5
-Date: Sun, 12 Oct 2025 04:58:10 +0000
-Message-ID: <451231.patch.7cc9df45895e@nixpkgs.nixlore.dev>
-In-Reply-To: <451231@nixpkgs.nixlore.dev>
-References: <451231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.multidict: 6.6.4 -> 6.7.0
+Date: Sun, 12 Oct 2025 05:02:00 +0000
+Message-ID: <451232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451231/commits/7cc9df45895e99ab058f5baa381f89c58dfef376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451232
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Instagram/LibCST/compare/v1.8.4...v1.8.5
+Diff: https://github.com/aio-libs/multidict/compare/v6.6.4...v6.7.0
 
-Changelog: https://github.com/Instagram/LibCST/blob/v1.8.5/CHANGELOG.md
+Changelog: https://github.com/aio-libs/multidict/blob/v6.7.0/CHANGES.rst
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/libcst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index c89cdb8daba8..7f6e9fc13ef1 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "libcst";
--  version = "1.8.4";
-+  version = "1.8.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Instagram";
-     repo = "LibCST";
-     tag = "v${version}";
--    hash = "sha256-OSLaEIfFM/uU3GkcVpvbeesqzr+qXa/BgkDEan7Ybkg=";
-+    hash = "sha256-4FFkxy8UrLOXuZwvGvGQNZGtY27yLtiTWAzTbxLm3Eo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-F/TaKZpynaCwXU0YvvuTEh5/pvMOpKur7wMSE7dtgNo=";
-+    hash = "sha256-eFdcyqzH7meF4kIVT2qhbKVxEB6KtZVEONMgYw4sBew=";
-   };
- 
-   cargoRoot = "native";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451232
+base-commit: 6144e8c63362e59ea5b99bd90acc38967043cb13
