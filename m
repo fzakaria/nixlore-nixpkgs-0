@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
-Date: Sun, 12 Oct 2025 06:53:40 +0000
-Message-ID: <451229.c3393997633@nixpkgs.nixlore.dev>
-In-Reply-To: <451229@nixpkgs.nixlore.dev>
-References: <451229@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs
+Date: Sun, 12 Oct 2025 07:01:38 +0000
+Message-ID: <451196.c3394001746@nixpkgs.nixlore.dev>
+In-Reply-To: <451196@nixpkgs.nixlore.dev>
+References: <451196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#issuecomment-3393997633
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451196#issuecomment-3394001746
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a precaution (to avoid cases like https://github.com/NixOS/nixpkgs/pull/424485), please demonstrate that this package satisfies the criteria as listed in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
+The hydra job you're sharing is for nodejs_latest (24.10.0) when the local error you report is for nodejs (22.19.0). If you don't have the logs for the local error, it's virtually impossible to investigate.
