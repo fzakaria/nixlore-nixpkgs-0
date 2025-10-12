@@ -1,19 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "timka" <timka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Sun, 12 Oct 2025 02:23:12 +0000
-Message-ID: <444225.c3393848834@nixpkgs.nixlore.dev>
-In-Reply-To: <444225@nixpkgs.nixlore.dev>
-References: <444225@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tinycc, cdimgtools, docutils and other packages using fetchFromRepoOrCz cannot download sources from the UK
+Date: Sun, 12 Oct 2025 05:31:02 +0000
+Message-ID: <444342.c3393949739@nixpkgs.nixlore.dev>
+In-Reply-To: <444342@nixpkgs.nixlore.dev>
+References: <444342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3393848834
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444342#issuecomment-3393949739
+X-GitHub-Login: timka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for working on this! FYI 1.4.1 is out.
-> 
-> Also, could you revert #428654 as the fix should be present in this new release?
+> The best option may be using `fetchurl` with an archive.org url, but not sure how good of an idea it is. It's the best one I've got, though.
 
-Thanks @GaetanLepage. It appears https://github.com/duckdb/duckdb/pull/19318 was merged after the release https://github.com/duckdb/duckdb/releases/tag/v1.4.1 so when I tried reenabling `test/issues/general/test_17757.test` in https://github.com/NixOS/nixpkgs/pull/445695 ( https://github.com/cameronraysmith/nixpkgs/commit/08e320d7e0c8a103f2c63bdab5fddae6e575d4b4 ) I got the same failure mentioned in https://github.com/duckdb/duckdb/issues/17757#issuecomment-3032080432.
+As of my experience, web.archive.org may reply something like 'unavailable in your region' for some particular URLs. But If you go through VPN/proxy it works. That is, they sort of handle takedown requests.
