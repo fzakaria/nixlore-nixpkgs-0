@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 14:17:38 +0000
-Message-ID: <451168.rc2424174345@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423199671@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423199671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entwine: 3.1.1 -> 3.2.0
+Date: Sun, 12 Oct 2025 14:18:06 +0000
+Message-ID: <451072.rc2424175676@nixpkgs.nixlore.dev>
+In-Reply-To: <451072.rc2423143853@nixpkgs.nixlore.dev>
+References: <451072@nixpkgs.nixlore.dev> <451072.rc2423143853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2424174345
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451072#discussion_r2424175676
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
-> @@ -3,7 +3,7 @@
->  # access to the GitHub API. This means that it should not evaluate user input in
->  # a way that allows code injection.
+> diff --git a/pkgs/by-name/en/entwine/package.nix b/pkgs/by-name/en/entwine/package.nix
+> @@ -4,23 +4,27 @@
+> [...]
+> +  version = "3.2.0";
 >  
-> -name: Labels
-> +name: Bot
+>    src = fetchFromGitHub {
+>      owner = "connormanning";
+>      repo = "entwine";
+>      rev = version;
+> -    sha256 = "sha256-1dy5NafKX0E4MwFIggnr7bQIeB1KvqnNaQQUUAs6Bq8=";
+> +    sha256 = "sha256-RpUV75Dlyd3wTWGC3btpAFSjqpgK9zLXTl670Oh0Z2o=";
 
-> OTOH, using the existing bot would be in the spirit of a 1:1 port.
-
-It comes with all kinds of additional complexities, though: Different tokens, means different API rate limits. These need to be bottleneck-ed correctly. The tokens need to be managed. I don't think this complexity is worth it.
-
-> It does mean that if we have CI do other kinds of merges than merge bot ones, we won’t easily be able to distinguish those for statistics.
-
-CI already does the periodic merges with this app. It also creates all the backport commits that way (although these won't be `--first-parent`, so can be filtered out for analysis).
+done, thanks!
