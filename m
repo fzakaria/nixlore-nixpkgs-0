@@ -1,27 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 08:18:43 +0000
-Message-ID: <451168.rc2423400714@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423201815@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423201815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
+Date: Sun, 12 Oct 2025 08:19:16 +0000
+Message-ID: <451229.rc2423400981@nixpkgs.nixlore.dev>
+In-Reply-To: <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
+References: <451229@nixpkgs.nixlore.dev> <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423400714
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#discussion_r2423400981
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -0,0 +1,249 @@
+> diff --git a/pkgs/by-name/ro/rode-central/package.nix b/pkgs/by-name/ro/rode-central/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +      ['commented', 'reviewed'].includes(event) &&
-> +      // The merge command must be on a separate line and not within codeblocks or html comments.
-> +      // Codeblocks can have any number of ` larger than 3 to open/close. We only look at code
-> +      // blocks that are not indented, because the later regex wouldn't match those anyway.
-> +      (body ?? '')
-> +        .replace(//gms, '')
-> +        .replace(/(^`{3,})[^`].*?\1/gms, '')
-> +        .match(/^@NixOS\/nixpkgs-merge-bot merge\s*$/m) &&
+> +    gzip
+> +    xar
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    xar -xf $src/RØDE\ Central\ \(${finalAttrs.version}\).pkg
 
-It is taken almost 1:1 from the existing code-base, yes. I just improved the regex for codeblocks to support these with other lengths than 3.
+```suggestion
+    xar -xf *.pkg
+```
