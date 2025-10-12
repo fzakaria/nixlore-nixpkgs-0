@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wetisobe" <wetisobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
-Date: Sun, 12 Oct 2025 08:27:28 +0000
-Message-ID: <450796.c3394066092@nixpkgs.nixlore.dev>
-In-Reply-To: <450796@nixpkgs.nixlore.dev>
-References: <450796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-drivers: 4.15.4 -> 4.16.0
+Date: Sun, 12 Oct 2025 08:27:40 +0000
+Message-ID: <450968.c3394066184@nixpkgs.nixlore.dev>
+In-Reply-To: <450968@nixpkgs.nixlore.dev>
+References: <450968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#issuecomment-3394066092
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968#issuecomment-3394066184
+X-GitHub-Login: wetisobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the naming discussion devolves into fisticuffs, I would like to remind everyone, and OP in particular, that adding this alias will not, in fact, make Hydra build anything.
+@Keksgesicht: Failing is indeed expected on kernel version 5.x. 
+Since I might be able to help (although I am not deeply familiar with neither nixpkgs nor tuxedo-divers) you can of course add me to the list. Sorry for fucking up and inserting me myself. I'll roll that back.
