@@ -1,21 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: taffybar
-Date: Sun, 12 Oct 2025 14:46:20 +0000
-Message-ID: <446879.c3394589085@nixpkgs.nixlore.dev>
-In-Reply-To: <446879@nixpkgs.nixlore.dev>
-References: <446879@nixpkgs.nixlore.dev>
+Subject: Re: uradvd: wrong pname is exported in packages.json.br
+Date: Sun, 12 Oct 2025 18:43:20 +0000
+Message-ID: <446641.c3395210788@nixpkgs.nixlore.dev>
+In-Reply-To: <446641@nixpkgs.nixlore.dev>
+References: <446641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446879#issuecomment-3394589085
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446641#issuecomment-3395210788
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In progress...
-- haskell-gi/haskell-gi#478
-- haskell-gi/haskell-gi#479
-- #451363
-- taffybar/gtk-strut#10
-- taffybar/gtk-sni-tray#35
-- taffybar/taffybar#609
+I just opened a PR that would fix the packages.json on the nixpkgs site #451424.
