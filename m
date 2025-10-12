@@ -1,53 +1,55 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasm-tools: 1.239.0 -> 1.242.0
-Date: Sun, 12 Oct 2025 17:02:58 +0000
-Message-ID: <451399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-tools: 1.239.0 -> 1.242.0
+Date: Sun, 12 Oct 2025 17:02:59 +0000
+Message-ID: <451399.patch.e7882d2f9494@nixpkgs.nixlore.dev>
+In-Reply-To: <451399@nixpkgs.nixlore.dev>
+References: <451399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451399/commits/e7882d2f9494fd313a99b350ab8e99b76539bedc
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wa/wasm-tools/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451399
-base-commit: 7c05114ab1077b3e4309129c6bdfd416bb309890
+diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
+index b6fb27dee5aa..7579c718e4b3 100644
+--- a/pkgs/by-name/wa/wasm-tools/package.nix
++++ b/pkgs/by-name/wa/wasm-tools/package.nix
+@@ -6,26 +6,28 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-tools";
+-  version = "1.239.0";
++  version = "1.242.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasm-tools";
+     tag = "v${version}";
+-    hash = "sha256-XxP0T3nwhByG4wGknLVUCv38sUyFtEM7jrmVJlujohY=";
++    hash = "sha256-7TKodssE1obD7tIqrjrWoEdcCk3iSRwaecRHg7ddg6w=";
+     fetchSubmodules = true;
+   };
+ 
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+ 
+-  cargoHash = "sha256-xIfTYJMVP47timzquEYEb9M8BHsj83NjgD44lbzgd+Y=";
++  cargoHash = "sha256-X9dDmHWBdh0znGvTWG+WyiXmf4wnz5mhxJWsZJJUYmI=";
+   cargoBuildFlags = [
+     "--package"
+     "wasm-tools"
+   ];
+   cargoTestFlags = [
+-    "--all"
++    "--workspace"
++    "--exclude"
++    "wit-dylib"
+   ]
+   ++
+     # Due to https://github.com/bytecodealliance/wasm-tools/issues/1820
