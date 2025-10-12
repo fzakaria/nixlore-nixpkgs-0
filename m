@@ -1,195 +1,93 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-10-12
-Date: Sun, 12 Oct 2025 20:52:36 +0000
-Message-ID: <451442.c3395341024@nixpkgs.nixlore.dev>
-In-Reply-To: <451442@nixpkgs.nixlore.dev>
-References: <451442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510101 -> 0.1.202510121
+Date: Sun, 12 Oct 2025 20:53:47 +0000
+Message-ID: <451419.c3395341674@nixpkgs.nixlore.dev>
+In-Reply-To: <451419@nixpkgs.nixlore.dev>
+References: <451419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451442#issuecomment-3395341024
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451419#issuecomment-3395341674
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451442`
-Commit: `d2846090d6c4553849be11be2edb0f42c3f20aab`
+Command: `nixpkgs-review pr 451419`
+Commit: [`b3c05dcce970bbcc4ed9fce0efa19777067ea598`](https://github.com/NixOS/nixpkgs/commit/b3c05dcce970bbcc4ed9fce0efa19777067ea598) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3c05dcce970bbcc4ed9fce0efa19777067ea598..pull/451419/head))
+Merge: [`7ffe8baf9caaabedea92a054620a7e54037e76f3`](https://github.com/NixOS/nixpkgs/commit/7ffe8baf9caaabedea92a054620a7e54037e76f3)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18448708549
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 38 packages built:
+  :white_check_mark: 10 packages built:
 
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.ada
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.comment
-- vimPlugins.nvim-treesitter-parsers.css
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.hare
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.prisma
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.yaml
-- vimPlugins.vectorcode-nvim
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 37 packages built:
+  :white_check_mark: 10 packages built:
 
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.ada
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.comment
-- vimPlugins.nvim-treesitter-parsers.css
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.hare
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.prisma
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.yaml
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
 ---
-### `x86_64-darwin`
+### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 38 packages built:
+  :x: 2 packages failed to build:
 
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.ada
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.comment
-- vimPlugins.nvim-treesitter-parsers.css
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.hare
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.prisma
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.yaml
-- vimPlugins.vectorcode-nvim
+- prowler
+- prowler.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
 ---
-### `aarch64-darwin`
+### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 38 packages built:
+  :x: 2 packages failed to build:
 
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.nvim-treesitter-parsers.ada
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.comment
-- vimPlugins.nvim-treesitter-parsers.css
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.hare
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.kitty
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.prisma
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.xresources
-- vimPlugins.nvim-treesitter-parsers.yaml
-- vimPlugins.vectorcode-nvim
+- prowler
+- prowler.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
