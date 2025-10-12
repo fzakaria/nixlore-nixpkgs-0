@@ -1,47 +1,76 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ballerbug: 1.2.0 -> 1.2.3
-Date: Sun, 12 Oct 2025 22:14:05 +0000
-Message-ID: <451481.patch.4d353ebade5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ballerbug: modernize
+Date: Sun, 12 Oct 2025 22:14:06 +0000
+Message-ID: <451481.patch.6853f4a2b433@nixpkgs.nixlore.dev>
 In-Reply-To: <451481@nixpkgs.nixlore.dev>
 References: <451481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451481/commits/4d353ebade5b31bab6851ec389da97a427544b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451481/commits/6853f4a2b4331acf09abfc1d96e9f8512a98df97
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/ballerburg/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ba/ballerburg/package.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/ba/ballerburg/package.nix b/pkgs/by-name/ba/ballerburg/package.nix
-index 67a6d9e1a825..b6672185b6dc 100644
+index b6672185b6dc..1c3a003b68aa 100644
 --- a/pkgs/by-name/ba/ballerburg/package.nix
 +++ b/pkgs/by-name/ba/ballerburg/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchgit,
-   cmake,
-   SDL,
-   makeDesktopItem,
-@@ -19,11 +20,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ballerburg";
--  version = "1.2.0";
-+  version = "1.2.3";
+@@ -11,20 +11,18 @@
+ }:
  
--  src = fetchurl {
--    url = "https://download.tuxfamily.org/baller/ballerburg-${version}.tar.gz";
--    sha256 = "sha256-BiX0shPBGA8sshee8rxs41x+mdsrJzBqhpDDic6sYwA=";
-+  src = fetchgit {
-+    url = "https://framagit.org/baller/ballerburg.git";
-+    tag = "v${version}";
-+    hash = "sha256-4rO7ixLE+EV6zd0EryHU6QZeVoa6N4fvxwoJWa0aO70=";
+ let
+-
+   icon = fetchurl {
+     url = "https://baller.tuxfamily.org/king.png";
+-    sha256 = "1xq2h87s648wjpjl72ds3xnnk2jp8ghbkhjzh2g4hpkq2zdz90hy";
++    hash = "sha256-HoL02xd4XkiegF/CueBDV4ppbR+6iUPllRwRow+CAvc=";
+   };
+-
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ballerburg";
+   version = "1.2.3";
+ 
+   src = fetchgit {
+     url = "https://framagit.org/baller/ballerburg.git";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-4rO7ixLE+EV6zd0EryHU6QZeVoa6N4fvxwoJWa0aO70=";
    };
  
-   nativeBuildInputs = [
+@@ -41,7 +39,7 @@ stdenv.mkDerivation rec {
+       name = "Ballerburg";
+       desktopName = "Ballerburg SDL";
+       exec = "_NET_WM_ICON=ballerburg ballerburg";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       icon = "ballerburg";
+       categories = [ "Game" ];
+     })
+@@ -57,15 +55,15 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Classic cannon combat game";
+     mainProgram = "ballerburg";
+     longDescription = ''
+       Two castles, separated by a mountain, try to defeat each other with their cannonballs,
+       either by killing the opponent's king or by weakening the opponent enough so that the king capitulates.'';
+     homepage = "https://baller.tuxfamily.org/";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.j0hax ];
+-    platforms = platforms.all;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ j0hax ];
++    platforms = lib.platforms.all;
+   };
+-}
++})
