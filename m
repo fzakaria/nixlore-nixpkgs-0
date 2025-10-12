@@ -1,19 +1,19 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atd: respect system timezone
-Date: Sun, 12 Oct 2025 02:56:54 +0000
-Message-ID: <446125.c3393867665@nixpkgs.nixlore.dev>
-In-Reply-To: <446125@nixpkgs.nixlore.dev>
-References: <446125@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation/virtualbox-host: drivers missing
+Date: Sun, 12 Oct 2025 11:09:14 +0000
+Message-ID: <446298.c3394175624@nixpkgs.nixlore.dev>
+In-Reply-To: <446298@nixpkgs.nixlore.dev>
+References: <446298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446125#issuecomment-3393867665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446298#issuecomment-3394175624
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for reporting this @SeerLite! and an extra thank you for the fix @lesbiannix!
+https://github.com/NixOS/nixpkgs/blob/5da4a26309e796daa7ffca72df93dbe53b8164c7/nixos/modules/virtualisation/virtualbox-host.nix#L160
 
-can you please limit the changes to the fix at hand - no need to remove unrelated comments... additionally, i believe your code speaks for itself, so i suggest you can leave the additional comments out
+the drivers are correctly not there, according to the module
 
-thank you! 🙇‍♂️
+i don't use the kvm option, but sounds like you maybe need some documentation on how to use or configure virtualbox with kvm?
