@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langfuse: 3.5.0 -> 3.6.2
-Date: Sun, 12 Oct 2025 12:15:50 +0000
-Message-ID: <451322.patch.9f46b40de3b9@nixpkgs.nixlore.dev>
-In-Reply-To: <451322@nixpkgs.nixlore.dev>
-References: <451322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rare: move to by-name, modernize, adopt
+Date: Sun, 12 Oct 2025 12:17:29 +0000
+Message-ID: <451165.c3394287923@nixpkgs.nixlore.dev>
+In-Reply-To: <451165@nixpkgs.nixlore.dev>
+References: <451165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451322/commits/9f46b40de3b96a6748987d2e3c925c000266020f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451165#issuecomment-3394287923
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index 68aa0668d7fa..4ea41ebe695d 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "langfuse";
--  version = "3.5.0";
-+  version = "3.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langfuse";
-     repo = "langfuse-python";
-     tag = "v${version}";
--    hash = "sha256-1qRdx2j5M6eIIzsHeNgGagqhvCb7WBNAmdVeie6bHI4=";
-+    hash = "sha256-8aDldPVzTx2A65S8lTqInx2DYj2sTEJE1iNeh7HST3E=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451165`
+Commit: [`8174cdfdc130173c9ad09dfad618b70f92767c99`](https://github.com/NixOS/nixpkgs/commit/8174cdfdc130173c9ad09dfad618b70f92767c99) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8174cdfdc130173c9ad09dfad618b70f92767c99..pull/451165/head))
+Merge: [`15114671c0cc2a1d08e7881e0e2a74a9d421822b`](https://github.com/NixOS/nixpkgs/commit/15114671c0cc2a1d08e7881e0e2a74a9d421822b)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18443713468
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rare
+- rare.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rare
+- rare.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
