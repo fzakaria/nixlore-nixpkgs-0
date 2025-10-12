@@ -1,55 +1,47 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirtd: Conform to ShellCheck
-Date: Sun, 12 Oct 2025 07:16:52 +0000
-Message-ID: <451252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirtd: Conform to ShellCheck
+Date: Sun, 12 Oct 2025 07:16:53 +0000
+Message-ID: <451252.patch.9c460bd2cc95@nixpkgs.nixlore.dev>
+In-Reply-To: <451252@nixpkgs.nixlore.dev>
+References: <451252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451252/commits/9c460bd2cc95f66e588de86cfea2846fdab2475a
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per https://github.com/NixOS/nixpkgs/issues/349572
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/virtualisation/libvirtd.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451252
-base-commit: a515efae715fac40320c1d1769da09cd22f37ef4
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index b4a5e1cebc49..1af65d38eac7 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -480,11 +480,12 @@ in
+         ln -s --force ${cfg.qemu.package}/bin/qemu-pr-helper /run/${dirName}/nix-helpers/
+ 
+         # Symlink to OVMF firmware code and variable template images distributed with QEMU
+-        cp -sfv $(
++        readarray -t firmware_files < <(
+           ${pkgs.jq}/bin/jq -rs \
+             '[.[] | .mapping.executable.filename, .mapping."nvram-template".filename] | unique | .[]' \
+-          ${cfg.qemu.package}/share/qemu/firmware/* \
+-        ) /run/${dirName}/nix-ovmf
++          ${cfg.qemu.package}/share/qemu/firmware/*
++        )
++        cp -sfv "''${firmware_files[@]}" /run/${dirName}/nix-ovmf
+ 
+         # Symlink hooks to /var/lib/libvirt
+         ${concatStringsSep "\n" (
+@@ -542,6 +543,8 @@ in
+         OOMScoreAdjust = "-999";
+       };
+       restartIfChanged = false;
++
++      enableStrictShellChecks = true;
+     };
+ 
+     systemd.services.virtchd = {
