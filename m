@@ -1,17 +1,27 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs
-Date: Sun, 12 Oct 2025 09:56:33 +0000
-Message-ID: <451196.c3394116742@nixpkgs.nixlore.dev>
-In-Reply-To: <451196@nixpkgs.nixlore.dev>
-References: <451196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnd: 0.50 -> 0.51
+Date: Sun, 12 Oct 2025 09:58:35 +0000
+Message-ID: <451182.c3394117702@nixpkgs.nixlore.dev>
+In-Reply-To: <451182@nixpkgs.nixlore.dev>
+References: <451182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451196#issuecomment-3394116742
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451182#issuecomment-3394117702
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know little of the `nix.settings.sandbox` option myself, other than it being enabled by default (see [this description](https://search.nixos.org/options?channel=unstable&show=nix.settings.sandbox)).
+## `nixpkgs-review` result
 
-All I am looking for is a way to install `npm` on my machine, which is required by Neovim to install many of its plugins. I don't need nodejs functionality beyond that. I thought that adding `pkgs.nodejs` was the proper way, but if you have a better idea, I am open to suggestions?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451182`
+Commit: `bb420c51493d97dfc61775cf675723088dab30e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nnd
