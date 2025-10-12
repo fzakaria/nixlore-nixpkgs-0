@@ -1,40 +1,31 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] affine: electron_35 -> electron_37
-Date: Sun, 12 Oct 2025 10:19:10 +0000
-Message-ID: <451292.patch.d34e77be4fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <451292@nixpkgs.nixlore.dev>
-References: <451292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sun, 12 Oct 2025 10:19:52 +0000
+Message-ID: <451168.rc2423472318@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.rc2423199994@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.rc2423199994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451292/commits/d34e77be4fb608feaa93c7eee9ed563f407e9e27
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423472318
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/af/affine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/comment.yml b/.github/workflows/comment.yml
+> @@ -0,0 +1,49 @@
+> [...]
+> +defaults:
+> +  run:
+> +    shell: bash
+> +
+> +jobs:
+> +  # The `bot` workflow reacts to comments with @NixOS/nixpkgs-merge-bot references, but might only
+> +  # pick up a comment after 10 minutes or so. To give the user instant feedback, this job adds
+> +  # a reaction to these comments.
 
-diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-index 415344a11418..c2bf85af259f 100644
---- a/pkgs/by-name/af/affine/package.nix
-+++ b/pkgs/by-name/af/affine/package.nix
-@@ -4,7 +4,7 @@
-   stdenvNoCC,
-   fetchFromGitHub,
-   rustPlatform,
--  electron_35,
-+  electron_37,
-   nodejs_22,
-   yarn-berry_4,
-   cacert,
-@@ -28,7 +28,7 @@ let
-   hostPlatform = stdenvNoCC.hostPlatform;
-   nodePlatform = hostPlatform.node.platform;
-   nodeArch = hostPlatform.node.arch;
--  electron = electron_35;
-+  electron = electron_37;
-   nodejs = nodejs_22;
-   yarn-berry = yarn-berry_4.override { inherit nodejs; };
-   productName = if buildType != "stable" then "AFFiNE-${buildType}" else "AFFiNE";
+I don't think this solves the actual problems:
+- Scanning for existing labels is also scheduled - so not instant.
+- Relying on the label is unsafe - anyone could set it. So we need to do all the checks anyway.
+- We would still need to look at the timeline to see *when* the label was added and which head SHA this refers to.
+- We would probably need logic to remove the label once the branch was pushed to again.
