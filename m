@@ -1,51 +1,56 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.prince781.vala: fix vala language server path
-Date: Sun, 12 Oct 2025 09:06:18 +0000
-Message-ID: <451273.c3394087590@nixpkgs.nixlore.dev>
-In-Reply-To: <451273@nixpkgs.nixlore.dev>
-References: <451273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libultrahdr: init at 1.4.0
+Date: Sun, 12 Oct 2025 09:06:21 +0000
+Message-ID: <451276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451273#issuecomment-3394087590
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451276
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ultra HDR is a true HDR image format, and is backcompatible. libultrahdr is the reference codec for the Ultra HDR format. The codecs that support the format can render the HDR intent of the image on HDR displays; other codecs can still decode and display the SDR intent of the image.
+- Homepage: https://github.com/google/libultrahdr
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 451273`
-Commit: [`23dbe27a44220fd3399c47bdbd83401c7e203f06`](https://github.com/NixOS/nixpkgs/commit/23dbe27a44220fd3399c47bdbd83401c7e203f06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23dbe27a44220fd3399c47bdbd83401c7e203f06..pull/451273/head))
-Merge: [`d5ca0d31960f6706494c2b8e314e701d8b38a60e`](https://github.com/NixOS/nixpkgs/commit/d5ca0d31960f6706494c2b8e314e701d8b38a60e)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18441762756
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- vscode-extensions.prince781.vala
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.prince781.vala
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.prince781.vala
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.prince781.vala
+GitHub: https://github.com/NixOS/nixpkgs/pull/451276
+base-commit: 4d85371d86ba94af5dcf24b4c9fce498c4c5a0ca
