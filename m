@@ -1,15 +1,17 @@
-From: "httpdev" <httpdev@users.noreply.github.com>
+From: "redbeardymcgee" <redbeardymcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyphen: Add more languages
-Date: Sat, 11 Oct 2025 17:07:39 +0000
-Message-ID: <433492.c3393511390@nixpkgs.nixlore.dev>
-In-Reply-To: <433492@nixpkgs.nixlore.dev>
-References: <433492@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sunshine: bugs and settings limitations
+Date: Sun, 12 Oct 2025 16:18:39 +0000
+Message-ID: <433058.c3394805984@nixpkgs.nixlore.dev>
+In-Reply-To: <433058@nixpkgs.nixlore.dev>
+References: <433058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433492#issuecomment-3393511390
-X-GitHub-Login: httpdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433058#issuecomment-3394805984
+X-GitHub-Login: redbeardymcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping, would appreciate a review.
+This error is because the type of `global_prep_cmd` is not correct according to upstream. It should accept a list of submodule, I think. Looks like valid attributes are as demonstrated in this issue: `do`, `undo`, `elevated`.
+
+Upstream docs [here](https://docs.lizardbyte.dev/projects/sunshine/latest/structconfig_1_1prep__cmd__t.html)
