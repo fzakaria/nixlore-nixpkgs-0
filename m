@@ -1,10 +1,12 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 0.14.7 -> 0.15.0
-Date: Sun, 12 Oct 2025 17:11:03 +0000
-Message-ID: <451403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 0.14.7 -> 0.15.0
+Date: Sun, 12 Oct 2025 17:11:04 +0000
+Message-ID: <451403.patch.8a33f2488176@nixpkgs.nixlore.dev>
+In-Reply-To: <451403@nixpkgs.nixlore.dev>
+References: <451403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451403/commits/8a33f2488176d0119d8e6f94208013834e85443a
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,45 +21,78 @@ This update requires changes due to Bun 1.3.0:
 Note: The `--linker=hoisted` workaround can be removed once upstream adopts Bun 1.3.0.
 
 Fixes: #451228
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opencode/package.nix | 42 ++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451403
-base-commit: 52077cd26040bdd31a2872c5ec9b7262e25d0cb4
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 554aede0ad7b..15fc88bb6bfa 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -22,12 +22,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.14.7";
++  version = "0.15.0";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7Sf74H2ptZoKkOyqy3JU71B2r2DBdosChiWA0dNpiV0=";
++    hash = "sha256-WTWLh50atZ0P+S0BIgInRoaQV94wIO7NJXrpnsiXTAU=";
+   };
+ 
+   tui = buildGoModule {
+@@ -75,18 +75,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     buildPhase = ''
+       runHook preBuild
+ 
+-       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+-
+-       # Disable post-install scripts to avoid shebang issues
+-       bun install \
+-         --filter=opencode \
+-         --force \
+-         --ignore-scripts \
+-         --no-progress
+-         # Remove `--frozen-lockfile` and `--production` — they erroneously report the lockfile needs updating even though `bun install` does not change it.
+-         # Related to  https://github.com/oven-sh/bun/issues/19088
+-         # --frozen-lockfile \
+-         # --production
++      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++
++      # NOTE: Disabling post-install scripts with `--ignore-scripts` to avoid
++      # shebang issues
++      # NOTE: `--linker=hoisted` temporarily disables Bun's isolated installs,
++      # which became the default in Bun 1.3.0.
++      # See: https://bun.com/blog/bun-v1.3#isolated-installs-are-now-the-default-for-workspaces
++      # This workaround is required because the 'yargs' dependency is currently
++      # missing when building opencode. Remove this flag once upstream is
++      # compatible with Bun 1.3.0.
++      bun install \
++        --filter=opencode \
++        --force \
++        --frozen-lockfile \
++        --ignore-scripts \
++        --linker=hoisted \
++        --no-progress \
++        --production
+ 
+       runHook postBuild
+     '';
+@@ -105,10 +111,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHash =
+       {
+-        x86_64-linux = "sha256-j6p52NXqKsOiySJO83r3qUvxLs1yt8dPG8q5ClOPLA8=";
+-        aarch64-linux = "sha256-gxAwc34PIN1ErVchyoX7Fv/VhPHzxVOC/F6P8hSeO/w=";
+-        x86_64-darwin = "sha256-0I6nTjc7gChk2Djv4hFfKMp0wM3ZX57/pCsPVHSDPqk=";
+-        aarch64-darwin = "sha256-a/WWhsOP4pZfj5+Vlsyt/adaTTgMt2SlH3UOA+sXNgA=";
++        x86_64-linux = "sha256-kXsLJ/Ck9epH9md6goCj3IYpWog/pOkfxJDYAxI14Fg=";
++        aarch64-linux = "sha256-DHzDyk7BWYgBNhYDlK3dLZglUN7bMiB3acdoU7djbxU=";
++        x86_64-darwin = "sha256-OTEK9SV9IxBHrJlf+F4lI7gF0Gtvik3c7d1mp+4a3Zk=";
++        aarch64-darwin = "sha256-qlLfus/cyrI0HtwVLTjPTdL7OeIYjmH9yoNKa6YNBkg=";
+       }
+       .${stdenv.hostPlatform.system};
+     outputHashAlgo = "sha256";
