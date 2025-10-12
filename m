@@ -1,8 +1,8 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gradia: quick color selector not working in v1.9.0
-Date: Sun, 12 Oct 2025 16:40:34 +0000
-Message-ID: <435982.closed.1760287234@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 16:40:47 +0000
+Message-ID: <435982.closed.1760287247@nixpkgs.nixlore.dev>
 In-Reply-To: <435982@nixpkgs.nixlore.dev>
 References: <435982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
