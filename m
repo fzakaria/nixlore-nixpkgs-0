@@ -1,19 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: Resolve names late
-Date: Sun, 12 Oct 2025 17:35:22 +0000
-Message-ID: <451411.r3329232442@nixpkgs.nixlore.dev>
-In-Reply-To: <451411@nixpkgs.nixlore.dev>
-References: <451411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.83.13 -> 2.83.17
+Date: Sun, 12 Oct 2025 17:35:41 +0000
+Message-ID: <451287.r3329233357@nixpkgs.nixlore.dev>
+In-Reply-To: <451287@nixpkgs.nixlore.dev>
+References: <451287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451411#pullrequestreview-3329232442
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451287#pullrequestreview-3329233357
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you! The udev rule writing needs an overhaul, the big script is super unreadable and probably should just defer to `udevCheckHook` here, but that is a cleanup for another time. For now, this patch is good and important.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
