@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
-Date: Sun, 12 Oct 2025 13:24:43 +0000
-Message-ID: <450065.c3394403544@nixpkgs.nixlore.dev>
-In-Reply-To: <450065@nixpkgs.nixlore.dev>
-References: <450065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-09-25 -> latest-unstable-2025-10-09
+Date: Sun, 12 Oct 2025 14:25:56 +0000
+Message-ID: <450536.r3328733945@nixpkgs.nixlore.dev>
+In-Reply-To: <450536@nixpkgs.nixlore.dev>
+References: <450536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#issuecomment-3394403544
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450536#pullrequestreview-3328733945
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The remains could be later just added into ZHF regressions, and then perhaps marked as broken if not resolved during ZHF.
+Approved.
 
-As you currently mark these packages as broken, they will not appear during normal ZHF workflows.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
