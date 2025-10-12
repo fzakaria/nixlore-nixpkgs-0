@@ -1,59 +1,55 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: build using perl from host pkgs
-Date: Sun, 12 Oct 2025 16:10:11 +0000
-Message-ID: <451384.patch.c02f5a70f556@nixpkgs.nixlore.dev>
-In-Reply-To: <451384@nixpkgs.nixlore.dev>
-References: <451384@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] ruby_{3_1,3_2}: drop
+Date: Sun, 12 Oct 2025 16:10:21 +0000
+Message-ID: <451385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451384/commits/c02f5a70f556be62a2c7fb31185d5aca5b152b4c
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451385
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test suite depends on perl being linked to the same flavor of libc as
-the tested openssl binaries because some test cases compare libc error
-strings from openssl with those returned by strerror() as executed by
-the perl build.
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 1 -
- 2 files changed, 2 insertions(+), 3 deletions(-)
+3.1 is already EOL, 3.2 will go EOL during 25.11.
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index b3a5a654494d..2923ffe12558 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -1,9 +1,9 @@
- {
-   lib,
-+  pkgs,
-   stdenv,
-   fetchurl,
-   buildPackages,
--  perl,
-   coreutils,
-   writeShellScript,
-   makeBinaryWrapper,
-@@ -111,7 +111,7 @@ let
- 
-       nativeBuildInputs =
-         lib.optional (!stdenv.hostPlatform.isWindows) makeBinaryWrapper
--        ++ [ perl ]
-+        ++ [ (pkgs.perl.override { inherit fetchurl; }) ]
-         ++ lib.optionals static [ removeReferencesTo ];
-       buildInputs = lib.optional withCryptodev cryptodev ++ lib.optional withZlib zlib;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1220b992d3c..6eaaa1987d55 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -618,7 +618,6 @@ with pkgs;
-               };
-               inherit perl;
-             };
--            inherit perl;
-           };
-           libssh2 = buildPackages.libssh2.override {
-             fetchurl = stdenv.fetchurlBoot;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux (`sonic-pi`)
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin (`tree-from-tags`)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451385
+base-commit: 52077cd26040bdd31a2872c5ec9b7262e25d0cb4
