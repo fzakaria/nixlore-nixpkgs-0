@@ -1,33 +1,37 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/47] linux_6_16: 6.16.11 -> 6.16.12
+Subject: [PATCH 1/1] checkstyle: 11.0.1 -> 13.1.0
 Date: Sun, 12 Oct 2025 12:30:55 +0000
-Message-ID: <451326.patch.e114e22e45e9@nixpkgs.nixlore.dev>
-In-Reply-To: <451326@nixpkgs.nixlore.dev>
-References: <451326@nixpkgs.nixlore.dev>
+Message-ID: <451327.patch.2b3a50346d66@nixpkgs.nixlore.dev>
+In-Reply-To: <451327@nixpkgs.nixlore.dev>
+References: <451327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451326/commits/e114e22e45e9a8c9c6720675aa1108d4f5186cae
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451327/commits/2b3a50346d66d3dcadb1a301cc0da8deffe2b3ee
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/by-name/ch/checkstyle/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 8f5b8c9e278c..38342052710e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
-         "lts": true
-     },
-     "6.16": {
--        "version": "6.16.11",
--        "hash": "sha256:0yxsinhly689327jbvwm2nfr6cx7ynj9sd87a9var1rx8l64yc2z",
-+        "version": "6.16.12",
-+        "hash": "sha256:0vm257d76hmimnac8hzg66gd1mdg330sai39lywfn4m9bjydx93w",
-         "lts": false
-     },
-     "6.17": {
+diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
+index ac3a46792ca7..efe0b4ef9e24 100644
+--- a/pkgs/by-name/ch/checkstyle/package.nix
++++ b/pkgs/by-name/ch/checkstyle/package.nix
+@@ -7,12 +7,12 @@
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+-  version = "11.0.1";
++  version = "13.1.0";
+   pname = "checkstyle";
+ 
+   src = fetchurl {
+     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
+-    sha256 = "sha256-e8ByK4En2zMguzvBFQR4RE9n9gA1ZIMdpLz7wJGXMpo=";
++    sha256 = "sha256-o00i6bi9qNABypHRKLfniqYMxeWmiYx/eOy6Q3oh3UA=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
