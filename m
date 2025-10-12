@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyezvizapi: 1.0.3.1 -> 1.0.3.6
-Date: Sun, 12 Oct 2025 02:27:36 +0000
-Message-ID: <451211.patch.322a5411e8e2@nixpkgs.nixlore.dev>
-In-Reply-To: <451211@nixpkgs.nixlore.dev>
-References: <451211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: Add depmod config
+Date: Sun, 12 Oct 2025 02:31:06 +0000
+Message-ID: <451212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451211/commits/322a5411e8e2c7a50b46c29995d86674d5a3ae6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451212
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyezvizapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The 3rdparty VirtualBox guest kernel modules conflict with the ones in
+the mainline Linux kernel, which is why the mainline modules are not
+enabled in the NixOS kernel configuration. In order to resolve the
+conflict, add a configuration for depmod allowing to override the
+search paths for these modules. So, if this package is added to
+`boot.extraModulePackages` then depmod will read the configuration and
+it will use these modules instead of the mainline ones.
 
-diff --git a/pkgs/development/python-modules/pyezvizapi/default.nix b/pkgs/development/python-modules/pyezvizapi/default.nix
-index ed98a9f5ccc1..82095b71ee38 100644
---- a/pkgs/development/python-modules/pyezvizapi/default.nix
-+++ b/pkgs/development/python-modules/pyezvizapi/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyezvizapi";
--  version = "1.0.3.1";
-+  version = "1.0.3.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "RenierM26";
-     repo = "pyEzvizApi";
-     tag = version;
--    hash = "sha256-z93a0/OeErszTmKgMDWBCIsyCLQMTcYVBEiPAW9rX3E=";
-+    hash = "sha256-vuMgTPOzNsfeMhqeDa03AwCL+jUO+COGJFjvfsUMLIY=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451212
+base-commit: a8ae0941a3cbf62e4e009e94940787783921233f
