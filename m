@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ExtraBytez" <ExtraBytez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odhcp6c: 0-unstable-2025-02-06 -> 0-unstable-2025-10-03
-Date: Sat, 11 Oct 2025 23:24:00 +0000
-Message-ID: <449341.merged.1760225040@nixpkgs.nixlore.dev>
-In-Reply-To: <449341@nixpkgs.nixlore.dev>
-References: <449341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cruise: init at 1.1.0
+Date: Sun, 12 Oct 2025 02:16:22 +0000
+Message-ID: <449342.c3393843334@nixpkgs.nixlore.dev>
+In-Reply-To: <449342@nixpkgs.nixlore.dev>
+References: <449342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449341
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449342#issuecomment-3393843334
+X-GitHub-Login: ExtraBytez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 694991efbffab9f8ed8a62b182d122ea5c94dec4.
+> It is automatic on merge.
+
+When will this get merged by the way? am i just waiting for more reviewers or am i waiting for someone with write permission to this repo
