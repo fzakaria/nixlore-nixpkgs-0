@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/file-roller: drop and remove from GNOME module
-Date: Sat, 11 Oct 2025 16:25:46 +0000
-Message-ID: <440775.c3393474638@nixpkgs.nixlore.dev>
-In-Reply-To: <440775@nixpkgs.nixlore.dev>
-References: <440775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/v2raya: add extraArgs option
+Date: Sun, 12 Oct 2025 00:05:50 +0000
+Message-ID: <440949.c3393752238@nixpkgs.nixlore.dev>
+In-Reply-To: <440949@nixpkgs.nixlore.dev>
+References: <440949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440775#issuecomment-3393474638
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440949#issuecomment-3393752238
+X-GitHub-Login: ParsaNobahari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Another friendly bump.
+@azey7f I signed it this time with my ssh key and not gpg key. hopefully it's just fine. Let me know if there is more to be done. also I didn't find this:
+
+> disabling github's vigilant mode
