@@ -1,15 +1,34 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
-Date: Sun, 12 Oct 2025 20:32:48 +0000
-Message-ID: <448901.c3395328057@nixpkgs.nixlore.dev>
-In-Reply-To: <448901@nixpkgs.nixlore.dev>
-References: <448901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: 4.73.2 -> 4.73.5
+Date: Sun, 12 Oct 2025 21:02:28 +0000
+Message-ID: <448781.r3329544614@nixpkgs.nixlore.dev>
+In-Reply-To: <448781@nixpkgs.nixlore.dev>
+References: <448781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3395328057
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448781#pullrequestreview-3329544614
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine with me.
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448781`
+Commit: `84e00c7ba0cb108169051d5ac293d65640f34510`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fleet
+- fleetctl
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
