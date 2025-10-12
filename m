@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chez: unconditional runtime crash on Darwin architectures
-Date: Sun, 12 Oct 2025 23:07:54 +0000
-Message-ID: <451203.c3395451134@nixpkgs.nixlore.dev>
-In-Reply-To: <451203@nixpkgs.nixlore.dev>
-References: <451203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop BarinovMaxim
+Date: Sun, 12 Oct 2025 23:08:18 +0000
+Message-ID: <451083.rc2424987966@nixpkgs.nixlore.dev>
+In-Reply-To: <451083@nixpkgs.nixlore.dev>
+References: <451083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451203#issuecomment-3395451134
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451083#discussion_r2424987966
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check out the draft PR
+> diff --git a/pkgs/servers/home-assistant/custom-components/frigate/package.nix b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+
+The change seem unrelated
