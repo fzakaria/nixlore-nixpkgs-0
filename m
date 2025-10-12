@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davix: 0.8.7 -> 0.8.10
-Date: Sun, 12 Oct 2025 16:53:58 +0000
-Message-ID: <450957.c3394914539@nixpkgs.nixlore.dev>
-In-Reply-To: <450957@nixpkgs.nixlore.dev>
-References: <450957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Fix RiscV cross-compilation
+Date: Sun, 12 Oct 2025 17:16:19 +0000
+Message-ID: <450961.c3394966287@nixpkgs.nixlore.dev>
+In-Reply-To: <450961@nixpkgs.nixlore.dev>
+References: <450961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450957#issuecomment-3394914539
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450961#issuecomment-3394966287
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guitargeek Could you cherry-pick the gfal2 change from PR #450320?
+Thank you @bobby285271 fixed it :+1:
