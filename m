@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.26.2.10099 -> 5.28.0.10274
-Date: Sun, 12 Oct 2025 11:14:51 +0000
-Message-ID: <445821.c3394181880@nixpkgs.nixlore.dev>
-In-Reply-To: <445821@nixpkgs.nixlore.dev>
-References: <445821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zed-editor: 0.204.5 -> 0.207.4
+Date: Sun, 12 Oct 2025 11:16:08 +0000
+Message-ID: <445924.closed.1760267768@nixpkgs.nixlore.dev>
+In-Reply-To: <445924@nixpkgs.nixlore.dev>
+References: <445924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445821#issuecomment-3394181880
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445924
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre do you want to merge this in time for 25.11 release of nixos?
+Closed without merging.
