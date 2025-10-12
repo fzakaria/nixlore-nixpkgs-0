@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "timasoft" <timasoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-mux-ctrl: fix for CMake 4
-Date: Sun, 12 Oct 2025 15:31:57 +0000
-Message-ID: <451059.r3328908449@nixpkgs.nixlore.dev>
-In-Reply-To: <451059@nixpkgs.nixlore.dev>
-References: <451059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprviz: 0.6.1 -> 0.7.0
+Date: Sun, 12 Oct 2025 15:32:52 +0000
+Message-ID: <451354.c3394697947@nixpkgs.nixlore.dev>
+In-Reply-To: <451354@nixpkgs.nixlore.dev>
+References: <451354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451059#pullrequestreview-3328908449
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451354#issuecomment-3394697947
+X-GitHub-Login: timasoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
