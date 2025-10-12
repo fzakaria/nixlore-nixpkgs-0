@@ -1,17 +1,19 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfinity: 0.2.14 -> 0.3.0
-Date: Sun, 12 Oct 2025 02:48:12 +0000
-Message-ID: <451043.r3327829106@nixpkgs.nixlore.dev>
-In-Reply-To: <451043@nixpkgs.nixlore.dev>
-References: <451043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycolmap: init at unstable-3.12.5-openimageio
+Date: Sun, 12 Oct 2025 03:01:53 +0000
+Message-ID: <450758.rc2423304008@nixpkgs.nixlore.dev>
+In-Reply-To: <450758.patch.39f96ce76f2a@nixpkgs.nixlore.dev>
+References: <450758@nixpkgs.nixlore.dev> <450758.patch.39f96ce76f2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451043#pullrequestreview-3327829106
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450758#discussion_r2423304008
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pycolmap/default.nix b/pkgs/development/python-modules/pycolmap/default.nix
+> @@ -0,0 +1,53 @@
+> +{ lib, buildPythonPackage, setuptools, cmake, colmap, boost, numpy
 
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+please format the code using `nix fmt`
