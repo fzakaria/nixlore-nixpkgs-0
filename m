@@ -1,59 +1,177 @@
-From: "toyboot4e" <toyboot4e@users.noreply.github.com>
+From: "toyboot4e" <toyboot4e@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] online-judge-verify-helper: remove from python3Packages
-Date: Sun, 12 Oct 2025 08:30:35 +0000
-Message-ID: <451268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] online-judge-verify-helper: remove from python3Packages
+Date: Sun, 12 Oct 2025 08:30:36 +0000
+Message-ID: <451268.patch.025dd7a538e8@nixpkgs.nixlore.dev>
+In-Reply-To: <451268@nixpkgs.nixlore.dev>
+References: <451268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451268/commits/025dd7a538e8eeeeb0c93c2c8c897914568c95b4
 X-GitHub-Login: toyboot4e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR removes `python3Packages.online-judge-verify-helper`.
-
-The `online-judge-verify-helper` package is still available.
-
-> Note: I did not change `pkgs/top-level/python-aliases.nix` because it was not in stable branch yet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../on/online-judge-verify-helper/package.nix | 58 +++++++++++++++-
+ .../online-judge-verify-helper/default.nix    | 69 -------------------
+ pkgs/top-level/python-packages.nix            |  4 --
+ 3 files changed, 57 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/online-judge-verify-helper/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451268
-base-commit: 192eecd28b0c8fcd1934ee96c80b9a2b9e17775d
+diff --git a/pkgs/by-name/on/online-judge-verify-helper/package.nix b/pkgs/by-name/on/online-judge-verify-helper/package.nix
+index f3a0b05d370d..9d8c6bbb66f8 100644
+--- a/pkgs/by-name/on/online-judge-verify-helper/package.nix
++++ b/pkgs/by-name/on/online-judge-verify-helper/package.nix
+@@ -1,4 +1,60 @@
+ {
++  lib,
++  fetchFromGitHub,
+   python3Packages,
+ }:
+-python3Packages.toPythonApplication python3Packages.online-judge-verify-helper
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "online-judge-verify-helper";
++  version = "5.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "online-judge-tools";
++    repo = "verification-helper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sBR9/rf8vpDRbRD8HO2VNmxVckXPmPjUih7ogLRFaW8=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    colorlog
++    importlab
++    online-judge-tools
++    pyyaml
++    setuptools
++    toml
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  # No additional dependencies or network access
++  disabledTestPaths = [
++    "tests/test_docs.py"
++    "tests/test_python.py"
++    "tests/test_rust.py"
++    "tests/test_stats.py"
++    "tests/test_verify.py"
++  ];
++
++  pythonImportsCheck = [
++    "onlinejudge"
++    "onlinejudge_bundle"
++    "onlinejudge_verify"
++    "onlinejudge_verify_resources"
++  ];
++
++  meta = {
++    description = "Testing framework for snippet libraries used in competitive programming";
++    mainProgram = "oj-verify";
++    homepage = "https://github.com/online-judge-tools/verification-helper";
++    changelog = "https://github.com/online-judge-tools/verification-helper/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ toyboot4e ];
++  };
++})
+diff --git a/pkgs/development/python-modules/online-judge-verify-helper/default.nix b/pkgs/development/python-modules/online-judge-verify-helper/default.nix
+deleted file mode 100644
+index b457ebf2e38a..000000000000
+--- a/pkgs/development/python-modules/online-judge-verify-helper/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pythonOlder,
+-
+-  colorlog,
+-  importlab,
+-  online-judge-tools,
+-  pyyaml,
+-  setuptools,
+-  toml,
+-
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "online-judge-verify-helper";
+-  version = "5.6.0";
+-  pyproject = true;
+-  disabled = pythonOlder "3.12";
+-
+-  src = fetchFromGitHub {
+-    owner = "online-judge-tools";
+-    repo = "verification-helper";
+-    tag = "v${version}";
+-    hash = "sha256-sBR9/rf8vpDRbRD8HO2VNmxVckXPmPjUih7ogLRFaW8=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    colorlog
+-    importlab
+-    online-judge-tools
+-    pyyaml
+-    setuptools
+-    toml
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  # No additional dependencies or network access
+-  disabledTestPaths = [
+-    "tests/test_docs.py"
+-    "tests/test_python.py"
+-    "tests/test_rust.py"
+-    "tests/test_stats.py"
+-    "tests/test_verify.py"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "onlinejudge"
+-    "onlinejudge_bundle"
+-    "onlinejudge_verify"
+-    "onlinejudge_verify_resources"
+-  ];
+-
+-  meta = {
+-    description = "Testing framework for snippet libraries used in competitive programming";
+-    mainProgram = "oj-verify";
+-    homepage = "https://github.com/online-judge-tools/verification-helper";
+-    changelog = "https://github.com/online-judge-tools/verification-helper/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ toyboot4e ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f16dba5864d..fe7934517d71 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11630,10 +11630,6 @@ self: super: with self; {
+ 
+   online-judge-tools = callPackage ../development/python-modules/online-judge-tools { };
+ 
+-  online-judge-verify-helper =
+-    callPackage ../development/python-modules/online-judge-verify-helper
+-      { };
+-
+   onlinepayments-sdk-python3 =
+     callPackage ../development/python-modules/onlinepayments-sdk-python3
+       { };
