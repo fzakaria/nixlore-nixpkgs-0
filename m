@@ -1,27 +1,29 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
-Date: Sun, 12 Oct 2025 08:18:35 +0000
-Message-ID: <451229.rc2423400663@nixpkgs.nixlore.dev>
-In-Reply-To: <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
-References: <451229@nixpkgs.nixlore.dev> <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
+Date: Sun, 12 Oct 2025 08:18:39 +0000
+Message-ID: <451098.rc2423400692@nixpkgs.nixlore.dev>
+In-Reply-To: <451098.patch.392900bf7624@nixpkgs.nixlore.dev>
+References: <451098@nixpkgs.nixlore.dev> <451098.patch.392900bf7624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#discussion_r2423400663
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423400692
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rode-central/package.nix b/pkgs/by-name/ro/rode-central/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/pi/pingus/package.nix b/pkgs/by-name/pi/pingus/package.nix
+> @@ -1,55 +1,87 @@
 > [...]
-> +    hash = "sha256-qgOosVOETeIbKBUhRvp2WGaO0mWEceOjtahF0fYrZ1E=";
-> +  };
+> +  wstsound,
+> +  xdgcpp,
+>  }:
 > +
-> +  strictDeps = true;
-> +
-> +  dontPatch = true;
-> +  dontConfigure = true;
-> +  dontBuild = true;
+>  stdenv.mkDerivation {
+>    pname = "pingus";
+> -  version = "unstable-0.7.6.0.20191104";
+> +  version = "unstable-0.8.0-20250721";
 
-I'd also suggest you remove these, as they are not run by default anyway (due to missing configure script and etc).
+According to https://github.com/NixOS/nixpkgs/tree/0b4defa2584313f3b781240b29d61f6f9f7e0df3/pkgs#versioning , the `version` should probably read `0.7.6-unstable-2025-07-21`, since 0.7.6 is the latest published version and the revision used is based on that version.
+
+The other package's version should be adapted likewise.
