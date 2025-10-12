@@ -1,40 +1,51 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] planify: 4.14.1 -> 4.15.1
-Date: Sun, 12 Oct 2025 04:19:10 +0000
-Message-ID: <451226.patch.d8265f694389@nixpkgs.nixlore.dev>
-In-Reply-To: <451226@nixpkgs.nixlore.dev>
-References: <451226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.694 -> 0.695
+Date: Sun, 12 Oct 2025 04:29:28 +0000
+Message-ID: <451224.c3393913941@nixpkgs.nixlore.dev>
+In-Reply-To: <451224@nixpkgs.nixlore.dev>
+References: <451224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451226/commits/d8265f694389e6da581585b952597b761ab37752
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451224#issuecomment-3393913941
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alainm23/planify/compare/4.14.1...v4.15.1
----
- pkgs/by-name/pl/planify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/planify/package.nix b/pkgs/by-name/pl/planify/package.nix
-index 54dc10aa07bb..55bc6548512a 100644
---- a/pkgs/by-name/pl/planify/package.nix
-+++ b/pkgs/by-name/pl/planify/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "planify";
--  version = "4.14.1";
-+  version = "4.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "alainm23";
-     repo = "planify";
--    rev = version;
--    hash = "sha256-4N+2DWOriuxQJX5hfDmGy066ypSn1HkkildBIJjOXhc=";
-+    tag = "v${version}";
-+    hash = "sha256-b0I6UXdE0EqRP9FrqRyf1CscYSlYjFPcmIgkMjCLWMc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451224`
+Commit: [`571067048bd2ade0d5acf27f05c45f97d1a38873`](https://github.com/NixOS/nixpkgs/commit/571067048bd2ade0d5acf27f05c45f97d1a38873) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/571067048bd2ade0d5acf27f05c45f97d1a38873..pull/451224/head))
+Merge: [`5c77618b8052565d4025d4755be0a6aa6fe0aa9c`](https://github.com/NixOS/nixpkgs/commit/5c77618b8052565d4025d4755be0a6aa6fe0aa9c)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/18438996149
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- luau
