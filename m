@@ -1,30 +1,55 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-bootstrap-tools-cross: add powerpc-unknown-linux-gnu
-Date: Sun, 12 Oct 2025 16:06:19 +0000
-Message-ID: <451381.patch.0d6403530a5d@nixpkgs.nixlore.dev>
-In-Reply-To: <451381@nixpkgs.nixlore.dev>
-References: <451381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.30.9 -> 1.30.10
+Date: Sun, 12 Oct 2025 16:06:28 +0000
+Message-ID: <451282.c3394774663@nixpkgs.nixlore.dev>
+In-Reply-To: <451282@nixpkgs.nixlore.dev>
+References: <451282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451381/commits/0d6403530a5d74bb9bde68757eaf1909281dfa98
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451282#issuecomment-3394774663
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-index 09e29f081b39..01fc8bacd538 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-@@ -32,6 +32,7 @@ lib.mapAttrs (n: make) (
-     mipsel-unknown-linux-gnu = mipsel-linux-gnu;
-     mips64el-unknown-linux-gnuabin32 = mips64el-linux-gnuabin32;
-     mips64el-unknown-linux-gnuabi64 = mips64el-linux-gnuabi64;
-+    powerpc-unknown-linux-gnu = ppc32;
-     powerpc64-unknown-linux-gnuabielfv1 = ppc64-elfv1;
-     powerpc64-unknown-linux-gnuabielfv2 = ppc64-elfv2;
-     powerpc64le-unknown-linux-gnu = powernv;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451282`
+Commit: [`2dbce5559a749a352dc9bff1a24b6a99b7dc8c42`](https://github.com/NixOS/nixpkgs/commit/2dbce5559a749a352dc9bff1a24b6a99b7dc8c42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2dbce5559a749a352dc9bff1a24b6a99b7dc8c42..pull/451282/head))
+Merge: [`aad4ead47e67086bb8cc17ff9915f6fca5d1c9ee`](https://github.com/NixOS/nixpkgs/commit/aad4ead47e67086bb8cc17ff9915f6fca5d1c9ee)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/18446211846
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
