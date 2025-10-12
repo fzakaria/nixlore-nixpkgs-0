@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.pranaygp.vscode-css-peek: init at 4.4.3
-Date: Sun, 12 Oct 2025 01:11:27 +0000
-Message-ID: <448099.c3393798298@nixpkgs.nixlore.dev>
-In-Reply-To: <448099@nixpkgs.nixlore.dev>
-References: <448099@nixpkgs.nixlore.dev>
+Subject: Re: davinci-resolve: segfaulting
+Date: Sun, 12 Oct 2025 02:33:14 +0000
+Message-ID: <448456.c3393855065@nixpkgs.nixlore.dev>
+In-Reply-To: <448456@nixpkgs.nixlore.dev>
+References: <448456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448099#issuecomment-3393798298
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3393855065
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for the conflicts to be resolved
+I cannot reproduce, no.
+
+I’m aware of the VFX Reference platform but it’s quite an effort to make that happen in Nixpkgs across all the relevant packages and their maintainers. (There’s also some argument that Nix solves some—but not all—of the issues it aims to fix.)
+
+What window manager are you using? Do you have any QT env vars set when running Resolve?
+
+---
+
+It’s probably not relevant, but `channels(root): "nixos-23.05"` is generally a bit suspect.
