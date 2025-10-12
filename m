@@ -1,30 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.docker.docker: init at 0.17.0
-Date: Sun, 12 Oct 2025 02:17:45 +0000
-Message-ID: <447852.rc2423284493@nixpkgs.nixlore.dev>
-In-Reply-To: <447852.patch.278b84e1e5f9@nixpkgs.nixlore.dev>
-References: <447852@nixpkgs.nixlore.dev> <447852.patch.278b84e1e5f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.bpg_proxmox: init at 0.84.1
+Date: Sun, 12 Oct 2025 03:12:59 +0000
+Message-ID: <447750.rc2423306887@nixpkgs.nixlore.dev>
+In-Reply-To: <447750.patch.f26770b12e9a@nixpkgs.nixlore.dev>
+References: <447750@nixpkgs.nixlore.dev> <447750.patch.f26770b12e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447852#discussion_r2423284493
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447750#discussion_r2423306887
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/docker.docker/default.nix b/pkgs/applications/editors/vscode/extensions/docker.docker/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  mktplcRef = base // {
-> +    publisher = "docker";
-> +    name = "docker";
-> +    version = "0.17.0";
-> +  };
-> +
-> +  meta = {
-> +    description = "Official Docker DX (Developer Experience) extension. Edit smarter, ship faster with an enhanced Docker-development experience.";
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+> @@ -74,16 +75,15 @@ let
+>        postInstall = ''
+>          dir=$out/libexec/terraform-providers/${provider-source-address}/${version}/''${GOOS}_''${GOARCH}
+>          mkdir -p "$dir"
+> -        mv $out/bin/* "$dir/terraform-provider-$(basename ${provider-source-address})_${version}"
+> +        mv $out/bin/* "$dir/terraform-provider-${namespaced}_${version}"
 
-Not end with a period.
-Be short, just one sentence.
-Avoid subjective language.
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
+This shouldn't be changed to namespaced.
