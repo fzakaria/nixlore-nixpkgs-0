@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GreatNateDev" <Nate@pelmel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] cruise: init at 1.1.0
-Date: Sun, 12 Oct 2025 07:29:47 +0000
-Message-ID: <451256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add greatnatedev
+Date: Sun, 12 Oct 2025 07:29:48 +0000
+Message-ID: <451256.patch.62a50cb61788@nixpkgs.nixlore.dev>
+In-Reply-To: <451256@nixpkgs.nixlore.dev>
+References: <451256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451256/commits/62a50cb6178870af3f3267f913c5ebf7f38d45d0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #449342.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2f968d9524fa8d2784ad3047061462092e666734)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451256
-base-commit: bafe987a29b8bea2edbb3aba76b51464b3d222f0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 74e1cac7a5a0..2cca9f9b086e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9309,6 +9309,12 @@
+     name = "Greaka";
+     keys = [ { fingerprint = "6275 FB5C C9AC 9D85 FF9E  44C5 EE92 A5CD C367 118C"; } ];
+   };
++  greatnatedev = {
++    email = "Nate@pelmel.net";
++    github = "GreatNateDev";
++    githubId = 99703235;
++    name = "Nate";
++  };
+   greg = {
+     email = "greg.hellings@gmail.com";
+     github = "greg-hellings";
