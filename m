@@ -1,55 +1,55 @@
 From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.accent-vim: init at 2025-01-29
-Date: Sun, 12 Oct 2025 10:41:20 +0000
-Message-ID: <451299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.accent-vim: init at 2025-01-29
+Date: Sun, 12 Oct 2025 10:41:21 +0000
+Message-ID: <451299.patch.9a22772a2d51@nixpkgs.nixlore.dev>
+In-Reply-To: <451299@nixpkgs.nixlore.dev>
+References: <451299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451299/commits/9a22772a2d517098b6a6066f5e7a06a83f6d3495
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the [Accent vim colorscheme](https://github.com/Alligator/accent.vim).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451299
-base-commit: 6784f6e0c4f698125cbf3bc2009494b874521e3a
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6d764c542901..a3f086b02c65 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -606,6 +606,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  accent-vim = buildVimPlugin {
++    pname = "accent.vim";
++    version = "2025-01-29";
++    src = fetchFromGitHub {
++      owner = "Alligator";
++      repo = "accent.vim";
++      rev = "54e0b255cb2c93555014197c8adc59d631c25696";
++      sha256 = "0mpap9348rmnnr3gma85xk5py84ax8gc54aj3n0w075yla5x0m0d";
++    };
++    meta.homepage = "https://github.com/Alligator/accent.vim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   ack-vim = buildVimPlugin {
+     pname = "ack.vim";
+     version = "2018-02-27";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4ae5286aa82a..3d0c63bfeb8f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -45,6 +45,7 @@ https://github.com/svban/YankAssassin.vim/,HEAD,
+ https://github.com/vim-scripts/YankRing.vim/,,
+ https://github.com/ycm-core/YouCompleteMe/,,
+ https://github.com/vim-scripts/a.vim/,,
++https://github.com/Alligator/accent.vim/,HEAD,
+ https://github.com/mileszs/ack.vim/,,
+ https://github.com/eikenb/acp/,,
+ https://github.com/aznhe21/actions-preview.nvim/,,
