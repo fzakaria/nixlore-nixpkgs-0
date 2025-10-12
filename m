@@ -1,42 +1,23 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typstyle: 0.13.17 -> 0.13.18
-Date: Sun, 12 Oct 2025 04:57:06 +0000
-Message-ID: <451230.patch.a60769713166@nixpkgs.nixlore.dev>
-In-Reply-To: <451230@nixpkgs.nixlore.dev>
-References: <451230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
+Date: Sun, 12 Oct 2025 04:57:50 +0000
+Message-ID: <451229.c3393932350@nixpkgs.nixlore.dev>
+In-Reply-To: <451229@nixpkgs.nixlore.dev>
+References: <451229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451230/commits/a60769713166f195a92fe16631861610352d362d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#issuecomment-3393932350
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typstyle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm running into some issues that I'm having trouble debugging:
 
-diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
-index b0a4920344c4..2115346fa317 100644
---- a/pkgs/by-name/ty/typstyle/package.nix
-+++ b/pkgs/by-name/ty/typstyle/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "typstyle";
--  version = "0.13.17";
-+  version = "0.13.18";
- 
-   src = fetchFromGitHub {
-     owner = "typstyle-rs";
-     repo = "typstyle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JsRMs6ARiXs/S/ybkzNo4giR3BvGbOm8X/UH08kvznU=";
-+    hash = "sha256-sQZbk4XlhpFR4FUgD7Z0EoZVUMQaJQ2baTWbOp4I3QA=";
-   };
- 
--  cargoHash = "sha256-G7X5FoWHEWFoLqfHmbuSylG7/xp4aXrSugnGc20oZcE=";
-+  cargoHash = "sha256-anA7jJEK/Wr6trpc/6x2kExt8j9J3fxxgpWusQbbPaM=";
- 
-   # Disabling tests requiring network access
-   checkFlags = [
+```
+“RODE Central.app” is damaged and can’t be opened.
+```
+
+But the contents of the dir are exactly the same as when I run the `.pkg` when installing using the pkg in the normal way.
+
+Requesting the help of @NixOS/darwin-maintainers
