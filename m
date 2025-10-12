@@ -1,27 +1,27 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
-Date: Sun, 12 Oct 2025 08:17:17 +0000
-Message-ID: <451098.rc2423400269@nixpkgs.nixlore.dev>
-In-Reply-To: <451098.patch.392900bf7624@nixpkgs.nixlore.dev>
-References: <451098@nixpkgs.nixlore.dev> <451098.patch.392900bf7624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sun, 12 Oct 2025 08:17:35 +0000
+Message-ID: <451168.rc2423400394@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.rc2423201502@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.rc2423201502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423400269
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423400394
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pingus/package.nix b/pkgs/by-name/pi/pingus/package.nix
-> @@ -1,55 +1,87 @@
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -0,0 +1,249 @@
 > [...]
-> +    sha256 = "sha256-S0JBAYHCFnEmfweJ7pFr+nbgLHVQDECP4DuJ5YunoOA=";
-> +  };
->  
->    nativeBuildInputs = [
->      cmake
->      pkg-config
-> -    git
-> +
+> +    ['committed', 'head_ref_force_pushed'].includes(event),
+> +  ) ?? { sha: pull_request.head.sha }
+> +  const latestSha = latestChange.sha ?? latestChange.commit_id
+> +  log('latest sha', latestSha)
+> +  // Hopefully this will never happen, but if it does we better error out to avoid merging
+> +  // something that has already been changed in the meantime.
+> +  if (latestSha !== pull_request.head.sha)
+> +    throw new Error('Could not find latest push event.')
 
-Do we need these empty lines, here and also some below?  I suggest to drop them, but that can be considered non-blocking.
+Race conditions shouldn't be a thing, because all 3 merge commands explicitly refer to `latestSha`. This means that if the PR has a different head commit by the time the merge is done, the merge will fail.
