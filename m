@@ -1,38 +1,55 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openimageio: add libultrahdr
-Date: Sun, 12 Oct 2025 09:06:23 +0000
-Message-ID: <451276.patch.451909907437@nixpkgs.nixlore.dev>
-In-Reply-To: <451276@nixpkgs.nixlore.dev>
-References: <451276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r2modman: 3.2.3 -> 3.2.9
+Date: Sun, 12 Oct 2025 09:06:28 +0000
+Message-ID: <451277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451276/commits/45190990743719250463bb7bfbdb20eb6e170d59
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451277
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openimageio/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Resolved #450412
 
-diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
-index ce8842e2bcb1..f8ff843e92bb 100644
---- a/pkgs/by-name/op/openimageio/package.nix
-+++ b/pkgs/by-name/op/openimageio/package.nix
-@@ -11,6 +11,7 @@
-   libwebp,
-   libjxl,
-   libheif,
-+  libultrahdr,
-   opencolorio,
-   openexr,
-   openjph,
-@@ -53,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libpng
-     libtiff
-     libwebp
-+    libultrahdr
-     opencolorio
-     openexr
-     openjph
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451277
+base-commit: d87bc3ec1f9d7e43dd328d69d6b17c9573d78902
