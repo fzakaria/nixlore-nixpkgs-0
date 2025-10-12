@@ -1,15 +1,15 @@
-From: "Frostlefog" <Frostlefog@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mcpelauncher-ui-qt_1.4.0-qt6_=E2=86=92_1.5.?= =?utf-8?q?3-qt6?=
-Date: Sun, 12 Oct 2025 21:10:16 +0000
-Message-ID: <449636.c3395356031@nixpkgs.nixlore.dev>
-In-Reply-To: <449636@nixpkgs.nixlore.dev>
-References: <449636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sdrangel: fix build
+Date: Sun, 12 Oct 2025 21:34:28 +0000
+Message-ID: <449871.merged.1760304868@nixpkgs.nixlore.dev>
+In-Reply-To: <449871@nixpkgs.nixlore.dev>
+References: <449871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449636#issuecomment-3395356031
-X-GitHub-Login: Frostlefog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449871
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to run it, it works with latest version but still has the same 2 issues
+Merged into master as 0198d4b87fe9f8031770aac11ba4fa842cbd282b.
