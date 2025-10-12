@@ -1,55 +1,69 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "jasonxue" <jason@xuechunxi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r2modman: 3.2.3 -> 3.2.9
-Date: Sun, 12 Oct 2025 09:06:28 +0000
-Message-ID: <451277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r2modman: 3.2.3 -> 3.2.9
+Date: Sun, 12 Oct 2025 09:06:29 +0000
+Message-ID: <451277.patch.96843d35135b@nixpkgs.nixlore.dev>
+In-Reply-To: <451277@nixpkgs.nixlore.dev>
+References: <451277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451277/commits/96843d35135b75c7623ddfc0aca00a2826e1d709
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved #450412
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/r2/r2modman/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451277
-base-commit: d87bc3ec1f9d7e43dd328d69d6b17c9573d78902
+diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
+index 92adebab430e..24eaa117f690 100644
+--- a/pkgs/by-name/r2/r2modman/package.nix
++++ b/pkgs/by-name/r2/r2modman/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   yarn,
++  dart-sass,
+   fetchYarnDeps,
+   fixup-yarn-lock,
+   nodejs,
+@@ -15,18 +16,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "r2modman";
+-  version = "3.2.3";
++  version = "3.2.9";
+ 
+   src = fetchFromGitHub {
+     owner = "ebkr";
+     repo = "r2modmanPlus";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-0LlZsyUSVuDakbNUzJ1ZUBe9KxWNd0ONKkPafwbCINY=";
++    hash = "sha256-rnW8itUsP2a09gQU3IXZI7kSVKIxxCgbt15NoH/g0a8=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-HLVHxjyymi0diurVamETrfwYM2mkUrIOHhbYCrqGkeg=";
++    hash = "sha256-V6N0RIjT3etoP6XdZhnQv4XViLRypp/JWxnb0sBc6Oo=";
+   };
+ 
+   patches = [
+@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     yarn
++    dart-sass
+     fixup-yarn-lock
+     nodejs
+     makeWrapper
+@@ -53,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+     fixup-yarn-lock yarn.lock
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+     patchShebangs node_modules/
++    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
++      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
+ 
+     runHook postConfigure
+   '';
