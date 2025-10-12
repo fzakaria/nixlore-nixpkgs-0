@@ -1,59 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scs: 3.2.8 -> 3.2.9
-Date: Sun, 12 Oct 2025 19:52:43 +0000
-Message-ID: <451448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scs: 3.2.8 -> 3.2.9
+Date: Sun, 12 Oct 2025 19:52:44 +0000
+Message-ID: <451448.patch.080ca37e694a@nixpkgs.nixlore.dev>
+In-Reply-To: <451448@nixpkgs.nixlore.dev>
+References: <451448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451448/commits/080ca37e694a05217862958ad3d5e82b7d40ed6c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/cvxgrp/scs/compare/3.2.8...3.2.9
+
 Changelog: https://github.com/cvxgrp/scs/releases/tag/3.2.9
-
-cc @bhipple
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sc/scs/package.nix                 | 4 ++--
+ pkgs/development/python-modules/scs/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451448
-base-commit: 815f6e9e3ece723a0b0c1593bc78cf980755b9d4
+diff --git a/pkgs/by-name/sc/scs/package.nix b/pkgs/by-name/sc/scs/package.nix
+index a870e973f4aa..907dc200d2ae 100644
+--- a/pkgs/by-name/sc/scs/package.nix
++++ b/pkgs/by-name/sc/scs/package.nix
+@@ -14,13 +14,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "scs";
+-  version = "3.2.8";
++  version = "3.2.9";
+ 
+   src = fetchFromGitHub {
+     owner = "cvxgrp";
+     repo = "scs";
+     tag = finalAttrs.version;
+-    hash = "sha256-BPVuihxLUuBbavKVhgdo1MdzkkDq2Nm/EYiAY/jwiqU=";
++    hash = "sha256-/PJKZvYYPHGuByIf70oa2U53fY2W46/lp+OXXBM1vTU=";
+   };
+ 
+   # Actually link and add libgfortran to the rpath
+diff --git a/pkgs/development/python-modules/scs/default.nix b/pkgs/development/python-modules/scs/default.nix
+index e6fe0b20db9f..e42ba01767db 100644
+--- a/pkgs/development/python-modules/scs/default.nix
++++ b/pkgs/development/python-modules/scs/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     repo = "scs-python";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-Dv0LDY6JFFq/dpcDsnU+ErnHJ8RDpaNhrRjEwY31Szk=";
++    hash = "sha256-MC63xCZxJsHOiarMsQYtXljTV8xdIfJHzkUG5mV63NA=";
+   };
+ 
+   postPatch = ''
