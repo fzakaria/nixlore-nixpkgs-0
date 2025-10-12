@@ -1,15 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equicord: 2025-10-05 -> 2025-10-12
-Date: Sun, 12 Oct 2025 07:59:04 +0000
-Message-ID: <451207.c3394049668@nixpkgs.nixlore.dev>
-In-Reply-To: <451207@nixpkgs.nixlore.dev>
-References: <451207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
+Date: Sun, 12 Oct 2025 07:59:17 +0000
+Message-ID: <451229.r3327962116@nixpkgs.nixlore.dev>
+In-Reply-To: <451229@nixpkgs.nixlore.dev>
+References: <451229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451207#issuecomment-3394049668
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#pullrequestreview-3327962116
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you merge bot
+Changes requested.
+
+Remove this line and it will work on aarch64-darwin.
