@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy: Make FHS compliant and fix cache
-Date: Sun, 12 Oct 2025 13:00:02 +0000
-Message-ID: <448491.c3394362087@nixpkgs.nixlore.dev>
-In-Reply-To: <448491@nixpkgs.nixlore.dev>
-References: <448491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monophony: 3.4.2 -> 4.0.2
+Date: Sun, 12 Oct 2025 15:18:08 +0000
+Message-ID: <448207.c3394662332@nixpkgs.nixlore.dev>
+In-Reply-To: <448207@nixpkgs.nixlore.dev>
+References: <448207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448491#issuecomment-3394362087
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448207#issuecomment-3394662332
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5940
+Broken; don't merge.
