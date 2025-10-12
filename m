@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.6.1 -> 4.6.2
-Date: Sun, 12 Oct 2025 00:22:13 +0000
-Message-ID: <451166.c3393763200@nixpkgs.nixlore.dev>
-In-Reply-To: <451166@nixpkgs.nixlore.dev>
-References: <451166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pynut2: fix build
+Date: Sun, 12 Oct 2025 00:31:35 +0000
+Message-ID: <451158.c3393769452@nixpkgs.nixlore.dev>
+In-Reply-To: <451158@nixpkgs.nixlore.dev>
+References: <451158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451166#issuecomment-3393763200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451158#issuecomment-3393769452
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,62 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451166`
-Commit: [`c88afa777f069aec973cc80440d0c17c2e5da8a2`](https://github.com/NixOS/nixpkgs/commit/c88afa777f069aec973cc80440d0c17c2e5da8a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c88afa777f069aec973cc80440d0c17c2e5da8a2..pull/451166/head))
-Merge: [`7d50ba43e88cdd066b4c83eab9654ddfa66ee590`](https://github.com/NixOS/nixpkgs/commit/7d50ba43e88cdd066b4c83eab9654ddfa66ee590)
+Command: `nixpkgs-review pr 451158`
+Commit: [`650299d09646e9137acb6526b21680bcdbdc2071`](https://github.com/NixOS/nixpkgs/commit/650299d09646e9137acb6526b21680bcdbdc2071) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/650299d09646e9137acb6526b21680bcdbdc2071..pull/451158/head))
+Merge: [`689d0e31d81776c8014a4464618eeec5a3974f7a`](https://github.com/NixOS/nixpkgs/commit/689d0e31d81776c8014a4464618eeec5a3974f7a)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436028877
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436029381
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- musescore
+- python312Packages.pynut2
+- python312Packages.pynut2.dist
+- python313Packages.pynut2
+- python313Packages.pynut2.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- musescore
+- python312Packages.pynut2
+- python312Packages.pynut2.dist
+- python313Packages.pynut2
+- python313Packages.pynut2.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- musescore
-
----
-
-Error logs: `x86_64-darwin`
-
-musescore
-<pre>In file included from /nix/build/nix-14242-3228599736/source/src/framework/global/internal/baseapplication.h:25:
-In file included from /nix/build/nix-14242-3228599736/source/src/framework/global/internal/../iapplication.h:27:
-/nix/build/nix-14242-3228599736/source/src/framework/global/internal/../types/string.h:157:66: warning: implicit conversion from &#x27;const char16_t&#x27; to &#x27;char32_t&#x27; may change the meaning of the represented code unit [-Wcharacter-conversion]
-  157 |     inline bool isHighSurrogate() const { return isHighSurrogate(m_ch); }
-      |                                                  ~~~~~~~~~~~~~~~ ^~~~
-/nix/build/nix-14242-3228599736/source/src/framework/global/internal/../types/string.h:158:64: warning: implicit conversion from &#x27;const char16_t&#x27; to &#x27;char32_t&#x27; may change the meaning of the represented code unit [-Wcharacter-conversion]
-  158 |     inline bool isLowSurrogate() const { return isLowSurrogate(m_ch); }
-      |                                                 ~~~~~~~~~~~~~~ ^~~~
-/nix/build/nix-14242-3228599736/source/src/framework/global/internal/../types/string.h:159:58: warning: implicit conversion from &#x27;const char16_t&#x27; to &#x27;char32_t&#x27; may change the meaning of the represented code unit [-Wcharacter-conversion]
-  159 |     inline bool isSurrogate() const { return isSurrogate(m_ch); }
-      |                                              ~~~~~~~~~~~ ^~~~
-In file included from /nix/build/nix-14242-3228599736/source/src/app/internal/consoleapp.cpp:23:
-In file included from /nix/build/nix-14242-3228599736/source/src/app/internal/consoleapp.h:44:
-In file included from /nix/build/nix-14242-3228599736/source/src/notation/inotationconfiguration.h:32:
-In file included from /nix/build/nix-14242-3228599736/source/src/notation/notationtypes.h:47:
-/nix/build/nix-14242-3228599736/source/src/engraving/dom/note.h:383:28: warning: virtual method &#x27;lastElementBeforeSegment&#x27; is inside a &#x27;final&#x27; class and can never be overridden [-Wunnecessary-virtual-specifier]
-  383 |     virtual EngravingItem* lastElementBeforeSegment();
-      |                            ^
-4 warnings generated.
-ninja: build stopped: subcommand failed.</pre>
+- python312Packages.pynut2
+- python312Packages.pynut2.dist
+- python313Packages.pynut2
+- python313Packages.pynut2.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- musescore
+- python312Packages.pynut2
+- python312Packages.pynut2.dist
+- python313Packages.pynut2
+- python313Packages.pynut2.dist
