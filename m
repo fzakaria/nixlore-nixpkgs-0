@@ -1,111 +1,19 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code: init at 0.2.188
-Date: Sun, 12 Oct 2025 17:01:01 +0000
-Message-ID: <451398.patch.173b795a64cd@nixpkgs.nixlore.dev>
-In-Reply-To: <451398@nixpkgs.nixlore.dev>
-References: <451398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-10-05 -> 0.2.0-nightly-2025-10-12
+Date: Sun, 12 Oct 2025 17:01:02 +0000
+Message-ID: <451279.r3329169776@nixpkgs.nixlore.dev>
+In-Reply-To: <451279@nixpkgs.nixlore.dev>
+References: <451279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451398/commits/173b795a64cd2710a98be5636dc54922e8097ed4
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451279#pullrequestreview-3329169776
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code/package.nix | 86 ++++++++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/co/code/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/co/code/package.nix b/pkgs/by-name/co/code/package.nix
-new file mode 100644
-index 000000000000..e1159348038b
---- /dev/null
-+++ b/pkgs/by-name/co/code/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  bash,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  lib,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenvNoCC,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "code";
-+  version = "0.2.188";
-+
-+  src = fetchFromGitHub {
-+    owner = "just-every";
-+    repo = "code";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xUhgA4poybzFehVgVWHKx1ejhncvYAnug2oxLwGNrk0=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/code-rs";
-+
-+  postPatch = ''
-+    # shell::tests::test_run_with_profile_bash_escaping_and_execution
-+    substituteInPlace core/src/shell.rs \
-+      --replace-fail '"/bin/bash"' '"${lib.getExe bash}"'
-+  '';
-+
-+  cargoHash = "sha256-wQHcwfBJE/qGXHgLDQ1NfBpgFdmQhuHCvfAG8KV+MHM=";
-+
-+  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    openssl
-+  ];
-+
-+  CODE_VERSION = finalAttrs.version;
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "code"
-+    "--bin"
-+    "code-tui"
-+    "--bin"
-+    "code-exec"
-+  ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  checkFlags = [
-+    # pty_error: No such file or directory (os error 2)
-+    "--skip=exec_command::session_manager::tests::session_manager_streams_and_truncates_from_now"
-+    "--skip=unified_exec::tests::multi_unified_exec_sessions"
-+    "--skip=unified_exec::tests::reusing_completed_session_returns_unknown_session"
-+    "--skip=unified_exec::tests::unified_exec_persists_across_requests_jif"
-+    "--skip=unified_exec::tests::unified_exec_timeouts"
-+  ];
-+
-+  postInstall = ''
-+    ln -s $out/bin/code $out/bin/coder
-+  '';
-+
-+  meta = {
-+    description = "Fast, effective, mind-blowing, coding CLI";
-+    homepage = "https://github.com/just-every/code";
-+    downloadPage = "https://github.com/just-every/code/releases";
-+    changelog = "https://github.com/just-every/code/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ prince213 ];
-+    mainProgram = "code";
-+    priority = 10;
-+  };
-+})
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
