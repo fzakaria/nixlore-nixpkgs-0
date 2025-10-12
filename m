@@ -1,29 +1,51 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] depmod: add override option
-Date: Sun, 12 Oct 2025 00:10:38 +0000
-Message-ID: <426290.c3393755912@nixpkgs.nixlore.dev>
-In-Reply-To: <426290@nixpkgs.nixlore.dev>
-References: <426290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql-language-service-cli: 3.5.0 -> 3.5.0-unstable-2025-07-17
+Date: Sun, 12 Oct 2025 03:36:01 +0000
+Message-ID: <426237.c3393889119@nixpkgs.nixlore.dev>
+In-Reply-To: <426237@nixpkgs.nixlore.dev>
+References: <426237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426290#issuecomment-3393755912
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426237#issuecomment-3393889119
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For one thing, we're probably breaking the existing usecase in nixpkgs, `digimend`, without fixing it in this PR.
+## `nixpkgs-review` result
 
-Thanks for dropping in. I only looked for the `depmod.d` string. I didn't expect that we let build systems install this kind of stuff and actually process it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> For another, I think it's just _correct_ to respect the upstream `depmod.d` files of packages.
+Command: `nixpkgs-review pr 426237`
+Commit: [`83e530643ac235931a0905c876096ed9373b4eee`](https://github.com/NixOS/nixpkgs/commit/83e530643ac235931a0905c876096ed9373b4eee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83e530643ac235931a0905c876096ed9373b4eee..pull/426237/head))
+Merge: [`9dc947cafcab8eeaebfaebe18ad0f3c58c1b02c1`](https://github.com/NixOS/nixpkgs/commit/9dc947cafcab8eeaebfaebe18ad0f3c58c1b02c1)
 
-I don't think so. That sounds way too generalized for me. Just because upstream has an opinion on something, that does not mean that this is the correct way to do things.
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436325704
 
-> If we want to also support a NixOS module-based way to add depmod configs, I think that should be _in addition to_ `etc/depmod.d/`, not _instead of_. Or rather, _implemented_ as a `etc/depmod.d/` provided by a package built by said module.
+---
+### `x86_64-linux`
 
-I'm open to the idea of providing the module-based way in addition instead of as a replacement. Though, then we have to make sure that they are processed in a specific order and the ones from the module are processed last, that they can override others. Otherwise I don't see how it would make sense for the user to configure their own when they are never applied.
+  :white_check_mark: 1 package built:
 
-> For the record, the issue for #421925 can be resolved currently with simply this:
+- graphql-language-service-cli
 
-Thank you. I guess we will just use this for now, but I still would like to continue this discussion.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graphql-language-service-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- graphql-language-service-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- graphql-language-service-cli
