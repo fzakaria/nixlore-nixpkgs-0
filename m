@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sops: 1.2.1 -> 1.3.0
-Date: Sun, 12 Oct 2025 17:38:12 +0000
-Message-ID: <451285.merged.1760290692@nixpkgs.nixlore.dev>
-In-Reply-To: <451285@nixpkgs.nixlore.dev>
-References: <451285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-10-02 -> 0.4.0-unstable-2025-10-09
+Date: Sun, 12 Oct 2025 17:38:15 +0000
+Message-ID: <451303.r3329239015@nixpkgs.nixlore.dev>
+In-Reply-To: <451303@nixpkgs.nixlore.dev>
+References: <451303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451303#pullrequestreview-3329239015
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d63b1fb8f6181b7ba533342042944b7637f0f908.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
