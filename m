@@ -1,38 +1,40 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl: match perl libc with target platform
-Date: Sun, 12 Oct 2025 17:28:17 +0000
-Message-ID: <451408.patch.3c6752c94b20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "openssl: disable failing test on cross to musl"
+Date: Sun, 12 Oct 2025 17:28:18 +0000
+Message-ID: <451408.patch.ee58912b1082@nixpkgs.nixlore.dev>
 In-Reply-To: <451408@nixpkgs.nixlore.dev>
 References: <451408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451408/commits/3c6752c94b2092146b6c24e294da2443c6f11ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451408/commits/ee58912b108254c985938fc4d511c6b7d4b7e353
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test suite depends on perl being linked to the same flavor of libc as
-the tested openssl binaries because some test cases compare libc error
-strings from openssl with those returned by strerror() as executed by
-the perl build.
+This reverts commit 7500b79a6f47b74e6f48152d4bd585c8375327a3.
 ---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/openssl/default.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1220b992d3c..bcaea8f515c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8347,7 +8347,10 @@ with pkgs;
-     conf = ../development/libraries/openssl/3.0/legacy.cnf;
-   };
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 0d4e99a4394b..b3a5a654494d 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -87,15 +87,7 @@ let
+         substituteInPlace Configurations/unix-Makefile.tmpl \
+           --replace 'ENGINESDIR=$(libdir)/engines-{- $sover_dirname -}' \
+                     'ENGINESDIR=$(OPENSSLDIR)/engines-{- $sover_dirname -}'
+-      ''
+-      # This test will fail if the error strings between the build libc and host
+-      # libc mismatch, e.g. when cross-compiling from glibc to musl
+-      +
+-        lib.optionalString
+-          (finalAttrs.finalPackage.doCheck && stdenv.hostPlatform.libc != stdenv.buildPlatform.libc)
+-          ''
+-            rm test/recipes/02-test_errstr.t
+-          '';
++      '';
  
--  inherit (callPackages ../development/libraries/openssl { })
-+  inherit
-+    (callPackages ../development/libraries/openssl {
-+      perl = (if stdenv.targetPlatform.isMusl then pkgsMusl.perl else perl);
-+    })
-     openssl_1_1
-     openssl_3
-     openssl_3_6
+       outputs = [
+         "bin"
