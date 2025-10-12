@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 11.0.1 -> 13.1.0
-Date: Sun, 12 Oct 2025 12:30:55 +0000
-Message-ID: <451327.patch.2b3a50346d66@nixpkgs.nixlore.dev>
-In-Reply-To: <451327@nixpkgs.nixlore.dev>
-References: <451327@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/47] linux_6_12: 6.12.51 -> 6.12.52
+Date: Sun, 12 Oct 2025 12:30:56 +0000
+Message-ID: <451326.patch.fca8041221aa@nixpkgs.nixlore.dev>
+In-Reply-To: <451326@nixpkgs.nixlore.dev>
+References: <451326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451327/commits/2b3a50346d66d3dcadb1a301cc0da8deffe2b3ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451326/commits/fca8041221aadd5d10d512c0bc0e2d974f7845d1
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/checkstyle/package.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
-index ac3a46792ca7..efe0b4ef9e24 100644
---- a/pkgs/by-name/ch/checkstyle/package.nix
-+++ b/pkgs/by-name/ch/checkstyle/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- stdenvNoCC.mkDerivation rec {
--  version = "11.0.1";
-+  version = "13.1.0";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-e8ByK4En2zMguzvBFQR4RE9n9gA1ZIMdpLz7wJGXMpo=";
-+    sha256 = "sha256-o00i6bi9qNABypHRKLfniqYMxeWmiYx/eOy6Q3oh3UA=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 38342052710e..9e9f88b39dce 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -30,8 +30,8 @@
+         "lts": true
+     },
+     "6.12": {
+-        "version": "6.12.51",
+-        "hash": "sha256:08bj3b6a6jwvrpjl5sxvmzwwnc00clq98rjwb61fznd7khaasm9d",
++        "version": "6.12.52",
++        "hash": "sha256:1ccyd9h9i3xia1gqq0mggis5yv04c9ys44xp707wfcm0f3v0r1dl",
+         "lts": true
+     },
+     "6.16": {
