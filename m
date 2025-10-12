@@ -1,18 +1,17 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Sun, 12 Oct 2025 07:04:51 +0000
-Message-ID: <449939.c3394004732@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydo: init at 0.17.0
+Date: Sun, 12 Oct 2025 07:10:54 +0000
+Message-ID: <449765.r3327939108@nixpkgs.nixlore.dev>
+In-Reply-To: <449765@nixpkgs.nixlore.dev>
+References: <449765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3394004732
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449765#pullrequestreview-3327939108
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My next step would be to downgrade my config to nixos-25.05.
+Approved.
 
-However, this does not work yet, because 6.17 requires zfs >= 2.4.0-rc2.
-This version of zfs_unstable, this is currently only available in nixos-unstable and not in nixos-25.05.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
