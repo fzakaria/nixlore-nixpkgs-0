@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cryptography{,.vectors}: 46.0.1 -> 46.0.2
-Date: Sun, 12 Oct 2025 20:44:25 +0000
-Message-ID: <451290.r3329532767@nixpkgs.nixlore.dev>
-In-Reply-To: <451290@nixpkgs.nixlore.dev>
-References: <451290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: 3.15 -> 3.20
+Date: Sun, 12 Oct 2025 20:45:57 +0000
+Message-ID: <451446.r3329533350@nixpkgs.nixlore.dev>
+In-Reply-To: <451446@nixpkgs.nixlore.dev>
+References: <451446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451290#pullrequestreview-3329532767
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451446#pullrequestreview-3329533350
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
