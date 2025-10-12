@@ -1,55 +1,37 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "vzeller" <vzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc: use available bootstrap binaries on aarch64-musl
-Date: Sun, 12 Oct 2025 18:14:29 +0000
-Message-ID: <451420.patch.af8588a19ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <451420@nixpkgs.nixlore.dev>
-References: <451420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mautrix-whatsapp: fix config format from JSON to YAML
+Date: Sun, 12 Oct 2025 18:19:04 +0000
+Message-ID: <451421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451420/commits/af8588a19ef5f833b97c5d37a4825b0e4cc8c5ad
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451421
+X-GitHub-Login: vzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 827685681415..79c897c6407f 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -123,7 +123,9 @@ in
-       ghc98 = compiler.ghc984;
-       ghc9101 = callPackage ../development/compilers/ghc/9.10.1.nix {
-         bootPkgs =
--          if stdenv.buildPlatform.isDarwin then
-+          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-+            bb.packages.ghc984Binary
-+          else if stdenv.buildPlatform.isDarwin then
-             # it seems like the GHC 9.6.* bindists are built with a different
-             # toolchain than we are using (which I'm guessing from the fact
-             # that 9.6.4 bindists pass linker flags our ld doesn't support).
-@@ -141,7 +143,9 @@ in
-       };
-       ghc9102 = callPackage ../development/compilers/ghc/9.10.2.nix {
-         bootPkgs =
--          if stdenv.buildPlatform.isDarwin then
-+          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-+            bb.packages.ghc984Binary
-+          else if stdenv.buildPlatform.isDarwin then
-             # it seems like the GHC 9.6.* bindists are built with a different
-             # toolchain than we are using (which I'm guessing from the fact
-             # that 9.6.4 bindists pass linker flags our ld doesn't support).
-@@ -159,7 +163,9 @@ in
-       };
-       ghc9103 = callPackage ../development/compilers/ghc/9.10.3.nix {
-         bootPkgs =
--          if stdenv.buildPlatform.isDarwin then
-+          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-+            bb.packages.ghc984Binary
-+          else if stdenv.buildPlatform.isDarwin then
-             # it seems like the GHC 9.6.* bindists are built with a different
-             # toolchain than we are using (which I'm guessing from the fact
-             # that 9.6.4 bindists pass linker flags our ld doesn't support).
+The mautrix-whatsapp bridge expects YAML configuration format, but the NixOS module was generating JSON format, causing the bridge to fail with "Legacy bridge config detected" errors.
+
+## Changes
+
+- Changed `settingsFormat` from `pkgs.formats.json` to `pkgs.formats.yaml` on line 13
+
+## Testing
+
+Tested with mautrix-whatsapp v0.12.5 on nixos-unstable. The bridge now starts successfully and generates the registration file without errors.
+
+## Motivation
+
+The bridge binary validates the config format on startup and rejects JSON as "legacy". The module was updated 3 months ago to support the new config structure but the format type wasn't changed from JSON to YAML.
+
+## Checklist
+
+- [x] Tested using sandboxing
+- [x] Built on platform(s): x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451421
+base-commit: a687349570425fd4c66de0918e21ff4c6224f2f4
