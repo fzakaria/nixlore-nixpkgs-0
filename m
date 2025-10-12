@@ -1,47 +1,64 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] macvim: unpin Ruby and Perl
-Date: Sun, 12 Oct 2025 16:10:28 +0000
-Message-ID: <451385.patch.19815692fc83@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] sonic-pi: unpin Ruby 3.2
+Date: Sun, 12 Oct 2025 16:10:29 +0000
+Message-ID: <451385.patch.bf96eaaec9ba@nixpkgs.nixlore.dev>
 In-Reply-To: <451385@nixpkgs.nixlore.dev>
 References: <451385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451385/commits/19815692fc838a0110acb92a00a2e0f103b9e21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451385/commits/bf96eaaec9bae49541aa0bb7c97166c63098c87e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/macvim.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/so/sonic-pi/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index 51dd36f47e96..fcb8a7de920e 100644
---- a/pkgs/applications/editors/vim/macvim.nix
-+++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -7,9 +7,9 @@
-   gettext,
+diff --git a/pkgs/by-name/so/sonic-pi/package.nix b/pkgs/by-name/so/sonic-pi/package.nix
+index ecaf08b0c11e..caade728fd53 100644
+--- a/pkgs/by-name/so/sonic-pi/package.nix
++++ b/pkgs/by-name/so/sonic-pi/package.nix
+@@ -8,12 +8,13 @@
+   cmake,
    pkg-config,
-   cscope,
+   catch2_3,
++  ncurses,
+   kdePackages,
+   kissfftFloat,
+   crossguid,
+   reproc,
+   platform-folders,
 -  ruby_3_2,
 +  ruby,
-   tcl,
--  perl540,
-+  perl,
-   luajit,
-   darwin,
-   libiconv,
-@@ -18,9 +18,9 @@
+   beamPackages,
+   alsa-lib,
+   rtmidi,
+@@ -31,11 +32,15 @@
+   gl3w,
+   SDL2,
+   fmt,
+-}:
++}@args:
  
- # Try to match MacVim's documented script interface compatibility
+-# Sonic Pi fails to build with Ruby 3.3.
  let
--  perl = perl540;
--  # Ruby 3.2
 -  ruby = ruby_3_2;
-+  #perl = perl540;
-+  # Ruby 3.3
-+  #ruby = ruby_3_3;
++  ruby = args.ruby.withPackages (ps: [
++    ps.prime
++    ps.racc
++    ps.rake
++    ps.rexml
++  ]);
+ in
  
-   # Building requires a few system tools to be in PATH.
-   # Some of these we could patch into the relevant source files (such as xcodebuild and
+ stdenv.mkDerivation (finalAttrs: {
+@@ -72,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    ncurses
+     kdePackages.qtbase
+     kdePackages.qtsvg
+     kdePackages.qttools
