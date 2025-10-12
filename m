@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.14.7 -> 0.15.0
-Date: Sun, 12 Oct 2025 19:43:35 +0000
-Message-ID: <451403.merged.1760298215@nixpkgs.nixlore.dev>
-In-Reply-To: <451403@nixpkgs.nixlore.dev>
-References: <451403@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opencode
+Date: Sun, 12 Oct 2025 19:43:37 +0000
+Message-ID: <451228.closed.1760298217@nixpkgs.nixlore.dev>
+In-Reply-To: <451228@nixpkgs.nixlore.dev>
+References: <451228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451228
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb184076e9f014c6fdb384c49f2bdc3302f540a3.
+Closed.
