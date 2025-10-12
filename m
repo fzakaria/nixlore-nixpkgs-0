@@ -1,57 +1,99 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.virtkey: drop
-Date: Sun, 12 Oct 2025 12:13:20 +0000
-Message-ID: <451320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.virtkey: drop
+Date: Sun, 12 Oct 2025 12:13:21 +0000
+Message-ID: <451320.patch.3e14a9b90ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <451320@nixpkgs.nixlore.dev>
+References: <451320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451320/commits/3e14a9b90ac4c4158cbb192b39c577dc7b5b1fa2
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems abandonned since 2013, and this leaf package has no maintainer. Since it still relies on gtk2, i see no reason to keep it around
-
-- part of https://github.com/NixOS/nixpkgs/issues/410814
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/virtkey/default.nix        | 47 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/virtkey/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451320
-base-commit: 086ebfbcf10a761f5d34f9d9d19d797fd6d76056
+diff --git a/pkgs/development/python-modules/virtkey/default.nix b/pkgs/development/python-modules/virtkey/default.nix
+deleted file mode 100644
+index 89d15ad66c30..000000000000
+--- a/pkgs/development/python-modules/virtkey/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  buildPythonPackage,
+-  fetchurl,
+-  pkg-config,
+-  gtk2,
+-  libX11,
+-  libXtst,
+-  libXi,
+-  libxkbfile,
+-  xorgproto,
+-}:
+-
+-let
+-  majorVersion = "0.63";
+-  minorVersion = "0";
+-in
+-buildPythonPackage rec {
+-  pname = "virtkey";
+-  version = "${majorVersion}.${minorVersion}";
+-  format = "setuptools";
+-
+-  src = fetchurl {
+-    url = "https://launchpad.net/virtkey/${majorVersion}/${version}/+download/virtkey-${version}.tar.gz";
+-    sha256 = "0hd99hrxn6bh3rxcrdnad5cqjsphrn1s6fzx91q07d44k6cg6qcr";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    gtk2
+-    libX11
+-    libXtst
+-    libXi
+-    libxkbfile
+-    xorgproto
+-  ];
+-
+-  meta = with lib; {
+-    broken = stdenv.hostPlatform.isDarwin;
+-    description = "Extension to emulate keypresses and to get the layout information from the X server";
+-    homepage = "https://launchpad.net/virtkey";
+-    license = licenses.gpl3;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1a09ca02c33f..bead703c539d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2738,6 +2738,7 @@ mapAliases {
+   viper4linux-gui = throw "'viper4linux-gui' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
+   viper4linux = throw "'viper4linux' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
+   virt-manager-qt = throw "'virt-manager-qt' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
++  virtkey = throw "'virtkey' has been removed, as it was unmaintained, abandoned upstream, and relied on gtk2."; # Added 2025-10-12
+   virtscreen = throw "'virtscreen' has been removed, as it was broken and unmaintained"; # Added 2024-10-17
+   vistafonts = vista-fonts; # Added 2025-02-03
+   vistafonts-chs = vista-fonts-chs; # Added 2025-02-03
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index de7b3d5070c4..1a61be6e913c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19819,8 +19819,6 @@ self: super: with self; {
+ 
+   virt-firmware = callPackage ../development/python-modules/virt-firmware { };
+ 
+-  virtkey = callPackage ../development/python-modules/virtkey { };
+-
+   virtual-glob = callPackage ../development/python-modules/virtual-glob { };
+ 
+   virtualenv = callPackage ../development/python-modules/virtualenv { };
