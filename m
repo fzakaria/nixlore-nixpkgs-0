@@ -1,19 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.46.99 -> 4.46.101
-Date: Sun, 12 Oct 2025 04:20:08 +0000
-Message-ID: <449817.r3327881791@nixpkgs.nixlore.dev>
-In-Reply-To: <449817@nixpkgs.nixlore.dev>
-References: <449817@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.hipblaslt
+Date: Sun, 12 Oct 2025 04:20:16 +0000
+Message-ID: <449880.c3393910696@nixpkgs.nixlore.dev>
+In-Reply-To: <449880@nixpkgs.nixlore.dev>
+References: <449880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449817#pullrequestreview-3327881791
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449880#issuecomment-3393910696
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@LunNova https://github.com/ROCm/hipBLASlt says that it has been deprecated and asks to use the monorepo instead.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Perhaps rocm 7 has better build system/procedure? https://github.com/ROCm/rocm-libraries/tree/rocm-7.0.2/projects/hipblaslt
