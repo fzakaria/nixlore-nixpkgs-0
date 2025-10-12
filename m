@@ -1,29 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickshell: 0.2.0 -> 0.2.1
-Date: Sun, 12 Oct 2025 08:37:32 +0000
-Message-ID: <451250.c3394071307@nixpkgs.nixlore.dev>
-In-Reply-To: <451250@nixpkgs.nixlore.dev>
-References: <451250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
+Date: Sun, 12 Oct 2025 08:39:50 +0000
+Message-ID: <451098.rc2423409833@nixpkgs.nixlore.dev>
+In-Reply-To: <451098.patch.392900bf7624@nixpkgs.nixlore.dev>
+References: <451098@nixpkgs.nixlore.dev> <451098.patch.392900bf7624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451250#issuecomment-3394071307
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423409833
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pingus/package.nix b/pkgs/by-name/pi/pingus/package.nix
+> @@ -1,55 +1,87 @@
+> [...]
+> +  cmakeFlags = [
+> +    "-DWARNINGS=ON"
+> +    "-DWERROR=ON"
+> +    "-DBUILD_EXTRA=OFF"
+> +    "-DBUILD_TESTS=OFF"
+> +  ];
+> 
+>    meta = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451250`
-Commit: `2d3b6b7688a6acb82d23ee60bfba4e1f039eff11`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- quickshell
-- quickshell.debug
+Can we add the [homepage](https://pingus.seul.org) here?
