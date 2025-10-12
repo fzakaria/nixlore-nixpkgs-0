@@ -1,17 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "phucisstupid" <phucisstupid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.5.3 -> 2.5.4
-Date: Sun, 12 Oct 2025 06:45:57 +0000
-Message-ID: <450559.r3327924444@nixpkgs.nixlore.dev>
-In-Reply-To: <450559@nixpkgs.nixlore.dev>
-References: <450559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] helium: init at 0.5.7
+Date: Sun, 12 Oct 2025 06:55:35 +0000
+Message-ID: <450560.c3393998607@nixpkgs.nixlore.dev>
+In-Reply-To: <450560@nixpkgs.nixlore.dev>
+References: <450560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450559#pullrequestreview-3327924444
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450560#issuecomment-3393998607
+X-GitHub-Login: phucisstupid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
+nice work
