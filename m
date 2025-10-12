@@ -1,17 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: 2025.09.0-139 -> 2025.10.0-199
-Date: Sun, 12 Oct 2025 15:52:30 +0000
-Message-ID: <451302.c3394743081@nixpkgs.nixlore.dev>
-In-Reply-To: <451302@nixpkgs.nixlore.dev>
-References: <451302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airportsdata: 20250909.5 -> 20251008
+Date: Sun, 12 Oct 2025 15:53:37 +0000
+Message-ID: <451130.merged.1760284417@nixpkgs.nixlore.dev>
+In-Reply-To: <451130@nixpkgs.nixlore.dev>
+References: <451130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451302#issuecomment-3394743081
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451130
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-working well on both x86-linux and aarch64-darwin
-
-@detroyejr don't hesitate to merge after your testing
+Merged into master as 84d5df6f0c69a5809b97bc684ca80af4fa9ac1f9.
