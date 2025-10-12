@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Sun, 12 Oct 2025 04:55:14 +0000
-Message-ID: <450602.rc2423335640@nixpkgs.nixlore.dev>
-In-Reply-To: <450602.patch.2f901e22b67f@nixpkgs.nixlore.dev>
-References: <450602@nixpkgs.nixlore.dev> <450602.patch.2f901e22b67f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrgb: bump mbedtls, build with Qt 6
+Date: Sun, 12 Oct 2025 05:32:20 +0000
+Message-ID: <450962.c3393950423@nixpkgs.nixlore.dev>
+In-Reply-To: <450962@nixpkgs.nixlore.dev>
+References: <450962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2423335640
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450962#issuecomment-3393950423
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+https://github.com/user-attachments/assets/7098a2b0-6d96-4ce5-821e-093d9dd38f5b
 
-Since this PR is effectively reverting 21c5e94d2907537c5e16e3b493f15e6703b1dc11, we can also revert the changelog line (L59) to use `tag` again: `"v${version}"` -> `"${src.tag}"`
+Current nixpkgs version
+
+VS
+
+https://github.com/user-attachments/assets/ccabcedf-a51e-4fb8-a64e-db29846ff650
+
+This PR merged with Nixpkgs
+
+Tested `openrgb-with-all-plugins`.
+
+I asked for an update because I knew that plugins would not work properly with qt6 if not updated.
