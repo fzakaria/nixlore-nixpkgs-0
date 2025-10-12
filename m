@@ -1,17 +1,17 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs
-Date: Sun, 12 Oct 2025 08:50:53 +0000
-Message-ID: <451196.c3394078493@nixpkgs.nixlore.dev>
-In-Reply-To: <451196@nixpkgs.nixlore.dev>
-References: <451196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.124.0 -> 1.126.0
+Date: Sun, 12 Oct 2025 08:50:55 +0000
+Message-ID: <451238.r3327987962@nixpkgs.nixlore.dev>
+In-Reply-To: <451238@nixpkgs.nixlore.dev>
+References: <451238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451196#issuecomment-3394078493
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451238#pullrequestreview-3327987962
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for linking to a Hydra build for a different version, I did not spot the discrepancy. The build error message I pasted is however copied directly from my terminal. Nodejs from the current unstable branch does not even begin building with the sandbox enabled.
+Approved.
 
-What can I do to better assist with analysing the issue?
+Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
