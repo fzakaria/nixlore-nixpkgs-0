@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kegtron-ble: 0.4.0 -> 1.0.2
-Date: Sun, 12 Oct 2025 08:27:17 +0000
-Message-ID: <451035.r3327977812@nixpkgs.nixlore.dev>
-In-Reply-To: <451035@nixpkgs.nixlore.dev>
-References: <451035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
+Date: Sun, 12 Oct 2025 08:27:28 +0000
+Message-ID: <450796.c3394066092@nixpkgs.nixlore.dev>
+In-Reply-To: <450796@nixpkgs.nixlore.dev>
+References: <450796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451035#pullrequestreview-3327977812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#issuecomment-3394066092
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Before the naming discussion devolves into fisticuffs, I would like to remind everyone, and OP in particular, that adding this alias will not, in fact, make Hydra build anything.
