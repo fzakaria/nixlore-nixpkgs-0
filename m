@@ -1,16 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dask-awkward: mark as broken for dask > 2025.4.0
-Date: Sat, 11 Oct 2025 22:01:05 +0000
-Message-ID: <446595.c3393686061@nixpkgs.nixlore.dev>
-In-Reply-To: <446595@nixpkgs.nixlore.dev>
-References: <446595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: Disable test_workqueue_ordered_by_input
+Date: Sun, 12 Oct 2025 09:18:56 +0000
+Message-ID: <446820.r3328000182@nixpkgs.nixlore.dev>
+In-Reply-To: <446820@nixpkgs.nixlore.dev>
+References: <446820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446595#issuecomment-3393686061
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446820#pullrequestreview-3328000182
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff can you drop the dask update commit please?
-I'll handle it in https://github.com/NixOS/nixpkgs/pull/429815
+Approved.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
