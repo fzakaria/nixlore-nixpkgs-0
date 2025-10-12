@@ -1,13 +1,13 @@
-From: "benjumanji" <benjumanji@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cmake patch cubocore libcprime
-Date: Sun, 12 Oct 2025 18:39:03 +0000
-Message-ID: <451383.c3395208377@nixpkgs.nixlore.dev>
-In-Reply-To: <451383@nixpkgs.nixlore.dev>
-References: <451383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: deprecate phases
+Date: Sun, 12 Oct 2025 18:39:05 +0000
+Message-ID: <451425.c3395208392@nixpkgs.nixlore.dev>
+In-Reply-To: <451425@nixpkgs.nixlore.dev>
+References: <451425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451383#issuecomment-3395208377
-X-GitHub-Login: benjumanji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451425#issuecomment-3395208392
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 451383`
-Commit: `feb148571c54dc175ed53e9fd0267b3102401cf0`
+Command: `nixpkgs-review pr 451425`
+Commit: `fc688014b5ade19e3fa8776810735450ae0b4ec6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 1 package built:
 
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcprime
+- gemini-cli-bin
