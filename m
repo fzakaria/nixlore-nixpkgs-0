@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-init: fails to setup `/etc` on an empty root, resulting in a failure to `systemctl switch-root`
-Date: Sun, 12 Oct 2025 15:18:18 +0000
-Message-ID: <450765.closed.1760282298@nixpkgs.nixlore.dev>
-In-Reply-To: <450765@nixpkgs.nixlore.dev>
-References: <450765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: 0.3.11 -> 0.3.13
+Date: Sun, 12 Oct 2025 15:21:42 +0000
+Message-ID: <451047.c3394670534@nixpkgs.nixlore.dev>
+In-Reply-To: <451047@nixpkgs.nixlore.dev>
+References: <451047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450765
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451047#issuecomment-3394670534
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
