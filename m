@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ethercat: 1.6.7 -> 1.6.8
-Date: Sun, 12 Oct 2025 20:00:24 +0000
-Message-ID: <451449.patch.52f11c4f48e8@nixpkgs.nixlore.dev>
-In-Reply-To: <451449@nixpkgs.nixlore.dev>
-References: <451449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: 3.15 -> 3.20
+Date: Sun, 12 Oct 2025 20:01:20 +0000
+Message-ID: <451446.c3395306404@nixpkgs.nixlore.dev>
+In-Reply-To: <451446@nixpkgs.nixlore.dev>
+References: <451446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451449/commits/52f11c4f48e821914edd6e7c99d5f2a36652e9eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451446#issuecomment-3395306404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/ethercat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
-index 13fb5bff4816..25def5e47b8f 100644
---- a/pkgs/by-name/et/ethercat/package.nix
-+++ b/pkgs/by-name/et/ethercat/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ethercat";
--  version = "1.6.7";
-+  version = "1.6.8";
- 
-   src = fetchFromGitLab {
-     owner = "etherlab.org";
-     repo = "ethercat";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-UNd8PLdudI5TMdKKNH6BQP2VQ0LSPvsA/sEYnIuZRRA=";
-+    hash = "sha256-yIlaAjPNcA7yIiCe+2kwk5IHIkwUv8bTxK0H3hu91MI=";
-   };
- 
-   separateDebugInfo = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451446`
+Commit: [`ed8e63c0d7a4763b9d6aa5e855c0e878693ee886`](https://github.com/NixOS/nixpkgs/commit/ed8e63c0d7a4763b9d6aa5e855c0e878693ee886) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed8e63c0d7a4763b9d6aa5e855c0e878693ee886..pull/451446/head))
+Merge: [`35a0e36c17efa0b5c9b87cc8675cd0969a4efaad`](https://github.com/NixOS/nixpkgs/commit/35a0e36c17efa0b5c9b87cc8675cd0969a4efaad)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/18448731849
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpu-viewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpu-viewer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
