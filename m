@@ -1,15 +1,15 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-sws-extensions: 2.14.0.3 -> 2.14.0.7
-Date: Sun, 12 Oct 2025 03:17:45 +0000
-Message-ID: <451217.c3393879024@nixpkgs.nixlore.dev>
-In-Reply-To: <451217@nixpkgs.nixlore.dev>
-References: <451217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nvidia-gpu-exporter: 1.4.0 -> 1.4.1
+Date: Sun, 12 Oct 2025 03:25:28 +0000
+Message-ID: <451205.merged.1760239528@nixpkgs.nixlore.dev>
+In-Reply-To: <451205@nixpkgs.nixlore.dev>
+References: <451205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451217#issuecomment-3393879024
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451205
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting review from maintainer @pancaek
+Merged into master as 566213380c893710b2e6835f06f1510e4b16e8f9.
