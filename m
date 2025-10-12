@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zierf" <zierf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] video-downloader: 0.12.27 -> 0.12.28
-Date: Sun, 12 Oct 2025 17:31:34 +0000
-Message-ID: <451409.patch.406d2f186401@nixpkgs.nixlore.dev>
-In-Reply-To: <451409@nixpkgs.nixlore.dev>
-References: <451409@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_goverlay_1.3-2_=E2=86=92_1.5.2?=
+Date: Sun, 12 Oct 2025 17:31:35 +0000
+Message-ID: <451410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451409/commits/406d2f1864011fe36c1229bf5be3a1b2bd22f5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451410
+X-GitHub-Login: zierf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/video-downloader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vi/video-downloader/package.nix b/pkgs/by-name/vi/video-downloader/package.nix
-index e331b10c2613..5a0492537886 100644
---- a/pkgs/by-name/vi/video-downloader/package.nix
-+++ b/pkgs/by-name/vi/video-downloader/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "video-downloader";
--  version = "0.12.27";
-+  version = "0.12.28";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Unrud";
-     repo = "video-downloader";
-     tag = "v${version}";
--    hash = "sha256-OSu2I+c78We7C7OaPaqA09uilnIwQcNN1oNxL8v0kF0=";
-+    hash = "sha256-8BEKlg0k4vqgnbG737waKcEqWAnxeL+Vr6bD/1zFVdg=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+- Unstable (25.11)
+
+### Package name
+
+goverlay
+
+### Upstream version
+
+1.5.2
+
+### Nixpkgs version
+
+0b4defa2
+
+### Changelog
+
+https://github.com/benjamimgois/goverlay/releases/tag/v1.5.2
+
+### Additional context
+
+GOverlay v1.5.0 reintroduced vkBasalt
+
+### Notify maintainers
+
+@kira-bruneau @RoGreat 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/451410
