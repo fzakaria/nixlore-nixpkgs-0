@@ -1,103 +1,55 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tarball: generate packages.json in nix
-Date: Sun, 12 Oct 2025 18:34:31 +0000
-Message-ID: <451424.patch.e6fd1262842e@nixpkgs.nixlore.dev>
-In-Reply-To: <451424@nixpkgs.nixlore.dev>
-References: <451424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gemini-cli-bin: deprecate phases
+Date: Sun, 12 Oct 2025 18:34:42 +0000
+Message-ID: <451425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451424/commits/e6fd1262842edfd00c54523a4b18d1a16f5c0587
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451425
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of using nix-env, let's generate directly in Nix.
-This fixes the issue that version and pname contain the wrong information,
-as nix-env generates those by splitting name into version and pname
-instead of directly using those to attrs.
+part of #28910
 
-This would work towards fixing the following issues:
-https://github.com/NixOS/nixos-search/issues/770
-https://github.com/repology/repology-updater/issues/854
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/make-tarball.nix  |  6 +---
- pkgs/top-level/packages-info.nix | 52 ++++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/top-level/packages-info.nix
 
-diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-index 1b90e4bfdb66..3318b17ba926 100644
---- a/pkgs/top-level/make-tarball.nix
-+++ b/pkgs/top-level/make-tarball.nix
-@@ -44,11 +44,7 @@ pkgs.releaseTools.sourceTarball {
-   checkPhase = ''
-     echo "generating packages.json"
- 
--    (
--      echo -n '{"version":2,"packages":'
--      NIX_STATE_DIR=$TMPDIR NIX_PATH= nix-env -f $src -qa --meta --json --show-trace --arg config 'import ${./packages-config.nix}'
--      echo -n '}'
--    ) | sed "s|$src/||g" | jq -c > packages.json
-+    NIX_STATE_DIR=$TMPDIR NIX_PATH= nix-instantiate --eval --raw --expr "import $src/pkgs/top-level/packages-info.nix {}" | sed "s|$src/||g" | jq -c > packages.json
- 
-     # Arbitrary number. The index has ~115k packages as of April 2024.
-     if [ $(jq -r '.packages | length' < packages.json) -lt 100000 ]; then
-diff --git a/pkgs/top-level/packages-info.nix b/pkgs/top-level/packages-info.nix
-new file mode 100644
-index 000000000000..cfa10484822d
---- /dev/null
-+++ b/pkgs/top-level/packages-info.nix
-@@ -0,0 +1,52 @@
-+{
-+  trace ? false,
-+}:
-+
-+let
-+  pkgs = import ../.. { config = import ./packages-config.nix; };
-+  inherit (pkgs) lib;
-+  generateInfo =
-+    path: value:
-+    let
-+      result =
-+        if path == [ "AAAAAASomeThingsFailToEvaluate" ] || !(lib.isAttrs value) then
-+          [ ]
-+        else if lib.isDerivation value then
-+          [
-+            {
-+              name = lib.showAttrPath path;
-+              value = {
-+                ${if value ? "meta" then "meta" else null} = value.meta;
-+                ${if value ? "name" then "name" else null} = value.name;
-+                ${if value ? "outputName" then "outputName" else null} = value.outputName;
-+                ${if value ? "outputs" then "outputs" else null} = lib.listToAttrs (
-+                  lib.map (x: {
-+                    name = x;
-+                    value = null;
-+                  }) value.outputs
-+                );
-+                ${if value ? "pname" then "pname" else null} = value.pname;
-+                ${if value ? "system" then "system" else null} = value.system;
-+                ${if value ? "version" then "version" else null} = value.version;
-+              };
-+            }
-+          ]
-+        else if value.recurseForDerivations or false then
-+          lib.pipe value [
-+            (lib.mapAttrsToList (
-+              name: value:
-+              lib.addErrorContext "while evaluating package set attribute path '${
-+                lib.showAttrPath (path ++ [ name ])
-+              }'" (generateInfo (path ++ [ name ]) value)
-+            ))
-+            lib.concatLists
-+          ]
-+        else
-+          [ ];
-+    in
-+    lib.traceIf trace "** ${lib.showAttrPath path}" (lib.deepSeq result result);
-+in
-+lib.strings.toJSON {
-+  version = "2";
-+  packages = lib.listToAttrs (generateInfo [ ] (lib.recurseIntoAttrs pkgs));
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451425
+base-commit: a687349570425fd4c66de0918e21ff4c6224f2f4
