@@ -1,37 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peergos: 1.11.0 -> 1.12.0
-Date: Sun, 12 Oct 2025 12:10:08 +0000
-Message-ID: <451318.patch.52b1d68a03c5@nixpkgs.nixlore.dev>
-In-Reply-To: <451318@nixpkgs.nixlore.dev>
-References: <451318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rare: move to by-name, modernize, adopt
+Date: Sun, 12 Oct 2025 12:12:53 +0000
+Message-ID: <451165.c3394280254@nixpkgs.nixlore.dev>
+In-Reply-To: <451165@nixpkgs.nixlore.dev>
+References: <451165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451318/commits/52b1d68a03c5c94fc0b617c78fa9aacabebbde27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451165#issuecomment-3394280254
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peergos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
-index 9e86fb9349c8..c0ac21fe07ac 100644
---- a/pkgs/by-name/pe/peergos/package.nix
-+++ b/pkgs/by-name/pe/peergos/package.nix
-@@ -41,12 +41,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "peergos";
--  version = "1.11.0";
-+  version = "1.12.0";
-   src = fetchFromGitHub {
-     owner = "Peergos";
-     repo = "web-ui";
-     rev = "v${version}";
--    hash = "sha256-JUeNNBWzIZlC1+sc1YV+3iPg4PMt+BevG5dDi4JybPk=";
-+    hash = "sha256-PwjSMW5d/M/IShclyFqAZJ75+dq0xSCnZmYsdKN5/O0=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451165`
+Commit: [`8174cdfdc130173c9ad09dfad618b70f92767c99`](https://github.com/NixOS/nixpkgs/commit/8174cdfdc130173c9ad09dfad618b70f92767c99) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8174cdfdc130173c9ad09dfad618b70f92767c99..pull/451165/head))
+Merge: [`31b6b70bfea8ec1d87514b7b5994a1767f0b466f`](https://github.com/NixOS/nixpkgs/commit/31b6b70bfea8ec1d87514b7b5994a1767f0b466f)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18443665633
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rare
+- rare.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rare
+- rare.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
