@@ -1,45 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equicord: 2025-10-05 -> 2025-10-12
-Date: Sun, 12 Oct 2025 02:15:07 +0000
-Message-ID: <451207.patch.903b1289bea7@nixpkgs.nixlore.dev>
-In-Reply-To: <451207@nixpkgs.nixlore.dev>
-References: <451207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: 0.7.4 -> 0.7.5
+Date: Sun, 12 Oct 2025 02:15:30 +0000
+Message-ID: <451193.c3393842846@nixpkgs.nixlore.dev>
+In-Reply-To: <451193@nixpkgs.nixlore.dev>
+References: <451193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451207/commits/903b1289bea79be31587d9d572106a6c189f043c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451193#issuecomment-3393842846
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eq/equicord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
-index 7127edef1e46..810c6e30404b 100644
---- a/pkgs/by-name/eq/equicord/package.nix
-+++ b/pkgs/by-name/eq/equicord/package.nix
-@@ -18,19 +18,19 @@ stdenv.mkDerivation (finalAttrs: {
-   # the Equicord repository. Dates as tags (and automatic releases) were the compromise
-   # we came to with upstream. Please do not change the version schema (e.g., to semver)
-   # unless upstream changes the tag schema from dates.
--  version = "2025-10-05";
-+  version = "2025-10-12";
- 
-   src = fetchFromGitHub {
-     owner = "Equicord";
-     repo = "Equicord";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-29akM1A7wFI+uZJ2r6K+2djYoZ6zI/rcYROU++x4j8k=";
-+    hash = "sha256-SH8zRLBmglsSFAg0kNmab2BV+Hx2ZCl/wd3KptUWezY=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-SsvkIgIXKYBgiHOMt9+IX8pXSYvXr8ESgHJm0mzBWlU=";
-+    hash = "sha256-gl/4+AN3+YOl3uCYholPU8jo0IayazlY987fwhtHCuk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451193`
+Commit: [`3bc930de7e8edcec257e6042a0a894c2f2313ddc`](https://github.com/NixOS/nixpkgs/commit/3bc930de7e8edcec257e6042a0a894c2f2313ddc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bc930de7e8edcec257e6042a0a894c2f2313ddc..pull/451193/head))
+Merge: [`6fade4bf35cb353b7fbbf3734ab97b40058f7949`](https://github.com/NixOS/nixpkgs/commit/6fade4bf35cb353b7fbbf3734ab97b40058f7949)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18437668297
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pika-backup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pika-backup
