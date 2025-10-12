@@ -1,22 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 08:27:15 +0000
-Message-ID: <451168.rc2423404161@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423199778@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423199778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update jasonxue1's fingerprint
+Date: Sun, 12 Oct 2025 08:27:38 +0000
+Message-ID: <451257.r3327977906@nixpkgs.nixlore.dev>
+In-Reply-To: <451257@nixpkgs.nixlore.dev>
+References: <451257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423404161
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451257#pullrequestreview-3327977906
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
-> @@ -55,6 +59,7 @@ jobs:
->          with:
->            app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
->            private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-> +          permission-contents: write
+Approved.
 
-Ultimately, the merge-bot itself is a workaround for GitHub missing more fine-grained control over merges - so at some point we will end up with full write permissions, no matter what.
+Verified that the fingerprint aligns with the key registered to your github account :+1:
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
