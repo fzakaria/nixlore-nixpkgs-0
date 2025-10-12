@@ -1,17 +1,28 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lint-staged: 16.2.3 -> 16.2.4
-Date: Sun, 12 Oct 2025 15:03:51 +0000
-Message-ID: <450924.r3328827911@nixpkgs.nixlore.dev>
-In-Reply-To: <450924@nixpkgs.nixlore.dev>
-References: <450924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ffmpy: 0.6.2 -> 1.0.0
+Date: Sun, 12 Oct 2025 15:05:06 +0000
+Message-ID: <450936.rc2424295917@nixpkgs.nixlore.dev>
+In-Reply-To: <450936.patch.51d66802f664@nixpkgs.nixlore.dev>
+References: <450936@nixpkgs.nixlore.dev> <450936.patch.51d66802f664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450924#pullrequestreview-3328827911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450936#discussion_r2424295917
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "ffmpy";
+> -  version = "0.6.2";
+> +  version = "0.6.3";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8.1";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```suggestion
+  disabled = pythonOlder "3.9";
+```
