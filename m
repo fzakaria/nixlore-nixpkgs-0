@@ -1,29 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 09:05:17 +0000
-Message-ID: <451168.rc2423423708@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423201029@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423201029@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs
+Date: Sun, 12 Oct 2025 09:05:40 +0000
+Message-ID: <451196.c3394086961@nixpkgs.nixlore.dev>
+In-Reply-To: <451196@nixpkgs.nixlore.dev>
+References: <451196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423423708
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451196#issuecomment-3394086961
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -0,0 +1,249 @@
-> [...]
-> +    pull_number,
-> +    per_page: 100,
-> +  })
-> +
-> +  const packages = new Set(
-> +    files
-> +      .filter(({ filename }) => filename.startsWith('pkgs/by-name/'))
-> +      .map(({ filename }) => filename.split('/')[3]),
+> I should mention that I already tried changing the sandbox option from `true` to `relaxed`, but the nodejs build still fails (after a looong build time). Alas, I did not ccapture that particular error message.
 
-This case would be `PackageInWrongShard` here:
-
-https://github.com/NixOS/nixpkgs-vet/blob/main/src/problem/npv_142.rs
+I'm talking about that error here, which is the only one I could investigate. The error regarding sandbox only supported as relaxed, unfortunately I can't help you with that, I don't know enough about Nix sandbox.
