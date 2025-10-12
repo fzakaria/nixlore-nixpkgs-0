@@ -1,55 +1,47 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ballerbug: 1.2.0 -> 1.2.3
-Date: Sun, 12 Oct 2025 22:14:04 +0000
-Message-ID: <451481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ballerbug: 1.2.0 -> 1.2.3
+Date: Sun, 12 Oct 2025 22:14:05 +0000
+Message-ID: <451481.patch.4d353ebade5b@nixpkgs.nixlore.dev>
+In-Reply-To: <451481@nixpkgs.nixlore.dev>
+References: <451481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451481/commits/4d353ebade5b31bab6851ec389da97a427544b78
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/ballerburg/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451481
-base-commit: a132f0878179d5c133cd248b35543af15ba4ea13
+diff --git a/pkgs/by-name/ba/ballerburg/package.nix b/pkgs/by-name/ba/ballerburg/package.nix
+index 67a6d9e1a825..b6672185b6dc 100644
+--- a/pkgs/by-name/ba/ballerburg/package.nix
++++ b/pkgs/by-name/ba/ballerburg/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchgit,
+   cmake,
+   SDL,
+   makeDesktopItem,
+@@ -19,11 +20,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ballerburg";
+-  version = "1.2.0";
++  version = "1.2.3";
+ 
+-  src = fetchurl {
+-    url = "https://download.tuxfamily.org/baller/ballerburg-${version}.tar.gz";
+-    sha256 = "sha256-BiX0shPBGA8sshee8rxs41x+mdsrJzBqhpDDic6sYwA=";
++  src = fetchgit {
++    url = "https://framagit.org/baller/ballerburg.git";
++    tag = "v${version}";
++    hash = "sha256-4rO7ixLE+EV6zd0EryHU6QZeVoa6N4fvxwoJWa0aO70=";
+   };
+ 
+   nativeBuildInputs = [
