@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oci: 7.21.0 -> 7.22.0
-Date: Sun, 12 Oct 2025 10:21:52 +0000
-Message-ID: <451008.merged.1760264512@nixpkgs.nixlore.dev>
-In-Reply-To: <451008@nixpkgs.nixlore.dev>
-References: <451008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add clang64 toolchain to pkgsCross
+Date: Sun, 12 Oct 2025 10:41:40 +0000
+Message-ID: <450796.c3394146764@nixpkgs.nixlore.dev>
+In-Reply-To: <450796@nixpkgs.nixlore.dev>
+References: <450796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451008
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450796#issuecomment-3394146764
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6ed9e44ca21bfe5f05dc36992e7ef959cf89a86.
+You'd do that by adding it to `release-cross.nix`, which is the only entry point that gets built for cross jobs, as a separate jobset.
