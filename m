@@ -1,36 +1,58 @@
-From: "Daviey" <Daviey@users.noreply.github.com>
+From: "Dave Walker" <dave@daviey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 0.14.7 -> 0.15.0
-Date: Sun, 12 Oct 2025 22:00:40 +0000
-Message-ID: <451477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 0.14.7 -> 0.15.0
+Date: Sun, 12 Oct 2025 22:00:41 +0000
+Message-ID: <451477.patch.49a9c12cea4f@nixpkgs.nixlore.dev>
+In-Reply-To: <451477@nixpkgs.nixlore.dev>
+References: <451477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451477/commits/49a9c12cea4ffdccf7cb9bc8365cd5dbc18995d1
 X-GitHub-Login: Daviey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-Fixes non-deterministic node_modules build failure reported in #451228.
+Upgrade to latest release which fixes non-deterministic
+node_modules build failure.
 
-## Problem
-Version 0.14.7 produces different hashes on each build attempt, causing build failures in nixpkgs. This was confirmed through multiple nix-build tests showing different outputHash values:
-- Build 1: `sha256-5EZ6ZnBk0xxH8+xVTU6Fc8EutG8gHmorsU3g3HpzeL4=`
-- Build 2: `sha256-WjcTMwCyF7oOESjQ36OPlUUgjd1Cr8cno4NiGd2N5as=`
-- Build 3: `sha256-BmlZ8e9XTz21ECZn3RIOxhFOblHCu5CrLgpo+MgfUqU=`
+Version 0.14.7 produces different hashes on each build attempt
+(confirmed through multiple nix-build tests showing different
+outputHash values). Version 0.15.0 builds deterministically.
 
-## Solution
-Version 0.15.0 builds deterministically. Multiple test builds all produce the same hash: `/nix/store/9kkqsrsd9plcnfcizvi0s50bcg80r40r-opencode-node_modules-0.15.0`
+The fix appears to be related to the regenerated lockfile in 0.15.0,
+likely due to improvements in bun's package resolution between the
+versions used to generate each lockfile.
 
-The fix appears to be related to the regenerated lockfile in 0.15.0, likely due to improvements in bun's package resolution between the versions used to generate each lockfile.
-
-## Testing
-- [x] Built opencode 0.15.0 multiple times - all builds produce identical hashes
-- [x] Verified version 0.14.7 produces non-deterministic hashes
-- [x] Package builds successfully with the new version
-
-Fixes #451228
-
+Fixes: #451228
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451477
-base-commit: a132f0878179d5c133cd248b35543af15ba4ea13
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 554aede0ad7b..69b08a4e6e0b 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -22,12 +22,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.14.7";
++  version = "0.15.0";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7Sf74H2ptZoKkOyqy3JU71B2r2DBdosChiWA0dNpiV0=";
++    hash = "sha256-WTWLh50atZ0P+S0BIgInRoaQV94wIO7NJXrpnsiXTAU=";
+   };
+ 
+   tui = buildGoModule {
+@@ -105,7 +105,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHash =
+       {
+-        x86_64-linux = "sha256-j6p52NXqKsOiySJO83r3qUvxLs1yt8dPG8q5ClOPLA8=";
++        x86_64-linux = "sha256-WOiJ7bxE/e4zIvjlbw+Hr9TbMoOjmweShAZaeOgp82s=";
+         aarch64-linux = "sha256-gxAwc34PIN1ErVchyoX7Fv/VhPHzxVOC/F6P8hSeO/w=";
+         x86_64-darwin = "sha256-0I6nTjc7gChk2Djv4hFfKMp0wM3ZX57/pCsPVHSDPqk=";
+         aarch64-darwin = "sha256-a/WWhsOP4pZfj5+Vlsyt/adaTTgMt2SlH3UOA+sXNgA=";
