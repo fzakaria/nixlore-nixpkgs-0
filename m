@@ -1,29 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 11:12:19 +0000
-Message-ID: <451168.rc2423593544@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423200104@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423200104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cryptography{,.vectors}: 46.0.1 -> 46.0.2
+Date: Sun, 12 Oct 2025 11:14:00 +0000
+Message-ID: <451290.r3328164767@nixpkgs.nixlore.dev>
+In-Reply-To: <451290@nixpkgs.nixlore.dev>
+References: <451290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423593544
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451290#pullrequestreview-3328164767
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/comment.yml b/.github/workflows/comment.yml
-> @@ -0,0 +1,49 @@
-> [...]
-> +                  addReaction(input: {
-> +                    content: EYES,
-> +                    subjectId: $node_id
-> +                  })
-> +                  { clientMutationId }
-> +                }`,
-> +                { node_id },
-> +              )
+Approved.
 
-> But thinking about this made me realize that the 👀 reactions and the merge are run with different tokens - that also means they appear with different users, so this might be confusing... will have to look into this again.
+Thanks!
 
-This is fixed now.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
