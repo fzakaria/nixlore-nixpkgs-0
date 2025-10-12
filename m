@@ -1,42 +1,55 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlink: fix build with cmake4
-Date: Sun, 12 Oct 2025 13:35:00 +0000
-Message-ID: <451347.patch.7b418c43112e@nixpkgs.nixlore.dev>
-In-Reply-To: <451347@nixpkgs.nixlore.dev>
-References: <451347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.67.0 -> 3.68.0
+Date: Sun, 12 Oct 2025 13:35:01 +0000
+Message-ID: <451337.c3394422452@nixpkgs.nixlore.dev>
+In-Reply-To: <451337@nixpkgs.nixlore.dev>
+References: <451337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451347/commits/7b418c43112e863c0e89a25597ec489bdd5c3147
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451337#issuecomment-3394422452
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlink/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result for [#451337](https://github.com/NixOS/nixpkgs/pull/451337)
 
-diff --git a/pkgs/by-name/xl/xlink/package.nix b/pkgs/by-name/xl/xlink/package.nix
-index de021dd3fa94..4b0ba60a0fd8 100644
---- a/pkgs/by-name/xl/xlink/package.nix
-+++ b/pkgs/by-name/xl/xlink/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   pkg-config,
-   libusb1,
-@@ -26,6 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # Remove CMake Hunter package manager - needs network connection
-   patches = [
-     ./001-remove-hunter.patch
-+    # Bump CMakeLists.txt to 3.10
-+    (fetchpatch {
-+      url = "https://github.com/luxonis/XLink/commit/160c6c918c07e28a6a8c5c080a257f7619223304.patch?full_index=1";
-+      hash = "sha256-1VMCteJf/an20fI3UTT/X9cH96dCxPRQolfN+e+6jnU=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451337`
+Commit: [`ed7ae35411f570c46a02c3211b596440d205e13b`](https://github.com/NixOS/nixpkgs/commit/ed7ae35411f570c46a02c3211b596440d205e13b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed7ae35411f570c46a02c3211b596440d205e13b..pull/451337/head))
+Merge: [`e4ac3bc2f3f35b9d2647d86f41813aff6b3768da`](https://github.com/NixOS/nixpkgs/commit/e4ac3bc2f3f35b9d2647d86f41813aff6b3768da)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/18444448123
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
