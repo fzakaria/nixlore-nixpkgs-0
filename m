@@ -1,62 +1,58 @@
-From: "Ben Edwards" <ben@artfuldodge.io>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix CMake4 break
-Date: Sun, 12 Oct 2025 16:09:59 +0000
-Message-ID: <451383.patch.feb148571c54@nixpkgs.nixlore.dev>
-In-Reply-To: <451383@nixpkgs.nixlore.dev>
-References: <451383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: build using perl from host pkgs
+Date: Sun, 12 Oct 2025 16:10:10 +0000
+Message-ID: <451384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451383/commits/feb148571c54dc175ed53e9fd0267b3102401cf0
-X-GitHub-Login: benjumanji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451384
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch taken from upstream.
----
- .../libcprime/0002-Edit-CMakeLists.txt.patch  | 23 +++++++++++++++++++
- .../cubocore-packages/libcprime/default.nix   |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/misc/cubocore-packages/libcprime/0002-Edit-CMakeLists.txt.patch
+Test suite depends on perl being linked to the same flavor of libc as
+the tested openssl binaries because some test cases compare libc error
+strings from openssl with those returned by strerror() as executed by
+the perl build.
 
-diff --git a/pkgs/applications/misc/cubocore-packages/libcprime/0002-Edit-CMakeLists.txt.patch b/pkgs/applications/misc/cubocore-packages/libcprime/0002-Edit-CMakeLists.txt.patch
-new file mode 100644
-index 000000000000..0fa62f6a9f6e
---- /dev/null
-+++ b/pkgs/applications/misc/cubocore-packages/libcprime/0002-Edit-CMakeLists.txt.patch
-@@ -0,0 +1,23 @@
-+From 505931e9634d1b55ea97bdaa0f68dcd51faaea39 Mon Sep 17 00:00:00 2001
-+From: rahmanshaber <rahmanshaber@yahoo.com>
-+Date: Mon, 31 Mar 2025 18:04:16 +0000
-+Subject: [PATCH] Edit CMakeLists.txt
-+
-+---
-+ CMakeLists.txt | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index b2a4381..02c94c2 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1,5 +1,5 @@
-+ project( cprime )
-+-cmake_minimum_required( VERSION 3.3 )
-++cmake_minimum_required( VERSION 3.16 )
-+ 
-+ set( PROJECT_VERSION 5.0.0 )
-+ set( PROJECT_VERSION_MAJOR 5 )
-+-- 
-+GitLab
-+
-diff --git a/pkgs/applications/misc/cubocore-packages/libcprime/default.nix b/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
-index 28f426b274b1..49e501af6060 100644
---- a/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./0001-fix-application-dirs.patch
-+    ./0002-Edit-CMakeLists.txt.patch
-   ];
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451384
+base-commit: 3c4a38a9ee62ec7382e55ac5e47058eb04f353fa
