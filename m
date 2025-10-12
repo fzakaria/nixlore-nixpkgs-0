@@ -1,20 +1,35 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud32.packages.apps.gpoddersync: init at 3.13.1
-Date: Sun, 12 Oct 2025 20:21:44 +0000
-Message-ID: <450804.c3395320234@nixpkgs.nixlore.dev>
-In-Reply-To: <450804@nixpkgs.nixlore.dev>
-References: <450804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: 1.44.1 -> 1.44.2
+Date: Sun, 12 Oct 2025 20:22:39 +0000
+Message-ID: <450919.r3329519905@nixpkgs.nixlore.dev>
+In-Reply-To: <450919@nixpkgs.nixlore.dev>
+References: <450919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450804#issuecomment-3395320234
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450919#pullrequestreview-3329519905
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (...) I also ran `nixosTests.nextcloud`.
+Approved.
 
-Is there a way to do this with the new `nix3` / experimental nix commands?
-So far I've only found the `nix-build --attrs` way to do so, unless I hackily perform a `nix eval --apply builtins.attrNames --json` and iterate over the results.
+Looks good, tests succeed.
 
-Ref: https://github.com/NixOS/nix/issues/7701#issuecomment-3394075663
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450919`
+Commit: `ebc9ceccc71196b1b32b198377b362dffa3ea30e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mediawiki
+
+Fixes CVE-2025-11261.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
