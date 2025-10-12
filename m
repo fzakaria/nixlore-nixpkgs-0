@@ -1,24 +1,29 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraspberrypi: 0-unstable-2022-06-16 -> 0-unstable-2024-12-23
-Date: Sun, 12 Oct 2025 11:28:49 +0000
-Message-ID: <449772.c3394205258@nixpkgs.nixlore.dev>
-In-Reply-To: <449772@nixpkgs.nixlore.dev>
-References: <449772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: migrate to by-name
+Date: Sun, 12 Oct 2025 12:36:19 +0000
+Message-ID: <449896.rc2423861742@nixpkgs.nixlore.dev>
+In-Reply-To: <449896.rc2422367926@nixpkgs.nixlore.dev>
+References: <449896@nixpkgs.nixlore.dev> <449896.rc2422367926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449772#issuecomment-3394205258
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449896#discussion_r2423861742
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We prefer to use `patches` (or `substituteInPlace`) instead of cmake flags, for ease of futur debugging [#445447 (comment)](https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6,7 +6,13 @@
+> [...]
+> -self: super: with self; {
+> +self: super:
+> +with self;
+> +
+> +# Import packages from by-name structure
+> +(import ./by-name-overlay.nix ../development/python-modules/by-name self super)
+> +
+> +// {
 
-Thanks for that link. It explains the preference well and I had completely missed it.
+Do we strictly need to do one before the other, though?
 
-Ofc, like you said, in this very specific case it *kinda* makes no difference.
-
-I hope to deprecate `libraspberrypi` anyway #449925
-I did just jump in at the deep end though, it's definitely beyond my usual work in nixpkgs
-
-If anyone else can do some testing or help in other ways with #449925 it would be greatly appreciated!
+As long as we don't rely on this for the merge-bot, we should be good, even when support in nixpkgs-vet is added later.
