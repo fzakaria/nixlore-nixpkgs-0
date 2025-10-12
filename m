@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdsf: 0.10.7 -> 0.10.8
-Date: Sun, 12 Oct 2025 23:24:27 +0000
-Message-ID: <451497.patch.f83871111072@nixpkgs.nixlore.dev>
-In-Reply-To: <451497@nixpkgs.nixlore.dev>
-References: <451497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colima: 0.8.4 -> 0.9.1
+Date: Sun, 12 Oct 2025 23:24:41 +0000
+Message-ID: <451475.c3395461534@nixpkgs.nixlore.dev>
+In-Reply-To: <451475@nixpkgs.nixlore.dev>
+References: <451475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451497/commits/f83871111072ae31438dfb1250eb82ed854a5a15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451475#issuecomment-3395461534
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdsf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdsf/package.nix b/pkgs/by-name/md/mdsf/package.nix
-index 4a3204cb2e8c..6287cb4e821d 100644
---- a/pkgs/by-name/md/mdsf/package.nix
-+++ b/pkgs/by-name/md/mdsf/package.nix
-@@ -7,7 +7,7 @@
- }:
- let
-   pname = "mdsf";
--  version = "0.10.7";
-+  version = "0.10.8";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage {
-     owner = "hougesen";
-     repo = "mdsf";
-     tag = "v${version}";
--    hash = "sha256-DAniTRqFf+NNHPmmMWjBQN3M/quGDdjFMBezKcqVPnM=";
-+    hash = "sha256-mvD4eBUIulPr4e7jj2As05svDH2BXJwSrWSOfMFJMzE=";
-   };
- 
--  cargoHash = "sha256-h2D6FwI8YoCSp7UYy+4+TFt1JLCWoE5RZKmFfndsSHM=";
-+  cargoHash = "sha256-atSGHGaRlXdHKvW1Gv23D6aBiBdjByg3sLUCXVqQyDY=";
- 
-   # many tests fail for various reasons of which most depend on the build sandbox
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451475`
+Commit: [`c92ca0367dd415327fb457610555db4f2b3f95ca`](https://github.com/NixOS/nixpkgs/commit/c92ca0367dd415327fb457610555db4f2b3f95ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c92ca0367dd415327fb457610555db4f2b3f95ca..pull/451475/head))
+Merge: [`a2a1e4c4e1d829d8d3a44322a57221865aebd681`](https://github.com/NixOS/nixpkgs/commit/a2a1e4c4e1d829d8d3a44322a57221865aebd681)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18450792415
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- colima
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- colima
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- colima
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- colima
