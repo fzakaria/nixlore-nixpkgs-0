@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_partman: 5.2.4 -> 5.3.0
-Date: Sun, 12 Oct 2025 21:27:29 +0000
-Message-ID: <451467.patch.08fc37d4f44a@nixpkgs.nixlore.dev>
-In-Reply-To: <451467@nixpkgs.nixlore.dev>
-References: <451467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresprite: fix build with cmake 4
+Date: Sun, 12 Oct 2025 21:28:16 +0000
+Message-ID: <451388.rc2424918015@nixpkgs.nixlore.dev>
+In-Reply-To: <451388.rc2424899028@nixpkgs.nixlore.dev>
+References: <451388@nixpkgs.nixlore.dev> <451388.rc2424899028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451467/commits/08fc37d4f44a6e3a08e6ebbceb83451ec639900a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451388#discussion_r2424918015
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_partman.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libresprite/package.nix b/pkgs/by-name/li/libresprite/package.nix
+> @@ -38,7 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      fetchSubmodules = true;
+>      hash = "sha256-jXjrA859hR46Cp5qi6Z1C+hLWCUR7yGlASOGlTveeW8=";
+>    };
+> -
+> +  patches = [
+> +    (fetchpatch2 {
+> +      url = "https://github.com/LibreSprite/LibreSprite/commit/dfaf4d83369f3f978d9dae838cf5ff16178f4ff6.diff";
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-index 34bc3ae934c6..0fee40dfa741 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_partman";
--  version = "5.2.4";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "pgpartman";
-     repo = "pg_partman";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i/o+JZEXnJRO17kfdTw87aca28+I8pvuFZsPMA/kf+w=";
-+    hash = "sha256-Lib7UY06qjv95ndwx3sjPBcL5MtsLNx8IVOpZ1CgDG8=";
-   };
- 
-   meta = {
+Sorry but it's not what is been advised in https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3394403142
+
+also not this is does not:
+
+  -  solves problems unique to packaging in Nixpkgs
+  -  cannot be fetched easily
+  -   has a high chance to disappear in the future due to unstable or unreliable URLs
+
+So I don't understand  why it needs to be vendored to be honest.
