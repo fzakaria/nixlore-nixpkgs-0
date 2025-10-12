@@ -1,26 +1,51 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
-Date: Sun, 12 Oct 2025 13:38:01 +0000
-Message-ID: <451098.c3394428540@nixpkgs.nixlore.dev>
-In-Reply-To: <451098@nixpkgs.nixlore.dev>
-References: <451098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.37.2 -> 2.37.5
+Date: Sun, 12 Oct 2025 13:38:32 +0000
+Message-ID: <451241.c3394429580@nixpkgs.nixlore.dev>
+In-Reply-To: <451241@nixpkgs.nixlore.dev>
+References: <451241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#issuecomment-3394428540
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451241#issuecomment-3394429580
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Yarny0,
+## `nixpkgs-review` result
 
-I've implemented all your suggestions.
-Can you take another look?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I've also implemented checks/tests, added sexp-cpp as a dependency to priocpp and pingus works now:
-No more "unknown format" or "unknown-version" anymore and the program can be launched normally.
+Command: `nixpkgs-review pr 451241`
+Commit: [`3b6133ded679bb0bcd09697c6a5906b6c62b1fc5`](https://github.com/NixOS/nixpkgs/commit/3b6133ded679bb0bcd09697c6a5906b6c62b1fc5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b6133ded679bb0bcd09697c6a5906b6c62b1fc5..pull/451241/head))
+Merge: [`fe9b3279fd6dbdb51b9383ddf9d3caae97ee6e3e`](https://github.com/NixOS/nixpkgs/commit/fe9b3279fd6dbdb51b9383ddf9d3caae97ee6e3e)
 
-There was already sexpp in nixpkgs, but this version did not work.
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18444647120
 
-1 check in wstsound fails, so I commented it and disabled this check.
-Everything else works perfectly.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hashicorp.terraform
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hashicorp.terraform
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hashicorp.terraform
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hashicorp.terraform
