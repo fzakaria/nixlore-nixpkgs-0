@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-bootstrap3: update uv-build.patch
-Date: Sun, 12 Oct 2025 13:57:35 +0000
-Message-ID: <451275.merged.1760277455@nixpkgs.nixlore.dev>
-In-Reply-To: <451275@nixpkgs.nixlore.dev>
-References: <451275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xalan-c: fix CMake 4 issues
+Date: Sun, 12 Oct 2025 13:57:42 +0000
+Message-ID: <451348.c3394473211@nixpkgs.nixlore.dev>
+In-Reply-To: <451348@nixpkgs.nixlore.dev>
+References: <451348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451275
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451348#issuecomment-3394473211
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ebf10ab4c5dde90f289cb8bada74f07b73269e93.
+Right, thanks for the correction, I do mean attribute name though.  Didn't find the Hydra job until I realize that xalan-c is not the attribute name.
