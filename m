@@ -1,45 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termcolor: fix build with cmake4
-Date: Sun, 12 Oct 2025 15:03:51 +0000
-Message-ID: <451368.patch.aae3184da4c3@nixpkgs.nixlore.dev>
-In-Reply-To: <451368@nixpkgs.nixlore.dev>
-References: <451368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.694 -> 0.695
+Date: Sun, 12 Oct 2025 15:08:42 +0000
+Message-ID: <451224.c3394641463@nixpkgs.nixlore.dev>
+In-Reply-To: <451224@nixpkgs.nixlore.dev>
+References: <451224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451368/commits/aae3184da4c35d590d0460c754b2bb16eb2d12d2
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451224#issuecomment-3394641463
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termcolor/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/termcolor/package.nix b/pkgs/by-name/te/termcolor/package.nix
-index 6741ffdb4470..2f2078a59c6d 100644
---- a/pkgs/by-name/te/termcolor/package.nix
-+++ b/pkgs/by-name/te/termcolor/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
- }:
- 
-@@ -16,6 +17,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-2RXQ8sn2VNhQ2WZfwCCeQuM6x6C+sLA6ulAaFtaDMZw=";
-   };
- 
-+  patches = [
-+    # bump minimal required cmake version
-+    (fetchpatch {
-+      url = "https://github.com/ikalnytskyi/termcolor/commit/89f20096bef51de347ec6f99345f65147359bd7c.patch?full_index=1";
-+      hash = "sha256-xouiacA+Kpjz+KOw6PgNRCXHAMENiqMww2WTvAvUpCE=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [ "-DTERMCOLOR_TESTS=ON" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451224`
+Commit: `571067048bd2ade0d5acf27f05c45f97d1a38873`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
