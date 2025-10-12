@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xalan-c: fix CMake 4 issues
-Date: Sun, 12 Oct 2025 13:54:44 +0000
-Message-ID: <451348.r3328646393@nixpkgs.nixlore.dev>
-In-Reply-To: <451348@nixpkgs.nixlore.dev>
-References: <451348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-compat: 25.8.1 -> 25.8.2
+Date: Sun, 12 Oct 2025 13:55:24 +0000
+Message-ID: <451306.merged.1760277324@nixpkgs.nixlore.dev>
+In-Reply-To: <451306@nixpkgs.nixlore.dev>
+References: <451306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451348#pullrequestreview-3328646393
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451306
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rename PR title from xalan-c to xalanc which is the name of the package.
+Merged into master as 4d85371d86ba94af5dcf24b4c9fce498c4c5a0ca.
