@@ -1,17 +1,15 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/resolved: RFC42 style settings
-Date: Sun, 12 Oct 2025 16:57:58 +0000
-Message-ID: <445089.r3329162163@nixpkgs.nixlore.dev>
-In-Reply-To: <445089@nixpkgs.nixlore.dev>
-References: <445089@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Sun, 12 Oct 2025 17:04:18 +0000
+Message-ID: <445447.c3394941290@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445089#pullrequestreview-3329162163
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3394941290
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ldesgoui <ldesgoui@users.noreply.github.com>
+A massive update of the readme has been done 😄
