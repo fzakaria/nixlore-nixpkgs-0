@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_6: 6.6.110 -> 6.6.111
-Date: Sun, 12 Oct 2025 11:40:56 +0000
-Message-ID: <451311.patch.782505f3aa54@nixpkgs.nixlore.dev>
-In-Reply-To: <451311@nixpkgs.nixlore.dev>
-References: <451311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.124.0 -> 1.126.0
+Date: Sun, 12 Oct 2025 11:41:43 +0000
+Message-ID: <451238.merged.1760269303@nixpkgs.nixlore.dev>
+In-Reply-To: <451238@nixpkgs.nixlore.dev>
+References: <451238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451311/commits/782505f3aa54b9cef55eca7b16dc44f3400a1669
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451238
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 9e9f88b39dce..ba339f14a98c 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.110",
--        "hash": "sha256:07gv37ralrhf709plqj1hzk1adwilh6znmay6agpbf23anphvwhv",
-+        "version": "6.6.111",
-+        "hash": "sha256:1is6nrm5x54bw8zn8l5akp8ign185i19biks442yynfn63hp1i04",
-         "lts": true
-     },
-     "6.12": {
+Merged into master as 507332e5e67e33882b630fe37f05bfec040d0fd5.
