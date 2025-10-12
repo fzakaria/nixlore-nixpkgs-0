@@ -1,17 +1,19 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.21.9 -> 1.21.10
-Date: Sun, 12 Oct 2025 08:32:32 +0000
-Message-ID: <451255.c3394068646@nixpkgs.nixlore.dev>
-In-Reply-To: <451255@nixpkgs.nixlore.dev>
-References: <451255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.boto3-stubs: 1.40.49 -> 1.40.50
+Date: Sun, 12 Oct 2025 08:33:48 +0000
+Message-ID: <451247.r3327980637@nixpkgs.nixlore.dev>
+In-Reply-To: <451247@nixpkgs.nixlore.dev>
+References: <451247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451255#issuecomment-3394068646
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451247#pullrequestreview-3327980637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you have a typo in the commit title
+Approved.
 
-Yeah, I typo'ed the commit message :D Should be fixed now :)
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
