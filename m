@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatbox: 1.16.3 -> 1.16.4
-Date: Sun, 12 Oct 2025 10:38:12 +0000
-Message-ID: <451289.c3394143047@nixpkgs.nixlore.dev>
-In-Reply-To: <451289@nixpkgs.nixlore.dev>
-References: <451289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
+Date: Sun, 12 Oct 2025 10:39:20 +0000
+Message-ID: <451098.rc2423493140@nixpkgs.nixlore.dev>
+In-Reply-To: <451098.rc2423400269@nixpkgs.nixlore.dev>
+References: <451098@nixpkgs.nixlore.dev> <451098.rc2423400269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451289#issuecomment-3394143047
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423493140
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+> diff --git a/pkgs/by-name/pi/pingus/package.nix b/pkgs/by-name/pi/pingus/package.nix
+> @@ -1,55 +1,87 @@
+> [...]
+> +    sha256 = "sha256-S0JBAYHCFnEmfweJ7pFr+nbgLHVQDECP4DuJ5YunoOA=";
+> +  };
+>  
+>    nativeBuildInputs = [
+>      cmake
+>      pkg-config
+> -    git
+> +
+
+I'll remove those empty lines.
