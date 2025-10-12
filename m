@@ -1,25 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 14:11:33 +0000
-Message-ID: <451168.rc2424156651@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423199671@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423199671@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 14:12:23 +0000
+Message-ID: <451168.c3394512736@nixpkgs.nixlore.dev>
+In-Reply-To: <451168@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2424156651
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#issuecomment-3394512736
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
-> @@ -3,7 +3,7 @@
->  # access to the GitHub API. This means that it should not evaluate user input in
->  # a way that allows code injection.
->  
-> -name: Labels
-> +name: Bot
+There is another thing to consider, brought up by @emilazy in https://github.com/NixOS/nixpkgs/pull/451312#issuecomment-3394493137:
 
-I would like to keep the current syntax for using the bot, because people are used to it and if we want to improve the ergonomics then a non‐comment‐based flow seems better than bikeshedding over the comment format. (We would want to keep backwards compatibility for a while even if we did change the invocation.)
+> Will there be a useful error message if someone tries to use the merge bot after 90 days?
 
-For actual merges, I am fine with it all being grouped under nixpkgs-ci. It does mean that if we have CI do other kinds of merges than merge bot ones, we won’t easily be able to distinguish those for statistics. Being able to decommission an app with high permissions seems nice. OTOH, using the existing bot would be in the spirit of a 1:1 port.
+Currently, the bot only reacts when we actually have artifacts available. After 90 days - the bot will just be entirely silent and not do anything.
+
+So, the answer is: No. It's even worse than missing a useful error message - the :eyes: will be there, but the job will never pick this up.
