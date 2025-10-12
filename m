@@ -1,32 +1,117 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: disable tests for musl
-Date: Sun, 12 Oct 2025 00:40:44 +0000
-Message-ID: <451044.c3393774930@nixpkgs.nixlore.dev>
-In-Reply-To: <451044@nixpkgs.nixlore.dev>
-References: <451044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter335: 3.35.5 -> 3.35.7
+Date: Sun, 12 Oct 2025 00:41:56 +0000
+Message-ID: <450619.c3393777674@nixpkgs.nixlore.dev>
+In-Reply-To: <450619@nixpkgs.nixlore.dev>
+References: <450619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451044#issuecomment-3393774930
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450619#issuecomment-3393777674
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All these test failures seem to stem from the fact that the `$!` in the Perl test scripts returns the `strerror` result using the libc that is linked with Perl. Which is not musl Perl:
+## `nixpkgs-review` result
 
-```
-$ ldd /nix/store/bvp4jwn1ibkjh7yhr2mlcxxd908y4x4v-perl-5.40.0/bin/perl
-	linux-vdso.so.1 (0x0000ffffbf23c000)
-	libperl.so => /nix/store/bvp4jwn1ibkjh7yhr2mlcxxd908y4x4v-perl-5.40.0/lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE/libperl.so (0x0000ffffbede0000)
-	libpthread.so.0 => /nix/store/62yvg9afjvmwa8z17arn4giqmjzg2xd2-glibc-2.40-66/lib/libpthread.so.0 (0x0000ffffbedb0000)
-	libdl.so.2 => /nix/store/62yvg9afjvmwa8z17arn4giqmjzg2xd2-glibc-2.40-66/lib/libdl.so.2 (0x0000ffffbed80000)
-	libm.so.6 => /nix/store/62yvg9afjvmwa8z17arn4giqmjzg2xd2-glibc-2.40-66/lib/libm.so.6 (0x0000ffffbecd0000)
-	libcrypt.so.2 => /nix/store/3vx4bz3x26xl2j2c7lxq8v5hlx02v5ix-libxcrypt-4.4.38/lib/libcrypt.so.2 (0x0000ffffbec90000)
-	libutil.so.1 => /nix/store/62yvg9afjvmwa8z17arn4giqmjzg2xd2-glibc-2.40-66/lib/libutil.so.1 (0x0000ffffbec60000)
-	libc.so.6 => /nix/store/62yvg9afjvmwa8z17arn4giqmjzg2xd2-glibc-2.40-66/lib/libc.so.6 (0x0000ffffbea80000)
-	/nix/store/62yvg9afjvmwa8z17arn4giqmjzg2xd2-glibc-2.40-66/lib/ld-linux-aarch64.so.1 => /nix/store/cnw00vg7w28qsn4jc6vxbwlignc35w4n-glibc-2.40-66/lib/ld-linux-aarch64.so.1 (0x0000ffffbf1f0000)
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-So then when the test script compares the error as reported by openssl (statically linked with musl) and strerror as returned by Perl for the same errno (dynamically linked with glibc), these don't match. I think we could try to make use of `pkgs{Musl,Static}.perl` when running the tests, so that both `openssl` binaries and `perl` use the same `strerror` representations.
+Command: `nixpkgs-review pr 450619`
+Commit: [`d0f77fb679c4b261a3e6c7e9a4abbcc83c5ece27`](https://github.com/NixOS/nixpkgs/commit/d0f77fb679c4b261a3e6c7e9a4abbcc83c5ece27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0f77fb679c4b261a3e6c7e9a4abbcc83c5ece27..pull/450619/head))
+Merge: [`54972b132603f739676d8fa0580564d8808a14d6`](https://github.com/NixOS/nixpkgs/commit/54972b132603f739676d8fa0580564d8808a14d6)
 
-Naively, I tried to replace `perl` from `nativeBuildInputs` in `openssl` derivation with `pkgs{Musl,Static}.perl`, but this results in a recursion because `fetchurl` uses `perl`. I am not sure how to solve this, maybe you have ideas.
+Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/18436027406
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- wox
+
+  :white_check_mark: 29 packages built:
+
+- butterfly
+- butterfly.debug
+- butterfly.pubcache
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+- hover
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- onyx
+- onyx.debug
+- onyx.pubcache
+- piliplus
+- piliplus.debug
+- piliplus.pubcache
+- saber
+- saber.debug
+- saber.pubcache
+- server-box
+- server-box.debug
+- server-box.pubcache
+- venera
+- venera.debug
+- venera.pubcache
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- wox
+
+  :white_check_mark: 29 packages built:
+
+- butterfly
+- butterfly.debug
+- butterfly.pubcache
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+- hover
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- onyx
+- onyx.debug
+- onyx.pubcache
+- piliplus
+- piliplus.debug
+- piliplus.pubcache
+- saber
+- saber.debug
+- saber.pubcache
+- server-box
+- server-box.debug
+- server-box.pubcache
+- venera
+- venera.debug
+- venera.pubcache
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
