@@ -1,15 +1,17 @@
-From: "anpandey" <anpandey@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] szurubooru: Host option and fixes for backwards compatibility
-Date: Sun, 12 Oct 2025 07:44:25 +0000
-Message-ID: <451178.c3394037334@nixpkgs.nixlore.dev>
-In-Reply-To: <451178@nixpkgs.nixlore.dev>
-References: <451178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: add wenjinnn to maintainers
+Date: Sun, 12 Oct 2025 07:46:21 +0000
+Message-ID: <451220.r3327956184@nixpkgs.nixlore.dev>
+In-Reply-To: <451220@nixpkgs.nixlore.dev>
+References: <451220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451178#issuecomment-3394037334
-X-GitHub-Login: anpandey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451220#pullrequestreview-3327956184
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixfmt was also giving me problems - should be fixed after a rebase.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
