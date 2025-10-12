@@ -1,39 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraspberrypi: fix cmake 4 compatibility
-Date: Sun, 12 Oct 2025 11:08:22 +0000
-Message-ID: <450828.c3394174580@nixpkgs.nixlore.dev>
-In-Reply-To: <450828@nixpkgs.nixlore.dev>
-References: <450828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrgb: bump mbedtls, build with Qt 6
+Date: Sun, 12 Oct 2025 11:43:20 +0000
+Message-ID: <450962.r3328260285@nixpkgs.nixlore.dev>
+In-Reply-To: <450962@nixpkgs.nixlore.dev>
+References: <450962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450828#issuecomment-3394174580
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450962#pullrequestreview-3328260285
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, Tested the plugins.
 
-Command: `nixpkgs-review pr 450828`
-Commit: `567bfe44f80344968f2d748bb38a741b9a1cc618`
+https://github.com/user-attachments/assets/417b2dbf-83d3-4c6a-8208-7d93d0d7ea12
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libraspberrypi
-- octoprint
-- octoprint.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- libraspberrypi
-- octoprint
-- octoprint.dist
-- raspberrypi-eeprom
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
