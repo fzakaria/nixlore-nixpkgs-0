@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brainflow: 5.18.1 -> 5.19.0
-Date: Sun, 12 Oct 2025 22:41:27 +0000
-Message-ID: <451254.c3395433934@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 22:41:35 +0000
+Message-ID: <451254.c3395434019@nixpkgs.nixlore.dev>
 In-Reply-To: <451254@nixpkgs.nixlore.dev>
 References: <451254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451254#issuecomment-3395433934
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451254#issuecomment-3395434019
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
