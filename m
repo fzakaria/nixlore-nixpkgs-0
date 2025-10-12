@@ -1,23 +1,45 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lidarr: 2.13.3.4711 -> 2.14.5.4836
-Date: Sun, 12 Oct 2025 12:39:49 +0000
-Message-ID: <451297.rc2423873597@nixpkgs.nixlore.dev>
-In-Reply-To: <451297.patch.c36e4f49f722@nixpkgs.nixlore.dev>
-References: <451297@nixpkgs.nixlore.dev> <451297.patch.c36e4f49f722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagainijisho: fix build with cmake 4
+Date: Sun, 12 Oct 2025 12:40:11 +0000
+Message-ID: <451323.c3394327320@nixpkgs.nixlore.dev>
+In-Reply-To: <451323@nixpkgs.nixlore.dev>
+References: <451323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451297#discussion_r2423873597
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451323#issuecomment-3394327320
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+## `nixpkgs-review` result
 
-```suggestion
-    maintainers = with lib.maintainers; [ ramonacat ];
-```
-Since you care about this package, do you have interest in becoming a maintainer? If you are listed as maintainer it is easier to keep the package up-to-date with updateScript and the bot PRs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Just make sure to add your name to the [maintainers list](https://github.com/NixOS/nixpkgs/tree/master/maintainers) in a second commit, then add a 3rd commit (using my suggestion above) named:
-`lidarr: add maintainer ramonacat`
+Command: `nixpkgs-review pr 451323`
+Commit: [`e3b332a1ab4c840746d8dcdee46fc4a770048280`](https://github.com/NixOS/nixpkgs/commit/e3b332a1ab4c840746d8dcdee46fc4a770048280) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3b332a1ab4c840746d8dcdee46fc4a770048280..pull/451323/head))
+Merge: [`cdda33bbd35354c098244e2e595d3554f24171d3`](https://github.com/NixOS/nixpkgs/commit/cdda33bbd35354c098244e2e595d3554f24171d3)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18443979632
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tagainijisho
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tagainijisho
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
