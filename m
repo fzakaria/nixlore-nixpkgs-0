@@ -1,27 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
-Date: Sun, 12 Oct 2025 08:19:30 +0000
-Message-ID: <451168.rc2423401057@nixpkgs.nixlore.dev>
-In-Reply-To: <451168.rc2423202695@nixpkgs.nixlore.dev>
-References: <451168@nixpkgs.nixlore.dev> <451168.rc2423202695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
+Date: Sun, 12 Oct 2025 08:19:33 +0000
+Message-ID: <451229.rc2423401101@nixpkgs.nixlore.dev>
+In-Reply-To: <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
+References: <451229@nixpkgs.nixlore.dev> <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423401057
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#discussion_r2423401101
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -0,0 +1,249 @@
+> diff --git a/pkgs/by-name/ro/rode-central/package.nix b/pkgs/by-name/ro/rode-central/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +      )
-> +      return 'Enabled Auto Merge'
-> +    } catch (e) {
-> +      log('Auto Merge failed', e.response.errors[0].message)
-> +    }
+> +    xar
+> +  ];
 > +
-> +    // Auto-merge doesn't work if the target branch has already run all CI, in which
-> +    // case the PR must either be enqueued or merged explicitly.
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    xar -xf $src/RØDE\ Central\ \(${finalAttrs.version}\).pkg
+> +    cat RodeCentral.pkg/Payload | gunzip -dc | cpio -i
 
-Yeah, I consider hanging auto-merge out of scope for here.
+```suggestion
+    zcat RodeCentral.pkg/Payload | cpio -i
+```
