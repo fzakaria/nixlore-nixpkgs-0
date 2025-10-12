@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kuzu: 0.11.2 -> 0.11.3
-Date: Sun, 12 Oct 2025 08:08:49 +0000
-Message-ID: <451262.patch.8630bbbabf3f@nixpkgs.nixlore.dev>
-In-Reply-To: <451262@nixpkgs.nixlore.dev>
-References: <451262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.124.0 -> 1.126.0
+Date: Sun, 12 Oct 2025 08:09:33 +0000
+Message-ID: <451238.c3394056975@nixpkgs.nixlore.dev>
+In-Reply-To: <451238@nixpkgs.nixlore.dev>
+References: <451238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451262/commits/8630bbbabf3f936220f328db251df58361933e52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451238#issuecomment-3394056975
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kuzu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kuzu/default.nix b/pkgs/development/python-modules/kuzu/default.nix
-index e606b72ac24f..106e14d3313d 100644
---- a/pkgs/development/python-modules/kuzu/default.nix
-+++ b/pkgs/development/python-modules/kuzu/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "kuzu";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nyJOwhirFloYrK6pA2lXeXgNcDNbr0Atm39ZujidsL0=";
-+    hash = "sha256-576jyjDEu0Ynku7cqn8hJcgAskO7SocuHu3BaRfBlno=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451238`
+Commit: [`03e753bdffb857e47b02c9624cce5210e1625204`](https://github.com/NixOS/nixpkgs/commit/03e753bdffb857e47b02c9624cce5210e1625204) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03e753bdffb857e47b02c9624cce5210e1625204..pull/451238/head))
+Merge: [`2e76677ce04e432cc135980b6659ef6978d29c2c`](https://github.com/NixOS/nixpkgs/commit/2e76677ce04e432cc135980b6659ef6978d29c2c)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/18441157378
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
