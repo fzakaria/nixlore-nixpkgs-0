@@ -1,16 +1,15 @@
-From: "LHolten" <LHolten@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: automatic certificate renewal fails with outdated .lego files
-Date: Sun, 12 Oct 2025 12:15:24 +0000
-Message-ID: <448921.c3394284319@nixpkgs.nixlore.dev>
-In-Reply-To: <448921@nixpkgs.nixlore.dev>
-References: <448921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atuin-desktop: init at 0.1.3
+Date: Sun, 12 Oct 2025 12:35:07 +0000
+Message-ID: <448901.c3394318577@nixpkgs.nixlore.dev>
+In-Reply-To: <448901@nixpkgs.nixlore.dev>
+References: <448901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448921#issuecomment-3394284319
-X-GitHub-Login: LHolten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448901#issuecomment-3394318577
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I worked around this problem temporarily by setting ` extraLegoRenewFlags = ["--ari-disable"];`
-However, it looks like removing this option brings back the error.
+TBH if upstream is buggy on darwin, I think it's fine to just ignore the tests that fail (or even disable testing on darwin altogether). Upstream only tests on linux AFAICT from their GHA. There's 0.1.6 now though.
