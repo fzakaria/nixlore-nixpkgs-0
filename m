@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cryptography{,.vectors}: 46.0.1 -> 46.0.2
-Date: Sun, 12 Oct 2025 11:14:00 +0000
-Message-ID: <451290.r3328164767@nixpkgs.nixlore.dev>
-In-Reply-To: <451290@nixpkgs.nixlore.dev>
-References: <451290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sun, 12 Oct 2025 11:14:11 +0000
+Message-ID: <451168.rc2423599771@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.rc2423200754@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.rc2423200754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451290#pullrequestreview-3328164767
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423599771
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/submitted-review.yml b/.github/workflows/submitted-review.yml
+> @@ -0,0 +1,80 @@
+> [...]
+> +defaults:
+> +  run:
+> +    shell: bash
+> +
+> +jobs:
+> +  # The `bot` workflow reacts to comments with @NixOS/nixpkgs-merge-bot references, but might only
+> +  # pick up a comment after 10 minutes or so. To give the user instant feedback, this job adds
+> +  # a reaction to these comments.
 
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Hm, I might want to do the rename of the `dismissed-review.yml` file in a separate commit upfront - otherwise the diff here is really annoying.
