@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: Fix RiscV cross-compilation
-Date: Sun, 12 Oct 2025 16:41:29 +0000
-Message-ID: <450961.c3394876394@nixpkgs.nixlore.dev>
-In-Reply-To: <450961@nixpkgs.nixlore.dev>
-References: <450961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu-go: 6.11.0 -> 6.13.1
+Date: Sun, 12 Oct 2025 16:48:12 +0000
+Message-ID: <450813.r3329131029@nixpkgs.nixlore.dev>
+In-Reply-To: <450813@nixpkgs.nixlore.dev>
+References: <450813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450961#issuecomment-3394876394
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450813#pullrequestreview-3329131029
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master should be fine, 508 rebuilds on linux. The next webkitgtk rebuild is https://github.com/NixOS/nixpkgs/pull/451215 fyi.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
