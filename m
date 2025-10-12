@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.44.1 -> 1.44.2
-Date: Sun, 12 Oct 2025 20:25:52 +0000
-Message-ID: <450919.merged.1760300752@nixpkgs.nixlore.dev>
-In-Reply-To: <450919@nixpkgs.nixlore.dev>
-References: <450919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.chacha: drop
+Date: Sun, 12 Oct 2025 20:42:05 +0000
+Message-ID: <451050.r3329531995@nixpkgs.nixlore.dev>
+In-Reply-To: <451050@nixpkgs.nixlore.dev>
+References: <451050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450919
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451050#pullrequestreview-3329531995
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d9f1af3ae9b32c6f12e14847cd12a05d92a34bd.
+Approved.
+
+Was added during Summer of Nix 2021/2022 (iirc). Not sure if it's needed anymore, but it was an NGI project listed for inclusion.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
