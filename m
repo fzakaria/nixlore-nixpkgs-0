@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pystring: 1.1.4-unstable-2025-06-23 -> 1.1.4-unstable-2025-10-07
-Date: Sun, 12 Oct 2025 14:15:06 +0000
-Message-ID: <449519.r3328705389@nixpkgs.nixlore.dev>
-In-Reply-To: <449519@nixpkgs.nixlore.dev>
-References: <449519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel: 0.12.3 -> 0.13.2
+Date: Sun, 12 Oct 2025 14:18:59 +0000
+Message-ID: <449260.r3328716530@nixpkgs.nixlore.dev>
+In-Reply-To: <449260@nixpkgs.nixlore.dev>
+References: <449260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449519#pullrequestreview-3328705389
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449260#pullrequestreview-3328716530
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
