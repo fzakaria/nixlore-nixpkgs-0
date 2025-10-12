@@ -1,33 +1,17 @@
-From: "sydneymeyer" <sydneymeyer@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Sun, 12 Oct 2025 01:04:59 +0000
-Message-ID: <449939.c3393794396@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: vscode.extensions.ms-dotnettools.csdevkit: VSCode Debugger not working/available
+Date: Sun, 12 Oct 2025 02:02:21 +0000
+Message-ID: <449679.c3393831799@nixpkgs.nixlore.dev>
+In-Reply-To: <449679@nixpkgs.nixlore.dev>
+References: <449679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3393794396
-X-GitHub-Login: sydneymeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449679#issuecomment-3393831799
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think
-> 
->       boot.loader = {
->         systemd-boot.enable = true;
->         efi.canTouchEfiVariables = true;
->       };
-> 
-> is required to replace grub with systemd-boot.
+This seems to be an issue with `vscode.extensions.ms-dotnettools.csdevkit` itself, while testing with only `vscode.extensions.ms-dotnettools.csharp` I had no issues debugging, the title needs to be updated to reflect this.
 
-Yes, it's implicit with lanzaboote, as lanzaboote does not support grub, i believe.
-
-```
-nix-repl> nixosConfigurations.fw.config.boot.loader.grub.enable
-false
-```
-
-Futhermore, i have another system at nixos-25.05.810859.20c4598c84a6 running linux 6.17.0 with systemd 257.9, lanzaboote and systemd in initrd (luks rootfs unlock via ssh) which also runs just fine.
-
-IIUC, "boot.loader.*" declares the used boot loader and "boot.initrd.systemd.enable" whether systemd should be included in the resulting ramdisk. Could be mistaken, though..
+I'm looking into what seems to be the issue with C# DevKit
