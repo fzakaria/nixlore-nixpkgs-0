@@ -1,64 +1,53 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cassandra-driver: unbreak for Python >= 3.13
-Date: Sun, 12 Oct 2025 17:49:22 +0000
-Message-ID: <451416.patch.3dafbf5b08ec@nixpkgs.nixlore.dev>
-In-Reply-To: <451416@nixpkgs.nixlore.dev>
-References: <451416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresql{16,17}Packages.age: 1.5.0-rc0 -> 1.6.0-rc0
+Date: Sun, 12 Oct 2025 17:52:06 +0000
+Message-ID: <451417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451416/commits/3dafbf5b08ec1c350bc09260b73432cf892a1ae4
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451417
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Scott <code@humanleg.org.uk>
----
- .../python-modules/cassandra-driver/default.nix     | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
-index 532b911045ac..7aefe2844a36 100644
---- a/pkgs/development/python-modules/cassandra-driver/default.nix
-+++ b/pkgs/development/python-modules/cassandra-driver/default.nix
-@@ -6,6 +6,7 @@
-   cython,
-   eventlet,
-   fetchFromGitHub,
-+  fetchpatch,
-   geomet,
-   gevent,
-   gremlinpython,
-@@ -21,7 +22,6 @@
-   twisted,
-   setuptools,
-   distutils,
--  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-@@ -36,6 +36,15 @@ buildPythonPackage rec {
-     hash = "sha256-RX9GLk2admzRasmP7LCwIfsJIt8TC/9rWhIcoTqS0qc=";
-   };
- 
-+  patches = [
-+    # https://github.com/datastax/python-driver/pull/1242
-+    (fetchpatch {
-+      name = "Maintain-compatibility-with-CPython-3.13.patch";
-+      url = "https://github.com/datastax/python-driver/commit/b144a84a1f97002c4545b335efaac719519cd9fa.patch";
-+      hash = "sha256-60ki6i1SiGxK+J4x/8voS7Hh2x249ykpjU9EMYKD8kc=";
-+    })
-+  ];
-+
-   pythonRelaxDeps = [ "geomet" ];
- 
-   build-system = [
-@@ -120,8 +129,6 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    # cassandra/io/libevwrapper.c:668:10: error: implicit declaration of function ‘PyEval_ThreadsInitialized’ []
--    broken = pythonAtLeast "3.13";
-     description = "Python client driver for Apache Cassandra";
-     homepage = "http://datastax.github.io/python-driver";
-     changelog = "https://github.com/datastax/python-driver/blob/${version}/CHANGELOG.rst";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451417
+base-commit: 211e37bb49313cf7adc5470906ec5495ed3a504e
