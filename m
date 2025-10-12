@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Kernel updates for 2025-10-12
-Date: Sun, 12 Oct 2025 11:44:09 +0000
-Message-ID: <451311.closed.1760269449@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 11:44:10 +0000
+Message-ID: <451311.reopened.1760269450@nixpkgs.nixlore.dev>
 In-Reply-To: <451311@nixpkgs.nixlore.dev>
 References: <451311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
