@@ -1,15 +1,15 @@
-From: "b1llow" <b1llow@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arm-toolchain-embedded-bin: init at 21.1.0
-Date: Sat, 11 Oct 2025 23:59:24 +0000
-Message-ID: <442850.c3393747747@nixpkgs.nixlore.dev>
-In-Reply-To: <442850@nixpkgs.nixlore.dev>
-References: <442850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coverage-reporter: init at 0.6.17
+Date: Sun, 12 Oct 2025 06:46:14 +0000
+Message-ID: <442704.merged.1760251574@nixpkgs.nixlore.dev>
+In-Reply-To: <442704@nixpkgs.nixlore.dev>
+References: <442704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442850#issuecomment-3393747747
-X-GitHub-Login: b1llow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442704
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed there are Darwin packages on the release page. Why isn't it supported?
+Merged into master as 6544d426b25ba8812ed4e1f833daae5b031c826e.
