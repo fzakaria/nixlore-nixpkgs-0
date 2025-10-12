@@ -1,36 +1,40 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl: help build system to detect cross builds
-Date: Sun, 12 Oct 2025 20:19:15 +0000
-Message-ID: <451454.patch.5d006774c0de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "openssl: disable failing test on cross to musl"
+Date: Sun, 12 Oct 2025 20:19:16 +0000
+Message-ID: <451454.patch.27278f6e01f2@nixpkgs.nixlore.dev>
 In-Reply-To: <451454@nixpkgs.nixlore.dev>
 References: <451454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451454/commits/5d006774c0de6e698ad96bdc0dd3acf779b167da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451454/commits/27278f6e01f295df6e9af60f994e1e200e6ce8a0
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, some tests that rely on build and host platforms using the
-same libc will then be skipped.
+This reverts commit 7500b79a6f47b74e6f48152d4bd585c8375327a3.
 ---
- pkgs/development/libraries/openssl/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/openssl/default.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 0d4e99a4394b..cf34b3325180 100644
+index cf34b3325180..0f1e17bcdbd3 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -191,6 +191,11 @@ let
-             "--openssldir=/.$(etc)/etc/ssl"
-         )
-       ]
-+      # Tell build system it's cross environment. This allows to skip tests
-+      # that would fail when libc is different. Otherwise, run the tests.
-+      ++ lib.optional (
-+        !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform
-+      ) "--cross-compile-prefix=${lib.getBin stdenv.cc}/bin/"
-       ++ lib.optionals withCryptodev [
-         "-DHAVE_CRYPTODEV"
-         "-DUSE_CRYPTODEV_DIGESTS"
+@@ -87,15 +87,7 @@ let
+         substituteInPlace Configurations/unix-Makefile.tmpl \
+           --replace 'ENGINESDIR=$(libdir)/engines-{- $sover_dirname -}' \
+                     'ENGINESDIR=$(OPENSSLDIR)/engines-{- $sover_dirname -}'
+-      ''
+-      # This test will fail if the error strings between the build libc and host
+-      # libc mismatch, e.g. when cross-compiling from glibc to musl
+-      +
+-        lib.optionalString
+-          (finalAttrs.finalPackage.doCheck && stdenv.hostPlatform.libc != stdenv.buildPlatform.libc)
+-          ''
+-            rm test/recipes/02-test_errstr.t
+-          '';
++      '';
+ 
+       outputs = [
+         "bin"
