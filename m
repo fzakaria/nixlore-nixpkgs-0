@@ -1,40 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privatebin: 2.0.0 -> 2.0.1
-Date: Sun, 12 Oct 2025 16:37:32 +0000
-Message-ID: <451393.patch.20f1ee7cd9f6@nixpkgs.nixlore.dev>
-In-Reply-To: <451393@nixpkgs.nixlore.dev>
-References: <451393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] systemd: new musl patchset for 258
+Date: Sun, 12 Oct 2025 16:40:58 +0000
+Message-ID: <451274.rc2424550728@nixpkgs.nixlore.dev>
+In-Reply-To: <451274.rc2424421802@nixpkgs.nixlore.dev>
+References: <451274@nixpkgs.nixlore.dev> <451274.rc2424421802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451393/commits/20f1ee7cd9f69e08466892ea50bdb863d34fd6bd
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451274#discussion_r2424550728
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/PrivateBin/PrivateBin/releases/tag/2.0.1
-Diff: https://github.com/PrivateBin/PrivateBin/compare/2.0.0...2.0.1
----
- pkgs/by-name/pr/privatebin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -262,55 +262,36 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      })
+> -      (fetchpatch {
+> -        url = "https://gitlab.postmarketos.org/postmarketOS/systemd/-/commit/5760be33bd26d7e7c66a7294c5f6fd6c7044683f.patch";
+> -        hash = "sha256-Om+OhGyZJfZNpbtMInm3vGagLbbtOY71fDMZXj6pbPY=";
+> -      })
+> -    ]
+> -  );
+> +  ++ lib.optionals stdenv.hostPlatform.isMusl [
 
-diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
-index ea7452917453..50f973613382 100644
---- a/pkgs/by-name/pr/privatebin/package.nix
-+++ b/pkgs/by-name/pr/privatebin/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "privatebin";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "PrivateBin";
-     repo = "PrivateBin";
-     tag = finalAttrs.version;
--    hash = "sha256-qAGCpxOWJ+hF8/KV8E8xB30nL3c2JhbQmhFiQsoHQ68=";
-+    hash = "sha256-FspB10F/gz4d5T4TEYyifosgFLvnSMpVsr2t4NvFTqU=";
-   };
- 
-   installPhase = ''
+Added
