@@ -1,17 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 3.1.1 -> 3.2.2
-Date: Sat, 11 Oct 2025 11:44:36 +0000
-Message-ID: <439667.r3327013382@nixpkgs.nixlore.dev>
-In-Reply-To: <439667@nixpkgs.nixlore.dev>
-References: <439667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jportaudio: init at 0-unstable-2025-10-24
+Date: Sun, 12 Oct 2025 03:55:45 +0000
+Message-ID: <439674.c3393899098@nixpkgs.nixlore.dev>
+In-Reply-To: <439674@nixpkgs.nixlore.dev>
+References: <439674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439667#pullrequestreview-3327013382
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674#issuecomment-3393899098
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+as per #445447 the CMake patch should target version 3.10, not 3.5 i believe
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+otherwise, tested package with lr2oraja, works good!
