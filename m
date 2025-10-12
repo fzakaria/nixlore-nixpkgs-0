@@ -1,15 +1,23 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.anyio (with gccarch-znver4)
-Date: Sun, 12 Oct 2025 06:12:48 +0000
-Message-ID: <448125.c3393971882@nixpkgs.nixlore.dev>
-In-Reply-To: <448125@nixpkgs.nixlore.dev>
-References: <448125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove aidalgol
+Date: Sun, 12 Oct 2025 08:25:49 +0000
+Message-ID: <448386.rc2423403618@nixpkgs.nixlore.dev>
+In-Reply-To: <448386.rc2403748667@nixpkgs.nixlore.dev>
+References: <448386@nixpkgs.nixlore.dev> <448386.rc2403748667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448125#issuecomment-3393971882
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448386#discussion_r2423403618
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates? @mweinelt @natsukium
+> diff --git a/nixos/modules/services/security/pass-secret-service.nix b/nixos/modules/services/security/pass-secret-service.nix
+> @@ -21,5 +21,5 @@ in
+>      services.dbus.packages = [ cfg.package ];
+>    };
+>  
+> -  meta.maintainers = with lib.maintainers; [ aidalgol ];
+> +  meta.maintainers = with lib.maintainers; [ jluttine ];
+
+ok
