@@ -1,55 +1,49 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: remove leftover file for removed mpich nixos test
-Date: Sun, 12 Oct 2025 09:56:02 +0000
-Message-ID: <451288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: remove leftover file for removed mpich nixos test
+Date: Sun, 12 Oct 2025 09:56:03 +0000
+Message-ID: <451288.patch.182e3dbef16d@nixpkgs.nixlore.dev>
+In-Reply-To: <451288@nixpkgs.nixlore.dev>
+References: <451288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451288/commits/182e3dbef16de08150f09072a377ec499cba9dfc
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This file is not used anymore, the test was disabled in c044375a0a765a92925a83ba7d78718ffb469512 and removed in bb8b48c794f8c0517b4aded06616771a84d1b518 (#19963).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This file is not used anymore, the test was disabled in
+c044375a0a765a92925a83ba7d78718ffb469512 and removed in
+bb8b48c794f8c0517b4aded06616771a84d1b518 (#19963).
 ---
+ nixos/tests/mpich-example.c | 21 ---------------------
+ 1 file changed, 21 deletions(-)
+ delete mode 100644 nixos/tests/mpich-example.c
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451288
-base-commit: f946089b7578193c489ab9cd1f4e28030c4d8f57
+diff --git a/nixos/tests/mpich-example.c b/nixos/tests/mpich-example.c
+deleted file mode 100644
+index c48e3c45b72e..000000000000
+--- a/nixos/tests/mpich-example.c
++++ /dev/null
+@@ -1,21 +0,0 @@
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <mpi.h>
+-
+-int
+-main (int argc, char *argv[])
+-{
+-  int rank, size, length;
+-  char name[BUFSIZ];
+-
+-  MPI_Init (&argc, &argv);
+-  MPI_Comm_rank (MPI_COMM_WORLD, &rank);
+-  MPI_Comm_size (MPI_COMM_WORLD, &size);
+-  MPI_Get_processor_name (name, &length);
+-
+-  printf ("%s: hello world from process %d of %d\n", name, rank, size);
+-
+-  MPI_Finalize ();
+-
+-  return EXIT_SUCCESS;
+-}
