@@ -1,80 +1,63 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vrcx: 2025.09.10 -> 2025.10.11
-Date: Sun, 12 Oct 2025 00:54:45 +0000
-Message-ID: <451189.patch.c61b92251504@nixpkgs.nixlore.dev>
-In-Reply-To: <451189@nixpkgs.nixlore.dev>
-References: <451189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.prosemirror: fix build
+Date: Sun, 12 Oct 2025 00:55:31 +0000
+Message-ID: <451151.c3393788288@nixpkgs.nixlore.dev>
+In-Reply-To: <451151@nixpkgs.nixlore.dev>
+References: <451151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451189/commits/c61b92251504e99f519f74b78426727fefd7bd0f
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451151#issuecomment-3393788288
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrcx/package.nix | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index 20cd2f40a8ff..db80c19e8455 100644
---- a/pkgs/by-name/vr/vrcx/package.nix
-+++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -11,35 +11,38 @@
-   stdenv,
- }:
- let
--  dotnet = dotnetCorePackages.dotnet_9;
-   electron = electron_37;
-+  dotnet = dotnetCorePackages.dotnet_9;
- in
- buildNpmPackage (finalAttrs: {
-   pname = "vrcx";
--  version = "2025.09.10";
-+  version = "2025.10.11";
- 
-   src = fetchFromGitHub {
--    owner = "vrcx-team";
-     repo = "VRCX";
--    rev = "b233bbc299fca9a956db387b83d90a4dbba61175";
--    hash = "sha256-7axYnsImG+VllQE1rhr8NmuMCm5t3bgNYGIIn9j2wMk=";
-+    owner = "vrcx-team";
-+    rev = "cb6bc979d9371b89b289b6cb0bb8b6f60b350bc7";
-+    hash = "sha256-0LnFXSLyby5b2gSIse7Qld4cQlwNAFHSuGGqk6B9TZY=";
-   };
- 
--  npmDepsHash = "sha256-VFYWXPhZrg3q2PW4kWfVr5/DY8W6Uf1mvnwfB4mVBrs=";
--  npmFlags = [ "--ignore-scripts" ];
-   makeCacheWritable = true;
-+  npmFlags = [ "--ignore-scripts" ];
-+  npmDepsHash = "sha256-giWeXrsiFaZOh5zs7L4L0w3wcnD/F3TyrMM/POfOTvE=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-     copyDesktopItems
-   ];
- 
-+  preBuild = ''
-+    # Build fails at executing dart from sass-embedded
-+    rm -r node_modules/sass-embedded*
-+  '';
-+
-   buildPhase = ''
-     runHook preBuild
- 
--    # need to run vue-demi postinstall for pinia
--    node ./node_modules/vue-demi/scripts/postinstall.js
--    env PLATFORM=linux npm exec webpack -- --config webpack.config.js --mode production
-+    env PLATFORM=linux npm exec vite build src
-     node ./src-electron/patch-package-version.js
-     npm exec electron-builder -- --dir \
-       -c.electronDist=${electron.dist} \
-@@ -64,7 +67,7 @@ buildNpmPackage (finalAttrs: {
-       --set DOTNET_ROOT ${dotnet.runtime}/share/dotnet      \
-       --prefix PATH : ${lib.makeBinPath [ dotnet.runtime ]}
- 
--    install -Dm644 VRCX.png "$out/share/icons/hicolor/256x256/apps/vrcx.png"
-+    install -Dm644 images/VRCX.png "$out/share/icons/hicolor/256x256/apps/vrcx.png"
- 
-     runHook postInstall
-   '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451151`
+Commit: [`70e4355b7390a9672db63c44fbe10d9b09aa8e1d`](https://github.com/NixOS/nixpkgs/commit/70e4355b7390a9672db63c44fbe10d9b09aa8e1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70e4355b7390a9672db63c44fbe10d9b09aa8e1d..pull/451151/head))
+Merge: [`3fac425af659fc9b6ed25cbf18e98b2427a92de2`](https://github.com/NixOS/nixpkgs/commit/3fac425af659fc9b6ed25cbf18e98b2427a92de2)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436030605
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.prosemirror
+- python312Packages.prosemirror.dist
+- python313Packages.prosemirror
+- python313Packages.prosemirror.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.prosemirror
+- python312Packages.prosemirror.dist
+- python313Packages.prosemirror
+- python313Packages.prosemirror.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.prosemirror
+- python312Packages.prosemirror.dist
+- python313Packages.prosemirror
+- python313Packages.prosemirror.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.prosemirror
+- python312Packages.prosemirror.dist
+- python313Packages.prosemirror
+- python313Packages.prosemirror.dist
