@@ -1,47 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/47] ruff: 0.13.1 -> 0.14.0
-Date: Sun, 12 Oct 2025 12:30:37 +0000
-Message-ID: <451326.patch.d812db8727eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/47] Merge master into staging-nixos
+Date: Sun, 12 Oct 2025 12:30:38 +0000
+Message-ID: <451326.patch.f4864d785de7@nixpkgs.nixlore.dev>
 In-Reply-To: <451326@nixpkgs.nixlore.dev>
 References: <451326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451326/commits/d812db8727ebc18def56e7cb7322cc6727acdbd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451326/commits/f4864d785de748ebe2e22642b932f609b1b98742
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/0.13.1...0.14.0
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.14.0
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 46cc44236a8f..91f01c964b9b 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,18 +16,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-dCxCpJLG2qjfrMxDJOL4rCwdVYfrz3P+4kDQ9d9Mbus=";
-+    hash = "sha256-Vueccz5lkUTdgqqZl/+PB0kVYezvPKIVxee8EJYcz4g=";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-WtRryq8bmKfL3EL2kRFFokmG2f0lnS6zRMbUzGeYLDM=";
-+  cargoHash = "sha256-bnSTiQzlZrS2tqQiRHr6gNDq40Naqxrxcyc8zcVlt7A=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit f4864d785de748ebe2e22642b932f609b1b98742 is a merge and has no patch of its own.]
