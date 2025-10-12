@@ -1,55 +1,35 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pamixer: fix build against icu76
-Date: Sun, 12 Oct 2025 06:06:19 +0000
-Message-ID: <451245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pamixer: fix build against icu76
+Date: Sun, 12 Oct 2025 06:06:20 +0000
+Message-ID: <451245.patch.08d6410fa645@nixpkgs.nixlore.dev>
+In-Reply-To: <451245@nixpkgs.nixlore.dev>
+References: <451245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451245/commits/08d6410fa64567c25ceed2fd5b3702fe3f570906
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cxxopts was recently [updated](https://github.com/NixOS/nixpkgs/pull/450887) to use icu76 instead of icu74; this causes consumers like `pamixer` to require `-std=c++17`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pa/pamixer/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451245
-base-commit: 695a0cbd0683a156f5af5601f8e1b1830f9a72f7
+diff --git a/pkgs/by-name/pa/pamixer/package.nix b/pkgs/by-name/pa/pamixer/package.nix
+index cab4a6e0d8af..f629e7d5cd35 100644
+--- a/pkgs/by-name/pa/pamixer/package.nix
++++ b/pkgs/by-name/pa/pamixer/package.nix
+@@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-LbRhsW2MiTYWSH6X9Pz9XdJdH9Na0QCO8CFmlzZmDjQ=";
+   };
+ 
++  postPatch = ''
++    # icu76 headers (included via cxxopts) require c++17 features
++    substituteInPlace meson.build \
++      --replace-fail 'cpp_std=c++11' 'cpp_std=c++17'
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+     meson
