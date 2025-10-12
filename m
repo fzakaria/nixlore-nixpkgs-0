@@ -1,45 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wownero: fix build with cmake4
-Date: Sun, 12 Oct 2025 13:50:42 +0000
-Message-ID: <451350.patch.98b06d67eb49@nixpkgs.nixlore.dev>
-In-Reply-To: <451350@nixpkgs.nixlore.dev>
-References: <451350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libultrahdr: init at 1.4.0
+Date: Sun, 12 Oct 2025 13:50:50 +0000
+Message-ID: <451276.c3394456922@nixpkgs.nixlore.dev>
+In-Reply-To: <451276@nixpkgs.nixlore.dev>
+References: <451276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451350/commits/98b06d67eb499689115327908d37bac3d8bb620f
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451276#issuecomment-3394456922
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wownero/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+- `openusd`/`opengamepadui`: OOM error, caused by concurrent job.
 
-diff --git a/pkgs/by-name/wo/wownero/package.nix b/pkgs/by-name/wo/wownero/package.nix
-index a35b9147e956..acc584adde11 100644
---- a/pkgs/by-name/wo/wownero/package.nix
-+++ b/pkgs/by-name/wo/wownero/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchFromGitea,
-+  fetchpatch,
-   cmake,
-   python3,
-   boost186,
-@@ -54,6 +55,14 @@ stdenv.mkDerivation rec {
-     "-Wno-error=int-conversion"
-   ];
- 
-+  patches = [
-+    # build: set cmake_minimum_required(VERSION 3.5) consistently
-+    (fetchpatch {
-+      url = "https://codeberg.org/wownero/wownero/commit/0d0a656618e396de7ff60368dde708ad9d45f866.patch";
-+      hash = "sha256-xnpEZxWg5YzOhDIWZjNyXH8GBdK7c2rxL9DewPKghIg=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     python3
+For `x86_64-linux`:
+
+- `meshlab`/`meshlab-unstable`/`python3Packages.pymeshlab`: Dependency `corto` built failed with CMake4: https://hydra.nixos.org/build/310043227
+- `olive-editor`: This package use patched version of openimageio, which has been broken by CMake4
+
+For `aarch64-drawin`:
+
+- `colmap`: Dependency `flann` build failed with CMake4: https://hydra.nixos.org/build/308976048
+- `f3d`/`python312Packages.f3d`: Dependency `assimp` built failed, see https://github.com/NixOS/nixpkgs/pull/449045
+- `meshlab`/`meshlab-unstable`: Dependency `corto` built failed with CMake4: https://hydra.nixos.org/build/308967982
+- `embree`: Dependency failed, see https://hydra.nixos.org/build/308973552
