@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: fix for service ports
-Date: Sun, 12 Oct 2025 20:24:07 +0000
-Message-ID: <451455.c3395321632@nixpkgs.nixlore.dev>
-In-Reply-To: <451455@nixpkgs.nixlore.dev>
-References: <451455@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs
+Date: Sun, 12 Oct 2025 20:24:27 +0000
+Message-ID: <451196.c3395321828@nixpkgs.nixlore.dev>
+In-Reply-To: <451196@nixpkgs.nixlore.dev>
+References: <451196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451455#issuecomment-3395321632
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451196#issuecomment-3395321828
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I thought that adding `pkgs.nodejs` was the proper way
 
-https://discourse.nixos.org/t/using-port-80-for-homepage-dashboard/70735/3
+Having `pkgs.nodejs` on your path would give you an `npm` binary, definitely. I see in the OP you mention using macOS 10.16, you might need to use `pkgs.nodejs_20` – Node.js 22.x official binaries require macOS 11+, Nix ones might have the same requirements.
