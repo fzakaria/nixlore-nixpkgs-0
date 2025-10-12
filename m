@@ -1,27 +1,27 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
-Date: Sun, 12 Oct 2025 08:22:21 +0000
-Message-ID: <451098.rc2423402031@nixpkgs.nixlore.dev>
-In-Reply-To: <451098.patch.28de29eff9f6@nixpkgs.nixlore.dev>
-References: <451098@nixpkgs.nixlore.dev> <451098.patch.28de29eff9f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sun, 12 Oct 2025 08:22:53 +0000
+Message-ID: <451168.rc2423402207@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.rc2423202963@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.rc2423202963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423402031
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2423402207
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/strutcpp/package.nix b/pkgs/by-name/st/strutcpp/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -0,0 +1,249 @@
 > [...]
+> +      )
+> +      return `[Queued](${resp.enqueuePullRequest.mergeQueueEntry.mergeQueue.url}) for merge`
+> +    } catch (e) {
+> +      log('Enqueing failed', e.response.errors[0].message)
+> +    }
 > +
-> +  doCheck = true;
-> +
-> +  meta = {
-> +    description = "Collection of string utilities";
-> +    maintainers = [ lib.maintainers.SchweGELBin ];
-> +    platforms = lib.platforms.linux;
-> +    license = lib.licenses.free;
+> +    // Enqueing doesn't work if there is no merge queue for the target branch, in
+> +    // which case we merge directly.
 
-Remark: The `strutcpp` licenses [seems to be `lgpl3Plus`](https://github.com/Grumbel/strutcpp/commit/d677a0433ec5c22b0a6d8037aaf9795d5e1a233f), this is not 100% clear to me, however, and `free` is certainly also correct.
+I guess we could run `gh` here, yes. I don't think it's *correctly* authenticated, because it needs the app token with higher privileges. And we won't get back the URL for the merge queue that you added recently.
