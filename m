@@ -1,42 +1,35 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ente-auth: patch out Werror
-Date: Sun, 12 Oct 2025 10:44:22 +0000
-Message-ID: <451301.patch.63c863b8aa3f@nixpkgs.nixlore.dev>
-In-Reply-To: <451301@nixpkgs.nixlore.dev>
-References: <451301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
+Date: Sun, 12 Oct 2025 10:46:23 +0000
+Message-ID: <451098.rc2423516557@nixpkgs.nixlore.dev>
+In-Reply-To: <451098.rc2423400692@nixpkgs.nixlore.dev>
+References: <451098@nixpkgs.nixlore.dev> <451098.rc2423400692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451301/commits/63c863b8aa3f2c14e02f025baa87560072f3a455
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423516557
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/ente-auth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pi/pingus/package.nix b/pkgs/by-name/pi/pingus/package.nix
+> @@ -1,55 +1,87 @@
+> [...]
+> +  wstsound,
+> +  xdgcpp,
+>  }:
+> +
+>  stdenv.mkDerivation {
+>    pname = "pingus";
+> -  version = "unstable-0.7.6.0.20191104";
+> +  version = "unstable-0.8.0-20250721";
 
-diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
-index 8612bc2b6d3b..690e7fed57eb 100644
---- a/pkgs/by-name/en/ente-auth/package.nix
-+++ b/pkgs/by-name/en/ente-auth/package.nix
-@@ -41,6 +41,9 @@ flutter324.buildFlutterApplication rec {
-   postPatch = ''
-     rmdir assets/simple-icons
-     ln -s ${simple-icons} assets/simple-icons
-+
-+    substituteInPlace linux/CMakeLists.txt \
-+      --replace-fail " -Werror" ""
-   '';
- 
-   nativeBuildInputs = [
-@@ -60,9 +63,6 @@ flutter324.buildFlutterApplication rec {
-     jdk17_headless # JDK version used by upstream CI
-   ];
- 
--  # https://github.com/juliansteenbakker/flutter_secure_storage/issues/965
--  CXXFLAGS = [ "-Wno-deprecated-literal-operator" ];
--
-   # Based on https://github.com/ente-io/ente/blob/main/auth/linux/packaging/rpm/make_config.yaml
-   # and https://github.com/ente-io/ente/blob/main/auth/linux/packaging/enteauth.appdata.xml
-   desktopItems = [
+Alright, I'll rework those version names.
+
+I forgot the dashes in the date and th 0 at the start for packages without a tag yet.
+
+I've taken them from the CMakeLists.txt files e.g. `project(pingus VERSION 0.8.0)`.
+But if you say that the latest tag should be used, I can do that.
+
+Pingus for example has a `release-0.7.7` branch, but I built upon master.
+That is why I thought that choosing 0.8.0 would make more sense.
