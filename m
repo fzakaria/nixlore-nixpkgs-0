@@ -1,55 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlink: fix build with cmake4
-Date: Sun, 12 Oct 2025 13:56:16 +0000
-Message-ID: <451347.c3394469927@nixpkgs.nixlore.dev>
-In-Reply-To: <451347@nixpkgs.nixlore.dev>
-References: <451347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/bot: migrate nixpkgs-merge-bot to GHA
+Date: Sun, 12 Oct 2025 13:57:19 +0000
+Message-ID: <451168.rc2424115826@nixpkgs.nixlore.dev>
+In-Reply-To: <451168.rc2423199671@nixpkgs.nixlore.dev>
+References: <451168@nixpkgs.nixlore.dev> <451168.rc2423199671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451347#issuecomment-3394469927
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451168#discussion_r2424115826
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+> @@ -3,7 +3,7 @@
+>  # access to the GitHub API. This means that it should not evaluate user input in
+>  # a way that allows code injection.
+>  
+> -name: Labels
+> +name: Bot
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> I don’t associate the nixpkgs-ci account adjusting labels with the word “bot” at all. I only thought of the merge bot when seeing this – and of course those are two separate names, actually.
 
-Command: `nixpkgs-review pr 451347`
-Commit: [`7b418c43112e863c0e89a25597ec489bdd5c3147`](https://github.com/NixOS/nixpkgs/commit/7b418c43112e863c0e89a25597ec489bdd5c3147) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b418c43112e863c0e89a25597ec489bdd5c3147..pull/451347/head))
-Merge: [`92375dfee0645de85422d3df65d71f3f892c710f`](https://github.com/NixOS/nixpkgs/commit/92375dfee0645de85422d3df65d71f3f892c710f)
+Talking names: The result of this PR will be that `nixpkgs-ci[bot]` will react to the comments and do the merge. So the only place where `nixpkgs-merge-bot` appears is in the comment itself.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18444711985
+Also, we will not continue the stats for the `nixpkgs-merge-bot[bot]` app in https://github.com/NixOS/nixpkgs/graphs/contributors?from=9%2F6%2F2025 - this will eventually be overtaken by `nixpkgs-ci[bot]`.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xlink
-- xlink.share
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xlink
-- xlink.share
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- xlink
-- xlink.share
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- xlink
-- xlink.share
+Do we consider this a problem?
