@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf: fix build with cmake 4
-Date: Sun, 12 Oct 2025 20:01:57 +0000
-Message-ID: <451439.c3395306936@nixpkgs.nixlore.dev>
-In-Reply-To: <451439@nixpkgs.nixlore.dev>
-References: <451439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengothic: fix build with cmake4
+Date: Sun, 12 Oct 2025 20:02:08 +0000
+Message-ID: <451382.c3395307070@nixpkgs.nixlore.dev>
+In-Reply-To: <451382@nixpkgs.nixlore.dev>
+References: <451382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451439#issuecomment-3395306936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451382#issuecomment-3395307070
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,46 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451439`
-Commit: [`ffe2533248d0591744cca9eaa52b6c8e3dde917c`](https://github.com/NixOS/nixpkgs/commit/ffe2533248d0591744cca9eaa52b6c8e3dde917c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffe2533248d0591744cca9eaa52b6c8e3dde917c..pull/451439/head))
-Merge: [`2332dcab1050a51dd0d5d84052f33ed95ba6e63e`](https://github.com/NixOS/nixpkgs/commit/2332dcab1050a51dd0d5d84052f33ed95ba6e63e)
+Command: `nixpkgs-review pr 451382`
+Commit: [`679cb08da2f33b4c196551d89f7e2d816dee6382`](https://github.com/NixOS/nixpkgs/commit/679cb08da2f33b4c196551d89f7e2d816dee6382) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/679cb08da2f33b4c196551d89f7e2d816dee6382..pull/451382/head))
+Merge: [`6660c69891353c502647128d73102fcb600b5e47`](https://github.com/NixOS/nixpkgs/commit/6660c69891353c502647128d73102fcb600b5e47)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18448707529
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18448708768
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- openwebrx
-- openwebrx.dist
-
-  :white_check_mark: 1 package built:
-
-- direwolf
+- opengothic
+- opengothic.dev
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- openwebrx
-- openwebrx.dist
-
-  :white_check_mark: 1 package built:
-
-- direwolf
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- direwolf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- direwolf
+- opengothic
+- opengothic.dev
