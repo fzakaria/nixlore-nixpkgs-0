@@ -1,17 +1,19 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.discordpy: 2.6.3 -> 2.6.4
-Date: Sun, 12 Oct 2025 18:48:40 +0000
-Message-ID: <451108.r3329354029@nixpkgs.nixlore.dev>
-In-Reply-To: <451108@nixpkgs.nixlore.dev>
-References: <451108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: disable getopt-gnu/posix tests on gnu -> musl cross
+Date: Sun, 12 Oct 2025 18:56:45 +0000
+Message-ID: <451147.r3329359672@nixpkgs.nixlore.dev>
+In-Reply-To: <451147@nixpkgs.nixlore.dev>
+References: <451147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451108#pullrequestreview-3329354029
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451147#pullrequestreview-3329359672
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+`nix-build -A pkgsCross.musl64.diffutils` works now, from a stock x86_64 gnu/glibc builder.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
