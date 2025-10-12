@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptg: 0.5.1 -> 0.5.2
-Date: Sun, 12 Oct 2025 17:29:36 +0000
-Message-ID: <451367.r3329220165@nixpkgs.nixlore.dev>
-In-Reply-To: <451367@nixpkgs.nixlore.dev>
-References: <451367@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sdrangel / cm256cc - CMake Error
+Date: Sun, 12 Oct 2025 17:29:59 +0000
+Message-ID: <451332.c3394993167@nixpkgs.nixlore.dev>
+In-Reply-To: <451332@nixpkgs.nixlore.dev>
+References: <451332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451367#pullrequestreview-3329220165
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451332#issuecomment-3394993167
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Should be addressed by #449871
