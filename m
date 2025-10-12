@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.agdarsec: 0.4.1 -> 0.5.0-unstable-2025-08-05
-Date: Sun, 12 Oct 2025 14:12:39 +0000
-Message-ID: <451024.merged.1760278359@nixpkgs.nixlore.dev>
-In-Reply-To: <451024@nixpkgs.nixlore.dev>
-References: <451024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitolite: update source
+Date: Sun, 12 Oct 2025 14:23:54 +0000
+Message-ID: <450664.r3328728450@nixpkgs.nixlore.dev>
+In-Reply-To: <450664@nixpkgs.nixlore.dev>
+References: <450664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451024
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450664#pullrequestreview-3328728450
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daebcd8dbc23b57c77a67fcaf4ccbc69e7945da9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
