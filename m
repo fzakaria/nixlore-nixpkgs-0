@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uqbar: 0.9.5 -> 0.9.6
-Date: Sun, 12 Oct 2025 23:12:13 +0000
-Message-ID: <451495.patch.a66010d4ffc0@nixpkgs.nixlore.dev>
-In-Reply-To: <451495@nixpkgs.nixlore.dev>
-References: <451495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ballerbug: 1.2.0 -> 1.2.3
+Date: Sun, 12 Oct 2025 23:17:49 +0000
+Message-ID: <451481.c3395457714@nixpkgs.nixlore.dev>
+In-Reply-To: <451481@nixpkgs.nixlore.dev>
+References: <451481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451495/commits/a66010d4ffc03c820a873d84eaa83a04bea85826
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451481#issuecomment-3395457714
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uqbar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/uqbar/default.nix b/pkgs/development/python-modules/uqbar/default.nix
-index 8978c6a59e7c..b768e915bd3f 100644
---- a/pkgs/development/python-modules/uqbar/default.nix
-+++ b/pkgs/development/python-modules/uqbar/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "uqbar";
--  version = "0.9.5";
-+  version = "0.9.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MHSnuPiJu2p3NiG/bV6qFUO90xQEFcyQrcxMY0hw8E8=";
-+    hash = "sha256-BaycnI00SgZzpvHPueXAAzV/yWDJEeaViWRSZkJofaY=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451481`
+Commit: [`6853f4a2b4331acf09abfc1d96e9f8512a98df97`](https://github.com/NixOS/nixpkgs/commit/6853f4a2b4331acf09abfc1d96e9f8512a98df97) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6853f4a2b4331acf09abfc1d96e9f8512a98df97..pull/451481/head))
+Merge: [`7e7614626ababe914a61d7d14ff3ebbc08fd435f`](https://github.com/NixOS/nixpkgs/commit/7e7614626ababe914a61d7d14ff3ebbc08fd435f)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18450787182
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ballerburg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ballerburg
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ballerburg
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ballerburg
