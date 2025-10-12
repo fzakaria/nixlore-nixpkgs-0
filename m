@@ -1,17 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop tex
-Date: Sun, 12 Oct 2025 13:39:56 +0000
-Message-ID: <449185.r3328609682@nixpkgs.nixlore.dev>
-In-Reply-To: <449185@nixpkgs.nixlore.dev>
-References: <449185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pystring: 1.1.4-unstable-2025-06-23 -> 1.1.4-unstable-2025-10-07
+Date: Sun, 12 Oct 2025 14:14:36 +0000
+Message-ID: <449519.r3328704136@nixpkgs.nixlore.dev>
+In-Reply-To: <449519@nixpkgs.nixlore.dev>
+References: <449519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449185#pullrequestreview-3328609682
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449519#pullrequestreview-3328704136
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: wineee <wineee@users.noreply.github.com>
