@@ -1,17 +1,19 @@
-From: "ramonacat" <ramonacat@users.noreply.github.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lidarr: 2.13.3.4711 -> 2.14.5.4836
-Date: Sun, 12 Oct 2025 12:50:43 +0000
-Message-ID: <451297.rc2423908672@nixpkgs.nixlore.dev>
-In-Reply-To: <451297.rc2423873597@nixpkgs.nixlore.dev>
-References: <451297@nixpkgs.nixlore.dev> <451297.rc2423873597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-nerdy: 0.0.8 -> 0.0.9
+Date: Sun, 12 Oct 2025 12:52:12 +0000
+Message-ID: <451186.r3328457424@nixpkgs.nixlore.dev>
+In-Reply-To: <451186@nixpkgs.nixlore.dev>
+References: <451186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451297#discussion_r2423908672
-X-GitHub-Login: ramonacat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451186#pullrequestreview-3328457424
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+Approved.
 
-all right, it's done :)
+lgtm
+
+Reviewed-by: xavwe <xavwe@users.noreply.github.com>
