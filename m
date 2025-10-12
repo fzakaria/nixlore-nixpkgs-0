@@ -1,28 +1,24 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: work around bcachefs mount failures
-Date: Sun, 12 Oct 2025 23:05:35 +0000
-Message-ID: <451444.c3395449330@nixpkgs.nixlore.dev>
-In-Reply-To: <451444@nixpkgs.nixlore.dev>
-References: <451444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2025.09.10 -> 2025.10.11
+Date: Sun, 12 Oct 2025 23:06:06 +0000
+Message-ID: <451189.c3395449739@nixpkgs.nixlore.dev>
+In-Reply-To: <451189@nixpkgs.nixlore.dev>
+References: <451189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451444#issuecomment-3395449330
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451189#issuecomment-3395449739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm, it's noteworthy that this doesn't help with systemd initrd (`boot.initrd.systemd.enable = true;`). But my advice for systemd initrd users has been for quite a while now to do something like:
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-```nix
-fileSystems."/" = {
-  device = "UUID=...";
-  fsType = "bcachefs";
-  options = [
-    "x-systemd.wants=/dev/disk/by-id/some-disk-specific-id-1"
-    "x-systemd.wants=/dev/disk/by-id/some-disk-specific-id-2"
-  ];
-};
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-451189-to-release-25.05 origin/release-25.05
+cd .worktree/backport-451189-to-release-25.05
+git switch --create backport-451189-to-release-25.05
+git cherry-pick -x c61b92251504e99f519f74b78426727fefd7bd0f
 ```
-
-Which basically tells systemd to wait for each individual separate disk before trying to mount. Ideally, we'd have something similar in scripted initrd, where we actually indicate the list of disks to wait for rather than "retrying" repeatedly.
