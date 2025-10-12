@@ -1,47 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ecapture: 1.4.2 -> 1.4.3
-Date: Sun, 12 Oct 2025 16:31:21 +0000
-Message-ID: <451390.patch.7d77e5b06448@nixpkgs.nixlore.dev>
-In-Reply-To: <451390@nixpkgs.nixlore.dev>
-References: <451390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-synapse-plugins.matrix-synapse-s3-storage-provider: 1.5.0 -> 1.6.0
+Date: Sun, 12 Oct 2025 16:31:22 +0000
+Message-ID: <451391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451390/commits/7d77e5b064481113b9f0091080f355772fef5977
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecapture/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #450910.
 
-diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-index e9c2d499ea42..7fc676d3bcf9 100644
---- a/pkgs/by-name/ec/ecapture/package.nix
-+++ b/pkgs/by-name/ec/ecapture/package.nix
-@@ -24,13 +24,13 @@
- 
- buildGoModule rec {
-   pname = "ecapture";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "gojue";
-     repo = "ecapture";
-     tag = "v${version}";
--    hash = "sha256-1FyZMUII+bPQDmNK1eJkfeoTjdhe/jj2qiooWuNFsNg=";
-+    hash = "sha256-Y/VDK0m+SCUtswPCA+S/U57nHy0Q/rUaPz0R0AWLxxA=";
-     fetchSubmodules = true;
-   };
- 
-@@ -122,7 +122,7 @@ buildGoModule rec {
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
--  vendorHash = "sha256-cN6pCfc9LEItASCoZ4+BU1AOtwMmFaUEzOM/BZ13jcI=";
-+  vendorHash = "sha256-jkc8UdFNPYFwXZoei+IRb7CS06r+U0UvKfPxKeACobM=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451391
+base-commit: 9247029b9ba85b852167b33225c75909255ea085
