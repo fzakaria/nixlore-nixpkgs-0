@@ -1,105 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snitun: 0.45.0 -> 0.45.1
-Date: Sun, 12 Oct 2025 01:33:45 +0000
-Message-ID: <451201.patch.fbc2f4ab43ec@nixpkgs.nixlore.dev>
-In-Reply-To: <451201@nixpkgs.nixlore.dev>
-References: <451201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiorwlock: fix build
+Date: Sun, 12 Oct 2025 01:43:33 +0000
+Message-ID: <451110.c3393819525@nixpkgs.nixlore.dev>
+In-Reply-To: <451110@nixpkgs.nixlore.dev>
+References: <451110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451201/commits/fbc2f4ab43ec33ef5edfc64f8c53faa375da5322
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451110#issuecomment-3393819525
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/snitun/compare/0.45.0...0.45.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/NabuCasa/snitun/releases/tag/0.45.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451110`
+Commit: [`41ef19737c3015dd9db0e3885ba9e1023e5a73b2`](https://github.com/NixOS/nixpkgs/commit/41ef19737c3015dd9db0e3885ba9e1023e5a73b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41ef19737c3015dd9db0e3885ba9e1023e5a73b2..pull/451110/head))
+Merge: [`6285636caf872e6142027f612d30371db4ab4a4f`](https://github.com/NixOS/nixpkgs/commit/6285636caf872e6142027f612d30371db4ab4a4f)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436033087
+
 ---
- .../python-modules/snitun/default.nix         | 35 ++-----------------
- 1 file changed, 3 insertions(+), 32 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
-index a9726c37815c..06eb472ad17c 100644
---- a/pkgs/development/python-modules/snitun/default.nix
-+++ b/pkgs/development/python-modules/snitun/default.nix
-@@ -2,8 +2,6 @@
-   lib,
-   stdenv,
-   aiohttp,
--  async-timeout,
--  attrs,
-   buildPythonPackage,
-   cryptography,
-   fetchFromGitHub,
-@@ -11,22 +9,19 @@
-   pytest-codspeed,
-   pytestCheckHook,
-   pythonAtLeast,
--  pythonOlder,
-   setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "snitun";
--  version = "0.45.0";
-+  version = "0.45.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
--
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "snitun";
-     tag = version;
--    hash = "sha256-LAl6En7qMiGeKciY6UIOgtfaCdHqx/T/ohv9vQvk9gE=";
-+    hash = "sha256-luXv5J0PUvW+AGTecwkEq+qkG1N5Ja5NbBKJ3M6HC0I=";
-   };
- 
-   postPatch = ''
-@@ -38,8 +33,6 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     aiohttp
--    async-timeout
--    attrs
-     cryptography
-   ];
- 
-@@ -49,35 +42,13 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # AssertionError: Expected 'fileno' to not have been called. Called 1 times.
--    "test_client_stop_no_wait"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     "test_multiplexer_data_channel_abort_full" # https://github.com/NabuCasa/snitun/issues/61
-     # port binding conflicts
-     "test_snitun_single_runner_timeout"
-     "test_snitun_single_runner_throttling"
-     # ConnectionResetError: [Errno 54] Connection reset by peer
-     "test_peer_listener_timeout"
--  ]
--  ++ lib.optionals (pythonAtLeast "3.12") [
--    # blocking
--    "test_flow_client_peer"
--    "test_close_client_peer"
--    "test_init_connector"
--    "test_flow_connector"
--    "test_close_connector_remote"
--    "test_init_connector_whitelist"
--    "test_init_multiplexer_server"
--    "test_init_multiplexer_client"
--    "test_init_multiplexer_server_throttling"
--    "test_init_multiplexer_client_throttling"
--    "test_multiplexer_ping"
--    "test_multiplexer_ping_error"
--    "test_multiplexer_init_channel_full"
--    "test_multiplexer_close_channel_full"
--    "test_init_dual_peer_with_multiplexer"
-   ];
- 
-   pythonImportsCheck = [ "snitun" ];
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiorwlock
+- python312Packages.aiorwlock.dist
+- python313Packages.aiorwlock
+- python313Packages.aiorwlock.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiorwlock
+- python312Packages.aiorwlock.dist
+- python313Packages.aiorwlock
+- python313Packages.aiorwlock.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiorwlock
+- python312Packages.aiorwlock.dist
+- python313Packages.aiorwlock
+- python313Packages.aiorwlock.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiorwlock
+- python312Packages.aiorwlock.dist
+- python313Packages.aiorwlock
+- python313Packages.aiorwlock.dist
