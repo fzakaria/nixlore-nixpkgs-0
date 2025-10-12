@@ -1,24 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/bot: set "merge-bot eligible" label
-Date: Sun, 12 Oct 2025 11:59:41 +0000
-Message-ID: <451312.rc2423751740@nixpkgs.nixlore.dev>
-In-Reply-To: <451312.patch.00e7b934fb10@nixpkgs.nixlore.dev>
-References: <451312@nixpkgs.nixlore.dev> <451312.patch.00e7b934fb10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rare: move to by-name, modernize, adopt
+Date: Sun, 12 Oct 2025 12:02:17 +0000
+Message-ID: <451165.rc2423759308@nixpkgs.nixlore.dev>
+In-Reply-To: <451165.rc2423720165@nixpkgs.nixlore.dev>
+References: <451165@nixpkgs.nixlore.dev> <451165.rc2423720165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451312#discussion_r2423751740
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451165#discussion_r2423759308
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-> @@ -148,20 +151,19 @@ module.exports = async ({ github, context, core, dry }) => {
->        ).labels
+> diff --git a/pkgs/by-name/ra/rare/package.nix b/pkgs/by-name/ra/rare/package.nix
+> @@ -45,7 +44,7 @@ buildPythonApplication rec {
 >  
->        Object.assign(prLabels, evalLabels, {
-> +        '4.workflow: merge-bot eligible': await handleMerge({
+>    postInstall = ''
+>      install -Dm644 misc/rare.desktop -t $out/share/applications/
+> -    install -Dm644 $out/${python.sitePackages}/rare/resources/images/Rare.png $out/share/pixmaps/rare.png
+> +    install -Dm644 $out/${python313.sitePackages}/rare/resources/images/Rare.png $out/share/pixmaps/rare.png
 
-I guess the most discussion on this PR is to be about:
-- Do we want a label here?
-- Is `4.workflow` the right category / is the label name OK?
+I'm not sure so ig `python3Packages.python` will do
