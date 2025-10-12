@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httm: 0.48.6 -> 0.49.9
-Date: Sun, 12 Oct 2025 02:52:02 +0000
-Message-ID: <451214.patch.1ecadfe2a997@nixpkgs.nixlore.dev>
-In-Reply-To: <451214@nixpkgs.nixlore.dev>
-References: <451214@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.50.0_=E2=86=92_2.50.1?=
+Date: Sun, 12 Oct 2025 02:55:40 +0000
+Message-ID: <451215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451214/commits/1ecadfe2a997189764a4719cf3e7c1e3bb825b68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451215
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://webkitgtk.org/2025/10/10/webkitgtk2.50.1-released.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.0...webkitgtk-2.50.1
 
-diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
-index 855773eb8328..191c7d3db444 100644
---- a/pkgs/by-name/ht/httm/package.nix
-+++ b/pkgs/by-name/ht/httm/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "httm";
--  version = "0.48.6";
-+  version = "0.49.9";
- 
-   src = fetchFromGitHub {
-     owner = "kimono-koans";
-     repo = "httm";
-     rev = version;
--    hash = "sha256-A/4nf5DKGf8IjQvvNSJMONoRmEBul8/RS+e4OLU1VYQ=";
-+    hash = "sha256-Y0WYgi/VdGjE70XZcJD7G+ONCSq2YXpX9/RyijPW3kc=";
-   };
- 
--  cargoHash = "sha256-/iAeR0HmIaoSX03bvTypyvKWgjhfhAzc/ikpiCuXEcs=";
-+  cargoHash = "sha256-CSwfwW5ChnvrtN+zl2DdAPHDJCL3RSQHlBT2xWt+KCc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I started a build on build-box.nix-community.org.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451215
+base-commit: 3e209f91c0d0e982ca1d7b0415fb5e45406f3f0b
