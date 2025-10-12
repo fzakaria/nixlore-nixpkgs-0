@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planify: 4.14.1 -> 4.15.1
-Date: Sun, 12 Oct 2025 13:45:52 +0000
-Message-ID: <451226.c3394445508@nixpkgs.nixlore.dev>
-In-Reply-To: <451226@nixpkgs.nixlore.dev>
-References: <451226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlog: fix build
+Date: Sun, 12 Oct 2025 13:45:58 +0000
+Message-ID: <451340.c3394445939@nixpkgs.nixlore.dev>
+In-Reply-To: <451340@nixpkgs.nixlore.dev>
+References: <451340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451226#issuecomment-3394445508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451340#issuecomment-3394445939
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451226`
-Commit: [`d8265f694389e6da581585b952597b761ab37752`](https://github.com/NixOS/nixpkgs/commit/d8265f694389e6da581585b952597b761ab37752) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8265f694389e6da581585b952597b761ab37752..pull/451226/head))
-Merge: [`7b581e46fb44725ca73f79a009fb05599635e66b`](https://github.com/NixOS/nixpkgs/commit/7b581e46fb44725ca73f79a009fb05599635e66b)
+Command: `nixpkgs-review pr 451340`
+Commit: [`620a816f9e9a2166a3619b7def2a2d8f1f6439ad`](https://github.com/NixOS/nixpkgs/commit/620a816f9e9a2166a3619b7def2a2d8f1f6439ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/620a816f9e9a2166a3619b7def2a2d8f1f6439ad..pull/451340/head))
+Merge: [`9f3e375769b0b1ae94eb2a934d1b1b9549eb5df3`](https://github.com/NixOS/nixpkgs/commit/9f3e375769b0b1ae94eb2a934d1b1b9549eb5df3)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18444719175
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18444712403
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- planify
+- zlog
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- planify
+- zlog
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zlog
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zlog
