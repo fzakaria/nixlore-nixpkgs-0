@@ -1,13 +1,13 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indilib: 2.1.5.1 -> 2.1.6; indilib-3rdparty: 2.1.5.1 -> 2.1.6.2
-Date: Sun, 12 Oct 2025 17:54:13 +0000
-Message-ID: <450734.c3395089488@nixpkgs.nixlore.dev>
-In-Reply-To: <450734@nixpkgs.nixlore.dev>
-References: <450734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-client: bump minimum CMake version with `substituteInPlace`
+Date: Sun, 12 Oct 2025 18:26:20 +0000
+Message-ID: <450764.c3395199304@nixpkgs.nixlore.dev>
+In-Reply-To: <450764@nixpkgs.nixlore.dev>
+References: <450764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450734#issuecomment-3395089488
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450764#issuecomment-3395199304
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,68 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 450734`
-Commit: `ec15ae62c8f3982be675d3c71800b444c944dd87`
+Command: `nixpkgs-review pr 450764`
+Commit: `aecc8216c1e1db441f8c06e2e1b356980dff1d32`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 57 packages built:
+  :white_check_mark: 1 package built:
 
-- indi-3rdparty.indi-aagcloudwatcher-ng
-- indi-3rdparty.indi-aok
-- indi-3rdparty.indi-apogee
-- indi-3rdparty.indi-armadillo-platypus
-- indi-3rdparty.indi-asi
-- indi-3rdparty.indi-astarbox
-- indi-3rdparty.indi-astroasis
-- indi-3rdparty.indi-atik
-- indi-3rdparty.indi-avalon
-- indi-3rdparty.indi-avalonud
-- indi-3rdparty.indi-beefocus
-- indi-3rdparty.indi-bresserexos2
-- indi-3rdparty.indi-celestronaux
-- indi-3rdparty.indi-dsi
-- indi-3rdparty.indi-duino
-- indi-3rdparty.indi-eqmod
-- indi-3rdparty.indi-ffmv
-- indi-3rdparty.indi-fishcamp
-- indi-3rdparty.indi-fli
-- indi-3rdparty.indi-gige
-- indi-3rdparty.indi-gphoto
-- indi-3rdparty.indi-gpio
-- indi-3rdparty.indi-gpsd
-- indi-3rdparty.indi-gpsnmea
-- indi-3rdparty.indi-inovaplx
-- indi-3rdparty.indi-limesdr
-- indi-3rdparty.indi-maxdomeii
-- indi-3rdparty.indi-mgen
-- indi-3rdparty.indi-mi
-- indi-3rdparty.indi-nexdome
-- indi-3rdparty.indi-nightscape
-- indi-3rdparty.indi-nut
-- indi-3rdparty.indi-ocs
-- indi-3rdparty.indi-orion-ssg3
-- indi-3rdparty.indi-pentax
-- indi-3rdparty.indi-playerone
-- indi-3rdparty.indi-qhy
-- indi-3rdparty.indi-qsi
-- indi-3rdparty.indi-rolloffino
-- indi-3rdparty.indi-rtklib
-- indi-3rdparty.indi-sbig
-- indi-3rdparty.indi-shelyak
-- indi-3rdparty.indi-starbook
-- indi-3rdparty.indi-starbook-ten
-- indi-3rdparty.indi-svbony
-- indi-3rdparty.indi-sx
-- indi-3rdparty.indi-talon6
-- indi-3rdparty.indi-toupbase
-- indi-3rdparty.indi-webcam
-- indi-3rdparty.indi-weewx-json
-- indi-full
-- indi-full-nonfree
-- indi-with-drivers
-- indilib
-- kstars
-- phd2
-- stellarium
+- seafile-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seafile-client
