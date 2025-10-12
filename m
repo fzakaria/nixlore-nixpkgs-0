@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isle-portable: 0-unstable-2025-09-24 -> 0-unstable-2025-10-06
-Date: Sun, 12 Oct 2025 17:17:34 +0000
-Message-ID: <451173.merged.1760289454@nixpkgs.nixlore.dev>
-In-Reply-To: <451173@nixpkgs.nixlore.dev>
-References: <451173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/bot: allow maintainer merges after committer approval
+Date: Sun, 12 Oct 2025 17:18:25 +0000
+Message-ID: <451362.rc2424629416@nixpkgs.nixlore.dev>
+In-Reply-To: <451362.patch.ffdc8205e5bf@nixpkgs.nixlore.dev>
+References: <451362@nixpkgs.nixlore.dev> <451362.patch.ffdc8205e5bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451173
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451362#discussion_r2424629416
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f01b92350f32cf680a2cc2a892b7d0b9c28ae5b.
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -47,9 +64,10 @@ async function runChecklist({ github, context, pull_request, maintainers }) {
+>      'PR touches only files in `pkgs/by-name/`.': files.every(({ filename }) =>
+>        filename.startsWith('pkgs/by-name/'),
+>      ),
+> -    'PR authored by r-ryantm or committer.':
+> +    'PR authored or approved by r-ryantm or committer.':
+
+Considering https://github.com/NixOS/nixpkgs/pull/451324, let’s split this into “PR is automated” and “PR authored or approved by committer”, perhaps? The current description is just wrong, of course.
