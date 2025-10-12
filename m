@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.boto3-stubs: 1.40.49 -> 1.40.50
-Date: Sun, 12 Oct 2025 08:37:10 +0000
-Message-ID: <451247.merged.1760258230@nixpkgs.nixlore.dev>
-In-Reply-To: <451247@nixpkgs.nixlore.dev>
-References: <451247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: 0.2.0 -> 0.2.1
+Date: Sun, 12 Oct 2025 08:37:32 +0000
+Message-ID: <451250.c3394071307@nixpkgs.nixlore.dev>
+In-Reply-To: <451250@nixpkgs.nixlore.dev>
+References: <451250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451250#issuecomment-3394071307
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e7f5314e28efbda1d8b241b4a8c5be1c76b571f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451250`
+Commit: `2d3b6b7688a6acb82d23ee60bfba4e1f039eff11`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- quickshell
+- quickshell.debug
