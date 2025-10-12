@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.1.10 -> 2.1.12
-Date: Sun, 12 Oct 2025 17:07:13 +0000
-Message-ID: <451401.patch.42a6c864fd01@nixpkgs.nixlore.dev>
-In-Reply-To: <451401@nixpkgs.nixlore.dev>
-References: <451401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
+Date: Sun, 12 Oct 2025 17:07:33 +0000
+Message-ID: <451098.c3394947840@nixpkgs.nixlore.dev>
+In-Reply-To: <451098@nixpkgs.nixlore.dev>
+References: <451098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451401/commits/42a6c864fd01f38875681019ada8ddebd45891a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#issuecomment-3394947840
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index c01739f59cca..af5ac7909264 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- let
--  version = "2.1.10";
-+  version = "2.1.12";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
--    hash = "sha256-8lnMg3mkdfXqimOdyujk/DE8CU6lzj9RDM8Nb2cEUms=";
-+    hash = "sha256-2wYUvAersPFNJILtNV5m7den1o6OOB2jxa0ZwqwQlx0=";
-   };
- 
-   appimageContents = appimageTools.extract {
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2588
