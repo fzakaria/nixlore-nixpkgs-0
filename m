@@ -1,27 +1,27 @@
 From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
-Date: Sun, 12 Oct 2025 10:47:27 +0000
-Message-ID: <451098.rc2423519969@nixpkgs.nixlore.dev>
-In-Reply-To: <451098.rc2423402400@nixpkgs.nixlore.dev>
-References: <451098@nixpkgs.nixlore.dev> <451098.rc2423402400@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 10:47:51 +0000
+Message-ID: <451098.rc2423521556@nixpkgs.nixlore.dev>
+In-Reply-To: <451098.rc2423409833@nixpkgs.nixlore.dev>
+References: <451098@nixpkgs.nixlore.dev> <451098.rc2423409833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423519969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#discussion_r2423521556
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinygettext/package.nix b/pkgs/by-name/ti/tinygettext/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/pi/pingus/package.nix b/pkgs/by-name/pi/pingus/package.nix
+> @@ -1,55 +1,87 @@
 > [...]
-> +  buildInputs = [ tinycmmc ];
-> +  propagatedBuildInputs = [ libiconv ];
-> +
-> +  meta = {
-> +    description = "A simple gettext replacement that works directly on .po files";
-> +    maintainers = [ lib.maintainers.SchweGELBin ];
-> +    platforms = lib.platforms.linux;
-> +    license = lib.licenses.mit;
+> +  cmakeFlags = [
+> +    "-DWARNINGS=ON"
+> +    "-DWERROR=ON"
+> +    "-DBUILD_EXTRA=OFF"
+> +    "-DBUILD_TESTS=OFF"
+> +  ];
+> 
+>    meta = {
 
-Okay, I'll change it.
+Yes, I forgot to do this.
