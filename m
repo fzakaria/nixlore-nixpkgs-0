@@ -1,77 +1,90 @@
 From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.maturin: fix 1.9.6
-Date: Mon, 13 Oct 2025 03:49:07 +0000
-Message-ID: <451547.patch.248bee178fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.impit: init at 0.7.1
+Date: Mon, 13 Oct 2025 03:49:08 +0000
+Message-ID: <451547.patch.d0e69a716ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <451547@nixpkgs.nixlore.dev>
 References: <451547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/248bee178fba9bc220c9c3f5d5186b20010c0501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/d0e69a716ff0519f183ac0adefe76fdd61b31952
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/maturin/default.nix        | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/maturin/default.nix
+This is a Rust-based HTTP client required by the `crawlee` library.
 
-diff --git a/pkgs/development/python-modules/maturin/default.nix b/pkgs/development/python-modules/maturin/default.nix
+Depends on `maturin` and `puccinialin`.
+
+Builds successfully on x86_64-linux.
+---
+ .../python-modules/impit/default.nix          | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/impit/default.nix
+
+diff --git a/pkgs/development/python-modules/impit/default.nix b/pkgs/development/python-modules/impit/default.nix
 new file mode 100644
-index 000000000000..a23f57ea182b
+index 000000000000..c24b14d429a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/maturin/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/impit/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  rustPlatform,
-+  setuptools-rust,
++  maturin,
++  puccinialin,
++  build,
++  hatchling,
++  setuptools,
 +  cargo,
 +  rustc,
++  perl,
 +}:
 +buildPythonPackage rec {
-+  pname = "maturin";
-+  version = "1.9.6";
++  pname = "impit";
++  version = "0.7.1";
 +  format = "pyproject";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-LCrjcUSBHTZVCYie1yILBZhIfxJ4wkQYKcOr9WzGMko=";
++    hash = "sha256-wK7e2InQi33vpGUqzAxloC9rpdlUTfbzC7BFiUif5t0=";
 +  };
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    hash = "sha256-LH3cDn16VWSNk8xYk7l5AvnmoMk3dgdi+LSjq6vcAns=";
++  };
++  RUSTFLAGS = "--cfg reqwest_unstable";
 +  nativeBuildInputs = [
++    build
++    hatchling
++    setuptools
++    maturin
++    puccinialin
 +    rustPlatform.cargoSetupHook
 +    cargo
 +    rustc
-+    setuptools-rust
++    perl
 +  ];
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-hNFbRtt/sVlEffu7RgXxC1NHzakP8miMyHIV/cf4sfM=";
-+  };
-+  pythonImportsCheck = [ "maturin" ];
++  pythonImportsCheck = [ "impit" ];
 +  meta = with lib; {
-+    description = "Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages";
-+    homepage = "https://github.com/pyo3/maturin";
-+    license = with licenses; [
-+      mit
-+      asl20
-+    ];
++    description = "HTTP client with automatic browser fingerprint generation";
++    homepage = "https://github.com/apify/impit";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ monk3yd ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e1f043cc91b..19ee75734515 100644
+index 19ee75734515..fdd045c02a19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9104,6 +9104,8 @@ self: super: with self; {
+@@ -7074,6 +7074,8 @@ self: super: with self; {
  
-   mattermostdriver = callPackage ../development/python-modules/mattermostdriver { };
+   impacket = callPackage ../development/python-modules/impacket { };
  
-+  maturin = callPackage ../development/python-modules/maturin { };
++  impit = callPackage ../development/python-modules/impit {};
 +
-   maubot = callPackage ../tools/networking/maubot { };
+   import-expression = callPackage ../development/python-modules/import-expression { };
  
-   mautrix = callPackage ../development/python-modules/mautrix { };
+   importlab = callPackage ../development/python-modules/importlab { };
