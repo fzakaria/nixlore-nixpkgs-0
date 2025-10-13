@@ -1,15 +1,21 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.26.2.10099 -> 5.28.0.10274
-Date: Mon, 13 Oct 2025 06:40:01 +0000
-Message-ID: <445821.merged.1760337601@nixpkgs.nixlore.dev>
-In-Reply-To: <445821@nixpkgs.nixlore.dev>
-References: <445821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browseros: init at 0.25.0
+Date: Mon, 13 Oct 2025 08:27:03 +0000
+Message-ID: <445986.c3396396733@nixpkgs.nixlore.dev>
+In-Reply-To: <445986@nixpkgs.nixlore.dev>
+References: <445986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445821
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445986#issuecomment-3396396733
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a71472cbbdb45dda91bfe9534c181a6a6ec49bf.
+I have added the package to my NUR repo:
+
+https://github.com/cawilliamson/nur-packages/tree/main/pkgs/browseros
+
+If anyone reaches this PR and wants to use BrowserOS on NixOS - find instructions here:
+
+https://github.com/nix-community/NUR/
