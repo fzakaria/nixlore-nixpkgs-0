@@ -1,48 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] natscli: 0.2.2 -> 0.3.0
-Date: Mon, 13 Oct 2025 20:56:44 +0000
-Message-ID: <451787.c3399051803@nixpkgs.nixlore.dev>
-In-Reply-To: <451787@nixpkgs.nixlore.dev>
-References: <451787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.82 -> 0.9.85
+Date: Mon, 13 Oct 2025 20:58:57 +0000
+Message-ID: <451732.r3333027433@nixpkgs.nixlore.dev>
+In-Reply-To: <451732@nixpkgs.nixlore.dev>
+References: <451732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451787#issuecomment-3399051803
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451732#pullrequestreview-3333027433
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested this and everything looks good.
 
-Command: `nixpkgs-review pr 451787`
-Commit: `4b65e51562b42fb074a8ad41e96418b3f156430d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- natscli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- natscli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- natscli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- natscli
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
