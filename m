@@ -1,15 +1,17 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] vicinae: init at 0.14.5
-Date: Mon, 13 Oct 2025 13:37:30 +0000
-Message-ID: <450147.closed.1760362650@nixpkgs.nixlore.dev>
-In-Reply-To: <450147@nixpkgs.nixlore.dev>
-References: <450147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
+Date: Mon, 13 Oct 2025 13:45:38 +0000
+Message-ID: <450065.r3331711159@nixpkgs.nixlore.dev>
+In-Reply-To: <450065@nixpkgs.nixlore.dev>
+References: <450065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450147
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#pullrequestreview-3331711159
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
