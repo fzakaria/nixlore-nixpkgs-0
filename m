@@ -1,108 +1,102 @@
-From: "monk3yd" <jegajardog@gmail.com>
+From: "jwfang" <jwfang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.impit: init at 0.7.1
-Date: Mon, 13 Oct 2025 03:38:37 +0000
-Message-ID: <451542.patch.1f3ae303363f@nixpkgs.nixlore.dev>
-In-Reply-To: <451542@nixpkgs.nixlore.dev>
-References: <451542@nixpkgs.nixlore.dev>
+Subject: curlFull: option --dns-servers: the installed libcurl version does not support this
+Date: Mon, 13 Oct 2025 03:39:31 +0000
+Message-ID: <451543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542/commits/1f3ae303363fa5255603ed57cc789f71514754c9
-X-GitHub-Login: monk3yd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451543
+X-GitHub-Login: jwfang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impit
-This is a Rust-based HTTP client required by the `crawlee` library.
----
- .../python-modules/impit/default.nix          | 67 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/impit/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/impit/default.nix b/pkgs/development/python-modules/impit/default.nix
-new file mode 100644
-index 000000000000..a88f89a2ce1d
---- /dev/null
-+++ b/pkgs/development/python-modules/impit/default.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cargo,
-+  rustc,
-+  perl,
-+  pytestCheckHook,
-+}:
-+buildPythonPackage rec {
-+  pname = "impit";
-+  version = "0.7.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "apify";
-+    repo = "impit";
-+    tag = "py-${version}";
-+    hash = "sha256-2PNxobTMFaxJCPKb8YFR576r3uzWpymDw6UF5xGj2OA=";
-+  };
-+
-+  buildAndTestSubdir = "impit-python";
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-LH3cDn16VWSNk8xYk7l5AvnmoMk3dgdi+LSjq6vcAns=";
-+  };
-+
-+  # The `http3` feature used by reqwest is unstable and requires this flag.
-+  env.RUSTFLAGS = "--cfg reqwest_unstable";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    cargo
-+    rustc
-+    perl # for openssl
-+  ];
-+
-+  pythonImportsCheck = [ "impit" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    # Reduce number of failed async_client_test.py tests,
-+    # but still persists for some and for response_test.py
-+    # pytest-asyncio
-+  ];
-+
-+  # Disable tests that fail in the sandboxed build environment.
-+  # - async_client_test.py: Both infra. errors.
-+  # - basic_client_test.py: Fails with "impit.ConnectError: Failed to connect to the server" due to network restrictions.
-+  # - response_test.py (test_setattr): Fail with "Failed: async def functions are not natively supported".
-+  disabledTests = [
-+    "async_client_test"
-+    "basic_client_test"
-+    "test_setattr"
-+  ];
-+
-+  meta = {
-+    description = "HTTP client with automatic browser fingerprint generation";
-+    homepage = "https://github.com/apify/impit";
-+    changelog = "https://github.com/apify/impit/releases/tag/${src.tag}";
-+    licenses = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.monk3yd ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de7b3d5070c4..e2d7e0433279 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7070,6 +7070,8 @@ self: super: with self; {
- 
-   impacket = callPackage ../development/python-modules/impacket { };
- 
-+  impit = callPackage ../development/python-modules/impit { };
-+
-   import-expression = callPackage ../development/python-modules/import-expression { };
- 
-   importlab = callPackage ../development/python-modules/importlab { };
+- Unstable (25.11)
+
+### Describe the bug
+
+```shell
+curl --dns-servers 8.8.8.8 https://google.com
+curl: option --dns-servers: the installed libcurl version does not support this
+curl: try 'curl --help' for more information
+
+curl -V
+curl 8.16.0 (x86_64-pc-linux-gnu) libcurl/8.16.0 OpenSSL/3.5.2 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.5
+ libssh2/1.11.1 nghttp2/1.67.1 ngtcp2/1.15.1 nghttp3/1.11.0 librtmp/2.3 libgsasl/2.2.2 OpenLDAP/2.6.9
+Release-Date: 2025-09-10
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns ldap ldaps mqtt pop3 pop3s rtmp rtsp scp sftp sm
+b smbs smtp smtps telnet tftp ws wss
+Features: alt-svc AsynchDNS brotli gsasl GSS-API HSTS HTTP2 HTTP3 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEG
+O SSL threadsafe TLS-SRP UnixSockets zstd
+```
+
+### Steps to reproduce
+
+```shell
+nix-channel --list
+home-manager https://github.com/nix-community/home-manager/archive/release-25.05.tar.gz
+nixos-unstable https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixos-unstable-small
+
+nix-shell -I nixpkgs=channel:nixos-unstable -p curlFull
+
+curl --dns-servers 8.8.8.8 https://google.com
+curl: option --dns-servers: the installed libcurl version does not support this
+curl: try 'curl --help' for more information
+```
+
+### Expected behaviour
+
+support --dns-servers option
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```shell
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.21.2-microsoft-standard-WSL2+, NixOS, 25.05 (Warbler), 25.05.809625.f8bded8df5ad`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-25.05-small, nixos-wsl"`
+ - nixpkgs: `/nix/store/42gwm9w4rjm2b9zr3kbxk1kw3skda06p-nixos-25.05-small/nixos`
+```
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/451543
