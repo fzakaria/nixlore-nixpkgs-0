@@ -1,34 +1,24 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: add arrayOf type
-Date: Mon, 13 Oct 2025 15:17:51 +0000
-Message-ID: <451499.rc2426647373@nixpkgs.nixlore.dev>
-In-Reply-To: <451499.patch.26b3346c93d1@nixpkgs.nixlore.dev>
-References: <451499@nixpkgs.nixlore.dev> <451499.patch.26b3346c93d1@nixpkgs.nixlore.dev>
+Subject: Re: buildComposerProject2: all FODs broken
+Date: Mon, 13 Oct 2025 15:18:54 +0000
+Message-ID: <451395.c3397959786@nixpkgs.nixlore.dev>
+In-Reply-To: <451395@nixpkgs.nixlore.dev>
+References: <451395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451499#discussion_r2426647373
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451395#issuecomment-3397959786
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -766,6 +766,19 @@ let
->            substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
->          };
->  
-> +      arrayOf =
-> +        elemType: size:
-> +        let
-> +          list = addCheck (types.listOf elemType) (l: length l == size);
+> I see 2 options from here:
 
-This is unfortunately not working correctly.  Due to the following line in the module system:
+For short-term resolution, I agree.
 
-`type.check def.value` we only check definitions, not the *final, merged* value.
+I disagree about this being a viable option going forward. This means we'd have to invest time (that I don't have) into tooling to detect this and to update all FODs (and ideally make sure that no other changes are being slipped in). I don't see this happening currently.
 
-To properly check the final vale we need to do the check within the merge function of lists.
+> V1 works completely differently, depending on a custom Composer plugin for generating the vendor. IMO, this implementation is more fragile than V2.
 
-I would personally make this `listWith { fixedSize ? null, elemType }` and think about the name later.
-We already have the `*with` pattern established `attrsWith` `subdmoduleWith` and `deferredModuleWith`, `pathWith` 
-
-So it would be natural to apply this to lists too.
+Did it have hash mismatches after a while or something?
+I'm asking because I'd like to understand what to expect here and having to develop tooling to deal with fod mismatch fallout means that the bar is rather low for me.
