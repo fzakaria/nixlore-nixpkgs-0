@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scrap-engine: 1.4.3 -> 1.5.1
-Date: Mon, 13 Oct 2025 13:01:41 +0000
-Message-ID: <451668.patch.0c9280de48f1@nixpkgs.nixlore.dev>
-In-Reply-To: <451668@nixpkgs.nixlore.dev>
-References: <451668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl.pkgs.Test2Harness: doCheck = false when building native musl/llvm
+Date: Mon, 13 Oct 2025 13:03:49 +0000
+Message-ID: <451665.c3397450872@nixpkgs.nixlore.dev>
+In-Reply-To: <451665@nixpkgs.nixlore.dev>
+References: <451665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451668/commits/0c9280de48f14b357a5cf60bdfcbcfbd4db7a0d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451665#issuecomment-3397450872
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scrap-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/scrap-engine/default.nix b/pkgs/development/python-modules/scrap-engine/default.nix
-index 933cde187234..0ae1d728885b 100644
---- a/pkgs/development/python-modules/scrap-engine/default.nix
-+++ b/pkgs/development/python-modules/scrap-engine/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "scrap-engine";
--  version = "1.4.3";
-+  version = "1.5.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "scrap_engine";
-     inherit version;
--    hash = "sha256-dNMOS8vYTMsIu28PLt2jhHjL+fSUgdb91V2HsKAjxOo=";
-+    hash = "sha256-olTWIr1gqy+TgupmKhYJSA83voWyqFxxTQquqJpbt7s=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451665 --package pkgsMusl.perl540Packages.Test2Harness --package pkgsMusl.pkgsLLVM.perl540Packages.Test2Harness --package pkgsLLVM.perl540Packages.Test2Harness`
+Commit: `d379b9cf3455cb97a5a4435a61c0b039f8528309`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- pkgsLLVM.perl540Packages.Test2Harness
+- pkgsLLVM.perl540Packages.Test2Harness.devdoc (pkgsLLVM.perl540Packages.Test2Harness.devdoc.devdoc)
+- pkgsMusl.perl540Packages.Test2Harness
+- pkgsMusl.perl540Packages.Test2Harness.devdoc (pkgsMusl.perl540Packages.Test2Harness.devdoc.devdoc)
+- pkgsMusl.pkgsLLVM.perl540Packages.Test2Harness
+- pkgsMusl.pkgsLLVM.perl540Packages.Test2Harness.devdoc (pkgsMusl.pkgsLLVM.perl540Packages.Test2Harness.devdoc.devdoc)
