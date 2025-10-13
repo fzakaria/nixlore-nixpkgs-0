@@ -1,26 +1,34 @@
-From: "monk3yd" <monk3yd@users.noreply.github.com>
+From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.impit: init at 0.7.1
-Date: Mon, 13 Oct 2025 03:38:35 +0000
-Message-ID: <451542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add monk3yd
+Date: Mon, 13 Oct 2025 03:38:36 +0000
+Message-ID: <451542.patch.808c9154333a@nixpkgs.nixlore.dev>
+In-Reply-To: <451542@nixpkgs.nixlore.dev>
+References: <451542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542/commits/808c9154333afa21f45ee989ccc10ff954975487
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impit is the default crawlee-python http client.
-
-https://apify.github.io/impit/
-A library for making HTTP requests through browser impersonation
-
-- Built on platform:
-  - [x] x86_64-linux
-
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451542
-base-commit: e996452203349694b96e4b30f25f13dbb37c13f0
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c585e3bebb09..d0e257cebf2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17303,6 +17303,11 @@
+     githubId = 20619776;
+     name = "moni";
+   };
++  monk3yd = {
++    name = "monk3yd";
++    github = "monk3yd";
++    githubId = 59047243;
++  };
+   monkieeboi = {
+     name = "MonkieeBoi";
+     github = "MonkieeBoi";
