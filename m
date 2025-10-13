@@ -1,19 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colima: 0.8.4 -> 0.9.1
-Date: Mon, 13 Oct 2025 16:17:13 +0000
-Message-ID: <451475.r3332247747@nixpkgs.nixlore.dev>
-In-Reply-To: <451475@nixpkgs.nixlore.dev>
-References: <451475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.10.7
+Date: Mon, 13 Oct 2025 16:17:26 +0000
+Message-ID: <451434.c3398176435@nixpkgs.nixlore.dev>
+In-Reply-To: <451434@nixpkgs.nixlore.dev>
+References: <451434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451475#pullrequestreview-3332247747
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451434#issuecomment-3398176435
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> see #451589 - requires more fixes and possibly a usage-cli update as well. Also 2025.10.8 is out already
 
-Builds and works on aarch64-darwin.
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Yep, I'm trying to get it to build rn.
