@@ -1,29 +1,67 @@
-From: "Kitt3120" <Kitt3120@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: segfaulting
-Date: Sun, 12 Oct 2025 21:46:50 +0000
-Message-ID: <448456.c3395390338@nixpkgs.nixlore.dev>
-In-Reply-To: <448456@nixpkgs.nixlore.dev>
-References: <448456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipv8-rust-tunnels: 0.1.34 -> 0.1.44
+Date: Mon, 13 Oct 2025 01:31:20 +0000
+Message-ID: <448414.c3395600709@nixpkgs.nixlore.dev>
+In-Reply-To: <448414@nixpkgs.nixlore.dev>
+References: <448414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3395390338
-X-GitHub-Login: Kitt3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448414#issuecomment-3395600709
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@Kitt3120](https://github.com/Kitt3120) What GPU? If AMD, I assume this is an AMD issue (I use Resolve with Nvidia, and have also done basic testing on an Intel iGPU). Perhaps there is some lib missing in the FHS env, or on the host in `hardware.graphics.extraPackages`?
+## `nixpkgs-review` result
 
-Yes, I am using an RX 7900 XTX. So you're onto something with it being AMD-related.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-My `hardware.graphics.extraPackages` contains:
+Command: `nixpkgs-review pr 448414  --build-args='-L'`
+Commit: [`6fca17bde19532e736092018449f062d0143a909`](https://github.com/NixOS/nixpkgs/commit/6fca17bde19532e736092018449f062d0143a909) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fca17bde19532e736092018449f062d0143a909..pull/448414/head))
+Merge: [`336f327601eee94cdbcba5db6ae53c6bd0f0c896`](https://github.com/NixOS/nixpkgs/commit/336f327601eee94cdbcba5db6ae53c6bd0f0c896)
 
-- rocmPackages.hipblas
-- rocmPackages.rocblas
-- ocl-icd
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18452358969
 
-I also have the systemd tmpfile fix applied that is mentioned in the wiki (https://wiki.nixos.org/wiki/AMD_GPU#HIP). I'll try to disable that for now and try again.
+---
+### `x86_64-linux`
 
-Edit: Looks like there are some problems with hipblas in general at the moment. For example, Steam doesn't even build atm. Latest master also borked my OpenRGB, can't build right now. Will try to find a working commit tomorrow
+  :white_check_mark: 6 packages built:
 
-Edit 2: https://github.com/NixOS/nixpkgs/issues/449880#issuecomment-3396407874 user harryaskham found d33e926c80e6521a55da380a4c4c44a7462af405 to be the last commit that hipblas builds. I used that commit as my flake input, and my system builds again (including steam), but DaVinci still does not work. Not the version from that commit, nor the latest version from master.
+- python312Packages.ipv8-rust-tunnels
+- python312Packages.ipv8-rust-tunnels.dist
+- python313Packages.ipv8-rust-tunnels
+- python313Packages.ipv8-rust-tunnels.dist
+- tribler
+- tribler.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.ipv8-rust-tunnels
+- python312Packages.ipv8-rust-tunnels.dist
+- python313Packages.ipv8-rust-tunnels
+- python313Packages.ipv8-rust-tunnels.dist
+- tribler
+- tribler.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipv8-rust-tunnels
+- python312Packages.ipv8-rust-tunnels.dist
+- python313Packages.ipv8-rust-tunnels
+- python313Packages.ipv8-rust-tunnels.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipv8-rust-tunnels
+- python312Packages.ipv8-rust-tunnels.dist
+- python313Packages.ipv8-rust-tunnels
+- python313Packages.ipv8-rust-tunnels.dist
