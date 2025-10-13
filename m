@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycard-cli: 0.7.0 -> 0.8.2
-Date: Mon, 13 Oct 2025 20:19:15 +0000
-Message-ID: <451598.r3332941951@nixpkgs.nixlore.dev>
-In-Reply-To: <451598@nixpkgs.nixlore.dev>
-References: <451598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.playwrightcapture: 1.33.0 -> 1.34.0
+Date: Mon, 13 Oct 2025 20:20:21 +0000
+Message-ID: <451766.r3332944083@nixpkgs.nixlore.dev>
+In-Reply-To: <451766@nixpkgs.nixlore.dev>
+References: <451766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451598#pullrequestreview-3332941951
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451766#pullrequestreview-3332944083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
