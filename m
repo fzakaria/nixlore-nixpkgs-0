@@ -1,82 +1,115 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] python3Packages.apple-compress: init at 0.2.3
-Date: Mon, 13 Oct 2025 03:47:46 +0000
-Message-ID: <451546.patch.4a1f4e918634@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] python3Packages.pyimg4: init at 0.8.8
+Date: Mon, 13 Oct 2025 03:47:47 +0000
+Message-ID: <451546.patch.6c04297ea750@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/4a1f4e9186345b1377410da63316092162db4807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/6c04297ea7505b3176fe8e5b9263e90ee183b0ea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apple-compress/default.nix | 43 +++++++++++++++++++
+ .../python-modules/pyimg4/default.nix         | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/apple-compress/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyimg4/default.nix
 
-diff --git a/pkgs/development/python-modules/apple-compress/default.nix b/pkgs/development/python-modules/apple-compress/default.nix
+diff --git a/pkgs/development/python-modules/pyimg4/default.nix b/pkgs/development/python-modules/pyimg4/default.nix
 new file mode 100644
-index 000000000000..6f1f074a639e
+index 000000000000..eced828111dc
 --- /dev/null
-+++ b/pkgs/development/python-modules/apple-compress/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/pyimg4/default.nix
+@@ -0,0 +1,76 @@
 +{
++  apple-compress,
++  asn1,
 +  buildPythonPackage,
 +  click,
 +  fetchFromGitHub,
++  hatchling,
 +  lib,
-+  loguru,
-+  poetry-core,
++  lzfse,
++  pycryptodome,
++  pylzss,
++  pytestCheckHook,
++  remotezip,
++  stdenv,
++  uv-dynamic-versioning,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "apple-compress";
-+  version = "0.2.3";
++  pname = "pyimg4";
++  version = "0.8.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "m1stadev";
-+    repo = "apple-compress";
++    repo = "PyIMG4";
 +    tag = "v${version}";
-+    hash = "sha256-uM5HFkhvzAIfdAglPUvJfckngjUPSZqydyVcPcdtyfs=";
++    hash = "sha256-rGFHd4MAJrbKhtX+Ey/zqQ/12wWxDyBBy1xPGDFQjao=";
 +  };
 +
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    click
-+    loguru
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
 +  ];
 +
-+  pythonImportsCheck = [ "apple_compress" ];
++  pythonRelaxDeps = [
++    "pylzss"
++  ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  dependencies = [
++    asn1
++    click
++    pycryptodome
++    pylzss
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-compress
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    lzfse
++  ];
++
++  pythonImportsCheck = [ "pyimg4" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    remotezip
++  ];
++
++  disabledTests = [
++    # tests take forever
++    "test_read_lzss_dec"
++    "test_read_lzss_enc"
++    "test_read_lzfse_dec"
++    "test_read_lzfse_enc"
++    "test_read_payp"
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/m1stadev/apple-compress/releases/tag/${src.tag}";
-+    description = "Python bindings for Apple's libcompression";
-+    homepage = "https://github.com/m1stadev/apple-compress";
++    changelog = "https://github.com/m1stadev/PyIMG4/releases/tag/${src.tag}";
++    description = "Python library/CLI tool for parsing Apple's Image4 format";
++    homepage = "https://github.com/m1stadev/PyIMG4";
 +    license = lib.licenses.mit;
-+    mainProgram = "acompress";
++    mainProgram = "pyimg4";
 +    maintainers = [ lib.maintainers.dotlambda ];
-+    platforms = lib.platforms.darwin;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc164b007b27..49c8ac2a2b74 100644
+index 49c8ac2a2b74..8b18f2d6c95f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -801,6 +801,8 @@ self: super: with self; {
+@@ -13251,6 +13251,8 @@ self: super: with self; {
  
-   appium-python-client = callPackage ../development/python-modules/appium-python-client { };
+   pyicumessageformat = callPackage ../development/python-modules/pyicumessageformat { };
  
-+  apple-compress = callPackage ../development/python-modules/apple-compress { };
++  pyimg4 = callPackage ../development/python-modules/pyimg4 { };
 +
-   apple-weatherkit = callPackage ../development/python-modules/apple-weatherkit { };
+   pyimgbox = callPackage ../development/python-modules/pyimgbox { };
  
-   applicationinsights = callPackage ../development/python-modules/applicationinsights { };
+   pyimpfuzzy = callPackage ../development/python-modules/pyimpfuzzy { inherit (pkgs) ssdeep; };
