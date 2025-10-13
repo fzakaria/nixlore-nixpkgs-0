@@ -1,36 +1,27 @@
-From: "Leon Klingele" <git@leonklingele.de>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_25: 1.25.2 -> 1.25.3
-Date: Mon, 13 Oct 2025 21:31:16 +0000
-Message-ID: <451802.patch.b80587454ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <451802@nixpkgs.nixlore.dev>
-References: <451802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freifunk-meshviewer: init at 12.6.0
+Date: Mon, 13 Oct 2025 21:31:28 +0000
+Message-ID: <451741.rc2427365044@nixpkgs.nixlore.dev>
+In-Reply-To: <451741.rc2427013475@nixpkgs.nixlore.dev>
+References: <451741@nixpkgs.nixlore.dev> <451741.rc2427013475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451802/commits/b80587454ae229da846cf9735e7423320b22b8a1
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451741#discussion_r2427365044
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fr/freifunk-meshviewer/package.nix b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "freifunk-meshviewer";
+> +
+> +  version = "12.6.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/freifunk/meshviewer/releases/download/v${finalAttrs.version}/meshviewer-build.zip";
 
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index d7eff664fa04..20f8bc52a533 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -56,11 +56,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25.2";
-+  version = "1.25.3";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-NxEUDPuH/Oj3oT982GDfBB5sEvdhD0DKxuxvorZeluQ=";
-+    hash = "sha256-qBpLpZPQAV4QxR4mfeP/B8eskU38oDfZUX0ClRcJd5U=";
-   };
- 
-   strictDeps = true;
+@Wulfsta Reworked it. Please have a look again and see if it's good now. I'm not familiar with nodejs packaging.
