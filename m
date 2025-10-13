@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.geoarrow-c - module 'geoarrow.c._lib' has no attribute 'GEOARROW_GEOMETRY_TYPE_GEOMETRY'
-Date: Sun, 12 Oct 2025 18:32:07 +0000
-Message-ID: <443678.closed.1760293927@nixpkgs.nixlore.dev>
-In-Reply-To: <443678@nixpkgs.nixlore.dev>
-References: <443678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.trivial: add boolToBit
+Date: Mon, 13 Oct 2025 19:30:19 +0000
+Message-ID: <443913.r3332792398@nixpkgs.nixlore.dev>
+In-Reply-To: <443913@nixpkgs.nixlore.dev>
+References: <443913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443678
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443913#pullrequestreview-3332792398
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Only 18 possible usages for now but i like it
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
