@@ -1,102 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] python3Packages.ipsw-parser: init at 1.4.4
-Date: Mon, 13 Oct 2025 03:47:49 +0000
-Message-ID: <451546.patch.375630910204@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] python3Packages.opack2: init at 0.0.1
+Date: Mon, 13 Oct 2025 03:47:50 +0000
+Message-ID: <451546.patch.c8a155163bed@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/375630910204d447fada66e314b0f839212d02c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/c8a155163bedb6d8a37e5bd928cf4492f9ef2848
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipsw-parser/default.nix    | 63 +++++++++++++++++++
+ .../python-modules/opack2/default.nix         | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipsw-parser/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opack2/default.nix
 
-diff --git a/pkgs/development/python-modules/ipsw-parser/default.nix b/pkgs/development/python-modules/ipsw-parser/default.nix
+diff --git a/pkgs/development/python-modules/opack2/default.nix b/pkgs/development/python-modules/opack2/default.nix
 new file mode 100644
-index 000000000000..b88e2e6a04bd
+index 000000000000..d2d4830cede0
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipsw-parser/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/opack2/default.nix
+@@ -0,0 +1,43 @@
 +{
++  arrow,
 +  buildPythonPackage,
-+  cached-property,
-+  click,
-+  coloredlogs,
 +  construct,
 +  fetchFromGitHub,
 +  lib,
-+  plumbum,
-+  pyimg4,
-+  remotezip2,
-+  requests,
++  pytestCheckHook,
 +  setuptools,
-+  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipsw-parser";
-+  version = "1.4.4";
++  pname = "opack2";
++  version = "0.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "doronz88";
-+    repo = "ipsw_parser";
++    repo = "opack2";
 +    tag = "v${version}";
-+    hash = "sha256-B9T7c2xzUrzh5BxS7b3rpmPcUDT8Qmb4/5XTMfrOcR8=";
++    hash = "sha256-7kRR4KOR3Wrya2YE8nL5laXrsnI1lSVZMBEij44J+T0=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    cached-property
-+    click
-+    coloredlogs
++    arrow
 +    construct
-+    plumbum
-+    pyimg4
-+    remotezip2
-+    requests
 +  ];
 +
-+  pythonImportsCheck = [ "ipsw_parser" ];
++  pythonImportsCheck = [ "opack2" ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    "$out"/bin/${meta.mainProgram} --help
-+
-+    runHook postCheck
-+  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/doronz88/ipsw_parser/releases/tag/${src.tag}";
-+    description = "Python3 utility for parsing and extracting data from IPSW";
-+    homepage = "https://github.com/doronz88/ipsw_parser";
++    changelog = "https://github.com/doronz88/opack2/releases/tag/${src.tag}";
++    description = "Python library for parsing the opack format";
++    homepage = "https://github.com/doronz88/opack2";
 +    license = lib.licenses.gpl3Plus;
-+    mainProgram = "ipsw-parser";
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 72092d983cd9..08f06f24775d 100644
+index 08f06f24775d..fc1b7c498d7f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7239,6 +7239,8 @@ self: super: with self; {
+@@ -10946,6 +10946,8 @@ self: super: with self; {
  
-   iplotx = callPackage ../development/python-modules/iplotx { };
+   oocsi = callPackage ../development/python-modules/oocsi { };
  
-+  ipsw-parser = callPackage ../development/python-modules/ipsw-parser { };
++  opack2 = callPackage ../development/python-modules/opack2 { };
 +
-   iptools = callPackage ../development/python-modules/iptools { };
+   opaque = callPackage ../development/python-modules/opaque { };
  
-   ipv8-rust-tunnels = callPackage ../development/python-modules/ipv8-rust-tunnels { };
+   opcua-widgets = callPackage ../development/python-modules/opcua-widgets { };
