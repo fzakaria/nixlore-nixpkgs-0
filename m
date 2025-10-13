@@ -1,24 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: patch out Werror
-Date: Mon, 13 Oct 2025 13:44:13 +0000
-Message-ID: <451301.rc2426402966@nixpkgs.nixlore.dev>
-In-Reply-To: <451301.rc2426133893@nixpkgs.nixlore.dev>
-References: <451301@nixpkgs.nixlore.dev> <451301.rc2426133893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.resend: 2.14.0 -> 2.16.0
+Date: Mon, 13 Oct 2025 13:49:18 +0000
+Message-ID: <451466.r3331724039@nixpkgs.nixlore.dev>
+In-Reply-To: <451466@nixpkgs.nixlore.dev>
+References: <451466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451301#discussion_r2426402966
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451466#pullrequestreview-3331724039
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
-> @@ -41,6 +41,9 @@ flutter324.buildFlutterApplication rec {
->    postPatch = ''
->      rmdir assets/simple-icons
->      ln -s ${simple-icons} assets/simple-icons
-> +
-> +    substituteInPlace linux/CMakeLists.txt \
-> +      --replace-warn " -Werror" ""
+Approved.
 
-Done, thank you!
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
