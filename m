@@ -1,38 +1,39 @@
-From: "mib" <mib@kanp.ai>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ftl-profile-editor: run install hooks
+Subject: [PATCH 1/1] linuxPackages.rtl8821ce: 0-unstable-2025-08-20 -> 0-unstable-2025-10-13
 Date: Mon, 13 Oct 2025 14:18:08 +0000
-Message-ID: <451682.patch.a8f528967755@nixpkgs.nixlore.dev>
-In-Reply-To: <451682@nixpkgs.nixlore.dev>
-References: <451682@nixpkgs.nixlore.dev>
+Message-ID: <451683.patch.76cefdabd5ae@nixpkgs.nixlore.dev>
+In-Reply-To: <451683@nixpkgs.nixlore.dev>
+References: <451683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451682/commits/a8f5289677556ef8e0a367e505a0661ab2a4b56f
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451683/commits/76cefdabd5ae32ea43b62ed8fe1efd89c90302e1
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ft/ftl-profile-editor/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/rtl8821ce/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ft/ftl-profile-editor/package.nix b/pkgs/by-name/ft/ftl-profile-editor/package.nix
-index 81e04e485212..bd43a12b6715 100644
---- a/pkgs/by-name/ft/ftl-profile-editor/package.nix
-+++ b/pkgs/by-name/ft/ftl-profile-editor/package.nix
-@@ -23,11 +23,15 @@ maven.buildMavenPackage {
-   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
+index d3bd7772888a..45f4f3f89cd8 100644
+--- a/pkgs/os-specific/linux/rtl8821ce/default.nix
++++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
+@@ -10,13 +10,13 @@
  
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin $out/share/FTLProfileEditor
-     install -Dm644 target/FTLProfileEditor.jar $out/share/FTLProfileEditor
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rtl8821ce";
+-  version = "0-unstable-2025-08-20";
++  version = "0-unstable-2025-10-13";
  
-     makeWrapper ${lib.getExe' jre "java"} $out/bin/FTLProfileEditor \
-       --add-flags "-jar $out/share/FTLProfileEditor/FTLProfileEditor.jar"
-+
-+    runHook postInstall
-   '';
+   src = fetchFromGitHub {
+     owner = "tomaspinho";
+     repo = "rtl8821ce";
+-    rev = "5df613d114d1ca6072aeaf9f64666029896eed61";
+-    hash = "sha256-JEaMfpu2F9Pcg7aLwKEUnRMMqC0Y0r1WRmHMCRba280=";
++    rev = "4e6b887f0d8c4091a4df9da9fcead9a8294b41ad";
++    hash = "sha256-fY0j6VzwAIsD62+snAWfIgGXcwne0mOwIE/Yh25lwTY=";
+   };
  
-   meta = {
+   hardeningDisable = [ "pic" ];
