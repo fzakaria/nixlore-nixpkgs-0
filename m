@@ -1,112 +1,55 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code: init at 0.2.188
-Date: Mon, 13 Oct 2025 05:38:30 +0000
-Message-ID: <451565.patch.484adace3718@nixpkgs.nixlore.dev>
-In-Reply-To: <451565@nixpkgs.nixlore.dev>
-References: <451565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgit: init at 1.1.0
+Date: Mon, 13 Oct 2025 05:39:50 +0000
+Message-ID: <451566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451565/commits/484adace3718b39b83af920a419aa21fbb147adb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451566
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 173b795a64cd2710a98be5636dc54922e8097ed4)
----
- pkgs/by-name/co/code/package.nix | 86 ++++++++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/co/code/package.nix
+[`pgit`](https://pgit.pico.sh/) is a static site generator for git repositories, similar to `stagit`.
 
-diff --git a/pkgs/by-name/co/code/package.nix b/pkgs/by-name/co/code/package.nix
-new file mode 100644
-index 000000000000..e1159348038b
---- /dev/null
-+++ b/pkgs/by-name/co/code/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  bash,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  lib,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenvNoCC,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "code";
-+  version = "0.2.188";
-+
-+  src = fetchFromGitHub {
-+    owner = "just-every";
-+    repo = "code";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xUhgA4poybzFehVgVWHKx1ejhncvYAnug2oxLwGNrk0=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/code-rs";
-+
-+  postPatch = ''
-+    # shell::tests::test_run_with_profile_bash_escaping_and_execution
-+    substituteInPlace core/src/shell.rs \
-+      --replace-fail '"/bin/bash"' '"${lib.getExe bash}"'
-+  '';
-+
-+  cargoHash = "sha256-wQHcwfBJE/qGXHgLDQ1NfBpgFdmQhuHCvfAG8KV+MHM=";
-+
-+  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    openssl
-+  ];
-+
-+  CODE_VERSION = finalAttrs.version;
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "code"
-+    "--bin"
-+    "code-tui"
-+    "--bin"
-+    "code-exec"
-+  ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  checkFlags = [
-+    # pty_error: No such file or directory (os error 2)
-+    "--skip=exec_command::session_manager::tests::session_manager_streams_and_truncates_from_now"
-+    "--skip=unified_exec::tests::multi_unified_exec_sessions"
-+    "--skip=unified_exec::tests::reusing_completed_session_returns_unknown_session"
-+    "--skip=unified_exec::tests::unified_exec_persists_across_requests_jif"
-+    "--skip=unified_exec::tests::unified_exec_timeouts"
-+  ];
-+
-+  postInstall = ''
-+    ln -s $out/bin/code $out/bin/coder
-+  '';
-+
-+  meta = {
-+    description = "Fast, effective, mind-blowing, coding CLI";
-+    homepage = "https://github.com/just-every/code";
-+    downloadPage = "https://github.com/just-every/code/releases";
-+    changelog = "https://github.com/just-every/code/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ prince213 ];
-+    mainProgram = "code";
-+    priority = 10;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451566
+base-commit: f9bdf8b7481339bba0f04f9b163a92961149a7fb
