@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc924Binary: drop
-Date: Mon, 13 Oct 2025 18:24:02 +0000
-Message-ID: <440976.closed.1760379842@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 18:24:03 +0000
+Message-ID: <440976.reopened.1760379843@nixpkgs.nixlore.dev>
 In-Reply-To: <440976@nixpkgs.nixlore.dev>
 References: <440976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
