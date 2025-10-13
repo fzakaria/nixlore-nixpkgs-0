@@ -1,40 +1,51 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] errands: 46.2.8 -> 46.2.9
-Date: Mon, 13 Oct 2025 19:21:59 +0000
-Message-ID: <451759.patch.c4e48b9fb6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <451759@nixpkgs.nixlore.dev>
-References: <451759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp: make deterministic, fix output mismatches
+Date: Mon, 13 Oct 2025 19:22:11 +0000
+Message-ID: <451738.c3398769599@nixpkgs.nixlore.dev>
+In-Reply-To: <451738@nixpkgs.nixlore.dev>
+References: <451738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451759/commits/c4e48b9fb6c08fb8140ee88ea5601f0750831409
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451738#issuecomment-3398769599
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/errands/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/er/errands/package.nix b/pkgs/by-name/er/errands/package.nix
-index 665a79eee1b1..410d054f3ac2 100644
---- a/pkgs/by-name/er/errands/package.nix
-+++ b/pkgs/by-name/er/errands/package.nix
-@@ -18,7 +18,7 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "errands";
--  version = "46.2.8";
-+  version = "46.2.9";
- 
-   pyproject = false;
- 
-@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "mrvladus";
-     repo = "Errands";
-     tag = version;
--    hash = "sha256-Gs3/DPMsoPTxH+fR7H3gPJr8ITrQDPlmw236vDnmBaA";
-+    hash = "sha256-+x6zp14leFryxwQJdI0UKPp4N0IuJRIX5/94QrlzDAU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451738`
+Commit: [`43d66cda3db79f6044674d676e4a12e39af1473a`](https://github.com/NixOS/nixpkgs/commit/43d66cda3db79f6044674d676e4a12e39af1473a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43d66cda3db79f6044674d676e4a12e39af1473a..pull/451738/head))
+Merge: [`922961dad8d50a4e11e595cea805aea2cad09d88`](https://github.com/NixOS/nixpkgs/commit/922961dad8d50a4e11e595cea805aea2cad09d88)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18475681357
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- amp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- amp
