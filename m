@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.2.0.5 -> 6.2.2.3
-Date: Mon, 13 Oct 2025 15:00:46 +0000
-Message-ID: <451369.merged.1760367646@nixpkgs.nixlore.dev>
-In-Reply-To: <451369@nixpkgs.nixlore.dev>
-References: <451369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tpm2: Fix FAPI directory permission setting
+Date: Mon, 13 Oct 2025 15:01:03 +0000
+Message-ID: <451523.c3397887423@nixpkgs.nixlore.dev>
+In-Reply-To: <451523@nixpkgs.nixlore.dev>
+References: <451523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451369
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451523#issuecomment-3397887423
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a83c715e442379fb0c084f1e0a2cffe3216e23.
+> This is a good change.
+
+Scott, I'd love it if you joined the NixOS org by adding yourself to the maintainers list and maintained this module. That would allow people to request you for reviews!
