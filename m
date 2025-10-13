@@ -1,57 +1,53 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "netcrns" <crns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] infra-arcana: cmake 4 patches
-Date: Mon, 13 Oct 2025 21:43:06 +0000
-Message-ID: <451803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] infra-arcana: cmake 4 patches
+Date: Mon, 13 Oct 2025 21:43:07 +0000
+Message-ID: <451803.patch.3cfaca272d65@nixpkgs.nixlore.dev>
+In-Reply-To: <451803@nixpkgs.nixlore.dev>
+References: <451803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451803/commits/3cfaca272d65982e8d94d3ecabe1d36b35e13e0e
 X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't contributed in a while, just wanted to get this game working for October so lmk if something's not up to guidelines.
-
-Added patches from upstream.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/in/infra-arcana/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451803
-base-commit: 50d49b3370f096a4ab6b0d10bb1d84977e93b836
+diff --git a/pkgs/by-name/in/infra-arcana/package.nix b/pkgs/by-name/in/infra-arcana/package.nix
+index d9acf1781162..dddb888932d3 100644
+--- a/pkgs/by-name/in/infra-arcana/package.nix
++++ b/pkgs/by-name/in/infra-arcana/package.nix
+@@ -7,6 +7,7 @@
+   SDL2,
+   SDL2_image,
+   SDL2_mixer,
++  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -20,6 +21,22 @@ stdenv.mkDerivation rec {
+     hash = "sha256-b7YRhoQa298fcP4cXlWhLXajjL0M3Mk4Kbb81iH6s5w=";
+   };
+ 
++  # NOTE(netcrns):
++  # both needed for cmake 4 update,
++  # can be removed after next stable infra-arcana release.
++  patches = [
++    # Remove CMake minimum version requirement
++    (fetchpatch {
++      url = "https://gitlab.com/martin-tornqvist/ia/-/commit/6d82fe8ac58cfb33b65eb1c345d6a73d7c0a300b.patch";
++      sha256 = "sha256-WaJKcjKQ9Ip46MM4W2lTFu1ev1lutbgXpceWX2KnffI=";
++    })
++    # Re-add required CMake version, raise to higher version
++    (fetchpatch {
++      url = "https://gitlab.com/martin-tornqvist/ia/-/commit/51ca3d3cf577a159d65799124c3d19b7c6d49057.patch";
++      sha256 = "sha256-+GklNdHsywxN8tCciPjRK9/H75hoSp3oh7rIj6J0gMM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
