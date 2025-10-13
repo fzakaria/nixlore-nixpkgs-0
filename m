@@ -1,25 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mansindam" <Mansindam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-browser: fix build against CMake >= 3.5
-Date: Mon, 13 Oct 2025 12:06:15 +0000
-Message-ID: <449852.rc2426150477@nixpkgs.nixlore.dev>
-In-Reply-To: <449852.patch.e082182f013f@nixpkgs.nixlore.dev>
-References: <449852@nixpkgs.nixlore.dev> <449852.patch.e082182f013f@nixpkgs.nixlore.dev>
+Subject: Re: rgp: RadeonGPUProfiler broken
+Date: Mon, 13 Oct 2025 15:19:26 +0000
+Message-ID: <449593.c3397961968@nixpkgs.nixlore.dev>
+In-Reply-To: <449593@nixpkgs.nixlore.dev>
+References: <449593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449852#discussion_r2426150477
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449593#issuecomment-3397961968
+X-GitHub-Login: Mansindam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rclone/browser.nix b/pkgs/applications/networking/sync/rclone/browser.nix
-> @@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
->      wrapQtAppsHook
->    ];
->  
-> +  cmakeFlags = [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
+Awesome, that works again!
+That doc is practically invisible
+Hopefully they support wayland soon since capturing is a bit roundabout now
 
-```suggestion
-  cmakeFlags = [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.10" ];
-```
-Please read #445447.
+am I supposed to be running 
+`/nix/store/6z9qgsh65bggdbir9fm2clc591098jsw-rgp-2.5/opt/rgp/scripts/setup.sh`?
+it feels like hackery
