@@ -1,20 +1,39 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: victoriametrics: nixos-25.05-small and nixos-25.05 diverge
-Date: Mon, 13 Oct 2025 13:49:15 +0000
-Message-ID: <451670.c3397619306@nixpkgs.nixlore.dev>
-In-Reply-To: <451670@nixpkgs.nixlore.dev>
-References: <451670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.oui: init at 0-unstable-2025-10-08
+Date: Mon, 13 Oct 2025 13:50:43 +0000
+Message-ID: <451607.rc2426420150@nixpkgs.nixlore.dev>
+In-Reply-To: <451607.patch.127aa79cac9a@nixpkgs.nixlore.dev>
+References: <451607@nixpkgs.nixlore.dev> <451607.patch.127aa79cac9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451670#issuecomment-3397619306
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451607#discussion_r2426420150
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fyi https://github.com/NixOS/nixpkgs/pull/451137
+> diff --git a/pkgs/development/ocaml-modules/opam-client/default.nix b/pkgs/development/ocaml-modules/opam-client/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    opam-0install-cudf
+> +    opam-format
+> +    opam-repository
+> +    opam-solver
+> +    opam-state
+> +    re
+> +    z3
+> +  ];
 
-https://nixpk.gs/pr-tracker.html?pr=451137
-
-Sorry for the disturbance on stable. 
-See pr comment for a reasonong why that happened here downstream.
+```suggestion
+  propagatedBuildInputs = [
+    base64
+    cmdliner
+    cudf
+    dose3
+    opam-format
+    opam-repository
+    opam-solver
+    opam-state
+    re
+  ];
+```
