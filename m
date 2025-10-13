@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordo: 0-unstable-2025-09-30 -> 0-unstable-2025-10-12
-Date: Mon, 13 Oct 2025 20:37:00 +0000
-Message-ID: <451693.r3332978361@nixpkgs.nixlore.dev>
-In-Reply-To: <451693@nixpkgs.nixlore.dev>
-References: <451693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg2tikz: 3.3.2 -> 3.3.3
+Date: Mon, 13 Oct 2025 20:37:02 +0000
+Message-ID: <451769.merged.1760387822@nixpkgs.nixlore.dev>
+In-Reply-To: <451769@nixpkgs.nixlore.dev>
+References: <451769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451693#pullrequestreview-3332978361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451769
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 160f7a3e787e389950fda10cec942846594bf587.
