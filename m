@@ -1,55 +1,30 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netbird: correct document
-Date: Mon, 13 Oct 2025 00:42:58 +0000
-Message-ID: <451513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netbird: correct document
+Date: Mon, 13 Oct 2025 00:42:59 +0000
+Message-ID: <451513.patch.b47d31568d21@nixpkgs.nixlore.dev>
+In-Reply-To: <451513@nixpkgs.nixlore.dev>
+References: <451513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451513/commits/b47d31568d21cd5c9cfa9623aa861aad6a29120b
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes: align document with https://github.com/NixOS/nixpkgs/blame/0b4defa2584313f3b781240b29d61f6f9f7e0df3/nixos/modules/services/networking/netbird.nix#L466-L471
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/networking/netbird.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451513
-base-commit: 160e3dfce302bb2fcd03761b84248c7534f3b948
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+index 7b9b7183394c..a39e81a5a5ec 100644
+--- a/nixos/modules/services/networking/netbird.nix
++++ b/nixos/modules/services/networking/netbird.nix
+@@ -92,7 +92,6 @@ in
+         services.netbird.clients.default = {
+           port = 51820;
+           name = "netbird";
+-          systemd.name = "netbird";
+           interface = "wt0";
+           hardened = false;
+         };
