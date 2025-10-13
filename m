@@ -1,25 +1,16 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rapidjson (march)
-Date: Mon, 13 Oct 2025 14:39:14 +0000
-Message-ID: <451374.c3397806218@nixpkgs.nixlore.dev>
-In-Reply-To: <451374@nixpkgs.nixlore.dev>
-References: <451374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: 2.1.10 -> 2.1.12
+Date: Mon, 13 Oct 2025 14:39:38 +0000
+Message-ID: <451401.c3397807680@nixpkgs.nixlore.dev>
+In-Reply-To: <451401@nixpkgs.nixlore.dev>
+References: <451401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451374#issuecomment-3397806218
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451401#issuecomment-3397807680
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can override rapidjson with a [nixpkgs overlay](https://wiki.nixos.org/wiki/Overlays#In_NixOS).
-
-something like
-```nix
-final: prev: {
-  rapidjson = prev.rapidjson.overrideAttrs (base: {
-    doCheck = false;
-  });
-}
-```
-should do it.
+Successfully created backport PR for `release-25.05`:
+- #451689
