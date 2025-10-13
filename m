@@ -1,15 +1,15 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igv: 2.17.4 -> 2.19.6
-Date: Mon, 13 Oct 2025 11:10:12 +0000
-Message-ID: <446252.c3397050083@nixpkgs.nixlore.dev>
-In-Reply-To: <446252@nixpkgs.nixlore.dev>
-References: <446252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botan2: drop
+Date: Mon, 13 Oct 2025 19:51:36 +0000
+Message-ID: <446190.c3398868640@nixpkgs.nixlore.dev>
+In-Reply-To: <446190@nixpkgs.nixlore.dev>
+References: <446190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446252#issuecomment-3397050083
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446190#issuecomment-3398868640
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! @wegank
+When removing botan2 we should also convert botan to `pkgs/by-name`, naming it `botan` and making `botan3` an alias for `botan`.
