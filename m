@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbqa: skip failing test
-Date: Mon, 13 Oct 2025 16:21:15 +0000
-Message-ID: <451639.merged.1760372475@nixpkgs.nixlore.dev>
-In-Reply-To: <451639@nixpkgs.nixlore.dev>
-References: <451639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.4.5 -> 4.4.6
+Date: Mon, 13 Oct 2025 16:23:35 +0000
+Message-ID: <451708.r3332266877@nixpkgs.nixlore.dev>
+In-Reply-To: <451708@nixpkgs.nixlore.dev>
+References: <451708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451639
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451708#pullrequestreview-3332266877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f013f549629bbd03b4a97a17c3bec50a92ca73a7.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
