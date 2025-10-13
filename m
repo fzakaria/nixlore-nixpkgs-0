@@ -1,58 +1,55 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] initrd-network: add /etc/hosts to initrd as well
-Date: Mon, 13 Oct 2025 23:19:35 +0000
-Message-ID: <451813.patch.bf9075093ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <451813@nixpkgs.nixlore.dev>
-References: <451813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_24: 1.24.8 -> 1.24.9
+Date: Mon, 13 Oct 2025 23:20:13 +0000
+Message-ID: <451814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451813/commits/bf9075093ca8977c8afe08f9cfcf66f7794b07e2
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451814
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Paul Haerle <hello@phaer.org>
----
- nixos/modules/system/boot/initrd-network.nix | 6 ++++++
- nixos/tests/systemd-initrd-networkd-ssh.nix  | 3 +++
- 2 files changed, 9 insertions(+)
+Changelog: https://go.dev/doc/devel/release#go1.24
 
-diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-index 179297619367..86418937b562 100644
---- a/nixos/modules/system/boot/initrd-network.nix
-+++ b/nixos/modules/system/boot/initrd-network.nix
-@@ -160,6 +160,12 @@ in
-       )
-     );
- 
-+    # Ensure that /etc/hosts is available like on the final system;
-+    # this is useful especially for the test driver, where hosts
-+    # entries are injected for the other nodes in the test network.
-+    boot.initrd.systemd.contents."/etc/hosts".source = config.environment.etc.hosts.source;
-+    boot.initrd.extraFiles."/etc/hosts".source = config.environment.etc.hosts.source;
-+
-     boot.initrd.postMountCommands =
-       mkIf (cfg.flushBeforeStage2 && !config.boot.initrd.systemd.enable)
-         ''
-diff --git a/nixos/tests/systemd-initrd-networkd-ssh.nix b/nixos/tests/systemd-initrd-networkd-ssh.nix
-index bf59c925875c..de303dde7bc4 100644
---- a/nixos/tests/systemd-initrd-networkd-ssh.nix
-+++ b/nixos/tests/systemd-initrd-networkd-ssh.nix
-@@ -10,6 +10,7 @@
-         testing.initrdBackdoor = true;
-         boot.initrd.systemd.enable = true;
-         boot.initrd.systemd.contents."/etc/msg".text = "foo";
-+        boot.initrd.systemd.extraBin.ping = "${pkgs.iputils}/bin/ping";
-         boot.initrd.network = {
-           enable = true;
-           ssh = {
-@@ -51,6 +52,8 @@
-     with client.nested("waiting for SSH server to come up"):
-         retry(ssh_is_up)
- 
-+    # Ensure that the server can resolve hosts in initrd
-+    server.succeed("ping -c1 client")
-     msg = client.succeed(
-         "ssh -i /etc/sshKey -o UserKnownHostsFile=/etc/knownHosts server 'cat /etc/msg'"
-     )
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451814
+base-commit: 567480070d1b79a9a612c5a7be3ab411be314ec9
