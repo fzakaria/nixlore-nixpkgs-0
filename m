@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-unwrapped: 144.0b6 -> 144.0b9
-Date: Mon, 13 Oct 2025 15:10:54 +0000
-Message-ID: <448469.closed.1760368254@nixpkgs.nixlore.dev>
-In-Reply-To: <448469@nixpkgs.nixlore.dev>
-References: <448469@nixpkgs.nixlore.dev>
+Subject: Re: davinci-resolve: segfaulting
+Date: Mon, 13 Oct 2025 16:18:00 +0000
+Message-ID: <448456.c3398178239@nixpkgs.nixlore.dev>
+In-Reply-To: <448456@nixpkgs.nixlore.dev>
+References: <448456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448469
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3398178239
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Do you know why you have hipblas and rocblas in graphics.extraPackages? I don't think anything in nixpkgs intends to be loading ROCm's BLAS libraries through the runtime impure drivers link so I'm curious if you copied that from some specific guide.
