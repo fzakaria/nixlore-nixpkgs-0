@@ -1,15 +1,16 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: winboat
-Date: Sat, 11 Oct 2025 17:50:24 +0000
-Message-ID: <440321.c3393543456@nixpkgs.nixlore.dev>
-In-Reply-To: <440321@nixpkgs.nixlore.dev>
-References: <440321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Mon, 13 Oct 2025 12:39:08 +0000
+Message-ID: <440456.c3397362144@nixpkgs.nixlore.dev>
+In-Reply-To: <440456@nixpkgs.nixlore.dev>
+References: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440321#issuecomment-3393543456
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3397362144
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ppom0 #451068 pr is ready, do take a look
+I already linked it, but mentioning it again for visibility
+- [x] Fixes building cross compilers https://github.com/NixOS/nixpkgs/pull/445308
