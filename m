@@ -1,19 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
-Date: Mon, 13 Oct 2025 02:47:44 +0000
-Message-ID: <451229.r3329855069@nixpkgs.nixlore.dev>
-In-Reply-To: <451229@nixpkgs.nixlore.dev>
-References: <451229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd: Fix cross compilation
+Date: Mon, 13 Oct 2025 02:49:02 +0000
+Message-ID: <451531.c3395692554@nixpkgs.nixlore.dev>
+In-Reply-To: <451531@nixpkgs.nixlore.dev>
+References: <451531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#pullrequestreview-3329855069
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451531#issuecomment-3395692554
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested that the app can launch on aarch64-darwin.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Hm, need to figure out what to set for `--host-os` and `--host-os-version`
