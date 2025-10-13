@@ -1,17 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metapac: init at 0.9.3
-Date: Sun, 12 Oct 2025 22:04:23 +0000
-Message-ID: <428745.r3329601482@nixpkgs.nixlore.dev>
-In-Reply-To: <428745@nixpkgs.nixlore.dev>
-References: <428745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opengist: init module
+Date: Mon, 13 Oct 2025 08:17:52 +0000
+Message-ID: <428674.rc2425529492@nixpkgs.nixlore.dev>
+In-Reply-To: <428674.patch.5973dd62eb11@nixpkgs.nixlore.dev>
+References: <428674@nixpkgs.nixlore.dev> <428674.patch.5973dd62eb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428745#pullrequestreview-3329601482
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428674#discussion_r2425529492
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/development/opengist.nix b/nixos/modules/services/development/opengist.nix
+> @@ -0,0 +1,184 @@
+> [...]
+> +        Type = "simple";
+> +        ExecStart = "${lib.getExe cfg.package} --config ${configurationFile}";
+> +        Restart = "on-failure";
+> +        RestartSec = 300;
+> +        EnvironmentFile = cfg.environmentFiles;
+> +
+> +        # hardening
+> +        DynamicUser = true;
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+usually nixos services provide a user and group options to allow customising them. And by default create a "opengist" user for this case.
