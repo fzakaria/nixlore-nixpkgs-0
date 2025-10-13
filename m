@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages_3_4.nokogiri: use llvmPackages_19.stdenv
-Date: Mon, 13 Oct 2025 07:30:50 +0000
-Message-ID: <450512.closed.1760340650@nixpkgs.nixlore.dev>
-In-Reply-To: <450512@nixpkgs.nixlore.dev>
-References: <450512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seer: 2.5 -> 2.6
+Date: Mon, 13 Oct 2025 08:18:54 +0000
+Message-ID: <450292.c3396370138@nixpkgs.nixlore.dev>
+In-Reply-To: <450292@nixpkgs.nixlore.dev>
+References: <450292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450512
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450292#issuecomment-3396370138
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the PR.
+This has already been merged in  #449612.
