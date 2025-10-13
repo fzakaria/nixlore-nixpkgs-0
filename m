@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.pytest: don't wrap binaries"
-Date: Mon, 13 Oct 2025 02:32:24 +0000
-Message-ID: <451506.c3395671822@nixpkgs.nixlore.dev>
-In-Reply-To: <451506@nixpkgs.nixlore.dev>
-References: <451506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-mux-ctrl: fix for CMake 4
+Date: Mon, 13 Oct 2025 02:32:41 +0000
+Message-ID: <451059.merged.1760322761@nixpkgs.nixlore.dev>
+In-Reply-To: <451059@nixpkgs.nixlore.dev>
+References: <451059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451506#issuecomment-3395671822
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451059
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lf- sometimes hooks can have the wrong behavior on cross, and it's not clear why. I'm not an expert in the python hooks, so I wouldn't know without an extensive review.
+Merged into master as e870f7436d5f97fef6b8d2b16558a241674472df.
