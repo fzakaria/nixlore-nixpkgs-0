@@ -1,53 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.3
-Date: Sat, 11 Oct 2025 18:59:27 +0000
-Message-ID: <443247.c3393591122@nixpkgs.nixlore.dev>
-In-Reply-To: <443247@nixpkgs.nixlore.dev>
-References: <443247@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 15:16:35 +0000
+Message-ID: <443247.rc2426644246@nixpkgs.nixlore.dev>
+In-Reply-To: <443247.patch.34f24a429e19@nixpkgs.nixlore.dev>
+References: <443247@nixpkgs.nixlore.dev> <443247.patch.34f24a429e19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443247#issuecomment-3393591122
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443247#discussion_r2426644246
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/es/espanso/package.nix b/pkgs/by-name/es/espanso/package.nix
+> @@ -89,15 +90,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+>      substituteInPlace scripts/create_bundle.sh \
+>        --replace-fail target/mac/ $out/Applications/ \
+> -      --replace-fail /bin/echo ${coreutils}/bin/echo
+> +      --replace-fail /bin/echo ${coreutils}/bin/echo \
+> +      --replace-fail "target/aarch64-apple-darwin/release/espanso target/x86_64-apple-darwin/release/espanso" "${placeholder "out"}/bin/espanso"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 443247`
-Commit: [`d552c8886a659047a3bbe5a8b7d118c329c12e63`](https://github.com/NixOS/nixpkgs/commit/d552c8886a659047a3bbe5a8b7d118c329c12e63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d552c8886a659047a3bbe5a8b7d118c329c12e63..pull/443247/head))
-Merge: [`5c472a14590469468130d614a658586445629137`](https://github.com/NixOS/nixpkgs/commit/5c472a14590469468130d614a658586445629137)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18433128431
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- espanso
-- espanso-wayland
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- espanso
-- espanso-wayland
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- espanso (espanso-wayland)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- espanso (espanso-wayland)
+This is wrong. `create_bundle.sh` accepts an optional argument that is the path to the binary -- I added this logic specifically to make it easier for nixpkgs!
