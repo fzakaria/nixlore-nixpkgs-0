@@ -1,19 +1,15 @@
-From: "Kitt3120" <Kitt3120@users.noreply.github.com>
+From: "mochienya" <mochienya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocmPackages.hipblaslt: massively reduce peak disk space usage
-Date: Mon, 13 Oct 2025 20:45:48 +0000
-Message-ID: <451188.r3332997129@nixpkgs.nixlore.dev>
-In-Reply-To: <451188@nixpkgs.nixlore.dev>
-References: <451188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add mochienya
+Date: Mon, 13 Oct 2025 20:56:46 +0000
+Message-ID: <451372.c3399051847@nixpkgs.nixlore.dev>
+In-Reply-To: <451372@nixpkgs.nixlore.dev>
+References: <451372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451188#pullrequestreview-3332997129
-X-GitHub-Login: Kitt3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451372#issuecomment-3399051847
+X-GitHub-Login: mochienya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm not a maintainer, but this looks good to me, too. Well done!
-
-Reviewed-by: Kitt3120 <Kitt3120@users.noreply.github.com>
+the package isn't merged yet, it's the pr i mentioned
