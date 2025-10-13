@@ -1,19 +1,22 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "ralichkov" <ralichkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 20.0.0 -> 22.0.0, python3Packages.pyarrow: 20.0.0 -> 22.0.0
-Date: Sat, 11 Oct 2025 19:35:45 +0000
-Message-ID: <426611.c3393614820@nixpkgs.nixlore.dev>
-In-Reply-To: <426611@nixpkgs.nixlore.dev>
-References: <426611@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/glance.configFile AND/OR glance.extraConfig
+Date: Mon, 13 Oct 2025 21:21:39 +0000
+Message-ID: <426790.c3399106465@nixpkgs.nixlore.dev>
+In-Reply-To: <426790@nixpkgs.nixlore.dev>
+References: <426790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426611#issuecomment-3393614820
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426790#issuecomment-3399106465
+X-GitHub-Login: ralichkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Hi! `arrow-cpp` will soon fail to build on `staging-next` because it uses an old mimalloc version, which sets the CMake minimum version to 3.0. That is not supported by CMake 4 and, thus, the build will fail (see #445447).~~
+Hi. First, I'd like to thank @emilazy for looking into how Glance works in regards this particular issue.
+The suggested fix doesn't work as intended because the module already sets a default value for `glance.settings.pages`.
+What worked for me was to:
+1. Remove the `pages:` key from my YAML config to avoid duplication
+2. Set `services.glance.settings.pages = [ { "$include" = "${./glance.yml}"; ] }`
 
-~~This PR bumps the mimalloc version, skipping that problem altogether. So, it would be nice if this could be marked as "ready for review" :)~~
-
-EDIT: Nevermind, it appears that this problem only affects arrow-cpp < 20.0.0, such as ceph's arrow-cpp version, which is unrelated to this PR, sorry.
+But this is just awful. I agree that symlinks are not the way, but is there anything wrong with having it in-store?
+If not, I'm happy to work on a little fix for this.
