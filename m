@@ -1,55 +1,45 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] systemd: various improvements
-Date: Mon, 13 Oct 2025 20:39:01 +0000
-Message-ID: <451781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] systemd: use stripExclude instead of manual workaround
+Date: Mon, 13 Oct 2025 20:39:02 +0000
+Message-ID: <451781.patch.9a7c5c5eaad0@nixpkgs.nixlore.dev>
+In-Reply-To: <451781@nixpkgs.nixlore.dev>
+References: <451781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451781/commits/9a7c5c5eaad09d4c1cdc505ff41ac7b07f18b4a5
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various small improvements to the systemd derivation. See the commit messages for details.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451781
-base-commit: 2c9b97041319d493bfec76cc81fc83da51118c79
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 964ebdf07d2b..013ae4ef9df8 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -857,11 +857,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Avoid *.EFI binary stripping.
+   # At least on aarch64-linux strip removes too much from PE32+ files:
+   #   https://github.com/NixOS/nixpkgs/issues/169693
+-  # The hack is to move EFI file out of lib/ before doStrip run and return it
+-  # after doStrip run.
+-  preFixup = lib.optionalString withBootloader ''
+-    mv $out/lib/systemd/boot/efi $out/dont-strip-me
+-  '';
++  stripExclude = [ "lib/systemd/boot/efi/*" ];
+ 
+   # Wrap in the correct path for LUKS2 tokens.
+   postFixup =
+@@ -871,9 +867,6 @@ stdenv.mkDerivation (finalAttrs: {
+         wrapProgram $out/$f --prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib/cryptsetup
+       done
+     ''
+-    + lib.optionalString withBootloader ''
+-      mv $out/dont-strip-me $out/lib/systemd/boot/efi
+-    ''
+     + lib.optionalString withUkify ''
+       # To cross compile a derivation that builds a UKI with ukify, we need to wrap
+       # ukify with the correct binutils. When wrapping, no splicing happens so we
