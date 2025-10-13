@@ -1,53 +1,58 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.sedlex:_3.6_=E2=86=92_3.7?=
-Date: Mon, 13 Oct 2025 05:18:10 +0000
-Message-ID: <451562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.sedlex:_3.6_=E2=86=92_3.7?=
+Date: Mon, 13 Oct 2025 05:18:11 +0000
+Message-ID: <451562.patch.931d033e5978@nixpkgs.nixlore.dev>
+In-Reply-To: <451562@nixpkgs.nixlore.dev>
+References: <451562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451562/commits/931d033e5978a8eced3411ad465cbd373e5db39d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/ocaml-modules/sedlex/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451562
-base-commit: c082f966cc60548a85e573aa900b5245094281d3
+diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
+index 2a2235c14a6a..084a5d32b1c5 100644
+--- a/pkgs/development/ocaml-modules/sedlex/default.nix
++++ b/pkgs/development/ocaml-modules/sedlex/default.nix
+@@ -13,8 +13,8 @@ let
+   param =
+     if lib.versionAtLeast ppxlib.version "0.26.0" then
+       {
+-        version = "3.6";
+-        sha256 = "sha256-NiNqur7sce6dxictVB+saOC1c4N/EO/3Ici/icsGkIA=";
++        version = "3.7";
++        sha256 = "sha256-ucqrJkzS6cVogGUf1vU8oBpSryneMBqTjzxwsOi6Egs=";
+       }
+     else
+       {
+@@ -24,20 +24,20 @@ let
+ in
+ 
+ let
+-  unicodeVersion = "16.0.0";
++  unicodeVersion = "17.0.0";
+   baseUrl = "https://www.unicode.org/Public/${unicodeVersion}";
+ 
+   DerivedCoreProperties = fetchurl {
+     url = "${baseUrl}/ucd/DerivedCoreProperties.txt";
+-    sha256 = "sha256-OdNRYfKVRJf2ngi9uecBST9Haj0wIi3iACj+2jbB2r0=";
++    hash = "sha256-JMf+0RlcSC+q79XB5+uCHF7h+23gfs26pktWqZ2iLAg=";
+   };
+   DerivedGeneralCategory = fetchurl {
+     url = "${baseUrl}/ucd/extracted/DerivedGeneralCategory.txt";
+-    sha256 = "sha256-dnardVpB74IQhGAjhWnmCtZcGR3a/mGzbGdl7BNT8pM=";
++    hash = "sha256-1i5bq3DKdPCZND9xIk+gUcsf3WGhq0XASIxEz8C2EC4=";
+   };
+   PropList = fetchurl {
+     url = "${baseUrl}/ucd/PropList.txt";
+-    sha256 = "sha256-U9YUUI4qCyMFqKohzWDZk96TJs32WZNmDfzORQNUhYM=";
++    hash = "sha256-Ew3N3Kra8HEAi9/OHndD4E/fvJEIhvAX2fmskx2MZN0=";
+   };
+   atLeast31 = lib.versionAtLeast param.version "3.1";
+ in
