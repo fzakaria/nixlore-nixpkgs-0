@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scs: 3.2.8 -> 3.2.9
-Date: Mon, 13 Oct 2025 09:45:40 +0000
-Message-ID: <451448.merged.1760348740@nixpkgs.nixlore.dev>
-In-Reply-To: <451448@nixpkgs.nixlore.dev>
-References: <451448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tilt-ble: 0.3.1 -> 1.0.1
+Date: Mon, 13 Oct 2025 09:49:31 +0000
+Message-ID: <451488.r3330737814@nixpkgs.nixlore.dev>
+In-Reply-To: <451488@nixpkgs.nixlore.dev>
+References: <451488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451448
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451488#pullrequestreview-3330737814
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f6ed28cad4ea46e1f5f9427777bf4f9c8baf1bb.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
