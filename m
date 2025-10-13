@@ -1,15 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chez: unconditional runtime crash on Darwin architectures
-Date: Mon, 13 Oct 2025 16:02:33 +0000
-Message-ID: <451203.closed.1760371353@nixpkgs.nixlore.dev>
-In-Reply-To: <451203@nixpkgs.nixlore.dev>
-References: <451203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.impit: init at 0.7.1
+Date: Mon, 13 Oct 2025 16:03:23 +0000
+Message-ID: <451542.rc2426752930@nixpkgs.nixlore.dev>
+In-Reply-To: <451542.patch.1f3ae303363f@nixpkgs.nixlore.dev>
+References: <451542@nixpkgs.nixlore.dev> <451542.patch.1f3ae303363f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451203
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542#discussion_r2426752930
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/impit/default.nix b/pkgs/development/python-modules/impit/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +  RUSTFLAGS = "--cfg reqwest_unstable";
+> +  nativeBuildInputs = [
+> +    rustPlatform.cargoSetupHook
+> +    rustPlatform.maturinBuildHook
+> +    cargo
+> +    rustc
+> +    perl
+
+Why do we need perl?
