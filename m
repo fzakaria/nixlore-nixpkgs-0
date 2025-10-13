@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-iconbrowser: 8.0.0 -> 8.1.0
-Date: Mon, 13 Oct 2025 12:51:56 +0000
-Message-ID: <451516.merged.1760359916@nixpkgs.nixlore.dev>
-In-Reply-To: <451516@nixpkgs.nixlore.dev>
-References: <451516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.2.0.5 -> 6.2.2.3
+Date: Mon, 13 Oct 2025 12:54:40 +0000
+Message-ID: <451369.c3397418240@nixpkgs.nixlore.dev>
+In-Reply-To: <451369@nixpkgs.nixlore.dev>
+References: <451369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451516
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451369#issuecomment-3397418240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1793a15bf77ff5865675c656f6b8fe1a596d926.
+We first need to merge #439975
