@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-psycopg2: 2.9.21.20250915 -> 2.9.21.20251012
-Date: Mon, 13 Oct 2025 16:28:39 +0000
-Message-ID: <451719.patch.e449a850f218@nixpkgs.nixlore.dev>
-In-Reply-To: <451719@nixpkgs.nixlore.dev>
-References: <451719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.11.6
+Date: Mon, 13 Oct 2025 16:30:03 +0000
+Message-ID: <451589.rc2426811683@nixpkgs.nixlore.dev>
+In-Reply-To: <451589.patch.79bb7abd7a42@nixpkgs.nixlore.dev>
+References: <451589@nixpkgs.nixlore.dev> <451589.patch.79bb7abd7a42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451719/commits/e449a850f218b3cb5ea309fcce7e9994ab964c84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451589#discussion_r2426811683
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-psycopg2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+> @@ -60,7 +61,14 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  nativeCheckInputs = [
+> +    cacert
+> +    cmake
+> +    rustPlatform.bindgenHook
+> +  ];
+> +
+> +  # disable warnings as errors for aws-lc-sys in checkPhase
+> +  NIX_CFLAGS_COMPILE = "-Wno-error";
 
-diff --git a/pkgs/development/python-modules/types-psycopg2/default.nix b/pkgs/development/python-modules/types-psycopg2/default.nix
-index 4f045d523e23..0315fad8ecbd 100644
---- a/pkgs/development/python-modules/types-psycopg2/default.nix
-+++ b/pkgs/development/python-modules/types-psycopg2/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-psycopg2";
--  version = "2.9.21.20250915";
-+  version = "2.9.21.20251012";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_psycopg2";
-     inherit version;
--    hash = "sha256-v+uPVMMkkOe17cRiFatBY2kxkryQQHtKAjgi3pI59cg=";
-+    hash = "sha256-TNr9OJJ9oM/eSYBPOauFr9nG6cSSgA5C8fDBobAxKTU=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+  env.NIX_CFLAGS_COMPILE = "-Wno-error";
+```
