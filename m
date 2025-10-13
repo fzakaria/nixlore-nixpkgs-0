@@ -1,30 +1,17 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tini: add patch for cmake minimum version
-Date: Mon, 13 Oct 2025 13:09:11 +0000
-Message-ID: <451640.c3397469637@nixpkgs.nixlore.dev>
-In-Reply-To: <451640@nixpkgs.nixlore.dev>
-References: <451640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sedlex:_3.6_=E2=86=92_3.7?=
+Date: Mon, 13 Oct 2025 13:09:41 +0000
+Message-ID: <451562.r3331580212@nixpkgs.nixlore.dev>
+In-Reply-To: <451562@nixpkgs.nixlore.dev>
+References: <451562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451640#issuecomment-3397469637
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451562#pullrequestreview-3331580212
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't see that there is a `docker-tini` derivation that uses a different revision. The second commit unsets the patches for `docker-tini` so there are no failing packages anymore.
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451640`
-Commit: `12828f1fa027d9b09bbec49b3a553263514c9aed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- tini
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
