@@ -1,52 +1,18 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: fix executables built for ghcjs
-Date: Mon, 13 Oct 2025 02:17:06 +0000
-Message-ID: <451527.patch.cac97ad6f645@nixpkgs.nixlore.dev>
-In-Reply-To: <451527@nixpkgs.nixlore.dev>
-References: <451527@nixpkgs.nixlore.dev>
+Subject: Re: chez: unconditional runtime crash on Darwin architectures
+Date: Mon, 13 Oct 2025 02:18:35 +0000
+Message-ID: <451203.c3395655740@nixpkgs.nixlore.dev>
+In-Reply-To: <451203@nixpkgs.nixlore.dev>
+References: <451203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451527/commits/cac97ad6f645c2e6901ea31e031ceeff806f7d3d
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451203#issuecomment-3395655740
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/common-hadrian.nix     |  4 ++++
- .../compilers/ghc/export-heap-methods.patch           | 11 +++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/compilers/ghc/export-heap-methods.patch
+So it reads the version here:
+https://github.com/cisco/ChezScheme/blob/fdf6b3f5d069bf53082bb827f46714f2de8f11f5/c/scheme.c#L648-L681
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 2ab244baf9f2..bac31615c602 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -239,6 +239,10 @@
-           hash = "sha256-sb+AHdkGkCu8MW0xoQIpD5kEc0zYX8udAMDoC+TWc0Q=";
-         })
-       ]
-+      ++ lib.optionals stdenv.targetPlatform.isGhcjs [
-+        # https://gitlab.haskell.org/ghc/ghc/-/issues/26290
-+        ./export-heap-methods.patch
-+      ]
-       # Prevents passing --hyperlinked-source to haddock. Note that this can
-       # be configured via a user defined flavour now. Unfortunately, it is
-       # impossible to import an existing flavour in UserSettings, so patching
-diff --git a/pkgs/development/compilers/ghc/export-heap-methods.patch b/pkgs/development/compilers/ghc/export-heap-methods.patch
-new file mode 100644
-index 000000000000..ff4ce1263aee
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/export-heap-methods.patch
-@@ -0,0 +1,11 @@
-+diff --git a/rts/js/mem.js b/rts/js/mem.js
-+index 44c5c37ac4..1f150c5d55 100644
-+--- a/rts/js/mem.js
-++++ b/rts/js/mem.js
-+@@ -1,5 +1,5 @@
-+ //#OPTIONS:CPP
-+-//#OPTIONS:EMCC:EXPORTED_RUNTIME_METHODS=addFunction,removeFunction,getEmptyTableSlot
-++//#OPTIONS:EMCC:EXPORTED_RUNTIME_METHODS=addFunction,removeFunction,getEmptyTableSlot,HEAP8,HEAPU8
-+ 
-+ // #define GHCJS_TRACE_META 1
-+ 
+Where it first checks the file's magic number, then the version
