@@ -1,80 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] python3Packages.pygnuutils: init at 0.1.1
-Date: Mon, 13 Oct 2025 03:47:42 +0000
-Message-ID: <451546.patch.72d1a8aeb004@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] python3Packages.inquirer3: init at 0.6.1
+Date: Mon, 13 Oct 2025 03:47:43 +0000
+Message-ID: <451546.patch.d857e97037cc@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/72d1a8aeb004c6eca7389fe8ee788606ffa76cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/d857e97037cc57bb8a78a6d7f41277bb05d68208
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygnuutils/default.nix     | 41 +++++++++++++++++++
+ .../python-modules/inquirer3/default.nix      | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygnuutils/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/inquirer3/default.nix
 
-diff --git a/pkgs/development/python-modules/pygnuutils/default.nix b/pkgs/development/python-modules/pygnuutils/default.nix
+diff --git a/pkgs/development/python-modules/inquirer3/default.nix b/pkgs/development/python-modules/inquirer3/default.nix
 new file mode 100644
-index 000000000000..fe57938210e5
+index 000000000000..949c7513141c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygnuutils/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/inquirer3/default.nix
+@@ -0,0 +1,47 @@
 +{
++  blessed,
 +  buildPythonPackage,
-+  click,
++  editor,
 +  fetchFromGitHub,
 +  lib,
++  pexpect,
++  poetry-core,
 +  pytestCheckHook,
-+  setuptools,
++  readchar,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pygnuutils";
-+  version = "0.1.1";
++  pname = "inquirer3";
++  version = "0.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "matan1008";
-+    repo = "pygnuutils";
++    owner = "guysalt";
++    repo = "python-inquirer3";
 +    tag = "v${version}";
-+    hash = "sha256-RySqq1V6ad3W53Rp/ZweMPnbM7C3RDm3b6KV/FKQyW0=";
++    hash = "sha256-IReJlwVgjTlTlD0xTVWrzQ0ITvCQvPJ86zCmffaoPk4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    click
++    blessed
++    editor
++    readchar
 +  ];
 +
-+  pythonImportsCheck = [ "pygnuutils" ];
++  pythonImportsCheck = [ "inquirer3" ];
 +
 +  nativeCheckInputs = [
++    pexpect
 +    pytestCheckHook
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/matan1008/pygnuutils/releases/tag/${src.tag}";
-+    description = "Pure python implementation for GNU utils";
-+    homepage = "https://github.com/matan1008/pygnuutils";
-+    license = lib.licenses.gpl3Only;
++    changelog = "https://github.com/guysalt/python-inquirer3/releases/tag/${src.tag}";
++    description = "Collection of common interactive command line user interfaces, based on Inquirer.js";
++    homepage = "https://github.com/guysalt/python-inquirer3";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7cb51df0a7d..180e30bd3a19 100644
+index 180e30bd3a19..71c3607f35f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13164,6 +13164,8 @@ self: super: with self; {
+@@ -7151,6 +7151,8 @@ self: super: with self; {
  
-   pygnmi = callPackage ../development/python-modules/pygnmi { };
+   inquirer = callPackage ../development/python-modules/inquirer { };
  
-+  pygnuutils = callPackage ../development/python-modules/pygnuutils { };
++  inquirer3 = callPackage ../development/python-modules/inquirer3 { };
 +
-   pygobject-stubs = callPackage ../development/python-modules/pygobject-stubs { };
+   inquirerpy = callPackage ../development/python-modules/inquirerpy { };
  
-   pygobject3 = callPackage ../development/python-modules/pygobject/3.nix {
+   inscriptis = callPackage ../development/python-modules/inscriptis { };
