@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hdf5plugin: 5.1.0 -> 6.0.0
-Date: Mon, 13 Oct 2025 01:36:12 +0000
-Message-ID: <451521.patch.3f18c8923ade@nixpkgs.nixlore.dev>
-In-Reply-To: <451521@nixpkgs.nixlore.dev>
-References: <451521@nixpkgs.nixlore.dev>
+Subject: Re: chez: unconditional runtime crash on Darwin architectures
+Date: Mon, 13 Oct 2025 01:39:15 +0000
+Message-ID: <451203.c3395609784@nixpkgs.nixlore.dev>
+In-Reply-To: <451203@nixpkgs.nixlore.dev>
+References: <451203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451521/commits/3f18c8923ade736f3d822b2d8f56dabbb813c06f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451203#issuecomment-3395609784
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hdf5plugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ok maybe a stupid question, but if you run `nix build nixpkgs#chez` then `ls -R result` are there any `*.boot` files in the directory tree? Should be somewhere like `result/lib/csv10.20/tarm64osx/scheme.boot`
 
-diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
-index 29fee28b2d25..56053f889a4f 100644
---- a/pkgs/development/python-modules/hdf5plugin/default.nix
-+++ b/pkgs/development/python-modules/hdf5plugin/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "hdf5plugin";
--  version = "5.1.0";
-+  version = "6.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "silx-kit";
-     repo = "hdf5plugin";
-     tag = "v${version}";
--    hash = "sha256-12OWsNZfKToNLyokNrwgPc7WRISJI4nRA0J/zwgCZwI=";
-+    hash = "sha256-LW6rY+zLta4hENBbTll+1amf9TYJiuAumwzgpk1LZ3M=";
-   };
- 
-   build-system = [
+Hydra logs imply that they are installed with 
+```log
+makefiles/installsh -o "" -g "" -m 444 tarm64osx/boot/tarm64osx/petite.boot /nix/store/39ca2vhql903as75kj7bwg8wkbr05ffi-chez-scheme-10.2.0/lib/csv10.2.0/tarm64osx/petite.boot
+makefiles/installsh -o "" -g "" -m 444 tarm64osx/boot/tarm64osx/scheme.boot /nix/store/39ca2vhql903as75kj7bwg8wkbr05ffi-chez-scheme-10.2.0/lib/csv10.2.0/tarm64osx/scheme.boot
+```
