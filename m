@@ -1,82 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] python3Packages.opack2: init at 0.0.1
-Date: Mon, 13 Oct 2025 03:47:50 +0000
-Message-ID: <451546.patch.c8a155163bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] python3Packages.pytun-pmd3: init at 3.0.2
+Date: Mon, 13 Oct 2025 03:47:51 +0000
+Message-ID: <451546.patch.7e40f18735a0@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/c8a155163bedb6d8a37e5bd928cf4492f9ef2848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/7e40f18735a0e0e8fbe66aeed7f92d898cb95e06
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opack2/default.nix         | 43 +++++++++++++++++++
+ .../python-modules/pytun-pmd3/default.nix     | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/opack2/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytun-pmd3/default.nix
 
-diff --git a/pkgs/development/python-modules/opack2/default.nix b/pkgs/development/python-modules/opack2/default.nix
+diff --git a/pkgs/development/python-modules/pytun-pmd3/default.nix b/pkgs/development/python-modules/pytun-pmd3/default.nix
 new file mode 100644
-index 000000000000..d2d4830cede0
+index 000000000000..14dc2052fa59
 --- /dev/null
-+++ b/pkgs/development/python-modules/opack2/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/pytun-pmd3/default.nix
+@@ -0,0 +1,38 @@
 +{
-+  arrow,
 +  buildPythonPackage,
-+  construct,
 +  fetchFromGitHub,
 +  lib,
-+  pytestCheckHook,
 +  setuptools,
++  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "opack2";
-+  version = "0.0.1";
++  pname = "pytun-pmd3";
++  version = "3.0.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "doronz88";
-+    repo = "opack2";
++    repo = "pytun-pmd3";
 +    tag = "v${version}";
-+    hash = "sha256-7kRR4KOR3Wrya2YE8nL5laXrsnI1lSVZMBEij44J+T0=";
++    hash = "sha256-3x+z+O6isgVRbPK+INfG5nG/+Tb2CWvPHg4TosH91so=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    arrow
-+    construct
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
 +
-+  pythonImportsCheck = [ "opack2" ];
++  pythonImportsCheck = [ "pytun_pmd3" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # upstream has no tests
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/doronz88/opack2/releases/tag/${src.tag}";
-+    description = "Python library for parsing the opack format";
-+    homepage = "https://github.com/doronz88/opack2";
-+    license = lib.licenses.gpl3Plus;
++    changelog = "https://github.com/doronz88/pytun-pmd3/releases/tag/${src.tag}";
++    description = "TUN/TAP wrapper for Python with Darwin support";
++    homepage = "https://github.com/doronz88/pytun-pmd3";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08f06f24775d..fc1b7c498d7f 100644
+index fc1b7c498d7f..3b2591b82997 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10946,6 +10946,8 @@ self: super: with self; {
+@@ -15362,6 +15362,8 @@ self: super: with self; {
  
-   oocsi = callPackage ../development/python-modules/oocsi { };
+   pytun = callPackage ../development/python-modules/pytun { };
  
-+  opack2 = callPackage ../development/python-modules/opack2 { };
++  pytun-pmd3 = callPackage ../development/python-modules/pytun-pmd3 { };
 +
-   opaque = callPackage ../development/python-modules/opaque { };
+   pyturbojpeg = callPackage ../development/python-modules/pyturbojpeg { };
  
-   opcua-widgets = callPackage ../development/python-modules/opcua-widgets { };
+   pytweening = callPackage ../development/python-modules/pytweening { };
