@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wownero: fix build with cmake4
-Date: Mon, 13 Oct 2025 17:21:00 +0000
-Message-ID: <451350.r3332449662@nixpkgs.nixlore.dev>
-In-Reply-To: <451350@nixpkgs.nixlore.dev>
-References: <451350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsinfo: 0.1.49 -> 0.1.50
+Date: Mon, 13 Oct 2025 17:21:52 +0000
+Message-ID: <451432.c3398424789@nixpkgs.nixlore.dev>
+In-Reply-To: <451432@nixpkgs.nixlore.dev>
+References: <451432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451350#pullrequestreview-3332449662
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451432#issuecomment-3398424789
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
