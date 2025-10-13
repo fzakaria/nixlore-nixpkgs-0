@@ -1,55 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lightgbm: fix dll discovery
-Date: Mon, 13 Oct 2025 09:40:53 +0000
-Message-ID: <451614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lightgbm: fix dll discovery
+Date: Mon, 13 Oct 2025 09:40:54 +0000
+Message-ID: <451614.patch.bcf3d9a08d2e@nixpkgs.nixlore.dev>
+In-Reply-To: <451614@nixpkgs.nixlore.dev>
+References: <451614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451614/commits/bcf3d9a08d2e0976d1250fd0a4a5eaa7d8b04188
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @teh
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/lightgbm/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451614
-base-commit: 6cfbd700ca582317f27f8030533b134235c419a1
+diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
+index a1d1b3663c29..c7f154d8a9c8 100644
+--- a/pkgs/development/python-modules/lightgbm/default.nix
++++ b/pkgs/development/python-modules/lightgbm/default.nix
+@@ -55,6 +55,18 @@ buildPythonPackage rec {
+     hash = "sha256-yxxZcg61aTicC6dNFPUjUbVzr0ifIwAyocnzFPi6t/4=";
+   };
+ 
++  # Patch dll search path to fix proper discovery of lib_lightgbm.so
++  #   Exception: Cannot find lightgbm library file in following paths:
++  # /nix/store/...-python3.13-lightgbm-4.6.0/lib/python3.13/site-packages/lib_lightgbm.so
++  # /nix/store/...-python3.13-lightgbm-4.6.0/lib/python3.13/site-packages/lightgbm/bin/lib_lightgbm.so
++  # /nix/store/...-python3.13-lightgbm-4.6.0/lib/python3.13/site-packages/lightgbm/lib/lib_lightgbm.so
++  postPatch = ''
++    substituteInPlace lightgbm/libpath.py \
++      --replace-fail \
++        'curr_path.parents[0] / "lib",' \
++        'curr_path.parents[1] / "lib",'
++  '';
++
+   build-system = [
+     scikit-build-core
+   ];
