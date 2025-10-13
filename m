@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.osmc-skin: 20.1.0 -> 21.1.1; unbreak
-Date: Mon, 13 Oct 2025 14:41:16 +0000
-Message-ID: <451522.merged.1760366476@nixpkgs.nixlore.dev>
-In-Reply-To: <451522@nixpkgs.nixlore.dev>
-References: <451522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clidle: init at 0.1.0
+Date: Mon, 13 Oct 2025 14:44:48 +0000
+Message-ID: <451465.c3397827546@nixpkgs.nixlore.dev>
+In-Reply-To: <451465@nixpkgs.nixlore.dev>
+References: <451465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451522
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451465#issuecomment-3397827546
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78c9baf72eea1e60a52faf255741ffa257799757.
+> Sorry, do you want me to squash this into [cd2f86c](https://github.com/NixOS/nixpkgs/commit/cd2f86cc3e8bcfe8e7a12864741748730c8f9891)?
+
+yes, no separate commits
