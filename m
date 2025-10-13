@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tyro: 0.9.32 -> 0.9.35
-Date: Mon, 13 Oct 2025 20:07:20 +0000
-Message-ID: <451771.patch.3b5c8974905e@nixpkgs.nixlore.dev>
-In-Reply-To: <451771@nixpkgs.nixlore.dev>
-References: <451771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: fix compilation for esp-idf framework devices
+Date: Mon, 13 Oct 2025 20:08:25 +0000
+Message-ID: <451760.rc2427243090@nixpkgs.nixlore.dev>
+In-Reply-To: <451760.patch.58ff8a7e7213@nixpkgs.nixlore.dev>
+References: <451760@nixpkgs.nixlore.dev> <451760.patch.58ff8a7e7213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451771/commits/3b5c8974905e590c06773a6fb832bdfec411c7e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451760#discussion_r2427243090
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tyro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+> @@ -76,10 +79,6 @@ python.pkgs.buildPythonApplication rec {
+>    # Remove esptool and platformio from requirements
+>    env.ESPHOME_USE_SUBPROCESS = "";
+>  
+> -  # esphome has optional dependencies it does not declare, they are
+> -  # loaded when certain config blocks are used.
+> -  # They have validation functions like:
+> -  # - validate_cryptography_installed for the wifi component
 
-diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
-index 55aea03edbd9..cc9a2665cd74 100644
---- a/pkgs/development/python-modules/tyro/default.nix
-+++ b/pkgs/development/python-modules/tyro/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "tyro";
--  version = "0.9.32";
-+  version = "0.9.35";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "brentyi";
-     repo = "tyro";
-     tag = "v${version}";
--    hash = "sha256-Tp94PSJmVgMnJjf1xBq8JUtHhSZPK135h9F3QzPyWa0=";
-+    hash = "sha256-W1AtdZslaQ+lBR8vTmiq+MprDjqXc8fSWZ/63mS2obY=";
-   };
- 
-   build-system = [ hatchling ];
+Why was this deleted?
