@@ -1,15 +1,17 @@
-From: "monk3yd" <monk3yd@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.browserforge: fix browserforge 1.2.3
-Date: Mon, 13 Oct 2025 04:36:05 +0000
-Message-ID: <451545.closed.1760330165@nixpkgs.nixlore.dev>
-In-Reply-To: <451545@nixpkgs.nixlore.dev>
-References: <451545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromit-mpx: fix build on CMake 4.0
+Date: Mon, 13 Oct 2025 04:36:24 +0000
+Message-ID: <451113.r3329945296@nixpkgs.nixlore.dev>
+In-Reply-To: <451113@nixpkgs.nixlore.dev>
+References: <451113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451545
-X-GitHub-Login: monk3yd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451113#pullrequestreview-3329945296
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
