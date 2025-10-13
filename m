@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Mon, 13 Oct 2025 11:32:02 +0000
-Message-ID: <451629.c3397131651@nixpkgs.nixlore.dev>
-In-Reply-To: <451629@nixpkgs.nixlore.dev>
-References: <451629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partup: init at 3.0.0
+Date: Mon, 13 Oct 2025 11:32:29 +0000
+Message-ID: <451643.c3397133417@nixpkgs.nixlore.dev>
+In-Reply-To: <451643@nixpkgs.nixlore.dev>
+References: <451643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451629#issuecomment-3397131651
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451643#issuecomment-3397133417
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 451629`
-Commit: `262f79583d109c9588a55cd01d58ad0aad9235bd`
+Command: `nixpkgs-review pr 451643`
+Commit: `f2f9c23aa8dd4056b560618417f1693cad9528ef`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 30 packages built:
+  :white_check_mark: 1 package built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-cloudfront
-- python312Packages.mypy-boto3-cloudfront.dist
-- python312Packages.mypy-boto3-glue
-- python312Packages.mypy-boto3-glue.dist
-- python312Packages.mypy-boto3-lambda
-- python312Packages.mypy-boto3-lambda.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-cloudfront
-- python313Packages.mypy-boto3-cloudfront.dist
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-glue.dist
-- python313Packages.mypy-boto3-lambda
-- python313Packages.mypy-boto3-lambda.dist
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-rds.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- partup
