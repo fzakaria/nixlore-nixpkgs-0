@@ -1,29 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.11.6
-Date: Mon, 13 Oct 2025 16:30:03 +0000
-Message-ID: <451589.rc2426811683@nixpkgs.nixlore.dev>
-In-Reply-To: <451589.patch.79bb7abd7a42@nixpkgs.nixlore.dev>
-References: <451589@nixpkgs.nixlore.dev> <451589.patch.79bb7abd7a42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: 1.6.00.4464 -> 25255.703.3981.5698
+Date: Mon, 13 Oct 2025 16:30:37 +0000
+Message-ID: <451707.c3398217334@nixpkgs.nixlore.dev>
+In-Reply-To: <451707@nixpkgs.nixlore.dev>
+References: <451707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451589#discussion_r2426811683
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451707#issuecomment-3398217334
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-> @@ -60,7 +61,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +  nativeCheckInputs = [
-> +    cacert
-> +    cmake
-> +    rustPlatform.bindgenHook
-> +  ];
-> +
-> +  # disable warnings as errors for aws-lc-sys in checkPhase
-> +  NIX_CFLAGS_COMPILE = "-Wno-error";
+## `nixpkgs-review` result
 
-```suggestion
-  env.NIX_CFLAGS_COMPILE = "-Wno-error";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451707`
+Commit: `7735258f8a8b809af52fc79ffe273040f0ee26a3`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams
