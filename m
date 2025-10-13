@@ -1,26 +1,34 @@
-From: "monk3yd" <monk3yd@users.noreply.github.com>
+From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add python maturin package
-Date: Mon, 13 Oct 2025 03:34:32 +0000
-Message-ID: <451541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add monk3yd
+Date: Mon, 13 Oct 2025 03:34:33 +0000
+Message-ID: <451541.patch.136743174843@nixpkgs.nixlore.dev>
+In-Reply-To: <451541@nixpkgs.nixlore.dev>
+References: <451541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451541/commits/136743174843da4e7c91399eda790008efade667
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impit client dependency. Impit is a rust http client used by crawlee.
-
-https://github.com/pyo3/maturin
-Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages
-
-- Built on platform:
-  - [x] x86_64-linux
-
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451541
-base-commit: cadc488d4a19800a83ae1f671da4aeb591bbabec
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c585e3bebb09..d0e257cebf2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17303,6 +17303,11 @@
+     githubId = 20619776;
+     name = "moni";
+   };
++  monk3yd = {
++    name = "monk3yd";
++    github = "monk3yd";
++    githubId = 59047243;
++  };
+   monkieeboi = {
+     name = "MonkieeBoi";
+     github = "MonkieeBoi";
