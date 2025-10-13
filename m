@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.201.0 -> 3.202.0
-Date: Mon, 13 Oct 2025 20:18:50 +0000
-Message-ID: <451597.r3332941031@nixpkgs.nixlore.dev>
-In-Reply-To: <451597@nixpkgs.nixlore.dev>
-References: <451597@nixpkgs.nixlore.dev>
+Subject: Re: mesa: `wayland-client` linked in executable is incompatible with Mesa driver in NixOS
+Date: Mon, 13 Oct 2025 20:19:14 +0000
+Message-ID: <451770.c3398938585@nixpkgs.nixlore.dev>
+In-Reply-To: <451770@nixpkgs.nixlore.dev>
+References: <451770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451597#pullrequestreview-3332941031
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451770#issuecomment-3398938585
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> That is a known ABI break in upstream libwayland.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+What do you mean? To my knowledge, it's just a new API that Mesa is eager to use.
+
+> Nothing we can do here, really.
+
+Would it be posssible to manually compile in the fallback? I.e. make `mesa` support older `wayland-client` versions? Mesa hasn't done anything wrong here because it conditionally depends on `wayland-client` having it. We're kind of enabling this to happen by having two versions of wayland-client in the same closure.
+
+https://gitlab.freedesktop.org/mesa/mesa/-/blob/fb8f0794ea6e9ae6fce96570c5259bbf1fb54924/meson.build#L2017-2022
