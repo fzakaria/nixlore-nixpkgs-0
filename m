@@ -1,53 +1,59 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.tumbler: 4.20.0 -> 4.20.1
-Date: Mon, 13 Oct 2025 15:55:53 +0000
-Message-ID: <451712.patch.9b69d4f3be42@nixpkgs.nixlore.dev>
-In-Reply-To: <451712@nixpkgs.nixlore.dev>
-References: <451712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bacon: 3.18.0 -> 3.19.0
+Date: Mon, 13 Oct 2025 15:55:55 +0000
+Message-ID: <451713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451712/commits/9b69d4f3be4249d06fba25284f1fcda5d3965e80
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451713
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/tumbler/-/compare/tumbler-4.20.0...tumbler-4.20.1
----
- pkgs/desktops/xfce/core/tumbler/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/tumbler/default.nix b/pkgs/desktops/xfce/core/tumbler/default.nix
-index 4a569bbbfb09..ff7b9cceda6e 100644
---- a/pkgs/desktops/xfce/core/tumbler/default.nix
-+++ b/pkgs/desktops/xfce/core/tumbler/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   mkXfceDerivation,
--  fetchpatch,
-   ffmpegthumbnailer,
-   gdk-pixbuf,
-   glib,
-@@ -22,19 +21,9 @@
- mkXfceDerivation {
-   category = "xfce";
-   pname = "tumbler";
--  version = "4.20.0";
-+  version = "4.20.1";
- 
--  sha256 = "sha256-GmEMdG8Ikd4Tq/1ntCHiN0S7ehUXqzMX7OtXsycLd6E=";
--
--  patches = [
--    # Fixes PDF previews staying low resolution
--    # https://gitlab.xfce.org/xfce/tumbler/-/merge_requests/35
--    (fetchpatch {
--      name = "only-use-embedded-pdf-thumbnail-if-resolution-suffices.patch";
--      url = "https://gitlab.xfce.org/xfce/tumbler/-/commit/69a704e0f4e622861ce4007f6f3f4f6f6b962689.patch";
--      hash = "sha256-aFJoWWzTaikqCw6C1LH+BFxst/uKkOGT1QK9Mx8/8/c=";
--    })
--  ];
-+  sha256 = "sha256-p4lAFNvCakqrsDa2FP0xbc/khx6eYqAlHwWkk8yEB7Y=";
- 
-   buildInputs = [
-     libxfce4util
+## Things done
+
+Diff: https://github.com/Canop/bacon/compare/v3.18.0...v3.19.0
+Changelog: https://github.com/Canop/bacon/blob/v3.19.0/CHANGELOG.md
+
+cc @FlorianFranzen @matthiasbeyer
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451713
+base-commit: 59fe6e0c5fa0ee360f979abb2433629d8f814715
