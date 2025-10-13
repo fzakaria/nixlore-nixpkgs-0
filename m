@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fountains: 3.0.0 -> 3.0.1
-Date: Mon, 13 Oct 2025 12:28:35 +0000
-Message-ID: <451656.c3397326597@nixpkgs.nixlore.dev>
-In-Reply-To: <451656@nixpkgs.nixlore.dev>
-References: <451656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyvicare: 2.52.0 -> 2.54.0
+Date: Mon, 13 Oct 2025 12:29:22 +0000
+Message-ID: <451655.c3397329323@nixpkgs.nixlore.dev>
+In-Reply-To: <451655@nixpkgs.nixlore.dev>
+References: <451655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451656#issuecomment-3397326597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451655#issuecomment-3397329323
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 451656`
-Commit: `772f368f7f74ce79a1e2eaa488a7d7e2e1d80ae2`
+Command: `nixpkgs-review pr 451655`
+Commit: `10195ef7c8c7c0309a7358ed66196dd41a4deccb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 5 packages built:
 
-- python312Packages.fe25519
-- python312Packages.fe25519.dist
-- python312Packages.fountains
-- python312Packages.fountains.dist
-- python312Packages.ge25519
-- python312Packages.ge25519.dist
-- python313Packages.fe25519
-- python313Packages.fe25519.dist
-- python313Packages.fountains
-- python313Packages.fountains.dist
-- python313Packages.ge25519
-- python313Packages.ge25519.dist
+- home-assistant-component-tests.vicare
+- python312Packages.pyvicare
+- python312Packages.pyvicare.dist
+- python313Packages.pyvicare
+- python313Packages.pyvicare.dist
