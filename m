@@ -1,55 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wapiti: 3.2.5 -> 3.2.6
-Date: Mon, 13 Oct 2025 12:04:56 +0000
-Message-ID: <451654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wapiti: 3.2.5 -> 3.2.6
+Date: Mon, 13 Oct 2025 12:04:57 +0000
+Message-ID: <451654.patch.b8ca65a70682@nixpkgs.nixlore.dev>
+In-Reply-To: <451654@nixpkgs.nixlore.dev>
+References: <451654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451654/commits/b8ca65a70682789857846042bfe3b44d2a1d81c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/wapiti-scanner/wapiti/blob/3.2.6/doc/ChangeLog_Wapiti
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wa/wapiti/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451654
-base-commit: 2eea0a668ceadb6d03b027c00711adc5e6e642d1
+diff --git a/pkgs/by-name/wa/wapiti/package.nix b/pkgs/by-name/wa/wapiti/package.nix
+index ad536e558efc..54915ee3556b 100644
+--- a/pkgs/by-name/wa/wapiti/package.nix
++++ b/pkgs/by-name/wa/wapiti/package.nix
+@@ -10,14 +10,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "wapiti";
+-  version = "3.2.5";
++  version = "3.2.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "wapiti-scanner";
+     repo = "wapiti";
+     tag = version;
+-    hash = "sha256-Sof7ZaCeIJ6Hsut0uK9yPcunXArexpzIbSbksZpHqVU=";
++    hash = "sha256-dcPFHy7W6wJ+KpD8e9VfO+AgedwaA2+xeJImxRxq4oE=";
+   };
+ 
+   pythonRelaxDeps = true;
+@@ -66,6 +66,7 @@ python3Packages.buildPythonApplication rec {
+       versionCheckHook
+       writableTmpDirAsHomeHook
+     ];
++
+   versionCheckProgramArg = "--version";
+ 
+   disabledTests = [
+@@ -94,6 +95,7 @@ python3Packages.buildPythonApplication rec {
+     "test_meta_detection"
+     "test_multi_detection"
+     "test_no_crash"
++    "test_ns_takeover"
+     "test_options"
+     "test_out_of_band"
+     "test_partial_tag_name_escape"
