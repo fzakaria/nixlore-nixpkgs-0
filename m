@@ -1,32 +1,19 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: 1.9.3-unstable-2025-09-10 -> 1.9.3-unstable-2025-10-12
-Date: Mon, 13 Oct 2025 07:09:48 +0000
-Message-ID: <451371.r3330216738@nixpkgs.nixlore.dev>
-In-Reply-To: <451371@nixpkgs.nixlore.dev>
-References: <451371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] draupnir: 2.6.1 -> 2.7.0
+Date: Mon, 13 Oct 2025 07:10:14 +0000
+Message-ID: <451509.r3330217748@nixpkgs.nixlore.dev>
+In-Reply-To: <451509@nixpkgs.nixlore.dev>
+References: <451509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451371#pullrequestreview-3330216738
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451509#pullrequestreview-3330217748
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451371`
-Commit: `3ad29d6dbb86490ff44f10262f6b7d2a069d74dc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ranger
-- ranger.dist
-
-Reviewed-by: dixslyf <dixslyf@users.noreply.github.com>
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
