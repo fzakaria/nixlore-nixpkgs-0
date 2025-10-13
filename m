@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keet: 2.4.1 -> 2.5.2
-Date: Sun, 12 Oct 2025 22:22:12 +0000
-Message-ID: <447337.r3329624976@nixpkgs.nixlore.dev>
-In-Reply-To: <447337@nixpkgs.nixlore.dev>
-References: <447337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: Fix RiscV cross-compile
+Date: Mon, 13 Oct 2025 07:25:33 +0000
+Message-ID: <447495.c3396195933@nixpkgs.nixlore.dev>
+In-Reply-To: <447495@nixpkgs.nixlore.dev>
+References: <447495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447337#pullrequestreview-3329624976
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447495#issuecomment-3396195933
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs fine, thanks!
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+those darwin failures above would appear to be unrelated (fails in `configurePhase`, whereas this PR only touches `buildPhase`).
