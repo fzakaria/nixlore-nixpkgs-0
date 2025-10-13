@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uniex: 0.1.8 -> 0.1.19
-Date: Mon, 13 Oct 2025 17:22:10 +0000
-Message-ID: <451406.c3398426040@nixpkgs.nixlore.dev>
-In-Reply-To: <451406@nixpkgs.nixlore.dev>
-References: <451406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wownero: fix build with cmake4
+Date: Mon, 13 Oct 2025 17:24:19 +0000
+Message-ID: <451350.merged.1760376259@nixpkgs.nixlore.dev>
+In-Reply-To: <451350@nixpkgs.nixlore.dev>
+References: <451350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451406#issuecomment-3398426040
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451350
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Merged into master as 5e108fda0737d6c171084b7a2699d85f42b4a3d3.
