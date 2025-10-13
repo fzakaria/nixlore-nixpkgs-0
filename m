@@ -1,29 +1,30 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Mon, 13 Oct 2025 22:06:57 +0000
-Message-ID: <445672.rc2427407511@nixpkgs.nixlore.dev>
-In-Reply-To: <445672.rc2426288417@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev> <445672.rc2426288417@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 22:11:23 +0000
+Message-ID: <445672.rc2427413294@nixpkgs.nixlore.dev>
+In-Reply-To: <445672.rc2373753816@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev> <445672.rc2373753816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2427407511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2427413294
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -282,6 +285,55 @@ let
-> [...]
-> +            PORT=$((5000 + $RANDOM % 5000))
-> +            (>&2 echo "---> Starting interpreter on port $PORT")
-> +            ${emulator.path} ${hostProxy} tmp $PORT &
-> +            (>&2 echo "---| interpreter should have started on $PORT")
-> +            RISERV_PID="$!"
-> +            ${buildProxy} $@ 127.0.0.1 "$PORT"
-> +            (>&2 echo "---> killing interpreter...")
-> +            kill $RISERV_PID
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -82,6 +82,9 @@ in
+>    haddock-library =
+>      assert super.haddock-library.version == "1.11.0";
+>      doJailbreak super.haddock-library;
+> +
+> +  libiserv = doJailbreak super.libiserv;
 
-Surprisingly, everything works just fine ~with~ without the `kill` . 
-I was keeping an eye on things with `watch "ps -e | grep qemu"` during a build and the `qemu-aarch64` entries were removed by themselves.
-I'm in favor of adding `trap "kill $RISERV_PID" EXIT INT QUIT TERM` or so but see no way to test I did it right
+> I guess that depends on how you call cabal2nix (?). Aka, if you do --compiler ghc-9.10 or so, then it should not?
+
+That worked
+
+> I think we should keep it marked as broken and use unmarkBroken in configuration-ghc-9.6.x.nix instead.
+
+Actually it's a core library in 9.6 and under, so we have a `libiserv = null` in there. 
+I just removed `libiserv` overrides
