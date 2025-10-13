@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: snowman
-Date: Mon, 13 Oct 2025 14:21:36 +0000
-Message-ID: <451676.c3397742499@nixpkgs.nixlore.dev>
-In-Reply-To: <451676@nixpkgs.nixlore.dev>
-References: <451676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitwatch: add message option
+Date: Mon, 13 Oct 2025 14:24:14 +0000
+Message-ID: <451681.c3397751837@nixpkgs.nixlore.dev>
+In-Reply-To: <451681@nixpkgs.nixlore.dev>
+References: <451681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451676#issuecomment-3397742499
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451681#issuecomment-3397751837
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- snowman has been removed from nixkpkgs: https://github.com/NixOS/nixpkgs/pull/451190
-> *The upstream repository has been wiped, the package is unmaintained, and it does not build anymore as of the CMake 3.5 compatibility drop. It should be resonably safe to assume that this will not make a comeback and would stay broken for good.*
+Could you add yourself to the maintainer list in a separate commit? Also, please prefix the other commit with `nixos/gitwatch` so it's obvious that it's the module that is being changed and not the package.
