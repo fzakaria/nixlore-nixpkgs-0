@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdegroot" <cdegroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/murmur: Apply more hardening options
-Date: Mon, 13 Oct 2025 13:12:21 +0000
-Message-ID: <449125.merged.1760361141@nixpkgs.nixlore.dev>
-In-Reply-To: <449125@nixpkgs.nixlore.dev>
-References: <449125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libvirt: replace lvm2 binary paths
+Date: Mon, 13 Oct 2025 13:12:34 +0000
+Message-ID: <449150.c3397481941@nixpkgs.nixlore.dev>
+In-Reply-To: <449150@nixpkgs.nixlore.dev>
+References: <449150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449125
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449150#issuecomment-3397481941
+X-GitHub-Login: cdegroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaddc655489569dfb8fffd02ed3fb5e6038c3d2e.
+Looks like I have more patching to do (there are more binaries that libvirt requires that aren't present), closing this one now, if I have time to upstream my changes properly once I have completed my setup changes, I'll open a new PR.
