@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.playwrightcapture: 1.33.0 -> 1.34.0
-Date: Mon, 13 Oct 2025 20:20:21 +0000
-Message-ID: <451766.r3332944083@nixpkgs.nixlore.dev>
-In-Reply-To: <451766@nixpkgs.nixlore.dev>
-References: <451766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{24,63,84}Binary: drop unnecessary libnuma dep
+Date: Mon, 13 Oct 2025 20:21:35 +0000
+Message-ID: <451699.c3398944251@nixpkgs.nixlore.dev>
+In-Reply-To: <451699@nixpkgs.nixlore.dev>
+References: <451699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451766#pullrequestreview-3332944083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451699#issuecomment-3398944251
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+This needs to resolve conflicts now.
