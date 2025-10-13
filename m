@@ -1,50 +1,60 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.osmc-skin: 20.1.0 -> 21.1.1; unbreak
-Date: Mon, 13 Oct 2025 01:41:41 +0000
-Message-ID: <451522.patch.a83bfa3f723d@nixpkgs.nixlore.dev>
-In-Reply-To: <451522@nixpkgs.nixlore.dev>
-References: <451522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tpm2: Fix FAPI directory permission setting
+Date: Mon, 13 Oct 2025 01:47:19 +0000
+Message-ID: <451523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451522/commits/a83bfa3f723d5e31e2dc64c27b8adf65faffc8e5
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451523
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/osmc/skin.osmc/compare/v20.1.0-August-update...v21.1.1-August-update
+Use `tssUser` option value for FAPI log directory user in systemd-tmpfiles rules, instead of hardcoding `tss`.
 
-Changelog: https://github.com/osmc/skin.osmc/blob/v21.1.1-August-update/Changelog.md
+If `security.tpm2.abrmd.enable = false` (default), `tssUser` is root.
+
+Fixes systemd-tmpfiles-resetup error:
+  /etc/tmpfiles.d/00-nixos.conf:<ln>: Failed to resolve user 'tss': No such process
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/video/kodi/addons/osmc-skin/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/osmc-skin/default.nix b/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
-index 0fddffde51f8..b45b7d51255c 100644
---- a/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
-+++ b/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
-@@ -6,13 +6,13 @@
- buildKodiAddon rec {
-   pname = "osmc-skin";
-   namespace = "skin.osmc";
--  version = "20.1.0";
-+  version = "21.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "osmc";
-     repo = namespace;
--    rev = "v20.1.0-August-update";
--    sha256 = "E/+gC7NlVRMaymeYMBO39/+rs0blDjr2zIROr24ekzQ=";
-+    tag = "v${version}-August-update";
-+    hash = "sha256-3BR6HfKefuyybDv9c/ZkkZMRDyWNZWpftulXyUAD9nY=";
-   };
- 
-   meta = with lib; {
-@@ -21,7 +21,5 @@ buildKodiAddon rec {
-     platforms = platforms.all;
-     maintainers = [ ];
-     license = licenses.cc-by-nc-sa-30;
--
--    broken = true; # no release for kodi 21
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451523
+base-commit: 10142ad11cb7d04bedbd5bbab1f5ffc8f1e9a49c
