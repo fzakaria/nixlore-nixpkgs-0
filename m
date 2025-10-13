@@ -1,12 +1,12 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.3
-Date: Mon, 13 Oct 2025 15:16:35 +0000
-Message-ID: <443247.rc2426644246@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 15:17:06 +0000
+Message-ID: <443247.rc2426645421@nixpkgs.nixlore.dev>
 In-Reply-To: <443247.patch.34f24a429e19@nixpkgs.nixlore.dev>
 References: <443247@nixpkgs.nixlore.dev> <443247.patch.34f24a429e19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443247#discussion_r2426644246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443247#discussion_r2426645421
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -      --replace-fail /bin/echo ${coreutils}/bin/echo
 > +      --replace-fail /bin/echo ${coreutils}/bin/echo \
 > +      --replace-fail "target/aarch64-apple-darwin/release/espanso target/x86_64-apple-darwin/release/espanso" "${placeholder "out"}/bin/espanso"
+>      patchShebangs scripts/create_bundle.sh
 
-This is wrong. `create_bundle.sh` accepts an optional argument that is the path to the binary -- I added this logic specifically to make it easier for nixpkgs!
+I think this can be removed; it uses the `/usr/bin/env` shebang, and we're specifying the `stdenv.shell` interpreter below anyway.
