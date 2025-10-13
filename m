@@ -1,51 +1,67 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp: make deterministic, fix output mismatches
-Date: Mon, 13 Oct 2025 19:22:11 +0000
-Message-ID: <451738.c3398769599@nixpkgs.nixlore.dev>
-In-Reply-To: <451738@nixpkgs.nixlore.dev>
-References: <451738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: fix compilation for esp-idf framework devices
+Date: Mon, 13 Oct 2025 19:23:32 +0000
+Message-ID: <451760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451738#issuecomment-3398769599
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451760
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #442676.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+~~WIP: Adds nixosTests to check compilation in the future.~~ Continued in #461102
 
-Command: `nixpkgs-review pr 451738`
-Commit: [`43d66cda3db79f6044674d676e4a12e39af1473a`](https://github.com/NixOS/nixpkgs/commit/43d66cda3db79f6044674d676e4a12e39af1473a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43d66cda3db79f6044674d676e4a12e39af1473a..pull/451738/head))
-Merge: [`922961dad8d50a4e11e595cea805aea2cad09d88`](https://github.com/NixOS/nixpkgs/commit/922961dad8d50a4e11e595cea805aea2cad09d88)
+Other changes:
+  - Update meta.description
+  - Use same python dependency everywhere
+  - Removes dependencies:
+    - python3.pkgs.requests
+    - python3.pkgs.protobuf
+    - python3.pkgs.packaging
+    - python3.pkgs.kconfiglib
+    - inetutils
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18475681357
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- amp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- amp
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- amp
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- amp
+GitHub: https://github.com/NixOS/nixpkgs/pull/451760
+base-commit: 0694704d486f8781c7784d6d2f3d08fbce4e1053
