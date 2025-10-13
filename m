@@ -1,15 +1,16 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chez: unconditional runtime crash on Darwin architectures
-Date: Mon, 13 Oct 2025 00:14:27 +0000
-Message-ID: <451203.c3395500231@nixpkgs.nixlore.dev>
-In-Reply-To: <451203@nixpkgs.nixlore.dev>
-References: <451203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: 2.6.1 -> 2.7.0
+Date: Mon, 13 Oct 2025 00:25:04 +0000
+Message-ID: <451415.c3395514622@nixpkgs.nixlore.dev>
+In-Reply-To: <451415@nixpkgs.nixlore.dev>
+References: <451415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451203#issuecomment-3395500231
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451415#issuecomment-3395514622
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to test out hopeful fixes. Will report back.
+@Sigmanificient I don't think I have access to the merge queue feature itself? I'm not sure how I'd go about using it.
+Though, let's get this merged, shall we, @NixOS/nixpkgs-merge-bot ?
