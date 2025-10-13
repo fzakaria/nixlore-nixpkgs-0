@@ -1,55 +1,74 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "Tim Van Baak" <tim.vanbaak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgit: init at 1.1.0
-Date: Mon, 13 Oct 2025 05:39:50 +0000
-Message-ID: <451566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgit: init at 1.1.0
+Date: Mon, 13 Oct 2025 05:39:51 +0000
+Message-ID: <451566.patch.d443501cb0c5@nixpkgs.nixlore.dev>
+In-Reply-To: <451566@nixpkgs.nixlore.dev>
+References: <451566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451566/commits/d443501cb0c57c5604aef8c0bfb39c91ebadb440
 X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`pgit`](https://pgit.pico.sh/) is a static site generator for git repositories, similar to `stagit`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pg/pgit/package.nix | 49 ++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/pg/pgit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451566
-base-commit: f9bdf8b7481339bba0f04f9b163a92961149a7fb
+diff --git a/pkgs/by-name/pg/pgit/package.nix b/pkgs/by-name/pg/pgit/package.nix
+new file mode 100644
+index 000000000000..e464b2e6a53d
+--- /dev/null
++++ b/pkgs/by-name/pg/pgit/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  runCommand,
++  git, # for passthru tests
++  pgit, # for passthru tests
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "pgit";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "picosh";
++    repo = "pgit";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-81ZiaY973+mGnYbDX+6fhe9NTYjQhWsvdpW0v42pasw=";
++  };
++
++  vendorHash = "sha256-in8GVcOlGsvmcbegJmYwvE0AVJhVJ83x1v3ymV0uTpg=";
++
++  passthru.tests.smoke =
++    runCommand "pgit-smoke-test"
++      {
++        buildInputs = [ git ];
++      }
++      ''
++        ${lib.getExe git} init -b smoke
++        ${lib.getExe git} config --local user.name "Nick Spackages"
++        ${lib.getExe git} config --local user.email "nixbld@localhost"
++        echo "Read me please" > README
++        ${lib.getExe git} add README
++        ${lib.getExe git} commit -m "First commit"
++        ${lib.getExe pgit} -desc "The description" -revs smoke -repo . -out ./public
++        grep "The description" ./public/index.html
++        grep "First commit" ./public/logs/smoke/index.html
++        grep "Read me please" ./public/tree/smoke/item/README.html
++        touch $out
++      '';
++
++  meta = with lib; {
++    description = "static site generator for git";
++    homepage = "https://pgit.pico.sh/";
++    license = licenses.mit;
++    mainProgram = "pgit";
++    maintainers = with maintainers; [ jaculabilis ];
++  };
++})
