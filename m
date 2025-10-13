@@ -1,29 +1,28 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ruby3.3-mathematical
-Date: Mon, 13 Oct 2025 08:47:46 +0000
-Message-ID: <451485.c3396468039@nixpkgs.nixlore.dev>
-In-Reply-To: <451485@nixpkgs.nixlore.dev>
-References: <451485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scs: 3.2.8 -> 3.2.9
+Date: Mon, 13 Oct 2025 08:59:00 +0000
+Message-ID: <451448.c3396510118@nixpkgs.nixlore.dev>
+In-Reply-To: <451448@nixpkgs.nixlore.dev>
+References: <451448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451485#issuecomment-3396468039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451448#issuecomment-3396510118
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cedric-lamalle can you try current master
+i keep getting segfaults on
 ```
-[kirillvr@hagi:~/nixpkgs]$ git show
-commit 557f25ca18370029c7f641a7f7dfcf5612687d23 (HEAD -> master, origin/master, origin/HEAD)
-Merge: 548791bebf4b bbfca0cdb7e4
-Author: Ivan Mincik <ivan.mincik@gmail.com>
-Date:   Mon Oct 13 08:41:06 2025 +0000
-
-    mapnik: 4.1.1 -> 4.1.2 (#446919)
-
-
-[kirillvr@hagi:~/nixpkgs]$ nix-build -A asciidoctor
-/nix/store/k5lv5cvdv9r4rk0rxdbhzy0iwh3wj4v1-asciidoctor-2.0.23
+ in console_main
+       >   File "/nix/store/ajd03hl68m7yyvlyrsp1p7bqadh3idz0-python3.12-pytest-8.4.1/lib/python3.12/site-packages/pytest/__main__.py", line 9 in <module>
+       >   File "<frozen runpy>", line 88 in _run_code
+       >   File "<frozen runpy>", line 198 in _run_module_as_main
+       > /nix/store/kfznk7max4giph7li1cnvzrqnlqvp49w-pytest-check-hook/nix-support/setup-hook: line 23:   610 Segmentation fault         (core dumped) /nix/store/27fr7ynpilzb7rzmay73g905jbl8br4a-python3-3.12.11/bin/python3.12 "${flagsArray[@]}"
+       For full logs, run:
+         nix log /nix/store/iknvz4hkdhq62jzfcqb6r69dsx06c1s0-python3.12-gym-0.26.2.drv
+error: Cannot build '/nix/store/rysjhxv2zakxvidp5pla9dbxskixc57w-python3.12-brax-0.13.0.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/qc4zzwk67fq56yzh8d113xp997lxw9x0-python3.12-brax-0.13.0
 ```
-this is on x86_64-linux
