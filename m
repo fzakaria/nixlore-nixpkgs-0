@@ -1,12 +1,12 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.impit: init at 0.7.1
-Date: Mon, 13 Oct 2025 04:09:50 +0000
-Message-ID: <451542.c3395791305@nixpkgs.nixlore.dev>
-In-Reply-To: <451542@nixpkgs.nixlore.dev>
-References: <451542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add python puccinialin package
+Date: Mon, 13 Oct 2025 04:10:25 +0000
+Message-ID: <451540.c3395792185@nixpkgs.nixlore.dev>
+In-Reply-To: <451540@nixpkgs.nixlore.dev>
+References: <451540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542#issuecomment-3395791305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451540#issuecomment-3395792185
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
