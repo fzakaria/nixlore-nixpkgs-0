@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "monk3yd" <monk3yd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chez: unconditional runtime crash on Darwin architectures
-Date: Mon, 13 Oct 2025 02:56:02 +0000
-Message-ID: <451203.c3395700193@nixpkgs.nixlore.dev>
-In-Reply-To: <451203@nixpkgs.nixlore.dev>
-References: <451203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add monk3yd
+Date: Mon, 13 Oct 2025 02:56:25 +0000
+Message-ID: <451534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451203#issuecomment-3395700193
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451534
+X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a patch to my PR, give that a try.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451534
+base-commit: cadc488d4a19800a83ae1f671da4aeb591bbabec
