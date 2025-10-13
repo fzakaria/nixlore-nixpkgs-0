@@ -1,17 +1,17 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solvespace: use system mimalloc
-Date: Sun, 12 Oct 2025 23:30:54 +0000
-Message-ID: <450858.r3329678302@nixpkgs.nixlore.dev>
-In-Reply-To: <450858@nixpkgs.nixlore.dev>
-References: <450858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vrcx: make more overridable
+Date: Mon, 13 Oct 2025 00:32:25 +0000
+Message-ID: <451037.r3329721475@nixpkgs.nixlore.dev>
+In-Reply-To: <451037@nixpkgs.nixlore.dev>
+References: <451037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450858#pullrequestreview-3329678302
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451037#pullrequestreview-3329721475
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rowanG077 <rowanG077@users.noreply.github.com>
+Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
