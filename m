@@ -1,25 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Mon, 13 Oct 2025 12:43:19 +0000
-Message-ID: <445672.rc2426240909@nixpkgs.nixlore.dev>
-In-Reply-To: <445672.rc2373753816@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev> <445672.rc2373753816@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 12:52:23 +0000
+Message-ID: <445672.rc2426263997@nixpkgs.nixlore.dev>
+In-Reply-To: <445672.r3331480996@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev> <445672.r3331480996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2426240909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2426263997
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -82,6 +82,9 @@ in
->    haddock-library =
->      assert super.haddock-library.version == "1.11.0";
->      doJailbreak super.haddock-library;
+> diff --git a/pkgs/development/tools/haskell/iserv-proxy/default.nix b/pkgs/development/tools/haskell/iserv-proxy/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  pname = "iserv-proxy";
+> +  version = "9.3";
 > +
-> +  libiserv = doJailbreak super.libiserv;
+> +  # https://github.com/stable-haskell/iserv-proxy/pull/1
+> +  src = fetchFromGitHub {
+> +    owner = "stable-haskell";
+> +    repo = "iserv-proxy";
+> +    rev = "a53c57c9a8d22a66a2f0c4c969e806da03f08c28";
 
-That means.. we don't need the `doJailbreak`, right?
-
-I think we should keep it marked as broken and use `unmarkBroken` in `configuration-ghc-9.6.x.nix` instead.
+There are two more commits in that PR by now.
