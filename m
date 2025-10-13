@@ -1,18 +1,19 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timelength: init at 3.0.2
-Date: Mon, 13 Oct 2025 09:44:45 +0000
-Message-ID: <451593.c3396678268@nixpkgs.nixlore.dev>
-In-Reply-To: <451593@nixpkgs.nixlore.dev>
-References: <451593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mcpadapt: 0.1.16 -> 0.1.17
+Date: Mon, 13 Oct 2025 09:47:29 +0000
+Message-ID: <451602.r3330730927@nixpkgs.nixlore.dev>
+In-Reply-To: <451602@nixpkgs.nixlore.dev>
+References: <451602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451593#issuecomment-3396678268
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451602#pullrequestreview-3330730927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Je m'en suis sorti, c'est pas facile avec une mauvaise co :/
+Approved.
 
-Comme j'ai réécrit la branche, je ne peux pas rouvrir cette MR 
-J'ai ai fait une nouvelle
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
