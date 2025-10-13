@@ -1,57 +1,96 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "Jonathan Berrisch" <Jonathan@Berrisch.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.entsoe-apy: init at 0.5.1
-Date: Mon, 13 Oct 2025 18:24:26 +0000
-Message-ID: <451742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.xsdata-pydantic: init at 24.5
+Date: Mon, 13 Oct 2025 18:24:27 +0000
+Message-ID: <451742.patch.df3b829c1acf@nixpkgs.nixlore.dev>
+In-Reply-To: <451742@nixpkgs.nixlore.dev>
+References: <451742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451742/commits/df3b829c1acfef52eb85fa40fd4f80afe5466624
 X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [entsoe-apy](https://github.com/BerriJ/entsoe-apy) and one of its dependencies [xsdata-pydantic](https://github.com/tefra/xsdata-pydantic).
-
-[entsoe-apy](https://github.com/BerriJ/entsoe-apy) is a Package to easily obtain data from the [ENTSOE](https://transparency.entsoe.eu/) RESTful API.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sigmanificient <edhyjox@gmail.com>
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
+ .../xsdata-pydantic/default.nix               | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xsdata-pydantic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451742
-base-commit: d71b9ebcca7f6be5d3dbe3781586fa2a08072526
+diff --git a/pkgs/development/python-modules/xsdata-pydantic/default.nix b/pkgs/development/python-modules/xsdata-pydantic/default.nix
+new file mode 100644
+index 000000000000..9a1c3774c193
+--- /dev/null
++++ b/pkgs/development/python-modules/xsdata-pydantic/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++  xsdata,
++  pydantic,
++  click,
++  click-default-group,
++  jinja2,
++  docformatter,
++  toposort,
++}:
++
++buildPythonPackage rec {
++  pname = "xsdata-pydantic";
++  version = "24.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tefra";
++    repo = "xsdata-pydantic";
++    tag = "v${version}";
++    hash = "sha256-ExgAXQRNfGQRSZdMuWc8ldJPqz+3c4Imgu75KXLXHNk=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    xsdata
++    pydantic
++  ];
++
++  nativeCheckInputs = [
++    click
++    click-default-group
++    docformatter
++    jinja2
++    toposort
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "xsdata_pydantic"
++  ];
++
++  meta = {
++    description = "Naive XML & JSON Bindings for python pydantic classes!";
++    homepage = "https://github.com/tefra/xsdata-pydantic";
++    maintainers = with lib.maintainers; [ berrij ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41059f238981..ccca359cd334 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20471,6 +20471,8 @@ self: super: with self; {
+ 
+   xsdata = callPackage ../development/python-modules/xsdata { };
+ 
++  xsdata-pydantic = callPackage ../development/python-modules/xsdata-pydantic { };
++
+   xstatic = callPackage ../development/python-modules/xstatic { };
+ 
+   xstatic-asciinema-player = callPackage ../development/python-modules/xstatic-asciinema-player { };
