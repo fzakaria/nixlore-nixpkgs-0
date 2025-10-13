@@ -1,74 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] python3Packages.lzfse: init at 0.4.2
-Date: Mon, 13 Oct 2025 03:47:45 +0000
-Message-ID: <451546.patch.b962adc32407@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] python3Packages.apple-compress: init at 0.2.3
+Date: Mon, 13 Oct 2025 03:47:46 +0000
+Message-ID: <451546.patch.4a1f4e918634@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/b962adc324075b29880904f1d74fa4c09135408a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/4a1f4e9186345b1377410da63316092162db4807
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lzfse/default.nix          | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/lzfse/default.nix
+ .../python-modules/apple-compress/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apple-compress/default.nix
 
-diff --git a/pkgs/development/python-modules/lzfse/default.nix b/pkgs/development/python-modules/lzfse/default.nix
+diff --git a/pkgs/development/python-modules/apple-compress/default.nix b/pkgs/development/python-modules/apple-compress/default.nix
 new file mode 100644
-index 000000000000..005f21d591e3
+index 000000000000..6f1f074a639e
 --- /dev/null
-+++ b/pkgs/development/python-modules/lzfse/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/apple-compress/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  buildPythonPackage,
++  click,
 +  fetchFromGitHub,
 +  lib,
-+  setuptools,
++  loguru,
++  poetry-core,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lzfse";
-+  version = "0.4.2";
++  pname = "apple-compress";
++  version = "0.2.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "m1stadev";
-+    repo = "lzfse";
++    repo = "apple-compress";
 +    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-ER+Hr/WrGCB0uYwsSgB4U8sCPeZ4JlOHoeb5YEGUFFM=";
++    hash = "sha256-uM5HFkhvzAIfdAglPUvJfckngjUPSZqydyVcPcdtyfs=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  pythonImportsCheck = [ "lzfse" ];
++  dependencies = [
++    click
++    loguru
++  ];
++
++  pythonImportsCheck = [ "apple_compress" ];
 +
 +  # upstream has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/m1stadev/lzfse/releases/tag/${src.tag}";
-+    description = "Python bindings for the LZFSE reference implementation";
-+    homepage = "https://github.com/m1stadev/lzfse";
++    changelog = "https://github.com/m1stadev/apple-compress/releases/tag/${src.tag}";
++    description = "Python bindings for Apple's libcompression";
++    homepage = "https://github.com/m1stadev/apple-compress";
 +    license = lib.licenses.mit;
++    mainProgram = "acompress";
 +    maintainers = [ lib.maintainers.dotlambda ];
++    platforms = lib.platforms.darwin;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 810b7ed7b5ed..bc164b007b27 100644
+index bc164b007b27..49c8ac2a2b74 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8910,6 +8910,8 @@ self: super: with self; {
+@@ -801,6 +801,8 @@ self: super: with self; {
  
-   lzallright = callPackage ../development/python-modules/lzallright { };
+   appium-python-client = callPackage ../development/python-modules/appium-python-client { };
  
-+  lzfse = callPackage ../development/python-modules/lzfse { };
++  apple-compress = callPackage ../development/python-modules/apple-compress { };
 +
-   lzstring = callPackage ../development/python-modules/lzstring { };
+   apple-weatherkit = callPackage ../development/python-modules/apple-weatherkit { };
  
-   m2crypto = callPackage ../development/python-modules/m2crypto { };
+   applicationinsights = callPackage ../development/python-modules/applicationinsights { };
