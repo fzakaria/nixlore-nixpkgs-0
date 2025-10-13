@@ -1,381 +1,668 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop maggesi
-Date: Mon, 13 Oct 2025 19:47:16 +0000
-Message-ID: <451767.patch.822d27c8cdca@nixpkgs.nixlore.dev>
-In-Reply-To: <451767@nixpkgs.nixlore.dev>
-References: <451767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiter: 0.8.2 -> 0.11.0
+Date: Mon, 13 Oct 2025 19:48:48 +0000
+Message-ID: <451740.c3398860197@nixpkgs.nixlore.dev>
+In-Reply-To: <451740@nixpkgs.nixlore.dev>
+References: <451740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451767/commits/822d27c8cdca0eaebe4530c34150199ab5ea9853
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451740#issuecomment-3398860197
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2019/2020.
----
- maintainers/maintainer-list.nix                         | 6 ------
- pkgs/applications/science/logic/hol_light/default.nix   | 1 -
- pkgs/applications/version-management/fossil/default.nix | 1 -
- pkgs/by-name/fd/fdupes/package.nix                      | 1 -
- pkgs/by-name/io/io/package.nix                          | 1 -
- pkgs/by-name/ya/yajl/package.nix                        | 1 -
- pkgs/development/compilers/polyml/5.6.nix               | 1 -
- pkgs/development/compilers/polyml/5.7.nix               | 1 -
- pkgs/development/compilers/polyml/default.nix           | 1 -
- pkgs/development/ocaml-modules/batteries/default.nix    | 3 ---
- pkgs/development/ocaml-modules/camlzip/default.nix      | 1 -
- pkgs/development/ocaml-modules/camomile/0.8.5.nix       | 3 ---
- pkgs/development/ocaml-modules/cryptgps/default.nix     | 3 ---
- pkgs/development/ocaml-modules/cryptokit/default.nix    | 3 ---
- pkgs/development/ocaml-modules/lablgtk/default.nix      | 1 -
- pkgs/development/ocaml-modules/ocamlnet/default.nix     | 3 ---
- pkgs/development/ocaml-modules/pcre/default.nix         | 1 -
- pkgs/development/ocaml-modules/react/default.nix        | 1 -
- pkgs/development/ocaml-modules/sqlite3/default.nix      | 1 -
- pkgs/development/ocaml-modules/ssl/default.nix          | 1 -
- pkgs/development/tools/ocaml/camlp5/default.nix         | 1 -
- pkgs/development/tools/ocaml/findlib/default.nix        | 1 -
- pkgs/development/tools/ocaml/oasis/default.nix          | 1 -
- pkgs/development/tools/ocaml/ocamlify/default.nix       | 3 ---
- pkgs/development/tools/ocaml/ocamlmod/default.nix       | 3 ---
- pkgs/servers/openafs/1.8/default.nix                    | 1 -
- pkgs/servers/openafs/1.8/module.nix                     | 1 -
- 27 files changed, 46 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6bd31cb1083d..43d53628fe8e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15547,12 +15547,6 @@
-     githubId = 1140462;
-     name = "magenbluten";
-   };
--  maggesi = {
--    email = "marco.maggesi@gmail.com";
--    github = "maggesi";
--    githubId = 1809783;
--    name = "Marco Maggesi";
--  };
-   magicquark = {
-     name = "magicquark";
-     github = "magicquark";
-diff --git a/pkgs/applications/science/logic/hol_light/default.nix b/pkgs/applications/science/logic/hol_light/default.nix
-index 92c6456b3918..c8e9d1ee32f2 100644
---- a/pkgs/applications/science/logic/hol_light/default.nix
-+++ b/pkgs/applications/science/logic/hol_light/default.nix
-@@ -78,7 +78,6 @@ stdenv.mkDerivation {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [
-       thoughtpolice
--      maggesi
-       vbgl
-     ];
-   };
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index cc7369fd0fbf..f6421fc64f78 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -79,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://www.fossil-scm.org/";
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ maggesi ];
-     platforms = platforms.all;
-     mainProgram = "fossil";
-   };
-diff --git a/pkgs/by-name/fd/fdupes/package.nix b/pkgs/by-name/fd/fdupes/package.nix
-index 83e336b07d8f..cb11612c4dab 100644
---- a/pkgs/by-name/fd/fdupes/package.nix
-+++ b/pkgs/by-name/fd/fdupes/package.nix
-@@ -40,7 +40,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/adrianlopezroche/fdupes";
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = [ maintainers.maggesi ];
-     mainProgram = "fdupes";
-   };
- }
-diff --git a/pkgs/by-name/io/io/package.nix b/pkgs/by-name/io/io/package.nix
-index ee8a6c453c49..b7954a8ddaa4 100644
---- a/pkgs/by-name/io/io/package.nix
-+++ b/pkgs/by-name/io/io/package.nix
-@@ -115,7 +115,6 @@ stdenv.mkDerivation {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       raskin
--      maggesi
-     ];
-     platforms = [ "x86_64-linux" ];
-   };
-diff --git a/pkgs/by-name/ya/yajl/package.nix b/pkgs/by-name/ya/yajl/package.nix
-index 936e1d9a6225..2d10ad86590c 100644
---- a/pkgs/by-name/ya/yajl/package.nix
-+++ b/pkgs/by-name/ya/yajl/package.nix
-@@ -41,6 +41,5 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.isc;
-     pkgConfigModules = [ "yajl" ];
-     platforms = with lib.platforms; linux ++ darwin;
--    maintainers = with lib.maintainers; [ maggesi ];
-   };
- })
-diff --git a/pkgs/development/compilers/polyml/5.6.nix b/pkgs/development/compilers/polyml/5.6.nix
-index 02c8d79a2468..5b1d9f799738 100644
---- a/pkgs/development/compilers/polyml/5.6.nix
-+++ b/pkgs/development/compilers/polyml/5.6.nix
-@@ -50,7 +50,6 @@ stdenv.mkDerivation {
-     platforms = with lib.platforms; linux;
-     maintainers = [
-       # Add your name here!
--      lib.maintainers.maggesi
-     ];
-   };
- }
-diff --git a/pkgs/development/compilers/polyml/5.7.nix b/pkgs/development/compilers/polyml/5.7.nix
-index 40ef97ebd871..b9f280fbeac0 100644
---- a/pkgs/development/compilers/polyml/5.7.nix
-+++ b/pkgs/development/compilers/polyml/5.7.nix
-@@ -61,7 +61,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.polyml.org/";
-     license = licenses.lgpl21;
-     platforms = with platforms; (linux ++ darwin);
--    maintainers = with maintainers; [ maggesi ];
-     # never built on aarch64-darwin since first introduction in nixpkgs
-     broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
-   };
-diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
-index c3c78d99990a..5443e865454d 100644
---- a/pkgs/development/compilers/polyml/default.nix
-+++ b/pkgs/development/compilers/polyml/default.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21;
-     platforms = with platforms; (linux ++ darwin);
-     maintainers = with maintainers; [
--      maggesi
-       kovirobi
-     ];
-   };
-diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
-index c86ac0591a1b..707c855b4944 100644
---- a/pkgs/development/ocaml-modules/batteries/default.nix
-+++ b/pkgs/development/ocaml-modules/batteries/default.nix
-@@ -46,8 +46,5 @@ buildDunePackage (finalAttrs: {
-       language.
-     '';
-     license = lib.licenses.lgpl21Plus;
--    maintainers = [
--      lib.maintainers.maggesi
--    ];
-   };
- })
-diff --git a/pkgs/development/ocaml-modules/camlzip/default.nix b/pkgs/development/ocaml-modules/camlzip/default.nix
-index 89913be9f02e..615be6448431 100644
---- a/pkgs/development/ocaml-modules/camlzip/default.nix
-+++ b/pkgs/development/ocaml-modules/camlzip/default.nix
-@@ -95,6 +95,5 @@ stdenv.mkDerivation {
-       ocamlLgplLinkingException
-     ];
-     inherit (ocaml.meta) platforms;
--    maintainers = with maintainers; [ maggesi ];
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/camomile/0.8.5.nix b/pkgs/development/ocaml-modules/camomile/0.8.5.nix
-index 430991dcad07..ebf33cec061d 100644
---- a/pkgs/development/ocaml-modules/camomile/0.8.5.nix
-+++ b/pkgs/development/ocaml-modules/camomile/0.8.5.nix
-@@ -39,8 +39,5 @@ stdenv.mkDerivation {
-     description = "Comprehensive Unicode library for OCaml";
-     license = lib.licenses.lgpl21;
-     inherit (ocaml.meta) platforms;
--    maintainers = [
--      lib.maintainers.maggesi
--    ];
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/cryptgps/default.nix b/pkgs/development/ocaml-modules/cryptgps/default.nix
-index b69342f19add..0876f4d98707 100644
---- a/pkgs/development/ocaml-modules/cryptgps/default.nix
-+++ b/pkgs/development/ocaml-modules/cryptgps/default.nix
-@@ -41,8 +41,5 @@ else
-       '';
-       license = lib.licenses.mit;
-       inherit (ocaml.meta) platforms;
--      maintainers = [
--        lib.maintainers.maggesi
--      ];
-     };
-   }
-diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
-index 1de4fd6c0fd9..33ec440fb5a2 100644
---- a/pkgs/development/ocaml-modules/cryptokit/default.nix
-+++ b/pkgs/development/ocaml-modules/cryptokit/default.nix
-@@ -38,8 +38,5 @@ buildDunePackage rec {
-     homepage = "http://pauillac.inria.fr/~xleroy/software.html";
-     description = "Library of cryptographic primitives for OCaml";
-     license = lib.licenses.lgpl2Only;
--    maintainers = [
--      lib.maintainers.maggesi
--    ];
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
-index c9a77e89ea9f..8116c368049a 100644
---- a/pkgs/development/ocaml-modules/lablgtk/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk/default.nix
-@@ -86,7 +86,6 @@ stdenv.mkDerivation {
-     homepage = "http://lablgtk.forge.ocamlcore.org/";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [
--      maggesi
-       roconnor
-       vbgl
-     ];
-diff --git a/pkgs/development/ocaml-modules/ocamlnet/default.nix b/pkgs/development/ocaml-modules/ocamlnet/default.nix
-index 72ecf9ada9cb..dbf4f3c5379a 100644
---- a/pkgs/development/ocaml-modules/ocamlnet/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlnet/default.nix
-@@ -70,8 +70,5 @@ lib.throwIf (lib.versionOlder ocaml.version "4.02" || lib.versionAtLeast ocaml.v
-       description = "Library implementing Internet protocols (http, cgi, email, etc.) for OCaml";
-       license = "Most Ocamlnet modules are released under the zlib/png license. The HTTP server module Nethttpd is, however, under the GPL.";
-       inherit (ocaml.meta) platforms;
--      maintainers = [
--        lib.maintainers.maggesi
--      ];
-     };
-   }
-diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
-index ec1527ceb20d..cf0a68ef576a 100644
---- a/pkgs/development/ocaml-modules/pcre/default.nix
-+++ b/pkgs/development/ocaml-modules/pcre/default.nix
-@@ -28,7 +28,6 @@ buildDunePackage rec {
-     description = "Efficient C-library for pattern matching with Perl-style regular expressions in OCaml";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [
--      maggesi
-       vbmithr
-     ];
-   };
-diff --git a/pkgs/development/ocaml-modules/react/default.nix b/pkgs/development/ocaml-modules/react/default.nix
-index a5cd1cb10f04..9ca397aafdd6 100644
---- a/pkgs/development/ocaml-modules/react/default.nix
-+++ b/pkgs/development/ocaml-modules/react/default.nix
-@@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     inherit (ocaml.meta) platforms;
-     maintainers = with maintainers; [
--      maggesi
-       vbmithr
-       gal_bolle
-     ];
-diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
-index 4830a9e91607..8ab95ae39f76 100644
---- a/pkgs/development/ocaml-modules/sqlite3/default.nix
-+++ b/pkgs/development/ocaml-modules/sqlite3/default.nix
-@@ -29,7 +29,6 @@ buildDunePackage rec {
-     description = "OCaml bindings to the SQLite 3 database access library";
-     license = licenses.mit;
-     maintainers = with maintainers; [
--      maggesi
-       vbgl
-     ];
-   };
-diff --git a/pkgs/development/ocaml-modules/ssl/default.nix b/pkgs/development/ocaml-modules/ssl/default.nix
-index fc0a75ca140f..06fb4e2245c9 100644
---- a/pkgs/development/ocaml-modules/ssl/default.nix
-+++ b/pkgs/development/ocaml-modules/ssl/default.nix
-@@ -44,7 +44,6 @@ buildDunePackage rec {
-     maintainers = with lib.maintainers; [
-       anmonteiro
-       dandellion
--      maggesi
-     ];
-   };
- }
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index 4f6f0463e23f..49f70b69960a 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -98,7 +98,6 @@ else
-         license = licenses.bsd3;
-         platforms = ocaml.meta.platforms or [ ];
-         maintainers = with maintainers; [
--          maggesi
-           vbgl
-         ];
-       };
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 4efd7cba37ee..160ac54df903 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -91,7 +91,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://projects.camlcity.org/projects/findlib.html";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
--      maggesi
-       vbmithr
-     ];
-     mainProgram = "ocamlfind";
-diff --git a/pkgs/development/tools/ocaml/oasis/default.nix b/pkgs/development/tools/ocaml/oasis/default.nix
-index 38a11db77626..7443f35a023c 100644
---- a/pkgs/development/tools/ocaml/oasis/default.nix
-+++ b/pkgs/development/tools/ocaml/oasis/default.nix
-@@ -57,7 +57,6 @@ lib.throwIf (lib.versionAtLeast ocaml.version "5.0") "oasis is not available for
-       license = licenses.lgpl21;
-       maintainers = with maintainers; [
-         vbgl
--        maggesi
-       ];
-       mainProgram = "oasis";
-       inherit (ocaml.meta) platforms;
-diff --git a/pkgs/development/tools/ocaml/ocamlify/default.nix b/pkgs/development/tools/ocaml/ocamlify/default.nix
-index 08a301080554..b5a8987f5663 100644
---- a/pkgs/development/tools/ocaml/ocamlify/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlify/default.nix
-@@ -25,9 +25,6 @@ buildDunePackage (finalAttrs: {
-     homepage = "https://github.com/gildor478/ocamlify";
-     description = "Include files in OCaml code";
-     license = lib.licenses.lgpl21;
--    maintainers = with lib.maintainers; [
--      maggesi
--    ];
-     mainProgram = "ocamlify";
-   };
- })
-diff --git a/pkgs/development/tools/ocaml/ocamlmod/default.nix b/pkgs/development/tools/ocaml/ocamlmod/default.nix
-index 3f3f6bbe7f8b..f4b614db8db5 100644
---- a/pkgs/development/tools/ocaml/ocamlmod/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlmod/default.nix
-@@ -25,9 +25,6 @@ buildDunePackage (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/gildor478/ocamlmod";
-     description = "Generate OCaml modules from source files";
--    maintainers = with lib.maintainers; [
--      maggesi
--    ];
-     mainProgram = "ocamlmod";
-   };
- })
-diff --git a/pkgs/servers/openafs/1.8/default.nix b/pkgs/servers/openafs/1.8/default.nix
-index d5c5645e95bb..51e1981d509f 100644
---- a/pkgs/servers/openafs/1.8/default.nix
-+++ b/pkgs/servers/openafs/1.8/default.nix
-@@ -154,7 +154,6 @@ stdenv.mkDerivation {
-     license = licenses.ipl10;
-     platforms = platforms.linux;
-     maintainers = [
--      maintainers.maggesi
-       maintainers.spacefrogg
-     ];
-   };
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 93987d4d2023..566437fe7319 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -162,7 +162,6 @@ stdenv.mkDerivation {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [
-       andersk
--      maggesi
-       spacefrogg
-     ];
-     broken = kernel.isHardened;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451740`
+Commit: `ba198ce3efce2de07fab028e2c0a45edd14f5897`
+
+---
+### `aarch64-darwin`
+
+  :x: 164 packages failed to build:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- lasuite-docs
+- lasuite-docs.dist
+- mlflow-server
+- mlflow-server.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python312Packages.langchain-google-genai
+- python312Packages.langchain-google-genai.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mistralai
+- python312Packages.langchain-mistralai.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-perplexity
+- python312Packages.langchain-perplexity.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.llama-index-readers-docling
+- python312Packages.llama-index-readers-docling.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-perplexity.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.llama-index-readers-docling
+- python313Packages.llama-index-readers-docling.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- shell-gpt
+- shell-gpt.dist
+
+  :white_check_mark: 405 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- gpt-cli
+- gpt-cli.dist
+- lacus
+- lacus.dist
+- litellm
+- litellm.dist
+- llm
+- mcp-nixos
+- mcp-nixos.dist
+- mealie
+- mealie.dist
+- openai (python313Packages.openai)
+- openai.dist (python313Packages.openai.dist)
+- oterm
+- oterm.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.banks
+- python312Packages.banks.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.fastmcp
+- python312Packages.fastmcp.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.jiter
+- python312Packages.jiter.dist
+- python312Packages.jupysql
+- python312Packages.jupysql-plugin
+- python312Packages.jupysql-plugin.dist
+- python312Packages.jupysql.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-node-parser-docling
+- python312Packages.llama-index-node-parser-docling.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-milvus
+- python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-command-r
+- python312Packages.llm-command-r.dist
+- python312Packages.llm-deepseek
+- python312Packages.llm-deepseek.dist
+- python312Packages.llm-docs
+- python312Packages.llm-docs.dist
+- python312Packages.llm-echo
+- python312Packages.llm-echo.dist
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-github.dist
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-pypi.dist
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-reader.dist
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-fragments-symbex.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-git
+- python312Packages.llm-git.dist
+- python312Packages.llm-github-copilot
+- python312Packages.llm-github-copilot.dist
+- python312Packages.llm-grok
+- python312Packages.llm-grok.dist
+- python312Packages.llm-groq
+- python312Packages.llm-groq.dist
+- python312Packages.llm-hacker-news
+- python312Packages.llm-hacker-news.dist
+- python312Packages.llm-jq
+- python312Packages.llm-jq.dist
+- python312Packages.llm-llama-server
+- python312Packages.llm-llama-server.dist
+- python312Packages.llm-mistral
+- python312Packages.llm-mistral.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openai-plugin.dist
+- python312Packages.llm-openrouter
+- python312Packages.llm-openrouter.dist
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-pdf-to-images.dist
+- python312Packages.llm-perplexity
+- python312Packages.llm-perplexity.dist
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-sentence-transformers.dist
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-fabric.dist
+- python312Packages.llm-templates-github
+- python312Packages.llm-templates-github.dist
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-datasette.dist
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-quickjs.dist
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-simpleeval.dist
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-tools-sqlite.dist
+- python312Packages.llm-venice
+- python312Packages.llm-venice.dist
+- python312Packages.llm-video-frames
+- python312Packages.llm-video-frames.dist
+- python312Packages.llm.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.mistral-common
+- python312Packages.mistral-common.dist
+- python312Packages.openai
+- python312Packages.openai-agents
+- python312Packages.openai-agents.dist
+- python312Packages.openai.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.ploomber-core
+- python312Packages.ploomber-core.dist
+- python312Packages.ploomber-extension
+- python312Packages.ploomber-extension.dist
+- python312Packages.posthog
+- python312Packages.posthog.dist
+- python312Packages.pypasser
+- python312Packages.pypasser.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.sqlite-vec
+- python312Packages.sqlite-vec.dist
+- python312Packages.tami4edgeapi
+- python312Packages.tami4edgeapi.dist
+- python313Packages.anthropic
+- python313Packages.anthropic.dist
+- python313Packages.banks
+- python313Packages.banks.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.fnllm
+- python313Packages.fnllm.dist
+- python313Packages.jiter
+- python313Packages.jiter.dist
+- python313Packages.jupysql
+- python313Packages.jupysql-plugin
+- python313Packages.jupysql-plugin.dist
+- python313Packages.jupysql.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.litellm
+- python313Packages.litellm.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-command-r
+- python313Packages.llm-command-r.dist
+- python313Packages.llm-deepseek
+- python313Packages.llm-deepseek.dist
+- python313Packages.llm-docs
+- python313Packages.llm-docs.dist
+- python313Packages.llm-echo
+- python313Packages.llm-echo.dist
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-github.dist
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-pypi.dist
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-reader.dist
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-fragments-symbex.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-git
+- python313Packages.llm-git.dist
+- python313Packages.llm-github-copilot
+- python313Packages.llm-github-copilot.dist
+- python313Packages.llm-grok
+- python313Packages.llm-grok.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python313Packages.llm-hacker-news
+- python313Packages.llm-hacker-news.dist
+- python313Packages.llm-jq
+- python313Packages.llm-jq.dist
+- python313Packages.llm-llama-server
+- python313Packages.llm-llama-server.dist
+- python313Packages.llm-mistral
+- python313Packages.llm-mistral.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openai-plugin.dist
+- python313Packages.llm-openrouter
+- python313Packages.llm-openrouter.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.llm-perplexity
+- python313Packages.llm-perplexity.dist
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-sentence-transformers.dist
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-fabric.dist
+- python313Packages.llm-templates-github
+- python313Packages.llm-templates-github.dist
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-datasette.dist
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-quickjs.dist
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-simpleeval.dist
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-tools-sqlite.dist
+- python313Packages.llm-venice
+- python313Packages.llm-venice.dist
+- python313Packages.llm-video-frames
+- python313Packages.llm-video-frames.dist
+- python313Packages.llm.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.mistral-common
+- python313Packages.mistral-common.dist
+- python313Packages.openai-agents
+- python313Packages.openai-agents.dist
+- python313Packages.outlines
+- python313Packages.outlines.dist
+- python313Packages.ploomber-core
+- python313Packages.ploomber-core.dist
+- python313Packages.ploomber-extension
+- python313Packages.ploomber-extension.dist
+- python313Packages.posthog
+- python313Packages.posthog.dist
+- python313Packages.pypasser
+- python313Packages.pypasser.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.sqlite-vec
+- python313Packages.sqlite-vec.dist
+- python313Packages.tami4edgeapi
+- python313Packages.tami4edgeapi.dist
+- seagoat
+- seagoat.dist
+- shell-genie
+- shell-genie.dist
+- sploitscan
+- sploitscan.dist
+- tandoor-recipes
+- textlsp
+- textlsp.dist
+- tftui
+- tftui.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+---
+
+Error logs: `aarch64-darwin`
+
+lasuite-docs
+<pre>    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 919, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 879, in _load_backward_compatible
+  File &quot;/nix/store/7gi10vxid8yihq0xlvf2mpy8il2ffq7k-python3.13-django-configurations-2.5.1/lib/python3.13/site-packages/configurations/importer.py&quot;, line 152, in load_module
+    self.spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1026, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/var/nix/builds/nix-83549-3373383091/source/src/backend/impress/settings.py&quot;, line 915, in &lt;module&gt;
+    class Production(Base):
+    ...&lt;74 lines&gt;...
+        }
+  File &quot;/nix/var/nix/builds/nix-83549-3373383091/source/src/backend/impress/settings.py&quot;, line 930, in Production
+    gethostbyname(gethostname()),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known</pre>
+
+python312Packages.instructor
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built instructor-1.10.0-py3-none-any.whl
+Finished creating a wheel...
+/nix/var/nix/builds/nix-83549-3373383092/source/dist /nix/var/nix/builds/nix-83549-3373383092/source
+Unpacking to: unpacked/instructor-1.10.0...OK
+Repacking wheel as ./instructor-1.10.0-py3-none-any.whl...OK
+/nix/var/nix/builds/nix-83549-3373383092/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for instructor-1.10.0-py3-none-any.whl
+  - jiter&lt;0.11,&gt;=0.6.1 not satisfied by version 0.11.0</pre>
+
+python313Packages.instructor
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built instructor-1.10.0-py3-none-any.whl
+Finished creating a wheel...
+/nix/var/nix/builds/nix-83549-3373383093/source/dist /nix/var/nix/builds/nix-83549-3373383093/source
+Unpacking to: unpacked/instructor-1.10.0...OK
+Repacking wheel as ./instructor-1.10.0-py3-none-any.whl...OK
+/nix/var/nix/builds/nix-83549-3373383093/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for instructor-1.10.0-py3-none-any.whl
+  - jiter&lt;0.11,&gt;=0.6.1 not satisfied by version 0.11.0</pre>
