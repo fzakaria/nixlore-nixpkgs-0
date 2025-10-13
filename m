@@ -1,39 +1,31 @@
-From: "Defelo" <mail@defelo.de>
+From: "mib" <mib@kanp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8821ce: 0-unstable-2025-08-20 -> 0-unstable-2025-10-13
-Date: Mon, 13 Oct 2025 14:18:08 +0000
-Message-ID: <451683.patch.76cefdabd5ae@nixpkgs.nixlore.dev>
-In-Reply-To: <451683@nixpkgs.nixlore.dev>
-References: <451683@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ftl-profile-editor: fix description tense
+Date: Mon, 13 Oct 2025 14:18:09 +0000
+Message-ID: <451682.patch.4234df4c7c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <451682@nixpkgs.nixlore.dev>
+References: <451682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451683/commits/76cefdabd5ae32ea43b62ed8fe1efd89c90302e1
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451682/commits/4234df4c7c7f78ba056330541b579cb253100ecf
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8821ce/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ft/ftl-profile-editor/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
-index d3bd7772888a..45f4f3f89cd8 100644
---- a/pkgs/os-specific/linux/rtl8821ce/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/ft/ftl-profile-editor/package.nix b/pkgs/by-name/ft/ftl-profile-editor/package.nix
+index bd43a12b6715..bb1defb0ee30 100644
+--- a/pkgs/by-name/ft/ftl-profile-editor/package.nix
++++ b/pkgs/by-name/ft/ftl-profile-editor/package.nix
+@@ -35,7 +35,7 @@ maven.buildMavenPackage {
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rtl8821ce";
--  version = "0-unstable-2025-08-20";
-+  version = "0-unstable-2025-10-13";
- 
-   src = fetchFromGitHub {
-     owner = "tomaspinho";
-     repo = "rtl8821ce";
--    rev = "5df613d114d1ca6072aeaf9f64666029896eed61";
--    hash = "sha256-JEaMfpu2F9Pcg7aLwKEUnRMMqC0Y0r1WRmHMCRba280=";
-+    rev = "4e6b887f0d8c4091a4df9da9fcead9a8294b41ad";
-+    hash = "sha256-fY0j6VzwAIsD62+snAWfIgGXcwne0mOwIE/Yh25lwTY=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+   meta = {
+-    description = "A 3rd party tool to edit user files for FTL.";
++    description = "3rd party tool to edit user files for FTL.";
+     homepage = "https://github.com/Vhati/ftl-profile-editor";
+     license = with lib.licenses; gpl2;
+     maintainers = with lib.maintainers; [ mib ];
