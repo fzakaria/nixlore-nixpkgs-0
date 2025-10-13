@@ -1,55 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-dotnettools.csdevkit: 1.50.51 -> 1.70.3
-Date: Mon, 13 Oct 2025 14:31:36 +0000
-Message-ID: <451685.patch.16c98ed19d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <451685@nixpkgs.nixlore.dev>
-References: <451685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] finit: don't enable modprobe plugin by default
+Date: Mon, 13 Oct 2025 14:32:14 +0000
+Message-ID: <451686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451685/commits/16c98ed19d1d6e4c266bbb69a8c9419661291fb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451686
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/ms-dotnettools.csdevkit/default.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-index 0b8b3e68b430..787ae0f892e9 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-@@ -16,19 +16,19 @@ let
-     {
-       x86_64-linux = {
-         arch = "linux-x64";
--        hash = "sha256-4yljDypIsx2bFKgCe0nL7Ljnzq6+efMRMBlpl1T6mU0=";
-+        hash = "sha256-ZAw/n+JmsH/F8VwQzLfB3oPuofeiL6dtHXLiVMxxvCc=";
-       };
-       aarch64-linux = {
-         arch = "linux-arm64";
--        hash = "sha256-heiercuubJUhzOiRNPRvcBQfvbOtM6albpWvOkHlgsI=";
-+        hash = "sha256-qxytVpmDpHEc1bjEpKPrnINKbh/qNiG5vD3KdQ7vwGs=";
-       };
-       x86_64-darwin = {
-         arch = "darwin-x64";
--        hash = "sha256-U3VA9GjyP00bhZid3mdODLfmFW5WmtXmikPByDjELXA=";
-+        hash = "sha256-/FK16O23iZgEc9bnvyquf0TcbCuraG9jVverlcWZymU=";
-       };
-       aarch64-darwin = {
-         arch = "darwin-arm64";
--        hash = "sha256-uCOQnQ8x5OGPl/139jAZ12PdbWczS2KOQHLFxjEQnL4=";
-+        hash = "sha256-1BQ0YXQNd8yjGxA6NLxsfZZemwYNqRzyGQCZln9ChJA=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
-@@ -38,7 +38,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "csdevkit";
-     publisher = "ms-dotnettools";
--    version = "1.50.51";
-+    version = "1.70.3";
-     inherit (extInfo) hash arch;
-   };
-   sourceRoot = "extension"; # This has more than one folder.
+this functionality is no longer useful to [finix](https://github.com/finix-community/finix) as device managers now take care of this functionality, and i suppose it was never really useful to containers... so don't enable it by default anymore
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451686
+base-commit: e0e68c546baf663f5a8ddfb1f53d328fac4b4aa8
