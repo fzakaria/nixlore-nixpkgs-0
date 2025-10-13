@@ -1,15 +1,24 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clidle: init at 0.1.0
-Date: Mon, 13 Oct 2025 13:44:03 +0000
-Message-ID: <451465.c3397600382@nixpkgs.nixlore.dev>
-In-Reply-To: <451465@nixpkgs.nixlore.dev>
-References: <451465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: patch out Werror
+Date: Mon, 13 Oct 2025 13:44:13 +0000
+Message-ID: <451301.rc2426402966@nixpkgs.nixlore.dev>
+In-Reply-To: <451301.rc2426133893@nixpkgs.nixlore.dev>
+References: <451301@nixpkgs.nixlore.dev> <451301.rc2426133893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451465#issuecomment-3397600382
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451301#discussion_r2426402966
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, do you want me to squash this into cd2f86cc3e8b?
+> diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
+> @@ -41,6 +41,9 @@ flutter324.buildFlutterApplication rec {
+>    postPatch = ''
+>      rmdir assets/simple-icons
+>      ln -s ${simple-icons} assets/simple-icons
+> +
+> +    substituteInPlace linux/CMakeLists.txt \
+> +      --replace-warn " -Werror" ""
+
+Done, thank you!
