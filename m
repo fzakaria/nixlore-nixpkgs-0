@@ -1,42 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix build of cabal-macosx
-Date: Mon, 13 Oct 2025 13:56:29 +0000
-Message-ID: <450870.r3331249595@nixpkgs.nixlore.dev>
-In-Reply-To: <450870@nixpkgs.nixlore.dev>
-References: <450870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-s3-storage-provider: 1.5.0 -> 1.6.0
+Date: Mon, 13 Oct 2025 13:57:19 +0000
+Message-ID: <450910.c3397650916@nixpkgs.nixlore.dev>
+In-Reply-To: <450910@nixpkgs.nixlore.dev>
+References: <450910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450870#pullrequestreview-3331249595
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450910#issuecomment-3397650916
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 450870`
-Commit: `72a9e526cca97ae6005c1e330d30bcbd9213b448`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- haskell.package-list
-- haskellPackages.cabal-macosx
-- haskellPackages.cabal-macosx.doc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- haskell.package-list
-- haskellPackages.cabal-macosx
-- haskellPackages.cabal-macosx.doc
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Ouch, thanks!
