@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "monk3yd" <monk3yd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crawlee: init 1.0.2
-Date: Mon, 13 Oct 2025 04:31:26 +0000
-Message-ID: <451548.r3329941062@nixpkgs.nixlore.dev>
-In-Reply-To: <451548@nixpkgs.nixlore.dev>
-References: <451548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add python maturin package
+Date: Mon, 13 Oct 2025 04:33:08 +0000
+Message-ID: <451541.closed.1760329988@nixpkgs.nixlore.dev>
+In-Reply-To: <451541@nixpkgs.nixlore.dev>
+References: <451541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451548#pullrequestreview-3329941062
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451541
+X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please don't bother us with your AI slop.
-
-You should read some documentation before opening a PR.
+Closed without merging.
