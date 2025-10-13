@@ -1,19 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: disable python on different cpu bits
-Date: Mon, 13 Oct 2025 09:19:26 +0000
-Message-ID: <451600.r3330635299@nixpkgs.nixlore.dev>
-In-Reply-To: <451600@nixpkgs.nixlore.dev>
-References: <451600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] monero-{cli,gui}: 0.18.4.2 -> 0.18.4.3
+Date: Mon, 13 Oct 2025 09:21:17 +0000
+Message-ID: <451610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451600#pullrequestreview-3330635299
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #450613.
 
-Checked `pkgsCross.armv7l-hf-multiplatform.audit`, indeed was broken before and builds now
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451610
+base-commit: 406dc2e6a471aff62a11e3ef27b6b611945c8482
