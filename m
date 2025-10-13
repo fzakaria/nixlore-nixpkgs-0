@@ -1,34 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] kanidm: init 1_7 at 1.7.4, mark 1_6 unsupported
-Date: Mon, 13 Oct 2025 16:17:47 +0000
-Message-ID: <451688.c3398177557@nixpkgs.nixlore.dev>
-In-Reply-To: <451688@nixpkgs.nixlore.dev>
-References: <451688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.connexion: 3.2.0 -> 3.3.0
+Date: Mon, 13 Oct 2025 16:17:58 +0000
+Message-ID: <451718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451688#issuecomment-3398177557
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451718
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/spec-first/connexion/compare/3.2.0...3.3.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/spec-first/connexion/releases/tag/3.3.0
 
-Command: `nixpkgs-review pr 451688`
-Commit: `4568367fbcca05f5114c0813b8d6cbae2de92198`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- kanidmWithSecretProvisioning
-- kanidmWithSecretProvisioning_1_5
-- kanidmWithSecretProvisioning_1_6
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 2 packages built:
-
-- kanidmWithSecretProvisioning_1_7
-- kanidm_1_7
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451718
+base-commit: 3050865cc3fafc37183e800eb31f9063b74ccbe5
