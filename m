@@ -1,64 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_partman: 5.2.4 -> 5.3.0
-Date: Mon, 13 Oct 2025 07:26:02 +0000
-Message-ID: <451467.c3396197713@nixpkgs.nixlore.dev>
-In-Reply-To: <451467@nixpkgs.nixlore.dev>
-References: <451467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresql{16,17}Packages.age: 1.5.0-rc0 -> 1.6.0-rc0
+Date: Mon, 13 Oct 2025 07:27:30 +0000
+Message-ID: <451417.rc2425426359@nixpkgs.nixlore.dev>
+In-Reply-To: <451417.rc2424890893@nixpkgs.nixlore.dev>
+References: <451417@nixpkgs.nixlore.dev> <451417.rc2424890893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451467#issuecomment-3396197713
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451417#discussion_r2425426359
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
+> @@ -27,9 +27,7 @@ postgresqlBuildExtension (finalAttrs: {
+>      owner = "apache";
+>      repo = "age";
+>      tag = "PG${lib.versions.major postgresql.version}/v${finalAttrs.version}";
+> -    hash =
+> -      hashes.${lib.versions.major postgresql.version}
+> -      or (throw "Source for Age is not available for ${postgresql.version}");
+> +    hash = hashes.${lib.versions.major postgresql.version} or null;
+>    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451467`
-Commit: `08fc37d4f44a6e3a08e6ebbceb83451ec639900a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_partman
-- postgresql15Packages.pg_partman
-- postgresql16Packages.pg_partman
-- postgresqlPackages.pg_partman (postgresql17Packages.pg_partman)
-- postgresql18Packages.pg_partman
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_partman
-- postgresql15Packages.pg_partman
-- postgresql16Packages.pg_partman
-- postgresqlPackages.pg_partman (postgresql17Packages.pg_partman)
-- postgresql18Packages.pg_partman
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_partman
-- postgresql15Packages.pg_partman
-- postgresql16Packages.pg_partman
-- postgresqlPackages.pg_partman (postgresql17Packages.pg_partman)
-- postgresql18Packages.pg_partman
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pg_partman
-- postgresql15Packages.pg_partman
-- postgresql16Packages.pg_partman
-- postgresqlPackages.pg_partman (postgresql17Packages.pg_partman)
-- postgresql18Packages.pg_partman
+Tried to fix it at the wrong place 🫠
