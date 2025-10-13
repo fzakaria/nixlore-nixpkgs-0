@@ -1,17 +1,19 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-access-context-manager: 0.2.2 -> 0.2.3
-Date: Sun, 12 Oct 2025 23:57:12 +0000
-Message-ID: <451128.r3329696914@nixpkgs.nixlore.dev>
-In-Reply-To: <451128@nixpkgs.nixlore.dev>
-References: <451128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python3Packages.pytest: don't wrap binaries"
+Date: Mon, 13 Oct 2025 00:03:20 +0000
+Message-ID: <451506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451128#pullrequestreview-3329696914
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451506
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#435749
 
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+This patch broke pkgsStatic.pytest (and all its children).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451506
+base-commit: 5cbc433bd4f0c87caa451b140e5a2965885a3683
