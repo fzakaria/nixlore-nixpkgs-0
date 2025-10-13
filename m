@@ -1,15 +1,21 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFD: `dontWrapPythonPrograms = true` for `buildPythonPackage` but not `buildPythonApplication` by default?
-Date: Sun, 12 Oct 2025 23:42:37 +0000
-Message-ID: <435069.c3395472111@nixpkgs.nixlore.dev>
-In-Reply-To: <435069@nixpkgs.nixlore.dev>
-References: <435069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vessel: deprecate phases
+Date: Mon, 13 Oct 2025 06:07:53 +0000
+Message-ID: <435079.r3330082560@nixpkgs.nixlore.dev>
+In-Reply-To: <435079@nixpkgs.nixlore.dev>
+References: <435079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435069#issuecomment-3395472111
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435079#pullrequestreview-3330082560
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think not applying the wrapper results in all cross builds broken. For example, the patch mentioned above did break pkgsStatic.pytest.
+Approved.
+
+Oh wow. 
+
+13 years later and how much code changed, I tested it, and the game is still playable.
+
+Reviewed-by: jcumming <jcumming@users.noreply.github.com>
