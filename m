@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby_{3_3,3_4}: backport patches for GCC 15 and LLVM 21
-Date: Mon, 13 Oct 2025 07:13:48 +0000
-Message-ID: <451386.c3396147677@nixpkgs.nixlore.dev>
-In-Reply-To: <451386@nixpkgs.nixlore.dev>
-References: <451386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromit-mpx: fix build on CMake 4.0
+Date: Mon, 13 Oct 2025 07:18:25 +0000
+Message-ID: <451113.c3396169574@nixpkgs.nixlore.dev>
+In-Reply-To: <451113@nixpkgs.nixlore.dev>
+References: <451113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451386#issuecomment-3396147677
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451113#issuecomment-3396169574
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging early, so that we reduce the amount of (darwin) builds that get finished and thrown away.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451113`
+Commit: `b663e5c52f4ae4512fa0ababc5fb43ac9f1206c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gromit-mpx
