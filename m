@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langfuse: 3.5.0 -> 3.6.2
-Date: Mon, 13 Oct 2025 19:57:19 +0000
-Message-ID: <451322.merged.1760385439@nixpkgs.nixlore.dev>
-In-Reply-To: <451322@nixpkgs.nixlore.dev>
-References: <451322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {spandsp,spandsp3}: Enable tests, adopt
+Date: Mon, 13 Oct 2025 19:57:57 +0000
+Message-ID: <451464.c3398884415@nixpkgs.nixlore.dev>
+In-Reply-To: <451464@nixpkgs.nixlore.dev>
+References: <451464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451322
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451464#issuecomment-3398884415
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d58fb9753354c0955ee1e01a4f587123f08c62b4.
+Darwin / Clang should be "fixed". https://github.com/freeswitch/spandsp/commit/0446f4e0c72553f3ea9b50c5333ece6ac980e58d is the upstream commit that *prolly* fixes Clang compatibility, but it's p big, so opting to just not bothering with tests unless we're using GCC.
