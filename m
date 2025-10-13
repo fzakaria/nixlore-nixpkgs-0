@@ -1,123 +1,95 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.11.6
-Date: Mon, 13 Oct 2025 20:01:04 +0000
-Message-ID: <451589.c3398891793@nixpkgs.nixlore.dev>
-In-Reply-To: <451589@nixpkgs.nixlore.dev>
-References: <451589@nixpkgs.nixlore.dev>
+Subject: mesa: `wayland-client` linked in executable is incompatible with Mesa driver in NixOS
+Date: Mon, 13 Oct 2025 20:01:10 +0000
+Message-ID: <451770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451589#issuecomment-3398891793
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451770
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 451589`
-Commit: [`805d5a5273ac79535d57ca0ecebe9892d9786170`](https://github.com/NixOS/nixpkgs/commit/805d5a5273ac79535d57ca0ecebe9892d9786170) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/805d5a5273ac79535d57ca0ecebe9892d9786170..pull/451589/head))
-Merge: [`45fa4b059d6d7690c2e654019ba27cde3c7ebb71`](https://github.com/NixOS/nixpkgs/commit/45fa4b059d6d7690c2e654019ba27cde3c7ebb71)
+### Describe the bug
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/18475662285
+When the version/path of `wayland-client` is set explicitly for an executable built with an older version of Nixpkgs than the NixOS system, it may break Mesa, because it expects a specific version of `wayland-client`.
 
-Download packages from cache:
+### Steps to reproduce
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-451589-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/anyal8vhmwbhhrpcx3qxq8kmc5vaw6lv-mise-2025.10.8
+- `nixos-25.05` flake (Wayland 1.23.1)
+- `nixos-unstable` NixOS (Mesa 25.2.3, Wayland 1.24.0)
+
+1. Run NixOS from `nixos-unstable` branch with `hardware.graphics.enable = true;`.
+2. Clone [wgpu](https://github.com/gfx-rs/wgpu/)
+3. Set `LD_LIBRARY_PATH=<wayland-client>/lib` or set linker options (e.g. via `NIX_LDFLAGS` or `RUSTFLAGS`) to with `-L<wayland-client>/lib -lwayland-client` (Note: `wayland-client` from `nixos-25.05` branch). This is recommended in lots of places to get [winit](https://github.com/rust-windowing/winit) working.
+
+   For example, `nix-shell shell.nix --arg pkgs 'import (builtins.getFlake "github:NixOS/nixpkgs/nixos-25.05") { }'`.
+5. Try running `cargo run --bin wgpu-examples boids`
+6. Get errors like this:
+   ```
+   [2025-10-13T19:45:52Z ERROR wgpu_hal::vulkan::instance] GENERAL [Loader Message (0x0)]
+           /nix/store/0imsfp6ixij9pqr25wrxizcs6m8hhj0w-mesa-25.2.3/lib/libvulkan_radeon.so: undefined symbol: wl_display_dispatch_queue_timeout
+   [2025-10-13T19:45:52Z ERROR wgpu_hal::vulkan::instance]         objects: (type: INSTANCE, hndl: 0x555557ce3ed0, name: ?)
+   [2025-10-13T19:45:52Z ERROR wgpu_hal::vulkan::instance] GENERAL [Loader Message (0x0)]
+           loader_icd_scan: Failed loading library associated with ICD JSON /nix/store/0imsfp6ixij9pqr25wrxizcs6m8hhj0w-mesa-25.2.3/lib/libvulkan_radeon.so. Ignoring this JSON
+   [...]
+   [2025-10-13T19:45:52Z ERROR wgpu_hal::vulkan::instance]         objects: (type: INSTANCE, hndl: 0x555557ce3ed0, name: ?)
+   [2025-10-13T19:45:52Z ERROR wgpu_hal::vulkan::instance] GENERAL [Loader Message (0x0)]
+           vkCreateInstance: Found no drivers!
+   [2025-10-13T19:45:52Z ERROR wgpu_hal::vulkan::instance]         objects: (type: INSTANCE, hndl: 0x555557ce3ed0, name: ?)
+   ```
+### Expected behaviour
+
+It should "just work". I think? See the response to a Debian bug report below.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-451589-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mm6nclpyd1h2b2mmqs1dzn9qcilqw908-mise-2025.10.8
-```
----
-### `x86_64-linux`
+### Additional context
 
-  :white_check_mark: 1 package built:
+https://lists.debian.org/debian-x/2025/09/msg00083.html
 
-- mise
+### System metadata
 
----
-### `aarch64-linux`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.9, NixOS, 25.11 (Xantusia), 25.11.20250928.e9f00bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"home-manager, nixos"`
+ - channels(axel): `""`
+ - nixpkgs: `/nix/store/npsan903n6s1f30nrip3fvqkmx8fxwgg-source`
 
-  :white_check_mark: 1 package built:
+### Notify maintainers
 
-- mise
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mise
+`mesa` package maintainers: @K900 @primeos @vcunat
+`wayland` package maintainers: @primeos @codyopel @alyssais
 
 ---
 
-Error logs: `x86_64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-mise
-<pre>
-thread &#x27;toolset::tool_version_list::tests::test_tool_version_list&#x27; panicked at /private/tmp/nix-build-rustc-1.89.0.drv-1/rustc-1.89.0-src/library/std/src/sync/lazy_lock.rs:209:19:
-Once instance has previously been poisoned
+### I assert that this issue is relevant for Nixpkgs
 
-failures:
-    task::task_script_parser::tests::test_task_nested_template
-    task::task_script_parser::tests::test_task_parse_arg
-    task::task_script_parser::tests::test_task_parse_arg_var
-    task::task_script_parser::tests::test_task_parse_empty_help
-    task::task_script_parser::tests::test_task_parse_flag
-    task::task_script_parser::tests::test_task_parse_multi_use_arg
-    task::task_script_parser::tests::test_task_parse_option
-    task::tests::test_from_path
-    task::tests::test_from_path_toml_headers
-    toolset::tool_version_list::tests::test_tool_version_list
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-test result: FAILED. 271 passed; 10 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.62s
+### Is this issue important to you?
 
-error: test failed, to rerun pass `--bin mise`</pre>
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mise
-
----
-
-Error logs: `aarch64-darwin`
-
-mise
-<pre>Once instance has previously been poisoned
-
-failures:
-    task::task_file_providers::remote_task_http::tests::test_http_remote_task_get_local_path_with_cache
-    task::task_file_providers::remote_task_http::tests::test_http_remote_task_get_local_path_without_cache
-    task::task_script_parser::tests::test_task_nested_template
-    task::task_script_parser::tests::test_task_parse_arg
-    task::task_script_parser::tests::test_task_parse_arg_var
-    task::task_script_parser::tests::test_task_parse_empty_help
-    task::task_script_parser::tests::test_task_parse_flag
-    task::task_script_parser::tests::test_task_parse_multi_use_arg
-    task::task_script_parser::tests::test_task_parse_option
-    task::tests::test_from_path
-    task::tests::test_from_path_toml_headers
-    toolset::tool_version_list::tests::test_tool_version_list
-
-test result: FAILED. 271 passed; 12 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.25s
-
-error: test failed, to rerun pass `--bin mise`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/451770
