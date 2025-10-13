@@ -1,22 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgba: fix cmake 4 for mgba
-Date: Mon, 13 Oct 2025 10:01:12 +0000
-Message-ID: <449851.rc2425776784@nixpkgs.nixlore.dev>
-In-Reply-To: <449851.rc2415054075@nixpkgs.nixlore.dev>
-References: <449851@nixpkgs.nixlore.dev> <449851.rc2415054075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teeworlds: fix for CMake v4
+Date: Mon, 13 Oct 2025 10:07:30 +0000
+Message-ID: <449899.merged.1760350050@nixpkgs.nixlore.dev>
+In-Reply-To: <449899@nixpkgs.nixlore.dev>
+References: <449899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449851#discussion_r2425776784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449899
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mg/mgba/package.nix b/pkgs/by-name/mg/mgba/package.nix
-> @@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
->  
->    cmakeFlags = [
-> +    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
-
-applied by amending the commit
+Merged into master as 1db7b8c7f86859094bcb3547413d5543a3954f99.
