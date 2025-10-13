@@ -1,15 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waymore: 6.1 -> 6.2
-Date: Mon, 13 Oct 2025 18:23:43 +0000
-Message-ID: <451404.merged.1760379823@nixpkgs.nixlore.dev>
-In-Reply-To: <451404@nixpkgs.nixlore.dev>
-References: <451404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: use available bootstrap binaries on aarch64-musl
+Date: Mon, 13 Oct 2025 18:34:54 +0000
+Message-ID: <451420.rc2427052703@nixpkgs.nixlore.dev>
+In-Reply-To: <451420.rc2424769373@nixpkgs.nixlore.dev>
+References: <451420@nixpkgs.nixlore.dev> <451420.rc2424769373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451404
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451420#discussion_r2427052703
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a70134f43a4431671bd4819dff8f9ea04160072c.
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -123,7 +123,9 @@ in
+>        ghc98 = compiler.ghc984;
+>        ghc9101 = callPackage ../development/compilers/ghc/9.10.1.nix {
+>          bootPkgs =
+> -          if stdenv.buildPlatform.isDarwin then
+> +          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
+> +            bb.packages.ghc984Binary
+> +          else if stdenv.buildPlatform.isDarwin then
+
+I can wait for staging :)
