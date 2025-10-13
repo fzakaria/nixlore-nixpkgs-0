@@ -1,15 +1,16 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "ramonacat" <ramonacat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20250926.e00cb46 -> 20251011.d928126
-Date: Mon, 13 Oct 2025 06:13:13 +0000
-Message-ID: <451519.merged.1760335993@nixpkgs.nixlore.dev>
-In-Reply-To: <451519@nixpkgs.nixlore.dev>
-References: <451519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: work around bcachefs mount failures
+Date: Mon, 13 Oct 2025 06:17:47 +0000
+Message-ID: <451444.c3396007906@nixpkgs.nixlore.dev>
+In-Reply-To: <451444@nixpkgs.nixlore.dev>
+References: <451444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451519
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451444#issuecomment-3396007906
+X-GitHub-Login: ramonacat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2099b36e74c5e9c27f324e6ebd35f50b4db6647c.
+While I'm not a fan of this hack, I'm also not entierly convinced that having a list of disks is the way to go, as this would require keeping it in sync with the actual filesystem manually.
+I wonder if querying the filesystems for the list of needed devices would be possible 🤔.
