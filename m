@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprprop: 0.1-unstable-2025-08-20 -> 0.1-unstable-2025-10-04
-Date: Mon, 13 Oct 2025 04:01:39 +0000
-Message-ID: <451504.merged.1760328099@nixpkgs.nixlore.dev>
-In-Reply-To: <451504@nixpkgs.nixlore.dev>
-References: <451504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.328 -> 0.0.339
+Date: Mon, 13 Oct 2025 04:01:42 +0000
+Message-ID: <451549.c3395779569@nixpkgs.nixlore.dev>
+In-Reply-To: <451549@nixpkgs.nixlore.dev>
+References: <451549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451504
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451549#issuecomment-3395779569
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d035ed4e4710bcb3ab1d5066b9ce1f4766a6d4.
+Actually, this is broken and I'm not going to troubleshoot.
