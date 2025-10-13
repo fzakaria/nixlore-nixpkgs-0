@@ -1,15 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.oui: init at 0-unstable-2025-10-08
-Date: Mon, 13 Oct 2025 13:18:01 +0000
-Message-ID: <451607.c3397500680@nixpkgs.nixlore.dev>
-In-Reply-To: <451607@nixpkgs.nixlore.dev>
-References: <451607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2025.26.0 -> 2025.28.0
+Date: Mon, 13 Oct 2025 13:20:40 +0000
+Message-ID: <451648.merged.1760361640@nixpkgs.nixlore.dev>
+In-Reply-To: <451648@nixpkgs.nixlore.dev>
+References: <451648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451607#issuecomment-3397500680
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451648
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packaging of `oui` looks good, but I have a question about `opam-0install` and such. There is https://github.com/NixOS/nixpkgs/pull/226748 which is doing things differently, did you look at it? (cc @Niols)
+Merged into master as 63da5ef6e56553ab9eb1b74346d5875173d7de66.
