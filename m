@@ -1,27 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
-Date: Mon, 13 Oct 2025 17:02:45 +0000
-Message-ID: <444249.rc2426876385@nixpkgs.nixlore.dev>
-In-Reply-To: <444249.rc2426624094@nixpkgs.nixlore.dev>
-References: <444249@nixpkgs.nixlore.dev> <444249.rc2426624094@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 17:04:50 +0000
+Message-ID: <444249.c3398343640@nixpkgs.nixlore.dev>
+In-Reply-To: <444249@nixpkgs.nixlore.dev>
+References: <444249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2426876385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#issuecomment-3398343640
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -114,15 +114,6 @@ in
-> [...]
-> -        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc967 else bb.packages.ghc984Binary;
-> -        inherit (buildPackages.python3Packages) sphinx;
-> -        # Need to use apple's patched xattr until
-> -        # https://github.com/xattr/xattr/issues/44 and
-> -        # https://github.com/xattr/xattr/issues/55 are solved.
-> -        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-> -        inherit buildTargetLlvmPackages llvmPackages;
-> -      };
+I dropped the commit to remove i686 bootstrap.
 
-Swapped the two commits.
+> I think we can retain i686 without adding conditionals even, I'm currently looking into it.
+
+That would be great. Since I already *have* the conditionals and the PR fixes aarch64-linux musl + shortens the bootstrap path for the default GHC on darwin, I'd like to merge with the conditionals in place for now. If it works out what you try, we can put this on top!
+
+@emilazy addressed your review, can you have another look?
