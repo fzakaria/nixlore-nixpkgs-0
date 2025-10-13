@@ -1,112 +1,53 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speakeasy-cli: init at 1.636.3
-Date: Mon, 13 Oct 2025 10:28:29 +0000
-Message-ID: <451628.patch.2bf04e066ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <451628@nixpkgs.nixlore.dev>
-References: <451628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
+Date: Mon, 13 Oct 2025 10:28:32 +0000
+Message-ID: <451629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451628/commits/2bf04e066ffcd554dcad45ac8c014df676f80a1a
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Tiago Scolari <git@tscolari.me>
-Co-authored-by: Maxence Maireaux <maxence@maireaux.fr>
+## Things done
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sp/speakeasy-cli/package.nix | 83 +++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/sp/speakeasy-cli/package.nix
 
-diff --git a/pkgs/by-name/sp/speakeasy-cli/package.nix b/pkgs/by-name/sp/speakeasy-cli/package.nix
-new file mode 100644
-index 000000000000..2cb42d7d631a
---- /dev/null
-+++ b/pkgs/by-name/sp/speakeasy-cli/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  unzip,
-+  curl,
-+  jq,
-+  installShellFiles,
-+  writeShellScript,
-+  common-updater-scripts,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "speakeasy-cli";
-+  version = "1.636.3";
-+
-+  sourceRoot = ".";
-+  src =
-+    finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported System: ${stdenv.hostPlatform.system}");
-+
-+  nativeBuildInputs = [
-+    unzip
-+    installShellFiles
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm 755 ./speakeasy $out/bin/speakeasy
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    sources = {
-+      "x86_64-darwin" = fetchurl {
-+        url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_darwin_amd64.zip";
-+        hash = "sha256-Q1m4g5XBNAaxJZyYz6cD/7asTUGZMa493XVVJ9s0byE=";
-+      };
-+      "x86_64-linux" = fetchurl {
-+        url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_linux_amd64.zip";
-+        hash = "sha256-H1c+b4/fBWudc3tAHTNdWwa9aoe8HpffRaLRU7OOWs4=";
-+      };
-+      "aarch64-darwin" = fetchurl {
-+        url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_darwin_arm64.zip";
-+        hash = "sha256-xO9S9gjiMel2ZB8Dq2nN5O+zIB/4qf5Z2xeXS0wiprc=";
-+      };
-+      "aarch64-linux" = fetchurl {
-+        url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_linux_arm64.zip";
-+        hash = "sha256-zH/HyA6MrrCh9j53hoqfVSiRqIoL6IOCV/nsAwRlgjg=";
-+      };
-+    };
-+    updateScript = writeShellScript "update-speakeasy" ''
-+      set -o errxt
-+      export PATH="${
-+        lib.makeBinPath [
-+          curl
-+          jq
-+          common-updater-scripts
-+        ]
-+      }"
-+
-+      NEW_VERSION=$(curl --silent https://api.github.com/repos/speakeasy-api/speakeasy/releases/latest | jq '.tag_name' | ltrimstr("v") --raw-output)
-+      if [[ ${finalAttrs.version} = "$NEW_VERSION"]]; then
-+        echo "The new version is the same as old"
-+        exit 0
-+      fi
-+      for platfrom in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
-+        update-source-version "speakeasy-cli" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
-+    '';
-+  };
-+
-+  meta = {
-+    description = "CLI tool for Speakeasy";
-+    homepage = "https://www.speakeasyapi.dev/";
-+    changelog = "https://github.com/speakeasy-api/speakeasy/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.elastic20;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [
-+      eveeifyeve
-+    ];
-+    mainProgram = "speakeasy";
-+    platforms = builtins.attrNames finalAttrs.passthru.sources;
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451629
+base-commit: 4d58a9248ea79541f5c464a0e806c888d76e87dc
