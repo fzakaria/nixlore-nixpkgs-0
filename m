@@ -1,19 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.trivial: add boolToBit
-Date: Mon, 13 Oct 2025 19:30:19 +0000
-Message-ID: <443913.r3332792398@nixpkgs.nixlore.dev>
-In-Reply-To: <443913@nixpkgs.nixlore.dev>
-References: <443913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 1.1.10 -> 1.1.11
+Date: Mon, 13 Oct 2025 20:45:50 +0000
+Message-ID: <443558.c3399013630@nixpkgs.nixlore.dev>
+In-Reply-To: <443558@nixpkgs.nixlore.dev>
+References: <443558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443913#pullrequestreview-3332792398
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443558#issuecomment-3399013630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Only 18 possible usages for now but i like it
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5945
