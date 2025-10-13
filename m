@@ -1,89 +1,74 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ocamlPackages.opam-0install-cudf: init at 0.5.0
-Date: Mon, 13 Oct 2025 09:08:47 +0000
-Message-ID: <451607.patch.25efcfc90683@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ocamlPackages.opam-solver: init at 2.4.1
+Date: Mon, 13 Oct 2025 09:08:48 +0000
+Message-ID: <451607.patch.952d41bfdeb6@nixpkgs.nixlore.dev>
 In-Reply-To: <451607@nixpkgs.nixlore.dev>
 References: <451607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451607/commits/25efcfc90683785ac7f2d3517c35369e7f4295bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451607/commits/952d41bfdeb6788ff9f39fcb491f24d5edf6c286
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opam-0install-cudf/default.nix            | 50 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/opam-0install-cudf/default.nix
+ .../ocaml-modules/opam-solver/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/opam-solver/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/opam-0install-cudf/default.nix b/pkgs/development/ocaml-modules/opam-0install-cudf/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-solver/default.nix b/pkgs/development/ocaml-modules/opam-solver/default.nix
 new file mode 100644
-index 000000000000..3fc260f43ead
+index 000000000000..8dd328cda640
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-0install-cudf/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/ocaml-modules/opam-solver/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  buildDunePackage,
-+  fetchFromGitHub,
-+  _0install-solver,
-+  alcotest,
 +  cudf,
++  dose3,
++  mccs,
++  opam,
++  opam-0install-cudf,
++  opam-format,
++  re,
++  z3,
 +}:
 +
-+buildDunePackage (finalAttrs: {
-+  pname = "opam-0install-cudf";
-+  version = "0.5.0";
++buildDunePackage {
++  pname = "opam-solver";
 +
-+  src = fetchFromGitHub {
-+    owner = "ocaml-opam";
-+    repo = "opam-0install-cudf";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-TETfvR1Di4c8CylsKnMal/GfQcqMSr36o7511u1bYYs=";
-+  };
++  inherit (opam) src version;
++
++  configureFlags = [ "--disable-checks" ];
 +
 +  propagatedBuildInputs = [
 +    cudf
-+    _0install-solver
++    dose3
++    mccs
++    opam-0install-cudf
++    opam-format
++    re
++    z3
 +  ];
 +
-+  doCheck = true;
-+  checkInputs = [
-+    alcotest
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/ocaml-opam/opam-0install-cudf";
-+    description = "Opam solver using 0install backend using the CUDF interface";
-+    longDescription = ''
-+      Opam's default solver is designed to maintain a set of packages
-+      over time, minimising disruption when installing new programs and
-+      finding a compromise solution across all packages.
-+
-+      In many situations (e.g. CI, local roots or duniverse builds) this
-+      is not necessary, and we can get a solution much faster by using
-+      a different algorithm.
-+
-+      This package provides a generic solver library which uses 0install's
-+      solver library. The library uses the CUDF library in order to interface
-+      with opam as it is the format common used to talk to all the supported solvers.
-+    '';
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.stepbrobd ];
++  meta = opam.meta // {
++    description = "This library is based on the Cudf and Dose libraries, and handles calls to the external solver from opam";
++    maintainers = with lib.maintainers; [ stepbrobd ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0238b551db01..8b5f4d3ca9eb 100644
+index 8b5f4d3ca9eb..37c82b78f2fc 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1574,6 +1574,8 @@ let
+@@ -1586,6 +1586,8 @@ let
  
-         omd = callPackage ../development/ocaml-modules/omd { };
+         opam-repository = callPackage ../development/ocaml-modules/opam-repository { };
  
-+        opam-0install-cudf = callPackage ../development/ocaml-modules/opam-0install-cudf { };
++        opam-solver = callPackage ../development/ocaml-modules/opam-solver { };
 +
-         opam-core = callPackage ../development/ocaml-modules/opam-core {
-           inherit (pkgs) opam;
-         };
+         opam-state = callPackage ../development/ocaml-modules/opam-state { };
+ 
+         opium = callPackage ../development/ocaml-modules/opium { };
