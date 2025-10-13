@@ -1,35 +1,31 @@
-From: "shobu" <shobu13@hotmail.fr>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add serhao
-Date: Mon, 13 Oct 2025 14:49:03 +0000
-Message-ID: <451694.patch.fdb591e0eb26@nixpkgs.nixlore.dev>
-In-Reply-To: <451694@nixpkgs.nixlore.dev>
-References: <451694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.10 -> 2.1.12
+Date: Mon, 13 Oct 2025 14:49:23 +0000
+Message-ID: <451689.r3331943279@nixpkgs.nixlore.dev>
+In-Reply-To: <451689@nixpkgs.nixlore.dev>
+References: <451689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451694/commits/fdb591e0eb26b1b67c9c097765ded09c4cade0f0
-X-GitHub-Login: shobu13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451689#pullrequestreview-3331943279
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f15582a8b47c..2041b9e01391 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23461,6 +23461,12 @@
-     githubId = 56278796;
-     name = "Sergio Ribera";
-   };
-+  serhao = {
-+    github = "shobu13";
-+    githubId = 21972673;
-+    name = "Sin Ser'hao";
-+    email = "shobu_serhao@proton.me";
-+  };
-   servalcatty = {
-     email = "servalcat@pm.me";
-     github = "servalcatty";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451689`
+Commit: `4550195a025ccaa37866e3f341a09db8670c0e3d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lunatask
+
+Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
