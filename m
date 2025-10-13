@@ -1,15 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Haskell updates: Fixing haskellPackages.smh
-Date: Mon, 13 Oct 2025 15:07:06 +0000
-Message-ID: <427226.c3397908597@nixpkgs.nixlore.dev>
-In-Reply-To: <427226@nixpkgs.nixlore.dev>
-References: <427226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-ng: drop ocaml <=4.08
+Date: Mon, 13 Oct 2025 19:39:29 +0000
+Message-ID: <427222.r3332825220@nixpkgs.nixlore.dev>
+In-Reply-To: <427222@nixpkgs.nixlore.dev>
+References: <427222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427226#issuecomment-3397908597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427222#pullrequestreview-3332825220
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@los-ak4 are you still interested in going forward with this PR?
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
