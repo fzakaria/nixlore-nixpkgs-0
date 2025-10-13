@@ -1,12 +1,12 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add python puccinialin package
-Date: Mon, 13 Oct 2025 04:10:25 +0000
-Message-ID: <451540.c3395792185@nixpkgs.nixlore.dev>
-In-Reply-To: <451540@nixpkgs.nixlore.dev>
-References: <451540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.browserforge: fix browserforge 1.2.3
+Date: Mon, 13 Oct 2025 04:10:55 +0000
+Message-ID: <451545.c3395792878@nixpkgs.nixlore.dev>
+In-Reply-To: <451545@nixpkgs.nixlore.dev>
+References: <451545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451540#issuecomment-3395792185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451545#issuecomment-3395792878
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
