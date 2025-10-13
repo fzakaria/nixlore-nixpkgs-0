@@ -1,28 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2: building takes forever
-Date: Mon, 13 Oct 2025 09:08:51 +0000
-Message-ID: <450617.c3396549768@nixpkgs.nixlore.dev>
-In-Reply-To: <450617@nixpkgs.nixlore.dev>
-References: <450617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF/OVMF-cloud-hypervisor: Add cloud-hypervisor OVMF support for `aarch64`
+Date: Mon, 13 Oct 2025 09:16:11 +0000
+Message-ID: <450675.rc2425665118@nixpkgs.nixlore.dev>
+In-Reply-To: <450675.r3330618742@nixpkgs.nixlore.dev>
+References: <450675@nixpkgs.nixlore.dev> <450675.r3330618742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450617#issuecomment-3396549768
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#discussion_r2425665118
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you are on linux, then we just most likely waiting for hydra to catch up
+> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+> @@ -185,14 +185,16 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+> [...]
+> -      cd ${buildPrefix}/FV
+> -      cp QEMU_EFI.fd ${fwPrefix}_CODE.fd
+> -      cp QEMU_VARS.fd ${fwPrefix}_VARS.fd
+> -      )
+> -    ''
+> -    + lib.optionalString stdenv.hostPlatform.isAarch ''
+> +    lib.optionalString
+> +      ((stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isLoongArch64) && !(fwPrefix == "CLOUDHV"))
+
+```suggestion
+      ((stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isLoongArch64) && (fwPrefix != "CLOUDHV"))
 ```
-kirillvr@hagi:~/nixpkgs]$ git show
-commit c6415817a9d95ce0a6d04af80a4b1f181b87a32c (HEAD -> master, origin/master, origin/HEAD)
-Merge: 557f25ca1837 2ac870b95e5b
-Author: Fernando Rodrigues <alpha@sigmasquadron.net>
-Date:   Mon Oct 13 08:57:20 2025 +0000
-
-    freetube: 0.23.9 -> 0.23.10 (#451583)
-
-
-[kirillvr@hagi:~/nixpkgs]$ nix-build -A awscli2
-/nix/store/6gm80073h4id6knkh3j23jm7qhr029lb-awscli2-2.31.11
-```
+Ditto for the second boolean expression below.
