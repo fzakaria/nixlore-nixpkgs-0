@@ -1,55 +1,45 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taterclient-ddnet: Fixed CMake macros values
-Date: Mon, 13 Oct 2025 00:49:23 +0000
-Message-ID: <451518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taterclient-ddnet: Fixed CMake macros values
+Date: Mon, 13 Oct 2025 00:49:24 +0000
+Message-ID: <451518.patch.1909f294fd31@nixpkgs.nixlore.dev>
+In-Reply-To: <451518@nixpkgs.nixlore.dev>
+References: <451518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451518/commits/1909f294fd315a0414e9de3761f30407c316d470
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR contains changes that update date and time hardcoded string values in the built binary. It helps prevent the client from being banned from certain game servers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ta/taterclient-ddnet/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451518
-base-commit: 160e3dfce302bb2fcd03761b84248c7534f3b948
+diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+index 46ff25c541fc..ae1eb771571b 100644
+--- a/pkgs/by-name/ta/taterclient-ddnet/package.nix
++++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+@@ -83,7 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace src/engine/shared/storage.cpp \
+-      --replace-fail /usr/ $out/
++      --replace-fail "/usr/" "$out/"
++
++    # Substitute date and time CMake macros. It avoids to the client being banned on some Teeworlds servers.
++    substituteInPlace src/engine/client/client.cpp \
++      --replace-fail "__DATE__" "\"$(date +'%b %e %Y')\"" \
++      --replace-fail "__TIME__" "\"$(date +'%H:%M:%S')\""
+   '';
+ 
+   cmakeFlags = [
+@@ -98,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Since we are not building the server executable, the `run_tests` Makefile target
+   # will not be generated.
+   #
+-  # See https://github.com/sjrc6/TaterClient-ddnet/blob/V10.5.2/CMakeLists.txt#L3171
++  # See https://github.com/sjrc6/TaterClient-ddnet/blob/V10.6.0/CMakeLists.txt#L3179
+   doCheck = false;
+ 
+   preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
