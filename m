@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: more pkgsCross.ucrt64 fixes
-Date: Mon, 13 Oct 2025 14:43:12 +0000
-Message-ID: <449004.rc2426558812@nixpkgs.nixlore.dev>
-In-Reply-To: <449004@nixpkgs.nixlore.dev>
-References: <449004@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 15:05:10 +0000
+Message-ID: <449004.rc2426616041@nixpkgs.nixlore.dev>
+In-Reply-To: <449004.rc2426558812@nixpkgs.nixlore.dev>
+References: <449004@nixpkgs.nixlore.dev> <449004.rc2426558812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004#discussion_r2426558812
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004#discussion_r2426616041
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    xhtml = if self.ghc.hasHaddock or true then null else doDistribute self.xhtml_3000_4_0_0;
 > +  Win32 = null;
 
-I don't see this added for 9.0 and 9.4 - is this on purpose?
+Oversight - fixed
