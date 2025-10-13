@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengothic: fix build with cmake4
-Date: Mon, 13 Oct 2025 07:41:15 +0000
-Message-ID: <451382.merged.1760341275@nixpkgs.nixlore.dev>
-In-Reply-To: <451382@nixpkgs.nixlore.dev>
-References: <451382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-10-06 -> 0.0.27-unstable-2025-10-12
+Date: Mon, 13 Oct 2025 07:43:48 +0000
+Message-ID: <451505.r3330323254@nixpkgs.nixlore.dev>
+In-Reply-To: <451505@nixpkgs.nixlore.dev>
+References: <451505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451382
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451505#pullrequestreview-3330323254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 211e37bb49313cf7adc5470906ec5495ed3a504e.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
