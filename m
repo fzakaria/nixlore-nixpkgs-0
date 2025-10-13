@@ -1,31 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_34: init at 1.34.1+k3s1
-Date: Mon, 13 Oct 2025 19:13:51 +0000
-Message-ID: <451748.c3398740757@nixpkgs.nixlore.dev>
-In-Reply-To: <451748@nixpkgs.nixlore.dev>
-References: <451748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 3.6.1 -> 3.6.2
+Date: Mon, 13 Oct 2025 19:17:06 +0000
+Message-ID: <451698.merged.1760383026@nixpkgs.nixlore.dev>
+In-Reply-To: <451698@nixpkgs.nixlore.dev>
+References: <451698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451748#issuecomment-3398740757
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451698
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451748`
-Commit: `d3b416da7f44bc0379482163640200e677ab7517`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- k3s
-- k3s_1_31
-- k3s_1_32
-- k3s_1_34
-- nixpkgs-manual
+Merged into master as 6c522fb146fa72c70a7d1c848fdeba9b3a6ac6be.
