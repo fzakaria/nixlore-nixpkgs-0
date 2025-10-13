@@ -1,69 +1,48 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitrise: 2.33.2 -> 2.34.3
-Date: Mon, 13 Oct 2025 10:32:41 +0000
-Message-ID: <451631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitrise: 2.33.2 -> 2.34.3
+Date: Mon, 13 Oct 2025 10:32:42 +0000
+Message-ID: <451631.patch.8501e4c83b28@nixpkgs.nixlore.dev>
+In-Reply-To: <451631@nixpkgs.nixlore.dev>
+References: <451631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451631/commits/8501e4c83b28ae792008224398f70d6ba52f71dc
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Auto-update has been failing for a while because of this error:
-```
-bitrise> Building subPackage .
-bitrise> Building subPackage ./analytics
-bitrise> Building subPackage ./bitrise
-bitrise> Building subPackage ./cli
-bitrise> Building subPackage ./cli/docker
-bitrise> Building subPackage ./configmerge
-bitrise> Building subPackage ./configs
-bitrise> Building subPackage ./envfile
-bitrise> Building subPackage ./exitcode
-bitrise> Building subPackage ./integrationtests/config
-bitrise> main module (github.com/bitrise-io/bitrise/v2) does not contain package github.com/bitrise-io/bitrise/v2/integrationtests/config
-```
-It's caused by a PR that re-organized integration tests to a new package: https://github.com/bitrise-io/bitrise/pull/1120
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bitrise/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451631
-base-commit: 4d58a9248ea79541f5c464a0e806c888d76e87dc
+diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
+index 3eb2e43690b3..95a4bd90acba 100644
+--- a/pkgs/by-name/bi/bitrise/package.nix
++++ b/pkgs/by-name/bi/bitrise/package.nix
+@@ -6,18 +6,23 @@
+ }:
+ buildGoModule rec {
+   pname = "bitrise";
+-  version = "2.33.2";
++  version = "2.34.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bitrise-io";
+     repo = "bitrise";
+     rev = "v${version}";
+-    hash = "sha256-ckiozGSk8a0bzTzj8PuN55rrL2r95BylYRUHZdQF+Kc=";
++    hash = "sha256-Px4u3Jc3HbTN9NRGFYwTVL0/g+PsFw+JxEyOuTSTQbc=";
+   };
+ 
+   # many tests rely on writable $HOME/.bitrise and require network access
+   doCheck = false;
+ 
++  # resolves error: main module (github.com/bitrise-io/bitrise/v2) does not contain package github.com/bitrise-io/bitrise/v2/integrationtests/config
++  excludedPackages = [
++    "./integrationtests"
++  ];
++
+   vendorHash = null;
+   ldflags = [
+     "-X github.com/bitrise-io/bitrise/version.Commit=${src.rev}"
