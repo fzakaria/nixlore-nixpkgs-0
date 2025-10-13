@@ -1,15 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "shgew" <shgew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test
-Date: Mon, 13 Oct 2025 19:34:32 +0000
-Message-ID: <451761.closed.1760384072@nixpkgs.nixlore.dev>
-In-Reply-To: <451761@nixpkgs.nixlore.dev>
-References: <451761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-17 -> GE-Proton10-19
+Date: Mon, 13 Oct 2025 19:35:51 +0000
+Message-ID: <451650.c3398803149@nixpkgs.nixlore.dev>
+In-Reply-To: <451650@nixpkgs.nixlore.dev>
+References: <451650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451761
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451650#issuecomment-3398803149
+X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> FYI, an hotfix has been released [GloriousEggroll/proton-ge-custom@GE-Proton10-18...GE-Proton10-19](https://github.com/GloriousEggroll/proton-ge-custom/compare/GE-Proton10-18...GE-Proton10-19).
+
+Oh. Thanks for the heads up. I think I will just update this PR then.
