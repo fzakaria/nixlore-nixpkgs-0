@@ -1,21 +1,15 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF/OVMF-cloud-hypervisor: Add cloud-hypervisor OVMF support for `aarch64`
-Date: Mon, 13 Oct 2025 11:26:56 +0000
-Message-ID: <450675.c3397115692@nixpkgs.nixlore.dev>
-In-Reply-To: <450675@nixpkgs.nixlore.dev>
-References: <450675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-router: init at 1.0.59
+Date: Mon, 13 Oct 2025 11:29:20 +0000
+Message-ID: <450678.merged.1760354960@nixpkgs.nixlore.dev>
+In-Reply-To: <450678@nixpkgs.nixlore.dev>
+References: <450678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#issuecomment-3397115692
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450678
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for neglecting this; I'm only in the OVMF maintainance list to prevent the x86_64 version from breaking so I can ensure one of its dependents, Xen, keeps working. I have no idea how to maintain the Aarch64 versions of OVMF and EDK II, and I only have a passing knowledge of Cloud Hypervisor.
-> 
-> Anyways, the diff looks sensible, but I can't test it.
-
-Thank you for the review! 
-Is there anyone else we can ask about the changes for `aarch64`, we can ask for review? 
-Since we use cloud hypervisor on `aarch64` and `x86_64` at the company, we can ask @blitz for a review for checking the cloud hypervisor changes.
+Merged into master as 03e2f9ab4590a9e5760e6f4a85823761809e88cb.
