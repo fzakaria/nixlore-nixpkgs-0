@@ -1,27 +1,34 @@
-From: "monk3yd" <monk3yd@users.noreply.github.com>
+From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add python puccinialin package
-Date: Mon, 13 Oct 2025 03:28:11 +0000
-Message-ID: <451540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add monk3yd
+Date: Mon, 13 Oct 2025 03:28:12 +0000
+Message-ID: <451540.patch.136743174843@nixpkgs.nixlore.dev>
+In-Reply-To: <451540@nixpkgs.nixlore.dev>
+References: <451540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451540/commits/136743174843da4e7c91399eda790008efade667
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impit dependency, impit is a rust client used by crawlee.
-
-This package installs rust into a temporary directory for boostrapping a rust-based build backend.
-
-https://pypi.org/project/puccinialin/
-
-- Built on platform:
-  - [ x] x86_64-linux
-
-- NixOS Release Notes
-  - [x ] Module addition: when adding a new NixOS module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451540
-base-commit: cadc488d4a19800a83ae1f671da4aeb591bbabec
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c585e3bebb09..d0e257cebf2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17303,6 +17303,11 @@
+     githubId = 20619776;
+     name = "moni";
+   };
++  monk3yd = {
++    name = "monk3yd";
++    github = "monk3yd";
++    githubId = 59047243;
++  };
+   monkieeboi = {
+     name = "MonkieeBoi";
+     github = "MonkieeBoi";
