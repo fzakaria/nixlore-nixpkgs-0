@@ -1,25 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{24,63,84}Binary: drop unnecessary libnuma dep
-Date: Mon, 13 Oct 2025 15:50:52 +0000
-Message-ID: <451699.rc2426723797@nixpkgs.nixlore.dev>
-In-Reply-To: <451699.rc2426706944@nixpkgs.nixlore.dev>
-References: <451699@nixpkgs.nixlore.dev> <451699.rc2426706944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.tumbler: 4.20.0 -> 4.20.1
+Date: Mon, 13 Oct 2025 15:55:52 +0000
+Message-ID: <451712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451699#discussion_r2426723797
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451712
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.8.4-binary.nix b/pkgs/development/compilers/ghc/9.8.4-binary.nix
-> @@ -100,10 +100,6 @@ let
->              nixPackage = ncurses6;
->              fileToCheckFor = "libtinfo.so.6";
->            }
-> -          {
-> -            nixPackage = numactl;
-> -            fileToCheckFor = null;
-> -          }
+https://gitlab.xfce.org/xfce/tumbler/-/compare/tumbler-4.20.0...tumbler-4.20.1
 
-I think it is preferrable to have the different `-binary.nix` file matching each other closely, so we can hopefully unify them soon without much difficulty. `numa` is still supported by GHC and may crop up again in the future. (Exception to the rule is ofc eliminating code relating to the make bindists.)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451712
+base-commit: 59fe6e0c5fa0ee360f979abb2433629d8f814715
