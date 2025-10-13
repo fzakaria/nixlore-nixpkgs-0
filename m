@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vinegar: 1.8.1 -> 1.9.1
-Date: Mon, 13 Oct 2025 23:48:29 +0000
-Message-ID: <451818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vinegar: 1.8.1 -> 1.9.1
+Date: Mon, 13 Oct 2025 23:48:30 +0000
+Message-ID: <451818.patch.471883a22fb1@nixpkgs.nixlore.dev>
+In-Reply-To: <451818@nixpkgs.nixlore.dev>
+References: <451818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451818/commits/471883a22fb14fd950f93e3007b04a1016be18de
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,310 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/vinegarhq/vinegar/releases/tag/v1.9.1
 Diff: https://github.com/vinegarhq/vinegar/compare/v1.8.1...v1.9.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/vinegar/package.nix           |  11 +-
+ .../vi/vinegar/xfixes-hide-cursor.patch       | 259 ++++++++++++++++++
+ 2 files changed, 267 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/vi/vinegar/xfixes-hide-cursor.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451818
-base-commit: dac77edce764dba6e087c4cb0891e669ec46d3f9
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 286e054be3c9..d54f0ebaecf1 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -50,6 +50,11 @@ let
+             url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/3e07606350d803fa386eb4c358836a230819380d/patches/wine/loader-prefer-winedllpath.patch";
+             hash = "sha256-89wnr2rIbyw490hHwckB9g1GKCXm6BERnplfwEUlNOg=";
+           })
++          (fetchpatch {
++            url = "https://raw.githubusercontent.com/vinegarhq/wine-builds/7b88b2e2d1d77a514793a5c9668f027c6caa6de4/dont-load-bitmap-only-ttf-fonts.patch";
++            hash = "sha256-SKLD+E9EtdictvuEd63FtNf19C+JScG/NV+M1+sfJ3E=";
++          })
++          ./xfixes-hide-cursor.patch
+         ];
+ 
+         postInstall = ''
+@@ -59,16 +64,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "vinegar";
+-  version = "1.8.1";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7rc6LKZx0OOZDedtTpHIQT4grx1FejRiVnJnVDUddy4=";
++    hash = "sha256-QM5/nZEkGDm7Jp6X9YksiALCTSSBXbPSuny8HPRAQkw=";
+   };
+ 
+-  vendorHash = "sha256-TZhdwHom4DTgLs4z/eADeoKakMtyFrvVljDg4JJp7dc=";
++  vendorHash = "sha256-o1pXB8liOaOd8Nkl5jJ4wP0Q9LDACv/KH8O4iLMsUIQ=";
+ 
+   nativeBuildInputs = [
+     glib
+diff --git a/pkgs/by-name/vi/vinegar/xfixes-hide-cursor.patch b/pkgs/by-name/vi/vinegar/xfixes-hide-cursor.patch
+new file mode 100644
+index 000000000000..2802461dd9fe
+--- /dev/null
++++ b/pkgs/by-name/vi/vinegar/xfixes-hide-cursor.patch
+@@ -0,0 +1,259 @@
++diff --git a/dlls/winex11.drv/clipboard.c b/dlls/winex11.drv/clipboard.c
++index ee0015639b8..5338958b532 100644
++--- a/dlls/winex11.drv/clipboard.c
+++++ b/dlls/winex11.drv/clipboard.c
++@@ -83,6 +83,7 @@
++ #include "ntstatus.h"
++ #define WIN32_NO_STATUS
++ #include "x11drv.h"
+++#include "xfixes.h"
++ 
++ #ifdef HAVE_X11_EXTENSIONS_XFIXES_H
++ #include <X11/extensions/Xfixes.h>
++@@ -199,7 +200,6 @@ static UINT rendered_formats;
++ static ULONG last_clipboard_update;
++ static struct clipboard_format **current_x11_formats;
++ static unsigned int nb_current_x11_formats;
++-static BOOL use_xfixes;
++ 
++ Display *clipboard_display = NULL;
++ 
++@@ -2068,28 +2068,6 @@ static BOOL selection_notify_event( HWND hwnd, XEvent *event )
++ static void xfixes_init(void)
++ {
++ #ifdef SONAME_LIBXFIXES
++-    typeof(XFixesSelectSelectionInput) *pXFixesSelectSelectionInput;
++-    typeof(XFixesQueryExtension) *pXFixesQueryExtension;
++-    typeof(XFixesQueryVersion) *pXFixesQueryVersion;
++-
++-    int event_base, error_base;
++-    int major = 3, minor = 0;
++-    void *handle;
++-
++-    handle = dlopen(SONAME_LIBXFIXES, RTLD_NOW);
++-    if (!handle) return;
++-
++-    pXFixesQueryExtension = dlsym(handle, "XFixesQueryExtension");
++-    if (!pXFixesQueryExtension) return;
++-    pXFixesQueryVersion = dlsym(handle, "XFixesQueryVersion");
++-    if (!pXFixesQueryVersion) return;
++-    pXFixesSelectSelectionInput = dlsym(handle, "XFixesSelectSelectionInput");
++-    if (!pXFixesSelectSelectionInput) return;
++-
++-    if (!pXFixesQueryExtension(clipboard_display, &event_base, &error_base))
++-        return;
++-    pXFixesQueryVersion(clipboard_display, &major, &minor);
++-    use_xfixes = (major >= 1);
++     if (!use_xfixes) return;
++ 
++     pXFixesSelectSelectionInput(clipboard_display, import_window, x11drv_atom(CLIPBOARD),
++@@ -2103,7 +2081,7 @@ static void xfixes_init(void)
++                 XFixesSelectionWindowDestroyNotifyMask |
++                 XFixesSelectionClientCloseNotifyMask);
++     }
++-    X11DRV_register_event_handler(event_base + XFixesSelectionNotify,
+++    X11DRV_register_event_handler(xfixes_event_base + XFixesSelectionNotify,
++             selection_notify_event, "XFixesSelectionNotify");
++     TRACE("xfixes succesully initialized\n");
++ #else
++diff --git a/dlls/winex11.drv/mouse.c b/dlls/winex11.drv/mouse.c
++index 6107b1679be..877f18a5c61 100644
++--- a/dlls/winex11.drv/mouse.c
+++++ b/dlls/winex11.drv/mouse.c
++@@ -51,6 +51,7 @@ MAKE_FUNCPTR(XcursorLibraryLoadCursor);
++ #define OEMRESOURCE
++ 
++ #include "x11drv.h"
+++#include "xfixes.h"
++ #include "winreg.h"
++ #include "wine/server.h"
++ #include "wine/debug.h"
++@@ -1400,8 +1401,10 @@ BOOL X11DRV_SetCursorPos( INT x, INT y )
++         return FALSE;
++     }
++ 
+++    if (use_xfixes) pXFixesHideCursor( data->display, root_window );
++     XWarpPointer( data->display, root_window, root_window, 0, 0, 0, 0, pos.x, pos.y );
++     data->warp_serial = NextRequest( data->display );
+++    if (use_xfixes) pXFixesShowCursor( data->display, root_window );
++ 
++     if (!clipping_cursor)
++         XUngrabPointer( data->display, CurrentTime );
++@@ -1604,7 +1607,7 @@ BOOL X11DRV_MotionNotify( HWND hwnd, XEvent *xev )
++     input.mi.time        = EVENT_x11_time_to_win32_time( event->time );
++     input.mi.dwExtraInfo = 0;
++ 
++-    if (!hwnd && is_old_motion_event( event->serial ))
+++    if (is_old_motion_event( event->serial ))
++     {
++         TRACE( "pos %d,%d old serial %lu, ignoring\n", event->x, event->y, event->serial );
++         return FALSE;
++diff --git a/dlls/winex11.drv/x11drv.h b/dlls/winex11.drv/x11drv.h
++index fdd4534a626..b8d2b9d30ab 100644
++--- a/dlls/winex11.drv/x11drv.h
+++++ b/dlls/winex11.drv/x11drv.h
++@@ -462,12 +462,14 @@ extern BOOL use_primary_selection;
++ extern BOOL use_system_cursors;
++ extern BOOL grab_fullscreen;
++ extern BOOL usexcomposite;
+++extern BOOL use_xfixes;
++ extern BOOL managed_mode;
++ extern BOOL private_color_map;
++ extern int primary_monitor;
++ extern int copy_default_colors;
++ extern int alloc_system_colors;
++ extern int xrender_error_base;
+++extern int xfixes_event_base;
++ extern char *process_name;
++ extern Display *clipboard_display;
++ 
++diff --git a/dlls/winex11.drv/x11drv_main.c b/dlls/winex11.drv/x11drv_main.c
++index e078a66fbb0..8ec00c007f7 100644
++--- a/dlls/winex11.drv/x11drv_main.c
+++++ b/dlls/winex11.drv/x11drv_main.c
++@@ -47,6 +47,7 @@
++ #include "x11drv.h"
++ #include "winreg.h"
++ #include "xcomposite.h"
+++#include "xfixes.h"
++ #include "wine/server.h"
++ #include "wine/debug.h"
++ #include "wine/list.h"
++@@ -69,6 +70,7 @@ BOOL usexvidmode = TRUE;
++ BOOL usexrandr = TRUE;
++ BOOL usexcomposite = TRUE;
++ BOOL use_egl = TRUE;
+++BOOL use_xfixes = FALSE;
++ BOOL use_take_focus = TRUE;
++ BOOL use_primary_selection = FALSE;
++ BOOL use_system_cursors = TRUE;
++@@ -82,6 +84,7 @@ BOOL shape_layered_windows = TRUE;
++ int copy_default_colors = 128;
++ int alloc_system_colors = 256;
++ int xrender_error_base = 0;
+++int xfixes_event_base = 0;
++ char *process_name = NULL;
++ 
++ static x11drv_error_callback err_callback;   /* current callback for error */
++@@ -564,6 +567,67 @@ sym_not_found:
++ }
++ #endif /* defined(SONAME_LIBXCOMPOSITE) */
++ 
+++#ifdef SONAME_LIBXFIXES
+++
+++#define MAKE_FUNCPTR(f) typeof(f) * p##f;
+++MAKE_FUNCPTR(XFixesHideCursor)
+++MAKE_FUNCPTR(XFixesQueryExtension)
+++MAKE_FUNCPTR(XFixesQueryVersion)
+++MAKE_FUNCPTR(XFixesCreateRegion)
+++MAKE_FUNCPTR(XFixesCreateRegionFromGC)
+++MAKE_FUNCPTR(XFixesSelectSelectionInput)
+++MAKE_FUNCPTR(XFixesShowCursor)
+++#undef MAKE_FUNCPTR
+++
+++static void x11drv_load_xfixes(void)
+++{
+++    int event, error, major = 3, minor = 0;
+++    void *xfixes;
+++
+++    if (!(xfixes = dlopen(SONAME_LIBXFIXES, RTLD_NOW)))
+++    {
+++        WARN("Xfixes library %s not found, disabled.\n", SONAME_LIBXFIXES);
+++        return;
+++    }
+++
+++#define LOAD_FUNCPTR(f) \
+++    if (!(p##f = dlsym(xfixes, #f)))                          \
+++    {                                                         \
+++        WARN("Xfixes function %s not found, disabled\n", #f); \
+++        dlclose(xfixes);                                      \
+++        return;                                               \
+++    }
+++    LOAD_FUNCPTR(XFixesHideCursor)
+++    LOAD_FUNCPTR(XFixesQueryExtension)
+++    LOAD_FUNCPTR(XFixesQueryVersion)
+++    LOAD_FUNCPTR(XFixesCreateRegion)
+++    LOAD_FUNCPTR(XFixesCreateRegionFromGC)
+++    LOAD_FUNCPTR(XFixesSelectSelectionInput)
+++    LOAD_FUNCPTR(XFixesShowCursor)
+++#undef LOAD_FUNCPTR
+++
+++    if (!pXFixesQueryExtension(gdi_display, &event, &error))
+++    {
+++        WARN("Xfixes extension not found, disabled.\n");
+++        dlclose(xfixes);
+++        return;
+++    }
+++
+++    if (!pXFixesQueryVersion(gdi_display, &major, &minor) ||
+++        major < 2)
+++    {
+++        WARN("Xfixes version 2.0 not found, disabled.\n");
+++        dlclose(xfixes);
+++        return;
+++    }
+++
+++    TRACE("Xfixes, error %d, event %d, version %d.%d found\n",
+++          error, event, major, minor);
+++    use_xfixes = TRUE;
+++    xfixes_event_base = event;
+++}
+++#endif /* SONAME_LIBXFIXES */
+++
++ static void init_visuals( Display *display, int screen )
++ {
++     int count;
++@@ -666,6 +730,9 @@ static NTSTATUS x11drv_init( void *arg )
++     X11DRV_XF86VM_Init();
++     /* initialize XRandR */
++     X11DRV_XRandR_Init();
+++#ifdef SONAME_LIBXFIXES
+++    x11drv_load_xfixes();
+++#endif
++ #ifdef SONAME_LIBXCOMPOSITE
++     X11DRV_XComposite_Init();
++ #endif
++diff --git a/dlls/winex11.drv/xfixes.h b/dlls/winex11.drv/xfixes.h
++new file mode 100644
++index 00000000000..6cd4e48425b
++--- /dev/null
+++++ b/dlls/winex11.drv/xfixes.h
++@@ -0,0 +1,38 @@
+++/*
+++ * Wine X11DRV Xfixes interface
+++ *
+++ * Copyright 2021 Rémi Bernon for CodeWeavers
+++ *
+++ * This library is free software; you can redistribute it and/or
+++ * modify it under the terms of the GNU Lesser General Public
+++ * License as published by the Free Software Foundation; either
+++ * version 2.1 of the License, or (at your option) any later version.
+++ *
+++ * This library is distributed in the hope that it will be useful,
+++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+++ * Lesser General Public License for more details.
+++ *
+++ * You should have received a copy of the GNU Lesser General Public
+++ * License along with this library; if not, write to the Free Software
+++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+++ */
+++#ifndef __WINE_XFIXES_H
+++#define __WINE_XFIXES_H
+++
+++#ifndef __WINE_CONFIG_H
+++# error You must include config.h to use this header
+++#endif
+++
+++#ifdef SONAME_LIBXFIXES
+++#include <X11/extensions/Xfixes.h>
+++#define MAKE_FUNCPTR(f) extern typeof(f) * p##f;
+++MAKE_FUNCPTR(XFixesHideCursor)
+++MAKE_FUNCPTR(XFixesQueryExtension)
+++MAKE_FUNCPTR(XFixesQueryVersion)
+++MAKE_FUNCPTR(XFixesSelectSelectionInput)
+++MAKE_FUNCPTR(XFixesShowCursor)
+++#undef MAKE_FUNCPTR
+++#endif /* defined(SONAME_LIBXFIXES) */
+++
+++#endif /* __WINE_XFIXES_H */
