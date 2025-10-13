@@ -1,42 +1,55 @@
-From: "K900" <me@0upti.me>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] orca-slicer: use Clang
-Date: Mon, 13 Oct 2025 14:45:03 +0000
-Message-ID: <451691.patch.07ad8a9c8eee@nixpkgs.nixlore.dev>
-In-Reply-To: <451691@nixpkgs.nixlore.dev>
-References: <451691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usage: 2.2.2 -> 2.8.0
+Date: Mon, 13 Oct 2025 14:46:12 +0000
+Message-ID: <451692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451691/commits/07ad8a9c8eee10f46a822874ff9c8610493467cb
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451692
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same reason as Prusa.
----
- pkgs/by-name/or/orca-slicer/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index 3af7a88fe49a..268cdc1afac2 100644
---- a/pkgs/by-name/or/orca-slicer/package.nix
-+++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -1,5 +1,6 @@
- {
-   stdenv,
-+  clangStdenv,
-   lib,
-   binutils,
-   fetchFromGitHub,
-@@ -56,7 +57,10 @@ let
-         ];
-       });
- in
--stdenv.mkDerivation (finalAttrs: {
-+# Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
-+# on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
-+# with --cores 32 on clang).
-+clangStdenv.mkDerivation (finalAttrs: {
-   pname = "orca-slicer";
-   version = "v2.3.1";
- 
+Updated, disabled failing test which was blocking autoupdate.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451692
+base-commit: cd31ca19542d0ae67494566e979dddc6c99dd0f2
