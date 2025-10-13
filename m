@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.10.7
-Date: Mon, 13 Oct 2025 14:49:27 +0000
-Message-ID: <451434.c3397845125@nixpkgs.nixlore.dev>
-In-Reply-To: <451434@nixpkgs.nixlore.dev>
-References: <451434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.19.0 -> 1.19.1
+Date: Mon, 13 Oct 2025 14:54:10 +0000
+Message-ID: <451457.c3397862236@nixpkgs.nixlore.dev>
+In-Reply-To: <451457@nixpkgs.nixlore.dev>
+References: <451457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451434#issuecomment-3397845125
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451457#issuecomment-3397862236
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/451589 - requires more fixes and possibly a usage-cli update as well. Also 2025.10.8 is out already
+Broken in hydra, opened a separate PR
