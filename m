@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dreamchess: fix build with cmake 4
+Subject: Re: [PATCH 0/1] quarkus: 3.28.2 -> 3.28.3
 Date: Mon, 13 Oct 2025 08:22:05 +0000
-Message-ID: <451402.merged.1760343725@nixpkgs.nixlore.dev>
-In-Reply-To: <451402@nixpkgs.nixlore.dev>
-References: <451402@nixpkgs.nixlore.dev>
+Message-ID: <451428.merged.1760343725@nixpkgs.nixlore.dev>
+In-Reply-To: <451428@nixpkgs.nixlore.dev>
+References: <451428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451402
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451428
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d55bbd7520fee4c2cfd0573a94cb29b2db137f7.
+Merged into master as 92f9609b22e53cc0a800e5d304b5a1c6c3d342fd.
