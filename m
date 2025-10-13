@@ -1,27 +1,15 @@
-From: "monk3yd" <monk3yd@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.impit: init at 0.7.1
-Date: Mon, 13 Oct 2025 12:43:14 +0000
-Message-ID: <451542.rc2426240683@nixpkgs.nixlore.dev>
-In-Reply-To: <451542.rc2425231356@nixpkgs.nixlore.dev>
-References: <451542@nixpkgs.nixlore.dev> <451542.rc2425231356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-iconbrowser: 8.0.0 -> 8.1.0
+Date: Mon, 13 Oct 2025 12:51:56 +0000
+Message-ID: <451516.merged.1760359916@nixpkgs.nixlore.dev>
+In-Reply-To: <451516@nixpkgs.nixlore.dev>
+References: <451516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542#discussion_r2426240683
-X-GitHub-Login: monk3yd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451516
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/impit/default.nix b/pkgs/development/python-modules/impit/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    hash = "sha256-LH3cDn16VWSNk8xYk7l5AvnmoMk3dgdi+LSjq6vcAns=";
-> +  };
-> +  RUSTFLAGS = "--cfg reqwest_unstable";
-> +  nativeBuildInputs = [
-> +    build
-> +    hatchling
-> +    setuptools
-> +    maturin
-
-Made the changes, thank you!
+Merged into master as e1793a15bf77ff5865675c656f6b8fe1a596d926.
