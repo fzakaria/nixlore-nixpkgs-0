@@ -1,62 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scs: 3.2.8 -> 3.2.9
-Date: Mon, 13 Oct 2025 08:59:36 +0000
-Message-ID: <451448.c3396512579@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 09:00:36 +0000
+Message-ID: <451448.c3396516903@nixpkgs.nixlore.dev>
 In-Reply-To: <451448@nixpkgs.nixlore.dev>
 References: <451448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451448#issuecomment-3396512579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451448#issuecomment-3396516903
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451448`
-Commit: `080ca37e694a05217862958ad3d5e82b7d40ed6c`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.brax
-- python312Packages.brax.dist
-
-  :white_check_mark: 31 packages built:
-
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
-- python312Packages.qutip
-- python312Packages.qutip.dist
-- python312Packages.scs
-- python312Packages.scs.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python313Packages.qpsolvers
-- python313Packages.qpsolvers.dist
-- python313Packages.qutip
-- python313Packages.qutip.dist
-- python313Packages.scs
-- python313Packages.scs.dist
-- scs
+it could be just something with my system, @GaetanLepage i'll leave it up to you
