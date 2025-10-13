@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: `wayland-client` linked in executable is incompatible with Mesa driver in NixOS
-Date: Mon, 13 Oct 2025 21:07:55 +0000
-Message-ID: <451770.c3399076499@nixpkgs.nixlore.dev>
-In-Reply-To: <451770@nixpkgs.nixlore.dev>
-References: <451770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.3.1 -> 11.4.1
+Date: Mon, 13 Oct 2025 21:08:05 +0000
+Message-ID: <451768.c3399076885@nixpkgs.nixlore.dev>
+In-Reply-To: <451768@nixpkgs.nixlore.dev>
+References: <451768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451770#issuecomment-3399076499
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451768#issuecomment-3399076885
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allowing version mixing is hard (for stuff that links dynamically together).  It's well known problem here.
+@NixOS/nixpkgs-merge-bot merge
