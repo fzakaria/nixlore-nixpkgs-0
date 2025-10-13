@@ -1,17 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.23 -> 3.16.24
-Date: Mon, 13 Oct 2025 11:42:12 +0000
-Message-ID: <451574.r3331252855@nixpkgs.nixlore.dev>
-In-Reply-To: <451574@nixpkgs.nixlore.dev>
-References: <451574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "matrix-synapse-plugins.matrix-synapse-s3-storage-provider: 1.5.0 -> 1.6.0"
+Date: Mon, 13 Oct 2025 11:45:52 +0000
+Message-ID: <451647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451574#pullrequestreview-3331252855
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451647
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#450910
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Version 1.6.0 only works together with matrix-synapse 1.140
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451647
+base-commit: c58cd36d567f1ac69ee543431488a3807a22c26f
