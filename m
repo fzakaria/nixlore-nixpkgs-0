@@ -1,15 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "monk3yd" <monk3yd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tt-smi: move to by-name
-Date: Mon, 13 Oct 2025 03:43:41 +0000
-Message-ID: <451239.merged.1760327021@nixpkgs.nixlore.dev>
-In-Reply-To: <451239@nixpkgs.nixlore.dev>
-References: <451239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.browserforge: fix browserforge 1.2.3
+Date: Mon, 13 Oct 2025 03:43:57 +0000
+Message-ID: <451545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451239
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451545
+X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfe6b045750c3aa5127817bc3f44f2909b1ee175.
+https://github.com/daijro/browserforge
+Intelligent browser header & fingerprint generator
+
+- Built on platform:
+  - [x] x86_64-linux
+
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451545
+base-commit: 6c893e40cd2a938d0117d12f4131582970562a8b
