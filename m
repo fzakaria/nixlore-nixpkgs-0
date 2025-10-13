@@ -1,15 +1,17 @@
-From: "mochienya" <mochienya@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers: add mochienya
-Date: Mon, 13 Oct 2025 20:56:46 +0000
-Message-ID: <451372.c3399051847@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 21:10:10 +0000
+Message-ID: <451372.r3333048780@nixpkgs.nixlore.dev>
 In-Reply-To: <451372@nixpkgs.nixlore.dev>
 References: <451372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451372#issuecomment-3399051847
-X-GitHub-Login: mochienya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451372#pullrequestreview-3333048780
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the package isn't merged yet, it's the pr i mentioned
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
