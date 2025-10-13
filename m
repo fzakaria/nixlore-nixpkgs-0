@@ -1,55 +1,59 @@
-From: "Zareix" <Zareix@users.noreply.github.com>
+From: =?utf-8?b?UmFwaGHDq2wgQy4=?= <raphcatarino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gitwatch: add message option
-Date: Mon, 13 Oct 2025 14:16:41 +0000
-Message-ID: <451681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gitwatch: add message option
+Date: Mon, 13 Oct 2025 14:16:42 +0000
+Message-ID: <451681.patch.fbc5e78b9c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <451681@nixpkgs.nixlore.dev>
+References: <451681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451681/commits/fbc5e78b9c1f67b36d4a5087449dc87430ce6100
 X-GitHub-Login: Zareix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an option (message) to gitwatch
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/monitoring/gitwatch.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451681
-base-commit: 1506cdec761c807472327bd6ec28836a1a09dc03
+diff --git a/nixos/modules/services/monitoring/gitwatch.nix b/nixos/modules/services/monitoring/gitwatch.nix
+index 076114a6ef11..7ec5f40a7f36 100644
+--- a/nixos/modules/services/monitoring/gitwatch.nix
++++ b/nixos/modules/services/monitoring/gitwatch.nix
+@@ -21,6 +21,7 @@ let
+         getvar = flag: var: optionalString (cfg."${var}" != null) "${flag} ${cfg."${var}"}";
+         branch = getvar "-b" "branch";
+         remote = getvar "-r" "remote";
++        message = getvar "-m" "message";
+       in
+       rec {
+         inherit (cfg) enable;
+@@ -37,7 +38,7 @@ let
+           if [ -n "${cfg.remote}" ] && ! [ -d "${cfg.path}" ]; then
+             git clone ${branch} "${cfg.remote}" "${cfg.path}"
+           fi
+-          gitwatch ${remote} ${branch} ${cfg.path}
++          gitwatch ${remote} ${message} ${branch} ${cfg.path}
+         '';
+         serviceConfig.User = cfg.user;
+       }
+@@ -56,6 +57,7 @@ in
+         user = "user";
+         path = "/home/user/watched-project";
+         remote = "git@github.com:me/my-project.git";
++        message = "Auto-commit by gitwatch on %d";
+       };
+       disabled-repo = {
+         enable = false;
+@@ -84,6 +86,11 @@ in
+             type = nullOr str;
+             default = null;
+           };
++          message = lib.mkOption {
++            description = "Optional text to use in as commit message; all occurrences of `%d` will be replaced by formatted date/time";
++            type = nullOr str;
++            default = null;
++          };
+           branch = mkOption {
+             description = "Optional branch in remote repository";
+             type = nullOr str;
