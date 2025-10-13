@@ -1,17 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
-Date: Mon, 13 Oct 2025 11:42:50 +0000
-Message-ID: <449048.c3397168010@nixpkgs.nixlore.dev>
-In-Reply-To: <449048@nixpkgs.nixlore.dev>
-References: <449048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: more pkgsCross.ucrt64 fixes
+Date: Mon, 13 Oct 2025 14:41:24 +0000
+Message-ID: <449004.rc2426553871@nixpkgs.nixlore.dev>
+In-Reply-To: <449004.patch.b4de5e37147e@nixpkgs.nixlore.dev>
+References: <449004@nixpkgs.nixlore.dev> <449004.patch.b4de5e37147e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#issuecomment-3397168010
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449004#discussion_r2426553871
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...is a Prefect server, this one here is a Python Prefect client library
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -355,7 +355,9 @@ let
+>      # documentation) makes the GHC RTS able to load static libraries, which may
+>      # be needed for TemplateHaskell. This solution was described in
+>      # https://www.tweag.io/blog/2020-09-30-bazel-static-haskell
+> -    lib.optionals enableRelocatedStaticLibs [
+> +    #
+> +    # Note `-fexternal-dynamic-refs` causes `undefined reference` errors when building GHC cross compiler for windows
+> +    lib.optionals (enableRelocatedStaticLibs && !targetPlatform.isWindows) [
 
-Then `toPythonModule` should be used.
+Should this just be added to the default value of the argument instead?
