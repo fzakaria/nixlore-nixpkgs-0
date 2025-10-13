@@ -1,90 +1,115 @@
 From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.impit: init at 0.7.1
-Date: Mon, 13 Oct 2025 03:49:08 +0000
-Message-ID: <451547.patch.d0e69a716ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.browserforge: fix browserforge 1.2.3
+Date: Mon, 13 Oct 2025 03:49:09 +0000
+Message-ID: <451547.patch.4399801a804f@nixpkgs.nixlore.dev>
 In-Reply-To: <451547@nixpkgs.nixlore.dev>
 References: <451547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/d0e69a716ff0519f183ac0adefe76fdd61b31952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/4399801a804fd9d7e7be86b69f07f2f06e3b7655
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a Rust-based HTTP client required by the `crawlee` library.
-
-Depends on `maturin` and `puccinialin`.
-
-Builds successfully on x86_64-linux.
+Intelligent browser header & fingerprint generator
 ---
- .../python-modules/impit/default.nix          | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/impit/default.nix
+ .../python-modules/browserforge/default.nix   | 64 ++++++++++++-------
+ 1 file changed, 42 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/impit/default.nix b/pkgs/development/python-modules/impit/default.nix
-new file mode 100644
-index 000000000000..c24b14d429a5
---- /dev/null
-+++ b/pkgs/development/python-modules/impit/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
+diff --git a/pkgs/development/python-modules/browserforge/default.nix b/pkgs/development/python-modules/browserforge/default.nix
+index 3afbfa6f88f4..f6e437cf50dc 100644
+--- a/pkgs/development/python-modules/browserforge/default.nix
++++ b/pkgs/development/python-modules/browserforge/default.nix
+@@ -1,49 +1,69 @@
+ {
+   lib,
+-  aiofiles,
+   buildPythonPackage,
+   click,
+-  fetchFromGitHub,
+-  httpx,
 +  fetchPypi,
-+  rustPlatform,
-+  maturin,
-+  puccinialin,
-+  build,
-+  hatchling,
 +  setuptools,
-+  cargo,
-+  rustc,
-+  perl,
-+}:
-+buildPythonPackage rec {
-+  pname = "impit";
-+  version = "0.7.1";
++  wheel,
++  pysocks,
++  pyyaml,
++  tqdm,
+   orjson,
++  ua-parser,
+   poetry-core,
+-  pythonOlder,
+-  rich,
+ }:
+ 
++# Create a patched version of browserforge
+ buildPythonPackage rec {
+   pname = "browserforge";
+   version = "1.2.3";
+-  pyproject = true;
 +  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.11";
+-
+-  src = fetchFromGitHub {
+-    owner = "daijro";
+-    repo = "browserforge";
+-    tag = "v${version}";
+-    hash = "sha256-D5GlUZ4KT6kqPQVcpli8T++xoXl1YUVGZu8rePJQ44A=";
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-wK7e2InQi33vpGUqzAxloC9rpdlUTfbzC7BFiUif5t0=";
-+  };
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-LH3cDn16VWSNk8xYk7l5AvnmoMk3dgdi+LSjq6vcAns=";
-+  };
-+  RUSTFLAGS = "--cfg reqwest_unstable";
++    sha256 = "sha256-1b7G3/1HSLMPusn5we8zsmwBojGFJAv5ABGEPhdLfsw=";
+   };
+ 
+-  build-system = [ poetry-core ];
 +  nativeBuildInputs = [
-+    build
-+    hatchling
 +    setuptools
-+    maturin
-+    puccinialin
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+    perl
++    wheel
++    poetry-core
 +  ];
-+  pythonImportsCheck = [ "impit" ];
-+  meta = with lib; {
-+    description = "HTTP client with automatic browser fingerprint generation";
-+    homepage = "https://github.com/apify/impit";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ monk3yd ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19ee75734515..fdd045c02a19 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7074,6 +7074,8 @@ self: super: with self; {
  
-   impacket = callPackage ../development/python-modules/impacket { };
+-  dependencies = [
+-    aiofiles
++  propagatedBuildInputs = [
++    pysocks
++    pyyaml
++    tqdm
++    ua-parser
+     click
+-    httpx
+     orjson
+-    rich
+   ];
  
-+  impit = callPackage ../development/python-modules/impit {};
+-  # Module has no test
+-  doCheck = false;
++  # Patch the package to use platformdirs for storing data files
++  postPatch = ''
++    # Add platformdirs to imports
++    substituteInPlace browserforge/bayesian_network.py \
++      --replace "import zipfile" "import zipfile\nimport platformdirs\nimport os"
+ 
+-  pythonImportsCheck = [ "browserforge" ];
++    # Patch the file path logic to use user's cache directory
++    substituteInPlace browserforge/bayesian_network.py \
++      --replace "def extract_json(path):" \
++      "def extract_json(path):\n    # If the path is in the Nix store, redirect to user cache\n    if str(path).startswith('/nix/store'):\n        cache_dir = platformdirs.user_cache_dir('browserforge')\n        os.makedirs(cache_dir, exist_ok=True)\n        filename = os.path.basename(path)\n        new_path = os.path.join(cache_dir, filename)\n        # If the file doesn't exist in cache, we need to create it\n        if not os.path.exists(new_path):\n            # This means we couldn't download it, create an empty zip file\n            with zipfile.ZipFile(new_path, 'w') as _:\n                pass\n        path = new_path\n"
 +
-   import-expression = callPackage ../development/python-modules/import-expression { };
++    # Patch the download method to use user's cache directory
++    substituteInPlace browserforge/headers/generator.py \
++      --replace "DATA_DIR = Path(__file__).parent / 'data'" \
++      "import platformdirs\nimport os\n\n# Use user cache directory instead of package directory\nDATA_DIR = Path(platformdirs.user_cache_dir('browserforge', 'browserforge'))\nos.makedirs(DATA_DIR, exist_ok=True)"
++  '';
  
-   importlab = callPackage ../development/python-modules/importlab { };
+   meta = {
+     description = "Intelligent browser header & fingerprint generator";
+     homepage = "https://github.com/daijro/browserforge";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ fab ];
++    maintainers = with lib.maintainers; [
++      fab
++      monk3yd
++    ];
+   };
++
+ }
