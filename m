@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zangjiucheng" <zangjiucheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onesixtyone: 0-unstable-2019-12-26 -> 0.3.4-unstable-2025-08-30
-Date: Mon, 13 Oct 2025 18:58:18 +0000
-Message-ID: <451051.merged.1760381898@nixpkgs.nixlore.dev>
-In-Reply-To: <451051@nixpkgs.nixlore.dev>
-References: <451051@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gitui (aarch64-darwin)
+Date: Mon, 13 Oct 2025 19:07:20 +0000
+Message-ID: <450861.c3398722976@nixpkgs.nixlore.dev>
+In-Reply-To: <450861@nixpkgs.nixlore.dev>
+References: <450861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451051
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450861#issuecomment-3398722976
+X-GitHub-Login: zangjiucheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d82bb6f3a9f22022a30e5e75ee1f663999bfcef.
+It seems like an issue with sha1-asm to me as well.
