@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.1.10 -> 2.1.12
-Date: Mon, 13 Oct 2025 14:39:38 +0000
-Message-ID: <451401.c3397807680@nixpkgs.nixlore.dev>
-In-Reply-To: <451401@nixpkgs.nixlore.dev>
-References: <451401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.svtplay: drop
+Date: Mon, 13 Oct 2025 14:39:49 +0000
+Message-ID: <451525.merged.1760366389@nixpkgs.nixlore.dev>
+In-Reply-To: <451525@nixpkgs.nixlore.dev>
+References: <451525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451401#issuecomment-3397807680
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451525
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #451689
+Merged into master as 9c88efe12756363f9c66bf2b5e35faac144d5fad.
