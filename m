@@ -1,25 +1,34 @@
-From: "monk3yd" <monk3yd@users.noreply.github.com>
+From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add python camoufox package
-Date: Mon, 13 Oct 2025 03:49:03 +0000
-Message-ID: <451547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] maintainers: add monk3yd
+Date: Mon, 13 Oct 2025 03:49:04 +0000
+Message-ID: <451547.patch.136743174843@nixpkgs.nixlore.dev>
+In-Reply-To: <451547@nixpkgs.nixlore.dev>
+References: <451547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/136743174843da4e7c91399eda790008efade667
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lightweight wrapper around the Playwright API to help launch Camoufox.
-
-https://camoufox.com/python
-
-- Built on platform:
-  - [x] x86_64-linux
-
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/451547
-base-commit: cfe6b045750c3aa5127817bc3f44f2909b1ee175
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c585e3bebb09..d0e257cebf2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17303,6 +17303,11 @@
+     githubId = 20619776;
+     name = "moni";
+   };
++  monk3yd = {
++    name = "monk3yd";
++    github = "monk3yd";
++    githubId = 59047243;
++  };
+   monkieeboi = {
+     name = "MonkieeBoi";
+     github = "MonkieeBoi";
