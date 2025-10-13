@@ -1,26 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql{16,17}Packages.age: 1.5.0-rc0 -> 1.6.0-rc0
-Date: Mon, 13 Oct 2025 07:27:30 +0000
-Message-ID: <451417.rc2425426359@nixpkgs.nixlore.dev>
-In-Reply-To: <451417.rc2424890893@nixpkgs.nixlore.dev>
-References: <451417@nixpkgs.nixlore.dev> <451417.rc2424890893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_partman: 5.2.4 -> 5.3.0
+Date: Mon, 13 Oct 2025 07:30:06 +0000
+Message-ID: <451467.merged.1760340606@nixpkgs.nixlore.dev>
+In-Reply-To: <451467@nixpkgs.nixlore.dev>
+References: <451467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451417#discussion_r2425426359
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451467
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
-> @@ -27,9 +27,7 @@ postgresqlBuildExtension (finalAttrs: {
->      owner = "apache";
->      repo = "age";
->      tag = "PG${lib.versions.major postgresql.version}/v${finalAttrs.version}";
-> -    hash =
-> -      hashes.${lib.versions.major postgresql.version}
-> -      or (throw "Source for Age is not available for ${postgresql.version}");
-> +    hash = hashes.${lib.versions.major postgresql.version} or null;
->    };
-
-Tried to fix it at the wrong place 🫠
+Merged into master as 05c2eec0dcec71256bda788d268f956254e22a01.
