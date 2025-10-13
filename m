@@ -1,84 +1,87 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] python3Packages.developer-disk-image: init at 0.2.0
-Date: Mon, 13 Oct 2025 03:47:54 +0000
-Message-ID: <451546.patch.c2f120ffa7bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] python3Packages.pykdebugparser: init at 1.2.7
+Date: Mon, 13 Oct 2025 03:47:55 +0000
+Message-ID: <451546.patch.1215f612c0c0@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/c2f120ffa7bf5acdc76def1856730f62e3da798c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/1215f612c0c002ba56b041abe7654230b2097615
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../developer-disk-image/default.nix          | 45 +++++++++++++++++++
+ .../python-modules/pykdebugparser/default.nix | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/developer-disk-image/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pykdebugparser/default.nix
 
-diff --git a/pkgs/development/python-modules/developer-disk-image/default.nix b/pkgs/development/python-modules/developer-disk-image/default.nix
+diff --git a/pkgs/development/python-modules/pykdebugparser/default.nix b/pkgs/development/python-modules/pykdebugparser/default.nix
 new file mode 100644
-index 000000000000..c9fb5931e337
+index 000000000000..d4bf97311283
 --- /dev/null
-+++ b/pkgs/development/python-modules/developer-disk-image/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pykdebugparser/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  buildPythonPackage,
-+  fetchPypi,
++  click,
++  construct,
++  fetchFromGitHub,
 +  lib,
++  pygments,
 +  pytestCheckHook,
-+  requests,
 +  setuptools,
-+  setuptools-scm,
++  termcolor,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "developer-disk-image";
-+  version = "0.2.0";
++  pname = "pykdebugparser";
++  version = "1.2.7";
 +  pyproject = true;
 +
-+  # GitHub archive is way too large
-+  src = fetchPypi {
-+    pname = "developer_disk_image";
-+    inherit version;
-+    hash = "sha256-21aLIuwznYtWsprptCAjDq4yL+ab50zZn9Dv+w7y4o8=";
++  src = fetchFromGitHub {
++    owner = "matan1008";
++    repo = "pykdebugparser";
++    tag = "v${version}";
++    hash = "sha256-V6WyFsPcjiBUJ+Amc3xk0GwdHzwakRizB/dPnSXT6vo=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    requests
++    click
++    construct
++    pygments
++    termcolor
 +  ];
 +
-+  pythonImportsCheck = [ "developer_disk_image" ];
++  pythonImportsCheck = [ "pykdebugparser" ];
 +
-+  # tests connect to github.com
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/doronz88/DeveloperDiskImage/releases/tag/v${version}";
-+    description = "Download DeveloperDiskImage ans Personalized images from GitHub";
-+    homepage = "https://github.com/doronz88/DeveloperDiskImage";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "developer_disk_image";
++    changelog = "https://github.com/matan1008/pykdebugparser/releases/tag/${src.tag}";
++    description = "Kdebug events and ktraces parser";
++    homepage = "https://github.com/matan1008/pykdebugparser";
++    license = lib.licenses.mit;
++    mainProgram = "pykdebugparser";
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 25e69c93f00e..ea155a9fb524 100644
+index ea155a9fb524..c40a52edff36 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3651,6 +3651,8 @@ self: super: with self; {
+@@ -13339,6 +13339,8 @@ self: super: with self; {
  
-   detectron2 = callPackage ../development/python-modules/detectron2 { };
+   pykcs11 = callPackage ../development/python-modules/pykcs11 { };
  
-+  developer-disk-image = callPackage ../development/python-modules/developer-disk-image { };
++  pykdebugparser = callPackage ../development/python-modules/pykdebugparser { };
 +
-   devgoldyutils = callPackage ../development/python-modules/devgoldyutils { };
+   pykdl = callPackage ../development/python-modules/pykdl { };
  
-   devialet = callPackage ../development/python-modules/devialet { };
+   pykdtree = callPackage ../development/python-modules/pykdtree {
