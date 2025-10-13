@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.479 -> 3.2.483
-Date: Mon, 13 Oct 2025 11:37:00 +0000
-Message-ID: <451635.merged.1760355420@nixpkgs.nixlore.dev>
-In-Reply-To: <451635@nixpkgs.nixlore.dev>
-References: <451635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smpmgr: 0.13.2 -> 0.14.0
+Date: Mon, 13 Oct 2025 11:37:25 +0000
+Message-ID: <451590.merged.1760355445@nixpkgs.nixlore.dev>
+In-Reply-To: <451590@nixpkgs.nixlore.dev>
+References: <451590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451635
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451590
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f50124c26746145761f0e80a6a575e46f79c3403.
+Merged into master as 5850fe285794a6a5c31c478be97764f593ef364b.
