@@ -1,27 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
-Date: Mon, 13 Oct 2025 13:03:34 +0000
-Message-ID: <451229.rc2426294305@nixpkgs.nixlore.dev>
-In-Reply-To: <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
-References: <451229@nixpkgs.nixlore.dev> <451229.patch.090dc96c39f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.14.1 -> 4.15.1
+Date: Mon, 13 Oct 2025 13:05:15 +0000
+Message-ID: <451226.merged.1760360715@nixpkgs.nixlore.dev>
+In-Reply-To: <451226@nixpkgs.nixlore.dev>
+References: <451226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#discussion_r2426294305
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451226
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rode-central/package.nix b/pkgs/by-name/ro/rode-central/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +    mkdir -p $out/Applications
-> +    mv Applications/RODE\ Central.app $out/Applications
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-
-Add `hydraPlatforms = [ ];`, it's not strictly necessary because Hydra doesn't build unfree packages but it's good practice to include on any packages that aren't worth caching.
+Merged into master as f03c26ae5b7459ced9718cb2bc89f12b1587f79e.
