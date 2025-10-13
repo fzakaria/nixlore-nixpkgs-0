@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snakemake-interface-logger-plugins: 1.2.4 -> 2.0.0
-Date: Mon, 13 Oct 2025 18:12:41 +0000
-Message-ID: <449332.merged.1760379161@nixpkgs.nixlore.dev>
-In-Reply-To: <449332@nixpkgs.nixlore.dev>
-References: <449332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocaml-ng.ocamlPackages_5_4: init at 5.4.0
+Date: Mon, 13 Oct 2025 18:22:48 +0000
+Message-ID: <449330.r3332618154@nixpkgs.nixlore.dev>
+In-Reply-To: <449330@nixpkgs.nixlore.dev>
+References: <449330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449332
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449330#pullrequestreview-3332618154
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81a6b38af7d047072d87ff0f0bc75f2b563c5f36.
+Approved.
+
+Reviewed-by: Alizter <Alizter@users.noreply.github.com>
