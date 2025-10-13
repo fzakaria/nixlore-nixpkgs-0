@@ -1,55 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] searxng: 0-unstable-2025-09-11 -> 0-unstable-2025-10-13
-Date: Mon, 13 Oct 2025 16:41:26 +0000
-Message-ID: <451722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searxng: 0-unstable-2025-09-11 -> 0-unstable-2025-10-13
+Date: Mon, 13 Oct 2025 16:41:27 +0000
+Message-ID: <451722.patch.fb5551e1840b@nixpkgs.nixlore.dev>
+In-Reply-To: <451722@nixpkgs.nixlore.dev>
+References: <451722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451722/commits/fb5551e1840b56194fcf73ceccb4a3e77383e814
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/searxng/searxng/compare/7c1ebc01489a5b96d4abb0ad9c1180701eb4456c...c34bb612847ce4584f65077b104164993bfa88c5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/se/searxng/package.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451722
-base-commit: 68badba89e878fc04608e7d1a46a4aff2a3c26dc
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index 06be3a17c5f3..eac3c1e27d5d 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -13,27 +13,20 @@ in
+ python.pkgs.toPythonModule (
+   python.pkgs.buildPythonApplication rec {
+     pname = "searxng";
+-    version = "0-unstable-2025-09-11";
++    version = "0-unstable-2025-10-13";
+     pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "searxng";
+       repo = "searxng";
+-      rev = "7c1ebc01489a5b96d4abb0ad9c1180701eb4456c";
+-      hash = "sha256-nOIt4PyO6DALz7gw5Hh1w1ZDyEAsQAVp4O/eFOLYZ0A=";
++      rev = "c34bb612847ce4584f65077b104164993bfa88c5";
++      hash = "sha256-vs64ue9bI86kCrOUdy8Kddd2GTIYmveyy1XunEqPAtw=";
+     };
+ 
+     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+ 
+-    pythonRelaxDeps = [
+-      "certifi"
+-      "flask"
+-      "flask-babel"
+-      "httpx-socks"
+-      "lxml"
+-      "typer-slim"
+-      "whitenoise"
+-    ];
++    # upstream pins every dependency
++    pythonRelaxDeps = true;
+ 
+     preBuild =
+       let
