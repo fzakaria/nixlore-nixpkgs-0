@@ -1,51 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] python3Packages.pycrashreport: init at 1.2.7
-Date: Mon, 13 Oct 2025 03:47:53 +0000
-Message-ID: <451546.patch.7cf12b6e7288@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] python3Packages.developer-disk-image: init at 0.2.0
+Date: Mon, 13 Oct 2025 03:47:54 +0000
+Message-ID: <451546.patch.c2f120ffa7bf@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/7cf12b6e7288130dada78c3aac34c82f25969675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/c2f120ffa7bf5acdc76def1856730f62e3da798c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycrashreport/default.nix  | 50 +++++++++++++++++++
+ .../developer-disk-image/default.nix          | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycrashreport/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/developer-disk-image/default.nix
 
-diff --git a/pkgs/development/python-modules/pycrashreport/default.nix b/pkgs/development/python-modules/pycrashreport/default.nix
+diff --git a/pkgs/development/python-modules/developer-disk-image/default.nix b/pkgs/development/python-modules/developer-disk-image/default.nix
 new file mode 100644
-index 000000000000..05f5cf24022f
+index 000000000000..c9fb5931e337
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycrashreport/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/developer-disk-image/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  buildPythonPackage,
-+  cached-property,
-+  click,
-+  fetchFromGitHub,
-+  la-panic,
++  fetchPypi,
 +  lib,
 +  pytestCheckHook,
++  requests,
 +  setuptools,
 +  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pycrashreport";
-+  version = "1.2.7";
++  pname = "developer-disk-image";
++  version = "0.2.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "doronz88";
-+    repo = "pycrashreport";
-+    tag = "v${version}";
-+    hash = "sha256-QhHjQO/swoFYKlHaqpaU1qIGwHIK5Eq3ZHrFJEHZbWs=";
++  # GitHub archive is way too large
++  src = fetchPypi {
++    pname = "developer_disk_image";
++    inherit version;
++    hash = "sha256-21aLIuwznYtWsprptCAjDq4yL+ab50zZn9Dv+w7y4o8=";
 +  };
 +
 +  build-system = [
@@ -54,36 +52,33 @@ index 000000000000..05f5cf24022f
 +  ];
 +
 +  dependencies = [
-+    cached-property
-+    click
-+    la-panic
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "pycrashreport" ];
++  pythonImportsCheck = [ "developer_disk_image" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # tests connect to github.com
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/doronz88/pycrashreport/releases/tag/${src.tag}";
-+    description = "Python3 parser for Apple's crash reports";
-+    homepage = "https://github.com/doronz88/pycrashreport";
++    changelog = "https://github.com/doronz88/DeveloperDiskImage/releases/tag/v${version}";
++    description = "Download DeveloperDiskImage ans Personalized images from GitHub";
++    homepage = "https://github.com/doronz88/DeveloperDiskImage";
 +    license = lib.licenses.gpl3Plus;
-+    mainProgram = "pycrashreport";
++    mainProgram = "developer_disk_image";
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 65b9e201129b..25e69c93f00e 100644
+index 25e69c93f00e..ea155a9fb524 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12822,6 +12822,8 @@ self: super: with self; {
+@@ -3651,6 +3651,8 @@ self: super: with self; {
  
-   pycparser = callPackage ../development/python-modules/pycparser { };
+   detectron2 = callPackage ../development/python-modules/detectron2 { };
  
-+  pycrashreport = callPackage ../development/python-modules/pycrashreport { };
++  developer-disk-image = callPackage ../development/python-modules/developer-disk-image { };
 +
-   pycrc = callPackage ../development/python-modules/pycrc { };
+   devgoldyutils = callPackage ../development/python-modules/devgoldyutils { };
  
-   pycrdt = callPackage ../development/python-modules/pycrdt { };
+   devialet = callPackage ../development/python-modules/devialet { };
