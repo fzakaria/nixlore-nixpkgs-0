@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.attrsets: remove deprecated names
-Date: Mon, 13 Oct 2025 16:12:12 +0000
-Message-ID: <450404.c3398157885@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 16:33:59 +0000
+Message-ID: <450404.r3332291699@nixpkgs.nixlore.dev>
 In-Reply-To: <450404@nixpkgs.nixlore.dev>
 References: <450404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450404#issuecomment-3398157885
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450404#pullrequestreview-3332291699
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After adding release notes for https://github.com/NixOS/nixpkgs/pull/450420, I decided the form-filling wasn't too bad.
+Approved.
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
