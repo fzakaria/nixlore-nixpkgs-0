@@ -1,59 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bacon: 3.18.0 -> 3.19.0
-Date: Mon, 13 Oct 2025 15:55:55 +0000
-Message-ID: <451713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bacon: 3.18.0 -> 3.19.0
+Date: Mon, 13 Oct 2025 15:55:56 +0000
+Message-ID: <451713.patch.184c05b0a76d@nixpkgs.nixlore.dev>
+In-Reply-To: <451713@nixpkgs.nixlore.dev>
+References: <451713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451713/commits/184c05b0a76d811c0202423130d856eca7009d7b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/Canop/bacon/compare/v3.18.0...v3.19.0
+
 Changelog: https://github.com/Canop/bacon/blob/v3.19.0/CHANGELOG.md
-
-cc @FlorianFranzen @matthiasbeyer
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/bacon/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451713
-base-commit: 59fe6e0c5fa0ee360f979abb2433629d8f814715
+diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+index 4ae74b7d1470..7cfdf8cf4111 100644
+--- a/pkgs/by-name/ba/bacon/package.nix
++++ b/pkgs/by-name/ba/bacon/package.nix
+@@ -27,16 +27,16 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bacon";
+-  version = "3.18.0";
++  version = "3.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "bacon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YdlNJWsKGkXvpcA8un3eNfLVBlU6nalVyO/dhDAQF9k=";
++    hash = "sha256-SI84InLMolecdewXvHVFsh9aj9ckFFQOq+uzNFI1FBU=";
+   };
+ 
+-  cargoHash = "sha256-vGrWs8OkoqPO/oEiGZXrMxIKVA3u4gsaXgF1QUQT3kw=";
++  cargoHash = "sha256-q+GpRrkcH0lgbL6JSda5eXUay56q8SMSYJcEi/rePyI=";
+ 
+   buildFeatures = lib.optionals withSound [
+     "sound"
