@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Mon, 13 Oct 2025 15:46:18 +0000
-Message-ID: <445672.rc2426713918@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 15:50:09 +0000
+Message-ID: <445672.rc2426722228@nixpkgs.nixlore.dev>
 In-Reply-To: <445672.rc2373753816@nixpkgs.nixlore.dev>
 References: <445672@nixpkgs.nixlore.dev> <445672.rc2373753816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2426713918
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2426722228
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  libiserv = doJailbreak super.libiserv;
 
-I guess that depends on how you call cabal2nix (?). Aka, if you do `--compiler ghc-9.10` or so, then it should not?
+Huh maybe? I'll give it a try
