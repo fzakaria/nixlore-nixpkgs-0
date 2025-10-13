@@ -1,27 +1,21 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freifunk-meshviewer: init at 12.6.0
-Date: Mon, 13 Oct 2025 21:31:28 +0000
-Message-ID: <451741.rc2427365044@nixpkgs.nixlore.dev>
-In-Reply-To: <451741.rc2427013475@nixpkgs.nixlore.dev>
-References: <451741@nixpkgs.nixlore.dev> <451741.rc2427013475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix typo
+Date: Mon, 13 Oct 2025 21:38:26 +0000
+Message-ID: <451794.r3333096543@nixpkgs.nixlore.dev>
+In-Reply-To: <451794@nixpkgs.nixlore.dev>
+References: <451794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451741#discussion_r2427365044
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451794#pullrequestreview-3333096543
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freifunk-meshviewer/package.nix b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "freifunk-meshviewer";
-> +
-> +  version = "12.6.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/freifunk/meshviewer/releases/download/v${finalAttrs.version}/meshviewer-build.zip";
+Changes requested.
 
-@Wulfsta Reworked it. Please have a look again and see if it's good now. I'm not familiar with nodejs packaging.
+Hey @neuralsorcerer 😄 
+You'll want to update your commit message and PR to something a little more unique so that it can be discerned easily from other commits, e.g.
+`python-interpreter-table.nix: Interpeter -> Interpreter`
+
+otherwise nice catch ^^ I don't think it will be long until it is merged
