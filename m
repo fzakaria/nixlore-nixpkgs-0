@@ -1,26 +1,26 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] prusa-slicer: move clangStdenv use into the package for readability
-Date: Mon, 13 Oct 2025 14:45:01 +0000
-Message-ID: <451691.patch.536535031394@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bambu-studio: use Clang
+Date: Mon, 13 Oct 2025 14:45:02 +0000
+Message-ID: <451691.patch.50ddd6a1bcdf@nixpkgs.nixlore.dev>
 In-Reply-To: <451691@nixpkgs.nixlore.dev>
 References: <451691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451691/commits/536535031394f621cd30107018917ed5dabe6057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451691/commits/50ddd6a1bcdf657bc91b95487210dcc6501e45aa
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Same reason as Prusa.
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 6 +++++-
- pkgs/top-level/all-packages.nix                 | 7 +------
- 2 files changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/ba/bambu-studio/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index da9d218a932b..c6840f812d7c 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
+diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
+index 441b62d5a67f..cb75744b290c 100644
+--- a/pkgs/by-name/ba/bambu-studio/package.nix
++++ b/pkgs/by-name/ba/bambu-studio/package.nix
 @@ -1,5 +1,6 @@
  {
    stdenv,
@@ -28,33 +28,15 @@ index da9d218a932b..c6840f812d7c 100644
    lib,
    binutils,
    fetchFromGitHub,
-@@ -60,7 +61,10 @@ let
-   opencascade-override' =
-     if opencascade-override == null then opencascade-occt_7_6_1 else opencascade-override;
+@@ -54,7 +55,10 @@ let
+         ];
+       });
  in
 -stdenv.mkDerivation (finalAttrs: {
 +# Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
 +# on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
 +# with --cores 32 on clang).
 +clangStdenv.mkDerivation (finalAttrs: {
-   pname = "prusa-slicer";
-   version = "2.9.3";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5d04515ace3..1ec3cf8b591b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12487,12 +12487,7 @@ with pkgs;
- 
-   curaPlugins = callPackage ../applications/misc/cura/plugins.nix { };
- 
--  prusa-slicer = callPackage ../applications/misc/prusa-slicer {
--    # Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
--    # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
--    # with --cores 32 on clang).
--    stdenv = clangStdenv;
--  };
-+  prusa-slicer = callPackage ../applications/misc/prusa-slicer { };
- 
-   super-slicer = callPackage ../applications/misc/prusa-slicer/super-slicer.nix { };
+   pname = "bambu-studio";
+   version = "02.02.02.56";
  
