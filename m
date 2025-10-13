@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tini: add patch for cmake minimum version
-Date: Mon, 13 Oct 2025 14:32:59 +0000
-Message-ID: <451640.merged.1760365979@nixpkgs.nixlore.dev>
-In-Reply-To: <451640@nixpkgs.nixlore.dev>
-References: <451640@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tini
+Date: Mon, 13 Oct 2025 14:33:01 +0000
+Message-ID: <451667.closed.1760365981@nixpkgs.nixlore.dev>
+In-Reply-To: <451667@nixpkgs.nixlore.dev>
+References: <451667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451667
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e73b5853e8b65f8dccef17a61a35b638e0ddef3e.
+Closed.
