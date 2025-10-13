@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apvlv: 0.6.0 -> 0.7.0; fix build with CMake 4
-Date: Mon, 13 Oct 2025 11:39:55 +0000
-Message-ID: <450001.merged.1760355595@nixpkgs.nixlore.dev>
-In-Reply-To: <450001@nixpkgs.nixlore.dev>
-References: <450001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraspberrypi: 0-unstable-2022-06-16 -> 0-unstable-2024-12-23
+Date: Mon, 13 Oct 2025 12:01:47 +0000
+Message-ID: <449772.r3331337964@nixpkgs.nixlore.dev>
+In-Reply-To: <449772@nixpkgs.nixlore.dev>
+References: <449772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450001
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449772#pullrequestreview-3331337964
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e9ef3e81c5794fc22ad523a81c926480f1c254.
+Approved.
+
+Since the project is archived and can be probably removed soon, I also prefer not to take on a patch here.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
