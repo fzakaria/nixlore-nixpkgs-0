@@ -1,41 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-5 -> 7.1.2-6
-Date: Mon, 13 Oct 2025 16:50:25 +0000
-Message-ID: <451725.patch.fcda54a57c00@nixpkgs.nixlore.dev>
-In-Reply-To: <451725@nixpkgs.nixlore.dev>
-References: <451725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.206.0 -> 2.208.0
+Date: Mon, 13 Oct 2025 16:52:28 +0000
+Message-ID: <451714.merged.1760374348@nixpkgs.nixlore.dev>
+In-Reply-To: <451714@nixpkgs.nixlore.dev>
+References: <451714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451725/commits/fcda54a57c0040987054c77389c60002d9d035e5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451714
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-5...7.1.2-6
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 50026a681614..411006cb6e32 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-5";
-+  version = "7.1.2-6";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-THStvhNWu4OYotzxksGJ6l6VeTVRNoJeKoRG1LaJhNI=";
-+    hash = "sha256-eJCUryZhGn3LPkmP9JG1iVqZiy8RXARLYDZR++SeYgM=";
-   };
- 
-   outputs = [
+Merged into master as 72ab854220e22d9e9618ccdd0f0986132c3ca2f8.
