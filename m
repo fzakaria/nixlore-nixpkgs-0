@@ -1,79 +1,77 @@
 From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.puccinialin: init at 0.1.5
-Date: Mon, 13 Oct 2025 03:49:06 +0000
-Message-ID: <451547.patch.143d240b9f88@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.maturin: fix 1.9.6
+Date: Mon, 13 Oct 2025 03:49:07 +0000
+Message-ID: <451547.patch.248bee178fba@nixpkgs.nixlore.dev>
 In-Reply-To: <451547@nixpkgs.nixlore.dev>
 References: <451547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/143d240b9f88d83fa1976e237de9861a77ce0547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/248bee178fba9bc220c9c3f5d5186b20010c0501
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/puccinialin/default.nix    | 40 +++++++++++++++++++
+ .../python-modules/maturin/default.nix        | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/puccinialin/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/maturin/default.nix
 
-diff --git a/pkgs/development/python-modules/puccinialin/default.nix b/pkgs/development/python-modules/puccinialin/default.nix
+diff --git a/pkgs/development/python-modules/maturin/default.nix b/pkgs/development/python-modules/maturin/default.nix
 new file mode 100644
-index 000000000000..6a8da4e0d0e5
+index 000000000000..a23f57ea182b
 --- /dev/null
-+++ b/pkgs/development/python-modules/puccinialin/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/maturin/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchurl,
++  fetchPypi,
++  rustPlatform,
 +  setuptools-rust,
-+  hatchling,
 +  cargo,
 +  rustc,
-+  httpx,
-+  platformdirs,
-+  tqdm,
 +}:
-+
-+buildPythonPackage {
-+  pname = "puccinialin";
-+  version = "0.1.5";
++buildPythonPackage rec {
++  pname = "maturin";
++  version = "1.9.6";
 +  format = "pyproject";
-+  src = fetchurl {
-+    url = "https://files.pythonhosted.org/packages/a5/1a/27a2a9ee534555c3bdccd04cdc63db17066e0bd6817e8540283d1c0a87a5/puccinialin-0.1.5.tar.gz";
-+    hash = "sha256-u7ZkGmNX9wYWvSb8Ajeov23+GbKO/Qdn/yBYvzfD1gI=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-LCrjcUSBHTZVCYie1yILBZhIfxJ4wkQYKcOr9WzGMko=";
 +  };
 +  nativeBuildInputs = [
-+    setuptools-rust
++    rustPlatform.cargoSetupHook
 +    cargo
 +    rustc
-+    hatchling
++    setuptools-rust
 +  ];
-+  propagatedBuildInputs = [
-+    httpx
-+    platformdirs
-+    tqdm
-+  ];
-+  pythonImportsCheck = [ "puccinialin" ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    hash = "sha256-hNFbRtt/sVlEffu7RgXxC1NHzakP8miMyHIV/cf4sfM=";
++  };
++  pythonImportsCheck = [ "maturin" ];
 +  meta = with lib; {
-+    description = "Install rust into a temporary directory for boostrapping a rust-based build backend";
-+    homepage = "https://github.com/messense/puccinialin-py";
-+    license = licenses.mit;
++    description = "Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages";
++    homepage = "https://github.com/pyo3/maturin";
++    license = with licenses; [
++      mit
++      asl20
++    ];
 +    maintainers = with maintainers; [ monk3yd ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 475289b651b5..5e1f043cc91b 100644
+index 5e1f043cc91b..19ee75734515 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12361,6 +12361,8 @@ self: super: with self; {
+@@ -9104,6 +9104,8 @@ self: super: with self; {
  
-   pubnubsub-handler = callPackage ../development/python-modules/pubnubsub-handler { };
+   mattermostdriver = callPackage ../development/python-modules/mattermostdriver { };
  
-+  puccinialin = callPackage ../development/python-modules/puccinialin { };
++  maturin = callPackage ../development/python-modules/maturin { };
 +
-   pudb = callPackage ../development/python-modules/pudb { };
+   maubot = callPackage ../tools/networking/maubot { };
  
-   pueblo = callPackage ../development/python-modules/pueblo { };
+   mautrix = callPackage ../development/python-modules/mautrix { };
