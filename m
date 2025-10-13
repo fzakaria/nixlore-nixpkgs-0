@@ -1,90 +1,79 @@
 From: "monk3yd" <jegajardog@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.apify-fingerprint-datapoints: init at 0.1.0
-Date: Mon, 13 Oct 2025 03:49:05 +0000
-Message-ID: <451547.patch.11c028b22d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.puccinialin: init at 0.1.5
+Date: Mon, 13 Oct 2025 03:49:06 +0000
+Message-ID: <451547.patch.143d240b9f88@nixpkgs.nixlore.dev>
 In-Reply-To: <451547@nixpkgs.nixlore.dev>
 References: <451547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/11c028b22d0556186432535e5449fd09669cda11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451547/commits/143d240b9f88d83fa1976e237de9861a77ce0547
 X-GitHub-Login: monk3yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages are new dependencies required for the `crawlee` library.
-
-This is the first in a series of PRs to add `crawlee` and its ecosystem.
-
-Builds successfully on x86_64-linux.
 ---
- .../apify-fingerprint-datapoints/default.nix  | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/apify-fingerprint-datapoints/default.nix
+ .../python-modules/puccinialin/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/puccinialin/default.nix
 
-diff --git a/pkgs/development/python-modules/apify-fingerprint-datapoints/default.nix b/pkgs/development/python-modules/apify-fingerprint-datapoints/default.nix
+diff --git a/pkgs/development/python-modules/puccinialin/default.nix b/pkgs/development/python-modules/puccinialin/default.nix
 new file mode 100644
-index 000000000000..745d4f3128e4
+index 000000000000..6a8da4e0d0e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/apify-fingerprint-datapoints/default.nix
-@@ -0,0 +1,44 @@
-+# pkgs/development/python-modules/apify-fingerprint-datapoints/default.nix
-+
++++ b/pkgs/development/python-modules/puccinialin/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  # fetchPypi,
-+  hatchling,
-+  setuptools,
 +  fetchurl,
++  setuptools-rust,
++  hatchling,
++  cargo,
++  rustc,
++  httpx,
++  platformdirs,
++  tqdm,
 +}:
 +
 +buildPythonPackage {
-+  pname = "apify-fingerprint-datapoints";
-+  version = "0.1.0";
++  pname = "puccinialin";
++  version = "0.1.5";
 +  format = "pyproject";
-+
-+  # src = fetchPypi {
-+  #   inherit pname version;
-+  #   hash = "sha256-sF7N7RiSli4yGWzH0cS66GRtNS3k/te8u8OOnGvNQTY=";
-+  # };
-+
 +  src = fetchurl {
-+    url = "https://files.pythonhosted.org/packages/63/7d/355f0d8ac50d03e0877a071deacecb3297d59a52fd2ecf1fab6c9d9474e9/apify_fingerprint_datapoints-0.1.0.tar.gz";
-+    hash = "sha256-sF7N7RiSli4yGWzH0cS66GRtNS3k/te8u8OOnGvNQTY=";
++    url = "https://files.pythonhosted.org/packages/a5/1a/27a2a9ee534555c3bdccd04cdc63db17066e0bd6817e8540283d1c0a87a5/puccinialin-0.1.5.tar.gz";
++    hash = "sha256-u7ZkGmNX9wYWvSb8Ajeov23+GbKO/Qdn/yBYvzfD1gI=";
 +  };
-+
 +  nativeBuildInputs = [
++    setuptools-rust
++    cargo
++    rustc
 +    hatchling
-+    setuptools
 +  ];
-+
-+  # It's good practice to run tests if they are available and work offline.
-+  # Since you set doCheck = false, we'll keep it that way for now.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "apify_fingerprint_datapoints" ];
-+
++  propagatedBuildInputs = [
++    httpx
++    platformdirs
++    tqdm
++  ];
++  pythonImportsCheck = [ "puccinialin" ];
 +  meta = with lib; {
-+    description = "Fingerprint datapoints files collected by Apify and originally stored at https://github.com/apify/fingerprint-suite. This package contains datafiles and helper functions for getting the path to the datafiles.";
-+    homepage = "https://docs.apify.com/academy/anti-scraping/techniques/fingerprinting";
-+    license = licenses.asl20;
++    description = "Install rust into a temporary directory for boostrapping a rust-based build backend";
++    homepage = "https://github.com/messense/puccinialin-py";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ monk3yd ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de7b3d5070c4..475289b651b5 100644
+index 475289b651b5..5e1f043cc91b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -779,6 +779,10 @@ self: super: with self; {
+@@ -12361,6 +12361,8 @@ self: super: with self; {
  
-   apeye-core = callPackage ../development/python-modules/apeye-core { };
+   pubnubsub-handler = callPackage ../development/python-modules/pubnubsub-handler { };
  
-+  apify-fingerprint-datapoints =
-+    callPackage ../development/python-modules/apify-fingerprint-datapoints
-+      { };
++  puccinialin = callPackage ../development/python-modules/puccinialin { };
 +
-   apipkg = callPackage ../development/python-modules/apipkg { };
+   pudb = callPackage ../development/python-modules/pudb { };
  
-   apischema = callPackage ../development/python-modules/apischema { };
+   pueblo = callPackage ../development/python-modules/pueblo { };
