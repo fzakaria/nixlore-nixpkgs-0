@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl.pkgs.Test2Harness: doCheck = false when building native musl/llvm
-Date: Mon, 13 Oct 2025 12:51:15 +0000
-Message-ID: <451665.closed.1760359875@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 12:51:16 +0000
+Message-ID: <451665.reopened.1760359876@nixpkgs.nixlore.dev>
 In-Reply-To: <451665@nixpkgs.nixlore.dev>
 References: <451665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
