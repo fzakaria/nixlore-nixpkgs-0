@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-online-accounts: 3.54.5 -> 3.56.1
+Subject: Re: [PATCH 0/1] stackit-cli: 0.43.0 -> 0.44.0
 Date: Mon, 13 Oct 2025 10:12:01 +0000
-Message-ID: <451556.c3396782512@nixpkgs.nixlore.dev>
-In-Reply-To: <451556@nixpkgs.nixlore.dev>
-References: <451556@nixpkgs.nixlore.dev>
+Message-ID: <451615.c3396782590@nixpkgs.nixlore.dev>
+In-Reply-To: <451615@nixpkgs.nixlore.dev>
+References: <451615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451556#issuecomment-3396782512
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451615#issuecomment-3396782590
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Though we update all GNOME packages in lockstep in #440720 since there are often interdependencies and it makes reviewing and testing easier.
+@NixOS/nixpkgs-merge-bot merge
