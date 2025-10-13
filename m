@@ -1,67 +1,132 @@
-From: "kik4444" <kik4444@users.noreply.github.com>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: canon-cups-ufr2: error when processing prints
-Date: Sat, 11 Oct 2025 08:40:48 +0000
-Message-ID: <440634.c3393070222@nixpkgs.nixlore.dev>
-In-Reply-To: <440634@nixpkgs.nixlore.dev>
-References: <440634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nrfutil: 7.13.0 -> 8.1.1, package all installables
+Date: Mon, 13 Oct 2025 13:39:51 +0000
+Message-ID: <440671.c3397584829@nixpkgs.nixlore.dev>
+In-Reply-To: <440671@nixpkgs.nixlore.dev>
+References: <440671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3393070222
-X-GitHub-Login: kik4444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440671#issuecomment-3397584829
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here. So for what it's worth, your issue is not _that_ narrow :(
+I am able to test it with some dev boards:
 
-I started booting back into older and older generations to find one where I could print some documents (thankfully I use git for everything NixOS-related). The last commit to [canon-cups-ufr2](https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/by-name/ca/canon-cups-ufr2) is on 2025-04-10.
+I have an `XIAO BLE` attached and I am able to:
+```
+$ nrfutil device list
+E2DFC02BCC78559D
+Product         USB-DEV
+Ports           /dev/ttyACM0
+Traits          serialPorts, usb
 
-I jumped into one generation `plasma-25.05.20250402.2c8d3f4` which is supposed to be before the last commit, but it didn't work either. It didn't show the same error message as OP though. It just didn't show anything and my print queue didn't receive anything.
+Supported devices found: 1
+```
+same for nRF5340-DK:
+```
+$ nrfutil device list
+960124724
+Product         J-Link
+Board version   PCA10095
+Ports           /dev/ttyACM0, vcom: 0
+                /dev/ttyACM1, vcom: 1
+                /dev/ttyACM2, vcom: 2
+Traits          serialPorts, seggerUsb, usb, devkit, jlink
 
-I jumped again to an even older generation `plasma-25.05.20250301.303bd80` and there it finally worked. In this generation this was my flake.lock
-```json
+Supported devices found: 1
+```
+
+And I can build and flash zephyr applications via `west`:
+```
+$ west build -b nrf5340dk/nrf5340/cpuapp samples/hello_world
+...
+$ west flash
+-- west flash: rebuilding
+ninja: no work to do.
+-- west flash: using runner nrfutil
+-- runners.nrfutil: reset after flashing requested
+Using board 000960124724
+-- runners.nrfutil: Flashing file: /home/mhuber/MINE/PROJECT_zephyr/zephyr-rail/zephyr/build/zephyr/zephyr.hex
+-- runners.nrfutil: Connecting to probe
+-- runners.nrfutil: Erasing address ranges touched by firmware
+-- runners.nrfutil: Programming image
+-- runners.nrfutil: Verifying image
+-- runners.nrfutil: Reset
+-- runners.nrfutil: Board(s) with serial number(s) 960124724 flashed successfully.
+```
+
+## Tested via a flake that used the following:
+
+```
 {
-  "nodes": {
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1740828860,
-        "narHash": "sha256-cjbHI+zUzK5CPsQZqMhE3npTyYFt9tJ3+ohcfaOF/WM=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "303bd8071377433a2d8f76e684ec773d70c5b642",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-master": {
-      "locked": {
-        "lastModified": 1741003771,
-        "narHash": "sha256-OkNajhsCvgdL5RcELv/Vq73BlDu3r2bi9jiKcbDBIyA=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "99a974455aa2dd69fcd1ff048ca7ed3fc02d9855",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "master",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "root": {
-      "inputs": {
-        "nixpkgs": "nixpkgs",
-        "nixpkgs-master": "nixpkgs-master"
-      }
-    }
-  },
-  "root": "root",
-  "version": 7
-}
+  description = "My Rail to take macro photos";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    pr440671.url = "github:h7x4/nixpkgs/pkgs-nrfutil-package-all-installables";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+      ...
+    }@inputs:
+    (flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        # allow unfree in nixpkgs
+        pkgs =
+          let
+            config = {
+              allowUnfreePredicate =
+                pkg:
+                builtins.elem (lib.getName pkg) [
+                  "segger-jlink"
+                  "nrfutil"
+                  "nrfutil-device"
+                  "nrfutil-trace"
+                  "nrfutil-ble-sniffer"
+                  "nrfutil-completion"
+                  "nrfutil-mcu-manager"
+                  "nrfutil-npm"
+                  "nrfutil-nrf5sdk-tools"
+                  "nrfutil-sdk-manager"
+                  "nrfutil-suit"
+                  "nrfutil-toolchain-manager"
+                ];
+              segger-jlink.acceptLicense = true;
+              permittedInsecurePackages = [
+                "segger-jlink-qt4-824"
+              ];
+            };
+          in
+          import nixpkgs {
+            inherit config system;
+            overlays = [
+              (_: _: {
+                nrfutil =
+                  (import inputs.pr440671 {
+                    inherit config system;
+                  }).nrfutil.withExtensions
+                    [
+                      "nrfutil-device"
+                      "nrfutil-trace"
+                      "nrfutil-ble-sniffer"
+                      "nrfutil-completion"
+                      "nrfutil-mcu-manager"
+                      "nrfutil-npm"
+                      "nrfutil-nrf5sdk-tools"
+                      "nrfutil-sdk-manager"
+                      "nrfutil-suit"
+                      "nrfutil-toolchain-manager"
+                    ];
+              })
+            ];
+          };
+...
 ```
