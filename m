@@ -1,19 +1,19 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "neuralsorcerer" <neuralsorcerer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-17 -> GE-Proton10-19
-Date: Mon, 13 Oct 2025 21:02:54 +0000
-Message-ID: <451650.r3333035412@nixpkgs.nixlore.dev>
-In-Reply-To: <451650@nixpkgs.nixlore.dev>
-References: <451650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix typo
+Date: Mon, 13 Oct 2025 21:03:37 +0000
+Message-ID: <451794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451650#pullrequestreview-3333035412
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451794
+X-GitHub-Login: neuralsorcerer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-LGTM. Thanks for bumping to the hotfix.
+Fixed a typo in the doc `Interpeter -> Interpreter`
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451794
+base-commit: d5778a03d301eaa07919df860b18c8656c5ab6e2
