@@ -1,86 +1,51 @@
-From: "Ethan Rooke" <ethan@roo.ke>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3packages.mkdocs-gen-files: init at 0.5.0
-Date: Mon, 13 Oct 2025 15:31:57 +0000
-Message-ID: <451706.patch.0778c9581dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <451706@nixpkgs.nixlore.dev>
-References: <451706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.11.6
+Date: Mon, 13 Oct 2025 15:32:54 +0000
+Message-ID: <451589.c3398010868@nixpkgs.nixlore.dev>
+In-Reply-To: <451589@nixpkgs.nixlore.dev>
+References: <451589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451706/commits/0778c9581dd6b9b794db57ffccb69dc0a8748db9
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451589#issuecomment-3398010868
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkdocs-gen-files/default.nix              | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-gen-files/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mkdocs-gen-files/default.nix b/pkgs/development/python-modules/mkdocs-gen-files/default.nix
-new file mode 100644
-index 000000000000..67fb28dadc4c
---- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-gen-files/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  mkdocs,
-+  pytestCheckHook,
-+  pytest-golden,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mkdocs-gen-files";
-+  version = "0.5.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "oprypin";
-+    repo = "mkdocs-gen-files";
-+    tag = "v${version}";
-+    hash = "sha256-nRRdY7/en42s4PmHH+9vccRIl4pIp1F/Ka1bYvSHpBw=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    mkdocs
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-golden
-+  ];
-+
-+  pythonImportsCheck = [
-+    "mkdocs_gen_files"
-+  ];
-+
-+  meta = {
-+    description = "MkDocs plugin to programmatically generate documentation pages during the build";
-+    homepage = "https://oprypin.github.io/mkdocs-gen-files/";
-+    changelog = "https://github.com/oprypin/mkdocs-gen-files/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ erooke ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index beb96bbe5f4f..a980ac092e71 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9471,6 +9471,8 @@ self: super: with self; {
- 
-   mkdocs-exclude = callPackage ../development/python-modules/mkdocs-exclude { };
- 
-+  mkdocs-gen-files = callPackage ../development/python-modules/mkdocs-gen-files { };
-+
-   mkdocs-get-deps = callPackage ../development/python-modules/mkdocs-get-deps { };
- 
-   mkdocs-git-authors-plugin = callPackage ../development/python-modules/mkdocs-git-authors-plugin { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451589`
+Commit: [`67dff58716aa7ca3989103dc5e832170d126bc35`](https://github.com/NixOS/nixpkgs/commit/67dff58716aa7ca3989103dc5e832170d126bc35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67dff58716aa7ca3989103dc5e832170d126bc35..pull/451589/head))
+Merge: [`f9c4eeecde533e6c5611831b0415b02fed2e127e`](https://github.com/NixOS/nixpkgs/commit/f9c4eeecde533e6c5611831b0415b02fed2e127e)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/18468919687
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
