@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.connexion: 3.2.0 -> 3.3.0
-Date: Mon, 13 Oct 2025 16:17:58 +0000
-Message-ID: <451718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.connexion: 3.2.0 -> 3.3.0
+Date: Mon, 13 Oct 2025 16:17:59 +0000
+Message-ID: <451718.patch.a26b33fc3627@nixpkgs.nixlore.dev>
+In-Reply-To: <451718@nixpkgs.nixlore.dev>
+References: <451718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451718/commits/a26b33fc3627da491e6118387af6ff941446f790
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/spec-first/connexion/compare/3.2.0...3.3.0
 
 Changelog: https://github.com/spec-first/connexion/releases/tag/3.3.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/connexion/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451718
-base-commit: 3050865cc3fafc37183e800eb31f9063b74ccbe5
+diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
+index 21a529d5fd83..ff6280e4ea08 100644
+--- a/pkgs/development/python-modules/connexion/default.nix
++++ b/pkgs/development/python-modules/connexion/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   buildPythonPackage,
+-  pythonOlder,
+ 
+   # build-system
+   poetry-core,
+@@ -35,16 +34,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "connexion";
+-  version = "3.2.0";
++  version = "3.3.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "spec-first";
+     repo = "connexion";
+     tag = version;
+-    hash = "sha256-ruwpA2yd7FRME1FvYrZh0EOnhmQ26YVouXzpVD9ph6g=";
++    hash = "sha256-mUnot9kdUgpxMXjKnkRzK9Dp2c7ibJzv4qX61ZPuJHM=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -84,8 +81,6 @@ buildPythonPackage rec {
+   disabledTests = [
+     "test_build_example"
+     "test_mock_resolver_no_example"
+-    "test_sort_apis_by_basepath"
+-    "test_sort_routes"
+     # Tests require network access
+     "test_remote_api"
+   ]
