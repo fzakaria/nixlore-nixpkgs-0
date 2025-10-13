@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djhtml: 3.0.9 -> 3.0.10
-Date: Mon, 13 Oct 2025 16:16:10 +0000
-Message-ID: <451717.patch.a304b726f5b9@nixpkgs.nixlore.dev>
-In-Reply-To: <451717@nixpkgs.nixlore.dev>
-References: <451717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: skip failing test
+Date: Mon, 13 Oct 2025 16:17:27 +0000
+Message-ID: <451639.r3332248534@nixpkgs.nixlore.dev>
+In-Reply-To: <451639@nixpkgs.nixlore.dev>
+References: <451639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451717/commits/a304b726f5b9d21867ea2a027e2ece6accd43549
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451639#pullrequestreview-3332248534
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dj/djhtml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dj/djhtml/package.nix b/pkgs/by-name/dj/djhtml/package.nix
-index b0832b04623a..b115f29f9c98 100644
---- a/pkgs/by-name/dj/djhtml/package.nix
-+++ b/pkgs/by-name/dj/djhtml/package.nix
-@@ -5,14 +5,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "djhtml";
--  version = "3.0.9";
-+  version = "3.0.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rtts";
-     repo = "djhtml";
-     tag = version;
--    hash = "sha256-sQet4Znnp05Y9Cojyqk0cl7KGHDotq5d8IZlFEdDL/I=";
-+    hash = "sha256-7K7/Zm6ORfza9AD+Jyl+0Q5zlxgF+WpH3a1O18VpT5k=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
