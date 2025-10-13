@@ -1,27 +1,31 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.impit: init at 0.7.1
-Date: Mon, 13 Oct 2025 14:28:26 +0000
-Message-ID: <451542.rc2426520054@nixpkgs.nixlore.dev>
-In-Reply-To: <451542.patch.1f3ae303363f@nixpkgs.nixlore.dev>
-References: <451542@nixpkgs.nixlore.dev> <451542.patch.1f3ae303363f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: 2.1.10 -> 2.1.12
+Date: Mon, 13 Oct 2025 14:31:07 +0000
+Message-ID: <451401.r3331876834@nixpkgs.nixlore.dev>
+In-Reply-To: <451401@nixpkgs.nixlore.dev>
+References: <451401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451542#discussion_r2426520054
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451401#pullrequestreview-3331876834
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/impit/default.nix b/pkgs/development/python-modules/impit/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    rustPlatform.cargoSetupHook
-> +    rustPlatform.maturinBuildHook
-> +    cargo
-> +    rustc
-> +    perl
-> +  ];
-> +  pythonImportsCheck = [ "impit" ];
+Approved.
 
-This package has some unit tests. It’s good to enable them by adding `nativeCheckInputs = [ pytestCheckHook ];`. If they fail, just add a comment instead.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451401`
+Commit: `42a6c864fd01f38875681019ada8ddebd45891a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lunatask
+
+Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
