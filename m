@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.3.1 -> 11.4.1
-Date: Mon, 13 Oct 2025 21:08:14 +0000
-Message-ID: <451768.c3399077226@nixpkgs.nixlore.dev>
-In-Reply-To: <451768@nixpkgs.nixlore.dev>
-References: <451768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch-bare: unpin mbedtls 2
+Date: Mon, 13 Oct 2025 21:09:51 +0000
+Message-ID: <451745.merged.1760389791@nixpkgs.nixlore.dev>
+In-Reply-To: <451745@nixpkgs.nixlore.dev>
+References: <451745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451768#issuecomment-3399077226
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451745
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Merged into master as 10caab34b9f807dc6678d1f6263769789f84e218.
