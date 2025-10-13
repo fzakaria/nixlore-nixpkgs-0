@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smpmgr: 0.13.2 -> 0.14.0
-Date: Mon, 13 Oct 2025 11:37:25 +0000
-Message-ID: <451590.merged.1760355445@nixpkgs.nixlore.dev>
-In-Reply-To: <451590@nixpkgs.nixlore.dev>
-References: <451590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.23 -> 3.16.24
+Date: Mon, 13 Oct 2025 11:42:12 +0000
+Message-ID: <451574.r3331252855@nixpkgs.nixlore.dev>
+In-Reply-To: <451574@nixpkgs.nixlore.dev>
+References: <451574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451590
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451574#pullrequestreview-3331252855
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5850fe285794a6a5c31c478be97764f593ef364b.
+Approved.
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
