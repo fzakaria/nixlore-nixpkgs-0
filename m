@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
-Date: Mon, 13 Oct 2025 18:05:56 +0000
-Message-ID: <435928.rc2427002699@nixpkgs.nixlore.dev>
-In-Reply-To: <435928.patch.1b23d3eddfb4@nixpkgs.nixlore.dev>
-References: <435928@nixpkgs.nixlore.dev> <435928.patch.1b23d3eddfb4@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 18:06:14 +0000
+Message-ID: <435928.rc2427003351@nixpkgs.nixlore.dev>
+In-Reply-To: <435928.patch.6aceebd8147a@nixpkgs.nixlore.dev>
+References: <435928@nixpkgs.nixlore.dev> <435928.patch.6aceebd8147a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#discussion_r2427002699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#discussion_r2427003351
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tango-database/package.nix b/pkgs/by-name/ta/tango-database/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/by-name/ta/tango-idl/package.nix b/pkgs/by-name/ta/tango-idl/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  postFixup = ''
-> +    patchelf --add-rpath ${mariadb-connector-c}/lib/mariadb $out/bin/Databaseds
-> +  '';
+> +    rev = version;
+> +    hash = "sha256-etXjey4X5mNCHLtu3TyQv0S9uP4BSfZVNN8YDc/fp68=";
+> +  };
 > +
-> +  meta = {
-> +    description = "Tango distributed control system - database server";
-> +    homepage = "https://gitlab.com/tango-controls/TangoDatabase";
-> +    license = lib.licenses.gpl3;
+> +  postPatch = ''
+> +    # https://github.com/NixOS/nixpkgs/issues/144170
+> +    substituteInPlace cmake/tangoidl.pc.cmake \
+> +        --replace-fail '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
 
-gpl3Plus or gpl3Only?
+same as above
