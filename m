@@ -1,33 +1,25 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.oui: init at 0-unstable-2025-10-08
-Date: Mon, 13 Oct 2025 14:36:35 +0000
-Message-ID: <451607.rc2426540609@nixpkgs.nixlore.dev>
-In-Reply-To: <451607.rc2426420150@nixpkgs.nixlore.dev>
-References: <451607@nixpkgs.nixlore.dev> <451607.rc2426420150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitwatch: add message option
+Date: Mon, 13 Oct 2025 14:36:51 +0000
+Message-ID: <451681.rc2426541261@nixpkgs.nixlore.dev>
+In-Reply-To: <451681.patch.024fd0a28ca7@nixpkgs.nixlore.dev>
+References: <451681@nixpkgs.nixlore.dev> <451681.patch.024fd0a28ca7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451607#discussion_r2426540609
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451681#discussion_r2426541261
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/opam-client/default.nix b/pkgs/development/ocaml-modules/opam-client/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    opam-0install-cudf
-> +    opam-format
-> +    opam-repository
-> +    opam-solver
-> +    opam-state
-> +    re
-> +    z3
-> +  ];
+> diff --git a/nixos/modules/services/monitoring/gitwatch.nix b/nixos/modules/services/monitoring/gitwatch.nix
+> @@ -84,6 +86,11 @@ in
+>              type = nullOr str;
+>              default = null;
+>            };
+> +          message = lib.mkOption {
+> +            description = "Optional message to use in as commit message.";
 
-ahhh so this is the reason why i had to bring all transitive deps into `buildInputs`, didn't realize this until now
-
-i think i'll need to update the docs a bit here to better distinguish the use of `propagatedBuildInputs` vs `buildInputs` 
-
-https://github.com/NixOS/nixpkgs/blob/c3620656be21322f2426e8cd1bdba7bed8b31326/doc/languages-frameworks/ocaml.section.md?plain=1#L36
-
-thx a lot!
+```suggestion
+            description = "Optional text to use in as commit message; All occurrences of `%d` will be replaced by formatted date/time";
+```
