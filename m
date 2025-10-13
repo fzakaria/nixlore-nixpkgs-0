@@ -1,26 +1,51 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cerberus: Fix runtime path look-up
-Date: Mon, 13 Oct 2025 23:12:13 +0000
-Message-ID: <445142.rc2427532984@nixpkgs.nixlore.dev>
-In-Reply-To: <445142.rc2427440233@nixpkgs.nixlore.dev>
-References: <445142@nixpkgs.nixlore.dev> <445142.rc2427440233@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 23:55:40 +0000
+Message-ID: <445142.c3399437643@nixpkgs.nixlore.dev>
+In-Reply-To: <445142@nixpkgs.nixlore.dev>
+References: <445142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445142#discussion_r2427532984
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445142#issuecomment-3399437643
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/cerberus/package.nix b/pkgs/by-name/ce/cerberus/package.nix
-> @@ -17,15 +21,32 @@ ocamlPackages.buildDunePackage {
->      hash = "sha256-++fCZvk4ee166eciipTQ8GId6DWrG6aonAzHpK/10f0=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
+## `nixpkgs-review` result
 
-Can you please either:
-1. Wrap these tiny nits into your overall reviews
-2. Ignore it
-because it's pretty annoying to have a 1+ week review latency just for stupid nits.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445142`
+Commit: [`2b489fb4fbd18a78cca8796a2deadac7463ea709`](https://github.com/NixOS/nixpkgs/commit/2b489fb4fbd18a78cca8796a2deadac7463ea709) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b489fb4fbd18a78cca8796a2deadac7463ea709..pull/445142/head))
+Merge: [`512803857ee73c3bc86a2cc747cc19cda1b6c095`](https://github.com/NixOS/nixpkgs/commit/512803857ee73c3bc86a2cc747cc19cda1b6c095)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18480957674
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cerberus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cerberus
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cerberus
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cerberus
