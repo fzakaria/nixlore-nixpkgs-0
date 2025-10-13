@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.formats.vimAtoms: init
-Date: Mon, 13 Oct 2025 12:52:15 +0000
-Message-ID: <442722.r3331370886@nixpkgs.nixlore.dev>
-In-Reply-To: <442722@nixpkgs.nixlore.dev>
-References: <442722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.scancode-toolkit: pre-generate index file
+Date: Mon, 13 Oct 2025 17:49:30 +0000
+Message-ID: <442675.merged.1760377770@nixpkgs.nixlore.dev>
+In-Reply-To: <442675@nixpkgs.nixlore.dev>
+References: <442675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442722#pullrequestreview-3331370886
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442675
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late review
+Merged into master as 99feb07217f5acbea74eb2957d1fc99be33e3eaa.
