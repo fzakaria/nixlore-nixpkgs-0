@@ -1,55 +1,44 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <lm@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] percona-xtrabackup_{8_4,8_0}: update to fix build with cmake4
-Date: Mon, 13 Oct 2025 09:29:07 +0000
-Message-ID: <451612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] percona-xtrabackup_8_0: 8.0.35-32 -> 8.0.35-34
+Date: Mon, 13 Oct 2025 09:29:08 +0000
+Message-ID: <451612.patch.87bb45f7b7b4@nixpkgs.nixlore.dev>
+In-Reply-To: <451612@nixpkgs.nixlore.dev>
+References: <451612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451612/commits/87bb45f7b7b49d71db4e659b14c42b228b4e5669
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This change fixes the build with CMake4
 ---
+ pkgs/tools/backup/percona-xtrabackup/8_0.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451612
-base-commit: 2859c03570096732d0c0d4f378487e41c47c9d3f
+diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+index fe335b852064..5136aed309df 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+@@ -3,8 +3,8 @@
+ callPackage ./generic.nix (
+   args
+   // {
+-    version = "8.0.35-32";
+-    hash = "sha256-aNnAlhhzZ6636dzOz4FFDEE4Mb450HGU42cJrM21GdQ=";
++    version = "8.0.35-34";
++    hash = "sha256-DqjDBLSQqlWazWJjdb+n7RwqSe/OMlZI2ca/JNTX2W8=";
+ 
+     # includes https://github.com/Percona-Lab/libkmip.git
+     fetchSubmodules = true;
+@@ -12,9 +12,5 @@ callPackage ./generic.nix (
+     extraPatches = [
+       ./abi-check.patch
+     ];
+-
+-    extraPostInstall = ''
+-      rm -r "$out"/docs
+-    '';
+   }
+ )
