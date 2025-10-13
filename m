@@ -1,15 +1,15 @@
-From: "raehik" <raehik@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.HsOpenSSL-x509-system: fix Mac runtime
-Date: Mon, 13 Oct 2025 08:44:28 +0000
-Message-ID: <450225.c3396456994@nixpkgs.nixlore.dev>
-In-Reply-To: <450225@nixpkgs.nixlore.dev>
-References: <450225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.38.0 -> 0.37.1
+Date: Mon, 13 Oct 2025 09:42:34 +0000
+Message-ID: <450080.c3396671395@nixpkgs.nixlore.dev>
+In-Reply-To: <450080@nixpkgs.nixlore.dev>
+References: <450080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450225#issuecomment-3396456994
-X-GitHub-Login: raehik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450080#issuecomment-3396671395
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is targeting haskell-updates now. ping @wolfgangwalther
+Then I think we can close this pull-request for now.
