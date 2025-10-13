@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.doppler: 1.20.0 -> 1.21.0
-Date: Mon, 13 Oct 2025 20:14:04 +0000
-Message-ID: <451552.r3332931405@nixpkgs.nixlore.dev>
-In-Reply-To: <451552@nixpkgs.nixlore.dev>
-References: <451552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdsf: 0.10.7 -> 0.10.8
+Date: Mon, 13 Oct 2025 20:15:28 +0000
+Message-ID: <451497.merged.1760386528@nixpkgs.nixlore.dev>
+In-Reply-To: <451497@nixpkgs.nixlore.dev>
+References: <451497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451552#pullrequestreview-3332931405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451497
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1f62f32a6fa10fa687bd7eda2097dd1f9dad5108.
