@@ -1,25 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cemu: update discord-rpc dependency
-Date: Mon, 13 Oct 2025 02:52:58 +0000
-Message-ID: <450011.rc2425131975@nixpkgs.nixlore.dev>
-In-Reply-To: <450011.patch.611fa68a1c23@nixpkgs.nixlore.dev>
-References: <450011@nixpkgs.nixlore.dev> <450011.patch.611fa68a1c23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdrview: 0.1.4 -> 0.1.5
+Date: Mon, 13 Oct 2025 04:39:53 +0000
+Message-ID: <449701.c3395834807@nixpkgs.nixlore.dev>
+In-Reply-To: <449701@nixpkgs.nixlore.dev>
+References: <449701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450011#discussion_r2425131975
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449701#issuecomment-3395834807
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/cemu/package.nix b/pkgs/by-name/ce/cemu/package.nix
-> @@ -66,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
->      # > SPIRV-Tools-opt
->      ./0000-spirv-tools-opt-cmakelists.patch
->      ./0002-cemu-imgui.patch
-> +    (fetchpatch2 {
-> +      url = "https://github.com/cemu-project/Cemu/commit/c1c2962b6633017cd956c6925288e2529c532ee4.diff?full_index=1";
-> +      sha256 = "sha256-Dz7WnCf5+Vbr/ETX71wIo/x/zPWdrsOtPH7bsL5Bd+A=";
+## `nixpkgs-review` result
 
-```suggestion
-      hash = "sha256-Dz7WnCf5+Vbr/ETX71wIo/x/zPWdrsOtPH7bsL5Bd+A=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449701`
+Commit: `158a7a2b90e1dcaee69fb3c9523679d22f226008`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- rdrview
