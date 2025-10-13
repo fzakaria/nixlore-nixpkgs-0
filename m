@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjk: 0-unstable-2024-04-07 -> 0-unstable-2025-10-09
-Date: Mon, 13 Oct 2025 10:14:53 +0000
-Message-ID: <449887.merged.1760350493@nixpkgs.nixlore.dev>
-In-Reply-To: <449887@nixpkgs.nixlore.dev>
-References: <449887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apvlv: 0.6.0 -> 0.7.0; fix build with CMake 4
+Date: Mon, 13 Oct 2025 10:20:03 +0000
+Message-ID: <450001.r3330852709@nixpkgs.nixlore.dev>
+In-Reply-To: <450001@nixpkgs.nixlore.dev>
+References: <450001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450001#pullrequestreview-3330852709
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0af4db99759b094cb406b9a5b207ca5b565cd594.
+`apvlv.tests` got broken as noticed by the CI (and this worked just before cmake upgrade)
