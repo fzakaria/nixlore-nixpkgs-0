@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
-Date: Mon, 13 Oct 2025 18:06:27 +0000
-Message-ID: <435928.rc2427003715@nixpkgs.nixlore.dev>
-In-Reply-To: <435928.patch.1b23d3eddfb4@nixpkgs.nixlore.dev>
-References: <435928@nixpkgs.nixlore.dev> <435928.patch.1b23d3eddfb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-compass: 1.46.0 -> 1.46.11
+Date: Mon, 13 Oct 2025 19:19:14 +0000
+Message-ID: <435779.merged.1760383154@nixpkgs.nixlore.dev>
+In-Reply-To: <435779@nixpkgs.nixlore.dev>
+References: <435779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#discussion_r2427003715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435779
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tango-database/package.nix b/pkgs/by-name/ta/tango-database/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +# See $out/share/tango/db/create_db.sh
-> +stdenv.mkDerivation rec {
-> +  pname = "tango-database";
-> +  version = "5.24";
-> +  src = fetchFromGitLab {
-> +    owner = "tango-controls";
-> +    repo = "TangoDatabase";
-> +    rev = "Database-Release-${version}";
-
-```suggestion
-    tag = "Database-Release-${version}";
-```
+Merged into master as ca0447dd409a37afd49d0cd6651839206be04907.
