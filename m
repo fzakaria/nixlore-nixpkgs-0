@@ -1,48 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] python3Packages.python-pcapng: init at 2.1.1
-Date: Mon, 13 Oct 2025 03:47:56 +0000
-Message-ID: <451546.patch.d6fad593914f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] python3Packages.sslpsk-pmd3: init at 1.0.3
+Date: Mon, 13 Oct 2025 03:47:57 +0000
+Message-ID: <451546.patch.64a83be1b4a1@nixpkgs.nixlore.dev>
 In-Reply-To: <451546@nixpkgs.nixlore.dev>
 References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/d6fad593914f7424d8705ec020c2773938589685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546/commits/64a83be1b4a14f70cec9073f02e6ee62cd059053
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-pcapng/default.nix  | 40 +++++++++++++++++++
+ .../python-modules/sslpsk-pmd3/default.nix    | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-pcapng/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sslpsk-pmd3/default.nix
 
-diff --git a/pkgs/development/python-modules/python-pcapng/default.nix b/pkgs/development/python-modules/python-pcapng/default.nix
+diff --git a/pkgs/development/python-modules/sslpsk-pmd3/default.nix b/pkgs/development/python-modules/sslpsk-pmd3/default.nix
 new file mode 100644
-index 000000000000..ffcf10c16f05
+index 000000000000..e65aca82a7f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-pcapng/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/sslpsk-pmd3/default.nix
+@@ -0,0 +1,53 @@
 +{
++  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  lib,
++  openssl,
 +  pytestCheckHook,
 +  setuptools,
 +  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-pcapng";
-+  version = "2.1.1";
++  pname = "sslpsk-pmd3";
++  version = "1.0.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "rshk";
-+    repo = "python-pcapng";
-+    tag = version;
-+    hash = "sha256-uyoutb4Hk2Wd3z7UopNxauMLGdYVOAhDNzRKclSr7No=";
++    owner = "doronz88";
++    repo = "sslpsk-pmd3";
++    tag = "v${version}";
++    hash = "sha256-ZOPrMZhtHIpE7QMEYGti+ZjqVv93jzb74rG5Fwhjgyw=";
 +  };
 +
 +  build-system = [
@@ -50,30 +51,42 @@ index 000000000000..ffcf10c16f05
 +    setuptools-scm
 +  ];
 +
-+  pythonImportsCheck = [ "pcapng" ];
++  buildInputs = [
++    openssl
++  ];
++
++  pythonImportsCheck = [ "sslpsk_pmd3" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
++  preCheck = ''
++    # import from $out
++    mv sslpsk_pmd3 src
++  '';
++
++  # tests are dysfunctional
++  doCheck = false;
++
 +  meta = {
-+    changelog = "https://github.com/rshk/python-pcapng/blob/${src.tag}/CHANGELOG.rst";
-+    description = "Library to read/write the pcap-ng format used by various packet sniffers";
-+    homepage = "https://github.com/rshk/python-pcapng";
++    changelog = "https://github.com/doronz88/sslpsk-pmd3/releases/tag/${src.tag}";
++    description = "Adds TLS-PSK support to the Python ssl package";
++    homepage = "https://github.com/doronz88/sslpsk-pmd3";
 +    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c40a52edff36..5420d3e06bf1 100644
+index 5420d3e06bf1..56384a32704c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15116,6 +15116,8 @@ self: super: with self; {
+@@ -17654,6 +17654,8 @@ self: super: with self; {
  
-   python-path = callPackage ../development/python-modules/python-path { };
+   sslib = callPackage ../development/python-modules/sslib { };
  
-+  python-pcapng = callPackage ../development/python-modules/python-pcapng { };
++  sslpsk-pmd3 = callPackage ../development/python-modules/sslpsk-pmd3 { };
 +
-   python-periphery = callPackage ../development/python-modules/python-periphery { };
+   ssort = callPackage ../development/python-modules/ssort { };
  
-   python-picnic-api2 = callPackage ../development/python-modules/python-picnic-api2 { };
+   sss = callPackage ../development/python-modules/sss { };
