@@ -1,53 +1,61 @@
-From: "patternspandemic" <patternspandemic@users.noreply.github.com>
+From: "patternspandemic" <patternspandemic@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove patternspandemic
-Date: Tue, 14 Oct 2025 22:54:32 +0000
-Message-ID: <452095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove patternspandemic
+Date: Tue, 14 Oct 2025 22:54:33 +0000
+Message-ID: <452095.patch.31ebd81a776a@nixpkgs.nixlore.dev>
+In-Reply-To: <452095@nixpkgs.nixlore.dev>
+References: <452095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452095/commits/31ebd81a776a96559776482b8868d7ae59b15d88
 X-GitHub-Login: patternspandemic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix            | 6 ------
+ nixos/modules/services/databases/neo4j.nix | 2 +-
+ pkgs/by-name/po/ponyc/package.nix          | 1 -
+ 3 files changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452095
-base-commit: d5998d66212afbb5e009c5d5cb036e783578633d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 93c82e9811a3..5bf33f795348 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19852,12 +19852,6 @@
+     githubId = 3074260;
+     name = "Patryk Sondej";
+   };
+-  patternspandemic = {
+-    email = "patternspandemic@live.com";
+-    github = "patternspandemic";
+-    githubId = 15645854;
+-    name = "Brad Christensen";
+-  };
+   patwid = {
+     email = "patrick.widmer@tbwnet.ch";
+     github = "patwid";
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+index cf091ab64b90..b15f3be474b2 100644
+--- a/nixos/modules/services/databases/neo4j.nix
++++ b/nixos/modules/services/databases/neo4j.nix
+@@ -714,6 +714,6 @@ in
+     };
+ 
+   meta = {
+-    maintainers = with lib.maintainers; [ patternspandemic ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
+index d2c126c78aae..f8595316d4e3 100644
+--- a/pkgs/by-name/po/ponyc/package.nix
++++ b/pkgs/by-name/po/ponyc/package.nix
+@@ -164,7 +164,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     maintainers = with maintainers; [
+       kamilchm
+-      patternspandemic
+       redvers
+       numinit
+     ];
