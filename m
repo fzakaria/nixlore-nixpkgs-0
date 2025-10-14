@@ -1,65 +1,203 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows: move eval from push to queue
-Date: Tue, 14 Oct 2025 11:06:00 +0000
-Message-ID: <451926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] workflows: move eval from push to queue
+Date: Tue, 14 Oct 2025 11:06:01 +0000
+Message-ID: <451926.patch.17eb6dcb27d2@nixpkgs.nixlore.dev>
+In-Reply-To: <451926@nixpkgs.nixlore.dev>
+References: <451926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926/commits/17eb6dcb27d2d6ed3e65609e8a32253ed64b1e3e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running eval in the merge queue prevents eval failures after merging multiple PRs with semantic merge conflicts.
+Running eval in the merge queue prevents eval failures after merging
+multiple PRs with semantic merge conflicts.
 
-It's also the base for allowing more sophisticated checks about rebuild counts in the merge queue later.
+It's also the base for allowing more sophisticated checks about rebuild
+counts in the merge queue later.
 
-When branches are directly pushed to, such as for periodic merges, this will not run Eval immediately. However, the next PR will run it as part of its Eval step and will cache the results. Any further PR will then benefit from the same caching again.
+When branches are directly pushed to, such as for periodic merges, this
+will not run Eval immediately. However, the next PR will run it as part
+of its Eval step and will cache the results. Any further PR will then
+benefit from the same caching again.
 
-This also avoids running Eval twice when pushing to staging-next or haskell-updates, where a PR is open at the same time. Here, the PR's Eval still runs on the push, of course.
-
+This also avoids running Eval twice when pushing to staging-next or
+haskell-updates, where a PR is open at the same time. Here, the PR's
+Eval still runs on the push, of course.
 ---
+ .github/workflows/eval.yml        |  2 +-
+ .github/workflows/merge-group.yml | 31 +++++++++++++++++++
+ .github/workflows/push.yml        | 50 -------------------------------
+ .github/workflows/test.yml        | 20 +------------
+ 4 files changed, 33 insertions(+), 70 deletions(-)
+ delete mode 100644 .github/workflows/push.yml
 
-This PR also runs Lix on the target commit and Nix on the merged commit. This does two things for us at once:
-- We test both Lix and Nix.
-- We ensure that both Lix and Nix produce the same output hashes.
-
-If Lix and Nix were to produce different output hashes at some point, this would show up as rebuilds in every PR.
-
----
-
-Running this in my fork also shows the first two differences between Lix and Nix:
-- `tests.devShellTools.nixos`
-- `tests.devShellTools.unstructuredDerivationInputEnv`
-
-Both of these produce different hashes.
-
-## Things done
-
-The Merge Queue part can't be tested in my fork, because regular forks don't support Merge Queues.
-
-- [x] Investigated differences in outpaths for `devShellTools`: #451929
-- [x] Tested PR workflow in my fork.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451926
-base-commit: 1506cdec761c807472327bd6ec28836a1a09dc03
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 9d99c888bec7..60634e8e571c 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -139,7 +139,7 @@ jobs:
+         if: inputs.targetSha
+         env:
+           MATRIX_SYSTEM: ${{ matrix.system }}
+-        # This should be very quick, because it pulls the eval results from Cachix.
++        # This is very quick, because it pulls the eval results from Cachix.
+         run: |
+           nix-build nixpkgs/trusted/ci --arg nixpkgs ./nixpkgs/trusted-pinned -A eval.singleSystem \
+             --argstr evalSystem "$MATRIX_SYSTEM" \
+diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+index 0d21b768f6e0..6ae96f0900f7 100644
+--- a/.github/workflows/merge-group.yml
++++ b/.github/workflows/merge-group.yml
+@@ -17,6 +17,21 @@ on:
+ permissions: {}
+ 
+ jobs:
++  prepare:
++    runs-on: ubuntu-24.04-arm
++    outputs:
++      systems: ${{ steps.systems.outputs.systems }}
++    steps:
++      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
++        with:
++          sparse-checkout: |
++            ci/supportedSystems.json
++
++      - name: Load supported systems
++        id: systems
++        run: |
++          echo "systems=$(jq -c <ci/supportedSystems.json)" >> "$GITHUB_OUTPUT"
++
+   lint:
+     name: Lint
+     uses: ./.github/workflows/lint.yml
+@@ -26,6 +41,21 @@ jobs:
+       mergedSha: ${{ inputs.mergedSha || github.event.merge_group.head_sha }}
+       targetSha: ${{ inputs.targetSha || github.event.merge_group.base_sha }}
+ 
++  eval:
++    name: Eval
++    needs: [prepare]
++    uses: ./.github/workflows/eval.yml
++    # The eval workflow requests these permissions so we must explicitly allow them,
++    # even though they are unused when working with the merge queue.
++    permissions:
++      # compare
++      statuses: write
++    secrets:
++      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
++    with:
++      mergedSha: ${{ inputs.mergedSha || github.event.merge_group.head_sha }}
++      systems: ${{ needs.prepare.outputs.systems }}
++
+   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+   # It "needs" all the jobs that should block the Merge Queue.
+   unlock:
+@@ -33,6 +63,7 @@ jobs:
+     # Modify this list to add or remove jobs from required status checks.
+     needs:
+       - lint
++      - eval
+     runs-on: ubuntu-24.04-arm
+     permissions:
+       statuses: write
+diff --git a/.github/workflows/push.yml b/.github/workflows/push.yml
+deleted file mode 100644
+index d76b7f3867bd..000000000000
+--- a/.github/workflows/push.yml
++++ /dev/null
+@@ -1,50 +0,0 @@
+-name: Push
+-
+-on:
+-  push:
+-    branches:
+-      - master
+-      - staging
+-      - release-*
+-      - staging-*
+-      - haskell-updates
+-  workflow_call:
+-    inputs:
+-      mergedSha:
+-        required: true
+-        type: string
+-    secrets:
+-      CACHIX_AUTH_TOKEN:
+-        required: true
+-
+-permissions: {}
+-
+-jobs:
+-  prepare:
+-    runs-on: ubuntu-24.04-arm
+-    outputs:
+-      systems: ${{ steps.systems.outputs.systems }}
+-    steps:
+-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+-        with:
+-          sparse-checkout: |
+-            ci/supportedSystems.json
+-
+-      - name: Load supported systems
+-        id: systems
+-        run: |
+-          echo "systems=$(jq -c <ci/supportedSystems.json)" >> "$GITHUB_OUTPUT"
+-
+-  eval:
+-    name: Eval
+-    needs: [prepare]
+-    uses: ./.github/workflows/eval.yml
+-    # Those are not actually used on push, but will throw an error if not set.
+-    permissions:
+-      # compare
+-      statuses: write
+-    secrets:
+-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+-    with:
+-      mergedSha: ${{ inputs.mergedSha || github.sha }}
+-      systems: ${{ needs.prepare.outputs.systems }}
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+index 0806b61c34c9..0d5f20e3b57b 100644
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -48,6 +48,7 @@ jobs:
+             })).map(file => file.filename)
+ 
+             if (files.some(file => [
++              '.github/workflows/eval.yml',
+               '.github/workflows/lint.yml',
+               '.github/workflows/merge-group.yml',
+               '.github/workflows/test.yml',
+@@ -65,12 +66,6 @@ jobs:
+               '.github/workflows/test.yml',
+             ].includes(file))) core.setOutput('pr', true)
+ 
+-            if (files.some(file => [
+-              '.github/workflows/eval.yml',
+-              '.github/workflows/push.yml',
+-              '.github/workflows/test.yml',
+-            ].includes(file))) core.setOutput('push', true)
+-
+   merge-group:
+     if: needs.prepare.outputs.merge-group
+     name: Merge Group
+@@ -98,16 +93,3 @@ jobs:
+     secrets:
+       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+       NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+-
+-  push:
+-    if: needs.prepare.outputs.push
+-    name: Push
+-    needs: [prepare]
+-    uses: ./.github/workflows/push.yml
+-    # Those are not actually used on the push or pull_request events, but will throw an error if not set.
+-    permissions:
+-      statuses: write
+-    secrets:
+-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+-    with:
+-      mergedSha: ${{ needs.prepare.outputs.mergedSha }}
