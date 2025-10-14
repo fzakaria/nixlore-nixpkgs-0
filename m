@@ -1,81 +1,67 @@
-From: "gtebbutt" <gtebbutt@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/nfs: `nproc` setting not being applied
-Date: Tue, 14 Oct 2025 10:19:35 +0000
-Message-ID: <451921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] manticoresearch: 6.2.12 -> 15.1.0, add columnar
+Date: Tue, 14 Oct 2025 10:26:45 +0000
+Message-ID: <451922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451921
-X-GitHub-Login: gtebbutt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451922
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Update manticore to 15.1.0, and compile [columnar](https://github.com/manticoresoftware/columnar) in to enable secondary-index support.
 
-- Stable (25.05)
-
-### Describe the bug
-
-The setting `services.nfs.server.nproc` doesn't appear to be applied if set - it's mapped to a setting `nfsd.threads` in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/tasks/filesystems/nfs.nix#L20, but the value is not written to `/etc/nfs.conf` on rebuild, and `/proc/fs/nfsd/threads` still shows the default value of 8 even after reboot. 
-
-Other settings in that block apply correctly (e.g. `services.nfs.server.hostName`, which correctly writes a `host` setting under `[nfsd]` in `/etc/nfs.conf`), and it looks like `server.nproc` is the only one that is not prefixed with `//` in the module code. 
-
-Writing the setting directly with `services.nfs.settings.nfsd.threads` works as expected, so can be used instead of `services.nfs.server.nproc`.
-
-### Steps to reproduce
-
-- Set at least one value in `services.nfs.settings`, e.g. `services.nfs.settings.nfsd.vers3 = false;`
-- Set a non-default value for `services.nfs.server.nproc`, e.g. `services.nfs.server.nproc = 32;`
-- Rebuild, and check whether the values in `/etc/nfs.conf` and `/proc/fs/nfsd/threads` have changed
-
-### Expected behaviour
-
-Changing the value sets `threads` in `/etc/nfs.conf`
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.50, NixOS, 25.05 (Warbler), 25.05.20251004.3bcc93c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - nixpkgs: `/nix/store/px86fbsnq65agwvrxnylrxnxp6bpcl76-source`
-
-### Notify maintainers
-
-
+https://manual.manticoresearch.com/Changelog
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+The new version adds a few more dependencies, including on cctz and xxhash. Both are available in nixpkgs, but manticore's regular build scripts use forks (https://github.com/manticoresoftware/xxHash & https://github.com/manticoresoftware/cctz).
 
+For now, I've used the forked packages. I'm not sure if there's a nixpkgs policy on whether to use the regular packages or the forked packages in this sort of case. It looks like the forked changes are mostly just around some compiler-specific fixes for `inline` functions.
 
-### I assert that this issue is relevant for Nixpkgs
+--
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+The columnar dependencies required some extra flags like `env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isx86_64 "-msse3 -mssse3 -msse4.1";` to persuade it to compile with gcc on x86_64 - I think upstream they just use clang to compile everything. Let me know if there's a nicer way of accomplishing that, it's definitely not my area of expertise
 
-### Is this issue important to you?
+## Things done
 
-Add a :+1: [reaction] to [issues you find important].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/451921
+GitHub: https://github.com/NixOS/nixpkgs/pull/451922
+base-commit: 780e81e5edf9f860c3a679fe5579d620396ce3f0
