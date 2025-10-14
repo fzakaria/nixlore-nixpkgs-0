@@ -1,32 +1,38 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor-fhs: include openssl by default
-Date: Tue, 14 Oct 2025 13:30:34 +0000
-Message-ID: <451952.patch.b6a68ab138af@nixpkgs.nixlore.dev>
-In-Reply-To: <451952@nixpkgs.nixlore.dev>
-References: <451952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-pray: init at 0.1.13
+Date: Tue, 14 Oct 2025 13:32:41 +0000
+Message-ID: <451927.rc2429210333@nixpkgs.nixlore.dev>
+In-Reply-To: <451927.patch.16a7364da6b6@nixpkgs.nixlore.dev>
+References: <451927@nixpkgs.nixlore.dev> <451927.patch.16a7364da6b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451952/commits/b6a68ab138af205d1b19bfa0decd88cb74e7a78e
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451927#discussion_r2429210333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required by package-version-server and possibly other language servers
----
- pkgs/by-name/ze/zed-editor/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/go/go-pray/package.nix b/pkgs/by-name/go/go-pray/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  vendorHash = "sha256-qMTg2Vsk0nte1O8sbNWN5CCCpgpWLvcb2RuGMoEngYE=";
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    alsa-lib
+> +    installShellFiles
+> +  ];
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 0811b18ce66d..1247ce354597 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -72,6 +72,8 @@ let
-         (with pkgs; [
-           # ld-linux-x86-64-linux.so.2 and others
-           glibc
-+          # required by at least https://github.com/zed-industries/package-version-server
-+          openssl
-         ])
-         ++ additionalPkgs pkgs;
- 
+```suggestion
+    installShellFiles
+  ];
+  
+  buildInputs = [
+    alsa-lib
+  ];
+```
+
+wait, alsa-lib is already in buildInputs below. Why do we need both? is there an alsa-config script or so?
+
+also lets keep the inputs together
