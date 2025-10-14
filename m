@@ -1,15 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailnag: drop
-Date: Tue, 14 Oct 2025 16:31:41 +0000
-Message-ID: <451456.merged.1760459501@nixpkgs.nixlore.dev>
-In-Reply-To: <451456@nixpkgs.nixlore.dev>
-References: <451456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 4.6.1 -> 4.6.2
+Date: Tue, 14 Oct 2025 17:03:05 +0000
+Message-ID: <451166.c3402836185@nixpkgs.nixlore.dev>
+In-Reply-To: <451166@nixpkgs.nixlore.dev>
+References: <451166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451166#issuecomment-3402836185
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 484e7cabc5cc36ea3e0effa3b78cea4eae11c0f3.
+I'm pretty sure this is a false negative:
+
+```
+       Reason: builder failed with exit code 139.
+       Output paths:
+         /nix/store/85qjh3pz0022241qdnlngrr1xc6004a4-musescore-4.6.2
+```
