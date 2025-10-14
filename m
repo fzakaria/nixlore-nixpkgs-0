@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: Fix server startup
-Date: Tue, 14 Oct 2025 00:07:57 +0000
-Message-ID: <451811.c3399456127@nixpkgs.nixlore.dev>
-In-Reply-To: <451811@nixpkgs.nixlore.dev>
-References: <451811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.tumbler: 4.20.0 -> 4.20.1
+Date: Tue, 14 Oct 2025 00:08:05 +0000
+Message-ID: <451712.c3399456308@nixpkgs.nixlore.dev>
+In-Reply-To: <451712@nixpkgs.nixlore.dev>
+References: <451712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451811#issuecomment-3399456127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451712#issuecomment-3399456308
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,40 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451811`
-Commit: [`070f07bb45893d923cd995701d853af46e3abed4`](https://github.com/NixOS/nixpkgs/commit/070f07bb45893d923cd995701d853af46e3abed4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/070f07bb45893d923cd995701d853af46e3abed4..pull/451811/head))
-Merge: [`76e7a97d6374ee62001afb94728824ecc50661a8`](https://github.com/NixOS/nixpkgs/commit/76e7a97d6374ee62001afb94728824ecc50661a8)
+Command: `nixpkgs-review pr 451712`
+Commit: [`9b69d4f3be4249d06fba25284f1fcda5d3965e80`](https://github.com/NixOS/nixpkgs/commit/9b69d4f3be4249d06fba25284f1fcda5d3965e80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b69d4f3be4249d06fba25284f1fcda5d3965e80..pull/451712/head))
+Merge: [`0a321c487eb2c8b8bfaf14261a94ae3261415fa7`](https://github.com/NixOS/nixpkgs/commit/0a321c487eb2c8b8bfaf14261a94ae3261415fa7)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480826659
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480835918
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- seagoat
-- seagoat.dist
+- xfce.tumbler
+- xfce.tumbler.dev
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- seagoat
-- seagoat.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- seagoat
-- seagoat.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- seagoat
-- seagoat.dist
+- xfce.tumbler
+- xfce.tumbler.dev
