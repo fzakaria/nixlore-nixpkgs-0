@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.snitun: 0.45.0 -> 0.45.1
-Date: Tue, 14 Oct 2025 17:59:03 +0000
-Message-ID: <451201.c3403017567@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 18:13:19 +0000
+Message-ID: <451201.c3403061619@nixpkgs.nixlore.dev>
 In-Reply-To: <451201@nixpkgs.nixlore.dev>
 References: <451201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451201#issuecomment-3403017567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451201#issuecomment-3403061619
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +22,7 @@ Commit: `fbc2f4ab43ec33ef5edfc64f8c53faa375da5322`
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
-
-- home-assistant-component-tests.voip
-- home-assistant-custom-components.frigate
-
-  :white_check_mark: 1022 packages built:
+  :white_check_mark: 1024 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -969,6 +964,7 @@ Commit: `fbc2f4ab43ec33ef5edfc64f8c53faa375da5322`
 - home-assistant-component-tests.vlc_telnet
 - home-assistant-component-tests.vodafone_station
 - home-assistant-component-tests.voicerss
+- home-assistant-component-tests.voip
 - home-assistant-component-tests.volumio
 - home-assistant-component-tests.volvo
 - home-assistant-component-tests.volvooncall
@@ -1034,6 +1030,7 @@ Commit: `fbc2f4ab43ec33ef5edfc64f8c53faa375da5322`
 - home-assistant-component-tests.zwave_js
 - home-assistant-component-tests.zwave_me
 - home-assistant-custom-components.dreo
+- home-assistant-custom-components.frigate
 - home-assistant-custom-components.hass_web_proxy
 - home-assistant-custom-components.midea_ac
 - home-assistant-custom-components.mitsubishi
@@ -1051,51 +1048,3 @@ Commit: `fbc2f4ab43ec33ef5edfc64f8c53faa375da5322`
 - python313Packages.homeassistant-stubs.dist
 - python313Packages.snitun
 - python313Packages.snitun.dist
-
----
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.voip
-<pre>2025-10-14 17:47:45.417 INFO     MainThread homeassistant.components.switch:entity_platform.py:436 Setting up voip.switch
-2025-10-14 17:47:45.427 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new assist_satellite.voip entity: assist_satellite.192_168_1_210
-2025-10-14 17:47:45.431 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.voip entity: binary_sensor.192_168_1_210_call_in_progress
-2025-10-14 17:47:45.434 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new select.voip entity: select.192_168_1_210_assistant
-2025-10-14 17:47:45.436 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new select.voip entity: select.192_168_1_210_finished_speaking_detection
-2025-10-14 17:47:45.441 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new switch.voip entity: switch.192_168_1_210_allow_calls
-=============================== warnings summary ===============================
-../../nix/store/d6y9727qjl6j7di0298hyrnx9ns5dnpb-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/config/__init__.py:1474
-  /nix/store/d6y9727qjl6j7di0298hyrnx9ns5dnpb-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: asyncio_debug
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-2 snapshots passed. 1 snapshot unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/voip/test_voip.py::test_calls_not_allowed - TimeoutError
-=================== 1 failed, 35 passed, 1 warning in 44.79s ===================</pre>
-
-home-assistant-custom-components.frigate
-<pre>INFO     homeassistant.setup:setup.py:393 Setting up binary_sensor
-INFO     homeassistant.components.binary_sensor:entity_platform.py:436 Setting up frigate.binary_sensor
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.front_door_all_occupancy
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.steps_amazon_occupancy
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.steps_all_occupancy
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.front_door_amazon_occupancy
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.steps_person_occupancy
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.front_door_person_occupancy
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.front_door_bark_sound
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.front_door_speech_sound
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new binary_sensor.frigate entity: binary_sensor.front_door_motion
-INFO     homeassistant.setup:setup.py:393 Setting up update
-INFO     homeassistant.components.update:entity_platform.py:436 Setting up frigate.update
-INFO     homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new update.frigate entity: update.frigate_server
-INFO     homeassistant.loader:loader.py:777 Loaded diagnostics from homeassistant.components.diagnostics
-INFO     homeassistant.setup:setup.py:393 Setting up diagnostics
-INFO     aiohttp.access:web_log.py:214 127.0.0.1 [14/Oct/2025:17:57:20 +0000] &quot;GET /api/diagnostics/config_entry/74565ad414754616000674c87bdc876c HTTP/1.1&quot; 404 184 &quot;-&quot; &quot;Python/3.13 aiohttp/3.12.15&quot;
-=========================== short test summary info ============================
-FAILED tests/test_diagnostics.py::test_diagnostics - AssertionError: assert 404 == &lt;HTTPStatus.OK: 200&gt;
-================= 1 failed, 207 passed, 5 deselected in 17.43s =================</pre>
