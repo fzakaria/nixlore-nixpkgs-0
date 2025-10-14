@@ -1,73 +1,96 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2025.09.15.00 -> 2025.10.13.00
-Date: Tue, 14 Oct 2025 20:12:42 +0000
-Message-ID: <452049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] folly: 2025.09.15.00 -> 2025.10.13.00
+Date: Tue, 14 Oct 2025 20:12:43 +0000
+Message-ID: <452049.patch.48c1319bebd3@nixpkgs.nixlore.dev>
+In-Reply-To: <452049@nixpkgs.nixlore.dev>
+References: <452049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452049/commits/48c1319bebd3baf56e8fab605f851cc2e7cee703
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diffs are just facebook nonsense, so they're probably not so helpful.
-https://github.com/facebook/folly/compare/v2025.09.15.00...v2025.10.13.00
-https://github.com/facebookexperimental/edencommon/compare/v2025.09.15.00...v2025.10.13.
-https://github.com/facebook/fb303/compare/v2025.09.15.00...v2025.10.13.00
-https://github.com/facebook/fbthrift/compare/v2025.09.15.00...v2025.10.13.00
-https://github.com/facebook/wangle/compare/v2025.09.15.00...v2025.10.13.00
-https://github.com/facebook/mvfst/compare/v2025.09.15.00...v2025.10.13.00
-https://github.com/facebookincubator/fizz/compare/v2025.09.15.00...v2025.10.13.00
-
-This update is being done to relocate the watchman state directory into the
-user's home directory, which fixes all the following prominent bugs
-caused by multiple instances:
-
-Fixes: https://github.com/jj-vcs/jj/issues/5817
-Fixes: https://github.com/NixOS/nixpkgs/issues/438257
-CC: https://github.com/facebook/watchman/pull/1236
-
-Supercedes: https://github.com/NixOS/nixpkgs/pull/452043
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/facebook/folly/compare/v2025.09.15.00...v2025.10.13.00
 ---
+ .../fo/folly/fix-stdexcept-include.patch      | 22 -------------------
+ pkgs/by-name/fo/folly/package.nix             | 15 +++----------
+ 2 files changed, 3 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/by-name/fo/folly/fix-stdexcept-include.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-Diff: facebook/folly@v2025.09.15.00...v2025.10.13.00
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452049
-base-commit: b1221799572122d0e5b87d1908df39f164c5b347
+diff --git a/pkgs/by-name/fo/folly/fix-stdexcept-include.patch b/pkgs/by-name/fo/folly/fix-stdexcept-include.patch
+deleted file mode 100644
+index c13632abf599..000000000000
+--- a/pkgs/by-name/fo/folly/fix-stdexcept-include.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-From dc06cc3162afb148c19cd0931d8fe489d639217a Mon Sep 17 00:00:00 2001
+-From: Uilian Ries <uilianries@gmail.com>
+-Date: Tue, 9 Sep 2025 16:48:26 +0200
+-Subject: [PATCH] Add missing header for std::runtime_error
+-
+-Signed-off-by: Uilian Ries <uilianries@gmail.com>
+----
+- folly/hash/Checksum.cpp | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/folly/hash/Checksum.cpp b/folly/hash/Checksum.cpp
+-index 1d42d6a6e5f..aeafdb20b1b 100644
+---- a/folly/hash/Checksum.cpp
+-+++ b/folly/hash/Checksum.cpp
+-@@ -17,6 +17,7 @@
+- #include <folly/hash/Checksum.h>
+- 
+- #include <algorithm>
+-+#include <stdexcept>
+- 
+- #include <boost/crc.hpp>
+- 
+diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
+index cce2c4aee1c9..2e6584d32482 100644
+--- a/pkgs/by-name/fo/folly/package.nix
++++ b/pkgs/by-name/fo/folly/package.nix
+@@ -41,7 +41,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "folly";
+-  version = "2025.09.15.00";
++  version = "2025.10.13.00";
+ 
+   # split outputs to reduce downstream closure sizes
+   outputs = [
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebook";
+     repo = "folly";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-//gx081nMFXAcUgkHQToiFHhECfLW22Fl0eXEsObxUs=";
++    hash = "sha256-k7PGxYF3HlNc5nPBV+MkELya/4yllkaMA37vcfES4NE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -145,16 +145,6 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-QGNpS5UNEm+0PW9+agwUVILzpK9t020KXDGyP03OAwE=";
+     })
+ 
+-    # Fix an upstream regression with libstdc++.
+-    #
+-    # See:
+-    #
+-    # * <https://github.com/facebook/folly/issues/2487>
+-    # * <https://github.com/facebook/folly/commit/bdbb73e0069b4084c83b7dd9b02c3118d37e2a8d>
+-    # * <https://github.com/facebook/folly/pull/2490>
+-    # * <https://github.com/facebook/folly/pull/2497>
+-    ./fix-stdexcept-include.patch
+-
+     # Fix a GCC‐incompatible use of a private trait.
+     #
+     # Per Folly’s own documentation:
+@@ -237,6 +227,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pierreis
+       emily
+       techknowlogick
++      lf-
+     ];
+   };
+ })
