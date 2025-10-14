@@ -1,55 +1,78 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@pyxel.be>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-eval-jobs: 2.31.0 -> 2.32.1
-Date: Tue, 14 Oct 2025 21:54:28 +0000
-Message-ID: <452080.patch.8435b51bc9af@nixpkgs.nixlore.dev>
-In-Reply-To: <452080@nixpkgs.nixlore.dev>
-References: <452080@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_poppler:_25.07.0_=E2=86=92_25.10.0?=
+Date: Tue, 14 Oct 2025 21:55:36 +0000
+Message-ID: <452081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452080/commits/8435b51bc9af62c20619d17c69b797165be8f1e0
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452081
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update nix-eval-jobs to 2.32.1
+https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-25.10.0/NEWS
+https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-25.07.0...poppler-25.10.0
 
-Changelog: https://github.com/nix-community/nix-eval-jobs/releases/tag/v2.32.1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- Successfully built the following reverse dependencies:
+	- [x] `poppler.tests.cups-filters`
+	- [x] `poppler.tests.inkscape`
+	- [x] `poppler.tests.scribus`
+	- [x] `poppler.tests.gegl`
+	- [x] ~~`poppler.tests.pdfslicer`~~ failed due to unrelated CMake issue
+	- [x] `poppler.tests.vips`
+	- [x] `poppler.tests.gdal`
+	- [x] `poppler.tests.python-poppler-qt5`
+	- [x] `libreoffice-fresh`
+	- [x] `libreoffice-still`
+	- [x] `gimp`
+	- [x]  `miktex`
+	- [x] `poppler-qt6`
+	- [x] `zathuraPkgs.zathura_pdf_poppler`
+	- [x] `diffpdf`
+	- [x] `xournalpp`
+	- [x] `mate.atril`
+	- [x] `qpdfview`
+	- [x] `xfce.tumbler`
+	- [x] `enlightenment.efl`
+	- [x] `python3.pkgs.python-poppler`
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/tools/package-management/nix-eval-jobs/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                         | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-index 9a0672c101bb..11541f3fe178 100644
---- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
-+++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nix-eval-jobs";
--  version = "2.31.0";
-+  version = "2.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-eval-jobs";
-     tag = "v${version}";
--    hash = "sha256-VrHPtHxVIboqgnw+tlCQepgtBOhBvU5hxbMHsPo8LAc=";
-+    hash = "sha256-hA+NOH8KDcsuvH7vJqSwk74PyZP3MtvI/l+CggZcnTc=";
-   };
- 
-   buildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f04f87a84d6..b5077b829332 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14505,7 +14505,7 @@ with pkgs;
-     );
- 
-   nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs {
--    nixComponents = nixVersions.nixComponents_2_31;
-+    nixComponents = nixVersions.nixComponents_2_32;
-   };
- 
-   nix-delegate = haskell.lib.compose.justStaticExecutables haskellPackages.nix-delegate;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452081
+base-commit: 231d6d81abc4109c41ff2f58f21dee04a5e01be6
