@@ -1,15 +1,15 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logseq: 0.10.12 -> 0.10.14
-Date: Tue, 14 Oct 2025 13:22:26 +0000
-Message-ID: <451585.c3401813130@nixpkgs.nixlore.dev>
-In-Reply-To: <451585@nixpkgs.nixlore.dev>
-References: <451585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] slack: 4.46.99 -> 4.46.101
+Date: Tue, 14 Oct 2025 13:25:20 +0000
+Message-ID: <451798.merged.1760448320@nixpkgs.nixlore.dev>
+In-Reply-To: <451798@nixpkgs.nixlore.dev>
+References: <451798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451585#issuecomment-3401813130
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451798
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did it ever work on darwin though?
+Merged into release-25.05 as e80a88ed8e203c6de79ad372a1e654b17c2b6072.
