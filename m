@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qxmpp: 1.11.2 -> 1.11.3
-Date: Tue, 14 Oct 2025 00:56:14 +0000
-Message-ID: <451833.patch.51481b1eb2f0@nixpkgs.nixlore.dev>
-In-Reply-To: <451833@nixpkgs.nixlore.dev>
-References: <451833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.connexion: 3.2.0 -> 3.3.0
+Date: Tue, 14 Oct 2025 01:02:06 +0000
+Message-ID: <451718.c3399579953@nixpkgs.nixlore.dev>
+In-Reply-To: <451718@nixpkgs.nixlore.dev>
+References: <451718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451833/commits/51481b1eb2f0c44969ef81b24669e05ad3e49c87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451718#issuecomment-3399579953
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qx/qxmpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qx/qxmpp/package.nix b/pkgs/by-name/qx/qxmpp/package.nix
-index a35ced9b5764..95845b49ffff 100644
---- a/pkgs/by-name/qx/qxmpp/package.nix
-+++ b/pkgs/by-name/qx/qxmpp/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qxmpp";
--  version = "1.11.2";
-+  version = "1.11.3";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = "qxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OR/rBp84pXv286Vd0I6IRzeUdC/+nnlRCZMAMXKgyxo=";
-+    hash = "sha256-93P4rKBSbs31uofl4AuVQQWVSRVOsKsykIG13p8zIkI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451718`
+Commit: [`a26b33fc3627da491e6118387af6ff941446f790`](https://github.com/NixOS/nixpkgs/commit/a26b33fc3627da491e6118387af6ff941446f790) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a26b33fc3627da491e6118387af6ff941446f790..pull/451718/head))
+Merge: [`fb9b6af6ba895261a895c75083801bf07b84a9fa`](https://github.com/NixOS/nixpkgs/commit/fb9b6af6ba895261a895c75083801bf07b84a9fa)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480835636
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.connexion
+- python312Packages.connexion.dist
+- python313Packages.connexion
+- python313Packages.connexion.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.connexion
+- python312Packages.connexion.dist
+- python313Packages.connexion
+- python313Packages.connexion.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.connexion
+- python312Packages.connexion.dist
+- python313Packages.connexion
+- python313Packages.connexion.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.connexion
+- python312Packages.connexion.dist
+- python313Packages.connexion
+- python313Packages.connexion.dist
