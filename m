@@ -1,92 +1,206 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] haskellPackages.iserv-proxy: init at 9.3-unstable-2025-06-21
-Date: Tue, 14 Oct 2025 11:15:45 +0000
-Message-ID: <451928.patch.74313fb22572@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] haskellPackages: support Template Haskell and test suites when cross compiling
+Date: Tue, 14 Oct 2025 11:15:46 +0000
+Message-ID: <451928.patch.68f8fb69a362@nixpkgs.nixlore.dev>
 In-Reply-To: <451928@nixpkgs.nixlore.dev>
 References: <451928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/74313fb22572bb5bf3d00b2bf1ce4c1f2461dd00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/68f8fb69a362ac56acef51b92b49b5c09061f815
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/non-hackage-packages.nix  |  2 +
- .../tools/haskell/iserv-proxy/default.nix     | 53 +++++++++++++++++++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/tools/haskell/iserv-proxy/default.nix
+ .../configuration-ghc-9.6.x.nix               |  6 +-
+ .../haskell-modules/configuration-nix.nix     | 16 +++++
+ .../haskell-modules/generic-builder.nix       | 70 ++++++++++++++++++-
+ .../haskell-modules/make-package-set.nix      |  6 +-
+ 4 files changed, 94 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-index e0cd3a7ac2e9..c976743b3b6b 100644
---- a/pkgs/development/haskell-modules/non-hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
-@@ -41,6 +41,8 @@ self: super:
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 41b81b6ba15f..87ae4253eb29 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -38,7 +38,6 @@ in
+   haskeline = null;
+   hpc = null;
+   integer-gmp = null;
+-  libiserv = null;
+   mtl = null;
+   parsec = null;
+   pretty = null;
+@@ -60,6 +59,11 @@ in
+   xhtml = null;
+   Win32 = null;
  
-   ghc-settings-edit = self.callPackage ../tools/haskell/ghc-settings-edit { };
++  # Was only ever released for a few exact versions of ghc
++  libiserv = unmarkBroken (doJailbreak super.libiserv);
++
++  iserv-proxy = addBuildDepends [ self.libiserv ] super.iserv-proxy;
++
+   # Becomes a core package in GHC >= 9.8
+   semaphore-compat = doDistribute self.semaphore-compat_1_0_0;
  
-+  iserv-proxy = self.callPackage ../tools/haskell/iserv-proxy { };
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 526a96d59fc3..4d6a815c44d6 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -2109,4 +2109,20 @@ builtins.intersectAttrs super {
+   cpython = doJailbreak super.cpython;
+ 
+   botan-bindings = super.botan-bindings.override { botan = pkgs.botan3; };
 +
-   # Upstream won't upload vaultenv to Hackage:
-   # https://github.com/channable/vaultenv/issues/1 krank:ignore-line
-   vaultenv = self.callPackage ../tools/haskell/vaultenv { };
-diff --git a/pkgs/development/tools/haskell/iserv-proxy/default.nix b/pkgs/development/tools/haskell/iserv-proxy/default.nix
-new file mode 100644
-index 000000000000..0c322e50dc18
---- /dev/null
-+++ b/pkgs/development/tools/haskell/iserv-proxy/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  mkDerivation,
-+  fetchFromGitHub,
-+  array,
-+  base,
-+  binary,
-+  bytestring,
-+  containers,
-+  deepseq,
-+  directory,
-+  filepath,
-+  ghci,
-+  lib,
-+  network,
-+}:
-+mkDerivation {
-+  pname = "iserv-proxy";
-+  version = "9.3-unstable-2025-06-21";
++  # Avoids a cycle by disabling use of the external interpreter by the packages that are dependencies of iserv-proxy
++  # These in particular can't rely on template haskell for cross-compilation anyway as they can't rely on iserv-proxy
++  inherit
++    (
++      let
++        noExternalInterpreter = overrideCabal {
++          enableExternalInterpreter = false;
++        };
++      in
++      lib.mapAttrs (_: noExternalInterpreter) { inherit (super) iserv-proxy libiserv network; }
++    )
++    iserv-proxy
++    libiserv
++    network
++    ;
+ }
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 5cebe4aec5d0..97441f67466d 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -10,12 +10,65 @@
+   runCommandCC,
+   ghcWithHoogle,
+   ghcWithPackages,
++  haskellLib,
++  iserv-proxy,
+   nodejs,
++  writeShellScriptBin,
+ }:
+ 
+ let
+   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+ 
++  crossSupport = rec {
++    emulator = stdenv.hostPlatform.emulator buildPackages;
 +
-+  # https://github.com/stable-haskell/iserv-proxy/pull/1
-+  src = fetchFromGitHub {
-+    owner = "stable-haskell";
-+    repo = "iserv-proxy";
-+    rev = "a53c57c9a8d22a66a2f0c4c969e806da03f08c28";
-+    hash = "sha256-WaswH0Y+Fmupvv8AkIlQBlUy/IdD3Inx9PDuE+5iRYY=";
++    hasBuiltinTH = stdenv.hostPlatform.isGhcjs;
++
++    canProxyTH =
++      lib.versionAtLeast ghc.version "9.6" && stdenv.hostPlatform.emulatorAvailable buildPackages;
++
++    # Many suites use Template Haskell for test discovery, including QuickCheck
++    canCheck = hasBuiltinTH || canProxyTH;
++
++    iservWrapper =
++      let
++        buildProxy = lib.getExe' iserv-proxy.build "iserv-proxy";
++
++        wrapperScript =
++          enableProfiling:
++          let
++            overrides = haskellLib.overrideCabal {
++              enableLibraryProfiling = enableProfiling;
++              enableExecutableProfiling = enableProfiling;
++            };
++            hostProxy = lib.getExe' (overrides iserv-proxy.host) "iserv-proxy-interpreter";
++          in
++          buildPackages.writeShellScriptBin ("iserv-wrapper" + lib.optionalString enableProfiling "-prof") ''
++            set -euo pipefail
++            PORT=$((5000 + $RANDOM % 5000))
++            (>&2 echo "---> Starting interpreter on port $PORT")
++            ${emulator} ${hostProxy} tmp $PORT &
++            RISERV_PID="$!"
++            trap "kill $RISERV_PID" EXIT # Needs cleanup when building without sandbox
++            ${buildProxy} $@ 127.0.0.1 "$PORT"
++            (>&2 echo "---> killing interpreter...")
++          '';
++
++        # GHC will add `-prof` to the external interpreter when doing a profiled build.
++        # Since a single derivation can build with both profiling and non-profiling versions
++        # we need both versions made available
++        both = buildPackages.symlinkJoin {
++          name = "iserv-wrapper-both";
++          paths = builtins.map wrapperScript [
++            false
++            true
++          ];
++        };
++
++      in
++      "${both}/bin/iserv-wrapper";
 +  };
 +
-+  isLibrary = true;
-+  isExecutable = true;
-+  libraryHaskellDepends = [
-+    array
-+    base
-+    binary
-+    bytestring
-+    containers
-+    deepseq
-+    directory
-+    filepath
-+    ghci
-+    network
-+  ];
-+  executableHaskellDepends = [
-+    base
-+    binary
-+    bytestring
-+    directory
-+    filepath
-+    ghci
-+    network
-+  ];
-+  description = "iserv allows GHC to delegate Template Haskell computations";
-+  license = lib.licenses.bsd3;
-+}
+   # Pass the "wrong" C compiler rather than none at all so packages that just
+   # use the C preproccessor still work, see
+   # https://github.com/haskell/cabal/issues/6466 for details.
+@@ -205,10 +258,15 @@ in
+   # of `meta.pkgConfigModules`. This option defaults to false for now, since
+   # this metadata is far from complete in nixpkgs.
+   __onlyPropagateKnownPkgConfigModules ? false,
++
++  enableExternalInterpreter ? isCross && crossSupport.canProxyTH,
+ }@args:
+ 
+ assert editedCabalFile != null -> revision != null;
+ 
++# We only use iserv-proxy for the external interpreter
++assert enableExternalInterpreter -> crossSupport.canProxyTH;
++
+ # --enable-static does not work on windows. This is a bug in GHC.
+ # --enable-static will pass -staticlib to ghc, which only works for mach-o and elf.
+ assert stdenv.hostPlatform.isWindows -> enableStaticLibraries == false;
+@@ -298,7 +356,15 @@ let
+     "--hsc2hs-option=--cross-compile"
+     (optionalString enableHsc2hsViaAsm "--hsc2hs-option=--via-asm")
+   ]
+-  ++ optional (allPkgconfigDepends != [ ]) "--with-pkg-config=${pkg-config.targetPrefix}pkg-config";
++  ++ optional (allPkgconfigDepends != [ ]) "--with-pkg-config=${pkg-config.targetPrefix}pkg-config"
++
++  ++ optionals enableExternalInterpreter (
++    map (opt: "--ghc-option=${opt}") [
++      "-fexternal-interpreter"
++      "-pgmi"
++      crossSupport.iservWrapper
++    ]
++  );
+ 
+   makeGhcOptions = opts: lib.concatStringsSep " " (map (opt: "--ghc-option=${opt}") opts);
+ 
+@@ -541,7 +607,7 @@ let
+       export GHC_PACKAGE_PATH="''${NIX_GHC_PACKAGE_PATH_FOR_TEST}"
+     fi
+ 
+-    exec "$@"
++    exec ${if (isCross && crossSupport.canCheck) then "node" else crossSupport.emulator} "$@"
+   '';
+ 
+   testTargetsString =
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 36d0fe878970..74369bf2ea67 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -49,7 +49,7 @@ let
+   inherit (haskellLib) overrideCabal;
+ 
+   mkDerivationImpl = pkgs.callPackage ./generic-builder.nix {
+-    inherit stdenv;
++    inherit stdenv haskellLib;
+     nodejs = buildPackages.nodejs-slim;
+     inherit (self)
+       buildHaskellPackages
+@@ -57,6 +57,10 @@ let
+       ghcWithHoogle
+       ghcWithPackages
+       ;
++    iserv-proxy = {
++      build = buildHaskellPackages.iserv-proxy;
++      host = self.iserv-proxy;
++    };
+     inherit (self.buildHaskellPackages) jailbreak-cabal;
+     hscolour = overrideCabal (drv: {
+       isLibrary = false;
