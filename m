@@ -1,27 +1,19 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualisation/qemu: Respect virtualisation.diskSize with useBootLoader
-Date: Tue, 14 Oct 2025 11:04:01 +0000
-Message-ID: <449945.rc2428752484@nixpkgs.nixlore.dev>
-In-Reply-To: <449945.rc2428139220@nixpkgs.nixlore.dev>
-References: <449945@nixpkgs.nixlore.dev> <449945.rc2428139220@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 11:05:33 +0000
+Message-ID: <449945.c3401263658@nixpkgs.nixlore.dev>
+In-Reply-To: <449945@nixpkgs.nixlore.dev>
+References: <449945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449945#discussion_r2428752484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449945#issuecomment-3401263658
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -136,14 +141,20 @@ let
-> [...]
-> -              # FIXME: raise this issue to upstream.
->                ${qemu}/bin/qemu-img create \
->                  -f qcow2 \
->                  -b ${systemImage}/nixos.qcow2 \
->                  -F qcow2 \
-> -                "$NIX_DISK_IMAGE"
-> +                "$NIX_DISK_IMAGE" \
-> +                 $NEW_BYTESb
+> Ideally fileSystems."/".autoResize and boot.growPartition should be enabled as well, otherwise the booted system will simply run with the original size of the backing disk.
 
-True, but then please rename the variables as well, e.g. `_MB` suffixes, not `_BYTES`
+That's a different layer IMO. This one affects the virtual disk for the VM. How it's used by the nixos closure inside that is a different question, even though both are coming from the same evaluation.
+
+the nixos closure could e.g. put a separate partition on the extra space, or use systemd-repart, etc.
