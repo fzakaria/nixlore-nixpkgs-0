@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nmrshll" <nmrshll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.rooveterinaryinc.roo-cline: 3.28.15 -> 3.28.16
-Date: Tue, 14 Oct 2025 16:41:40 +0000
-Message-ID: <451999.patch.a57dab2d1888@nixpkgs.nixlore.dev>
-In-Reply-To: <451999@nixpkgs.nixlore.dev>
-References: <451999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: fix keytar issue on darwin
+Date: Tue, 14 Oct 2025 16:44:20 +0000
+Message-ID: <451992.c3402773147@nixpkgs.nixlore.dev>
+In-Reply-To: <451992@nixpkgs.nixlore.dev>
+References: <451992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451999/commits/a57dab2d188886d7ff5cd4380023a2318af13991
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451992#issuecomment-3402773147
+X-GitHub-Login: nmrshll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/rooveterinaryinc.roo-cline/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-index c4866f31930d..b575daa60738 100644
---- a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "RooVeterinaryInc";
-     name = "roo-cline";
--    version = "3.28.15";
--    hash = "sha256-ap1Jb+ibhb3kcNgoqPIGB8ZVdwos58kFlank6CT6h/M=";
-+    version = "3.28.16";
-+    hash = "sha256-Ot7Rrb9tbnXEsVGpJXULq+8o3UhPA2rwtawSbop7wHg=";
-   };
- 
-   passthru.updateScript = vscode-extension-update-script { };
+Just tested on aarch64-darwin (macos-15.6.1), seems to build and fix the issue 👍
