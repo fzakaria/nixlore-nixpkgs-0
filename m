@@ -1,50 +1,18 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/labels: use Node 24
-Date: Tue, 14 Oct 2025 13:15:38 +0000
-Message-ID: <451950.patch.b98ea083bed2@nixpkgs.nixlore.dev>
-In-Reply-To: <451950@nixpkgs.nixlore.dev>
-References: <451950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-pray: init at 0.1.13
+Date: Tue, 14 Oct 2025 13:16:58 +0000
+Message-ID: <451927.c3401767821@nixpkgs.nixlore.dev>
+In-Reply-To: <451927@nixpkgs.nixlore.dev>
+References: <451927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451950/commits/b98ea083bed2c5d6cc485278c47e4f417b1c7f0c
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451927#issuecomment-3401767821
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/labels.yml | 4 ++++
- ci/github-script/labels.js   | 5 ++---
- 2 files changed, 6 insertions(+), 3 deletions(-)
+And, please squash the commits to:
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 79237c844589..3e520139bc28 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -39,6 +39,10 @@ jobs:
-   update:
-     runs-on: ubuntu-24.04-arm
-     if: github.event_name != 'schedule' || github.repository_owner == 'NixOS'
-+    env:
-+      # TODO: Remove after 2026-03-04, when Node 24 becomes the default.
-+      # https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
-+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-     steps:
-       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
-index 6ff98be6c026..faf7693c0f04 100644
---- a/ci/github-script/labels.js
-+++ b/ci/github-script/labels.js
-@@ -147,9 +147,8 @@ module.exports = async ({ github, context, core, dry }) => {
-       ).labels
- 
-       Object.assign(prLabels, evalLabels, {
--        '12.approved-by: package-maintainer': Array.from(maintainers).some(
--          (m) => approvals.has(m),
--        ),
-+        '12.approved-by: package-maintainer':
-+          maintainers.intersection(approvals).size > 0,
-       })
-     }
- 
+- maintainers: add _0xzer0x
+- go-pray: init at 0.1.13
