@@ -1,42 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.josepy: 2.1.0 -> 2.2.0
-Date: Tue, 14 Oct 2025 18:56:28 +0000
-Message-ID: <452029.patch.6f89f03499b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.certbot: fix tests on Darwin
+Date: Tue, 14 Oct 2025 18:56:29 +0000
+Message-ID: <452029.patch.e0c7eab0c660@nixpkgs.nixlore.dev>
 In-Reply-To: <452029@nixpkgs.nixlore.dev>
 References: <452029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452029/commits/6f89f03499b0bec2a4821fed7a52d8f24f0662c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452029/commits/e0c7eab0c660bdceb5c14314497349717bd394e2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/certbot/josepy/compare/v2.1.0...v2.2.0
-
-Changelog: https://github.com/certbot/josepy/blob/v2.2.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/josepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/certbot/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
-index 15f1282b8bf0..8f477931a349 100644
---- a/pkgs/development/python-modules/josepy/default.nix
-+++ b/pkgs/development/python-modules/josepy/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+index 6c3a4a19fcb3..8ea77476b22c 100644
+--- a/pkgs/development/python-modules/certbot/default.nix
++++ b/pkgs/development/python-modules/certbot/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   python,
+   runCommand,
+@@ -19,6 +20,7 @@
+   pytest-xdist,
+   pytestCheckHook,
+   python-dateutil,
++  writeShellScriptBin,
+ }:
  
  buildPythonPackage rec {
-   pname = "josepy";
--  version = "2.1.0";
-+  version = "2.2.0";
-   pyproject = true;
+@@ -59,6 +61,11 @@ buildPythonPackage rec {
+     python-dateutil
+     pytestCheckHook
+     pytest-xdist
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (writeShellScriptBin "sw_vers" ''
++      echo 'ProductVersion: 13.0'
++    '')
+   ];
  
-   src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "josepy";
-     tag = "v${version}";
--    hash = "sha256-gXXsipvlxLs/dc0rjnaKlR4lySDfDfpo0tcSVrOz9P4=";
-+    hash = "sha256-3YzcXdzwf5elkEJeCn4wBb987HTrYM5tT2XfOQIpZ9Q=";
-   };
+   pytestFlags = [
+@@ -71,6 +78,8 @@ buildPythonPackage rec {
+     "test_lock_order"
+   ];
  
-   build-system = [ poetry-core ];
++  __darwinAllowLocalNetworking = true;
++
+   makeWrapperArgs = [ "--prefix PATH : ${dialog}/bin" ];
+ 
+   # certbot.withPlugins has a similar calling convention as python*.withPackages
