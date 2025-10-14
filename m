@@ -1,27 +1,51 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zf: patch to fix Zig 0.15.2 compatibility
-Date: Tue, 14 Oct 2025 19:39:45 +0000
-Message-ID: <452031.rc2430232316@nixpkgs.nixlore.dev>
-In-Reply-To: <452031.rc2430193058@nixpkgs.nixlore.dev>
-References: <452031@nixpkgs.nixlore.dev> <452031.rc2430193058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.10.12 -> 0.10.14
+Date: Tue, 14 Oct 2025 19:41:18 +0000
+Message-ID: <451585.c3403336432@nixpkgs.nixlore.dev>
+In-Reply-To: <451585@nixpkgs.nixlore.dev>
+References: <451585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452031#discussion_r2430232316
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451585#issuecomment-3403336432
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zf/zf/package.nix b/pkgs/by-name/zf/zf/package.nix
-> @@ -6,30 +6,40 @@
-> [...]
->    zig = zig_0_15;
-> +  zig_hook = zig.hook.overrideAttrs {
-> +    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseFast --color off";
-> +  };
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "zf";
->    version = "0.10.3";
+## `nixpkgs-review` result
 
-Fixed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451585`
+Commit: [`a533c70cb7a2ef0c32deece8079d65abb08612df`](https://github.com/NixOS/nixpkgs/commit/a533c70cb7a2ef0c32deece8079d65abb08612df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a533c70cb7a2ef0c32deece8079d65abb08612df..pull/451585/head))
+Merge: [`c2c4b820d8bbdf914e883a64383d9a950b244632`](https://github.com/NixOS/nixpkgs/commit/c2c4b820d8bbdf914e883a64383d9a950b244632)
+
+Logs: https://github.com/t4ccer/nixpkgs-review-gha/actions/runs/18507132000
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- logseq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- logseq
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- logseq
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- logseq
