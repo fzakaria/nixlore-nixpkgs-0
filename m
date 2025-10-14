@@ -1,16 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "afermg" <afermg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
-Date: Tue, 14 Oct 2025 17:44:08 +0000
-Message-ID: <435928.c3402971628@nixpkgs.nixlore.dev>
-In-Reply-To: <435928@nixpkgs.nixlore.dev>
-References: <435928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.roifile: init at v2025.5.10
+Date: Tue, 14 Oct 2025 18:56:41 +0000
+Message-ID: <435944.c3403189150@nixpkgs.nixlore.dev>
+In-Reply-To: <435944@nixpkgs.nixlore.dev>
+References: <435944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#issuecomment-3402971628
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435944#issuecomment-3403189150
+X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed everything, except for the cmake path patching.
-I agree it should be fixed upstream, but I am not sure what the correct upstream fix is yet; and don't have the time to figure it out right now.
+Thanks for the review! I implemented the changes and cleaned up the history @erooke
