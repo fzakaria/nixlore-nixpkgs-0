@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.2.5 -> 2.2.6
-Date: Tue, 14 Oct 2025 07:06:57 +0000
-Message-ID: <451841.merged.1760425617@nixpkgs.nixlore.dev>
-In-Reply-To: <451841@nixpkgs.nixlore.dev>
-References: <451841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltex-ls-plus: 18.5.1 -> 18.6.0
+Date: Tue, 14 Oct 2025 07:08:10 +0000
+Message-ID: <451786.c3400408048@nixpkgs.nixlore.dev>
+In-Reply-To: <451786@nixpkgs.nixlore.dev>
+References: <451786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451841
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451786#issuecomment-3400408048
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2859c03570096732d0c0d4f378487e41c47c9d3f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451786`
+Commit: `9b77121ae3180a5402bbb1876809aec0b0094f0b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ltex-ls-plus
