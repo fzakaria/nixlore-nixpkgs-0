@@ -1,32 +1,58 @@
-From: "Scott Stephens" <stephens.js@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tpm2: add scottstephens as maintainer
-Date: Tue, 14 Oct 2025 17:03:17 +0000
-Message-ID: <452002.patch.6367bb616bad@nixpkgs.nixlore.dev>
-In-Reply-To: <452002@nixpkgs.nixlore.dev>
-References: <452002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "devShellTools.unstructuredDerivationInputEnv: Match passAsFile basename"
+Date: Tue, 14 Oct 2025 17:05:37 +0000
+Message-ID: <451929.c3402846016@nixpkgs.nixlore.dev>
+In-Reply-To: <451929@nixpkgs.nixlore.dev>
+References: <451929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452002/commits/6367bb616bad17d2003d3316774ac0422f1a83d9
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451929#issuecomment-3402846016
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/tpm2.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Fixed the `)` that I accidentally removed too much. Everything good now.
 
-diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-index a8e6efdc780f..29eece1ef794 100644
---- a/nixos/modules/security/tpm2.nix
-+++ b/nixos/modules/security/tpm2.nix
-@@ -388,5 +388,8 @@ in
-   );
- 
-   meta.doc = ./tpm2.md;
--  meta.maintainers = with lib.maintainers; [ lschuermann ];
-+  meta.maintainers = with lib.maintainers; [
-+    lschuermann
-+    scottstephens
-+  ];
- }
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451929`
+Commit: `af6b831faf38f21b209b3293d33ff8b31e76456d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tests.devShellTools.nixos
+- tests.devShellTools.unstructuredDerivationInputEnv
+- tests.devShellTools.valueToString
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tests.devShellTools.nixos
+- tests.devShellTools.unstructuredDerivationInputEnv
+- tests.devShellTools.valueToString
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tests.devShellTools.unstructuredDerivationInputEnv
+- tests.devShellTools.valueToString
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tests.devShellTools.unstructuredDerivationInputEnv
+- tests.devShellTools.valueToString
