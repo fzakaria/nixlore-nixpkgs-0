@@ -1,15 +1,17 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goverlay: 1.3-2 -> 1.5.2
-Date: Mon, 13 Oct 2025 03:01:19 +0000
-Message-ID: <431925.closed.1760324479@nixpkgs.nixlore.dev>
-In-Reply-To: <431925@nixpkgs.nixlore.dev>
-References: <431925@nixpkgs.nixlore.dev>
+Subject: Re: osdlyrics: Unable to start daemon
+Date: Tue, 14 Oct 2025 12:23:00 +0000
+Message-ID: <431993.c3401530162@nixpkgs.nixlore.dev>
+In-Reply-To: <431993@nixpkgs.nixlore.dev>
+References: <431993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431925
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431993#issuecomment-3401530162
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For the main executable to find the units, you need to add it to `services.dbus.packages`;
+
+But the second error needs fixing; at some point this derivation should have been migrated to `wrapGAppsNoGuiHook` + `gobject-introspection`.
