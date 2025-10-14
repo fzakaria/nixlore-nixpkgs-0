@@ -1,50 +1,32 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] release-haskell.nix: add jobset for pkgsCross.aarch64-multiplatform.haskell.packages
-Date: Tue, 14 Oct 2025 11:15:49 +0000
-Message-ID: <451928.patch.c8945179ab3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] haskellPackages: when requested, configure gmp even if cross compiling
+Date: Tue, 14 Oct 2025 11:15:50 +0000
+Message-ID: <451928.patch.c3a0eaeacbc5@nixpkgs.nixlore.dev>
 In-Reply-To: <451928@nixpkgs.nixlore.dev>
 References: <451928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/c8945179ab3a9ac6c3e1da2bff9364321430abc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/c3a0eaeacbc5c8b02dc6bf44894184f7925904f7
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes error: "iserv-proxy-interpreter: Failed to lookup symbol: __gmpn_cmp"
 ---
- pkgs/top-level/release-haskell.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/common-hadrian.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 2fc2fd113afc..6f2db4602b7f 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -520,7 +520,26 @@ let
-               ghc948
-               ;
-           };
--        };
-+        }
-+        //
-+          removePlatforms
-+            [
-+              # Testing cross from x86_64-linux
-+              "aarch64-darwin"
-+              "aarch64-linux"
-+              "x86_64-darwin"
-+            ]
-+            {
-+              haskell.packages.ghc912 = {
-+                inherit (packagePlatforms pkgs.pkgsCross.aarch64-multiplatform.haskell.packages.ghc912)
-+                  ghc
-+                  hello
-+                  microlens
-+                  miso
-+                  reflex-dom
-+                  ;
-+              };
-+            };
-       };
-     })
-     (versionedCompilerJobs {
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 50077f1540dd..3e95275520c3 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -639,7 +639,7 @@ stdenv.mkDerivation (
+       "--with-ffi-includes=${targetLibs.libffi.dev}/include"
+       "--with-ffi-libraries=${targetLibs.libffi.out}/lib"
+     ]
+-    ++ lib.optionals (targetPlatform == hostPlatform && !enableNativeBignum) [
++    ++ lib.optionals (!enableNativeBignum) [
+       "--with-gmp-includes=${targetLibs.gmp.dev}/include"
+       "--with-gmp-libraries=${targetLibs.gmp.out}/lib"
+     ]
