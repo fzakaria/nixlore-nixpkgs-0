@@ -1,38 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/immich: switch to container based tests
-Date: Tue, 14 Oct 2025 13:13:47 +0000
-Message-ID: <451949.patch.951edbbb71eb@nixpkgs.nixlore.dev>
-In-Reply-To: <451949@nixpkgs.nixlore.dev>
-References: <451949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brlaser: 6.2.7 -> 6.2.8
+Date: Tue, 14 Oct 2025 13:13:56 +0000
+Message-ID: <451877.rc2429126155@nixpkgs.nixlore.dev>
+In-Reply-To: <451877.patch.ccfcf662f3d9@nixpkgs.nixlore.dev>
+References: <451877@nixpkgs.nixlore.dev> <451877.patch.ccfcf662f3d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451949/commits/951edbbb71eba6879f9d69a5b7a25f2220694e6e
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451877#discussion_r2429126155
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/web-apps/immich.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
 
-diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
-index fb3b9cba7889..99c9644aaf44 100644
---- a/nixos/tests/web-apps/immich.nix
-+++ b/nixos/tests/web-apps/immich.nix
-@@ -1,14 +1,11 @@
--{ ... }:
- {
-   name = "immich-nixos";
- 
--  nodes.machine =
-+  containers.machine =
-     { pkgs, ... }:
-     {
-       # These tests need a little more juice
-       virtualisation = {
--        cores = 2;
--        memorySize = 4096;
-         diskSize = 4096;
-       };
- 
+This can be removed, the fix is in: https://github.com/Owl-Maintain/brlaser/issues/40
