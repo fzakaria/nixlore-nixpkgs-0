@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.378.0 -> 1.381.0
-Date: Tue, 14 Oct 2025 21:54:17 +0000
-Message-ID: <452077.c3403741643@nixpkgs.nixlore.dev>
-In-Reply-To: <452077@nixpkgs.nixlore.dev>
-References: <452077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-eval-jobs: 2.31.0 -> 2.32.1
+Date: Tue, 14 Oct 2025 21:54:27 +0000
+Message-ID: <452080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452077#issuecomment-3403741643
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452080
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Update nix-eval-jobs to 2.32.1
+
+Changelog: https://github.com/nix-community/nix-eval-jobs/releases/tag/v2.32.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452080
+base-commit: 96414a48f9ee39f86470192ebc10165d3eeeaefd
