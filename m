@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "suicide" <suicide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nicegui-highcharts: 2.2.0 -> 3.0.0
-Date: Tue, 14 Oct 2025 20:58:16 +0000
-Message-ID: <451820.r3337465461@nixpkgs.nixlore.dev>
-In-Reply-To: <451820@nixpkgs.nixlore.dev>
-References: <451820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-solidity-server: fix keytar issue on darwin
+Date: Tue, 14 Oct 2025 20:58:34 +0000
+Message-ID: <451900.rc2430447931@nixpkgs.nixlore.dev>
+In-Reply-To: <451900.rc2430126845@nixpkgs.nixlore.dev>
+References: <451900@nixpkgs.nixlore.dev> <451900.rc2430126845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451820#pullrequestreview-3337465461
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451900#discussion_r2430447931
+X-GitHub-Login: suicide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vs/vscode-solidity-server/package.nix b/pkgs/by-name/vs/vscode-solidity-server/package.nix
+> @@ -19,7 +21,7 @@ buildNpmPackage {
+>  
+>    npmDepsHash = "sha256-zXhWtPuiu+CRk712KskuHP4vglogJmFoCak6qWczPFM=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config ] ++ lib.optional stdenv.isDarwin [ clang_20 ]; # clang_21 breaks keytar
 
-Change looks good to me.
+good catch! I corrected the code and force pushed it.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+weird that the singleton version worked, though.
