@@ -1,18 +1,27 @@
-From: "GBHU753" <GBHU753@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Tue, 14 Oct 2025 10:17:11 +0000
-Message-ID: <449689.c3401105703@nixpkgs.nixlore.dev>
-In-Reply-To: <449689@nixpkgs.nixlore.dev>
-References: <449689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation/qemu: Respect virtualisation.diskSize with useBootLoader
+Date: Tue, 14 Oct 2025 11:04:01 +0000
+Message-ID: <449945.rc2428752484@nixpkgs.nixlore.dev>
+In-Reply-To: <449945.rc2428139220@nixpkgs.nixlore.dev>
+References: <449945@nixpkgs.nixlore.dev> <449945.rc2428139220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3401105703
-X-GitHub-Login: GBHU753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449945#discussion_r2428752484
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should additionally resolve several related reported issues.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -136,14 +141,20 @@ let
+> [...]
+> -              # FIXME: raise this issue to upstream.
+>                ${qemu}/bin/qemu-img create \
+>                  -f qcow2 \
+>                  -b ${systemImage}/nixos.qcow2 \
+>                  -F qcow2 \
+> -                "$NIX_DISK_IMAGE"
+> +                "$NIX_DISK_IMAGE" \
+> +                 $NEW_BYTESb
 
-Closes https://github.com/NixOS/nixpkgs/issues/451884
-Closes https://github.com/NixOS/nixpkgs/issues/450042
+True, but then please rename the variables as well, e.g. `_MB` suffixes, not `_BYTES`
