@@ -1,33 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] vscode-extensions.rooveterinaryinc.roo-cline: 3.28.15 -> 3.28.16
-Date: Tue, 14 Oct 2025 20:04:07 +0000
-Message-ID: <452043.patch.a57dab2d1888@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] vscode-extensions.rust-lang.rust-analyzer: fix keytar issue on darwin
+Date: Tue, 14 Oct 2025 20:04:08 +0000
+Message-ID: <452043.patch.d157322b75eb@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/a57dab2d188886d7ff5cd4380023a2318af13991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/d157322b75ebe7e4468fd1e86be313c38fb9982a
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/rooveterinaryinc.roo-cline/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../vscode/extensions/rust-lang.rust-analyzer/default.nix  | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-index c4866f31930d..b575daa60738 100644
---- a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "RooVeterinaryInc";
-     name = "roo-cline";
--    version = "3.28.15";
--    hash = "sha256-ap1Jb+ibhb3kcNgoqPIGB8ZVdwos58kFlank6CT6h/M=";
-+    version = "3.28.16";
-+    hash = "sha256-Ot7Rrb9tbnXEsVGpJXULq+8o3UhPA2rwtawSbop7wHg=";
-   };
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+index 2f9d65366c08..3de3817de808 100644
+--- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+@@ -1,4 +1,5 @@
+ {
++  clang_20,
+   pkgsBuildBuild,
+   lib,
+   fetchFromGitHub,
+@@ -9,7 +10,7 @@
+   moreutils,
+   esbuild,
+   pkg-config,
+-  libsecret,
++  stdenv,
+   setDefaultServerPath ? true,
+ }:
  
-   passthru.updateScript = vscode-extension-update-script { };
+@@ -43,7 +44,9 @@ let
+       esbuild
+       # Required by `keytar`, which is a dependency of `vsce`.
+       pkg-config
+-    ];
++
++    ]
++    ++ lib.optionals stdenv.isDarwin [ clang_20 ]; # clang_21 breaks keytar
+ 
+     # Follows https://github.com/rust-lang/rust-analyzer/blob/41949748a6123fd6061eb984a47f4fe780525e63/xtask/src/dist.rs#L39-L65
+     installPhase = ''
