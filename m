@@ -1,15 +1,27 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "andsens" <andsens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wasmtime: binary missing from PATH
-Date: Tue, 14 Oct 2025 05:13:02 +0000
-Message-ID: <449638.c3400138644@nixpkgs.nixlore.dev>
-In-Reply-To: <449638@nixpkgs.nixlore.dev>
-References: <449638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation/qemu: Respect virtualisation.diskSize with useBootLoader
+Date: Tue, 14 Oct 2025 07:13:23 +0000
+Message-ID: <449945.rc2428139220@nixpkgs.nixlore.dev>
+In-Reply-To: <449945.patch.da2060bdc1c9@nixpkgs.nixlore.dev>
+References: <449945@nixpkgs.nixlore.dev> <449945.patch.da2060bdc1c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449638#issuecomment-3400138644
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449945#discussion_r2428139220
+X-GitHub-Login: andsens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! Looks like a nice tool. 🙂
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -136,14 +141,20 @@ let
+> [...]
+> -              # FIXME: raise this issue to upstream.
+>                ${qemu}/bin/qemu-img create \
+>                  -f qcow2 \
+>                  -b ${systemImage}/nixos.qcow2 \
+>                  -F qcow2 \
+> -                "$NIX_DISK_IMAGE"
+> +                "$NIX_DISK_IMAGE" \
+> +                 $NEW_BYTESb
+
+Shouldn't this be `''${NEW_BYTES}b`?
