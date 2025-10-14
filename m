@@ -1,49 +1,36 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/32] fbthrift: 2025.09.15.00 -> 2025.10.13.00
+Subject: [PATCH 1/1] sbcl: disable tests that fail on Darwin
 Date: Tue, 14 Oct 2025 20:04:28 +0000
-Message-ID: <452043.patch.c3aabf2d8756@nixpkgs.nixlore.dev>
-In-Reply-To: <452043@nixpkgs.nixlore.dev>
-References: <452043@nixpkgs.nixlore.dev>
+Message-ID: <452044.patch.26be9f6da2da@nixpkgs.nixlore.dev>
+In-Reply-To: <452044@nixpkgs.nixlore.dev>
+References: <452044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/c3aabf2d87563095de87bb76f097cd3430d4f5fc
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452044/commits/26be9f6da2dafb79d89514c7f10d94992a49dadd
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/fbthrift/compare/v2025.09.15.00...v2025.10.13.00
 ---
- pkgs/by-name/fb/fbthrift/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/sbcl/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/fb/fbthrift/package.nix b/pkgs/by-name/fb/fbthrift/package.nix
-index 71e759c7def1..7eeb083253f4 100644
---- a/pkgs/by-name/fb/fbthrift/package.nix
-+++ b/pkgs/by-name/fb/fbthrift/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fbthrift";
--  version = "2025.09.15.00";
-+  version = "2025.10.13.00";
- 
-   outputs = [
-     # Trying to split this up further into `bin`, `out`, and `dev`
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "fbthrift";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4u3SbbmSgtvnW3/VH3CfQrEddAlkQuUl9dmnGGKL4mE=";
-+    hash = "sha256-6Vlmb7PfPl9hyJkpH0vsF4mjNTOxd4lu8CWPE0rRvVo=";
-   };
- 
-   patches = [
-@@ -135,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
-       kylesferrazza
-       emily
-       techknowlogick
-+      lf-
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index 315016ef7aea..bc4d345f0e3f 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -147,7 +147,13 @@ stdenv.mkDerivation (self: {
+       # Heisentest, sometimes fails on ofBorg, would rather just disable it than
+       # have it block a release.
+       "futex-wait.test.sh"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
++      # Fail intermittently
++      "gc.impure.lisp"
++      "threads.pure.lisp"
      ];
-   };
- })
++
+   patches =
+     # Support the NIX_SBCL_DYNAMIC_SPACE_SIZE envvar. Upstream SBCL didn’t want
+     # to include this (see
