@@ -1,49 +1,57 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcevcdec: 4.0.1 -> 4.0.2
-Date: Tue, 14 Oct 2025 17:53:22 +0000
-Message-ID: <452011.patch.dffab2c738d9@nixpkgs.nixlore.dev>
-In-Reply-To: <452011@nixpkgs.nixlore.dev>
-References: <452011@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] v4l related changes
+Date: Tue, 14 Oct 2025 17:56:30 +0000
+Message-ID: <452012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452011/commits/dffab2c738d994f779fe6201f9615542a52275a9
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452012
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lc/lcevcdec/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+the main goal of this PR is to strip down v4l-utils' dependencies in packages that only use it for the library
 
-diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
-index 29c6acb14aae..0a9c77633acf 100644
---- a/pkgs/by-name/lc/lcevcdec/package.nix
-+++ b/pkgs/by-name/lc/lcevcdec/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lcevcdec";
--  version = "4.0.1";
-+  version = "4.0.2";
- 
-   outputs = [
-     "out"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "v-novaltd";
-     repo = "LCEVCdec";
-     tag = finalAttrs.version;
--    hash = "sha256-azY4xle2wwopT9qEHa4+nXPkGzscWz9tYof1qN7Nw8c=";
-+    hash = "sha256-NbaU543M+xCF5OmMKwE6jK0F5USlpp/Jaw6g3qz+iN4=";
-   };
- 
-   postPatch = ''
-@@ -34,8 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "args.git_version" '"${finalAttrs.version}"' \
-       --replace-fail "args.git_hash" '"${finalAttrs.src.rev}"' \
-       --replace-fail "args.git_date" '"1970-01-01"'
--    substituteInPlace cmake/templates/lcevc_dec.pc.in \
--      --replace-fail "@GIT_SHORT_VERSION@" "${finalAttrs.version}"
-   '';
- 
-   env = {
+when looking for packages that don't use the utils and gui functionality of v4l-utils, I found `qstopmotion` not building because of the minimum cmake version being too old - this was fixed by patching the CMakeLists.txt to update that to 3.10
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452012
+base-commit: 58128d8fd9269ca34dea57f8ba2175e6bb3c3e51
