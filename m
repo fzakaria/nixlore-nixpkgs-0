@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-studio: 2025.1.3.7 -> 2025.1.4.8
-Date: Tue, 14 Oct 2025 16:23:16 +0000
-Message-ID: <451993.patch.af0d2caaed0b@nixpkgs.nixlore.dev>
-In-Reply-To: <451993@nixpkgs.nixlore.dev>
-References: <451993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_audiolib: fix missing ogg input, cmake deprecation warning
+Date: Tue, 14 Oct 2025 16:23:21 +0000
+Message-ID: <451749.rc2429767417@nixpkgs.nixlore.dev>
+In-Reply-To: <451749.rc2429512320@nixpkgs.nixlore.dev>
+References: <451749@nixpkgs.nixlore.dev> <451749.rc2429512320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451993/commits/af0d2caaed0b14bf6a26caa573a0e7cba0083f75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451749#discussion_r2429767417
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
+> @@ -49,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "USE_DEC_XMP" false)
+>      (lib.cmakeBool "USE_RESAMP_SOXR" false)
+>      (lib.cmakeBool "USE_RESAMP_SRC" false)
+> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index bf552b073508..18422951f78b 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -16,8 +16,8 @@ let
-       inherit tiling_wm;
-     };
-   stableVersion = {
--    version = "2025.1.3.7"; # "Android Studio Narwhal 3 Feature Drop | 2025.1.3"
--    sha256Hash = "sha256-pet3uTmL4pQ/FxB2qKv+IZNx540gMC7hmfOaQ8iLQpQ=";
-+    version = "2025.1.4.8"; # "Android Studio Narwhal 4 Feature Drop | 2025.1.4"
-+    sha256Hash = "sha256-znRzVtUqNrLmpLYd9a96jFh85n+EgOsdteVLqxnMvfM=";
-   };
-   betaVersion = {
-     version = "2025.1.4.7"; # "Android Studio Narwhal 4 Feature Drop | 2025.1.4 RC 2"
+We should prefer patches, see also https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679.
