@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests: set proper derivation names for various tests
-Date: Tue, 14 Oct 2025 18:21:17 +0000
-Message-ID: <452014.c3403087347@nixpkgs.nixlore.dev>
-In-Reply-To: <452014@nixpkgs.nixlore.dev>
-References: <452014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdr-j-fm: fix unstable version attribute
+Date: Tue, 14 Oct 2025 18:21:22 +0000
+Message-ID: <452016.r3336926213@nixpkgs.nixlore.dev>
+In-Reply-To: <452016@nixpkgs.nixlore.dev>
+References: <452016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452014#issuecomment-3403087347
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452016#pullrequestreview-3336926213
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped incus changes
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
