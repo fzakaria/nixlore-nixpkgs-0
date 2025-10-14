@@ -1,57 +1,50 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/43] buildEnv: support paths with spaces in them
-Date: Tue, 14 Oct 2025 04:44:14 +0000
-Message-ID: <451864@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/43] nixos/btrfs: Add option to limit scrub throughput
+Date: Tue, 14 Oct 2025 04:44:15 +0000
+Message-ID: <451864.patch.e07671cc0d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <451864@nixpkgs.nixlore.dev>
+References: <451864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/e07671cc0d1f4c40ea1c5f9685275b16ba28a8c3
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin frequently has paths that have spaces in them such  as
-"/Library/Application Support"
-this makes spaces able to be supported in the pathsToLink
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/tasks/filesystems/btrfs.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451864
-base-commit: 4fe7117887b41d2937db7f1dfc1e00e844585307
+diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+index 92d5ffd00d6f..9d3039fccbfb 100644
+--- a/nixos/modules/tasks/filesystems/btrfs.nix
++++ b/nixos/modules/tasks/filesystems/btrfs.nix
+@@ -65,6 +65,16 @@ in
+         '';
+       };
+ 
++      limit = mkOption {
++        default = null;
++        type = types.nullOr (types.strMatching "[0-9]+[KMGT]?");
++        example = "100M";
++        description = ''
++          The scrub throughput limit applied on all scrubbed filesystems.
++          The value is bytes per second, and accepts the usual KMGT prefixes.
++        '';
++      };
++
+     };
+   };
+ 
+@@ -185,7 +195,9 @@ in
+                 Type = "simple";
+                 Nice = 19;
+                 IOSchedulingClass = "idle";
+-                ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${fs}";
++                ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${
++                  lib.optionalString (cfgScrub.limit != null) "--limit ${cfgScrub.limit}"
++                } ${fs}";
+                 # if the service is stopped before scrub end, cancel it
+                 ExecStop = pkgs.writeShellScript "btrfs-scrub-maybe-cancel" ''
+                   (${pkgs.btrfs-progs}/bin/btrfs scrub status ${fs} | ${pkgs.gnugrep}/bin/grep finished) || ${pkgs.btrfs-progs}/bin/btrfs scrub cancel ${fs}
