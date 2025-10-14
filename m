@@ -1,128 +1,27 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ltchiptool: init at 4.12.2
-Date: Tue, 14 Oct 2025 08:44:39 +0000
-Message-ID: <451903.patch.8e765677230a@nixpkgs.nixlore.dev>
-In-Reply-To: <451903@nixpkgs.nixlore.dev>
-References: <451903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dislocker: 0.7.3 -> 0.7.3-unstable-2025-09-07
+Date: Tue, 14 Oct 2025 08:44:41 +0000
+Message-ID: <451778.rc2428386404@nixpkgs.nixlore.dev>
+In-Reply-To: <451778.rc2427376856@nixpkgs.nixlore.dev>
+References: <451778@nixpkgs.nixlore.dev> <451778.rc2427376856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451903/commits/8e765677230a92b2dbc81ac5260d0b7acedd9391
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451778#discussion_r2428386404
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/lt/ltchiptool/package.nix | 102 +++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/lt/ltchiptool/package.nix
+> diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
+> @@ -5,56 +5,34 @@
+> [...]
+> +  fuse3,
+> +  mbedtls,
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "dislocker";
+> -  version = "0.7.3";
+> +  version = "0.7.3-20250907";
 
-diff --git a/pkgs/by-name/lt/ltchiptool/package.nix b/pkgs/by-name/lt/ltchiptool/package.nix
-new file mode 100644
-index 000000000000..41dbaf54ca46
---- /dev/null
-+++ b/pkgs/by-name/lt/ltchiptool/package.nix
-@@ -0,0 +1,102 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  wrapGAppsHook3,
-+}:
-+let
-+  libretiny = fetchFromGitHub {
-+    name = "libretiny";
-+    owner = "libretiny-eu";
-+    repo = "libretiny";
-+    rev = "c6b06d4be6f4b8b8069e7b7551fc96f957ccc99c";
-+    hash = "sha256-JHcS3/G8NSE6pj2yadnfVplzYJEHrFE4PBh0vaBZVOE=";
-+  };
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "ltchiptool";
-+  version = "4.12.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    name = "ltchiptool";
-+    owner = "libretiny-eu";
-+    repo = "ltchiptool";
-+    tag = "v${version}";
-+    hash = "sha256-PTb7HL+tU7jQq42aK9+AjeqFp9Vx6LsDW8zfdX/yA64=";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    wrapGAppsHook3
-+  ];
-+
-+  preBuild = ''
-+    # Copy required data
-+    install -Dm444 ${libretiny}/{platform,families}.json -t ltchiptool
-+    install -Dm444 ${libretiny}/boards/*.json -t ltchiptool/boards
-+    cp -r ${libretiny}/boards/_base/ ltchiptool/boards/
-+  '';
-+
-+  build-system = with python3Packages; [ poetry-core ];
-+
-+  pythonRelaxDeps = [ "py-datastruct" ];
-+
-+  dependencies = with python3Packages; [
-+    bitstruct
-+    bk7231tools
-+    click
-+    colorama
-+    hexdump
-+    importlib-metadata
-+    prettytable
-+    pyaes
-+    py-datastruct
-+    requests
-+    semantic-version
-+    wxpython
-+    xmodem
-+    ymodem
-+    zeroconf
-+  ];
-+
-+  # Application has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "ltchiptool" ];
-+
-+  desktopItems = [
-+    (makeDesktopItem rec {
-+      name = "ltchiptool";
-+      desktopName = name;
-+      genericName = "Flashing & dumping tool";
-+      comment = meta.description;
-+      icon = "ltchiptool";
-+      exec = "ltchiptool gui";
-+      categories = [ "Utility" ];
-+      keywords = [
-+        "dump"
-+        "esphome"
-+        "firmware"
-+        "flash"
-+        "libretiny"
-+      ];
-+      singleMainWindow = true;
-+      terminal = false;
-+    })
-+  ];
-+
-+  postInstall = ''
-+    install -Dm444 ltchiptool/gui/ltchiptool-192x192.png $out/share/icons/hicolor/192x192/apps/ltchiptool.png
-+  '';
-+
-+  meta = {
-+    description = "Flashing/dumping tool for BK7231, RTL8710B and RTL8720C";
-+    homepage = "https://github.com/libretiny-eu/ltchiptool";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "ltchiptool";
-+  };
-+}
+I've changed it to `0.7.3-unstable-2025-09-07`
