@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/32] phpExtensions.mongodb: 2.1.3 -> 2.1.4
-Date: Tue, 14 Oct 2025 20:04:13 +0000
-Message-ID: <452043.patch.1579b2f972fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/32] sdr-j-fm: fix unstable version attribute
+Date: Tue, 14 Oct 2025 20:04:14 +0000
+Message-ID: <452043.patch.dfba9958f377@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/1579b2f972fcb287b4cbfb12ce9921a1f7e99b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/dfba9958f377aa705593f5759ba21c8b7bf60109
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sd/sdr-j-fm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index d67f63cc9008..8566f284ced7 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
+index cc588fdff082..14c004121597 100644
+--- a/pkgs/by-name/sd/sdr-j-fm/package.nix
++++ b/pkgs/by-name/sd/sdr-j-fm/package.nix
+@@ -21,7 +21,7 @@
  
- buildPecl rec {
-   pname = "mongodb";
--  version = "2.1.3";
-+  version = "2.1.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdr-j-fm";
+-  version = "3.20-2025-10-07";
++  version = "3.20-unstable-2025-10-07";
  
    src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-v4Z++yK20RxbRqGLDmXHNttXv7T52ZIZBIK0y6QHNes=";
-+    hash = "sha256-hvkC0fBONDhgozTfEM0xdlDSY9VM4O1qCgJKEwWOdH0=";
-     fetchSubmodules = true;
-   };
- 
+     owner = "JvanKatwijk";
