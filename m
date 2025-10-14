@@ -1,15 +1,17 @@
-From: "CactiChameleon9" <CactiChameleon9@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pingu: 0.0.5 -> 0.0.6 (forked)
-Date: Tue, 14 Oct 2025 13:18:50 +0000
-Message-ID: <451947.c3401784118@nixpkgs.nixlore.dev>
-In-Reply-To: <451947@nixpkgs.nixlore.dev>
-References: <451947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: move eval from push to queue
+Date: Tue, 14 Oct 2025 13:22:13 +0000
+Message-ID: <451926.c3401811164@nixpkgs.nixlore.dev>
+In-Reply-To: <451926@nixpkgs.nixlore.dev>
+References: <451926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451947#issuecomment-3401784118
-X-GitHub-Login: CactiChameleon9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926#issuecomment-3401811164
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the changes here are fine, it might be worth backporting given it fixes a broken package (sorry for leaving it so long)
+> Tangent question: as you do `uses: actions/checkout@someCommit`, can the same be done for `runs-on: ubuntu-24.04-arm`?
+
+I have never seen image / commit references or hashes in `runs-on`. The [docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) don't mention it either. `runs-on` is a label based system, so I don't think what you're asking is possible.
