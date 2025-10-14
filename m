@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.powershell: 2025.2.0 -> 2025.4.0
-Date: Tue, 14 Oct 2025 05:57:41 +0000
-Message-ID: <451879.patch.67064721501e@nixpkgs.nixlore.dev>
-In-Reply-To: <451879@nixpkgs.nixlore.dev>
-References: <451879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfire: init at 5.0.2
+Date: Tue, 14 Oct 2025 05:58:50 +0000
+Message-ID: <451865.rc2427994379@nixpkgs.nixlore.dev>
+In-Reply-To: <451865.patch.0f5a6abff280@nixpkgs.nixlore.dev>
+References: <451865@nixpkgs.nixlore.dev> <451865.patch.0f5a6abff280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451879/commits/67064721501eb0504e1f064ff54275ab86885cf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451865#discussion_r2427994379
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/op/openfire/package.nix b/pkgs/by-name/op/openfire/package.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9a962cd3935f..1bef12a8f2f2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3372,8 +3372,8 @@ let
-         mktplcRef = {
-           name = "PowerShell";
-           publisher = "ms-vscode";
--          version = "2025.2.0";
--          hash = "sha256-f/qWKuvPGIEGuSugzafCIoYU02b3oRcg7UTL+pEZtVo=";
-+          version = "2025.4.0";
-+          hash = "sha256-RY7vRbYRDj2YZ9I5Q7hDykqdDZbRZy21rRVrwXj2soM=";
-         };
-         meta = {
-           description = "Visual Studio Code extension for PowerShell language support";
+If we're gonna migrate this, we should also migrate [the module](https://github.com/ngi-nix/ngipkgs/blob/52c9ef70585f82d8b4992cf41d8604ee8f1eb715/projects/Openfire/module.nix), because the derivation itself can't do much. This said, I think we should hold this off until we create a NixOS test that thoroughly checks the functionality, else we risk silent breakage and even data loss.
