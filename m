@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] ci/github-script/labels: solve TODOs
-Date: Tue, 14 Oct 2025 13:45:25 +0000
-Message-ID: <451955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/labels: solve TODOs
+Date: Tue, 14 Oct 2025 13:45:26 +0000
+Message-ID: <451950.c3401976894@nixpkgs.nixlore.dev>
+In-Reply-To: <451950@nixpkgs.nixlore.dev>
+References: <451950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451950#issuecomment-3401976894
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #451950.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451955
-base-commit: e80a88ed8e203c6de79ad372a1e654b17c2b6072
+Successfully created backport PR for `release-25.05`:
+- #451955
