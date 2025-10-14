@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20250826193754 -> 20250916122507
-Date: Tue, 14 Oct 2025 00:27:29 +0000
-Message-ID: <451785.c3399511362@nixpkgs.nixlore.dev>
-In-Reply-To: <451785@nixpkgs.nixlore.dev>
-References: <451785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] await: 2.1.0 -> 2.3.0
+Date: Tue, 14 Oct 2025 00:33:30 +0000
+Message-ID: <451757.c3399529736@nixpkgs.nixlore.dev>
+In-Reply-To: <451757@nixpkgs.nixlore.dev>
+References: <451757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451785#issuecomment-3399511362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451757#issuecomment-3399529736
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,56 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451785`
-Commit: [`452fcb48ce5a67f4ae686c07b58320662e7ba57b`](https://github.com/NixOS/nixpkgs/commit/452fcb48ce5a67f4ae686c07b58320662e7ba57b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/452fcb48ce5a67f4ae686c07b58320662e7ba57b..pull/451785/head))
-Merge: [`fc3daebf37a5bb82b60face2e04448aa9224ee9e`](https://github.com/NixOS/nixpkgs/commit/fc3daebf37a5bb82b60face2e04448aa9224ee9e)
+Command: `nixpkgs-review pr 451757`
+Commit: [`5da7186e17fa182382f0935ffff00e995bd0ad6c`](https://github.com/NixOS/nixpkgs/commit/5da7186e17fa182382f0935ffff00e995bd0ad6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5da7186e17fa182382f0935ffff00e995bd0ad6c..pull/451757/head))
+Merge: [`b639e420edad33c47805b35ef8f90b3ce8893bbf`](https://github.com/NixOS/nixpkgs/commit/b639e420edad33c47805b35ef8f90b3ce8893bbf)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480828531
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480829003
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- amnezia-vpn
-- clash-verge-rev
-- nekoray
-- sing-geosite
-- v2ray
-- v2ray-domain-list-community
-- v2raya
-- xray
+- await
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- amnezia-vpn
-- clash-verge-rev
-- nekoray
-- sing-geosite
-- v2ray
-- v2ray-domain-list-community
-- v2raya
-- xray
+- await
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- sing-geosite
-- v2ray
-- v2ray-domain-list-community
-- xray
+- await
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- sing-geosite
-- v2ray
-- v2ray-domain-list-community
-- xray
+- await
