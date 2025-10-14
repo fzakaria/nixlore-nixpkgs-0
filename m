@@ -1,57 +1,118 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] s3backer: 2.1.4 -> 2.1.6
-Date: Tue, 14 Oct 2025 03:33:05 +0000
-Message-ID: <451847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] s3backer: 2.1.4 -> 2.1.6
+Date: Tue, 14 Oct 2025 03:33:06 +0000
+Message-ID: <451847.patch.4869c07d0fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <451847@nixpkgs.nixlore.dev>
+References: <451847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451847/commits/4869c07d0fd601c5b9f0997f560f682e68d6714d
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/archiecobbs/s3backer/compare/2.1.4...2.1.6
-https://github.com/archiecobbs/s3backer/releases/tag/2.1.6
-https://github.com/archiecobbs/s3backer/blob/51177551f326f965119257e5477565d9a75d4ac0/CHANGES#L1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../s3/s3backer/fix-darwin-builds.patch       | 25 -----------------
+ pkgs/by-name/s3/s3backer/package.nix          | 28 ++++++++-----------
+ 2 files changed, 11 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/s3/s3backer/fix-darwin-builds.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451847
-base-commit: d4be5b73ef8d873d94465e2ffc00f2edb0e24cdb
+diff --git a/pkgs/by-name/s3/s3backer/fix-darwin-builds.patch b/pkgs/by-name/s3/s3backer/fix-darwin-builds.patch
+deleted file mode 100644
+index e5755f1cb9b0..000000000000
+--- a/pkgs/by-name/s3/s3backer/fix-darwin-builds.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From 303a669356fa7cd6bc95ac7076ce51b1cab3970a Mon Sep 17 00:00:00 2001
+-From: Adrian Ho <the.gromgit@gmail.com>
+-Date: Tue, 6 Sep 2022 10:49:10 +0800
+-Subject: [PATCH] Enable macOS builds
+-
+-macOS requires explicit `environ` declaration.
+----
+- s3backer.h | 4 ++++
+- 1 file changed, 4 insertions(+)
+-
+-diff --git a/s3backer.h b/s3backer.h
+-index ccc9053..383e246 100644
+---- a/s3backer.h
+-+++ b/s3backer.h
+-@@ -90,6 +90,10 @@
+- #include <zlib.h>
+- #include <fuse.h>
+- 
+-+#ifdef __APPLE__
+-+extern char **environ;
+-+#endif
+-+
+- #ifndef FUSE_OPT_KEY_DISCARD
+- #define FUSE_OPT_KEY_DISCARD -4
+- #endif
+\ No newline at end of file
+diff --git a/pkgs/by-name/s3/s3backer/package.nix b/pkgs/by-name/s3/s3backer/package.nix
+index eb4312c0b7bc..f8c932d1cd74 100644
+--- a/pkgs/by-name/s3/s3backer/package.nix
++++ b/pkgs/by-name/s3/s3backer/package.nix
+@@ -4,49 +4,43 @@
+   fetchFromGitHub,
+   autoreconfHook,
+   pkg-config,
+-  fuse,
++  fuse3,
+   curl,
+   expat,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "s3backer";
+-  version = "2.1.4";
++  version = "2.1.6";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "sha256-QOTQsU2R68217eO2+2yZhBWtjAdkHuVRbCGv1JD0YLQ=";
+-    rev = version;
++    hash = "sha256-bSqkgNZFevtxyaJwoVRcWWO6ZA/Ekbp2gwSJNBmjHwI=";
++    tag = finalAttrs.version;
+     repo = "s3backer";
+     owner = "archiecobbs";
+   };
+ 
+-  patches = [
+-    # from upstream, after latest release
+-    # https://github.com/archiecobbs/s3backer/commit/303a669356fa7cd6bc95ac7076ce51b1cab3970a
+-    ./fix-darwin-builds.patch
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+   ];
+   buildInputs = [
+-    fuse
++    fuse3
+     curl
+     expat
+   ];
+ 
+   # AC_CHECK_DECLS doesn't work with clang
+   postPatch = lib.optionalString stdenv.cc.isClang ''
+-    substituteInPlace configure.ac --replace \
++    substituteInPlace configure.ac --replace-fail \
+       'AC_CHECK_DECLS(fdatasync)' ""
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/archiecobbs/s3backer";
+     description = "FUSE-based single file backing store via Amazon S3";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
+     mainProgram = "s3backer";
+   };
+-}
++})
