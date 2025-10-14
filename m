@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "njdom24" <njdom24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.8.4 -> 0.9.1
-Date: Tue, 14 Oct 2025 13:29:43 +0000
-Message-ID: <445818.merged.1760448583@nixpkgs.nixlore.dev>
-In-Reply-To: <445818@nixpkgs.nixlore.dev>
-References: <445818@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sunshine_2025.628.4510_=E2=86=92_2025.924.1?= =?utf-8?q?54138?=
+Date: Tue, 14 Oct 2025 18:00:02 +0000
+Message-ID: <445607.reopened.1760464802@nixpkgs.nixlore.dev>
+In-Reply-To: <445607@nixpkgs.nixlore.dev>
+References: <445607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445818
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445607
+X-GitHub-Login: njdom24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 118fb397f6c71e257a43e9b362d0fac30d7a0701.
+Reopened.
