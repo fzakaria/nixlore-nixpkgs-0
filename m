@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.8.3 -> 9.8.4
-Date: Tue, 14 Oct 2025 20:58:45 +0000
-Message-ID: <452034.merged.1760475525@nixpkgs.nixlore.dev>
-In-Reply-To: <452034@nixpkgs.nixlore.dev>
-References: <452034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.2.101 -> 0.2.102
+Date: Tue, 14 Oct 2025 20:58:53 +0000
+Message-ID: <451808.r3337467718@nixpkgs.nixlore.dev>
+In-Reply-To: <451808@nixpkgs.nixlore.dev>
+References: <451808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451808#pullrequestreview-3337467718
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b627cbe3d42e98d9ec77dddc7b04bdc5587151e3.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
