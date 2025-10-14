@@ -1,36 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sqlcheck: fix minimum cmake version
-Date: Tue, 14 Oct 2025 08:23:35 +0000
-Message-ID: <451899.patch.dfc30953d412@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sqlcheck: reduce `platforms`
+Date: Tue, 14 Oct 2025 08:23:36 +0000
+Message-ID: <451899.patch.07daf04299d5@nixpkgs.nixlore.dev>
 In-Reply-To: <451899@nixpkgs.nixlore.dev>
 References: <451899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451899/commits/dfc30953d4127c95f70f460beb62e84b8da712aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451899/commits/07daf04299d540bf1a35c083c183528c1b3aa181
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/sqlcheck/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/sq/sqlcheck/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sq/sqlcheck/package.nix b/pkgs/by-name/sq/sqlcheck/package.nix
-index 7bcf34efe87e..fcc62322892d 100644
+index fcc62322892d..71459054e513 100644
 --- a/pkgs/by-name/sq/sqlcheck/package.nix
 +++ b/pkgs/by-name/sq/sqlcheck/package.nix
-@@ -28,6 +28,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace external/gflags/CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required (VERSION 3.0.2 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   doCheck = true;
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     description = "Automatically identify anti-patterns in SQL queries";
+     mainProgram = "sqlcheck";
+     license = licenses.asl20;
+-    platforms = platforms.all;
++    platforms = with platforms; unix ++ windows;
+     maintainers = [ ];
+   };
+ }
