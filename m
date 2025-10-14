@@ -1,17 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.chacha: drop
-Date: Tue, 14 Oct 2025 23:30:22 +0000
-Message-ID: <451050.c3403971254@nixpkgs.nixlore.dev>
-In-Reply-To: <451050@nixpkgs.nixlore.dev>
-References: <451050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] telegram-desktop: 6.1.3 -> 6.2.3, update forks
+Date: Tue, 14 Oct 2025 23:55:21 +0000
+Message-ID: <450980.r3337917481@nixpkgs.nixlore.dev>
+In-Reply-To: <450980@nixpkgs.nixlore.dev>
+References: <450980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451050#issuecomment-3403971254
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450980#pullrequestreview-3337917481
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What was the reason for marking it as broken?
+Approved.
 
-Apparently that it is "[n]ot compatible with mirage-crypto ≥ 1.0".
+tdesktop works for me.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
