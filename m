@@ -1,23 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freecad: dependencies cleanup
-Date: Tue, 14 Oct 2025 09:43:46 +0000
-Message-ID: <451074.rc2428549032@nixpkgs.nixlore.dev>
-In-Reply-To: <451074.rc2426607348@nixpkgs.nixlore.dev>
-References: <451074@nixpkgs.nixlore.dev> <451074.rc2426607348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.2.1.1 -> 2025.2.4
+Date: Tue, 14 Oct 2025 09:52:52 +0000
+Message-ID: <451104.r3334791287@nixpkgs.nixlore.dev>
+In-Reply-To: <451104@nixpkgs.nixlore.dev>
+References: <451104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451074#discussion_r2428549032
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451104#pullrequestreview-3334791287
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -50,9 +47,11 @@ let
->      pyyaml # (at least for) PyrateWorkbench
->      scipy
->      shiboken6
-> +    netgen-mesher
+Approved.
 
-~~Did you remove "~/.config/FreeCAD/user.cfg". The old usercfg will take priority.~~
-Meet the same problem as yours if `rm -rf ~/.config/Freecad`.
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
