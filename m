@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comrak: 0.43.0 -> 0.44.0
-Date: Tue, 14 Oct 2025 12:46:44 +0000
-Message-ID: <451941.patch.f484a89a14ff@nixpkgs.nixlore.dev>
-In-Reply-To: <451941@nixpkgs.nixlore.dev>
-References: <451941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] target-isns: fix build with cmake4
+Date: Tue, 14 Oct 2025 12:47:14 +0000
+Message-ID: <451890.c3401639837@nixpkgs.nixlore.dev>
+In-Reply-To: <451890@nixpkgs.nixlore.dev>
+References: <451890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451941/commits/f484a89a14ff54e3ba9f67724db344c493106e4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451890#issuecomment-3401639837
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comrak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/comrak/package.nix b/pkgs/by-name/co/comrak/package.nix
-index 7023ddf7e8db..8773e0922cdc 100644
---- a/pkgs/by-name/co/comrak/package.nix
-+++ b/pkgs/by-name/co/comrak/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "comrak";
--  version = "0.43.0";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "kivikakk";
-     repo = "comrak";
-     rev = "v${version}";
--    sha256 = "sha256-v/KoV4wYHAivFIozkvG1LgvqlcWZKMmdA+/6F6Xffak=";
-+    sha256 = "sha256-qwwROwIFG9/pX8t92EHriaN3O4Z2IpQGylVKhbp/0IU=";
-   };
- 
--  cargoHash = "sha256-gzHHOHPVmP7656T4D53pvxGVNJqjgEq5kzuBoHQUiMI=";
-+  cargoHash = "sha256-Ybyrk+I0nzHFkEaWDovTOGPC26i7BXcNtFgFjmCHIwM=";
- 
-   meta = {
-     description = "CommonMark-compatible GitHub Flavored Markdown parser and formatter";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451890`
+Commit: [`8fab62c064c5d84fef6ba95186fee4dbd0f8f7e1`](https://github.com/NixOS/nixpkgs/commit/8fab62c064c5d84fef6ba95186fee4dbd0f8f7e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fab62c064c5d84fef6ba95186fee4dbd0f8f7e1..pull/451890/head))
+Merge: [`48991209db9bad6b75f3e3334b51fc2c8208e1cf`](https://github.com/NixOS/nixpkgs/commit/48991209db9bad6b75f3e3334b51fc2c8208e1cf)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18496759342
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- target-isns
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- target-isns
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
