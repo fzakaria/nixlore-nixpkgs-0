@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astromenace: backport upstream fix for cmake-4
-Date: Tue, 14 Oct 2025 20:05:22 +0000
-Message-ID: <452042.c3403426861@nixpkgs.nixlore.dev>
-In-Reply-To: <452042@nixpkgs.nixlore.dev>
-References: <452042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: 1.15 -> 1.16.1
+Date: Tue, 14 Oct 2025 20:05:42 +0000
+Message-ID: <451991.c3403427786@nixpkgs.nixlore.dev>
+In-Reply-To: <451991@nixpkgs.nixlore.dev>
+References: <451991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452042#issuecomment-3403426861
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451991#issuecomment-3403427786
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to:
-- https://github.com/NixOS/nixpkgs/issues/445447
+@NixOS/nixpkgs-merge-bot merge
