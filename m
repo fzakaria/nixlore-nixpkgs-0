@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/grub: add support for loading deviceTree
-Date: Tue, 14 Oct 2025 17:26:50 +0000
-Message-ID: <446563.rc2429939328@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 17:40:09 +0000
+Message-ID: <446563.rc2429971014@nixpkgs.nixlore.dev>
 In-Reply-To: <446563.rc2429648309@nixpkgs.nixlore.dev>
 References: <446563@nixpkgs.nixlore.dev> <446563.rc2429648309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446563#discussion_r2429939328
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446563#discussion_r2429971014
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,8 @@ Content-Transfer-Encoding: 8bit
 >                  initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
 > +              }
 
-> I don't understand what you mean by "migrate their legacy configuration"
+Just FWIW, I don't think that migration will be a problem. Do you expect these generators to run on mismatched Nixpkgs versions (i.e. the system was created with a Nixpkgs with v2 of bootspec, but the generator only understands v1+this extension)? Because I don't.
 
-I mean: if i choose other extension (e.g.  "org.nixos.systemd-boot".deviceTree) as a temporary solution to store deviceTree information. Then it will be painfull when we migrate systemd-boot generation script to use the new "org.nixos.bootspec.v2".deviceTree key. You mentioned `synthesize` tool, this sounds like exacty the tool that help us migrate bootspec v1 to bootspec v2.
+I'm imagining that this will not be a problem -- new generations get the new v2 bootspec document, and the new boot generators will understand the new documents at that point. Old generations keep their previous document, and will continue using the old Nixpkgs generators that understand their document.
+
+Or am I mistaken?
