@@ -1,40 +1,72 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astromenace: backport upstream fix for cmake-4
-Date: Tue, 14 Oct 2025 20:03:13 +0000
-Message-ID: <452042.patch.27db13c60745@nixpkgs.nixlore.dev>
-In-Reply-To: <452042@nixpkgs.nixlore.dev>
-References: <452042@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2025.09.15.00 -> 2025.10.13.00
+Date: Tue, 14 Oct 2025 20:03:59 +0000
+Message-ID: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452042/commits/27db13c60745454a58f03d676d0234fb85ea9b88
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` as
-https://hydra.nixos.org/build/308956481:
+The diffs are just facebook nonsense, so they're probably not so helpful.
+https://github.com/facebook/folly/compare/v2025.09.15.00...v2025.10.13.00
+https://github.com/facebookexperimental/edencommon/compare/v2025.09.15.00...v2025.10.13.
+https://github.com/facebook/fb303/compare/v2025.09.15.00...v2025.10.13.00
+https://github.com/facebook/fbthrift/compare/v2025.09.15.00...v2025.10.13.00
+https://github.com/facebook/wangle/compare/v2025.09.15.00...v2025.10.13.00
+https://github.com/facebook/mvfst/compare/v2025.09.15.00...v2025.10.13.00
+https://github.com/facebookincubator/fizz/compare/v2025.09.15.00...v2025.10.13.00
+https://github.com/facebook/folly/compare/v2025.09.15.00...v2025.10.13.00
 
-    CMake Error at CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
-      Compatibility with CMake < 3.5 has been removed from CMake.
+This update is being done to relocate the watchman state directory into the
+user's home directory, which fixes all the following prominent bugs
+caused by multiple instances:
+
+Fixes: https://github.com/jj-vcs/jj/issues/5817
+Fixes: https://github.com/NixOS/nixpkgs/issues/438257
+CC: https://github.com/facebook/watchman/pull/1236
+-->
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/as/astromenace/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/as/astromenace/package.nix b/pkgs/by-name/as/astromenace/package.nix
-index d59a9d6f0c9e..72aea1f8232d 100644
---- a/pkgs/by-name/as/astromenace/package.nix
-+++ b/pkgs/by-name/as/astromenace/package.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-       url = "https://src.fedoraproject.org/rpms/astromenace/raw/5e6bc02d115a53007dc47ef8223d8eaa25607588/f/astromenace-gcc13.patch";
-       hash = "sha256-pkmTVR86vS+KCICxAp+d7upNWVnSNxwdKmxnbtqIvgU=";
-     })
-+
-+    (fetchpatch {
-+      name = "cmake-4.patch";
-+      url = "https://github.com/viewizard/astromenace/commit/eb42ddb1e86a3e67787bfd5e33ff2afdd6307142.patch";
-+      hash = "sha256-TQVcnDrKBFvcyYhWeeEQSRjuirtJ7wYFQV+f3bHikdA=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452043
+base-commit: 3b8241a463b1c347ea2c3ba7676ef39112b5fa88
