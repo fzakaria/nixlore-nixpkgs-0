@@ -1,42 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-5 -> 7.1.2-6
-Date: Tue, 14 Oct 2025 16:07:42 +0000
-Message-ID: <451988.patch.23ba51a58961@nixpkgs.nixlore.dev>
-In-Reply-To: <451988@nixpkgs.nixlore.dev>
-References: <451988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsr: 1.21.0 -> 1.22.1
+Date: Tue, 14 Oct 2025 16:09:13 +0000
+Message-ID: <451859.c3402639687@nixpkgs.nixlore.dev>
+In-Reply-To: <451859@nixpkgs.nixlore.dev>
+References: <451859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451988/commits/23ba51a5896174c1dcc99a0512a24236e5679ddb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451859#issuecomment-3402639687
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-5...7.1.2-6
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit fcda54a57c0040987054c77389c60002d9d035e5)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 50026a681614..411006cb6e32 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-5";
-+  version = "7.1.2-6";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-THStvhNWu4OYotzxksGJ6l6VeTVRNoJeKoRG1LaJhNI=";
-+    hash = "sha256-eJCUryZhGn3LPkmP9JG1iVqZiy8RXARLYDZR++SeYgM=";
-   };
- 
-   outputs = [
+Builds fine but I get this error on `aarch64-darwin` (?) - not sure I am doing something wrong on my side
+```bash
+nix run github:dotlambda/nixpkgs/browsr#browsr
+```
+https://github.com/user-attachments/assets/8ac044e4-578e-4cd7-91c1-a923ab313c7c
