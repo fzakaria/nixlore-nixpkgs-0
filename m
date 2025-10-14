@@ -1,50 +1,65 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] evil-winrm: 3.5 -> 3.7, fix kerberos issue, add ssl provider support
-Date: Tue, 14 Oct 2025 18:36:06 +0000
-Message-ID: <452021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] evil-winrm: add support for ssl legacy provider
+Date: Tue, 14 Oct 2025 18:36:07 +0000
+Message-ID: <452021.patch.9e9dd22825f2@nixpkgs.nixlore.dev>
+In-Reply-To: <452021@nixpkgs.nixlore.dev>
+References: <452021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452021/commits/9e9dd22825f2c5058ed52889488563f3615bf49f
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- I continue with [Iynaix's PR](https://github.com/NixOS/nixpkgs/pull/324530). That pr solves the following [ISSUE](https://github.com/NixOS/nixpkgs/issues/255276).
-
-- Fixed a kerberos Issue related to `libgssapi_krb5.so.2`.
-
-- Updated evil-winrm package to the [latest available version (3.7)
-](https://github.com/Hackplayers/evil-winrm/releases/tag/v3.7)
-```nushell
-Error: An error of type LoadError happened, message is Could not open library 'libgssapi_krb5.so.2': libgssapi_krb5.so.2: cannot open shared object file: No such file or directory.
-Searched in <system library path>
-```
-To reproduce the bug:
-```nu
-# This need a krb5.conf available
-evil-winrm -i <IP> -k -u <USER> -r <DOMAIN>
-```
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/452021
-base-commit: 8a41f2d9a20000f9be2c634c273cee915ebf309d
+ pkgs/by-name/ev/evil-winrm/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/by-name/ev/evil-winrm/package.nix b/pkgs/by-name/ev/evil-winrm/package.nix
+index 681f38d8bae7..aa0c97c89253 100644
+--- a/pkgs/by-name/ev/evil-winrm/package.nix
++++ b/pkgs/by-name/ev/evil-winrm/package.nix
+@@ -5,6 +5,8 @@
+   makeWrapper,
+   bundlerEnv,
+   bundlerUpdateScript,
++  writeText,
++  sslLegacyProvider ? false,
+ }:
+ let
+   rubyEnv = bundlerEnv {
+@@ -13,6 +15,22 @@ let
+     lockfile = ./Gemfile.lock;
+     gemset = ./gemset.nix;
+   };
++  openssl_conf = writeText "openssl.conf" ''
++    openssl_conf = openssl_init
++
++    [openssl_init]
++    providers = provider_sect
++
++    [provider_sect]
++    default = default_sect
++    legacy = legacy_sect
++
++    [default_sect]
++    activate = 1
++
++    [legacy_sect]
++    activate = 1
++  '';
+ in
+ stdenv.mkDerivation rec {
+   pname = "evil-winrm";
+@@ -38,6 +56,10 @@ stdenv.mkDerivation rec {
+     cp evil-winrm.rb $out/bin/evil-winrm
+   '';
+ 
++  postFixup = lib.optionalString sslLegacyProvider ''
++    wrapProgram $out/bin/evil-winrm --prefix OPENSSL_CONF : "${openssl_conf}"
++  '';
++
+   passthru.updateScript = bundlerUpdateScript "evil-winrm";
+ 
+   meta = {
