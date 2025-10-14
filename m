@@ -1,67 +1,55 @@
-From: "Florian RICHER" <florian.richer@protonmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ubase: Init at 0.20
-Date: Tue, 14 Oct 2025 11:55:27 +0000
-Message-ID: <451932.patch.c22b76d76024@nixpkgs.nixlore.dev>
-In-Reply-To: <451932@nixpkgs.nixlore.dev>
-References: <451932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.beangulp: fix build, fava: 1.30.6 -> 1.30.7
+Date: Tue, 14 Oct 2025 11:55:29 +0000
+Message-ID: <451933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451932/commits/c22b76d760241df91b720207478f11e5739b3c4d
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451933
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ubase/default.nix           | 28 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ubase/default.nix
+Fixes python3Packages.beangulp (Hydra failure at https://hydra.nixos.org/build/310694938), which broke fava.  Also update fava.
 
-diff --git a/pkgs/development/ocaml-modules/ubase/default.nix b/pkgs/development/ocaml-modules/ubase/default.nix
-new file mode 100644
-index 000000000000..daa7fc35617d
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/ubase/default.nix
-@@ -0,0 +1,28 @@
-+{
-+  buildDunePackage,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "ubase";
-+  version = "0.20";
-+
-+  minimalOCamlVersion = "4.14.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sanette";
-+    repo = "ubase";
-+    tag = version;
-+    sha256 = "sha256-zmYjWEk0r1h87RczCJu2tYlS79F/pAiBt16BplPmA7c=";
-+  };
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Remove accents from utf8 strings";
-+    license = lib.licenses.gpl3;
-+    homepage = "https://github.com/sanette/ubase";
-+    maintainers = with lib.maintainers; [ mrdev023 ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4784eff0e841..114d33c70567 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2087,6 +2087,8 @@ let
- 
-         ### U ###
- 
-+        ubase = callPackage ../development/ocaml-modules/ubase { };
-+
-         uchar = callPackage ../development/ocaml-modules/uchar { };
- 
-         uecc = callPackage ../development/ocaml-modules/uecc { };
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451933
+base-commit: a9440ea00274c95a5647332e0cf953f40d3b9dfe
