@@ -1,12 +1,12 @@
 From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fireminipro: init at v0.0.7
-Date: Tue, 14 Oct 2025 23:40:33 +0000
-Message-ID: <452097.rc2430753671@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 23:40:52 +0000
+Message-ID: <452097.rc2430754060@nixpkgs.nixlore.dev>
 In-Reply-To: <452097.patch.918f43485be1@nixpkgs.nixlore.dev>
 References: <452097@nixpkgs.nixlore.dev> <452097.patch.918f43485be1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452097#discussion_r2430753671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452097#discussion_r2430754060
 X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fi/fireminipro/package.nix b/pkgs/by-name/fi/fireminipro/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +  ninja,
-> +  qt6,
 > +  minipro,
 > +  libxkbcommon,
 > +  mesa,
 > +}:
 > +
 > +stdenv.mkDerivation rec {
+> +  pname = "fireminipro";
+> +  version = "v0.0.7";
 
-use `finalAttrs` pattern
+```suggestion
+  version = "0.0.7";
+```
