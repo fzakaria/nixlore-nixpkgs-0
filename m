@@ -1,15 +1,17 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtkclient: Init at 2.0.1/HEAD
-Date: Tue, 14 Oct 2025 00:56:41 +0000
-Message-ID: <447819.c3399572494@nixpkgs.nixlore.dev>
-In-Reply-To: <447819@nixpkgs.nixlore.dev>
-References: <447819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: Add option to limit scrub throughput
+Date: Tue, 14 Oct 2025 02:45:46 +0000
+Message-ID: <447954.r3333710455@nixpkgs.nixlore.dev>
+In-Reply-To: <447954@nixpkgs.nixlore.dev>
+References: <447954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447819#issuecomment-3399572494
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447954#pullrequestreview-3333710455
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw, duplicate of #432318
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
