@@ -1,36 +1,34 @@
 From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gprojector: 3.1.0 -> 3.4.8
-Date: Tue, 14 Oct 2025 13:35:30 +0000
-Message-ID: <451953.patch.2aad8f2d7378@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gprojector: fixed unreadable text on dark GTK themes
+Date: Tue, 14 Oct 2025 13:35:31 +0000
+Message-ID: <451953.patch.6752cf4aa80e@nixpkgs.nixlore.dev>
 In-Reply-To: <451953@nixpkgs.nixlore.dev>
 References: <451953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451953/commits/2aad8f2d7378630f9f935842e4f0b876fe503c60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451953/commits/6752cf4aa80e9517938e5dc644d5456357163bea
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gprojector/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gp/gprojector/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gp/gprojector/package.nix b/pkgs/by-name/gp/gprojector/package.nix
-index 2e22f61cf22a..b0158b52b3c6 100644
+index b0158b52b3c6..2c35def7c2ad 100644
 --- a/pkgs/by-name/gp/gprojector/package.nix
 +++ b/pkgs/by-name/gp/gprojector/package.nix
-@@ -11,11 +11,11 @@
+@@ -43,7 +43,10 @@ stdenvNoCC.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $out/share
+     cp -r $src/jars $out/share/java
+-    makeWrapper ${jre}/bin/java $out/bin/gprojector --add-flags "-jar $out/share/java/G.Projector.jar" --add-flags "${extraJavaArgs}"
++    makeWrapper ${jre}/bin/java $out/bin/gprojector \
++      --add-flags "-jar $out/share/java/G.Projector.jar" \
++      --add-flags "${extraJavaArgs}" \
++      --set GTK_THEME 'Adwaita'
+     runHook postInstall
+   '';
  
- stdenvNoCC.mkDerivation rec {
-   pname = "gprojector";
--  version = "3.1.0";
-+  version = "3.4.8";
- 
-   src = fetchzip {
-     url = "https://www.giss.nasa.gov/tools/gprojector/download/G.ProjectorJ-${version}.tgz";
--    sha256 = "sha256-cMmjyitetXxQzfSBh5ry5tIsLWOnBaaYOD1eQg1IX+w=";
-+    hash = "sha256-56CWuPp9Nu63yGn13AAZrvwE1xvKDZ7Idjbn2hbk0sI=";
-   };
- 
-   desktopItems = [
