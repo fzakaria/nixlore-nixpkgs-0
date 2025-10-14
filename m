@@ -1,17 +1,15 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.15.1 -> 0.15.2
-Date: Tue, 14 Oct 2025 17:18:19 +0000
-Message-ID: <451789.c3402888205@nixpkgs.nixlore.dev>
-In-Reply-To: <451789@nixpkgs.nixlore.dev>
-References: <451789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove eihqnh
+Date: Tue, 14 Oct 2025 17:18:27 +0000
+Message-ID: <451969.merged.1760462307@nixpkgs.nixlore.dev>
+In-Reply-To: <451969@nixpkgs.nixlore.dev>
+References: <451969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451789#issuecomment-3402888205
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451969
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've submitted a PR for `zf` that should fix compilation with Zig 0.15.2.
-
-https://github.com/natecraddock/zf/pull/82
+Merged into master as 81452d121969ba2c812598e88adb08836e680b71.
