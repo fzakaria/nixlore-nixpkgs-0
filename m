@@ -1,22 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_audiolib: fix missing ogg input, cmake deprecation warning
-Date: Tue, 14 Oct 2025 16:23:21 +0000
-Message-ID: <451749.rc2429767417@nixpkgs.nixlore.dev>
-In-Reply-To: <451749.rc2429512320@nixpkgs.nixlore.dev>
-References: <451749@nixpkgs.nixlore.dev> <451749.rc2429512320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: move eval from push to queue
+Date: Tue, 14 Oct 2025 16:23:53 +0000
+Message-ID: <451926.rc2429768749@nixpkgs.nixlore.dev>
+In-Reply-To: <451926.patch.7ed2c7e297db@nixpkgs.nixlore.dev>
+References: <451926@nixpkgs.nixlore.dev> <451926.patch.7ed2c7e297db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451749#discussion_r2429767417
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926#discussion_r2429768749
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
-> @@ -49,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeBool "USE_DEC_XMP" false)
->      (lib.cmakeBool "USE_RESAMP_SOXR" false)
->      (lib.cmakeBool "USE_RESAMP_SRC" false)
-> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -115,36 +118,18 @@ jobs:
+> [...]
+> -      - name: Evaluate the ${{ matrix.system }} attribute paths at the target commit
+> -        if: inputs.targetSha
+> -        env:
+> -          MATRIX_SYSTEM: ${{ matrix.system }}
+> -        run: |
+> -          nix-build nixpkgs/trusted/ci --arg nixpkgs ./nixpkgs/trusted-pinned -A eval.attrpathsSuperset \
+> -            --argstr evalSystem "$MATRIX_SYSTEM" \
+> -            --argstr nixPath "nixVersions.latest"
 
-We should prefer patches, see also https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3379658679.
+Q: why are we able to remove this? I don't see where this test is being moved to; initially I assumed it was being combined into the "main" eval step.
