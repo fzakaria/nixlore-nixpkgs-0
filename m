@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] target-isns: fix build with cmake4
-Date: Tue, 14 Oct 2025 13:44:56 +0000
-Message-ID: <451890.c3401974800@nixpkgs.nixlore.dev>
-In-Reply-To: <451890@nixpkgs.nixlore.dev>
-References: <451890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ci/github-script/labels: solve TODOs
+Date: Tue, 14 Oct 2025 13:45:25 +0000
+Message-ID: <451955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451890#issuecomment-3401974800
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix.
+Bot-based backport to `release-25.05`, triggered by a label in #451950.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451955
+base-commit: e80a88ed8e203c6de79ad372a1e654b17c2b6072
