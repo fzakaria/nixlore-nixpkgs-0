@@ -1,40 +1,20 @@
-From: "Caleb Norton" <n0603919@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-desktop: update electron version
-Date: Tue, 14 Oct 2025 06:40:58 +0000
-Message-ID: <451888.patch.5f853977a73d@nixpkgs.nixlore.dev>
-In-Reply-To: <451888@nixpkgs.nixlore.dev>
-References: <451888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] go_1_24: 1.24.8 -> 1.24.9
+Date: Tue, 14 Oct 2025 06:41:12 +0000
+Message-ID: <451889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451888/commits/5f853977a73d5e3a610105d79a3af11011fbedba
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451889
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trilium-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #451814.
 
-diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-index ec5dba01cd2e..151a132289ad 100644
---- a/pkgs/by-name/tr/trilium-desktop/package.nix
-+++ b/pkgs/by-name/tr/trilium-desktop/package.nix
-@@ -5,7 +5,7 @@
-   fetchurl,
-   makeBinaryWrapper,
-   # use specific electron since it has to load a compiled module
--  electron_37,
-+  electron_38,
-   autoPatchelfHook,
-   makeDesktopItem,
-   copyDesktopItems,
-@@ -111,7 +111,7 @@ let
-       asar pack $tmp/ $out/share/trilium/resources/app.asar
-       rm -rf $tmp
- 
--      makeWrapper ${lib.getExe electron_37} $out/bin/trilium \
-+      makeWrapper ${lib.getExe electron_38} $out/bin/trilium \
-         "''${gappsWrapperArgs[@]}" \
-         --set-default ELECTRON_IS_DEV 0 \
-         --add-flags $out/share/trilium/resources/app.asar
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/451889
+base-commit: 7077175f179429f9d77cfd20ce96b52315cfdf15
