@@ -1,21 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcc: fix build with cmake4
-Date: Tue, 14 Oct 2025 18:09:14 +0000
-Message-ID: <451936.r3336890071@nixpkgs.nixlore.dev>
-In-Reply-To: <451936@nixpkgs.nixlore.dev>
-References: <451936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmo-netif: 1.6.0 -> 1.6.1
+Date: Tue, 14 Oct 2025 18:12:56 +0000
+Message-ID: <451823.merged.1760465576@nixpkgs.nixlore.dev>
+In-Reply-To: <451823@nixpkgs.nixlore.dev>
+References: <451823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451936#pullrequestreview-3336890071
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451823
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The patches seem to work. However, 0.6.1 is ancient, and while the tests still build, the fact we have half-changed and potentially mismatched build scripts makes me feel uneasy.
-
-Maybe the better approach would be a bump to `-unstable` here? But approving, this does build and the tests should not have an impact on final build output.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 8697974765965b1de26057b8203b186a2c04fbab.
