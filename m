@@ -1,34 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Tue, 14 Oct 2025 13:04:15 +0000
-Message-ID: <445672.rc2429088507@nixpkgs.nixlore.dev>
-In-Reply-To: <445672.rc2373753816@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev> <445672.rc2373753816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.8.4 -> 0.9.1
+Date: Tue, 14 Oct 2025 13:25:26 +0000
+Message-ID: <445818.c3401841037@nixpkgs.nixlore.dev>
+In-Reply-To: <445818@nixpkgs.nixlore.dev>
+References: <445818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2429088507
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445818#issuecomment-3401841037
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -82,6 +82,9 @@ in
->    haddock-library =
->      assert super.haddock-library.version == "1.11.0";
->      doJailbreak super.haddock-library;
-> +
-> +  libiserv = doJailbreak super.libiserv;
+## `nixpkgs-review` result
 
-> Actually it's a core library in 9.6 and under, so we have a `libiserv = null` in there.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Isn't it the opposite?
+Command: `nixpkgs-review pr 445818`
+Commit: `6edc19dc5f8c4ebc62964cd4211ccc36e9a138b5`
 
-Building `nix-build -A pkgsStatic.haskell.packages.ghc96.th-orphans` fails for me with:
+---
+### `aarch64-darwin`
 
-```
-Error: Setup: Encountered missing or private dependencies:
-libiserv
-```
+  :white_check_mark: 1 package built:
 
-So for GHC 9.6, we'd still need libiserv from hackage. We could add that dependency in `configuration-ghc-9.6.x.nix`.
+- colima
