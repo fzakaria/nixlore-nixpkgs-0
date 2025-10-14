@@ -1,21 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslviewer: fix build with cmake 4
-Date: Tue, 14 Oct 2025 18:18:13 +0000
-Message-ID: <451394.r3336915949@nixpkgs.nixlore.dev>
-In-Reply-To: <451394@nixpkgs.nixlore.dev>
-References: <451394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snitun: 0.45.0 -> 0.45.1
+Date: Tue, 14 Oct 2025 18:18:58 +0000
+Message-ID: <451201.merged.1760465938@nixpkgs.nixlore.dev>
+In-Reply-To: <451201@nixpkgs.nixlore.dev>
+References: <451201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451394#pullrequestreview-3336915949
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451201
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tbh i'd prefer a bump to `-unstable`. Seeing as submodules are involved, i will accept the cmake flag for this though (as i said in the tracking issue where you asked me about this).
-
-Tested this builds and runs on `x86_64-linux`
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 59b19aee67e6007baa46574d7baf160b45bb5238.
