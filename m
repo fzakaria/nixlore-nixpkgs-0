@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brlaser: 6.2.7 -> 6.2.8
-Date: Tue, 14 Oct 2025 05:40:56 +0000
-Message-ID: <451877.patch.ccfcf662f3d9@nixpkgs.nixlore.dev>
-In-Reply-To: <451877@nixpkgs.nixlore.dev>
-References: <451877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infra-arcana: cmake 4 patches
+Date: Tue, 14 Oct 2025 05:44:43 +0000
+Message-ID: <451803.c3400207941@nixpkgs.nixlore.dev>
+In-Reply-To: <451803@nixpkgs.nixlore.dev>
+References: <451803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451877/commits/ccfcf662f3d9eb5f546d6a9782db5cf4bdca63d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451803#issuecomment-3400207941
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brlaser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index daf5f4b27199..02e9a170e90c 100644
---- a/pkgs/by-name/br/brlaser/package.nix
-+++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "brlaser";
--  version = "6.2.7";
-+  version = "6.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "Owl-Maintain";
-     repo = "brlaser";
-     tag = "v${version}";
--    hash = "sha256-a+TjLmjqBz0b7v6kW1uxh4BGzrYOQ8aMdVo4orZeMT4=";
-+    hash = "sha256-fE3mKGrYPvLl66gVJJJPc3P3rBJk695SP7+3exE5exw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451803`
+Commit: [`3cfaca272d65982e8d94d3ecabe1d36b35e13e0e`](https://github.com/NixOS/nixpkgs/commit/3cfaca272d65982e8d94d3ecabe1d36b35e13e0e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cfaca272d65982e8d94d3ecabe1d36b35e13e0e..pull/451803/head))
+Merge: [`1efbb66d2df5f50d46a2f105fd0fb0a371db7c5d`](https://github.com/NixOS/nixpkgs/commit/1efbb66d2df5f50d46a2f105fd0fb0a371db7c5d)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480973374
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- infra-arcana
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- infra-arcana
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
