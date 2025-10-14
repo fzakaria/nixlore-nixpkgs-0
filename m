@@ -1,27 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rode-central: init at 2.0.101-212
-Date: Tue, 14 Oct 2025 05:39:47 +0000
-Message-ID: <451229.rc2427965210@nixpkgs.nixlore.dev>
-In-Reply-To: <451229.rc2426294305@nixpkgs.nixlore.dev>
-References: <451229@nixpkgs.nixlore.dev> <451229.rc2426294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.hipblaslt: massively reduce peak disk space usage
+Date: Tue, 14 Oct 2025 06:18:20 +0000
+Message-ID: <451188.c3400275689@nixpkgs.nixlore.dev>
+In-Reply-To: <451188@nixpkgs.nixlore.dev>
+References: <451188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451229#discussion_r2427965210
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451188#issuecomment-3400275689
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rode-central/package.nix b/pkgs/by-name/ro/rode-central/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +    mkdir -p $out/Applications
-> +    mv Applications/RODE\ Central.app $out/Applications
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
+I've been working on much more significant rework in https://github.com/ROCm/rocm-libraries/pull/2073 Some of it is not yet ready, but I've added the items that are low risk to this patch set for further resources reduction.
 
-Not really sure what the conclusion is, but sure I'll add `hydraPlatforms`
+See the table in https://github.com/ROCm/rocm-libraries/pull/2073 for commit by commit resource usage improvements.
+
+We should probably land this soon since the previous attempt was extremely marginal for whether it can succeed on hydra.
