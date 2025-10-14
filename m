@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inflate64: 1.0.2 -> 1.0.0
-Date: Tue, 14 Oct 2025 01:18:25 +0000
-Message-ID: <451835.patch.fb27642ca296@nixpkgs.nixlore.dev>
-In-Reply-To: <451835@nixpkgs.nixlore.dev>
-References: <451835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivan: cmake 4 patch
+Date: Tue, 14 Oct 2025 01:19:54 +0000
+Message-ID: <451827.c3399613275@nixpkgs.nixlore.dev>
+In-Reply-To: <451827@nixpkgs.nixlore.dev>
+References: <451827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451835/commits/fb27642ca29667f0c141535ad1cec53e3d8ffcbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451827#issuecomment-3399613275
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inflate64/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/inflate64/default.nix b/pkgs/development/python-modules/inflate64/default.nix
-index e844b2367110..63519356f378 100644
---- a/pkgs/development/python-modules/inflate64/default.nix
-+++ b/pkgs/development/python-modules/inflate64/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "inflate64";
--  version = "1.0.2";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitea {
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "miurahr";
-     repo = "inflate64";
-     tag = "v${version}";
--    hash = "sha256-qYTkL37IzvrhYYwj6i6X8WRSQxprNKgBnQEYRnztzjA=";
-+    hash = "sha256-Ytz+QbztpNm7cbUqWu0rlYzk3Q3qyg0evikCV22+mXo=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451827`
+Commit: `ec562ee7949bb5b5b06ef34edd41ea8a20cc29c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ivan
