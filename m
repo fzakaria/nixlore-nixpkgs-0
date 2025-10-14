@@ -1,66 +1,64 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.macfsevents: fix compilation under clang 16
-Date: Tue, 14 Oct 2025 03:50:06 +0000
-Message-ID: <451853.patch.69fc5836e0e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tabcmd: fix build
+Date: Tue, 14 Oct 2025 03:50:07 +0000
+Message-ID: <451853.patch.4e6f525df867@nixpkgs.nixlore.dev>
 In-Reply-To: <451853@nixpkgs.nixlore.dev>
 References: <451853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451853/commits/69fc5836e0e92fcb904b8ea568e899b8d8a4b9f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451853/commits/4e6f525df867f30bda16b6d5e7fb6d254982195c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see  https://github.com/malthe/macfsevents/issues/49
+setuptools-scm takes the place of pyinstaller-versionfile.
 ---
- .../python-modules/macfsevents/default.nix       | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../development/python-modules/tabcmd/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/macfsevents/default.nix b/pkgs/development/python-modules/macfsevents/default.nix
-index b8b4a57ca15f..c64b7ed58c69 100644
---- a/pkgs/development/python-modules/macfsevents/default.nix
-+++ b/pkgs/development/python-modules/macfsevents/default.nix
-@@ -2,12 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/tabcmd/default.nix b/pkgs/development/python-modules/tabcmd/default.nix
+index 12911b3552fc..5fba05536150 100644
+--- a/pkgs/development/python-modules/tabcmd/default.nix
++++ b/pkgs/development/python-modules/tabcmd/default.nix
+@@ -28,8 +28,6 @@ buildPythonPackage rec {
+   version = "2.0.18";
+   pyproject = true;
  
- buildPythonPackage rec {
-   pname = "macfsevents";
-   version = "0.8.4";
--  format = "setuptools";
-+  pyproject = true;
- 
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
-     pname = "MacFSEvents";
-@@ -17,17 +18,24 @@ buildPythonPackage rec {
+     inherit pname version;
+     hash = "sha256-erGngJ3CW+c3PuVq4BTrPGSZ2L/M0EykSoZocku0lOE=";
+@@ -39,6 +37,8 @@ buildPythonPackage rec {
+     # Remove an unneeded dependency that can't be resolved
+     # https://github.com/tableau/tabcmd/pull/282
+     sed -i "/'argparse',/d" pyproject.toml
++    # Uses setuptools-scm instead
++    sed -i "/'pyinstaller_versionfile',/d" pyproject.toml
+   '';
  
-   patches = [ ./fix-packaging.patch ];
+   pythonRelaxDeps = [
+@@ -46,14 +46,19 @@ buildPythonPackage rec {
+     "urllib3"
+   ];
  
-+  build-system = [ setuptools ];
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
-+  # PyEval_InitThreads is deprecated in Python 3.9, to be removed in Python 3.14
-+  # and breaks the build under clang 16.
-+  # https://github.com/malthe/macfsevents/issues/49
-+  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
-+
-   # Some tests fail under nix build directory
-   doCheck = false;
++  pythonRemoveDeps = [
++    "pyinstaller_versionfile"
++  ];
  
-   pythonImportsCheck = [ "fsevents" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Thread-based interface to file system observation primitives";
-     homepage = "https://github.com/malthe/macfsevents";
-     changelog = "https://github.com/malthe/macfsevents/blob/${version}/CHANGES.rst";
--    license = licenses.bsd2;
-+    license = lib.licenses.bsd2;
-     maintainers = [ ];
--    platforms = platforms.darwin;
-+    platforms = lib.platforms.darwin;
-   };
- }
+   dependencies = [
+     appdirs
+-    argparse
+     doit
+     ftfy
+-    pyinstaller-versionfile
+     requests
+     setuptools-scm
+     tableauserverclient
