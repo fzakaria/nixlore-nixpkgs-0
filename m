@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/systemd/shutdown: make bashless
-Date: Tue, 14 Oct 2025 08:14:18 +0000
-Message-ID: <451355.closed.1760429658@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 08:14:19 +0000
+Message-ID: <451355.reopened.1760429659@nixpkgs.nixlore.dev>
 In-Reply-To: <451355@nixpkgs.nixlore.dev>
 References: <451355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
