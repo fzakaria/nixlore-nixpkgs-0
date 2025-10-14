@@ -1,19 +1,15 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meowhttp: init at 1.0
-Date: Tue, 14 Oct 2025 08:15:07 +0000
-Message-ID: <450762.r3334426303@nixpkgs.nixlore.dev>
-In-Reply-To: <450762@nixpkgs.nixlore.dev>
-References: <450762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Fix RiscV cross-compilation
+Date: Tue, 14 Oct 2025 08:29:30 +0000
+Message-ID: <450961.c3400701333@nixpkgs.nixlore.dev>
+In-Reply-To: <450961@nixpkgs.nixlore.dev>
+References: <450961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450762#pullrequestreview-3334426303
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450961#issuecomment-3400701333
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: amadaluzia <amadaluzia@users.noreply.github.com>
+Thank you :)
