@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
-Date: Tue, 14 Oct 2025 13:15:40 +0000
-Message-ID: <449048.c3401757535@nixpkgs.nixlore.dev>
-In-Reply-To: <449048@nixpkgs.nixlore.dev>
-References: <449048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-09-22 -> 2.20220925.4.0a-unstable-2025-10-10
+Date: Tue, 14 Oct 2025 13:18:35 +0000
+Message-ID: <448759.merged.1760447915@nixpkgs.nixlore.dev>
+In-Reply-To: <448759@nixpkgs.nixlore.dev>
+References: <448759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#issuecomment-3401757535
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448759
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do you want the python package prefect ? 
-
-Its weird to me, i thought a later version was already on master for prefect. I saw that semver dependency added by @fabaff did i dream this ?
+Merged into master as e9d6fd6d853276c15fa5ff63e0c652cd77601434.
