@@ -1,25 +1,15 @@
-From: "suicide" <suicide@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-solidity-server: fix keytar issue on darwin
-Date: Tue, 14 Oct 2025 20:58:34 +0000
-Message-ID: <451900.rc2430447931@nixpkgs.nixlore.dev>
-In-Reply-To: <451900.rc2430126845@nixpkgs.nixlore.dev>
-References: <451900@nixpkgs.nixlore.dev> <451900.rc2430126845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.8.3 -> 9.8.4
+Date: Tue, 14 Oct 2025 20:58:45 +0000
+Message-ID: <452034.merged.1760475525@nixpkgs.nixlore.dev>
+In-Reply-To: <452034@nixpkgs.nixlore.dev>
+References: <452034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451900#discussion_r2430447931
-X-GitHub-Login: suicide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452034
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-solidity-server/package.nix b/pkgs/by-name/vs/vscode-solidity-server/package.nix
-> @@ -19,7 +21,7 @@ buildNpmPackage {
->  
->    npmDepsHash = "sha256-zXhWtPuiu+CRk712KskuHP4vglogJmFoCak6qWczPFM=";
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config ] ++ lib.optional stdenv.isDarwin [ clang_20 ]; # clang_21 breaks keytar
-
-good catch! I corrected the code and force pushed it.
-
-weird that the singleton version worked, though.
+Merged into master as b627cbe3d42e98d9ec77dddc7b04bdc5587151e3.
