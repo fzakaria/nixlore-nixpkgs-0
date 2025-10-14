@@ -1,15 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tasksh
-Date: Tue, 14 Oct 2025 15:05:17 +0000
-Message-ID: <451335.closed.1760454317@nixpkgs.nixlore.dev>
-In-Reply-To: <451335@nixpkgs.nixlore.dev>
-References: <451335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schroot: fix build with cmake 4
+Date: Tue, 14 Oct 2025 15:18:12 +0000
+Message-ID: <451412.merged.1760455092@nixpkgs.nixlore.dev>
+In-Reply-To: <451412@nixpkgs.nixlore.dev>
+References: <451412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451412
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d424a266969e3cb16118a1d8977f2a127144ac12.
