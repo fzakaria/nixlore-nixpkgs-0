@@ -1,35 +1,32 @@
 From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] chiaki: fix build
-Date: Tue, 14 Oct 2025 06:57:39 +0000
-Message-ID: <451892.patch.b76af7d00e57@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] clfft: fix build
+Date: Tue, 14 Oct 2025 06:57:40 +0000
+Message-ID: <451892.patch.ee13958ad223@nixpkgs.nixlore.dev>
 In-Reply-To: <451892@nixpkgs.nixlore.dev>
 References: <451892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892/commits/b76af7d00e5711168729387ea45b852da82d1374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892/commits/ee13958ad2234eae15cf11b16a8ea978936211a9
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/chiaki/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cl/clfft/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
-index 608664d61ad5..03e5c528ac2f 100644
---- a/pkgs/games/chiaki/default.nix
-+++ b/pkgs/games/chiaki/default.nix
-@@ -33,6 +33,12 @@ mkDerivation rec {
-     pkg-config
-   ];
+diff --git a/pkgs/by-name/cl/clfft/package.nix b/pkgs/by-name/cl/clfft/package.nix
+index e81f6aac8ceb..5c1ed6fba19c 100644
+--- a/pkgs/by-name/cl/clfft/package.nix
++++ b/pkgs/by-name/cl/clfft/package.nix
+@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
  
-+  postPatch = ''
+   postPatch = ''
+     sed -i '/-m64/d;/-m32/d' CMakeLists.txt
 +    substituteInPlace CMakeLists.txt --replace-fail \
-+    'cmake_minimum_required(VERSION 3.2)' \
-+    'cmake_minimum_required(VERSION 3.5)'
-+  '';
-+
-   buildInputs = [
-     ffmpeg
-     libopus
++      'cmake_minimum_required( VERSION 2.6 )' \
++      'cmake_minimum_required( VERSION 3.5 ) '
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
