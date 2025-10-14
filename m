@@ -1,33 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] vscode-extensions.bradlc.vscode-tailwindcss: 0.14.27 -> 0.14.28
-Date: Tue, 14 Oct 2025 20:04:05 +0000
-Message-ID: <452043.patch.bfc154265015@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] zed-editor-fhs: include openssl by default
+Date: Tue, 14 Oct 2025 20:04:06 +0000
+Message-ID: <452043.patch.b6a68ab138af@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/bfc154265015b4123e9f126c01fd97536434c1a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/b6a68ab138af205d1b19bfa0decd88cb74e7a78e
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Required by package-version-server and possibly other language servers
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9a962cd3935f..b7238c8c76a9 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -771,8 +771,8 @@ let
-         mktplcRef = {
-           name = "vscode-tailwindcss";
-           publisher = "bradlc";
--          version = "0.14.27";
--          hash = "sha256-3OcEKPdwRispdS1Jz3ldbJ15GAvsq975lLjOHMKVgPo=";
-+          version = "0.14.28";
-+          hash = "sha256-xq12b0i0TsYZ5XxF1t9c2YrV7wAROjEjdLgBg3ZaLi0=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/bradlc.vscode-tailwindcss/changelog";
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 0811b18ce66d..1247ce354597 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -72,6 +72,8 @@ let
+         (with pkgs; [
+           # ld-linux-x86-64-linux.so.2 and others
+           glibc
++          # required by at least https://github.com/zed-industries/package-version-server
++          openssl
+         ])
+         ++ additionalPkgs pkgs;
+ 
