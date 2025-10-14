@@ -1,12 +1,12 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ymodem: init at 1.5.1
-Date: Tue, 14 Oct 2025 08:44:38 +0000
-Message-ID: <451903.patch.d64ff95ccacc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ltchiptool: init at 4.12.2
+Date: Tue, 14 Oct 2025 08:44:39 +0000
+Message-ID: <451903.patch.8e765677230a@nixpkgs.nixlore.dev>
 In-Reply-To: <451903@nixpkgs.nixlore.dev>
 References: <451903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451903/commits/d64ff95ccaccd261b53fad24a3de1c1e4b99b48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451903/commits/8e765677230a92b2dbc81ac5260d0b7acedd9391
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- .../python-modules/ymodem/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/ymodem/default.nix
+ pkgs/by-name/lt/ltchiptool/package.nix | 102 +++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/lt/ltchiptool/package.nix
 
-diff --git a/pkgs/development/python-modules/ymodem/default.nix b/pkgs/development/python-modules/ymodem/default.nix
+diff --git a/pkgs/by-name/lt/ltchiptool/package.nix b/pkgs/by-name/lt/ltchiptool/package.nix
 new file mode 100644
-index 000000000000..718805bd42c6
+index 000000000000..41dbaf54ca46
 --- /dev/null
-+++ b/pkgs/development/python-modules/ymodem/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/lt/ltchiptool/package.nix
+@@ -0,0 +1,102 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  ordered-set,
-+  pyserial,
-+  setuptools,
++  python3Packages,
++  fetchFromGitHub,
++  copyDesktopItems,
++  makeDesktopItem,
++  wrapGAppsHook3,
 +}:
-+buildPythonPackage rec {
-+  pname = "ymodem";
-+  version = "1.5.1";
++let
++  libretiny = fetchFromGitHub {
++    name = "libretiny";
++    owner = "libretiny-eu";
++    repo = "libretiny";
++    rev = "c6b06d4be6f4b8b8069e7b7551fc96f957ccc99c";
++    hash = "sha256-JHcS3/G8NSE6pj2yadnfVplzYJEHrFE4PBh0vaBZVOE=";
++  };
++in
++python3Packages.buildPythonApplication rec {
++  pname = "ltchiptool";
++  version = "4.12.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-5Dc81sjSlilJXb/92e0Yewfyc4EjHVXToTcCUyDVzmc=";
++  src = fetchFromGitHub {
++    name = "ltchiptool";
++    owner = "libretiny-eu";
++    repo = "ltchiptool";
++    tag = "v${version}";
++    hash = "sha256-PTb7HL+tU7jQq42aK9+AjeqFp9Vx6LsDW8zfdX/yA64=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    ordered-set
-+    pyserial
++  nativeBuildInputs = [
++    copyDesktopItems
++    wrapGAppsHook3
 +  ];
 +
-+  # Module has no test
++  preBuild = ''
++    # Copy required data
++    install -Dm444 ${libretiny}/{platform,families}.json -t ltchiptool
++    install -Dm444 ${libretiny}/boards/*.json -t ltchiptool/boards
++    cp -r ${libretiny}/boards/_base/ ltchiptool/boards/
++  '';
++
++  build-system = with python3Packages; [ poetry-core ];
++
++  pythonRelaxDeps = [ "py-datastruct" ];
++
++  dependencies = with python3Packages; [
++    bitstruct
++    bk7231tools
++    click
++    colorama
++    hexdump
++    importlib-metadata
++    prettytable
++    pyaes
++    py-datastruct
++    requests
++    semantic-version
++    wxpython
++    xmodem
++    ymodem
++    zeroconf
++  ];
++
++  # Application has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "ymodem" ];
++  pythonImportsCheck = [ "ltchiptool" ];
++
++  desktopItems = [
++    (makeDesktopItem rec {
++      name = "ltchiptool";
++      desktopName = name;
++      genericName = "Flashing & dumping tool";
++      comment = meta.description;
++      icon = "ltchiptool";
++      exec = "ltchiptool gui";
++      categories = [ "Utility" ];
++      keywords = [
++        "dump"
++        "esphome"
++        "firmware"
++        "flash"
++        "libretiny"
++      ];
++      singleMainWindow = true;
++      terminal = false;
++    })
++  ];
++
++  postInstall = ''
++    install -Dm444 ltchiptool/gui/ltchiptool-192x192.png $out/share/icons/hicolor/192x192/apps/ltchiptool.png
++  '';
 +
 +  meta = {
-+    description = "YMODEM protocol implementation for Python";
-+    homepage = "https://github.com/alexwoo1900/ymodem";
++    description = "Flashing/dumping tool for BK7231, RTL8710B and RTL8720C";
++    homepage = "https://github.com/libretiny-eu/ltchiptool";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "ymodem";
++    mainProgram = "ltchiptool";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8eb2ed8fda8a..ed269577ba22 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20476,6 +20476,8 @@ self: super: with self; {
- 
-   yfinance = callPackage ../development/python-modules/yfinance { };
- 
-+  ymodem = callPackage ../development/python-modules/ymodem { };
-+
-   yoda = toPythonModule (pkgs.yoda.override { python3 = python; });
- 
-   yolink-api = callPackage ../development/python-modules/yolink-api { };
