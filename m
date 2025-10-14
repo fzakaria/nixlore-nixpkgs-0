@@ -1,48 +1,33 @@
-From: "Victor Freire" <victor@freire.dev.br>
+From: "Rhys" <rimmington@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/32] vscode-extensions.rust-lang.rust-analyzer: fix keytar issue on darwin
-Date: Tue, 14 Oct 2025 20:04:08 +0000
-Message-ID: <452043.patch.d157322b75eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/32] nixos/ups: remove Slice from UPS shutdown service
+Date: Tue, 14 Oct 2025 20:04:09 +0000
+Message-ID: <452043.patch.30aa6b71f239@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/d157322b75ebe7e4468fd1e86be313c38fb9982a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/30aa6b71f2392f188687697a00ceb151e55005a7
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+system-ups.slice conflicts with shutdown.target, so
+ups-killpower.service is never queued at shutdown.
+The slice isn't doing anything; removing it is a simple fix.
 ---
- .../vscode/extensions/rust-lang.rust-analyzer/default.nix  | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/services/monitoring/ups.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-index 2f9d65366c08..3de3817de808 100644
---- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-@@ -1,4 +1,5 @@
- {
-+  clang_20,
-   pkgsBuildBuild,
-   lib,
-   fetchFromGitHub,
-@@ -9,7 +10,7 @@
-   moreutils,
-   esbuild,
-   pkg-config,
--  libsecret,
-+  stdenv,
-   setDefaultServerPath ? true,
- }:
+diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
+index 28a573eeccfd..7ca9a63d95af 100644
+--- a/nixos/modules/services/monitoring/ups.nix
++++ b/nixos/modules/services/monitoring/ups.nix
+@@ -680,7 +680,6 @@ in
+       serviceConfig = {
+         Type = "oneshot";
+         ExecStart = "${cfg.package}/bin/upsdrvctl shutdown";
+-        Slice = "system-ups.slice";
+       };
+     };
  
-@@ -43,7 +44,9 @@ let
-       esbuild
-       # Required by `keytar`, which is a dependency of `vsce`.
-       pkg-config
--    ];
-+
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [ clang_20 ]; # clang_21 breaks keytar
- 
-     # Follows https://github.com/rust-lang/rust-analyzer/blob/41949748a6123fd6061eb984a47f4fe780525e63/xtask/src/dist.rs#L39-L65
-     installPhase = ''
