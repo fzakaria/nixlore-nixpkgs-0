@@ -1,15 +1,45 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] skytemple, armips: fix compilation and remove indirectly vulnerable webkitgtk_4_0
-Date: Tue, 14 Oct 2025 17:51:28 +0000
-Message-ID: <449192.merged.1760464288@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 17:52:53 +0000
+Message-ID: <449192.c3402998582@nixpkgs.nixlore.dev>
 In-Reply-To: <449192@nixpkgs.nixlore.dev>
 References: <449192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192#issuecomment-3402998582
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8c1d0fee2604f8de76bb245344f82d3b4259515.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449192`
+Commit: `d4ffcfe8eea43a10c5c60a7d56e4c87d00964d53`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- armips
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- skytemple
+- skytemple.dist
