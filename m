@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mgba: 0-unstable-2025-07-24 -> 0-unstable-2025-10-13
-Date: Tue, 14 Oct 2025 07:11:57 +0000
-Message-ID: <451848.r3334196751@nixpkgs.nixlore.dev>
-In-Reply-To: <451848@nixpkgs.nixlore.dev>
-References: <451848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltex-ls-plus: 18.5.1 -> 18.6.0
+Date: Tue, 14 Oct 2025 07:12:54 +0000
+Message-ID: <451786.merged.1760425974@nixpkgs.nixlore.dev>
+In-Reply-To: <451786@nixpkgs.nixlore.dev>
+References: <451786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451848#pullrequestreview-3334196751
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451786
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as ee1681382a099290a1da1596c5b231675501a864.
