@@ -1,78 +1,24 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "devShellTools.unstructuredDerivationInputEnv: Match passAsFile basename"
-Date: Tue, 14 Oct 2025 11:42:09 +0000
-Message-ID: <451929.patch.af6b831faf38@nixpkgs.nixlore.dev>
-In-Reply-To: <451929@nixpkgs.nixlore.dev>
-References: <451929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: move eval from push to queue
+Date: Tue, 14 Oct 2025 11:43:33 +0000
+Message-ID: <451926.c3401382818@nixpkgs.nixlore.dev>
+In-Reply-To: <451926@nixpkgs.nixlore.dev>
+References: <451926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451929/commits/af6b831faf38f21b209b3293d33ff8b31e76456d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926#issuecomment-3401382818
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1cf3103bcaf3b45aed2e8e0801f96207d2e98745.
+> Running this in my fork also shows the first two differences between Lix and Nix:
+> 
+> * `tests.devShellTools.nixos`
+> 
+> * `tests.devShellTools.unstructuredDerivationInputEnv`
+> 
+> 
+> Both of these produce different hashes.
 
-The commit implemented a "nice to have" TODO, which ultimately causes
-hash differences between Lix and Nix. We can't conditionally use the
-`convertHash` builtin, because we don't have an alternative to produce
-the same results.
----
- .../build-support/dev-shell-tools/default.nix | 21 ++-----------------
- .../dev-shell-tools/tests/default.nix         |  4 ----
- 2 files changed, 2 insertions(+), 23 deletions(-)
-
-diff --git a/pkgs/build-support/dev-shell-tools/default.nix b/pkgs/build-support/dev-shell-tools/default.nix
-index 264b6a31f07a..9a0520229c35 100644
---- a/pkgs/build-support/dev-shell-tools/default.nix
-+++ b/pkgs/build-support/dev-shell-tools/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  writeTextFile,
-+  writeText,
- }:
- let
-   inherit (builtins) typeOf;
-@@ -36,24 +36,7 @@ rec {
-           str = valueToString value;
-         in
-         if lib.elem name (drvAttrs.passAsFile or [ ]) then
--          let
--            nameHash =
--              if builtins ? convertHash then
--                builtins.convertHash {
--                  hash = "sha256:" + builtins.hashString "sha256" name;
--                  toHashFormat = "nix32";
--                }
--              else
--                builtins.hashString "sha256" name;
--            basename = ".attr-${nameHash}";
--          in
--          lib.nameValuePair "${name}Path" "${
--            writeTextFile {
--              name = "shell-passAsFile-${name}";
--              text = str;
--              destination = "/${basename}";
--            }
--          }/${basename}"
-+          lib.nameValuePair "${name}Path" "${writeText "shell-passAsFile-${name}" str}"
-         else
-           lib.nameValuePair name str
-       )
-diff --git a/pkgs/build-support/dev-shell-tools/tests/default.nix b/pkgs/build-support/dev-shell-tools/tests/default.nix
-index 074aa8462a7c..d1be8699b751 100644
---- a/pkgs/build-support/dev-shell-tools/tests/default.nix
-+++ b/pkgs/build-support/dev-shell-tools/tests/default.nix
-@@ -170,10 +170,6 @@ lib.recurseIntoAttrs {
-             set -x
- 
-             diff $exampleBarPathString $barPath
--
--            ${lib.optionalString (builtins ? convertHash) ''
--              [[ "$(basename $exampleBarPathString)" = "$(basename $barPath)" ]]
--            ''}
-           )
- 
-           ''${args:+fail "args should not be set by Nix. We don't expect it to and unstructuredDerivationInputEnv removes it."}
+These will be fixed in #451929. Exactly one of these cases that can be caught with this kind of Lix/Nix comparison test - Nixpkgs was using a builtin that was not available in all implementations and thus caused reproducibility issues.
