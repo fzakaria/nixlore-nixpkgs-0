@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.115 -> 3.117
-Date: Tue, 14 Oct 2025 09:09:09 +0000
-Message-ID: <451779.merged.1760432949@nixpkgs.nixlore.dev>
-In-Reply-To: <451779@nixpkgs.nixlore.dev>
-References: <451779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix typo
+Date: Tue, 14 Oct 2025 09:10:35 +0000
+Message-ID: <451794.r3334636597@nixpkgs.nixlore.dev>
+In-Reply-To: <451794@nixpkgs.nixlore.dev>
+References: <451794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451779
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451794#pullrequestreview-3334636597
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60145c9e74d1209922a746af9fa8e1b993093baa.
+Approved.
+
+LGTM if you make PR title the same as the commit message ^^
+
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
