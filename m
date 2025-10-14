@@ -1,56 +1,67 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rune: 0.13.4 -> 0.14.1
-Date: Tue, 14 Oct 2025 03:43:51 +0000
-Message-ID: <451850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rune: 0.13.4 -> 0.14.1
+Date: Tue, 14 Oct 2025 03:43:52 +0000
+Message-ID: <451850.patch.63deb5df53e3@nixpkgs.nixlore.dev>
+In-Reply-To: <451850@nixpkgs.nixlore.dev>
+References: <451850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451850/commits/63deb5df53e3a230d5a9cdd1f6c29f85078abc8e
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/rune-cli/0.13.4/0.14.1
-https://crates.io/crates/rune-cli/0.14.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ru/rune/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451850
-base-commit: 2d4649ef1b8220d2640313f6d28ec328ddce4719
+diff --git a/pkgs/by-name/ru/rune/package.nix b/pkgs/by-name/ru/rune/package.nix
+index b754379731eb..80dd72ecfb72 100644
+--- a/pkgs/by-name/ru/rune/package.nix
++++ b/pkgs/by-name/ru/rune/package.nix
+@@ -2,28 +2,31 @@
+   lib,
+   rustPlatform,
+   fetchCrate,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rune";
+-  version = "0.13.4";
++  version = "0.14.1";
+ 
+   src = fetchCrate {
+     pname = "rune-cli";
+-    inherit version;
+-    hash = "sha256-+2eXTkn9yOMhvS8cFwAorLBNIPvIRwsPOsGCl3gtRSE=";
++    inherit (finalAttrs) version;
++    hash = "sha256-Y/iCH6hwYRhDnu+lPVcJd2YaK3c4YJbfp9VEP1/c1ic=";
+   };
+ 
+-  cargoHash = "sha256-SgfgoMqr2Cc7+qhf9Ejl4Ect1JR9RqI9I0b+PrdvdOs=";
++  cargoHash = "sha256-Xp87BvDh3uPtvUMmG1R8g6lEZcf/frEHVXdQ/+kV5OI=";
+ 
+   env = {
+-    RUNE_VERSION = version;
++    RUNE_VERSION = finalAttrs.version;
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Interpreter for the Rune Language, an embeddable dynamic programming language for Rust";
+     homepage = "https://rune-rs.github.io/";
+-    changelog = "https://github.com/rune-rs/rune/releases/tag/${version}";
++    changelog = "https://github.com/rune-rs/rune/releases/tag/${finalAttrs.version}";
+     license = with lib.licenses; [
+       asl20
+       mit
+@@ -31,4 +34,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ figsoda ];
+     mainProgram = "rune";
+   };
+-}
++})
