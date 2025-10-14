@@ -1,15 +1,25 @@
-From: "Underknowledge" <Underknowledge@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.134.0 -> 0.135.0
-Date: Sun, 12 Oct 2025 19:26:12 +0000
-Message-ID: <441965.c3395260463@nixpkgs.nixlore.dev>
-In-Reply-To: <441965@nixpkgs.nixlore.dev>
-References: <441965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add runGarbageCollection option
+Date: Tue, 14 Oct 2025 10:33:03 +0000
+Message-ID: <441565.rc2428675920@nixpkgs.nixlore.dev>
+In-Reply-To: <441565.patch.af0d1d900bf2@nixpkgs.nixlore.dev>
+References: <441565@nixpkgs.nixlore.dev> <441565.patch.af0d1d900bf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441965#issuecomment-3395260463
-X-GitHub-Login: Underknowledge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441565#discussion_r2428675920
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi  @zimbatm @DavSanchez
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -197,6 +206,12 @@ in
+>            The options 'system.autoUpgrade.channel' and 'system.autoUpgrade.flake' cannot both be set.
+>          '';
+>        }
+> +      {
+> +        assertion = (cfg.runGarbageCollection -> config.nix.enable);
+> +        message = ''
+> +          The option 'system.autoUpgrade.runGarbageCollection = true' requires 'nix.enable = true'.
+
+Do I understand correctly that that makes the `nix-gc.service` service appear? Might be nice to mention that.
