@@ -1,32 +1,50 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] haskellPackages.aeson-gadt-th: re-enable readme executable
-Date: Tue, 14 Oct 2025 11:15:48 +0000
-Message-ID: <451928.patch.470978945a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] release-haskell.nix: add jobset for pkgsCross.aarch64-multiplatform.haskell.packages
+Date: Tue, 14 Oct 2025 11:15:49 +0000
+Message-ID: <451928.patch.c8945179ab3a@nixpkgs.nixlore.dev>
 In-Reply-To: <451928@nixpkgs.nixlore.dev>
 References: <451928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/470978945a9110979fe3ca4d05580ac66aac14c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/c8945179ab3a9ac6c3e1da2bff9364321430abc2
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/top-level/release-haskell.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4d6a815c44d6..0295b9c7fd43 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1259,9 +1259,6 @@ builtins.intersectAttrs super {
-       '';
-     }) (addBuildTool pkgs.buildPackages.makeWrapper super.cut-the-crap);
- 
--  # Compiling the readme throws errors and has no purpose in nixpkgs
--  aeson-gadt-th = disableCabalFlag "build-readme" super.aeson-gadt-th;
--
-   # Fix compilation of Setup.hs by removing the module declaration.
-   # See: https://github.com/tippenein/guid/issues/1
-   guid = overrideCabal (drv: {
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 2fc2fd113afc..6f2db4602b7f 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -520,7 +520,26 @@ let
+               ghc948
+               ;
+           };
+-        };
++        }
++        //
++          removePlatforms
++            [
++              # Testing cross from x86_64-linux
++              "aarch64-darwin"
++              "aarch64-linux"
++              "x86_64-darwin"
++            ]
++            {
++              haskell.packages.ghc912 = {
++                inherit (packagePlatforms pkgs.pkgsCross.aarch64-multiplatform.haskell.packages.ghc912)
++                  ghc
++                  hello
++                  microlens
++                  miso
++                  reflex-dom
++                  ;
++              };
++            };
+       };
+     })
+     (versionedCompilerJobs {
