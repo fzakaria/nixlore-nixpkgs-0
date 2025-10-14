@@ -1,58 +1,92 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] haskellPackages: running cross tests
-Date: Tue, 14 Oct 2025 11:15:44 +0000
-Message-ID: <451928@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] haskellPackages.iserv-proxy: init at 9.3-unstable-2025-06-21
+Date: Tue, 14 Oct 2025 11:15:45 +0000
+Message-ID: <451928.patch.74313fb22572@nixpkgs.nixlore.dev>
+In-Reply-To: <451928@nixpkgs.nixlore.dev>
+References: <451928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451928/commits/74313fb22572bb5bf3d00b2bf1ce4c1f2461dd00
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On top of https://github.com/NixOS/nixpkgs/pull/445672 from which this was split
-
-This is a work in progress.
-Some of these are likely ghc bugs, others might need extra `external-interpreter` tweaks, or something else - most need to be looked into to know, and then possibly open upstream issues.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../haskell-modules/non-hackage-packages.nix  |  2 +
+ .../tools/haskell/iserv-proxy/default.nix     | 53 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/tools/haskell/iserv-proxy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451928
-base-commit: f982087655839f84c003edb6ceb301f1a386ac8c
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+index e0cd3a7ac2e9..c976743b3b6b 100644
+--- a/pkgs/development/haskell-modules/non-hackage-packages.nix
++++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
+@@ -41,6 +41,8 @@ self: super:
+ 
+   ghc-settings-edit = self.callPackage ../tools/haskell/ghc-settings-edit { };
+ 
++  iserv-proxy = self.callPackage ../tools/haskell/iserv-proxy { };
++
+   # Upstream won't upload vaultenv to Hackage:
+   # https://github.com/channable/vaultenv/issues/1 krank:ignore-line
+   vaultenv = self.callPackage ../tools/haskell/vaultenv { };
+diff --git a/pkgs/development/tools/haskell/iserv-proxy/default.nix b/pkgs/development/tools/haskell/iserv-proxy/default.nix
+new file mode 100644
+index 000000000000..0c322e50dc18
+--- /dev/null
++++ b/pkgs/development/tools/haskell/iserv-proxy/default.nix
+@@ -0,0 +1,53 @@
++{
++  mkDerivation,
++  fetchFromGitHub,
++  array,
++  base,
++  binary,
++  bytestring,
++  containers,
++  deepseq,
++  directory,
++  filepath,
++  ghci,
++  lib,
++  network,
++}:
++mkDerivation {
++  pname = "iserv-proxy";
++  version = "9.3-unstable-2025-06-21";
++
++  # https://github.com/stable-haskell/iserv-proxy/pull/1
++  src = fetchFromGitHub {
++    owner = "stable-haskell";
++    repo = "iserv-proxy";
++    rev = "a53c57c9a8d22a66a2f0c4c969e806da03f08c28";
++    hash = "sha256-WaswH0Y+Fmupvv8AkIlQBlUy/IdD3Inx9PDuE+5iRYY=";
++  };
++
++  isLibrary = true;
++  isExecutable = true;
++  libraryHaskellDepends = [
++    array
++    base
++    binary
++    bytestring
++    containers
++    deepseq
++    directory
++    filepath
++    ghci
++    network
++  ];
++  executableHaskellDepends = [
++    base
++    binary
++    bytestring
++    directory
++    filepath
++    ghci
++    network
++  ];
++  description = "iserv allows GHC to delegate Template Haskell computations";
++  license = lib.licenses.bsd3;
++}
