@@ -1,62 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] gpgme: remove qgpgme-related code
-Date: Tue, 14 Oct 2025 08:16:59 +0000
-Message-ID: <451898.patch.e892e1573fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] gpa: fix build with gpgme 2.0
+Date: Tue, 14 Oct 2025 08:17:00 +0000
+Message-ID: <451898.patch.0aac596502af@nixpkgs.nixlore.dev>
 In-Reply-To: <451898@nixpkgs.nixlore.dev>
 References: <451898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451898/commits/e892e1573fca6e9c443526c32ee61dba4423c5e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451898/commits/0aac596502af9edd4719b2f53a148ad662780264
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gpgme/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/gp/gpa/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index 2b3c7d93d853..5d9ad94c4cc2 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -12,7 +12,6 @@
-   which,
-   texinfo,
-   buildPackages,
--  qtbase ? null,
-   # only for passthru.tests
-   libsForQt5,
-   qt6Packages,
-@@ -54,8 +53,7 @@ stdenv.mkDerivation rec {
-     libassuan
-     libgpg-error
-     pth
--  ]
--  ++ lib.optionals (qtbase != null) [ qtbase ];
-+  ];
- 
-   nativeCheckInputs = [ which ];
- 
-@@ -75,11 +73,8 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-gpg-test" ];
- 
-   env.NIX_CFLAGS_COMPILE = toString (
--    # qgpgme uses Q_ASSERT which retains build inputs at runtime unless
--    # debugging is disabled
--    lib.optional (qtbase != null) "-DQT_NO_DEBUG"
-     # https://www.gnupg.org/documentation/manuals/gpgme/Largefile-Support-_0028LFS_0029.html
--    ++ lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
-+    lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
-   );
- 
-   enableParallelBuilding = true;
-@@ -101,8 +96,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/gp/gpa/package.nix b/pkgs/by-name/gp/gpa/package.nix
+index 349d37ba3ac7..29ec915516d2 100644
+--- a/pkgs/by-name/gp/gpa/package.nix
++++ b/pkgs/by-name/gp/gpa/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   intltool,
+   pkg-config,
+   gtk3,
+@@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Jqj6W/cFQct0Hwxxt8/ikbHqVuq2jusHqpYs71zfM8w=";
    };
  
-   meta = with lib; {
--    # fatal error: 'QtCore/qcompare.h' file not found
--    broken = qtbase != null && stdenv.hostPlatform.isDarwin;
-     homepage = "https://gnupg.org/software/gpgme/index.html";
-     changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;f=NEWS;hb=gpgme-${version}";
-     description = "Library for making GnuPG easier to use";
++  patches = [
++    (fetchpatch {
++      name = "remove-trust_item-stuff-to-make-it-build-with-gpgme-2.x.patch";
++      url = "https://dev.gnupg.org/rGPAb6ba8bcc6db7765667cd6c49b7edc9a2073bc74f?diff=1";
++      hash = "sha256-A3Cx4zub3Um09yjZ1mu0PZe/v7rmhXjND0Hg5WkcIf8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     intltool
+     pkg-config
