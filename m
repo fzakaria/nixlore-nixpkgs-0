@@ -1,12 +1,12 @@
 From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libdisplay-info: replace v4l-utils with libv4l
-Date: Tue, 14 Oct 2025 17:56:33 +0000
-Message-ID: <452012.patch.343c5170016d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] visp: replace v4l-utils with libv4l
+Date: Tue, 14 Oct 2025 17:56:34 +0000
+Message-ID: <452012.patch.b3e713ac9e29@nixpkgs.nixlore.dev>
 In-Reply-To: <452012@nixpkgs.nixlore.dev>
 References: <452012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452012/commits/343c5170016d47c770e95a51cbaec8fbba1aa0f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452012/commits/b3e713ac9e298dce64f9a87c5a38d518abf0f96c
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 this project only depends on the v4l libraries, not the utilities
 ---
- pkgs/by-name/li/libdisplay-info/generic.nix | 4 ++--
+ pkgs/by-name/vi/visp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdisplay-info/generic.nix b/pkgs/by-name/li/libdisplay-info/generic.nix
-index 17f0574c52c4..6e5cde541177 100644
---- a/pkgs/by-name/li/libdisplay-info/generic.nix
-+++ b/pkgs/by-name/li/libdisplay-info/generic.nix
-@@ -13,7 +13,7 @@
-   ninja,
-   python3,
-   hwdata,
+diff --git a/pkgs/by-name/vi/visp/package.nix b/pkgs/by-name/vi/visp/package.nix
+index b17dffcc4caf..b1eb7773e690 100644
+--- a/pkgs/by-name/vi/visp/package.nix
++++ b/pkgs/by-name/vi/visp/package.nix
+@@ -23,7 +23,7 @@
+   python3Packages,
+   stdenv,
+   texliveSmall,
 -  v4l-utils,
 +  libv4l,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   libpthread-stubs,
+   zbar,
+   zlib,
+@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
    ]
-   ++ lib.optionals (stdenv.hostPlatform.emulatorAvailable buildPackages) [
-     # Only used for tests, which we cannot run without an emulator
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     coin3d
 -    v4l-utils
 +    libv4l
    ];
  
-   postPatch = ''
+   doCheck = true;
