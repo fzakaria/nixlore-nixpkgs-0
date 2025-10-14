@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: 1.29.0 -> 1.30.0
-Date: Tue, 14 Oct 2025 21:14:21 +0000
-Message-ID: <451678.merged.1760476461@nixpkgs.nixlore.dev>
-In-Reply-To: <451678@nixpkgs.nixlore.dev>
-References: <451678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-10-04 -> 0-unstable-2025-10-12
+Date: Tue, 14 Oct 2025 21:16:28 +0000
+Message-ID: <451680.merged.1760476588@nixpkgs.nixlore.dev>
+In-Reply-To: <451680@nixpkgs.nixlore.dev>
+References: <451680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451680
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb03e09f8a9d3f5dd75043081bd2c061172ed379.
+Merged into master as 257c8c4985649f299bbbd7539e68c4a7b7a2b318.
