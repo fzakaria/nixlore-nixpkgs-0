@@ -1,77 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zulip: 0.9.0 -> 0.9.1
+Subject: [PATCH 0/1] nixos/cd-dvd: Add Memtest86+ entry to ISO GRUB
 Date: Tue, 14 Oct 2025 16:12:08 +0000
-Message-ID: <451868.c3402651936@nixpkgs.nixlore.dev>
-In-Reply-To: <451868@nixpkgs.nixlore.dev>
-References: <451868@nixpkgs.nixlore.dev>
+Message-ID: <451989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451868#issuecomment-3402651936
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451989
+X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`memtest86.bin` was already being copied to the installer ISO, and available in the isolinux bootloader entries, but there was simply no Grub entry created. In fact, [memtest86 is enabled by default for ISOs](https://github.com/NixOS/nixpkgs/blob/3faf92ef0130c7229af896514044608e7f9a37b7/nixos/modules/installer/cd-dvd/installation-cd-base.nix#L31), which means that right now ISOs are being shipped with `/boot/memtest86.bin` but without a corresponding GRUB entry.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes https://github.com/NixOS/nixpkgs/issues/136891
 
-Command: `nixpkgs-review pr 451868`
-Commit: `27d384a5ee33b71d97e3f39cece5e6a7b7b6b5a9`
+I've generated an installer ISO with this PR with `boot.loader.grub.memtest86.enable` set to true and false and confirmed both configurations work properly (memtest86+ appears as an option by default and loads correctly, but when disabled the option disappears from grub).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- zulip-term
-- zulip-term.dist
-
-  :white_check_mark: 20 packages built:
-
-- matrix-zulip-bridge
-- matrix-zulip-bridge.dist
-- py-wacz (python313Packages.wacz)
-- py-wacz.dist (python313Packages.wacz.dist)
-- python312Packages.frictionless
-- python312Packages.frictionless.dist
-- python312Packages.svgdigitizer
-- python312Packages.svgdigitizer.dist
-- python312Packages.wacz
-- python312Packages.wacz.dist
-- python312Packages.zulip
-- python312Packages.zulip.dist
-- python313Packages.frictionless
-- python313Packages.frictionless.dist
-- python313Packages.svgdigitizer
-- python313Packages.svgdigitizer.dist
-- python313Packages.zulip
-- python313Packages.zulip.dist
-- visidata
-- visidata.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-zulip-term
-<pre>XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-X-x] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-X-spaced_text] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-X-single] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-X-double] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-spaced_title-x] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-spaced_title-spaced_text] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-spaced_title-single] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-spaced_title-double] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-single-x] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-single-spaced_text] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-single-single] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-single-double] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-double-x] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-double-spaced_text] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-double-single] - WSL notify disabled
-XFAIL tests/platform_code/test_platform_code.py::test_notify_quotes[WSL-2-double-double] - WSL notify disabled
-XFAIL tests/ui/test_ui_tools.py::TestMessageBox::test_transform_content[quoted level 1-3] - rendered_bug
-XFAIL tests/ui/test_ui_tools.py::TestMessageBox::test_transform_content[quoted with links level 1-3-1] - rendered_bug
-SKIPPED [3] tests/ui_tools/test_popups.py:768: button already selected
-==== 5 failed, 2413 passed, 3 skipped, 19 xfailed, 1632 warnings in 24.73s =====</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/451989
+base-commit: 3faf92ef0130c7229af896514044608e7f9a37b7
