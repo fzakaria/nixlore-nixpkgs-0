@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm-check-updates: 19.0.0 -> 19.1.0
-Date: Tue, 14 Oct 2025 21:39:07 +0000
-Message-ID: <451780.r3337599758@nixpkgs.nixlore.dev>
-In-Reply-To: <451780@nixpkgs.nixlore.dev>
-References: <451780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprojector: 3.1.0 -> 3.4.8 and unreadable text fix
+Date: Tue, 14 Oct 2025 21:40:00 +0000
+Message-ID: <451953.r3337602653@nixpkgs.nixlore.dev>
+In-Reply-To: <451953@nixpkgs.nixlore.dev>
+References: <451953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451780#pullrequestreview-3337599758
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451953#pullrequestreview-3337602653
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
