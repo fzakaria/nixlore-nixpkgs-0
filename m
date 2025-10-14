@@ -1,38 +1,28 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-maven: use pname and version
-Date: Tue, 14 Oct 2025 20:12:55 +0000
-Message-ID: <452050.patch.219db5a22476@nixpkgs.nixlore.dev>
-In-Reply-To: <452050@nixpkgs.nixlore.dev>
-References: <452050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-xtrabackup_{8_4,8_0}: update to fix build with cmake4
+Date: Tue, 14 Oct 2025 20:13:03 +0000
+Message-ID: <451612.c3403451879@nixpkgs.nixlore.dev>
+In-Reply-To: <451612@nixpkgs.nixlore.dev>
+References: <451612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050/commits/219db5a22476234cc3b5fad92b18611868f7780a
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451612#issuecomment-3403451879
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maven/build-maven-package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
-index 2e167b02a9df..131c611c1c20 100644
---- a/pkgs/by-name/ma/maven/build-maven-package.nix
-+++ b/pkgs/by-name/ma/maven/build-maven-package.nix
-@@ -36,8 +36,13 @@ let
- 
-   fetchedMavenDeps = stdenv.mkDerivation (
-     {
--      name = "${pname}-${version}-maven-deps";
--      inherit src sourceRoot patches;
-+      pname = "maven-deps-${pname}";
-+      inherit
-+        src
-+        sourceRoot
-+        patches
-+        version
-+        ;
- 
-       nativeBuildInputs = [
-         maven
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451612`
+Commit: `3957c7612e702da6c26fc225f922a7c4526144e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- percona-xtrabackup (percona-xtrabackup_8_4)
+- percona-xtrabackup_8_0
