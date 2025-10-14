@@ -1,15 +1,17 @@
-From: "grdryn" <grdryn@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2: building takes forever
-Date: Tue, 14 Oct 2025 09:52:27 +0000
-Message-ID: <450617.c3401019649@nixpkgs.nixlore.dev>
-In-Reply-To: <450617@nixpkgs.nixlore.dev>
-References: <450617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfs-fuse: fix cmake 4 compatibility
+Date: Tue, 14 Oct 2025 11:49:49 +0000
+Message-ID: <450746.r3335182133@nixpkgs.nixlore.dev>
+In-Reply-To: <450746@nixpkgs.nixlore.dev>
+References: <450746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450617#issuecomment-3401019649
-X-GitHub-Login: grdryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450746#pullrequestreview-3335182133
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installation of this works fine for me again now.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
