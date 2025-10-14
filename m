@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt.qlipper: update for CMake 4
-Date: Tue, 14 Oct 2025 19:38:56 +0000
-Message-ID: <451609.merged.1760470736@nixpkgs.nixlore.dev>
-In-Reply-To: <451609@nixpkgs.nixlore.dev>
-References: <451609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: patch to fix Zig 0.15.2 compatibility
+Date: Tue, 14 Oct 2025 19:39:45 +0000
+Message-ID: <452031.rc2430232316@nixpkgs.nixlore.dev>
+In-Reply-To: <452031.rc2430193058@nixpkgs.nixlore.dev>
+References: <452031@nixpkgs.nixlore.dev> <452031.rc2430193058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451609
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452031#discussion_r2430232316
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9559563d66962da5b0b7193ef946efecab78d62d.
+> diff --git a/pkgs/by-name/zf/zf/package.nix b/pkgs/by-name/zf/zf/package.nix
+> @@ -6,30 +6,40 @@
+> [...]
+>    zig = zig_0_15;
+> +  zig_hook = zig.hook.overrideAttrs {
+> +    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseFast --color off";
+> +  };
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "zf";
+>    version = "0.10.3";
+
+Fixed.
