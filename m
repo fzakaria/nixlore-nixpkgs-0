@@ -1,37 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/43] firefox-unwrapped: 140.3.1esr -> 140.4.0esr
-Date: Tue, 14 Oct 2025 04:44:36 +0000
-Message-ID: <451864.patch.a2028c943bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/43] lockbook: 25.10.7 -> 25.10.13
+Date: Tue, 14 Oct 2025 04:44:37 +0000
+Message-ID: <451864.patch.f57b0ded5045@nixpkgs.nixlore.dev>
 In-Reply-To: <451864@nixpkgs.nixlore.dev>
 References: <451864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/a2028c943bc38ee544dcd9676f1021c2abad101d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/f57b0ded50455ac3735dc3a2e79aeddfcd5aed00
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.4.0/releasenotes/
 ---
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lo/lockbook/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 3d61f4d1f950..75c3252c7a1b 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
+index aa0bf6970c25..b7a28602a8dc 100644
+--- a/pkgs/by-name/lo/lockbook/package.nix
++++ b/pkgs/by-name/lo/lockbook/package.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lockbook";
+-  version = "25.10.7";
++  version = "25.10.13";
  
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.3.1esr";
-+  version = "140.4.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "a9302d99d7f07f4b250aa214635814964dd083204268e05fe877a3d8330b9c0caa6c29ed19da71bd88979b7cf39ed52f17698968b0da5b0d7430b6764b43b6cc";
-+    sha512 = "cfce0bdcf6d4599c7b96bccd9fd1390bfb3645db9276a369a30760ce6819850aaa4251869e6bd3c5d8582ea3728b920762c5f16f7ce12ce151c3e74327b8c811";
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = version;
+-    hash = "sha256-EzVMTJaxPeIOJUdwmaShMLEe1XQcJx+0i1Rl0ILi5+c=";
++    hash = "sha256-TxNJpHQc18VVEnETNGpDSOn5yh+vHRyha8wXfipyyII=";
    };
  
-   meta = {
+-  cargoHash = "sha256-ze82Iu2lH0n3ucKibLu3/VWMaaDWhs0oFFe/na2GbmY=";
++  cargoHash = "sha256-UBzngkgfTObhoh9MSq80gZqpJtmB6hFDtW2dYuGgQB4=";
+ 
+   doCheck = false; # there are no cli tests
+   cargoBuildFlags = [
