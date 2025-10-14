@@ -1,49 +1,38 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/32] fb303: 2025.09.15.00 -> 2025.10.13.00
+Subject: [PATCH 1/1] hasura-cli: 2.48.5 -> 2.48.6
 Date: Tue, 14 Oct 2025 20:04:29 +0000
-Message-ID: <452043.patch.516d02b8ca67@nixpkgs.nixlore.dev>
-In-Reply-To: <452043@nixpkgs.nixlore.dev>
-References: <452043@nixpkgs.nixlore.dev>
+Message-ID: <452045.patch.60a6cbf561cb@nixpkgs.nixlore.dev>
+In-Reply-To: <452045@nixpkgs.nixlore.dev>
+References: <452045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/516d02b8ca67389f5ff1ad0bf6ef9e10d2a17c63
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452045/commits/60a6cbf561cb12f4455a6bf63553dbf6e60b3799
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/fb303/compare/v2025.09.15.00...v2025.10.13.00
 ---
- pkgs/by-name/fb/fb303/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/hasura-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index 6c5017bde61b..8e607283bd85 100644
---- a/pkgs/by-name/fb/fb303/package.nix
-+++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/ha/hasura-cli/package.nix b/pkgs/by-name/ha/hasura-cli/package.nix
+index 0410c9b6b207..32ab0574f716 100644
+--- a/pkgs/by-name/ha/hasura-cli/package.nix
++++ b/pkgs/by-name/ha/hasura-cli/package.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fb303";
--  version = "2025.09.15.00";
-+  version = "2025.10.13.00";
+ buildGoModule rec {
+   pname = "hasura";
+-  version = "2.48.5";
++  version = "2.48.6";
  
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "fb303";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6suO1SE8+WASQiHLtiieu3nrjEYqSPnKxw7nHkQ4br0=";
-+    hash = "sha256-IF3fQY8QfDBo8DoLFIFuZD8OgrrJfXLXDgFcsD1CmaY=";
+   src = fetchFromGitHub {
+     owner = "hasura";
+     repo = "graphql-engine";
+     rev = "v${version}";
+-    sha256 = "sha256-3mKwhRDmsI2fo5hd6DM3/+Nmf4eOswE2RUcOieOeSCE=";
++    sha256 = "sha256-99HxAjqZQ4GtUR4F7EbVNKT7BI9AHm0uj54XgZZC2Lc=";
    };
+   modRoot = "./cli";
  
-   patches = [
-@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-       kylesferrazza
-       emily
-       techknowlogick
-+      lf-
-     ];
-   };
- })
