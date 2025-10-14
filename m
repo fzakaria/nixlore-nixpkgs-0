@@ -1,17 +1,37 @@
-From: "0xzer0x" <0xzer0x@users.noreply.github.com>
+From: "Fr4nk1inCs" <Fr4nk1inCs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-pray: init at 0.1.13
-Date: Tue, 14 Oct 2025 12:55:16 +0000
-Message-ID: <451927.rc2429061215@nixpkgs.nixlore.dev>
-In-Reply-To: <451927.rc2428914028@nixpkgs.nixlore.dev>
-References: <451927@nixpkgs.nixlore.dev> <451927.rc2428914028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix keytar issue on darwin
+Date: Tue, 14 Oct 2025 12:57:35 +0000
+Message-ID: <451937.c3401677568@nixpkgs.nixlore.dev>
+In-Reply-To: <451937@nixpkgs.nixlore.dev>
+References: <451937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451927#discussion_r2429061215
-X-GitHub-Login: 0xzer0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451937#issuecomment-3401677568
+X-GitHub-Login: Fr4nk1inCs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-pray/package.nix b/pkgs/by-name/go/go-pray/package.nix
+## `nixpkgs-review` result
 
-Build commit is not required but build time is required to have a value in order not to break `version` subcommand.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451937`
+Commit: [`9347da846b826c0a617176693cb923b644e78de6`](https://github.com/NixOS/nixpkgs/commit/9347da846b826c0a617176693cb923b644e78de6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9347da846b826c0a617176693cb923b644e78de6..pull/451937/head))
+Merge: [`6f23d017351aea074d492ed3ba7100120bcb8250`](https://github.com/NixOS/nixpkgs/commit/6f23d017351aea074d492ed3ba7100120bcb8250)
+
+Logs: https://github.com/Fr4nk1inCs/nixpkgs-review-gha/actions/runs/18496866446
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
