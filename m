@@ -1,16 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.4.4 -> 10.5.0
-Date: Tue, 14 Oct 2025 07:08:28 +0000
-Message-ID: <451733.c3400408913@nixpkgs.nixlore.dev>
-In-Reply-To: <451733@nixpkgs.nixlore.dev>
-References: <451733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltex-ls-plus: 18.5.1 -> 18.6.0
+Date: Tue, 14 Oct 2025 07:09:17 +0000
+Message-ID: <451786.r3334189236@nixpkgs.nixlore.dev>
+In-Reply-To: <451786@nixpkgs.nixlore.dev>
+References: <451786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451733#issuecomment-3400408913
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451786#pullrequestreview-3334189236
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem might be that they ran the tests on Darwin with the sandbox enabled.
-Last I checked, the tests worked on Darwin without the sandbox. Enabling the sandbox on Darwin is generally not recommended AFAIK and causes many build failures.
+Approved.
+
+Was able to build it and run it in `neovim` to get LSP completion
+
+Reviewed-by: FirelightFlagboy <FirelightFlagboy@users.noreply.github.com>
