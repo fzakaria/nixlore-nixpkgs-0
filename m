@@ -1,28 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speakeasy-cli: init at 1.636.3
-Date: Tue, 14 Oct 2025 08:06:47 +0000
-Message-ID: <451628.rc2428278608@nixpkgs.nixlore.dev>
-In-Reply-To: <451628.rc2426315199@nixpkgs.nixlore.dev>
-References: <451628@nixpkgs.nixlore.dev> <451628.rc2426315199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s_1_34: init at 1.34.1+k3s1
+Date: Tue, 14 Oct 2025 08:10:22 +0000
+Message-ID: <451748.r3334403915@nixpkgs.nixlore.dev>
+In-Reply-To: <451748@nixpkgs.nixlore.dev>
+References: <451748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451628#discussion_r2428278608
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451748#pullrequestreview-3334403915
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speakeasy-cli/package.nix b/pkgs/by-name/sp/speakeasy-cli/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm 755 ./speakeasy $out/bin/speakeasy
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru = {
-> +    sources = {
+Approved.
 
-This is done in the recent commit, please start another conversation if any issues.
-Tests are not needed, but I have converted to `finalAttrs` so tests shouldn't be hard to do if necessary if needed for nixostests.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
