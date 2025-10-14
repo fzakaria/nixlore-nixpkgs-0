@@ -1,44 +1,22 @@
-From: "Ivy Pierlot" <ivyp@outlook.com.au>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildEnv: change pathsToLink to json decoding
-Date: Tue, 14 Oct 2025 05:22:51 +0000
-Message-ID: <451871.patch.fbe214434a67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: allow spaces in pathsToLink
+Date: Tue, 14 Oct 2025 05:23:16 +0000
+Message-ID: <451871.r3333942288@nixpkgs.nixlore.dev>
 In-Reply-To: <451871@nixpkgs.nixlore.dev>
 References: <451871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451871/commits/fbe214434a678004f8631a8f893d5c089e534db9
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451871#pullrequestreview-3333942288
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/buildenv/builder.pl  | 2 +-
- pkgs/build-support/buildenv/default.nix | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
-index f2fdf36f79e5..f66acf3d5e75 100755
---- a/pkgs/build-support/buildenv/builder.pl
-+++ b/pkgs/build-support/buildenv/builder.pl
-@@ -15,7 +15,7 @@ $SIG{__DIE__}  = sub { die "pkgs.buildEnv error: ", @_ };
- my $out = $ENV{"out"};
- my $extraPrefix = $ENV{"extraPrefix"};
- 
--my @pathsToLink = split ' ', $ENV{"pathsToLink"};
-+my @pathsToLink = @{decode_json $ENV{"pathsToLinkJSON"}};
- 
- sub isInPathsToLink($path) {
-     $path = "/" if $path eq "";
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index dbeb2a629f20..5996239a16b4 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -105,6 +105,7 @@ lib.makeOverridable (
-           nativeBuildInputs
-           buildInputs
-           ;
-+        pathsToLinkJSON = builtins.toJSON pathsToLink;
-         pkgs = builtins.toJSON chosenOutputs;
-         extraPathsFrom = lib.optional includeClosures (writeClosure pathsForClosure);
-         preferLocalBuild = true;
+The PR's base branch is set to `master`, but 23 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 7aea249c7bf7b162bb4728714b38ce394a0e0ba9 9a9c9c0797af94860478acf585961d5bb02045b5
+  git push --force-with-lease
+  ```
