@@ -1,20 +1,19 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/43] nixos/pgadmin: Enable MountAPIVFS hardening in service config
-Date: Tue, 14 Oct 2025 04:44:18 +0000
-Message-ID: <451864.patch.915cb926cf07@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/43] nixos/pgadmin: Enable PrivateUsers hardening in service config
+Date: Tue, 14 Oct 2025 04:44:19 +0000
+Message-ID: <451864.patch.f0f0fcee17a3@nixpkgs.nixlore.dev>
 In-Reply-To: <451864@nixpkgs.nixlore.dev>
 References: <451864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/915cb926cf07e93f92bf8c5f80a58086adaf901e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/f0f0fcee17a3c1165b17394484b4c2bd9dd688e5
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This setting is already implied by others, but add it for completeness
-as well. For documentation see
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#MountAPIVFS=
+For documentation see
+https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#PrivateUsers=
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
@@ -22,14 +21,14 @@ Signed-off-by: Felix Singer <felixsinger@posteo.net>
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
-index 07c727a773ea..4a5f34ab084b 100644
+index 4a5f34ab084b..981ae1518b57 100644
 --- a/nixos/modules/services/admin/pgadmin.nix
 +++ b/nixos/modules/services/admin/pgadmin.nix
-@@ -234,6 +234,7 @@ in
-         CapabilityBoundingSet = "";
-         LockPersonality = true;
-         MemoryDenyWriteExecute = true;
-+        MountAPIVFS = true;
-         NoNewPrivileges = true;
+@@ -239,6 +239,7 @@ in
          PrivateDevices = true;
          PrivateMounts = true;
+         PrivateTmp = true;
++        PrivateUsers = true;
+         ProtectClock = true;
+         ProtectControlGroups = true;
+         ProtectHome = true;
