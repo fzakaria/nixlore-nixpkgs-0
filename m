@@ -1,50 +1,24 @@
-From: "Gurjaka" <Gurjaka@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antlr4_{9,10,11}.runtime.cpp: fix build
-Date: Tue, 14 Oct 2025 18:54:51 +0000
-Message-ID: <451891.c3403183976@nixpkgs.nixlore.dev>
-In-Reply-To: <451891@nixpkgs.nixlore.dev>
-References: <451891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.10.12 -> 0.10.14
+Date: Tue, 14 Oct 2025 18:55:55 +0000
+Message-ID: <451585.c3403187019@nixpkgs.nixlore.dev>
+In-Reply-To: <451585@nixpkgs.nixlore.dev>
+References: <451585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451891#issuecomment-3403183976
-X-GitHub-Login: Gurjaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451585#issuecomment-3403187019
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on platform `x86_64-linux`:
-```bash
-gurami on desktop ~ took 0s 
-✗ nix build github:aaronjheng/nixpkgs/antlr4#antlr4_11
+OK so the relevant error is
+```
+logseq> npm error In file included from ../src/electron-deeplink.mm:1:
+logseq> npm error /nix/build/nix-16699-2790092290/source/static/node_modules/node-addon-api/napi.h:843:39: error: in-class initializer for static data member is not a constant expression
+logseq> npm error   843 |     static const napi_typedarray_type unknown_array_type = static_cast<napi_typedarray_type>(-1);
+logseq> npm error       |                                       ^                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+and it looks like the same thing as https://github.com/nixos/nixpkgs/issues/449891.
 
-gurami on desktop ~ took 48s 
-➜ ./result/bin/antlr 
-ANTLR Parser Generator  Version 4.11.1
- -o ___              specify output directory where all output is generated
- -lib ___            specify location of grammars, tokens files
- -atn                generate rule augmented transition network diagrams
- -encoding ___       specify grammar file encoding; e.g., euc-jp
- -message-format ___ specify output style for messages in antlr, gnu, vs2005
- -long-messages      show exception details when available for errors and warnings
- -listener           generate parse tree listener (default)
- -no-listener        don't generate parse tree listener
- -visitor            generate parse tree visitor
- -no-visitor         don't generate parse tree visitor (default)
- -package ___        specify a package/namespace for the generated code
- -depend             generate file dependencies
- -D<option>=value    set/override a grammar-level option
- -Werror             treat warnings as errors
- -XdbgST             launch StringTemplate visualizer on generated code
- -XdbgSTWait         wait for STViz to close before continuing
- -Xforce-atn         use the ATN simulator for all predictions
- -Xlog               dump lots of logging info to antlr-timestamp.log
- -Xexact-output-dir  all output goes into -o dir regardless of paths/package
-```
-Nixpkgs-review output:
-```bash
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/451891
---------- Report for 'x86_64-linux' ---------
-4 packages built:
-luaformatter mysql-shell mysql-shell-innovation nixpkgs-manual
-```
+So it probably used to work on darwin but got broken by clang update, not logseq update
