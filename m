@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "0xzer0x" <0xzer0x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: envoy
-Date: Sat, 11 Oct 2025 21:22:08 +0000
-Message-ID: <438433.c3393666773@nixpkgs.nixlore.dev>
-In-Reply-To: <438433@nixpkgs.nixlore.dev>
-References: <438433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go-pray: init at 0.1.13
+Date: Tue, 14 Oct 2025 11:11:50 +0000
+Message-ID: <438249.closed.1760440310@nixpkgs.nixlore.dev>
+In-Reply-To: <438249@nixpkgs.nixlore.dev>
+References: <438249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438433#issuecomment-3393666773
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438249
+X-GitHub-Login: 0xzer0x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has a tendency to break quite often, since the FOD isn't unstable again. I'll try and find some time to work on it.
+Closed without merging.
