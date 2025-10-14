@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FawazTirmizi" <FawazTirmizi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pike: 8.0.2026 -> 8.0.2030
-Date: Tue, 14 Oct 2025 17:24:34 +0000
-Message-ID: <452006.patch.dc305479454e@nixpkgs.nixlore.dev>
-In-Reply-To: <452006@nixpkgs.nixlore.dev>
-References: <452006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_lattice-diamond_3.10_=E2=86=92_3.14?=
+Date: Tue, 14 Oct 2025 17:25:10 +0000
+Message-ID: <452007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452006/commits/dc305479454e561be07a874cdb88d737376e858d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452007
+X-GitHub-Login: FawazTirmizi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pike/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-index 6953aef913f6..f48aa2006b1f 100644
---- a/pkgs/by-name/pi/pike/package.nix
-+++ b/pkgs/by-name/pi/pike/package.nix
-@@ -120,13 +120,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pike";
--  version = "8.0.2026";
-+  version = "8.0.2030";
- 
-   src = fetchFromGitHub {
-     owner = "pikelang";
-     repo = "Pike";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ttEEY1l2Bfz8Qfi6x3CDeJOxEajzookd8WfnFbN/vro=";
-+    hash = "sha256-DFEmO4Au2qSw+/Jmbnl6XZtfvWwmv0uWzwgQn4dRtNw=";
-   };
- 
-   nativeBuildInputs = [
+- Stable (25.05)
+
+### Package name
+
+lattice-diamond
+
+### Upstream version
+
+3.14
+
+### Nixpkgs version
+
+3.10
+
+### Changelog
+
+https://www.latticesemi.com/Products/DesignSoftwareAndIP/FPGAandLDS/LatticeDiamond/DiamondVersionHistory
+
+### Additional context
+
+3.10 does not appear to be available through Lattice's website anymore. Additionally, 3.14 is now provided as a `.run` file instead of a `.rpm`.
+
+### Notify maintainers
+
+
+@q3k 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/452007
