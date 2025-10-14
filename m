@@ -1,17 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.sh (march)
-Date: Tue, 14 Oct 2025 19:05:20 +0000
-Message-ID: <451983.c3403213697@nixpkgs.nixlore.dev>
-In-Reply-To: <451983@nixpkgs.nixlore.dev>
-References: <451983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evil-winrm: 3.5 -> 3.7, fix kerberos issue, add ssl provider support
+Date: Tue, 14 Oct 2025 19:05:28 +0000
+Message-ID: <452021.c3403214075@nixpkgs.nixlore.dev>
+In-Reply-To: <452021@nixpkgs.nixlore.dev>
+References: <452021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451983#issuecomment-3403213697
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452021#issuecomment-3403214075
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are not building python3.12, but rather the sh library.
-
-I'm inclined to send you upstream with these issue.
+@fabaff @iynaix 
+Sorry about the awkward **tag**. Could you review the PR and let me know if I need to correct anything?
