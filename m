@@ -1,58 +1,49 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rocmPackages.meta: clean up
-Date: Tue, 14 Oct 2025 16:05:17 +0000
-Message-ID: <451987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rocmPackages.meta: inline attrPaths json binding
+Date: Tue, 14 Oct 2025 16:05:18 +0000
+Message-ID: <451987.patch.dfbc452cd643@nixpkgs.nixlore.dev>
+In-Reply-To: <451987@nixpkgs.nixlore.dev>
+References: <451987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451987/commits/dfbc452cd643bae4b5647e781209054eb932dd19
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Todo
-
-- [x] Check if any of the symlinkJoins are seeing usage in code search on popular code forges
-  - If yes may want to retain / warn / alias instead
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/rocm-modules/6/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451987
-base-commit: 3faf92ef0130c7229af896514044608e7f9a37b7
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index c57c0dbbea2d..17dbee3eb545 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -251,15 +251,15 @@ let
+       # Don't put these into `propagatedBuildInputs` unless you want PATH/PYTHONPATH issues!
+       # See: https://rocm.docs.amd.com/en/docs-5.7.1/_images/image.004.png
+       # See: https://rocm.docs.amd.com/en/docs-5.7.1/deploy/linux/os-native/package_manager_integration.html
+-      meta = with self; rec {
++      meta = {
+         # eval all pkgsRocm release attrs with
+         # nix-eval-jobs --force-recurse pkgs/top-level/release.nix -I . --select "p: p.pkgsRocm" --no-instantiate
+-        release-attrPaths = (builtins.fromJSON (builtins.readFile ./release-attrPaths.json)).attrPaths;
+         release-packagePlatforms =
+           let
+             platforms = [
+               "x86_64-linux"
+             ];
++            attrPaths = (builtins.fromJSON (builtins.readFile ./release-attrPaths.json)).attrPaths;
+           in
+           lib.foldl' (
+             acc: path:
+@@ -267,7 +267,7 @@ let
+               lib.recursiveUpdate acc (lib.setAttrByPath (lib.splitString "." path) platforms)
+             else
+               acc
+-          ) { } self.meta.release-attrPaths;
++          ) { } attrPaths;
+ 
+         rocm-developer-tools = symlinkJoin {
+           name = "rocm-developer-tools-meta";
