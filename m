@@ -1,16 +1,17 @@
-From: "nmrshll" <nmrshll@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vscode-extensions.vadimcn.vscode-lldb
-Date: Tue, 14 Oct 2025 19:15:51 +0000
-Message-ID: <451800.c3403243983@nixpkgs.nixlore.dev>
-In-Reply-To: <451800@nixpkgs.nixlore.dev>
-References: <451800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix keytar issue on darwin
+Date: Tue, 14 Oct 2025 19:16:41 +0000
+Message-ID: <451937.r3337085599@nixpkgs.nixlore.dev>
+In-Reply-To: <451937@nixpkgs.nixlore.dev>
+References: <451937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451800#issuecomment-3403243983
-X-GitHub-Login: nmrshll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451937#pullrequestreview-3337085599
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[These changes](https://github.com/NixOS/nixpkgs/pull/451992) fixed a very similar issue from clang / keytar, that affected another vscode extension (rust-analyzer).
-Seems like the main change was reverting to clang_20 on `aarch64-darwin`, since clang_21 seems to break the build for now
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
