@@ -1,50 +1,31 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/43] nixos/btrfs: Add option to limit scrub throughput
-Date: Tue, 14 Oct 2025 04:44:15 +0000
-Message-ID: <451864.patch.e07671cc0d1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/43] nixos/pgadmin: Ensure proper permissions for logs directory
+Date: Tue, 14 Oct 2025 04:44:16 +0000
+Message-ID: <451864.patch.1d4169943133@nixpkgs.nixlore.dev>
 In-Reply-To: <451864@nixpkgs.nixlore.dev>
 References: <451864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/e07671cc0d1f4c40ea1c5f9685275b16ba28a8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/1d41699431339707346c81042ac2d316ff617532
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- nixos/modules/tasks/filesystems/btrfs.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ nixos/modules/services/admin/pgadmin.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-index 92d5ffd00d6f..9d3039fccbfb 100644
---- a/nixos/modules/tasks/filesystems/btrfs.nix
-+++ b/nixos/modules/tasks/filesystems/btrfs.nix
-@@ -65,6 +65,16 @@ in
-         '';
-       };
- 
-+      limit = mkOption {
-+        default = null;
-+        type = types.nullOr (types.strMatching "[0-9]+[KMGT]?");
-+        example = "100M";
-+        description = ''
-+          The scrub throughput limit applied on all scrubbed filesystems.
-+          The value is bytes per second, and accepts the usual KMGT prefixes.
-+        '';
-+      };
-+
-     };
-   };
- 
-@@ -185,7 +195,9 @@ in
-                 Type = "simple";
-                 Nice = 19;
-                 IOSchedulingClass = "idle";
--                ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${fs}";
-+                ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${
-+                  lib.optionalString (cfgScrub.limit != null) "--limit ${cfgScrub.limit}"
-+                } ${fs}";
-                 # if the service is stopped before scrub end, cancel it
-                 ExecStop = pkgs.writeShellScript "btrfs-scrub-maybe-cancel" ''
-                   (${pkgs.btrfs-progs}/bin/btrfs scrub status ${fs} | ${pkgs.gnugrep}/bin/grep finished) || ${pkgs.btrfs-progs}/bin/btrfs scrub cancel ${fs}
+diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
+index 0fbc6a19a814..b6027203202a 100644
+--- a/nixos/modules/services/admin/pgadmin.nix
++++ b/nixos/modules/services/admin/pgadmin.nix
+@@ -222,6 +222,7 @@ in
+         User = "pgadmin";
+         DynamicUser = true;
+         LogsDirectory = "pgadmin";
++        LogsDirectoryMode = "750";
+         StateDirectory = "pgadmin";
+         ExecStart = "${cfg.package}/bin/pgadmin4";
+         LoadCredential = [
