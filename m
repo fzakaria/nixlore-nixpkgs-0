@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubefirst: 2.10.1 -> 2.10.2
-Date: Tue, 14 Oct 2025 01:35:33 +0000
-Message-ID: <451839.patch.52c3dae273ea@nixpkgs.nixlore.dev>
-In-Reply-To: <451839@nixpkgs.nixlore.dev>
-References: <451839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.33.2 -> 2.34.3
+Date: Tue, 14 Oct 2025 01:38:39 +0000
+Message-ID: <451631.c3399650982@nixpkgs.nixlore.dev>
+In-Reply-To: <451631@nixpkgs.nixlore.dev>
+References: <451631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451839/commits/52c3dae273eafeb98c556c76b6dd692061320d7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451631#issuecomment-3399650982
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubefirst/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubefirst/package.nix b/pkgs/by-name/ku/kubefirst/package.nix
-index 5f5161b6aa61..5eacae3c838c 100644
---- a/pkgs/by-name/ku/kubefirst/package.nix
-+++ b/pkgs/by-name/ku/kubefirst/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "kubefirst";
--  version = "2.10.1";
-+  version = "2.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "konstructio";
-     repo = "kubefirst";
-     tag = "v${version}";
--    hash = "sha256-/DmYPxnqAoCPXjkaYTj1iYliNfqyqrDrChU6fCbbCkk=";
-+    hash = "sha256-AjVShJEsZczDc0iD4RWF0Q+xlhN/bkl4ESh+ESoxejM=";
-   };
- 
-   vendorHash = "sha256-1u34cuPUY/5fYd073UhRUu/5/1nhPadTI06+3o+uE7w=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451631`
+Commit: [`8501e4c83b28ae792008224398f70d6ba52f71dc`](https://github.com/NixOS/nixpkgs/commit/8501e4c83b28ae792008224398f70d6ba52f71dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8501e4c83b28ae792008224398f70d6ba52f71dc..pull/451631/head))
+Merge: [`c7097fd0c7160326b0e6c3ae37d83e39b736860e`](https://github.com/NixOS/nixpkgs/commit/c7097fd0c7160326b0e6c3ae37d83e39b736860e)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480837995
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitrise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitrise
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bitrise
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bitrise
