@@ -1,55 +1,85 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfire: init at 5.0.2
-Date: Tue, 14 Oct 2025 04:55:05 +0000
-Message-ID: <451865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfire: init at 5.0.2
+Date: Tue, 14 Oct 2025 04:55:06 +0000
+Message-ID: <451865.patch.0f5a6abff280@nixpkgs.nixlore.dev>
+In-Reply-To: <451865@nixpkgs.nixlore.dev>
+References: <451865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451865/commits/0f5a6abff2803b1cc812481b68ba0055930aee4b
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Homepage: https://github.com/igniterealtime/Openfire
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/op/openfire/package.nix | 57 ++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/op/openfire/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451865
-base-commit: 9b2025ae332b673527d421e0e59d017fc49219ce
+diff --git a/pkgs/by-name/op/openfire/package.nix b/pkgs/by-name/op/openfire/package.nix
+new file mode 100644
+index 000000000000..605eca0caca6
+--- /dev/null
++++ b/pkgs/by-name/op/openfire/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  maven,
++  fetchFromGitHub,
++  jdk_headless,
++  makeWrapper,
++}:
++maven.buildMavenPackage rec {
++  pname = "openfire";
++  version = "5.0.2";
++
++  src = fetchFromGitHub {
++    owner = "igniterealtime";
++    repo = "Openfire";
++    tag = "v${version}";
++    hash = "sha256-VwHDujd3A2f1MtLnbmg6Zp9ITKumg7idQ2RC+gioErU=";
++  };
++
++  mvnJdk = jdk_headless;
++  mvnHash = "sha256-chUGNP0h9Qpxa3Rfc7awHY3BtLsi0S/Ps3T7p4/QiGs=";
++
++  # some deps require internet for tests
++  mvnParameters = "-Dmaven.test.skip";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,opt}
++
++    cp -R ./distribution/target/distribution-base/* $out/opt
++    ln -s $out/opt/lib $out/lib
++
++    for file in openfire.sh openfirectl; do
++      wrapProgram $out/opt/bin/$file \
++        --set JAVA_HOME ${jdk_headless.home}
++
++      install -Dm555 $out/opt/bin/$file -t $out/bin
++    done
++
++    # Used to determine if the Openfire state directory needs updating
++    echo ${version} > $out/opt/version
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "XMPP server licensed under the Open Source Apache License";
++    homepage = "https://github.com/igniterealtime/Openfire";
++    changelog = "https://github.com/igniterealtime/Openfire/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.all;
++    teams = with lib.teams; [ ngi ];
++    mainProgram = "openfire";
++  };
++}
