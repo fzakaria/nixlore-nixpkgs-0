@@ -1,31 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdr-j-fm: fix unstable version attribute
-Date: Tue, 14 Oct 2025 18:16:12 +0000
-Message-ID: <452016.patch.dfba9958f377@nixpkgs.nixlore.dev>
-In-Reply-To: <452016@nixpkgs.nixlore.dev>
-References: <452016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: set proper derivation names for various tests
+Date: Tue, 14 Oct 2025 18:17:23 +0000
+Message-ID: <452014.c3403074183@nixpkgs.nixlore.dev>
+In-Reply-To: <452014@nixpkgs.nixlore.dev>
+References: <452014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452016/commits/dfba9958f377aa705593f5759ba21c8b7bf60109
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452014#issuecomment-3403074183
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdr-j-fm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-index cc588fdff082..14c004121597 100644
---- a/pkgs/by-name/sd/sdr-j-fm/package.nix
-+++ b/pkgs/by-name/sd/sdr-j-fm/package.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdr-j-fm";
--  version = "3.20-2025-10-07";
-+  version = "3.20-unstable-2025-10-07";
- 
-   src = fetchFromGitHub {
-     owner = "JvanKatwijk";
+Please drop the incus tests from this list. The all test is the only one that is really needed to be run anyway, as the rest only exist for more targeted testing in passthru tests. I’ve also been making progress on a big rewrite and would rather not rebase again for this change. I’ll look into including this in my refactor.
