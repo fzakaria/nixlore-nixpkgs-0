@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] vscode-extensions.danielsanmedium.dscodegpt: 3.14.124 -> 3.14.135
-Date: Tue, 14 Oct 2025 20:04:04 +0000
-Message-ID: <452043.patch.903d939ac5fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] vscode-extensions.bradlc.vscode-tailwindcss: 0.14.27 -> 0.14.28
+Date: Tue, 14 Oct 2025 20:04:05 +0000
+Message-ID: <452043.patch.bfc154265015@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/903d939ac5fb4bbf2f2dca8f5579597610f5f2c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/bfc154265015b4123e9f126c01fd97536434c1a0
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9a962cd3935f..75ed70c670af 100644
+index 9a962cd3935f..b7238c8c76a9 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1152,8 +1152,8 @@ let
+@@ -771,8 +771,8 @@ let
          mktplcRef = {
-           publisher = "DanielSanMedium";
-           name = "dscodegpt";
--          version = "3.14.124";
--          hash = "sha256-WAafRTdaAujaCR3EAHAE3dNoxhOeEkiJF2M3sZGb4o4=";
-+          version = "3.14.135";
-+          hash = "sha256-y7qfBzXqyGrZXrpIkbMA1TDEQsKcfPCLmllypNu51G0=";
+           name = "vscode-tailwindcss";
+           publisher = "bradlc";
+-          version = "0.14.27";
+-          hash = "sha256-3OcEKPdwRispdS1Jz3ldbJ15GAvsq975lLjOHMKVgPo=";
++          version = "0.14.28";
++          hash = "sha256-xq12b0i0TsYZ5XxF1t9c2YrV7wAROjEjdLgBg3ZaLi0=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DanielSanMedium.dscodegpt/changelog";
+           changelog = "https://marketplace.visualstudio.com/items/bradlc.vscode-tailwindcss/changelog";
