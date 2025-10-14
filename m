@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Tue, 14 Oct 2025 17:42:32 +0000
-Message-ID: <448315.c3402966646@nixpkgs.nixlore.dev>
-In-Reply-To: <448315@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.2.2 -> 2025.2.3
+Date: Tue, 14 Oct 2025 17:42:59 +0000
+Message-ID: <448262.c3402967924@nixpkgs.nixlore.dev>
+In-Reply-To: <448262@nixpkgs.nixlore.dev>
+References: <448262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#issuecomment-3402966646
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448262#issuecomment-3402967924
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking your :+1: reaction as an approval, merging.
+Closing in favor of: https://github.com/NixOS/nixpkgs/pull/451104
