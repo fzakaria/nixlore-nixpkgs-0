@@ -1,31 +1,57 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ollama: update `ldFlags`, remove `-s` and `-w`
-Date: Tue, 14 Oct 2025 16:46:50 +0000
-Message-ID: <452000.patch.1efb8baaa2a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ollama: use `versionCheckHook`
+Date: Tue, 14 Oct 2025 16:46:51 +0000
+Message-ID: <452000.patch.0c0e9f4c8ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <452000@nixpkgs.nixlore.dev>
 References: <452000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452000/commits/1efb8baaa2a8ccf836b2387d0dc40a4a1f15cc7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452000/commits/0c0e9f4c8ae2395b8140d7a94812469880126f60
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ol/ollama/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ol/ollama/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index b334721aad47..9bc1831f69e9 100644
+index 9bc1831f69e9..3bb160cf6bc2 100644
 --- a/pkgs/by-name/ol/ollama/package.nix
 +++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -213,8 +213,6 @@ goBuild (finalAttrs: {
-     '';
+@@ -19,9 +19,11 @@
+   autoAddDriverRunpath,
+   apple-sdk_15,
  
-   ldflags = [
--    "-s"
--    "-w"
-     "-X=github.com/ollama/ollama/version.Version=${finalAttrs.version}"
-     "-X=github.com/ollama/ollama/server.mode=release"
-   ];
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++
+   # passthru
+   nixosTests,
+-  testers,
+   ollama,
+   ollama-rocm,
+   ollama-cuda,
+@@ -234,13 +236,17 @@ goBuild (finalAttrs: {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++  versionCheckKeepEnvironment = "HOME";
++  versionCheckProgramArg = "--version";
++
+   passthru = {
+     tests = {
+       inherit ollama;
+-      version = testers.testVersion {
+-        inherit (finalAttrs) version;
+-        package = ollama;
+-      };
+     }
+     // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+       inherit ollama-rocm ollama-cuda;
