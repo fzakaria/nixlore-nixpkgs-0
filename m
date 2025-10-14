@@ -1,24 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows: move eval from push to queue
-Date: Tue, 14 Oct 2025 11:43:33 +0000
-Message-ID: <451926.c3401382818@nixpkgs.nixlore.dev>
-In-Reply-To: <451926@nixpkgs.nixlore.dev>
-References: <451926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.json-repair: 0.51.0 -> 0.52.0; json-repair: init at 0.52.0
+Date: Tue, 14 Oct 2025 11:45:44 +0000
+Message-ID: <451895.c3401389606@nixpkgs.nixlore.dev>
+In-Reply-To: <451895@nixpkgs.nixlore.dev>
+References: <451895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926#issuecomment-3401382818
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451895#issuecomment-3401389606
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Running this in my fork also shows the first two differences between Lix and Nix:
-> 
-> * `tests.devShellTools.nixos`
-> 
-> * `tests.devShellTools.unstructuredDerivationInputEnv`
-> 
-> 
-> Both of these produce different hashes.
+That makes sense. This tool is designed to guess at how broken JSON is supposed to look. CrewAI is specifically testing for a specific result out of this package.
 
-These will be fixed in #451929. Exactly one of these cases that can be caught with this kind of Lix/Nix comparison test - Nixpkgs was using a builtin that was not available in all implementations and thus caused reproducibility issues.
+Upstream the CrewAI project has pinned their dependency to [version 0.25.2 of json-repair](https://github.com/crewAIInc/crewAI/blob/bf2e2a42da0b0563064fcf5d3eafdea50483483f/pyproject.toml#L35) so it's honestly surprising it hasn't broken long before this.
+
+Should this be considered a bug for json-repair or for crewai? I could update this PR to also suppress those failing downstream tests, but I don't know that product to verify if it's breaking anything.
