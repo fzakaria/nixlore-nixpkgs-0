@@ -1,80 +1,90 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.reflink-copy: init at 0.3.3
-Date: Tue, 14 Oct 2025 09:39:09 +0000
-Message-ID: <451915.patch.fdb77670d937@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nemorosa: init at 0.3.0
+Date: Tue, 14 Oct 2025 09:39:10 +0000
+Message-ID: <451915.patch.32257c8e85cc@nixpkgs.nixlore.dev>
 In-Reply-To: <451915@nixpkgs.nixlore.dev>
 References: <451915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915/commits/fdb77670d937a2b1e2755084b761e72b87e3b320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915/commits/32257c8e85cc1d07f3658916aef3816c84956aac
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/reflink-copy/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/reflink-copy/default.nix
+ pkgs/by-name/ne/nemorosa/package.nix | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nemorosa/package.nix
 
-diff --git a/pkgs/development/python-modules/reflink-copy/default.nix b/pkgs/development/python-modules/reflink-copy/default.nix
+diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
 new file mode 100644
-index 000000000000..6c55782c880c
+index 000000000000..11f772be2daf
 --- /dev/null
-+++ b/pkgs/development/python-modules/reflink-copy/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/ne/nemorosa/package.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  rustPlatform,
-+  pytestCheckHook,
++  python3Packages,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "reflink-copy";
-+  version = "0.3.3";
++python3Packages.buildPythonApplication rec {
++  pname = "nemorosa";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "iterative";
-+    repo = "reflink-copy";
++    owner = "KyokoMiki";
++    repo = "nemorosa";
 +    tag = version;
-+    hash = "sha256-HxUAsqV5kjstfBfY/nEGJ3epUVT5WXoTqKerUggKDyo=";
++    hash = "sha256-UBvtff5fU3kH/+Kw426+yyoyJ3aASBIYDPX+X5jqkA8=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-TBKVf0kRRYn+1aYvhQHCHmJEsT0khFxp8iuyEWX9xyI=";
-+  };
++  # Upstream uses overly strict, fresh version specifiers
++  pythonRelaxDeps = true;
 +
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
++  # `build-system` requirements are seemingly not covered by pythonRelaxDeps
++  postPatch = ''
++    sed -i 's/requires = \["uv_build.*"\]/requires = ["uv_build"]/' pyproject.toml
++  '';
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = with python3Packages; [ uv-build ];
 +
-+  pythonImportsCheck = [ "reflink_copy" ];
++  dependencies =
++    with python3Packages;
++    [
++      aiolimiter
++      apscheduler
++      beautifulsoup4
++      defusedxml
++      deluge-client
++      fastapi
++      httpx
++      humanfriendly
++      msgspec
++      platformdirs
++      qbittorrent-api
++      reflink-copy
++      sqlalchemy
++      torf
++      transmission-rpc
++      uvicorn
++      uvloop
++    ]
++    ++ beautifulsoup4.optional-dependencies.lxml
++    ++ msgspec.optional-dependencies.yaml
++    ++ sqlalchemy.optional-dependencies.aiosqlite
++    ++ uvicorn.optional-dependencies.standard;
 +
-+  meta = with lib; {
-+    description = "Python wrapper for reflink_copy Rust library";
-+    homepage = "https://github.com/iterative/reflink-copy";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ambroisie ];
++  pythonImportsCheck = [ "nemorosa" ];
++
++  meta = {
++    description = "Specialized cross-seeding tool designed for music torrents";
++    homepage = "https://github.com/KyokoMiki/nemorosa";
++    changelog = "https://github.com/KyokoMiki/nemorosa/releases";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ ambroisie ];
++    mainProgram = "nemorosa";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4703021f89a8..d7ef12ad99d1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15833,6 +15833,8 @@ self: super: with self; {
- 
-   reflink = callPackage ../development/python-modules/reflink { };
- 
-+  reflink-copy = callPackage ../development/python-modules/reflink-copy { };
-+
-   refoss-ha = callPackage ../development/python-modules/refoss-ha { };
- 
-   regenmaschine = callPackage ../development/python-modules/regenmaschine { };
