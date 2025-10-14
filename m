@@ -1,59 +1,105 @@
-From: "NullCube" <nullcub3@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] jstest-gtk: 2018-07-10 -> 0.1.1-unstable-2025-04-03
-Date: Tue, 14 Oct 2025 20:04:00 +0000
-Message-ID: <452043.patch.2e5fa04839ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] python3Packages.snitun: 0.45.0 -> 0.45.1
+Date: Tue, 14 Oct 2025 20:04:01 +0000
+Message-ID: <452043.patch.fbc2f4ab43ec@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/2e5fa04839ceeb2252df6c67c420dcef1b941428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/fbc2f4ab43ec33ef5edfc64f8c53faa375da5322
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/jstest-gtk/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/NabuCasa/snitun/compare/0.45.0...0.45.1
 
-diff --git a/pkgs/by-name/js/jstest-gtk/package.nix b/pkgs/by-name/js/jstest-gtk/package.nix
-index 1e84825b98f3..d7c9cd7264c8 100644
---- a/pkgs/by-name/js/jstest-gtk/package.nix
-+++ b/pkgs/by-name/js/jstest-gtk/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
+Changelog: https://github.com/NabuCasa/snitun/releases/tag/0.45.1
+---
+ .../python-modules/snitun/default.nix         | 35 ++-----------------
+ 1 file changed, 3 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
+index a9726c37815c..06eb472ad17c 100644
+--- a/pkgs/development/python-modules/snitun/default.nix
++++ b/pkgs/development/python-modules/snitun/default.nix
+@@ -2,8 +2,6 @@
    lib,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   cmake,
-   pkg-config,
-   gtkmm3,
-@@ -11,13 +11,13 @@
+   stdenv,
+   aiohttp,
+-  async-timeout,
+-  attrs,
+   buildPythonPackage,
+   cryptography,
+   fetchFromGitHub,
+@@ -11,22 +9,19 @@
+   pytest-codspeed,
+   pytestCheckHook,
+   pythonAtLeast,
+-  pythonOlder,
+   setuptools,
+ }:
  
- stdenv.mkDerivation {
-   pname = "jstest-gtk";
--  version = "2018-07-10";
-+  version = "0.1.1-unstable-2025-04-03";
+ buildPythonPackage rec {
+   pname = "snitun";
+-  version = "0.45.0";
++  version = "0.45.1";
+   pyproject = true;
  
--  src = fetchFromGitLab {
--    owner = "jstest-gtk";
-+  src = fetchFromGitHub {
-+    owner = "Grumbel";
-     repo = "jstest-gtk";
--    rev = "62f6e2d7d44620e503149510c428df9e004c9f3b";
--    sha256 = "0icbbhrj5aqljhiavdy3hic60vp0zzfzyg0d6vpjaqkbzd5pv9d8";
-+    rev = "92bdf8e945a6d14fdd0aa6fa961f6da34f5ac810";
-+    sha256 = "sha256-ypGMxN0k+Y72Hjk5OKJMdc4mci38xg3DJYkboOpa/fs=";
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
+     owner = "NabuCasa";
+     repo = "snitun";
+     tag = version;
+-    hash = "sha256-LAl6En7qMiGeKciY6UIOgtfaCdHqx/T/ohv9vQvk9gE=";
++    hash = "sha256-luXv5J0PUvW+AGTecwkEq+qkG1N5Ja5NbBKJ3M6HC0I=";
    };
  
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation {
-       buttons and axis are pressed, a way to remap axis and buttons and a way
-       to calibrate your joystick.
-     '';
--    homepage = "https://jstest-gtk.gitlab.io/";
-+    homepage = "https://github.com/Grumbel/jstest-gtk";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ wucke13 ];
-     platforms = platforms.linux;
+   postPatch = ''
+@@ -38,8 +33,6 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     aiohttp
+-    async-timeout
+-    attrs
+     cryptography
+   ];
+ 
+@@ -49,35 +42,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # AssertionError: Expected 'fileno' to not have been called. Called 1 times.
+-    "test_client_stop_no_wait"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+     "test_multiplexer_data_channel_abort_full" # https://github.com/NabuCasa/snitun/issues/61
+     # port binding conflicts
+     "test_snitun_single_runner_timeout"
+     "test_snitun_single_runner_throttling"
+     # ConnectionResetError: [Errno 54] Connection reset by peer
+     "test_peer_listener_timeout"
+-  ]
+-  ++ lib.optionals (pythonAtLeast "3.12") [
+-    # blocking
+-    "test_flow_client_peer"
+-    "test_close_client_peer"
+-    "test_init_connector"
+-    "test_flow_connector"
+-    "test_close_connector_remote"
+-    "test_init_connector_whitelist"
+-    "test_init_multiplexer_server"
+-    "test_init_multiplexer_client"
+-    "test_init_multiplexer_server_throttling"
+-    "test_init_multiplexer_client_throttling"
+-    "test_multiplexer_ping"
+-    "test_multiplexer_ping_error"
+-    "test_multiplexer_init_channel_full"
+-    "test_multiplexer_close_channel_full"
+-    "test_init_dual_peer_with_multiplexer"
+   ];
+ 
+   pythonImportsCheck = [ "snitun" ];
