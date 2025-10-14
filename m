@@ -1,39 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rigour: 1.3.10 -> 1.3.11
-Date: Tue, 14 Oct 2025 21:45:06 +0000
-Message-ID: <452074.patch.df02dfae05d0@nixpkgs.nixlore.dev>
-In-Reply-To: <452074@nixpkgs.nixlore.dev>
-References: <452074@nixpkgs.nixlore.dev>
+Subject: nixos/refind: Broken with boot.loader.efi.canTouchEfiVariables = false
+Date: Tue, 14 Oct 2025 21:47:23 +0000
+Message-ID: <452075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452074/commits/df02dfae05d0cd2bb76b586adaf834bc3d7d9c4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452075
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rigour/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/rigour/default.nix b/pkgs/development/python-modules/rigour/default.nix
-index 7a137a560772..e9ab5a9c3685 100644
---- a/pkgs/development/python-modules/rigour/default.nix
-+++ b/pkgs/development/python-modules/rigour/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "rigour";
--  version = "1.3.10";
-+  version = "1.3.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "opensanctions";
-     repo = "rigour";
-     tag = "v${version}";
--    hash = "sha256-M3PfcfVz4oS3DloZB5Q78sIPDjinwZJJKketXcEp44o=";
-+    hash = "sha256-ahHrNky8dGcH8UmpnZ8avfzyrz5RIvsL9YOe4V8EeE4=";
-   };
- 
-   build-system = [
+- Unstable (25.11)
+
+### Describe the bug
+
+NixOS generations don't get shown I can boot into NixOS only because systemd-boot files weren't cleaned up:
+
+### Steps to reproduce
+```
+boot.loader.grub.enable = false;
+boot.loader.refind.enable = true;
+boot.loader.efi.canTouchEfiVariables = false;
+```
+### Expected behaviour
+
+NixOS generations are shown and I can boot into NixOS
+
+### Screenshots
+
+https://github.com/user-attachments/assets/bbe84921-4043-4a90-8f2d-2a27bb16b364
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+I suspect the cause is refind.conf being installed to `EFI/refind` while the .efi file is in `EFI/BOOT`.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.0-cachyos, NixOS, 25.11 (Xantusia), 25.11.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/pwvh4pv94rxnjcdqc9b8rg5kinki91ak-nixpkgs`
+
+### Notify maintainers
+
+@johnrtitor
+@RossComputerGuy
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/452075
