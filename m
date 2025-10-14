@@ -1,59 +1,206 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "Spencer Heywood" <github@heywoodlh.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: add intel gpu docs
-Date: Tue, 14 Oct 2025 20:16:19 +0000
-Message-ID: <452052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: add intel gpu docs
+Date: Tue, 14 Oct 2025 20:16:20 +0000
+Message-ID: <452052.patch.fbe127d64183@nixpkgs.nixlore.dev>
+In-Reply-To: <452052@nixpkgs.nixlore.dev>
+References: <452052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452052/commits/fbe127d6418372cfcfbd080fe0a2ecc0e7aeb626
 X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds documentation on how to use Intel GPUs in k3s on NixOS
-
-Related https://github.com/NixOS/nixpkgs/issues/288037
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/cluster/k3s/README.md          |   1 +
+ .../cluster/k3s/docs/examples/INTEL.md        | 168 ++++++++++++++++++
+ 2 files changed, 169 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
 
-@NixOS/k3s
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452052
-base-commit: 9c1567117434296aec8ea134afd13083c0d88d67
+diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+index dcc2bffcc69e..7ad2a4be131f 100644
+--- a/pkgs/applications/networking/cluster/k3s/README.md
++++ b/pkgs/applications/networking/cluster/k3s/README.md
+@@ -9,6 +9,7 @@ K3s is a simplified [Kubernetes](https://wiki.nixos.org/wiki/Kubernetes) version
+ ## Configuration Examples
+ 
+ * [Nvidia GPU Passthru](docs/examples/NVIDIA.md)
++* [Intel GPU Passthru](docs/examples/INTEL.md)
+ * [Storage Examples](docs/examples/STORAGE.md)
+ 
+ ## Cluster Maintenance and Troubleshooting
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md b/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
+new file mode 100644
+index 000000000000..467208b44457
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/k3s/docs/examples/INTEL.md
+@@ -0,0 +1,168 @@
++# Intel GPU Support in k3s
++
++This article makes the following assumptions:
++1. `services.k3s.enable` is already set to true
++2. The Linux kernel running is modern enough to support your GPU out of the box
++3. The desired driver is `i915` -- modify as needed for other drivers
++
++> Note: at the time of writing, the author was using an Intel Arc A770 in k3s. The majority of this guide likely should work on other Kubernetes distributions, and will likely work identically for integrated graphics capabilities.
++
++### Enable the Intel driver in NixOS
++
++Add the following NixOS configuration to enable the Intel driver (necessary on headless deployments):
++
++```
++services.xserver.videoDrivers = [ "i915" ];
++```
++
++After rebuilding the configuration, reboot the host for the GPU driver to be assigned to the GPU. Use the following command to ensure the GPU is using the i915 kernel:
++
++```
++sudo lspci -k
++```
++
++i.e. the output looks like this on a host with the Intel Arc A770:
++
++```
++❯ sudo lspci -k | grep -A 3 'Arc'
++03:00.0 VGA compatible controller: Intel Corporation DG2 [Arc A770] (rev 08)
++        Subsystem: ASRock Incorporation Device 6010
++        Kernel driver in use: i915
++        Kernel modules: i915, xe
++```
++
++## Install Intel Node Feature Discovery (NFD) in k3s
++
++Intel's device plugin for kubernetes provides Node Feature Discovery (NFD). NFD allows for GPU capabilities on a node to be automatically discovered if a discrete GPU is installed and the Intel drivers have been properly assigned.
++
++> Documentation for Intel NFD installation is here for reference: [Install with NFD](https://intel.github.io/intel-device-plugins-for-kubernetes/cmd/gpu_plugin/README.html#install-with-nfd)
++
++The following commands will install NFD in the cluster (assumes `curl`, `jq` and `kubectl` are all installed/configured):
++
++```
++# Use the latest release
++export LATEST_RELEASE=$(curl -s https://api.github.com/repos/intel/intel-device-plugins-for-kubernetes/releases/latest | jq -r '.tag_name')
++
++# Use Kustomize to deploy the configuration
++kubectl apply -k "https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/nfd?ref=$LATEST_RELEASE"
++kubectl apply -k "https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/nfd/overlays/node-feature-rules?ref=$LATEST_RELEASE"
++kubectl apply -k "https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/gpu_plugin/overlays/nfd_labeled_nodes?ref=$LATEST_RELEASE"
++```
++
++NFD should automatically apply relevant labels to your node. This can be verified with the following command:
++
++```
++kubectl get nodes -o yaml | grep gpu.intel.com | sort -u
++```
++
++Output should look similar to the following:
++
++```
++❯ kubectl get nodes -o yaml | grep gpu.intel.com | sort -u
++      gpu.intel.com/device-id.0300-56a0.count: "1"
++      gpu.intel.com/device-id.0300-56a0.present: "true"
++      gpu.intel.com/family: A_Series
++      gpu.intel.com/i915: "1"
++      gpu.intel.com/i915_monitoring: "0"
++      nfd.node.kubernetes.io/feature-labels: gpu.intel.com/device-id.0300-56a0.count,gpu.intel.com/device-id.0300-56a0.present,gpu.intel.com/family,intel.feature.node.kubernetes.io/gpu
++```
++
++> Note: `gpu.intel.com/i915: "1"` indicates only one pod can use the GPU -- see below for a fix.
++
++Now, GPU-enabled pods can be run with this configuration:
++
++```
++spec:
++  containers:
++    resources:
++      requests:
++        gpu.intel.com/i915: "1"
++      limits:
++        gpu.intel.com/i915: "1"
++```
++
++### Allowing more than one pod to use the GPU
++
++In the default configuration, only one pod can use the GPU. To enable multiple pods to use the GPU, apply the following Kustomize patch:
++
++```
++patches:
++- target:
++    kind: DaemonSet
++    name: intel-gpu-plugin
++  patch: |
++    - op: add
++      path: /spec/template/spec/containers/0/args
++      value:
++        - -shared-dev-num=10
++```
++
++Or, manually edit the `intel-gpu-plugin` DaemonSet to run with `-shared-dev-num=10` (or however many max pods can access the GPU), like so:
++
++```
++apiVersion: apps/v1
++kind: DaemonSet
++metadata:
++  name: intel-gpu-plugin
++spec:
++    spec:
++      containers:
++      - args:
++        - -shared-dev-num=10
++```
++
++Verify the number has been applied like so:
++
++```
++kubectl get nodes -o yaml | grep gpu.intel.com/i915 | sort -u
++```
++
++i.e. in this configuration, up to 10 pods can use the GPU:
++
++```
++❯ kubectl get nodes -o yaml | grep gpu.intel.com/i915 | sort -u
++    gpu.intel.com/i915: "10"
++```
++
++### Test pod
++
++This is a complete pod configuration for reference/testing:
++
++```
++---
++apiVersion: v1
++kind: Pod
++metadata:
++  name: intel-gpu-test
++  namespace: default
++spec:
++  containers:
++  - name: intel-gpu-test
++    image: docker.io/ubuntu:24.04
++    command: [ "/bin/bash", "-c", "--" ]
++    args: [ "while true; do sleep 30; done;" ]
++    resources:
++      requests:
++        gpu.intel.com/i915: "1"
++      limits:
++        gpu.intel.com/i915: "1"
++```
++
++Once the pod is running, use the following command to test that the GPU is available:
++
++```
++kubectl exec -n default -it pod/intel-gpu-test -- ls /dev/dri
++```
++
++If the GPU is available, the output will look like the following:
++
++```
++❯ kubectl exec -n default -it pod/intel-gpu-test -- ls /dev/dri
++by-path  card1  renderD128
++```
++
++Delete the pod so as to not count against the GPU limit:
++
++```
++kubectl delete -n default pod/intel-gpu-test
++```
