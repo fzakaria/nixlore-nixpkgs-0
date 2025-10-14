@@ -1,24 +1,57 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logseq: 0.10.12 -> 0.10.14
-Date: Tue, 14 Oct 2025 18:55:55 +0000
-Message-ID: <451585.c3403187019@nixpkgs.nixlore.dev>
-In-Reply-To: <451585@nixpkgs.nixlore.dev>
-References: <451585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.josepy: 2.1.0 -> 2.2.0
+Date: Tue, 14 Oct 2025 18:56:27 +0000
+Message-ID: <452029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451585#issuecomment-3403187019
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452029
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so the relevant error is
-```
-logseq> npm error In file included from ../src/electron-deeplink.mm:1:
-logseq> npm error /nix/build/nix-16699-2790092290/source/static/node_modules/node-addon-api/napi.h:843:39: error: in-class initializer for static data member is not a constant expression
-logseq> npm error   843 |     static const napi_typedarray_type unknown_array_type = static_cast<napi_typedarray_type>(-1);
-logseq> npm error       |                                       ^                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-```
-and it looks like the same thing as https://github.com/nixos/nixpkgs/issues/449891.
+Diff: https://github.com/certbot/josepy/compare/v2.1.0...v2.2.0
 
-So it probably used to work on darwin but got broken by clang update, not logseq update
+Changelog: https://github.com/certbot/josepy/blob/v2.2.0/CHANGELOG.rst
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452029
+base-commit: 26ff07374d73542a7ac9270398a18a4ac758c86e
