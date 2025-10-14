@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-pray: init at 0.1.13
-Date: Tue, 14 Oct 2025 12:14:01 +0000
-Message-ID: <451927.r3335239880@nixpkgs.nixlore.dev>
-In-Reply-To: <451927@nixpkgs.nixlore.dev>
-References: <451927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.4.1 -> 1.5.0
+Date: Tue, 14 Oct 2025 12:19:46 +0000
+Message-ID: <451860.c3401508863@nixpkgs.nixlore.dev>
+In-Reply-To: <451860@nixpkgs.nixlore.dev>
+References: <451860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451927#pullrequestreview-3335239880
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451860#issuecomment-3401508863
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs! 👋 Thanks for your contribution.
+@NixOS/nixpkgs-merge-bot merge
