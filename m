@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.add-trailing-comma: 3.2.0 -> 4.0.0
-Date: Tue, 14 Oct 2025 21:32:34 +0000
-Message-ID: <452071.patch.2c7a8411480b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/add-trailing-comma/default.nix
+Date: Tue, 14 Oct 2025 21:32:35 +0000
+Message-ID: <452071.patch.3d3a1726def1@nixpkgs.nixlore.dev>
 In-Reply-To: <452071@nixpkgs.nixlore.dev>
 References: <452071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452071/commits/2c7a8411480b4403c8cb3644e363d4de33c9383b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452071/commits/3d3a1726def17c85122d6b86da86616f5cee08d4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- .../development/python-modules/add-trailing-comma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/add-trailing-comma/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/add-trailing-comma/default.nix b/pkgs/development/python-modules/add-trailing-comma/default.nix
-index 9b0875773dfb..e529c8e96322 100644
+index e529c8e96322..c9c8a9574e83 100644
 --- a/pkgs/development/python-modules/add-trailing-comma/default.nix
 +++ b/pkgs/development/python-modules/add-trailing-comma/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "add-trailing-comma";
--  version = "3.2.0";
-+  version = "4.0.0";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "4.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "asottile";
-     repo = "add-trailing-comma";
-     tag = "v${version}";
--    hash = "sha256-b9EHlx149NUAo9UHDZLE3BwSJY5WpxsUYi1mqz7rnHA=";
-+    hash = "sha256-Ts04kjhGE0lgrHyT+EuJsVLIYU/842azG1ZUHTyFijc=";
-   };
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
  
-   build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "asottile";
