@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-plugin-docs: 0.23.0 -> 0.24.0
-Date: Tue, 14 Oct 2025 19:20:04 +0000
-Message-ID: <452036.patch.fb4618e1fe11@nixpkgs.nixlore.dev>
-In-Reply-To: <452036@nixpkgs.nixlore.dev>
-References: <452036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: patch to fix Zig 0.15.2 compatibility
+Date: Tue, 14 Oct 2025 19:21:33 +0000
+Message-ID: <452031.rc2430193058@nixpkgs.nixlore.dev>
+In-Reply-To: <452031.patch.be3c55b633e8@nixpkgs.nixlore.dev>
+References: <452031@nixpkgs.nixlore.dev> <452031.patch.be3c55b633e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452036/commits/fb4618e1fe11c083ae46928bfffcc49c4f2c95b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452031#discussion_r2430193058
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-plugin-docs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/zf/zf/package.nix b/pkgs/by-name/zf/zf/package.nix
+> @@ -6,30 +6,40 @@
+> [...]
+>    zig = zig_0_15;
+> +  zig_hook = zig.hook.overrideAttrs {
+> +    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseFast --color off";
+> +  };
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "zf";
+>    version = "0.10.3";
 
-diff --git a/pkgs/by-name/te/terraform-plugin-docs/package.nix b/pkgs/by-name/te/terraform-plugin-docs/package.nix
-index 6cc159dd7751..842e27fb7fae 100644
---- a/pkgs/by-name/te/terraform-plugin-docs/package.nix
-+++ b/pkgs/by-name/te/terraform-plugin-docs/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "terraform-plugin-docs";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-plugin-docs";
-     tag = "v${version}";
--    hash = "sha256-SIPGdY8wvM7Lfn0PAqbmk12fhJpq4CA/GYQppTYE8HY=";
-+    hash = "sha256-wN85uTZgHasP4EsG/tNkt28tnLRFfosN6N89iwcAX80=";
-   };
- 
--  vendorHash = "sha256-Dqc3B3wfAwX0M6T8TmQU7kjjECHVaK+YmW8H7ZTK+ao=";
-+  vendorHash = "sha256-ZL61b2LAE+GFRtfUBIAoF7O65s7FeQw7cX4Aw2Cfd+k=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+If a package is a commit from a repository without a version assigned, then the version attribute should be the latest upstream version preceding that commit, followed by -unstable- and the date of the (fetched) commit. The date must be in "YYYY-MM-DD" format.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
