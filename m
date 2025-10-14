@@ -1,17 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg-tool-unwrapped: 2025-09-03 -> 2025-10-10
-Date: Tue, 14 Oct 2025 02:33:27 +0000
-Message-ID: <451752.r3333691825@nixpkgs.nixlore.dev>
-In-Reply-To: <451752@nixpkgs.nixlore.dev>
-References: <451752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 25.10.7 -> 25.10.13
+Date: Tue, 14 Oct 2025 02:33:32 +0000
+Message-ID: <451791.c3399889472@nixpkgs.nixlore.dev>
+In-Reply-To: <451791@nixpkgs.nixlore.dev>
+References: <451791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451752#pullrequestreview-3333691825
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451791#issuecomment-3399889472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-451791-to-release-25.05 origin/release-25.05
+cd .worktree/backport-451791-to-release-25.05
+git switch --create backport-451791-to-release-25.05
+git cherry-pick -x 89bf231c17fca25958ce77a4cf81c2fb8b31db23
+```
