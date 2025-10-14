@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] ci/github-script/labels: solve TODOs
-Date: Tue, 14 Oct 2025 13:46:14 +0000
-Message-ID: <451955.r3335794218@nixpkgs.nixlore.dev>
-In-Reply-To: <451955@nixpkgs.nixlore.dev>
-References: <451955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.46.11 -> 1.47.1
+Date: Tue, 14 Oct 2025 13:46:45 +0000
+Message-ID: <451856.c3401982456@nixpkgs.nixlore.dev>
+In-Reply-To: <451856@nixpkgs.nixlore.dev>
+References: <451856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451955#pullrequestreview-3335794218
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451856#issuecomment-3401982456
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
