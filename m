@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ivan: cmake 4 patch
-Date: Tue, 14 Oct 2025 01:07:11 +0000
-Message-ID: <451827.rc2427655470@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 01:07:24 +0000
+Message-ID: <451827.rc2427655681@nixpkgs.nixlore.dev>
 In-Reply-To: <451827.rc2427643476@nixpkgs.nixlore.dev>
 References: <451827@nixpkgs.nixlore.dev> <451827.rc2427643476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451827#discussion_r2427655470
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451827#discussion_r2427655681
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://patch-diff.githubusercontent.com/raw/Attnam/ivan/pull/676.patch";
 
-Please amend.
+yes please!
