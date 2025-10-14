@@ -1,49 +1,57 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/32] wangle: 2025.09.15.00 -> 2025.10.13.00
+Subject: [PATCH 0/1] sbcl: disable tests that fail on Darwin
 Date: Tue, 14 Oct 2025 20:04:27 +0000
-Message-ID: <452043.patch.3790203261ef@nixpkgs.nixlore.dev>
-In-Reply-To: <452043@nixpkgs.nixlore.dev>
-References: <452043@nixpkgs.nixlore.dev>
+Message-ID: <452044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/3790203261ef26957a03ce616fe619a870e73bbe
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452044
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/wangle/compare/v2025.09.15.00...v2025.10.13.00
----
- pkgs/by-name/wa/wangle/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Two tests fail intermittently on aarch64-darwin: `gc.impure.lisp` and `threads.pure.lisp`. Disabled.
 
-diff --git a/pkgs/by-name/wa/wangle/package.nix b/pkgs/by-name/wa/wangle/package.nix
-index 56928c88ffbd..baba9795b63a 100644
---- a/pkgs/by-name/wa/wangle/package.nix
-+++ b/pkgs/by-name/wa/wangle/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wangle";
--  version = "2025.09.15.00";
-+  version = "2025.10.13.00";
- 
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "wangle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S2L3ifQTwyidz3x5pPrVEGEJXvM1czqTRXYsYUqIeRY=";
-+    hash = "sha256-lptILtCaVeO8yXlIYHaATfJw6VyPxUJCx7nxfOZVIIc=";
-   };
- 
-   patches = [
-@@ -109,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-       kylesferrazza
-       emily
-       techknowlogick
-+      lf-
-     ];
-   };
- })
+Note: This must be built with `--option sandbox false` on Darwin (which is the default on Hydra there).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452044
+base-commit: abe16591751156256c97af6643f5e1e76b65b29e
