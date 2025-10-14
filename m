@@ -1,27 +1,27 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] lomiri.*: Fix CMake 4 compat
-Date: Tue, 14 Oct 2025 19:20:41 +0000
-Message-ID: <450821.rc2430190997@nixpkgs.nixlore.dev>
-In-Reply-To: <450821.patch.4aff74ea960d@nixpkgs.nixlore.dev>
-References: <450821@nixpkgs.nixlore.dev> <450821.patch.4aff74ea960d@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 19:22:13 +0000
+Message-ID: <450821.rc2430194450@nixpkgs.nixlore.dev>
+In-Reply-To: <450821.r3337077725@nixpkgs.nixlore.dev>
+References: <450821@nixpkgs.nixlore.dev> <450821.r3337077725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2430190997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2430194450
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/development/qtmir/default.nix b/pkgs/desktops/lomiri/development/qtmir/default.nix
-> @@ -37,51 +36,20 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/desktops/lomiri/development/trust-store/1003-CMakeLists.txt-Bump-minimum-version-to-3.10.patch b/pkgs/desktops/lomiri/development/trust-store/1003-CMakeLists.txt-Bump-minimum-version-to-3.10.patch
+> @@ -0,0 +1,25 @@
 > [...]
-> -  patches = [
-> -    # Mir 2.15 compatibility patch
-> -    # Remove when https://gitlab.com/ubports/development/core/qtmir/-/merge_requests/70 merged into branch
-> -    (fetchpatch {
-> -      name = "0001-qtmir-Update-for-Mir-2.15-removals.patch";
-> -      url = "https://gitlab.com/ubports/development/core/qtmir/-/commit/ead5cacd4d69094ab956627f4dd94ecaff1fd69e.patch";
-> -      hash = "sha256-hUUUnYwhNH3gm76J21M8gA5okaRd/Go03ZFJ4qn0JUo=";
-> -    })
+> +
+> +diff --git a/CMakeLists.txt b/CMakeLists.txt
+> +index 371d4d9..e277ad4 100644
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -1,4 +1,4 @@
+> +-cmake_minimum_required(VERSION 3.5)
+> ++cmake_minimum_required(VERSION 3.10)
 
-this one is not merged yet, is the removal intentional? (the other 3 PRs are merged)
+Not strictly necessary, but considering 3.5 is on the chopping block, this is an okay thing to do while we are here.
