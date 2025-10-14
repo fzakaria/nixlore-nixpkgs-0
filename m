@@ -1,57 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: disable tests that fail on Darwin
-Date: Tue, 14 Oct 2025 20:04:27 +0000
-Message-ID: <452044@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/32] fbthrift: 2025.09.15.00 -> 2025.10.13.00
+Date: Tue, 14 Oct 2025 20:04:28 +0000
+Message-ID: <452043.patch.c3aabf2d8756@nixpkgs.nixlore.dev>
+In-Reply-To: <452043@nixpkgs.nixlore.dev>
+References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452044
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/c3aabf2d87563095de87bb76f097cd3430d4f5fc
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two tests fail intermittently on aarch64-darwin: `gc.impure.lisp` and `threads.pure.lisp`. Disabled.
-
-Note: This must be built with `--option sandbox false` on Darwin (which is the default on Hydra there).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/facebook/fbthrift/compare/v2025.09.15.00...v2025.10.13.00
 ---
+ pkgs/by-name/fb/fbthrift/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452044
-base-commit: abe16591751156256c97af6643f5e1e76b65b29e
+diff --git a/pkgs/by-name/fb/fbthrift/package.nix b/pkgs/by-name/fb/fbthrift/package.nix
+index 71e759c7def1..7eeb083253f4 100644
+--- a/pkgs/by-name/fb/fbthrift/package.nix
++++ b/pkgs/by-name/fb/fbthrift/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fbthrift";
+-  version = "2025.09.15.00";
++  version = "2025.10.13.00";
+ 
+   outputs = [
+     # Trying to split this up further into `bin`, `out`, and `dev`
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebook";
+     repo = "fbthrift";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4u3SbbmSgtvnW3/VH3CfQrEddAlkQuUl9dmnGGKL4mE=";
++    hash = "sha256-6Vlmb7PfPl9hyJkpH0vsF4mjNTOxd4lu8CWPE0rRvVo=";
+   };
+ 
+   patches = [
+@@ -135,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+       kylesferrazza
+       emily
+       techknowlogick
++      lf-
+     ];
+   };
+ })
