@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signaturepdf: 1.9.0 -> 1.9.1
-Date: Tue, 14 Oct 2025 13:02:34 +0000
-Message-ID: <451946.patch.c2a1174e54ce@nixpkgs.nixlore.dev>
-In-Reply-To: <451946@nixpkgs.nixlore.dev>
-References: <451946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-kiosk: init at 0.25.0
+Date: Tue, 14 Oct 2025 13:06:27 +0000
+Message-ID: <451925.rc2429096233@nixpkgs.nixlore.dev>
+In-Reply-To: <451925.patch.e25088272415@nixpkgs.nixlore.dev>
+References: <451925@nixpkgs.nixlore.dev> <451925.patch.e25088272415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451946/commits/c2a1174e54cee15ae83f12fe5dcb430270bd1d1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451925#discussion_r2429096233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signaturepdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "immich-kiosk";
+> +  version = "0.25.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "damongolding";
+> +    repo = "immich-kiosk";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/si/signaturepdf/package.nix b/pkgs/by-name/si/signaturepdf/package.nix
-index 6da2237c97e3..e0e6cf3f08c4 100644
---- a/pkgs/by-name/si/signaturepdf/package.nix
-+++ b/pkgs/by-name/si/signaturepdf/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signaturepdf";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "24eme";
-     repo = "signaturepdf";
-     rev = "v${version}";
--    hash = "sha256-DLPLloSt9yMEWFqmplQ8WictanlwRc4oQbTEQLUxR+E=";
-+    hash = "sha256-HKHlIsOdCeU1yYPQZJ+npz/MjKhWf7PZ4nfWxRUTEUc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+    tag = "v${version}";
+```
