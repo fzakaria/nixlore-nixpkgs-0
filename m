@@ -1,15 +1,38 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/32] python3Packages.snitun: 0.45.0 -> 0.45.1 (#451201)
-Date: Tue, 14 Oct 2025 20:04:12 +0000
-Message-ID: <452043.patch.59b19aee67e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/32] phpExtensions.mongodb: 2.1.3 -> 2.1.4
+Date: Tue, 14 Oct 2025 20:04:13 +0000
+Message-ID: <452043.patch.1579b2f972fc@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/59b19aee67e6007baa46574d7baf160b45bb5238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/1579b2f972fcb287b4cbfb12ce9921a1f7e99b70
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 59b19aee67e6007baa46574d7baf160b45bb5238 is a merge and has no patch of its own.]
+---
+ pkgs/development/php-packages/mongodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
+index d67f63cc9008..8566f284ced7 100644
+--- a/pkgs/development/php-packages/mongodb/default.nix
++++ b/pkgs/development/php-packages/mongodb/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildPecl rec {
+   pname = "mongodb";
+-  version = "2.1.3";
++  version = "2.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongo-php-driver";
+     rev = version;
+-    hash = "sha256-v4Z++yK20RxbRqGLDmXHNttXv7T52ZIZBIK0y6QHNes=";
++    hash = "sha256-hvkC0fBONDhgozTfEM0xdlDSY9VM4O1qCgJKEwWOdH0=";
+     fetchSubmodules = true;
+   };
+ 
