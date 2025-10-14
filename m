@@ -1,67 +1,76 @@
-From: "BlackDark" <BlackDark@users.noreply.github.com>
+From: "Eduard Marbach" <mail@eduard-marbach.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] configarr: add package
-Date: Tue, 14 Oct 2025 20:42:49 +0000
-Message-ID: <452059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] configarr: add package
+Date: Tue, 14 Oct 2025 20:42:50 +0000
+Message-ID: <452059.patch.c2a41a65d2ef@nixpkgs.nixlore.dev>
+In-Reply-To: <452059@nixpkgs.nixlore.dev>
+References: <452059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452059/commits/c2a41a65d2efc10c6c50c9cb11c4095ee50ea601
 X-GitHub-Login: BlackDark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds configarr to nixpkgs. Had a couple of requests and now finally released some binaries for testing which have been created with bun to avoid installing node + deps for getting configarr running.
-
-Ref: https://github.com/raydak-labs/configarr/releases/tag/v1.17.1
-
-Binaries are compressed with xz.
-
-Never used nixos before so not sure how to test.
-If anyone could give it try and say if the executable is working then great :)
-
-Related:
-- https://github.com/NixOS/nixpkgs/pull/402381
-- https://github.com/NixOS/nixpkgs/issues/400393
-- https://github.com/raydak-labs/configarr/issues/272
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/co/configarr/package.nix | 51 +++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/co/configarr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452059
-base-commit: b4ac32e4bb71360baf41a18e5ef92962cd452007
+diff --git a/pkgs/by-name/co/configarr/package.nix b/pkgs/by-name/co/configarr/package.nix
+new file mode 100644
+index 000000000000..75ee0501f259
+--- /dev/null
++++ b/pkgs/by-name/co/configarr/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++
++let
++  version = "1.17.1";
++  systemMap = {
++    "x86_64-linux" = {
++      url = "https://github.com/raydak-labs/configarr/releases/download/v${version}/configarr-linux-x64.tar.xz";
++      hash = "sha256:786d8c4c3921cbc4fc2df21ecdd3945046c178776db952bf3e038138f1ac8110";
++    };
++    "aarch64-linux" = {
++      url = "https://github.com/raydak-labs/configarr/releases/download/v${version}/configarr-linux-arm64.tar.xz";
++      hash = "sha256:9f2754176b54d44308b46dd2efb8a40d73aa5491c4d7f4b1325b0ed0c536577f";
++    };
++    "x86_64-darwin" = {
++      url = "https://github.com/raydak-labs/configarr/releases/download/v${version}/configarr-darwin-x64.tar.xz";
++      hash = "sha256:4016be5500b47c029d6c3a396d2624846ebc0dc0bfa1aeeb8fe5ad11d42f4a4f";
++    };
++    "aarch64-darwin" = {
++      url = "https://github.com/raydak-labs/configarr/releases/download/v${version}/configarr-darwin-arm64.tar.xz";
++      hash = "sha256:744239eba8566e91fbbcc64a685e25e434de55aae036af0e0256f297ce73f119";
++    };
++  };
++in
++stdenvNoCC.mkDerivation {
++  pname = "configarr";
++  inherit version;
++
++  src = fetchurl (systemMap.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}"));
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 configarr $out/bin/configarr
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Sync TRaSH Guides + custom configs with *arr applications";
++    homepage = "https://configarr.de";
++    changelog = "https://github.com/raydak-labs/configarr/releases/tag/v${version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ BlackDark ];
++    mainProgram = "configarr";
++    platforms = with lib.platforms; [ x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin ];
++  };
++}
