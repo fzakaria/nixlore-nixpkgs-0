@@ -1,40 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnote: 3.19.2 -> 3.19.2-unstable-2025-10-12
-Date: Tue, 14 Oct 2025 06:16:08 +0000
-Message-ID: <451883.patch.9fdf70ac3bc7@nixpkgs.nixlore.dev>
-In-Reply-To: <451883@nixpkgs.nixlore.dev>
-References: <451883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakeasy-cli: init at 1.636.3
+Date: Tue, 14 Oct 2025 06:26:21 +0000
+Message-ID: <451628.rc2428043711@nixpkgs.nixlore.dev>
+In-Reply-To: <451628.rc2426314335@nixpkgs.nixlore.dev>
+References: <451628@nixpkgs.nixlore.dev> <451628.rc2426314335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451883/commits/9fdf70ac3bc776d0465869733101de819bdb38f4
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451628#discussion_r2428043711
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vn/vnote/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sp/speakeasy-cli/package.nix b/pkgs/by-name/sp/speakeasy-cli/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        lib.makeBinPath [
+> +          curl
+> +          jq
+> +          common-updater-scripts
+> +        ]
+> +      }"
+> +
+> +      NEW_VERSION=$(curl --silent https://api.github.com/repos/speakeasy-api/speakeasy/releases/latest | jq '.tag_name' | ltrimstr("v") --raw-output)
 
-diff --git a/pkgs/by-name/vn/vnote/package.nix b/pkgs/by-name/vn/vnote/package.nix
-index 8827834ec375..8862db31ead7 100644
---- a/pkgs/by-name/vn/vnote/package.nix
-+++ b/pkgs/by-name/vn/vnote/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vnote";
--  version = "3.19.2";
-+  version = "3.19.2-unstable-2025-10-12";
- 
-   src = fetchFromGitHub {
-     owner = "vnotex";
-     repo = "vnote";
--    tag = "v${finalAttrs.version}";
-+    rev = "1ebe3fd4ecef69c2bacb7f2ec915666f99195ce1";
-     fetchSubmodules = true;
--    hash = "sha256-40k0wSqRdwlUqrbb9mDK0dqsSEqCfbNLt+cUKeky+do=";
-+    hash = "sha256-vbud2IjmkIIkuZ7ocrQ199CEsKy1nMnidGe/d0UN9jU=";
-   };
- 
-   nativeBuildInputs = [
+No? This is a source available repo on github please actually clicking the link for yourself.
