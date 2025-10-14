@@ -1,63 +1,35 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Fix cmake builds #445447
-Date: Tue, 14 Oct 2025 06:57:34 +0000
-Message-ID: <451892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] audialitiy2: fix build
+Date: Tue, 14 Oct 2025 06:57:35 +0000
+Message-ID: <451892.patch.6e67c6ab86e1@nixpkgs.nixlore.dev>
+In-Reply-To: <451892@nixpkgs.nixlore.dev>
+References: <451892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892/commits/6e67c6ab86e135ed0fa0d5bbbb112f84f94dcc62
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/audiality2/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Fixes builds from: https://github.com/NixOS/nixpkgs/issues/445447
-
-This PR fixes:
-- audiality2
-- bowtie2
-- bustools
-- qstopmotion
-- chiaki
-- clfft
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451892
-base-commit: 90b761fa7de589ca0165005f171a28cf407f6154
+diff --git a/pkgs/by-name/au/audiality2/package.nix b/pkgs/by-name/au/audiality2/package.nix
+index 61e83d4fac5d..d6c6e328fa7d 100644
+--- a/pkgs/by-name/au/audiality2/package.nix
++++ b/pkgs/by-name/au/audiality2/package.nix
+@@ -20,6 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0ipqna7a9mxqm0fl9ggwhbc7i9yxz3jfyi0w3dymjp40v7jw1n20";
+   };
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'cmake_minimum_required(VERSION 2.8)' \
++      'cmake_minimum_required(VERSION 3.5)'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
