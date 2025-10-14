@@ -1,46 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] burpsuite: 2025.9.4 -> 2025.9.5
-Date: Tue, 14 Oct 2025 00:27:25 +0000
-Message-ID: <451821.patch.5e1e7c2b37c3@nixpkgs.nixlore.dev>
-In-Reply-To: <451821@nixpkgs.nixlore.dev>
-References: <451821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20250826193754 -> 20250916122507
+Date: Tue, 14 Oct 2025 00:27:29 +0000
+Message-ID: <451785.c3399511362@nixpkgs.nixlore.dev>
+In-Reply-To: <451785@nixpkgs.nixlore.dev>
+References: <451785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451821/commits/5e1e7c2b37c398f07454a995515702579fa9e777
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451785#issuecomment-3399511362
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/burpsuite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index 00e54d0cc095..926134c09716 100644
---- a/pkgs/by-name/bu/burpsuite/package.nix
-+++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -9,20 +9,20 @@
- }:
- 
- let
--  version = "2025.9.4";
-+  version = "2025.9.5";
- 
-   product =
-     if proEdition then
-       {
-         productName = "pro";
-         productDesktop = "Burp Suite Professional Edition";
--        hash = "sha256-Q6fltYCkmVXXh/nhIalMKmLoV7lqNWcM6LjyfPIkORw=";
-+        hash = "sha256-L1izUW+VUyL+oRW5mgNXt5FZRfsStd2mK/WmkBvSkis=";
-       }
-     else
-       {
-         productName = "community";
-         productDesktop = "Burp Suite Community Edition";
--        hash = "sha256-8USmaNI1OZrbo33WkKIEybzGOTIAhIE+0J8tld4Kysg=";
-+        hash = "sha256-Mhzp3w229TzVCpoVj6gXRsfurFtrkdK2/6pfAi3nrh8=";
-       };
- 
-   src = fetchurl {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451785`
+Commit: [`452fcb48ce5a67f4ae686c07b58320662e7ba57b`](https://github.com/NixOS/nixpkgs/commit/452fcb48ce5a67f4ae686c07b58320662e7ba57b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/452fcb48ce5a67f4ae686c07b58320662e7ba57b..pull/451785/head))
+Merge: [`fc3daebf37a5bb82b60face2e04448aa9224ee9e`](https://github.com/NixOS/nixpkgs/commit/fc3daebf37a5bb82b60face2e04448aa9224ee9e)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480828531
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- amnezia-vpn
+- clash-verge-rev
+- nekoray
+- sing-geosite
+- v2ray
+- v2ray-domain-list-community
+- v2raya
+- xray
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- amnezia-vpn
+- clash-verge-rev
+- nekoray
+- sing-geosite
+- v2ray
+- v2ray-domain-list-community
+- v2raya
+- xray
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- sing-geosite
+- v2ray
+- v2ray-domain-list-community
+- xray
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- sing-geosite
+- v2ray
+- v2ray-domain-list-community
+- xray
