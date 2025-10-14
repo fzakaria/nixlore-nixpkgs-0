@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: Add option to limit scrub throughput
-Date: Tue, 14 Oct 2025 02:54:13 +0000
-Message-ID: <447954.merged.1760410453@nixpkgs.nixlore.dev>
-In-Reply-To: <447954@nixpkgs.nixlore.dev>
-References: <447954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.bpg_proxmox: init at 0.84.1
+Date: Tue, 14 Oct 2025 03:15:11 +0000
+Message-ID: <447750.merged.1760411711@nixpkgs.nixlore.dev>
+In-Reply-To: <447750@nixpkgs.nixlore.dev>
+References: <447750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447954
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447750
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2881e466f759a864fb0b1a12c9a15874ced2dfab.
+Merged into master as 83619acb30ac732222c862d33119618c9c84b087.
