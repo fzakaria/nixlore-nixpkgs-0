@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosmocore: 1.11.1 -> 1.11.2
-Date: Tue, 14 Oct 2025 00:38:47 +0000
-Message-ID: <451824.patch.6d271d6367ab@nixpkgs.nixlore.dev>
-In-Reply-To: <451824@nixpkgs.nixlore.dev>
-References: <451824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytask: fix tests
+Date: Tue, 14 Oct 2025 00:39:22 +0000
+Message-ID: <451744.c3399543890@nixpkgs.nixlore.dev>
+In-Reply-To: <451744@nixpkgs.nixlore.dev>
+References: <451744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451824/commits/6d271d6367abc5db0ee2ee1d23dfcbad7d0e0c00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451744#issuecomment-3399543890
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libosmocore/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libosmocore/package.nix b/pkgs/by-name/li/libosmocore/package.nix
-index 4b21695d7546..334e153a7826 100644
---- a/pkgs/by-name/li/libosmocore/package.nix
-+++ b/pkgs/by-name/li/libosmocore/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libosmocore";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "libosmocore";
-     rev = version;
--    hash = "sha256-JR1L2ffVqvhylrYWPnWKQ/iihx6in7B3iP6Mo0MHbpw=";
-+    hash = "sha256-cEMPz5xmvaBnm+U7G1PttfhR6TXsT2PN2hk2FXHbXpg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451744`
+Commit: [`34877f9d3614c29e10c36fa6209e29331ad78a38`](https://github.com/NixOS/nixpkgs/commit/34877f9d3614c29e10c36fa6209e29331ad78a38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34877f9d3614c29e10c36fa6209e29331ad78a38..pull/451744/head))
+Merge: [`1a9554c5581be1fb1bedb0d4cfb9b596930d1809`](https://github.com/NixOS/nixpkgs/commit/1a9554c5581be1fb1bedb0d4cfb9b596930d1809)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18480829382
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytask
+- python312Packages.pytask.dist
+- python313Packages.pytask
+- python313Packages.pytask.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytask
+- python312Packages.pytask.dist
+- python313Packages.pytask
+- python313Packages.pytask.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytask
+- python312Packages.pytask.dist
+- python313Packages.pytask
+- python313Packages.pytask.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytask
+- python312Packages.pytask.dist
+- python313Packages.pytask
+- python313Packages.pytask.dist
