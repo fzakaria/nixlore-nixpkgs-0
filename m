@@ -1,15 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocover-cobertura: 1.3.0 -> 1.4.0
-Date: Tue, 14 Oct 2025 19:15:11 +0000
-Message-ID: <449586.c3403242098@nixpkgs.nixlore.dev>
-In-Reply-To: <449586@nixpkgs.nixlore.dev>
-References: <449586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior2: fix build with cmake 4
+Date: Tue, 14 Oct 2025 20:25:14 +0000
+Message-ID: <449892.c3403498447@nixpkgs.nixlore.dev>
+In-Reply-To: <449892@nixpkgs.nixlore.dev>
+References: <449892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449586#issuecomment-3403242098
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449892#issuecomment-3403498447
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gabyx Any concerns with this? Or do we want swap to using the vendored dependencies like in https://github.com/NixOS/nixpkgs/pull/433638 instead?
+> Instead of hosting the patch in `nixpkgs`, wouldn't it be a good idea to fetch the patches from upstream using `fetchpatch` instead ?
+
+The upstream PRis not merged. You can't fetch unmerged PRs, bcause they may be garbage-collected after being force-pushed.
