@@ -1,49 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] inkscape: fix build with poppler 25.10.0
-Date: Tue, 14 Oct 2025 21:55:37 +0000
-Message-ID: <452081.patch.fc919c8ed9b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] scribus: fix build with poppler 25.10.0
+Date: Tue, 14 Oct 2025 21:55:38 +0000
+Message-ID: <452081.patch.8d1421d42d5f@nixpkgs.nixlore.dev>
 In-Reply-To: <452081@nixpkgs.nixlore.dev>
 References: <452081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452081/commits/fc919c8ed9b7789ae5ae5fbd1ba74e8a97d1d784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452081/commits/8d1421d42d5f10ac4fa5f0f67a3524b4a9399254
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/inkscape/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scribus/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index 3bb56a1eab85..4220b8d1de2f 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -99,13 +99,23 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/sc/scribus/package.nix b/pkgs/by-name/sc/scribus/package.nix
+index 59593ed3b1fd..27f35267d259 100644
+--- a/pkgs/by-name/sc/scribus/package.nix
++++ b/pkgs/by-name/sc/scribus/package.nix
+@@ -121,6 +121,16 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/scribusproject/scribus/commit/13fc4f874354511e05bf91a48703b57b4c489715.patch";
+       hash = "sha256-+pbQ77SaTh04QX55wmS6WeuZf3IGe5nq3pmrhk68tb8=";
      })
-     (fetchpatch {
-       name = "fix-build-poppler-25.06.0.patch";
--      url = "https://gitlab.com/inkscape/inkscape/-/commit/97bd8f29a61e691ceea98ca2444b974cf4256ae0.patch";
-+      url = "https://gitlab.com/inkscape/inkscape/-/commit/40f5b15b7e29908b79c54e81db6f340936102e08.patch";
-       hash = "sha256-bYRd/KUh/7qFb7x0EuUgQYA9P8abcTf5XS67gzaAiXA=";
-     })
-     (fetchpatch {
-       name = "fix-build-poppler-25.07.0.patch";
--      url = "https://gitlab.com/inkscape/inkscape/-/commit/ce52c5f96106ae5747171663a46831f21aa52d95.patch";
--      hash = "sha256-3Yj+neSRSSQPeeZkHJ0P6v3Sis/lg9xiygktI6Z+zDY=";
-+      url = "https://gitlab.com/inkscape/inkscape/-/commit/8ae83ca81bbaebcc0ff0abe82300d56d2c94e6f9.patch";
-+      hash = "sha256-s7UMnv1pAiQA/HL5CEdBwCn4v/tsphc0MSnBJAoqolY=";
-+    })
 +    (fetchpatch {
 +      name = "fix-build-poppler-25.09.0.patch";
-+      url = "https://gitlab.com/inkscape/inkscape/-/commit/f48b429827dca510b41a5671d467e574ef348625.patch";
-+      hash = "sha256-9CfmkTGMVHjZiiE3zvi4YOrytcir8a7O2z3PrhjcohI=";
++      url = "https://github.com/scribusproject/scribus/commit/f0cfe30019a514bdaf38b78590451e2c5b9b5420.patch";
++      hash = "sha256-ONQ3BzGhouO+0zqYUObuJC3NUCFi1PWq6qoRvuSZJws=";
 +    })
 +    (fetchpatch {
 +      name = "fix-build-poppler-25.10.0.patch";
-+      url = "https://gitlab.com/inkscape/inkscape/-/commit/4dba481fe898c6317696d50b109f5aed8f269c19.patch";
-+      hash = "sha256-FFCkMU+Ec2qobG4ru89NPcM9Gxw8ZyFV+6jpW8ZwgE4=";
-     })
++      url = "https://github.com/scribusproject/scribus/commit/3c1fc34fae1aa26fceb65b6bdf631a7f00b03c3c.patch";
++      hash = "sha256-xTwzbT3h4+5hb6Y/sNmzkfDN2LJGOLP1v/WBVsmZXkk=";
++    })
    ];
  
+   meta = {
