@@ -1,44 +1,63 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.beangulp: fix build
-Date: Tue, 14 Oct 2025 11:55:30 +0000
-Message-ID: <451933.patch.71eb4a123233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fava: 1.30.6 -> 1.30.7
+Date: Tue, 14 Oct 2025 11:55:31 +0000
+Message-ID: <451933.patch.6275c708fb42@nixpkgs.nixlore.dev>
 In-Reply-To: <451933@nixpkgs.nixlore.dev>
 References: <451933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451933/commits/71eb4a12323323d858cb36df69aa9101f0efc5f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451933/commits/6275c708fb42c75458a898b57ad2ac81d532f932
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/beangulp/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/fa/fava/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beangulp/default.nix b/pkgs/development/python-modules/beangulp/default.nix
-index 6299ca35159a..d051c0bc622b 100644
---- a/pkgs/development/python-modules/beangulp/default.nix
-+++ b/pkgs/development/python-modules/beangulp/default.nix
-@@ -6,6 +6,7 @@
-   chardet,
-   click,
-   fetchFromGitHub,
-+  fetchpatch2,
-   lxml,
-   petl,
-   python-magic,
-@@ -25,6 +26,13 @@ buildPythonPackage rec {
-     hash = "sha256-h7xLHwEyS+tOI7v6Erp12VfVnxOf4930++zghhC3in4=";
+diff --git a/pkgs/by-name/fa/fava/package.nix b/pkgs/by-name/fa/fava/package.nix
+index e20ea15fb424..9dc0fcad61b4 100644
+--- a/pkgs/by-name/fa/fava/package.nix
++++ b/pkgs/by-name/fa/fava/package.nix
+@@ -8,17 +8,17 @@
+ let
+   src = buildNpmPackage (finalAttrs: {
+     pname = "fava-frontend";
+-    version = "1.30.6";
++    version = "1.30.7";
+ 
+     src = fetchFromGitHub {
+       owner = "beancount";
+       repo = "fava";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-AMbKGIfR/URu7RpyBKSR3lzfIliRWjnUNNjLvu9KmfM=";
++      hash = "sha256-gO6eJIFp/yWAXFWhUcqkkfk2pA8/vyTxgPRPBmv4a6Q=";
+     };
+     sourceRoot = "${finalAttrs.src.name}/frontend";
+ 
+-    npmDepsHash = "sha256-geou0+Ges0jjrlXG9m3u1GMdf0Qt2pTd8vRGh9gAWJ4=";
++    npmDepsHash = "sha256-cXIhEzYFpLOxUEY7lhTWW7R3/ptkx7hB9K92Fd2m1Ng=";
+     makeCacheWritable = true;
+ 
+     preBuild = ''
+@@ -34,7 +34,7 @@ let
+ in
+ python3Packages.buildPythonApplication {
+   pname = "fava";
+-  version = "1.30.6";
++  inherit (src) version;
+   pyproject = true;
+ 
+   inherit src;
+@@ -78,10 +78,6 @@ python3Packages.buildPythonApplication {
+     SNAPSHOT_IGNORE = lib.versions.major python3Packages.beancount.version == "2";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/beancount/beangulp/commit/254bfb38ffed049ef8f3041bfaf01b3f5a8aa771.patch?full_index=1";
-+      hash = "sha256-ojysT23K0xmFafzTnRZiHkLS2ioDR/tVK02mfF7N9so=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+-  preCheck = ''
+-    export HOME=$TEMPDIR
+-  '';
+-
+   meta = {
+     description = "Web interface for beancount";
+     mainProgram = "fava";
