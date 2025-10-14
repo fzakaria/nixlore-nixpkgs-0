@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/43] lockbook-desktop: 25.10.7 -> 25.10.13
-Date: Tue, 14 Oct 2025 04:44:38 +0000
-Message-ID: <451864.patch.89bf231c17fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/43] python313Packages.mayavi: unmark broken
+Date: Tue, 14 Oct 2025 04:44:39 +0000
+Message-ID: <451864.patch.29c1f99ffea9@nixpkgs.nixlore.dev>
 In-Reply-To: <451864@nixpkgs.nixlore.dev>
 References: <451864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/89bf231c17fca25958ce77a4cf81c2fb8b31db23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864/commits/29c1f99ffea9ca9748f78e4661ec27aea4a20a6a
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mayavi/default.nix | 3 ---
+ pkgs/top-level/python-packages.nix                 | 2 +-
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index d0e091b644b7..1e1cff27153f 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook-desktop";
--  version = "25.10.7";
-+  version = "25.10.13";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-EzVMTJaxPeIOJUdwmaShMLEe1XQcJx+0i1Rl0ILi5+c=";
-+    hash = "sha256-TxNJpHQc18VVEnETNGpDSOn5yh+vHRyha8wXfipyyII=";
+diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
+index 09fb1b4d0260..8f543ffc3e90 100644
+--- a/pkgs/development/python-modules/mayavi/default.nix
++++ b/pkgs/development/python-modules/mayavi/default.nix
+@@ -10,7 +10,6 @@
+   pygments,
+   pyqt5,
+   pythonOlder,
+-  pythonAtLeast,
+   traitsui,
+   vtk,
+   wrapQtAppsHook,
+@@ -62,7 +61,5 @@ buildPythonPackage rec {
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ ];
+     mainProgram = "mayavi2";
+-    # segfault
+-    broken = pythonAtLeast "3.13";
    };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0f0db0aea59..a637b927f73e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9091,7 +9091,7 @@ self: super: with self; {
+   maya = callPackage ../development/python-modules/maya { };
  
--  cargoHash = "sha256-ze82Iu2lH0n3ucKibLu3/VWMaaDWhs0oFFe/na2GbmY=";
-+  cargoHash = "sha256-UBzngkgfTObhoh9MSq80gZqpJtmB6hFDtW2dYuGgQB4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   mayavi = pkgs.libsForQt5.callPackage ../development/python-modules/mayavi {
+-    inherit buildPythonPackage pythonOlder pythonAtLeast;
++    inherit buildPythonPackage pythonOlder;
+     inherit (self)
+       pyface
+       pygments
