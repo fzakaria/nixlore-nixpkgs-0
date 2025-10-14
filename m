@@ -1,15 +1,15 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_libressl_4.1.0_=E2=86=92_4.2.0?=
-Date: Tue, 14 Oct 2025 09:46:57 +0000
-Message-ID: <451756.c3401000885@nixpkgs.nixlore.dev>
-In-Reply-To: <451756@nixpkgs.nixlore.dev>
-References: <451756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-list: add electron team
+Date: Tue, 14 Oct 2025 09:49:55 +0000
+Message-ID: <451905.c3401010861@nixpkgs.nixlore.dev>
+In-Reply-To: <451905@nixpkgs.nixlore.dev>
+References: <451905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451756#issuecomment-3401000885
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451905#issuecomment-3401010861
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/libressl/portable/issues/1204, the release will go out this week
+If you actuly want to get pinged for feature freez and blockers you would need to add `enableFeatureFreezePing = true;` to the team.
