@@ -1,17 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.10 -> LTS 24.12
-Date: Tue, 14 Oct 2025 09:44:29 +0000
-Message-ID: <445213.c3400992686@nixpkgs.nixlore.dev>
-In-Reply-To: <445213@nixpkgs.nixlore.dev>
-References: <445213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] {python3packages.py,}meshlab: 2023.12 -> 2025.07 + use system dependencies , and update dependencies
+Date: Tue, 14 Oct 2025 09:53:06 +0000
+Message-ID: <445078.rc2428574673@nixpkgs.nixlore.dev>
+In-Reply-To: <445078.rc2428469538@nixpkgs.nixlore.dev>
+References: <445078@nixpkgs.nixlore.dev> <445078.rc2428469538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213#issuecomment-3400992686
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078#discussion_r2428574673
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should rule out corrupted store paths on Hydra, then.
+> diff --git a/pkgs/by-name/ti/tinygltf/package.nix b/pkgs/by-name/ti/tinygltf/package.nix
 
-How would I do that?
+I was the one to introduce that flag upstream in https://github.com/syoyo/tinygltf/pull/504, but I did totally forgot that 🤣 
+Thanks, fixed :)
