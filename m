@@ -1,42 +1,38 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.23.10 -> 0.23.11
-Date: Tue, 14 Oct 2025 09:29:19 +0000
-Message-ID: <451913.patch.98e8f468b4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <451913@nixpkgs.nixlore.dev>
-References: <451913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 25.05] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver (#445407)
+Date: Tue, 14 Oct 2025 09:30:31 +0000
+Message-ID: <451876.c3400933999@nixpkgs.nixlore.dev>
+In-Reply-To: <451876@nixpkgs.nixlore.dev>
+References: <451876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451913/commits/98e8f468b4f8935713e6690278ad45fa10914f34
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451876#issuecomment-3400933999
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.11-beta
-Diff:
-https://github.com/FreeTubeApp/FreeTube/compare/v0.23.10-beta...v0.23.11-beta
----
- pkgs/by-name/fr/freetube/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index 341113e98271..07803a8d1754 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -20,13 +20,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.23.10";
-+  version = "0.23.11";
- 
-   src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
-     tag = "v${finalAttrs.version}-beta";
--    hash = "sha256-Q2CRqp8vdbfORwjNC5Fxx5bRk24VHObrSVTz/loKH5Y=";
-+    hash = "sha256-AmT0zNqFJEG1qjMBgMTUKmEsZrJqocxRzPkTl25HiUs=";
-   };
- 
-   # Darwin requires writable Electron dist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451876`
+Commit: `8e62202e34378f650321ae3ece2f3f8b344e3988`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- karabiner-dk
+- karabiner-elements
+- karabiner-elements.driver
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- karabiner-dk
+- karabiner-elements
+- karabiner-elements.driver
