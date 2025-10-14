@@ -1,17 +1,15 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitwatch: add message option
-Date: Tue, 14 Oct 2025 09:53:54 +0000
-Message-ID: <451681.r3334794802@nixpkgs.nixlore.dev>
-In-Reply-To: <451681@nixpkgs.nixlore.dev>
-References: <451681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{24,63,84}Binary: drop unnecessary libnuma dep
+Date: Tue, 14 Oct 2025 09:54:18 +0000
+Message-ID: <451699.c3401025869@nixpkgs.nixlore.dev>
+In-Reply-To: <451699@nixpkgs.nixlore.dev>
+References: <451699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451681#pullrequestreview-3334794802
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451699#issuecomment-3401025869
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ein-shved <ein-shved@users.noreply.github.com>
+Done.
