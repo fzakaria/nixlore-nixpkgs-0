@@ -1,45 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] skytemple, armips: fix compilation and remove indirectly vulnerable webkitgtk_4_0
-Date: Tue, 14 Oct 2025 17:52:53 +0000
-Message-ID: <449192.c3402998582@nixpkgs.nixlore.dev>
-In-Reply-To: <449192@nixpkgs.nixlore.dev>
-References: <449192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaper-sws-extension: 2.14.0.3 -> 2.14.0.7
+Date: Tue, 14 Oct 2025 22:23:37 +0000
+Message-ID: <449183.c3403808763@nixpkgs.nixlore.dev>
+In-Reply-To: <449183@nixpkgs.nixlore.dev>
+References: <449183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449192#issuecomment-3402998582
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449183#issuecomment-3403808763
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449192`
-Commit: `d4ffcfe8eea43a10c5c60a7d56e4c87d00964d53`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- armips
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python313Packages.explorerscript
-- python313Packages.explorerscript.dist
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-dtef.dist
-- python313Packages.skytemple-files
-- python313Packages.skytemple-files.dist
-- python313Packages.skytemple-ssb-debugger
-- python313Packages.skytemple-ssb-debugger.dist
-- skytemple
-- skytemple.dist
+I've PR'ed your repo!
