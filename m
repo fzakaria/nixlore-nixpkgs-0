@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nginx-exporter: 1.5.0 -> 1.5.1
-Date: Tue, 14 Oct 2025 21:44:08 +0000
-Message-ID: <452035.merged.1760478248@nixpkgs.nixlore.dev>
-In-Reply-To: <452035@nixpkgs.nixlore.dev>
-References: <452035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.27.1 -> 1.27.2
+Date: Tue, 14 Oct 2025 21:45:43 +0000
+Message-ID: <451838.r3337617327@nixpkgs.nixlore.dev>
+In-Reply-To: <451838@nixpkgs.nixlore.dev>
+References: <451838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452035
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451838#pullrequestreview-3337617327
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5ad8986fecea232ef2e1ee9eecce5b972dc4114.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
