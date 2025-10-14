@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] various: replace `mkdir` in systemd units with `*Directory` equivalents
-Date: Tue, 14 Oct 2025 15:21:00 +0000
-Message-ID: <450232.c3402398864@nixpkgs.nixlore.dev>
-In-Reply-To: <450232@nixpkgs.nixlore.dev>
-References: <450232@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode-extensions.rust-lang.rust-analyzer
+Date: Tue, 14 Oct 2025 16:23:35 +0000
+Message-ID: <450149.c3402697650@nixpkgs.nixlore.dev>
+In-Reply-To: <450149@nixpkgs.nixlore.dev>
+References: <450149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450232#issuecomment-3402398864
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450149#issuecomment-3402697650
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a great idea and very worthwhile. However, I can't say much about whether this will work for all these services since I know almost nothing about most of them.
+I have opened https://github.com/NixOS/nixpkgs/pull/451992.
