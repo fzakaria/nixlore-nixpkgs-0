@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] signal-desktop: 7.70.0 -> 7.73.0
-Date: Mon, 13 Oct 2025 23:17:03 +0000
-Message-ID: <447978.c3399369518@nixpkgs.nixlore.dev>
-In-Reply-To: <447978@nixpkgs.nixlore.dev>
-References: <447978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtkclient: Init at 2.0.1/HEAD
+Date: Tue, 14 Oct 2025 00:56:41 +0000
+Message-ID: <447819.c3399572494@nixpkgs.nixlore.dev>
+In-Reply-To: <447819@nixpkgs.nixlore.dev>
+References: <447819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447978#issuecomment-3399369518
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447819#issuecomment-3399572494
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 447978`
-Commit: `56d2fd8ccc25f6bca4641b930b563d1fd77755fc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+fwiw, duplicate of #432318
