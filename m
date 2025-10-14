@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.46.11 -> 1.47.1
-Date: Tue, 14 Oct 2025 13:50:16 +0000
-Message-ID: <451856.merged.1760449816@nixpkgs.nixlore.dev>
-In-Reply-To: <451856@nixpkgs.nixlore.dev>
-References: <451856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] ci/github-script/labels: solve TODOs
+Date: Tue, 14 Oct 2025 13:51:37 +0000
+Message-ID: <451955.merged.1760449897@nixpkgs.nixlore.dev>
+In-Reply-To: <451955@nixpkgs.nixlore.dev>
+References: <451955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451856
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451955
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fa7aec43b3f89eecb090f7bb816df933170749e.
+Merged into release-25.05 as 486fb2ee0e56d15b72b7a57fdffc4439d0b2acb9.
