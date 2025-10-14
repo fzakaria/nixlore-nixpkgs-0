@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nmrshll" <nmrshll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: 5.7.0 -> 5.8.0
-Date: Tue, 14 Oct 2025 16:30:43 +0000
-Message-ID: <451801.merged.1760459443@nixpkgs.nixlore.dev>
-In-Reply-To: <451801@nixpkgs.nixlore.dev>
-References: <451801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: fix keytar issue on darwin
+Date: Tue, 14 Oct 2025 16:31:36 +0000
+Message-ID: <451992.r3336545301@nixpkgs.nixlore.dev>
+In-Reply-To: <451992@nixpkgs.nixlore.dev>
+References: <451992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451801
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451992#pullrequestreview-3336545301
+X-GitHub-Login: nmrshll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 162474f3ef7bdb5a44f7672ae73a65a7c29bcaf7.
+Approved.
+
+Reviewed-by: nmrshll <nmrshll@users.noreply.github.com>
