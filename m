@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail-riscv: 0.7 -> 0.8
-Date: Tue, 14 Oct 2025 19:18:35 +0000
-Message-ID: <433413.merged.1760469515@nixpkgs.nixlore.dev>
-In-Reply-To: <433413@nixpkgs.nixlore.dev>
-References: <433413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_matrix-continuwuity_0.5.0-rc.6_=E2=86=92_0.?= =?utf-8?q?5.0-rc.7?=
+Date: Tue, 14 Oct 2025 21:53:51 +0000
+Message-ID: <433356.c3403740745@nixpkgs.nixlore.dev>
+In-Reply-To: <433356@nixpkgs.nixlore.dev>
+References: <433356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433413
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433356#issuecomment-3403740745
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35993e4571a899990cbb85c4c623ebfced0fc7a7.
+now on rc8.
