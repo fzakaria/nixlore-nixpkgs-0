@@ -1,32 +1,15 @@
-From: "Florian" <florian.brandes@posteo.de>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/add-trailing-comma/default.nix
-Date: Tue, 14 Oct 2025 21:32:35 +0000
-Message-ID: <452071.patch.3d3a1726def1@nixpkgs.nixlore.dev>
-In-Reply-To: <452071@nixpkgs.nixlore.dev>
-References: <452071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unordered_dense: 4.6.0 -> 4.7.0
+Date: Tue, 14 Oct 2025 21:33:20 +0000
+Message-ID: <452068.merged.1760477600@nixpkgs.nixlore.dev>
+In-Reply-To: <452068@nixpkgs.nixlore.dev>
+References: <452068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452071/commits/3d3a1726def17c85122d6b86da86616f5cee08d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452068
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nick Cao <nickcao@nichi.co>
----
- pkgs/development/python-modules/add-trailing-comma/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/add-trailing-comma/default.nix b/pkgs/development/python-modules/add-trailing-comma/default.nix
-index e529c8e96322..c9c8a9574e83 100644
---- a/pkgs/development/python-modules/add-trailing-comma/default.nix
-+++ b/pkgs/development/python-modules/add-trailing-comma/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   version = "4.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "asottile";
+Merged into master as 98f5c52f3356e163c8105c8c5861778769170ae1.
