@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snitun: 0.45.0 -> 0.45.1
-Date: Tue, 14 Oct 2025 18:18:58 +0000
-Message-ID: <451201.merged.1760465938@nixpkgs.nixlore.dev>
-In-Reply-To: <451201@nixpkgs.nixlore.dev>
-References: <451201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslviewer: fix build with cmake 4
+Date: Tue, 14 Oct 2025 18:37:31 +0000
+Message-ID: <451394.c3403136276@nixpkgs.nixlore.dev>
+In-Reply-To: <451394@nixpkgs.nixlore.dev>
+References: <451394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451201
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451394#issuecomment-3403136276
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59b19aee67e6007baa46574d7baf160b45bb5238.
+I already submitted PRs to upstream, but I'm still waiting for them to be accepted, after that I will bump it in another PR.
