@@ -1,57 +1,32 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor-fhs: include openssl by default
-Date: Tue, 14 Oct 2025 13:30:33 +0000
-Message-ID: <451952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor-fhs: include openssl by default
+Date: Tue, 14 Oct 2025 13:30:34 +0000
+Message-ID: <451952.patch.b6a68ab138af@nixpkgs.nixlore.dev>
+In-Reply-To: <451952@nixpkgs.nixlore.dev>
+References: <451952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451952/commits/b6a68ab138af205d1b19bfa0decd88cb74e7a78e
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Required by package-version-server and possibly other language servers
-
-Also see #421750 (which I'm not closing yet, as we haven't reached a general conclusion on the topic of language server dependencies yet).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ze/zed-editor/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/451952
-base-commit: 118fb397f6c71e257a43e9b362d0fac30d7a0701
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 0811b18ce66d..1247ce354597 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -72,6 +72,8 @@ let
+         (with pkgs; [
+           # ld-linux-x86-64-linux.so.2 and others
+           glibc
++          # required by at least https://github.com/zed-industries/package-version-server
++          openssl
+         ])
+         ++ additionalPkgs pkgs;
+ 
