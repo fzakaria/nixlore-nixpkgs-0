@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: don't depend on async-timeout
-Date: Tue, 14 Oct 2025 03:59:22 +0000
-Message-ID: <451195.merged.1760414362@nixpkgs.nixlore.dev>
-In-Reply-To: <451195@nixpkgs.nixlore.dev>
-References: <451195@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rapidjson (march)
+Date: Tue, 14 Oct 2025 04:03:16 +0000
+Message-ID: <451374.c3400024009@nixpkgs.nixlore.dev>
+In-Reply-To: <451374@nixpkgs.nixlore.dev>
+References: <451374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451195
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451374#issuecomment-3400024009
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d4649ef1b8220d2640313f6d28ec328ddce4719.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/march-and-valgrind/70843/1
