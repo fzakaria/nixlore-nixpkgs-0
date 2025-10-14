@@ -1,15 +1,15 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: 1.13.0 -> 1.15.2
-Date: Mon, 13 Oct 2025 23:03:16 +0000
-Message-ID: <448548.c3399345719@nixpkgs.nixlore.dev>
-In-Reply-To: <448548@nixpkgs.nixlore.dev>
-References: <448548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy: Make FHS compliant and fix cache
+Date: Tue, 14 Oct 2025 00:07:30 +0000
+Message-ID: <448491.merged.1760400450@nixpkgs.nixlore.dev>
+In-Reply-To: <448491@nixpkgs.nixlore.dev>
+References: <448491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448548#issuecomment-3399345719
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zizmorcore/zizmor/releases/tag/v1.15.0 was just released :)
+Merged into master as cf2f6d331ea6734176d4f0183cbf234f204a9da9.
