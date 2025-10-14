@@ -1,19 +1,19 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add intel gpu docs
-Date: Tue, 14 Oct 2025 23:28:00 +0000
-Message-ID: <452052.r3337864922@nixpkgs.nixlore.dev>
-In-Reply-To: <452052@nixpkgs.nixlore.dev>
-References: <452052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinysparql: 3.10.0 -> 3.10.1
+Date: Tue, 14 Oct 2025 23:39:36 +0000
+Message-ID: <452039.r3337881356@nixpkgs.nixlore.dev>
+In-Reply-To: <452039@nixpkgs.nixlore.dev>
+References: <452039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452052#pullrequestreview-3337864922
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452039#pullrequestreview-3337881356
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
+LGTM, thanks.
 
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
