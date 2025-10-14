@@ -1,69 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.gendarme: init at 0.3
-Date: Tue, 14 Oct 2025 05:20:03 +0000
-Message-ID: <451870.patch.a57dccaf8206@nixpkgs.nixlore.dev>
-In-Reply-To: <451870@nixpkgs.nixlore.dev>
-References: <451870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] buildEnv: support paths with spaces in them
+Date: Tue, 14 Oct 2025 05:20:14 +0000
+Message-ID: <451864.r3333937322@nixpkgs.nixlore.dev>
+In-Reply-To: <451864@nixpkgs.nixlore.dev>
+References: <451864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451870/commits/a57dccaf8206a10da5578ac75d85669ead787577
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451864#pullrequestreview-3333937322
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/bensmrs/gendarme
+Changes requested.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .../ocaml-modules/gendarme/default.nix        | 27 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/gendarme/default.nix
-
-diff --git a/pkgs/development/ocaml-modules/gendarme/default.nix b/pkgs/development/ocaml-modules/gendarme/default.nix
-new file mode 100644
-index 000000000000..ae5345407847
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/gendarme/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildDunePackage,
-+  fetchFromGitHub,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "gendarme";
-+  version = "0.3";
-+
-+  minimalOCamlVersion = "4.08";
-+
-+  src = fetchFromGitHub {
-+    owner = "bensmrs";
-+    repo = "gendarme";
-+    tag = version;
-+    hash = "sha256-GWWAbYevd74YYRpyUjEI4rtzuXGZPp4Wa4uUqD6D7l8=";
-+  };
-+
-+  meta = {
-+    description = "Marshalling library for OCaml";
-+    homepage = "https://github.com/bensmrs/gendarme";
-+    changelog = "https://github.com/bensmrs/gendarme/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.ethancedwards8 ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b67b7bd0b607..2d95d397f2a4 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -677,6 +677,8 @@ let
- 
-         gen_js_api = callPackage ../development/ocaml-modules/gen_js_api { };
- 
-+        gendarme = callPackage ../development/ocaml-modules/gendarme { };
-+
-         genspio = callPackage ../development/ocaml-modules/genspio { };
- 
-         get-activity = callPackage ../development/ocaml-modules/get-activity { };
+The PR's base branch is set to `staging`, but 42 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto cf2f6d331ea6734176d4f0183cbf234f204a9da9 9768ddcc51c5a9698caf0e9afa6227af430082fc
+  git push --force-with-lease
+  ```
