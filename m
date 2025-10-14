@@ -1,105 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "netcrns" <crns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/32] python3Packages.snitun: 0.45.0 -> 0.45.1
-Date: Tue, 14 Oct 2025 20:04:01 +0000
-Message-ID: <452043.patch.fbc2f4ab43ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/32] infra-arcana: cmake 4 patches
+Date: Tue, 14 Oct 2025 20:04:02 +0000
+Message-ID: <452043.patch.3cfaca272d65@nixpkgs.nixlore.dev>
 In-Reply-To: <452043@nixpkgs.nixlore.dev>
 References: <452043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/fbc2f4ab43ec33ef5edfc64f8c53faa375da5322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452043/commits/3cfaca272d65982e8d94d3ecabe1d36b35e13e0e
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/snitun/compare/0.45.0...0.45.1
-
-Changelog: https://github.com/NabuCasa/snitun/releases/tag/0.45.1
 ---
- .../python-modules/snitun/default.nix         | 35 ++-----------------
- 1 file changed, 3 insertions(+), 32 deletions(-)
+ pkgs/by-name/in/infra-arcana/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
-index a9726c37815c..06eb472ad17c 100644
---- a/pkgs/development/python-modules/snitun/default.nix
-+++ b/pkgs/development/python-modules/snitun/default.nix
-@@ -2,8 +2,6 @@
-   lib,
-   stdenv,
-   aiohttp,
--  async-timeout,
--  attrs,
-   buildPythonPackage,
-   cryptography,
-   fetchFromGitHub,
-@@ -11,22 +9,19 @@
-   pytest-codspeed,
-   pytestCheckHook,
-   pythonAtLeast,
--  pythonOlder,
-   setuptools,
+diff --git a/pkgs/by-name/in/infra-arcana/package.nix b/pkgs/by-name/in/infra-arcana/package.nix
+index d9acf1781162..dddb888932d3 100644
+--- a/pkgs/by-name/in/infra-arcana/package.nix
++++ b/pkgs/by-name/in/infra-arcana/package.nix
+@@ -7,6 +7,7 @@
+   SDL2,
+   SDL2_image,
+   SDL2_mixer,
++  fetchpatch,
  }:
  
- buildPythonPackage rec {
-   pname = "snitun";
--  version = "0.45.0";
-+  version = "0.45.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
--
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "snitun";
-     tag = version;
--    hash = "sha256-LAl6En7qMiGeKciY6UIOgtfaCdHqx/T/ohv9vQvk9gE=";
-+    hash = "sha256-luXv5J0PUvW+AGTecwkEq+qkG1N5Ja5NbBKJ3M6HC0I=";
+ stdenv.mkDerivation rec {
+@@ -20,6 +21,22 @@ stdenv.mkDerivation rec {
+     hash = "sha256-b7YRhoQa298fcP4cXlWhLXajjL0M3Mk4Kbb81iH6s5w=";
    };
  
-   postPatch = ''
-@@ -38,8 +33,6 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     aiohttp
--    async-timeout
--    attrs
-     cryptography
-   ];
- 
-@@ -49,35 +42,13 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # AssertionError: Expected 'fileno' to not have been called. Called 1 times.
--    "test_client_stop_no_wait"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     "test_multiplexer_data_channel_abort_full" # https://github.com/NabuCasa/snitun/issues/61
-     # port binding conflicts
-     "test_snitun_single_runner_timeout"
-     "test_snitun_single_runner_throttling"
-     # ConnectionResetError: [Errno 54] Connection reset by peer
-     "test_peer_listener_timeout"
--  ]
--  ++ lib.optionals (pythonAtLeast "3.12") [
--    # blocking
--    "test_flow_client_peer"
--    "test_close_client_peer"
--    "test_init_connector"
--    "test_flow_connector"
--    "test_close_connector_remote"
--    "test_init_connector_whitelist"
--    "test_init_multiplexer_server"
--    "test_init_multiplexer_client"
--    "test_init_multiplexer_server_throttling"
--    "test_init_multiplexer_client_throttling"
--    "test_multiplexer_ping"
--    "test_multiplexer_ping_error"
--    "test_multiplexer_init_channel_full"
--    "test_multiplexer_close_channel_full"
--    "test_init_dual_peer_with_multiplexer"
-   ];
- 
-   pythonImportsCheck = [ "snitun" ];
++  # NOTE(netcrns):
++  # both needed for cmake 4 update,
++  # can be removed after next stable infra-arcana release.
++  patches = [
++    # Remove CMake minimum version requirement
++    (fetchpatch {
++      url = "https://gitlab.com/martin-tornqvist/ia/-/commit/6d82fe8ac58cfb33b65eb1c345d6a73d7c0a300b.patch";
++      sha256 = "sha256-WaJKcjKQ9Ip46MM4W2lTFu1ev1lutbgXpceWX2KnffI=";
++    })
++    # Re-add required CMake version, raise to higher version
++    (fetchpatch {
++      url = "https://gitlab.com/martin-tornqvist/ia/-/commit/51ca3d3cf577a159d65799124c3d19b7c6d49057.patch";
++      sha256 = "sha256-+GklNdHsywxN8tCciPjRK9/H75hoSp3oh7rIj6J0gMM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
