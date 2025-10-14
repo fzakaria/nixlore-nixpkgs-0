@@ -1,61 +1,62 @@
-From: "patternspandemic" <patternspandemic@live.com>
+From: "BlackDark" <BlackDark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove patternspandemic
-Date: Tue, 14 Oct 2025 22:54:33 +0000
-Message-ID: <452095.patch.31ebd81a776a@nixpkgs.nixlore.dev>
-In-Reply-To: <452095@nixpkgs.nixlore.dev>
-References: <452095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configarr: add package
+Date: Tue, 14 Oct 2025 23:00:46 +0000
+Message-ID: <452059.c3403904897@nixpkgs.nixlore.dev>
+In-Reply-To: <452059@nixpkgs.nixlore.dev>
+References: <452059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452095/commits/31ebd81a776a96559776482b8868d7ae59b15d88
-X-GitHub-Login: patternspandemic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452059#issuecomment-3403904897
+X-GitHub-Login: BlackDark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix            | 6 ------
- nixos/modules/services/databases/neo4j.nix | 2 +-
- pkgs/by-name/po/ponyc/package.nix          | 1 -
- 3 files changed, 1 insertion(+), 8 deletions(-)
+> Hello, welcome to Nixpkgs. While the up-stream seems to meet the maintenance guidelines, I would note that packages do require the ability of the maintainer to actively maintain the package in Nixpkgs. Since you ostensibly haven't use Nix before and so far have not tested it, that is questionable.
+> 
+> https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+> 
+> 
+> 
+> I would also note the commit conventions, these allows bots and scripts to easily know what the expect from commits
+> 
+> https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+> 
+> 
+> 
+> While you wrote your name down as a maintainer, you did not actually add yourself to the maintains list. Nix is a full turing-complete language, not just a funny macro system, and Nixpkgs is very large monorepo of Nix code. 
+> 
+> 
+> 
+> I wonder what this commit has over the other commit? This commit doesn't not build configarr from source, which since it is FOSS software and uses frameworks (pnpm and such) that Nixpkgs easily supports, that is always preferred over using up-stream sources for the following reasons:
+> 
+> - Uses Nixpkgs-build sources
+> 
+> This means it will usually be easier to work without patching elf files.
+> 
+> - Receives security patches
+> 
+> This means that Nixpkgs is not reliant upon upstream to make a release whenever there is an security patch in Node or another dependency.
+> 
+> 
+> 
+> 
+> 
+> Note that Nix is not NixOS-exclusive, any Linux user can use Nix as it is a distro-agnostic build system. It's often supplied by repos:
+> 
+> https://repology.org/project/nix/versions
+> 
+> 
+> 
+> That can help you test your package. You can take a look here for some pointers:
+> 
+> https://nixos.org/manual/nixpkgs/unstable/#javascript-pnpm
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 93c82e9811a3..5bf33f795348 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19852,12 +19852,6 @@
-     githubId = 3074260;
-     name = "Patryk Sondej";
-   };
--  patternspandemic = {
--    email = "patternspandemic@live.com";
--    github = "patternspandemic";
--    githubId = 15645854;
--    name = "Brad Christensen";
--  };
-   patwid = {
-     email = "patrick.widmer@tbwnet.ch";
-     github = "patwid";
-diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-index cf091ab64b90..b15f3be474b2 100644
---- a/nixos/modules/services/databases/neo4j.nix
-+++ b/nixos/modules/services/databases/neo4j.nix
-@@ -714,6 +714,6 @@ in
-     };
- 
-   meta = {
--    maintainers = with lib.maintainers; [ patternspandemic ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
-index d2c126c78aae..f8595316d4e3 100644
---- a/pkgs/by-name/po/ponyc/package.nix
-+++ b/pkgs/by-name/po/ponyc/package.nix
-@@ -164,7 +164,6 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd2;
-     maintainers = with maintainers; [
-       kamilchm
--      patternspandemic
-       redvers
-       numinit
-     ];
+Thanks for the heads up and references for how to get started with nix.
+So it's good practices building the projects from the sources like the other PR is doing? In that case it of course makes sense going that way.
+
+Not sure why people asked me especially in regards to nix that a cli binary would be nicer to have.
+
+Closing in favor of the original PR.
+
+Thanks for the good comment! @RossSmyth
