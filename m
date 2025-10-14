@@ -1,15 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinocchio: 3.7.0 -> 3.8.0
-Date: Tue, 14 Oct 2025 18:40:32 +0000
-Message-ID: <452025.closed.1760467232@nixpkgs.nixlore.dev>
-In-Reply-To: <452025@nixpkgs.nixlore.dev>
-References: <452025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freifunk-meshviewer: init at 12.6.0
+Date: Tue, 14 Oct 2025 18:42:02 +0000
+Message-ID: <451741.r3336987402@nixpkgs.nixlore.dev>
+In-Reply-To: <451741@nixpkgs.nixlore.dev>
+References: <451741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452025
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451741#pullrequestreview-3336987402
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
