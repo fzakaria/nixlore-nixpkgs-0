@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-10-04 -> 0-unstable-2025-10-12
-Date: Tue, 14 Oct 2025 21:16:28 +0000
-Message-ID: <451680.merged.1760476588@nixpkgs.nixlore.dev>
-In-Reply-To: <451680@nixpkgs.nixlore.dev>
-References: <451680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djhtml: 3.0.9 -> 3.0.10
+Date: Tue, 14 Oct 2025 21:17:20 +0000
+Message-ID: <451717.r3337522616@nixpkgs.nixlore.dev>
+In-Reply-To: <451717@nixpkgs.nixlore.dev>
+References: <451717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451717#pullrequestreview-3337522616
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 257c8c4985649f299bbbd7539e68c4a7b7a2b318.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
