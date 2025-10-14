@@ -1,15 +1,16 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfs-fuse: fix cmake 4 compatibility
-Date: Tue, 14 Oct 2025 11:53:05 +0000
-Message-ID: <450746.merged.1760442785@nixpkgs.nixlore.dev>
-In-Reply-To: <450746@nixpkgs.nixlore.dev>
-References: <450746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legendsbrowser2: init at 2.0.10
+Date: Tue, 14 Oct 2025 12:04:16 +0000
+Message-ID: <450632.c3401453199@nixpkgs.nixlore.dev>
+In-Reply-To: <450632@nixpkgs.nixlore.dev>
+References: <450632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450746
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450632#issuecomment-3401453199
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f9e97932c1d23433ce54b34028c5a2619381796.
+Force pushed to resolve conflicts with maintainers-list.nix.
+@Sigmanificient is there anything else I need to on my end?
