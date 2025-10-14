@@ -1,39 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pnmixer: use finalAttrs pattern
-Date: Tue, 14 Oct 2025 09:18:55 +0000
-Message-ID: <451910.patch.f7c69f0d5f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pnmixer: remove 'with lib'
+Date: Tue, 14 Oct 2025 09:18:56 +0000
+Message-ID: <451910.patch.d44cf28a9592@nixpkgs.nixlore.dev>
 In-Reply-To: <451910@nixpkgs.nixlore.dev>
 References: <451910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451910/commits/f7c69f0d5f123477a956f60f85a0b1a956e06020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451910/commits/d44cf28a95922338ef59445fc82dc145e9bfd7dd
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pn/pnmixer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pn/pnmixer/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/pn/pnmixer/package.nix b/pkgs/by-name/pn/pnmixer/package.nix
-index fe9a05624a17..a8f50dc158bc 100644
+index a8f50dc158bc..83299045eaf6 100644
 --- a/pkgs/by-name/pn/pnmixer/package.nix
 +++ b/pkgs/by-name/pn/pnmixer/package.nix
-@@ -13,14 +13,14 @@
-   pcre,
- }:
+@@ -44,15 +44,15 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pnmixer";
-   version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "nicklan";
-     repo = "pnmixer";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "0416pa933ddf4b7ph9zxhk5jppkk7ppcq1aqph6xsrfnka4yb148";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/nicklan/pnmixer";
+     description = "ALSA volume mixer for the system tray";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
+       campadrenalin
+       romildo
+     ];
+     mainProgram = "pnmixer";
    };
- 
+-}
++})
