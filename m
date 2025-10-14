@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coinmetrics-api-client: 2025.9.17.17 -> 2025.9.30.16
-Date: Tue, 14 Oct 2025 12:54:45 +0000
-Message-ID: <451321.merged.1760446485@nixpkgs.nixlore.dev>
-In-Reply-To: <451321@nixpkgs.nixlore.dev>
-References: <451321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresprite: fix build with cmake 4
+Date: Tue, 14 Oct 2025 13:03:42 +0000
+Message-ID: <451388.c3401700477@nixpkgs.nixlore.dev>
+In-Reply-To: <451388@nixpkgs.nixlore.dev>
+References: <451388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451321
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451388#issuecomment-3401700477
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21f7946c06f99fdc7520b13a6d73e3f62b582fbd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451388`
+Commit: `a6c5e2fbfe72db923e362093ef4599f694b9e754`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libresprite
