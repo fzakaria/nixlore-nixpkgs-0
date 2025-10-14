@@ -1,15 +1,19 @@
-From: "RamReso" <RamReso@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_candle:_v1.1.8_=E2=86=92_v10.10.4?=
-Date: Tue, 14 Oct 2025 08:57:49 +0000
-Message-ID: <451878.c3400803742@nixpkgs.nixlore.dev>
-In-Reply-To: <451878@nixpkgs.nixlore.dev>
-References: <451878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flare-signal: 0.17.0 -> 0.17.1
+Date: Tue, 14 Oct 2025 08:57:52 +0000
+Message-ID: <451849.r3334589777@nixpkgs.nixlore.dev>
+In-Reply-To: <451849@nixpkgs.nixlore.dev>
+References: <451849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451878#issuecomment-3400803742
-X-GitHub-Login: RamReso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451849#pullrequestreview-3334589777
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your efforts <3 I've tried to fix the problem, but so far without success.
+Approved.
+
+tested on 25.05
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
