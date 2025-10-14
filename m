@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 144.0b6 -> 144.0b9
-Date: Tue, 14 Oct 2025 06:34:59 +0000
-Message-ID: <451705.merged.1760423699@nixpkgs.nixlore.dev>
-In-Reply-To: <451705@nixpkgs.nixlore.dev>
-References: <451705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.8 -> 1.24.9
+Date: Tue, 14 Oct 2025 06:35:12 +0000
+Message-ID: <451814.r3334094680@nixpkgs.nixlore.dev>
+In-Reply-To: <451814@nixpkgs.nixlore.dev>
+References: <451814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451705
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451814#pullrequestreview-3334094680
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3cd131244fb85807061b03558f77954600594968.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
