@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.supervisor: 4.2.5 -> 4.3.0
-Date: Wed, 15 Oct 2025 10:18:48 +0000
-Message-ID: <443729.c3405668360@nixpkgs.nixlore.dev>
-In-Reply-To: <443729@nixpkgs.nixlore.dev>
-References: <443729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automaticcomponenttoolkit: use `writableTmpDirAsHomeHook`
+Date: Wed, 15 Oct 2025 22:47:01 +0000
+Message-ID: <443903.merged.1760568421@nixpkgs.nixlore.dev>
+In-Reply-To: <443903@nixpkgs.nixlore.dev>
+References: <443903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443729#issuecomment-3405668360
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443903
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some very basic testing with Knot Resolver 6.x.  And the CHANGES look good.
+Merged into master as 80e21aebb12c225258f86c481565a6fa25f38242.
