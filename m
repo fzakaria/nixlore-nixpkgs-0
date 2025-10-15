@@ -1,59 +1,61 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _1password-gui: 8.11.12 -> 8.11.14, add maintainer
-Date: Wed, 15 Oct 2025 09:51:44 +0000
-Message-ID: <452203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _1password-gui: 8.11.12 -> 8.11.14
+Date: Wed, 15 Oct 2025 09:51:45 +0000
+Message-ID: <452203.patch.09d6e7e9ea31@nixpkgs.nixlore.dev>
+In-Reply-To: <452203@nixpkgs.nixlore.dev>
+References: <452203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452203/commits/09d6e7e9ea31d26a1f18d903c2ff6e4cabd38e42
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog
-Linux: https://releases.1password.com/linux/
-Mac: https://releases.1password.com/mac/
-
-Added myself as maintainer
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452203
-base-commit: f90489ba18ede0aa6ab5ff4bc334fb53f0e336c7
+diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
+index b3e7dc491ceb..dfa5f5ca1aee 100644
+--- a/pkgs/by-name/_1/_1password-gui/sources.json
++++ b/pkgs/by-name/_1/_1password-gui/sources.json
+@@ -1,28 +1,28 @@
+ {
+   "stable": {
+     "linux": {
+-      "version": "8.11.12",
++      "version": "8.11.14",
+       "sources": {
+         "x86_64": {
+-          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.12.x64.tar.gz",
+-          "hash": "sha256-znzmaEYOLVw6nUBk20oMdSngkO8iiSTHvM1y/t3Z55Y="
++          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.14.x64.tar.gz",
++          "hash": "sha256-LdGw2AVDiQXwGAz9abEeoCosQUdr5q978OMo+kXATIc="
+         },
+         "aarch64": {
+-          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.12.arm64.tar.gz",
+-          "hash": "sha256-ENuvB8GExhHWjJ97JV0qc2cIn9HqXb202dzIxu1fz2A="
++          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.14.arm64.tar.gz",
++          "hash": "sha256-U+wJEH5NwWuPV+Oy6RJ+dki4lJB2A9aOVjvRSkm6zfY="
+         }
+       }
+     },
+     "darwin": {
+-      "version": "8.11.12",
++      "version": "8.11.14",
+       "sources": {
+         "x86_64": {
+-          "url": "https://downloads.1password.com/mac/1Password-8.11.12-x86_64.zip",
+-          "hash": "sha256-mr7DsYIEh21pHQX0cq9JlTZ4lHhkyYHCmwMaxEiK+5g="
++          "url": "https://downloads.1password.com/mac/1Password-8.11.14-x86_64.zip",
++          "hash": "sha256-GXbwYxFNw6R8UdKxPL6k2lQF4uabFRgaEKNaFzecnZ0="
+         },
+         "aarch64": {
+-          "url": "https://downloads.1password.com/mac/1Password-8.11.12-aarch64.zip",
+-          "hash": "sha256-34ylS5Xq9By6nuUkEmLoi0wR5hAQx1vBhrYFq4mjSDs="
++          "url": "https://downloads.1password.com/mac/1Password-8.11.14-aarch64.zip",
++          "hash": "sha256-rViZC9b6kOaqkNNJibABmWu0Z5PEtBQE0jGtaUdd4LY="
+         }
+       }
+     }
