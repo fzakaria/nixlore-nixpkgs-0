@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 7.73.0 -> 7.75.1
-Date: Wed, 15 Oct 2025 12:10:06 +0000
-Message-ID: <452197.c3406090626@nixpkgs.nixlore.dev>
-In-Reply-To: <452197@nixpkgs.nixlore.dev>
-References: <452197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtsfmt: init at 0.5.0
+Date: Wed, 15 Oct 2025 12:10:10 +0000
+Message-ID: <452221.c3406090862@nixpkgs.nixlore.dev>
+In-Reply-To: <452221@nixpkgs.nixlore.dev>
+References: <452221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452197#issuecomment-3406090626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452221#issuecomment-3406090862
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452197`
-Commit: [`140707f3aac2071ac3a5c09561f76b8369ddf5ba`](https://github.com/NixOS/nixpkgs/commit/140707f3aac2071ac3a5c09561f76b8369ddf5ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/140707f3aac2071ac3a5c09561f76b8369ddf5ba..pull/452197/head))
-Merge: [`f35940345142a3b770e272a031f3a14c262ee370`](https://github.com/NixOS/nixpkgs/commit/f35940345142a3b770e272a031f3a14c262ee370)
+Command: `nixpkgs-review pr 452221`
+Commit: [`8011ba8356d1727c7707f85534ecae9e479b12d7`](https://github.com/NixOS/nixpkgs/commit/8011ba8356d1727c7707f85534ecae9e479b12d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8011ba8356d1727c7707f85534ecae9e479b12d7..pull/452221/head))
+Merge: [`c4cad12cf83a392c292603bfd2e9e29bd04989f8`](https://github.com/NixOS/nixpkgs/commit/c4cad12cf83a392c292603bfd2e9e29bd04989f8)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527688131
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527681962
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- signal-desktop
+- dtsfmt
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- signal-desktop
+- dtsfmt
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dtsfmt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dtsfmt
