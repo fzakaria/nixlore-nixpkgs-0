@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 3.0.41 -> 3.0.42
-Date: Wed, 15 Oct 2025 15:38:45 +0000
-Message-ID: <452290.patch.65450a78eed0@nixpkgs.nixlore.dev>
-In-Reply-To: <452290@nixpkgs.nixlore.dev>
-References: <452290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Packaged sglauncher from SGDE
+Date: Wed, 15 Oct 2025 15:39:41 +0000
+Message-ID: <452256.rc2433072045@nixpkgs.nixlore.dev>
+In-Reply-To: <452256.patch.4ab69e938117@nixpkgs.nixlore.dev>
+References: <452256@nixpkgs.nixlore.dev> <452256.patch.4ab69e938117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452290/commits/65450a78eed0610e1c0be1abd1a31290399fb930
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452256#discussion_r2433072045
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubescape/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sg/sglauncher/package.nix b/pkgs/by-name/sg/sglauncher/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp sglauncher $out/bin
+> +  '';
+> +
+> +  meta = with pkgs.lib; {
+> +    description = "Simple GTK Launcher";
+> +    homepage = "https://codeberg.org/ItsZariep/SGLauncher";
+> +    license = licenses.gpl3Only;
 
-diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index 8f5a2faf34b0..1e073db8e7c9 100644
---- a/pkgs/by-name/ku/kubescape/package.nix
-+++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "3.0.41";
-+  version = "3.0.42";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     tag = "v${version}";
--    hash = "sha256-RRpZCEzuST8Q98O/Cdnl90efjdQLzupAZwfT2tkOzv0=";
-+    hash = "sha256-/+n0R7Lj2TReP+OUdhZh+te0XZT2Nd+8nKEFinEtlz0=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
+remove  `with pkgs.lib` above. don't forget to add `lib` to attr list above
