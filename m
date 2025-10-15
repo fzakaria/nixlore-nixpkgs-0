@@ -1,32 +1,31 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] lomiri.*: Fix CMake 4 compat
-Date: Wed, 15 Oct 2025 07:25:35 +0000
-Message-ID: <450821.rc2431420224@nixpkgs.nixlore.dev>
-In-Reply-To: <450821.rc2430176200@nixpkgs.nixlore.dev>
-References: <450821@nixpkgs.nixlore.dev> <450821.rc2430176200@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 07:29:41 +0000
+Message-ID: <450821.rc2431431832@nixpkgs.nixlore.dev>
+In-Reply-To: <450821.rc2430190997@nixpkgs.nixlore.dev>
+References: <450821@nixpkgs.nixlore.dev> <450821.rc2430190997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2431420224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2431431832
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/process-cpp/package.nix b/pkgs/by-name/pr/process-cpp/package.nix
-> @@ -2,6 +2,7 @@
->    lib,
->    stdenv,
->    fetchFromGitLab,
-> +  fetchpatch2,
+> diff --git a/pkgs/desktops/lomiri/development/qtmir/default.nix b/pkgs/desktops/lomiri/development/qtmir/default.nix
+> @@ -37,51 +36,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  patches = [
+> -    # Mir 2.15 compatibility patch
+> -    # Remove when https://gitlab.com/ubports/development/core/qtmir/-/merge_requests/70 merged into branch
+> -    (fetchpatch {
+> -      name = "0001-qtmir-Update-for-Mir-2.15-removals.patch";
+> -      url = "https://gitlab.com/ubports/development/core/qtmir/-/commit/ead5cacd4d69094ab956627f4dd94ecaff1fd69e.patch";
+> -      hash = "sha256-hUUUnYwhNH3gm76J21M8gA5okaRd/Go03ZFJ4qn0JUo=";
+> -    })
 
-https://github.com/NixOS/nixpkgs/blob/9927c825ded203fcb0c20418ecb9f128871e4076/pkgs/README.md#fetching-patches
+Not merged into the main branch, but cherry-picked into the branch we're using.
 
-> In the interest of keeping our maintenance burden and the size of Nixpkgs to a minimum, patches already merged upstream or published elsewhere *should* be retrieved using `fetchpatch2`:
+https://gitlab.com/ubports/development/core/qtmir/-/commit/7aab0ad0c6193a761e10ad1c4f65255417524d31
 
-Aware of the pitfalls, hence usage of `.diff` to get full indices.
-
-> You do have `fetchpatch` in some other changed files...
-
-Predating the change to the guideline / my awareness of the change.
-
-Not a fan of `fetchpatch2` > `fetchpatch`, but it is what it is…
+Organisation of stuff like this in QtMir is *reeeeeeally* messy rn, due to Ubuntu Touch using Mir 1.x while we & Debian need Mir 2.x. Will hopefully get cleaned up next year, if they can stick to their roadmap…
