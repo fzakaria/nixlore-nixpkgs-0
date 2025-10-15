@@ -1,93 +1,113 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] workflows/eval: run Lix in the merge queue
-Date: Wed, 15 Oct 2025 11:08:34 +0000
-Message-ID: <452217.patch.625e359a12ae@nixpkgs.nixlore.dev>
-In-Reply-To: <452217@nixpkgs.nixlore.dev>
-References: <452217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
+Date: Wed, 15 Oct 2025 11:09:19 +0000
+Message-ID: <452218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452217/commits/625e359a12aed96cede4ba87c687425df2aba16e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change runs Lix on the target commit and Nix on the merged commit.
-This does two things for us at once:
-- We test both Lix and Nix.
-- We ensure that both Lix and Nix produce the same output hashes.
+### Summary
 
-If Lix and Nix were to produce different output hashes at some point,
-this would show up as rebuilds in every PR.
+This patch improves compatibility of Perl’s bundled modules when running under **miniperl** — both during bootstrap and as a build environment for Perl-based tooling used in cross-compilation.
 
-(cherry picked from commit 7ed2c7e297db3cd90e7e3e952e5068eb24ec6aef)
 ---
- .github/workflows/eval.yml        | 9 +++++++--
- .github/workflows/merge-group.yml | 2 ++
- .github/workflows/pr.yml          | 1 +
- 3 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index daa587908f98..f2c7a2c13568 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -11,6 +11,9 @@ on:
-       systems:
-         required: true
-         type: string
-+      defaultVersion:
-+        required: true
-+        type: string
-       testVersions:
-         required: false
-         default: false
-@@ -105,7 +108,7 @@ jobs:
-       - name: Evaluate the ${{ matrix.system }} output paths at the merge commit
-         env:
-           MATRIX_SYSTEM: ${{ matrix.system }}
--          MATRIX_VERSION: ${{ matrix.version || 'nixVersions.latest' }}
-+          MATRIX_VERSION: ${{ matrix.version || inputs.defaultVersion }}
-         run: |
-           nix-build nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned  -A eval.singleSystem \
-             --argstr evalSystem "$MATRIX_SYSTEM" \
-@@ -119,12 +122,14 @@ jobs:
-         if: inputs.targetSha
-         env:
-           MATRIX_SYSTEM: ${{ matrix.system }}
-+          # This must match the default version set in the Merge Queue.
-+          VERSION: lixPackageSets.latest.lix
-         # This is very quick, because it pulls the eval results from Cachix.
-         run: |
-           nix-build nixpkgs/trusted/ci --arg nixpkgs ./nixpkgs/trusted-pinned -A eval.singleSystem \
-             --argstr evalSystem "$MATRIX_SYSTEM" \
-             --arg chunkSize 8000 \
--            --argstr nixPath "nixVersions.latest" \
-+            --argstr nixPath "$VERSION" \
-             --out-link target
- 
-       - name: Compare outpaths against the target branch
-diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index 6ae96f0900f7..6298aaa4424d 100644
---- a/.github/workflows/merge-group.yml
-+++ b/.github/workflows/merge-group.yml
-@@ -55,6 +55,8 @@ jobs:
-     with:
-       mergedSha: ${{ inputs.mergedSha || github.event.merge_group.head_sha }}
-       systems: ${{ needs.prepare.outputs.systems }}
-+      # This must match the version in Eval's target step.
-+      defaultVersion: lixPackageSets.latest.lix
- 
-   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
-   # It "needs" all the jobs that should block the Merge Queue.
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 9f4a2ba4d0b4..a9d40fcdcf5d 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -86,6 +86,7 @@ jobs:
-       mergedSha: ${{ needs.prepare.outputs.mergedSha }}
-       targetSha: ${{ needs.prepare.outputs.targetSha }}
-       systems: ${{ needs.prepare.outputs.systems }}
-+      defaultVersion: nixVersions.latest
-       testVersions: ${{ contains(fromJSON(needs.prepare.outputs.touched), 'pinned') && !contains(fromJSON(needs.prepare.outputs.headBranch).type, 'development') }}
- 
-   labels:
+### Motivation
+
+The primary goal is to enable **cross-compilation of the `nixos-container` package and its dependencies**.
+
+During cross builds, `miniperl` is not just a bootstrap tool — it also serves as the execution environment for pure-Perl build systems such as `Module::Build` and `Module::Build::Tiny`.
+These build systems are used by many of Perl’s bundled modules (including `CPAN::Meta` and `CPAN::Meta::YAML`) and in turn depend on functionality from `Encode` and `B`, which are not available in `miniperl`.
+
+This patch ensures that `miniperl` can execute these build scripts successfully, enabling the full cross-build chain for `nixos-container`.
+
+---
+
+### Changes
+
+- **`Parse::CPAN::Meta::_slurp`**
+  Replaced `Encode::decode` (unavailable under `miniperl`) with a pure-Perl fallback using `utf8::decode`.
+  This ensures reliable UTF-8 decoding without relying on XS modules.
+
+- **`Parse::CPAN::Meta::_find_magic_vstring`**
+  Reimplemented to avoid dependency on the XS-based `B` module.
+  The new version:
+  - uses `B` when available (native builds),
+  - falls back to a pure-Perl heuristic for vstring detection under `miniperl`.
+
+---
+
+### Context
+
+When cross-compiling Perl (e.g. in `pkgsCross`), `miniperl` is used to run `Module::Build`-style setup scripts for core and bundled CPAN modules.
+Because `miniperl` lacks compiled extensions (`Encode.so`, `B.so`), these scripts would previously fail during parsing of `META.json` and related metadata.
+
+---
+
+### Open question: rebuild impact
+
+The related change that adds an explicit `perl ./Build` invocation in the build logic currently triggers a large number of rebuilds across dependent packages.
+Avoiding this would require introducing conditional logic that makes the code significantly less readable and maintainable.
+
+Possible options:
+
+1. **Keep as is** – cleaner code, but causes more rebuilds initially.
+2. **Add conditional logic** – less readable but minimizes rebuild impact.
+3. **Do (2) temporarily**, then follow up with a clean refactor in a separate PR targeting `staging`.
+
+Feedback from maintainers on the preferred trade-off would be appreciated.
+
+---
+
+### Result
+
+- `Module::Build` and `Module::Build::Tiny` now work correctly under `miniperl`.
+- `CPAN::Meta` and its dependent modules build successfully in cross environments.
+- Cross-builds for `nixos-container` and related Perl tooling now complete without error.
+- No behavior changes for normal build
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452218
+base-commit: 50fa4797425e323148d6a90fe76ca45312a835b9
