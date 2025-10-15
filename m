@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.aiohomeconnect: 0.20.0 -> 0.22.0
-Date: Wed, 15 Oct 2025 19:30:11 +0000
-Message-ID: <452358.patch.e024f029ff51@nixpkgs.nixlore.dev>
-In-Reply-To: <452358@nixpkgs.nixlore.dev>
-References: <452358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
+Date: Wed, 15 Oct 2025 19:30:14 +0000
+Message-ID: <452275.rc2433714332@nixpkgs.nixlore.dev>
+In-Reply-To: <452275.rc2433653166@nixpkgs.nixlore.dev>
+References: <452275@nixpkgs.nixlore.dev> <452275.rc2433653166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452358/commits/e024f029ff51dd544f48778927797866756540c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433714332
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/v0.20.0...v0.22.0
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -1,67 +1,91 @@
+> [...]
+> -  # This release tarball includes source code for the tree-sitter grammars,
+> -  # which is not ordinarily part of the repository.
+> -  src = fetchzip {
+> -    url = "https://github.com/helix-editor/helix/releases/download/${final.version}/helix-${final.version}-source.tar.xz";
+> -    hash = "sha256-Pj/lfcQXRWqBOTTWt6+Gk61F9F1UmeCYr+26hGdG974=";
+> -    stripRoot = false;
+> -  };
+> +    runtimeDir = runCommand "helix-runtime" { } (
 
-Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/v0.22.0/CHANGELOG.md
----
- pkgs/development/python-modules/aiohomeconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
-index 73512b91a337..d0c2d1d6243d 100644
---- a/pkgs/development/python-modules/aiohomeconnect/default.nix
-+++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohomeconnect";
--  version = "0.20.0";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiohomeconnect";
-     tag = "v${version}";
--    hash = "sha256-vvwWvI5OEyFZuzBFO44CHBnzmIEajQtR2lSTkaWCiPU=";
-+    hash = "sha256-gLyEb4bFSmnl6PVQ+MYhVcSQ77p5w1yi2MaH1u4uoqI=";
-   };
- 
-   build-system = [ setuptools ];
+Apparently also `buildEnv` uses links instead of copying.
