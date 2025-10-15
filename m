@@ -1,43 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.2.8 -> 1.2.9
-Date: Wed, 15 Oct 2025 19:09:38 +0000
-Message-ID: <452345.patch.401bb7426e41@nixpkgs.nixlore.dev>
-In-Reply-To: <452345@nixpkgs.nixlore.dev>
-References: <452345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 10.18.2 -> 10.18.3
+Date: Wed, 15 Oct 2025 19:10:48 +0000
+Message-ID: <452264.c3407882470@nixpkgs.nixlore.dev>
+In-Reply-To: <452264@nixpkgs.nixlore.dev>
+References: <452264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452345/commits/401bb7426e413bfed3c7b8efae5cc20eba542a97
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452264#issuecomment-3407882470
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c4b7bc21923a227fe06f4f69e780b3699fefdc1)
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 9c93bb0f3301..bf407184a86e 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.2.8";
-+  version = "1.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d03rctXUsjU5YjEtQ79JXPXs1nM0ORiHRDHJXlTCCR8=";
-+    hash = "sha256-qF0jG9tc3tp2ChGCGE3YUZoTaQoTmLLd39iBWeSS7wU=";
-   };
- 
--  cargoHash = "sha256-V5j2NzryAOJBZKy41ah6Hsw7LPTbxdx3b9+7p6iUHNo=";
-+  cargoHash = "sha256-32zBqZJoo0C+4ogEbEz4rxyATG9dbibp7NxMXYYJNsE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452264`
+Commit: `820af97af729cf05cad1aa3234c99222a07721ec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 61 packages built:
+
+- apache-answer
+- atuin-desktop
+- authelia
+- bash-language-server
+- bumpp
+- changelogen
+- cspell
+- equibop
+- equicord
+- fedistar
+- folo
+- froide (python313Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python313Packages.froide.dist)
+- gale
+- gitify
+- heroic
+- heroic-unwrapped
+- home-assistant-custom-lovelace-modules.custom-sidebar
+- homepage-dashboard
+- homer
+- immich
+- immich-cli
+- legcord
+- memos
+- moonlight
+- n8n
+- ni
+- paperless-ngx
+- paperless-ngx.dist
+- pnpm (pnpm_10)
+- pocket-id
+- podman-desktop
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- renovate
+- sftool-gui
+- signal-desktop
+- splayer
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- teleport_18
+- teleport_18.client
+- typespec
+- umami
+- vencord
+- vencord-web-extension
+- vesktop
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.kilocode.kilo-code
+- vue-language-server
+- webcord-vencord
+- youtube-music
+- zipline
