@@ -1,27 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nemorosa: init at 0.3.0
-Date: Wed, 15 Oct 2025 11:08:30 +0000
-Message-ID: <451915.rc2432155792@nixpkgs.nixlore.dev>
-In-Reply-To: <451915.patch.32257c8e85cc@nixpkgs.nixlore.dev>
-References: <451915@nixpkgs.nixlore.dev> <451915.patch.32257c8e85cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: move eval from push to queue
+Date: Wed, 15 Oct 2025 11:08:32 +0000
+Message-ID: <451926.c3405886326@nixpkgs.nixlore.dev>
+In-Reply-To: <451926@nixpkgs.nixlore.dev>
+References: <451926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915#discussion_r2432155792
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451926#issuecomment-3405886326
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  lib,
-> +  fetchFromGitHub,
-> +  python3Packages,
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "nemorosa";
-> +  version = "0.2.0";
-
-Sorry to bother just, but turns out that `0.2.1` was released yesterday 😅
+Successfully created backport PR for `release-25.05`:
+- #452217
