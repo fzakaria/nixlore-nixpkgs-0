@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-cpp: fix build with fmt 11
-Date: Wed, 15 Oct 2025 07:59:00 +0000
-Message-ID: <452150.rc2431515126@nixpkgs.nixlore.dev>
-In-Reply-To: <452150.rc2431499446@nixpkgs.nixlore.dev>
-References: <452150@nixpkgs.nixlore.dev> <452150.rc2431499446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: 0-unstable-2025-10-07 -> 0-unstable-2025-10-09
+Date: Wed, 15 Oct 2025 08:02:54 +0000
+Message-ID: <452178.r3338946407@nixpkgs.nixlore.dev>
+In-Reply-To: <452178@nixpkgs.nixlore.dev>
+References: <452178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452150#discussion_r2431515126
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452178#pullrequestreview-3338946407
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avro-cpp/package.nix b/pkgs/by-name/av/avro-cpp/package.nix
-> @@ -18,8 +19,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (fetchpatch2 {
-> +      url = "https://github.com/apache/avro/commit/7543169105ff3331c3bc9a13b96e38f2361ad0b9.patch";
-> +      hash = "sha256-1bf779becb1c5112745f443b9cc52a7a141181dd1710354b8b1b43415bbc1053";
-> +    })
-> +    (fetchpatch2 {
-> +      url = "https://github.com/apache/avro/commit/dc7bbd086283bb61dfabd8fcdf980d22f30c7a93.patch";
-> +      hash = "sha256-a8a4b33872887a632e2e230a2b347f5739c923ff4151a80ee485779dfa8d76aa";
-> +    })
+Approved.
 
-@wolfgangwalther thanks, i think i know whats going on, it passes locally because other version of the patch is in my local store
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
