@@ -1,18 +1,17 @@
-From: "ngysling" <ngysling@users.noreply.github.com>
+From: "staedoix" <staedoix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-rich-presence-plex: init at version 2.16.0
-Date: Wed, 15 Oct 2025 12:36:37 +0000
-Message-ID: <444191.c3406196220@nixpkgs.nixlore.dev>
-In-Reply-To: <444191@nixpkgs.nixlore.dev>
-References: <444191@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware regression: MediaTek mt7921e WiFi broken
+Date: Wed, 15 Oct 2025 21:16:13 +0000
+Message-ID: <444538.c3408318196@nixpkgs.nixlore.dev>
+In-Reply-To: <444538@nixpkgs.nixlore.dev>
+References: <444538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444191#issuecomment-3406196220
-X-GitHub-Login: ngysling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444538#issuecomment-3408318196
+X-GitHub-Login: staedoix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wanted some clarification since some of your proposals seem to contradict each other. I went with the latter. Please merge, I'm sort of tired of these little things.
- 
- https://github.com/NixOS/nixpkgs/pull/444191#discussion_r2381392487
- https://github.com/NixOS/nixpkgs/pull/444191#discussion_r2422673031
+> Can folks affected by this please try https://lore.kernel.org/linux-mediatek/20251009020158.1923429-1-mingyen.hsieh@mediatek.com/T/#u ?
+
+That fixes it on thinkpad z16 gen 2 (linux-6.17.2)
