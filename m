@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing: 6.17-rc7 -> 6.18-rc1
-Date: Wed, 15 Oct 2025 12:30:41 +0000
-Message-ID: <451595.c3406172118@nixpkgs.nixlore.dev>
-In-Reply-To: <451595@nixpkgs.nixlore.dev>
-References: <451595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nemorosa: init at 0.3.0
+Date: Wed, 15 Oct 2025 12:38:41 +0000
+Message-ID: <451915.rc2432403180@nixpkgs.nixlore.dev>
+In-Reply-To: <451915.rc2432155792@nixpkgs.nixlore.dev>
+References: <451915@nixpkgs.nixlore.dev> <451915.rc2432155792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451595#issuecomment-3406172118
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915#discussion_r2432403180
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #452241
+> diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  python3Packages,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "nemorosa";
+> +  version = "0.2.0";
+
+👍
