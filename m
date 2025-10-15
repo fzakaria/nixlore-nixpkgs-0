@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.15 -> 2.0.17
-Date: Wed, 15 Oct 2025 19:11:54 +0000
-Message-ID: <452316.merged.1760555514@nixpkgs.nixlore.dev>
-In-Reply-To: <452316@nixpkgs.nixlore.dev>
-References: <452316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 25.2.4 -> 25.2.5
+Date: Wed, 15 Oct 2025 19:12:11 +0000
+Message-ID: <452343.merged.1760555531@nixpkgs.nixlore.dev>
+In-Reply-To: <452343@nixpkgs.nixlore.dev>
+References: <452343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452316
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452343
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71b1735b571d5b33dea8bd424f255103dec7415e.
+Merged into master as df65e0ab4ab644b9a9606e8250f6f26957ff3919.
