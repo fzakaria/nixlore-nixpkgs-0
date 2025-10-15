@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: less 679 -> 685
-Date: Wed, 15 Oct 2025 14:28:03 +0000
-Message-ID: <452273@nixpkgs.nixlore.dev>
+Subject: Update Request: fmt 11.2.0 -> 12.0.0
+Date: Wed, 15 Oct 2025 14:29:59 +0000
+Message-ID: <452274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452274
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-less
+fmt
 
 ### Upstream version
 
-685
+11.2.0
 
 ### Nixpkgs version
 
-679
+12.0.0
 
 ### Changelog
 
-https://www.greenwoodsoftware.com/less/news.685.html
+https://github.com/fmtlib/fmt/releases/tag/12.0.0
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@dtzWill
+
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/452273
+GitHub: https://github.com/NixOS/nixpkgs/issues/452274
