@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alistral: 0.5.14 -> 0.6.0
-Date: Wed, 15 Oct 2025 12:47:00 +0000
-Message-ID: <452009.c3406250249@nixpkgs.nixlore.dev>
-In-Reply-To: <452009@nixpkgs.nixlore.dev>
-References: <452009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ollama: 0.12.3 -> 0.12.5
+Date: Wed, 15 Oct 2025 12:47:04 +0000
+Message-ID: <452000.c3406250674@nixpkgs.nixlore.dev>
+In-Reply-To: <452000@nixpkgs.nixlore.dev>
+References: <452000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452009#issuecomment-3406250249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452000#issuecomment-3406250674
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,47 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452009`
-Commit: [`0bfe070dcf3a8fbc646fda1b2e52f5c4890d8fea`](https://github.com/NixOS/nixpkgs/commit/0bfe070dcf3a8fbc646fda1b2e52f5c4890d8fea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bfe070dcf3a8fbc646fda1b2e52f5c4890d8fea..pull/452009/head))
-Merge: [`f0968f34ba2e21a279db6061acef4375a433654f`](https://github.com/NixOS/nixpkgs/commit/f0968f34ba2e21a279db6061acef4375a433654f)
+Command: `nixpkgs-review pr 452000`
+Commit: [`0c0e9f4c8ae2395b8140d7a94812469880126f60`](https://github.com/NixOS/nixpkgs/commit/0c0e9f4c8ae2395b8140d7a94812469880126f60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c0e9f4c8ae2395b8140d7a94812469880126f60..pull/452000/head))
+Merge: [`cd67546cc41d9e8160853413fb69fe84cbf1274b`](https://github.com/NixOS/nixpkgs/commit/cd67546cc41d9e8160853413fb69fe84cbf1274b)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527709402
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18526686688
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- alistral
+- ollama-rocm
+
+  :white_check_mark: 4 packages built:
+
+- alpaca
+- chatd
+- ollama
+- ollama-cuda
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- alistral
+- chatd
+- ollama
+- ollama-cuda
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- alistral
+- chatd
+- ollama
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- alistral
+- chatd
+- ollama
