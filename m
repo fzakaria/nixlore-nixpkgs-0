@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi-esc: 0.18.0 -> 0.19.0
-Date: Wed, 15 Oct 2025 14:07:50 +0000
-Message-ID: <452265.patch.07c87e617422@nixpkgs.nixlore.dev>
-In-Reply-To: <452265@nixpkgs.nixlore.dev>
-References: <452265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 2.0.8 -> 2.0.11
+Date: Wed, 15 Oct 2025 14:11:39 +0000
+Message-ID: <452170.merged.1760537499@nixpkgs.nixlore.dev>
+In-Reply-To: <452170@nixpkgs.nixlore.dev>
+References: <452170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452265/commits/07c87e617422797821c3705b24701c1171269965
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452170
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulumi-esc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
-index 7cece7cc75c6..7ab547b4124d 100644
---- a/pkgs/by-name/pu/pulumi-esc/package.nix
-+++ b/pkgs/by-name/pu/pulumi-esc/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "pulumi-esc";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "esc";
-     rev = "v${version}";
--    hash = "sha256-oxeH7SF2ANCTSdD8GnGmhbB37UOpBSOFo5p81lIw+zU=";
-+    hash = "sha256-TsYMGPL4Lru7T1p4v/gaql665JO2LIKayb3GupxYbiI=";
-   };
- 
-   subPackages = "cmd/esc";
+Merged into master as e648b2849159467a9c7be7c6ee9d368c10cb950a.
