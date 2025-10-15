@@ -1,242 +1,130 @@
 From: "Acture" <acturea@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] clang, cc-wrapper: make wrapper flang-aware
-Date: Wed, 15 Oct 2025 16:29:10 +0000
-Message-ID: <452306.patch.6014579a9532@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] flang-rt: add runtime package
+Date: Wed, 15 Oct 2025 16:29:11 +0000
+Message-ID: <452306.patch.324f837bf1a8@nixpkgs.nixlore.dev>
 In-Reply-To: <452306@nixpkgs.nixlore.dev>
 References: <452306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306/commits/6014579a95320d82b7d483ac2392d4a134541685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306/commits/324f837bf1a8cd5f1378501cedeb9b80f037081b
 X-GitHub-Login: Acture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build on the initial LLVM Flang wrapper work by exposing the needed clang passthru and teaching cc-wrapper about flang-specific flag handling.
+Add a standalone derivation for LLVM's flang-rt runtime libraries
+(libFortranRuntime, libFortranDecimal). flang-rt is a runtimes-style
+package: building it requires running a working flang binary at *build*
+time, but the produced libraries are linked into derivations targeting
+the *host*.
+
+The runtime is therefore wired up using `buildFlang`, sourced from
+`buildLlvmPackages.flang-unwrapped` so that the build-platform flang
+(spliced via the LLVM package set) compiles the runtime, while the
+resulting libraries are still produced for the host platform. This
+mirrors the existing `buildLlvmTools.tblgen` / `buildLlvmPackages.tblgen`
+pattern used elsewhere in the LLVM package set.
+
+`unwrapped` rather than the wrapped flang is used because flang-rt's
+CMake glue invokes the compiler directly and does not need (or want)
+Nix's cc-wrapper resource-dir and rpath plumbing during the runtime
+build.
+
+flang-rt only consumes LLVM's CMake helpers and the build-time flang;
+it does not link against MLIR or libclang, so neither MLIR_DIR nor
+CLANG_DIR is passed and the unused empty `dev` output is omitted.
 
 Co-authored-by: stove <stove@rivosinc.com>
 Co-authored-by: acture <acture@gmail.com>
-Co-authored-by: Emily <hello@emily.moe>
-Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
- .../cc-wrapper/add-clang-cc-cflags-before.sh  |  2 +-
- pkgs/build-support/cc-wrapper/add-flags.sh    |  2 +
- pkgs/build-support/cc-wrapper/cc-wrapper.sh   | 18 +++++++--
- pkgs/build-support/cc-wrapper/default.nix     | 40 ++++++++++++-------
- .../compilers/llvm/common/clang/default.nix   |  6 ++-
- 5 files changed, 48 insertions(+), 20 deletions(-)
+ .../llvm/common/flang-rt/default.nix          | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/development/compilers/llvm/common/flang-rt/default.nix
 
-diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-index 865e0d054820..d5515604c0bc 100644
---- a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-+++ b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-@@ -36,6 +36,6 @@ elif [[ $0 != *cpp ]]; then
-     fi
- fi
- 
--if [[ "@darwinMinVersion@" ]]; then
-+if [[ "@darwinMinVersion@" ]] && [ "@isFlang@" != 1 ]; then
-     extraBefore+=(-Werror=unguarded-availability)
- fi
-diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-index a86f65d03f97..4b9f71af4eab 100644
---- a/pkgs/build-support/cc-wrapper/add-flags.sh
-+++ b/pkgs/build-support/cc-wrapper/add-flags.sh
-@@ -11,6 +11,8 @@ var_templates_list=(
-     NIX_CXXSTDLIB_COMPILE
-     NIX_CXXSTDLIB_LINK
-     NIX_GNATFLAGS_COMPILE
-+    NIX_FFLAGS_COMPILE
-+    NIX_FFLAGS_COMPILE_BEFORE
- )
- var_templates_bool=(
-     NIX_ENFORCE_NO_NATIVE
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index 246c1b1f65f6..2d36278b59fa 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -44,7 +44,7 @@ while (( "$n" < "$nParams" )); do
- 
-     case "$p" in
-         -[cSEM] | -MM) dontLink=1 ;;
--        -cc1) cc1=1 ;;
-+        -cc1 | -fc1 ) cc1=1 ;;
-         -nostdinc) cInclude=0 cxxInclude=0 ;;
-         -nostdinc++) cxxInclude=0 ;;
-         -nostdlib) cxxLibrary=0 ;;
-@@ -185,9 +185,19 @@ fi
- 
- source @out@/nix-support/add-hardening.sh
- 
--# Add the flags for the C compiler proper.
--extraAfter=(${hardeningCFlagsAfter[@]+"${hardeningCFlagsAfter[@]}"} $NIX_CFLAGS_COMPILE_@suffixSalt@)
--extraBefore=(${hardeningCFlagsBefore[@]+"${hardeningCFlagsBefore[@]}"} $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@)
-+# Add the flags for the compiler proper. Flang reads its user-supplied
-+# flags from the Fortran-specific NIX_FFLAGS_COMPILE channel so that
-+# C-only flags injected by setup hooks (e.g. -frandom-seed= from
-+# reproducible-builds.sh, which Flang does not accept) never reach the
-+# Fortran driver. This mirrors the NIX_GNATFLAGS_COMPILE channel that
-+# the Ada/GNAT wrapper uses for the same reason.
-+if [ "@isFlang@" = 1 ]; then
-+    extraAfter=(${hardeningCFlagsAfter[@]+"${hardeningCFlagsAfter[@]}"} $NIX_FFLAGS_COMPILE_@suffixSalt@)
-+    extraBefore=(${hardeningCFlagsBefore[@]+"${hardeningCFlagsBefore[@]}"} $NIX_FFLAGS_COMPILE_BEFORE_@suffixSalt@)
-+else
-+    extraAfter=(${hardeningCFlagsAfter[@]+"${hardeningCFlagsAfter[@]}"} $NIX_CFLAGS_COMPILE_@suffixSalt@)
-+    extraBefore=(${hardeningCFlagsBefore[@]+"${hardeningCFlagsBefore[@]}"} $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@)
-+fi
- 
- if [ "$dontLink" != 1 ]; then
-     linkType=$(checkLinkType $NIX_LDFLAGS_BEFORE_@suffixSalt@ "${params[@]}" ${NIX_CFLAGS_LINK_@suffixSalt@:-} $NIX_LDFLAGS_@suffixSalt@)
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 10175e91a070..237476818bec 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -26,6 +26,7 @@
-   nixSupport ? { },
-   isGNU ? false,
-   isClang ? cc.isClang or false,
-+  isFlang ? cc.isFlang or false,
-   isZig ? cc.isZig or false,
-   isArocc ? cc.isArocc or false,
-   isCcache ? cc.isCcache or false,
-@@ -385,7 +386,9 @@ let
-   #
-   # TODO: Drop `mangle-NIX_STORE-in-__FILE__.patch` from GCC and make
-   # this unconditional once the upstream bug is fixed.
--  useMacroPrefixMap = !isGNU;
-+  useMacroPrefixMap = !isGNU && !isFlang;
-+  systemIncludeFlag = if isFlang || isArocc then "-I" else "-idirafter";
-+  fortifyIncludeFlag = if isFlang then "-I" else "-isystem";
- in
- 
- assert includeFortifyHeaders' -> fortify-headers != null;
-@@ -573,10 +576,18 @@ stdenvNoCC.mkDerivation {
-   ''
- 
-   + optionalString cc.langFortran or false ''
--    wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
--    ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}g77
--    ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}f77
--    export named_fc=${targetPrefix}gfortran
-+    if [ -e $ccPath/${targetPrefix}gfortran ]; then
-+      wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
-+      ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}g77
-+      ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}f77
-+      export named_fc=${targetPrefix}gfortran
-+    elif [ -e $ccPath/${targetPrefix}flang ]; then
-+      wrap ${targetPrefix}flang $wrapper $ccPath/${targetPrefix}flang
-+      export named_fc=${targetPrefix}flang
-+    elif [ -e $ccPath/flang ]; then
-+      wrap ${targetPrefix}flang $wrapper $ccPath/flang
-+      export named_fc=${targetPrefix}flang
-+    fi
-   ''
- 
-   + optionalString cc.langGo or false ''
-@@ -712,9 +723,7 @@ stdenvNoCC.mkDerivation {
-         echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
-       ''
-       + ''
--        include "-${
--          if isArocc then "I" else "idirafter"
--        }" "${libc_dev}${libc.incdir or "/include"}" >> $out/nix-support/libc-cflags
-+        include "${systemIncludeFlag}" "${libc_dev}${libc.incdir or "/include"}" >> $out/nix-support/libc-cflags
-       ''
-       + optionalString isGNU ''
-         for dir in "${cc}"/lib/gcc/*/*/include-fixed; do
-@@ -722,9 +731,9 @@ stdenvNoCC.mkDerivation {
-         done
-       ''
-       + optionalString (libc.w32api or null != null) ''
--        echo '-idirafter ${lib.getDev libc.w32api}${
-+        include "${systemIncludeFlag}" "${lib.getDev libc.w32api}${
-           libc.incdir or "/include/w32api"
--        }' >> $out/nix-support/libc-cflags
-+        }" >> $out/nix-support/libc-cflags
-       ''
-       + ''
- 
-@@ -739,7 +748,7 @@ stdenvNoCC.mkDerivation {
-       # like option that forces the libc headers before all -idirafter,
-       # hence -isystem here.
-       + optionalString includeFortifyHeaders' ''
--        include -isystem "${fortify-headers}/include" >> $out/nix-support/libc-cflags
-+        include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
-       ''
-     )
- 
-@@ -760,7 +769,7 @@ stdenvNoCC.mkDerivation {
-     # already knows how to find its own libstdc++, and adding
-     # additional -isystem flags will confuse gfortran (see
-     # https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903)
--    + optionalString (libcxx == null && isClang && (useGccForLibs && gccForLibs.langCC or false)) ''
-+    + optionalString (libcxx == null && isClang && useGccForLibs && (cc.langCC or false)) ''
-       for dir in ${gccForLibs}/include/c++/*; do
-         include -cxx-isystem "$dir" >> $out/nix-support/libcxx-cxxflags
-       done
-@@ -827,6 +836,7 @@ stdenvNoCC.mkDerivation {
-       optionalString
-         (
-           (cc.isClang or false)
-+          && !isFlang
-           && !(cc.isROCm or false)
-           && !targetPlatform.isDarwin
-           && !targetPlatform.isAndroid
-@@ -861,7 +871,8 @@ stdenvNoCC.mkDerivation {
-       let
-         enable_fp = !targetPlatform.isx86_32 && !targetPlatform.isS390;
-         enable_leaf_fp =
--          enable_fp
-+          !isFlang
-+          && enable_fp
-           && (
-             targetPlatform.isx86_64
-             || targetPlatform.isAarch64
-@@ -927,7 +938,7 @@ stdenvNoCC.mkDerivation {
-     # well with multi line flags, so make the flags single line again
-     + ''
-       for flags in "$out/nix-support"/*flags*; do
--        substituteInPlace "$flags" --replace $'\n' ' '
-+        substituteInPlace "$flags" --replace-quiet $'\n' ' '
-       done
- 
-       substituteAll ${./add-flags.sh} $out/nix-support/add-flags.sh
-@@ -973,6 +984,7 @@ stdenvNoCC.mkDerivation {
- 
-   env = {
-     inherit isClang;
-+    inherit isFlang;
- 
-     # for substitution in utils.bash
-     # TODO(@sternenseemann): invent something cleaner than passing in "" in case of absence
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index e3ef79039539..f3b8f52bcfa3 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -16,6 +16,7 @@
-   fixDarwinDylibNames,
-   enableManpages ? false,
-   enableClangToolsExtra ? true,
-+  extraPatches ? [ ],
-   devExtraCmakeFlags ? [ ],
-   replaceVars,
-   getVersionFile,
-@@ -73,7 +74,8 @@ stdenv.mkDerivation (
-       ];
-       stripLen = 1;
-       hash = "sha256-1NKej08R9SPlbDY/5b0OKUsHjX07i9brR84yXiPwi7E=";
--    });
-+    })
-+    ++ extraPatches;
- 
-     nativeBuildInputs = [
-       cmake
-@@ -189,6 +191,8 @@ stdenv.mkDerivation (
-     passthru = {
-       inherit libllvm;
-       isClang = true;
-+      langC = true;
-+      langCC = true;
-       hardeningUnsupportedFlagsByTargetPlatform =
-         targetPlatform:
-         [ "fortify3" ]
+diff --git a/pkgs/development/compilers/llvm/common/flang-rt/default.nix b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
+new file mode 100644
+index 000000000000..01a1d6ca8584
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  llvm_meta,
++  monorepoSrc,
++  runCommand,
++  cmake,
++  libllvm,
++  ninja,
++  python3,
++  buildFlang,
++  version,
++}:
++let
++
++  minDarwinVersion = "10.12";
++  effectiveDarwinVersion =
++    if stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion minDarwinVersion then
++      minDarwinVersion
++    else
++      stdenv.hostPlatform.darwinMinVersion;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flang-rt";
++  inherit version;
++
++  src =
++    runCommand "${finalAttrs.pname}-src-${version}"
++      {
++        inherit (monorepoSrc) passthru;
++      }
++      ''
++        mkdir -p "$out"
++        cp -r ${monorepoSrc}/cmake "$out"
++
++        mkdir -p "$out/llvm"
++        cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
++        cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
++        cp -r ${monorepoSrc}/third-party "$out"
++
++        cp -r ${monorepoSrc}/${finalAttrs.pname} "$out"
++        cp -r ${monorepoSrc}/flang "$out"
++        cp -r ${monorepoSrc}/runtimes "$out"
++      '';
++
++  sourceRoot = "${finalAttrs.src.name}/runtimes";
++
++  outputs = [ "out" ];
++
++  nativeBuildInputs = [
++    buildFlang
++    cmake
++    ninja
++    python3
++  ];
++  buildInputs = [
++    libllvm
++  ];
++
++  env = lib.optionalAttrs stdenv.isDarwin {
++    MACOSX_DEPLOYMENT_TARGET = effectiveDarwinVersion;
++    NIX_CFLAGS_COMPILE = "-mmacosx-version-min=${effectiveDarwinVersion}";
++  };
++
++  cmakeFlags = [
++    (lib.cmakeFeature "LLVM_DEFAULT_TARGET_TRIPLE" stdenv.hostPlatform.config)
++    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${buildFlang}/bin/flang")
++    (lib.cmakeBool "CMAKE_Fortran_COMPILER_WORKS" true)
++    (lib.cmakeBool "CMAKE_Fortran_COMPILER_SUPPORTS_F90" true)
++    (lib.cmakeFeature "LLVM_DIR" "${libllvm.dev}/lib/cmake/llvm")
++    (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "flang-rt")
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" effectiveDarwinVersion)
++  ];
++
++  meta = llvm_meta // {
++    homepage = "https://flang.llvm.org";
++    description = "LLVM Fortran Runtime";
++  };
++})
