@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyfmt: 0.10.0 -> 0.11.0
-Date: Wed, 15 Oct 2025 12:14:54 +0000
-Message-ID: <451857.c3406109599@nixpkgs.nixlore.dev>
-In-Reply-To: <451857@nixpkgs.nixlore.dev>
-References: <451857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.85 -> 0.9.86
+Date: Wed, 15 Oct 2025 12:19:07 +0000
+Message-ID: <451974.c3406124565@nixpkgs.nixlore.dev>
+In-Reply-To: <451974@nixpkgs.nixlore.dev>
+References: <451974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451857#issuecomment-3406109599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451974#issuecomment-3406124565
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451857`
-Commit: [`79c4767d5c90ac458d67523f68404a9baaa12eed`](https://github.com/NixOS/nixpkgs/commit/79c4767d5c90ac458d67523f68404a9baaa12eed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79c4767d5c90ac458d67523f68404a9baaa12eed..pull/451857/head))
-Merge: [`d001f8ee474279b26c259af3777cac5afb202320`](https://github.com/NixOS/nixpkgs/commit/d001f8ee474279b26c259af3777cac5afb202320)
+Command: `nixpkgs-review pr 451974`
+Commit: [`84f3ed4de12c1be1eedde0b4173c115bc8b68cfa`](https://github.com/NixOS/nixpkgs/commit/84f3ed4de12c1be1eedde0b4173c115bc8b68cfa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84f3ed4de12c1be1eedde0b4173c115bc8b68cfa..pull/451974/head))
+Merge: [`d9c5c1445a9d607162dae9a56df1f0af2d0d820b`](https://github.com/NixOS/nixpkgs/commit/d9c5c1445a9d607162dae9a56df1f0af2d0d820b)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527720469
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527712407
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rubyfmt
+- readest
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- rubyfmt
+- readest
