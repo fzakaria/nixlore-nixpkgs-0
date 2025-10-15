@@ -1,34 +1,15 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owntone: 28.12 -> 29.0
-Date: Wed, 15 Oct 2025 15:59:50 +0000
-Message-ID: <452289.c3407190738@nixpkgs.nixlore.dev>
-In-Reply-To: <452289@nixpkgs.nixlore.dev>
-References: <452289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
+Date: Wed, 15 Oct 2025 16:00:40 +0000
+Message-ID: <452218.c3407196050@nixpkgs.nixlore.dev>
+In-Reply-To: <452218@nixpkgs.nixlore.dev>
+References: <452218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452289#issuecomment-3407190738
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#issuecomment-3407196050
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452289`
-Commit: `86e6d056b681e45557825e3137831a495b57ed83`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- owntone
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- owntone
+@stigtsp cherry-picked to perl-updates, going to build to ensure all works after that
