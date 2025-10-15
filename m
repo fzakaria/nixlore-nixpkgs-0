@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-06-30 -> 0.1.0-unstable-2025-09-10
-Date: Wed, 15 Oct 2025 04:04:15 +0000
-Message-ID: <441702.c3404432368@nixpkgs.nixlore.dev>
-In-Reply-To: <441702@nixpkgs.nixlore.dev>
-References: <441702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tarantool: 2.10.4 -> 3.5.0
+Date: Wed, 15 Oct 2025 08:21:38 +0000
+Message-ID: <441797.c3405149720@nixpkgs.nixlore.dev>
+In-Reply-To: <441797@nixpkgs.nixlore.dev>
+References: <441797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441702#issuecomment-3404432368
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797#issuecomment-3405149720
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2590
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441797`
+Commit: `365f7c1c17304f60a85ab41088e46b644f34bc10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tarantool
