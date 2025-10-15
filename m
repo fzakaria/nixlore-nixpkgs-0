@@ -1,15 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
-Date: Wed, 15 Oct 2025 14:39:04 +0000
-Message-ID: <452218.c3406796632@nixpkgs.nixlore.dev>
-In-Reply-To: <452218@nixpkgs.nixlore.dev>
-References: <452218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaak: 2025.1.2 -> 2025.6.1
+Date: Wed, 15 Oct 2025 14:40:12 +0000
+Message-ID: <452278.rc2432838947@nixpkgs.nixlore.dev>
+In-Reply-To: <452278.patch.2cbdeaade8dc@nixpkgs.nixlore.dev>
+References: <452278@nixpkgs.nixlore.dev> <452278.patch.2cbdeaade8dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#issuecomment-3406796632
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452278#discussion_r2432838947
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks pretty good imho, can you target it to the perl-updates branch so we can include it with the 5.42 bump?
+> diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
+> @@ -66,11 +74,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+> +  env.NPM_CONFIG_IGNORE_SCRIPTS = "true";
+>  
+>    postPatch = ''
+>      substituteInPlace src-tauri/tauri.conf.json \
+> -      --replace-fail '"createUpdaterArtifacts": "v1Compatible"' '"createUpdaterArtifacts": false' \
+>        --replace-fail '"0.0.0"' '"${finalAttrs.version}"'
+> +    substituteInPlace src-tauri/tauri.commercial.conf.json \
+
+They are moving around things to other conf files, in the next release this file has changed name to `tauri.release.conf.json`
