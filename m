@@ -1,19 +1,17 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tytools: 0.9.8 -> 0.9.9
-Date: Wed, 15 Oct 2025 12:46:44 +0000
-Message-ID: <439071.r3340199548@nixpkgs.nixlore.dev>
-In-Reply-To: <439071@nixpkgs.nixlore.dev>
-References: <439071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
+Date: Wed, 15 Oct 2025 13:14:43 +0000
+Message-ID: <439323.c3406401101@nixpkgs.nixlore.dev>
+In-Reply-To: <439323@nixpkgs.nixlore.dev>
+References: <439323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439071#pullrequestreview-3340199548
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3406401101
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I rebased this branch. If everything looks good, I would cherry-pick the first commit, i.e. the removal of GHC 9.12.1, to haskell-updates already.
 
-Looks good to me:) Thanks a lot for doing it - I wanted to figure out how to update the package to use the new repo but never had enough time.
-
-Reviewed-by: alesya-h <alesya-h@users.noreply.github.com>
+We can then figure out if and what to do about the cross-compilation issue for 9.10.3 and whether we will drop 9.10.2 or not.
