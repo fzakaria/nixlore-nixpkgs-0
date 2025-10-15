@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davix: fix for cmake 4
-Date: Wed, 15 Oct 2025 20:39:42 +0000
-Message-ID: <451783.c3408194769@nixpkgs.nixlore.dev>
-In-Reply-To: <451783@nixpkgs.nixlore.dev>
-References: <451783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2025.09.15.00 -> 2025.10.13.00
+Date: Wed, 15 Oct 2025 21:59:46 +0000
+Message-ID: <452049.r3342497774@nixpkgs.nixlore.dev>
+In-Reply-To: <452049@nixpkgs.nixlore.dev>
+References: <452049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451783#issuecomment-3408194769
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452049#pullrequestreview-3342497774
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That doesn't apply cleanly.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
