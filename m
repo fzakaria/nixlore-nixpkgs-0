@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gowall: 0.2.1 -> 0.2.3
-Date: Wed, 15 Oct 2025 19:49:06 +0000
-Message-ID: <451994.r3342003649@nixpkgs.nixlore.dev>
-In-Reply-To: <451994@nixpkgs.nixlore.dev>
-References: <451994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-secret-manager: 2.24.0 -> 2.25.0
+Date: Wed, 15 Oct 2025 19:49:34 +0000
+Message-ID: <451995.r3342004947@nixpkgs.nixlore.dev>
+In-Reply-To: <451995@nixpkgs.nixlore.dev>
+References: <451995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451994#pullrequestreview-3342003649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451995#pullrequestreview-3342004947
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
