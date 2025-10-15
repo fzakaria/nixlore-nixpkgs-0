@@ -1,162 +1,46 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/73] haskellPackages.pandoc-crossref: pin to 0.3.21
-Date: Wed, 15 Oct 2025 13:12:01 +0000
-Message-ID: <452254.patch.8a7884676188@nixpkgs.nixlore.dev>
-In-Reply-To: <452254@nixpkgs.nixlore.dev>
-References: <452254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoctor-with-extensions: remove asciidoctor-mathematical extension
+Date: Wed, 15 Oct 2025 13:14:23 +0000
+Message-ID: <452255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254/commits/8a78846761883e12044efbada6702efdecfa263d
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452255
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  |  2 +
- .../configuration-hackage2nix/main.yaml       |  3 +
- .../haskell-modules/hackage-packages.nix      | 97 +++++++++++++++++++
- 3 files changed, 102 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 88b27c07d28c..2037e2a07b9c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -812,6 +812,8 @@ with haskellLib;
-   }) super.xml-picklers;
- 
-   pandoc-crossref = lib.pipe super.pandoc-crossref [
-+    # https://github.com/lierdakil/pandoc-crossref/issues/492
-+    doJailbreak
-     # We are still using pandoc == 3.7.*
-     (appendPatch (
-       lib.warnIf (lib.versionAtLeast self.pandoc.version "3.8")
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 43f36a13a682..8fa57f8401d9 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -40,6 +40,9 @@ default-package-overrides:
-   - liquidhaskell-boot == 0.9.10.*
-   # Needs to match microlens == 0.4.* in Stackage LTS 24
-   - microlens-pro < 0.2.0.4
-+  # We currently use pandoc-crossref with a patch to revert it to pandoc == 3.7.*,
-+  # this no longer works with later versions.
-+  - pandoc-crossref == 0.3.21
- # keep-sorted end
- 
- # keep-sorted start skip_lines=1 case=no numeric=yes
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 4d3c29da8a95..b3b5f4c230c2 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -501119,6 +501119,102 @@ self: {
-   ) { };
- 
-   pandoc-crossref = callPackage (
-+    {
-+      mkDerivation,
-+      base,
-+      containers,
-+      criterion,
-+      data-default,
-+      deepseq,
-+      directory,
-+      filepath,
-+      gitrev,
-+      hspec,
-+      microlens,
-+      microlens-ghc,
-+      microlens-mtl,
-+      microlens-th,
-+      mtl,
-+      open-browser,
-+      optparse-applicative,
-+      pandoc,
-+      pandoc-cli,
-+      pandoc-types,
-+      syb,
-+      template-haskell,
-+      temporary,
-+      text,
-+      utility-ht,
-+    }:
-+    mkDerivation {
-+      pname = "pandoc-crossref";
-+      version = "0.3.21";
-+      sha256 = "1srfkh987jx3ha8p5yrvy4pxkkypcajb4wvzbnf8sbd4wc2vichh";
-+      revision = "2";
-+      editedCabalFile = "1j9s9r6xmw8wq48y73q6w87v92wc5p9va38k5csy28hyix9xf32i";
-+      isLibrary = true;
-+      isExecutable = true;
-+      enableSeparateDataOutput = true;
-+      libraryHaskellDepends = [
-+        base
-+        containers
-+        data-default
-+        directory
-+        filepath
-+        microlens
-+        microlens-ghc
-+        microlens-mtl
-+        microlens-th
-+        mtl
-+        pandoc
-+        pandoc-types
-+        syb
-+        template-haskell
-+        text
-+        utility-ht
-+      ];
-+      executableHaskellDepends = [
-+        base
-+        deepseq
-+        gitrev
-+        open-browser
-+        optparse-applicative
-+        pandoc
-+        pandoc-types
-+        template-haskell
-+        temporary
-+        text
-+      ];
-+      testHaskellDepends = [
-+        base
-+        containers
-+        data-default
-+        directory
-+        filepath
-+        hspec
-+        microlens
-+        microlens-mtl
-+        mtl
-+        pandoc
-+        pandoc-types
-+        text
-+      ];
-+      testToolDepends = [ pandoc-cli ];
-+      benchmarkHaskellDepends = [
-+        base
-+        criterion
-+        pandoc
-+        pandoc-types
-+        text
-+      ];
-+      doHaddock = false;
-+      description = "Pandoc filter for cross-references";
-+      license = lib.licenses.gpl2Only;
-+      mainProgram = "pandoc-crossref";
-+    }
-+  ) { };
-+
-+  pandoc-crossref_0_3_22 = callPackage (
-     {
-       mkDerivation,
-       base,
-@@ -501208,6 +501304,7 @@ self: {
-       doHaddock = false;
-       description = "Pandoc filter for cross-references";
-       license = lib.licenses.gpl2Only;
-+      hydraPlatforms = lib.platforms.none;
-       mainProgram = "pandoc-crossref";
-     }
-   ) { };
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452255
+base-commit: 18e5db2cf2638625ed4035a0bcb3b3df525ee874
