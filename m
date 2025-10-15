@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] percona-xtrabackup_{8_4,8_0}: update to fix build with cmake4
-Date: Wed, 15 Oct 2025 12:21:23 +0000
-Message-ID: <451612.c3406135692@nixpkgs.nixlore.dev>
-In-Reply-To: <451612@nixpkgs.nixlore.dev>
-References: <451612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprojector: 3.1.0 -> 3.4.8 and unreadable text fix
+Date: Wed, 15 Oct 2025 12:21:45 +0000
+Message-ID: <451953.c3406137092@nixpkgs.nixlore.dev>
+In-Reply-To: <451953@nixpkgs.nixlore.dev>
+References: <451953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451612#issuecomment-3406135692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451953#issuecomment-3406137092
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,80 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 451612`
-Commit: [`3957c7612e702da6c26fc225f922a7c4526144e3`](https://github.com/NixOS/nixpkgs/commit/3957c7612e702da6c26fc225f922a7c4526144e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3957c7612e702da6c26fc225f922a7c4526144e3..pull/451612/head))
-Merge: [`09a5f2ecc4f6226d12bf0cb101581a1967fd0d9e`](https://github.com/NixOS/nixpkgs/commit/09a5f2ecc4f6226d12bf0cb101581a1967fd0d9e)
+Command: `nixpkgs-review pr 451953`
+Commit: [`95dd0059319c0dbbd1c8b5187723c936a8ee4b5d`](https://github.com/NixOS/nixpkgs/commit/95dd0059319c0dbbd1c8b5187723c936a8ee4b5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95dd0059319c0dbbd1c8b5187723c936a8ee4b5d..pull/451953/head))
+Merge: [`e8247614fc61e66ab3b49496bad88f238021199f`](https://github.com/NixOS/nixpkgs/commit/e8247614fc61e66ab3b49496bad88f238021199f)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18526719980
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527706962
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- percona-xtrabackup (percona-xtrabackup_8_4)
-- percona-xtrabackup_8_0
+- gprojector
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- percona-xtrabackup (percona-xtrabackup_8_4)
-- percona-xtrabackup_8_0
-
----
-
-Error logs: `aarch64-linux`
-
-percona-xtrabackup
-<pre>[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uregexc.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uregex.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uregion.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/usearch.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof_build.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof_conf.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof_impl.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utf16collationiterator.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utf8collationiterator.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utmscale.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utrans.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/vtzone.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/vzone.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/zonemeta.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/zrule.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/ztrans.cpp.o
-[ 27%] Linking CXX static library libicui18n.a
-[ 27%] Built target icui18n
-make: *** [Makefile:156: all] Error 2</pre>
-
-percona-xtrabackup_8_0
-<pre>[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uregexc.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uregex.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uregion.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/usearch.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof_build.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof_conf.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/uspoof_impl.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utf16collationiterator.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utf8collationiterator.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utmscale.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/utrans.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/vtzone.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/vzone.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/zonemeta.cpp.o
-[ 26%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/zrule.cpp.o
-[ 27%] Building CXX object extra/icu/CMakeFiles/icui18n.dir/icu-release-73-1/source/i18n/ztrans.cpp.o
-[ 27%] Linking CXX static library libicui18n.a
-[ 27%] Built target icui18n
-make: *** [Makefile:156: all] Error 2</pre>
+- gprojector
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gprojector
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gprojector
