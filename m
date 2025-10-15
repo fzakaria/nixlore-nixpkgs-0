@@ -1,44 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird-128: mark as insecure
-Date: Wed, 15 Oct 2025 12:33:02 +0000
-Message-ID: <452245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird-128: mark as insecure
+Date: Wed, 15 Oct 2025 12:33:03 +0000
+Message-ID: <452245.patch.8b4cef4fee4b@nixpkgs.nixlore.dev>
+In-Reply-To: <452245@nixpkgs.nixlore.dev>
+References: <452245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452245/commits/8b4cef4fee4bda24b4f2bbb3660a9defa0680a8f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixpkgs master we dropped it in 23dbb5d123d8.
-
-## Things done
-
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: on master we dropped it in 23dbb5d123d8.
 ---
+ .../applications/networking/mailreaders/thunderbird/packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452245
-base-commit: b3d18f10fce9830e7dd934fd7c6aa9a55cefcb75
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 5b8965af4a9a..27743460e8a6 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -77,6 +77,7 @@ let
+         # since Firefox 60, build on 32-bit platforms fails with "out of memory".
+         # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+         license = licenses.mpl20;
++        knownVulnerabilities = optional (lib.versionOlder version "129") "Thunderbird 128 has been unmaintained since August 2025";
+       };
+     }).override
+       {
