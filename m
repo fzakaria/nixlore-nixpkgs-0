@@ -1,27 +1,51 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.207.4_=E2=86=92_0.208.4?=
-Date: Wed, 15 Oct 2025 19:34:10 +0000
-Message-ID: <452326.c3407971993@nixpkgs.nixlore.dev>
-In-Reply-To: <452326@nixpkgs.nixlore.dev>
-References: <452326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots_0_19: backport patch to fix crash in wlr_backend_commit
+Date: Wed, 15 Oct 2025 19:39:05 +0000
+Message-ID: <452353.c3407985586@nixpkgs.nixlore.dev>
+In-Reply-To: <452353@nixpkgs.nixlore.dev>
+References: <452353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452326#issuecomment-3407971993
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452353#issuecomment-3407985586
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can check out this on how to run the update script: https://github.com/NixOS/nixpkgs/tree/master/pkgs#how-are-update-scripts-executed
+## `nixpkgs-review` result
 
-Prior to this you need to clone the nixpkgs repository and create a new branch on your own fork.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-From there, if it passes and builds correctly, you'd create an update commit with a description according to our conventions, i.e.:
+Command: `nixpkgs-review pr 452353`
+Commit: `842503c1c31c4f442c4467e4d08ddc3d90bf01c0`
 
-```
-zed-editor 0.207.4 → 0.208.4
+---
+### `x86_64-linux`
 
-https://github.com/zed-industries/zed/releases/tag/v0.208.4
-```
+  :white_check_mark: 25 packages built:
 
-And then you can create a PR against nixpkgs master.
+- cage
+- labwc
+- labwc.doc
+- labwc.man
+- nwg-panel
+- nwg-panel.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- river-classic
+- river-classic.man
+- rivercarro
+- scenefx
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- wayback-x11
+- wio
+- wlprop
+- wlroots_0_19
+- wlroots_0_19.examples
