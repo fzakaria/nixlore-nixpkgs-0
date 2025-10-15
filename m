@@ -1,24 +1,24 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
-Date: Wed, 15 Oct 2025 22:45:31 +0000
-Message-ID: <449426.rc2434149558@nixpkgs.nixlore.dev>
-In-Reply-To: <449426.patch.fdf261415571@nixpkgs.nixlore.dev>
-References: <449426@nixpkgs.nixlore.dev> <449426.patch.fdf261415571@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 22:46:14 +0000
+Message-ID: <449426.rc2434150345@nixpkgs.nixlore.dev>
+In-Reply-To: <449426.patch.ab69ad70eb57@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev> <449426.patch.ab69ad70eb57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2434149558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2434150345
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -94,6 +94,9 @@ in
->            pop-icon-theme
->            pop-launcher
->            xdg-user-dirs
-> +          pulseaudio
-> +          glib
-> +          networkmanagerapplet
+> diff --git a/pkgs/by-name/ne/networkmanagerapplet/package.nix b/pkgs/by-name/ne/networkmanagerapplet/package.nix
+> @@ -73,6 +73,9 @@ stdenv.mkDerivation rec {
+>    postPatch = ''
+>      chmod +x meson_post_install.py # patchShebangs requires executable file
+>      patchShebangs meson_post_install.py
+> +
+> +    # Prevent applet from autostarting in COSMIC, which has its own built-in network applet
+> +    sed -i '/^NotShowIn=/ s/;*$/;COSMIC;/' nm-applet.desktop.in
 
-Nit: keep the list sorted.
+Could this be achieved with `substituteInPlace`?
