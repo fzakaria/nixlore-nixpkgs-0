@@ -1,15 +1,31 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Wed, 15 Oct 2025 17:55:50 +0000
-Message-ID: <452306.c3407631923@nixpkgs.nixlore.dev>
-In-Reply-To: <452306@nixpkgs.nixlore.dev>
-References: <452306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnviewmp: 1.9.4 -> 1.9.5
+Date: Wed, 15 Oct 2025 18:03:17 +0000
+Message-ID: <452187.r3341672470@nixpkgs.nixlore.dev>
+In-Reply-To: <452187@nixpkgs.nixlore.dev>
+References: <452187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#issuecomment-3407631923
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452187#pullrequestreview-3341672470
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build took an extremely long time. wasn't expecting this though
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452187`
+Commit: `c76a3da66bdd675b3cc3b0b52f8b361f665233e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xnviewmp
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>
