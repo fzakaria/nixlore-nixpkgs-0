@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Wed, 15 Oct 2025 19:05:55 +0000
-Message-ID: <452275.r3341850407@nixpkgs.nixlore.dev>
-In-Reply-To: <452275@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.2.8 -> 1.2.9
+Date: Wed, 15 Oct 2025 19:08:45 +0000
+Message-ID: <452136.merged.1760555325@nixpkgs.nixlore.dev>
+In-Reply-To: <452136@nixpkgs.nixlore.dev>
+References: <452136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#pullrequestreview-3341850407
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452136
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Excellent!
+Merged into master as 23460ad9261ac1b4d940c9cfd31157755bfd0108.
