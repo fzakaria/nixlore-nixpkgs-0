@@ -1,44 +1,44 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/25] cosmic-edit: 1.0.0-beta.1.1 -> 1.0.0-beta.2
-Date: Wed, 15 Oct 2025 17:18:20 +0000
-Message-ID: <452317.patch.d10643755fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/25] cosmic-files: 1.0.0-beta.1.1 -> 1.0.0-beta.2
+Date: Wed, 15 Oct 2025 17:18:21 +0000
+Message-ID: <452317.patch.cc592071b6e1@nixpkgs.nixlore.dev>
 In-Reply-To: <452317@nixpkgs.nixlore.dev>
 References: <452317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317/commits/d10643755fb997e315852323e206559f1ce5ddc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317/commits/cc592071b6e12ec26d3878e3787ea54eb8273b56
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-edit/compare/epoch-1.0.0-beta.1.1...epoch-1.0.0-beta.2
+Diff: https://github.com/pop-os/cosmic-files/compare/epoch-1.0.0-beta.1.1...epoch-1.0.0-beta.2
 ---
- pkgs/by-name/co/cosmic-edit/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-index c861f9a5ead8..a81a49b959b1 100644
---- a/pkgs/by-name/co/cosmic-edit/package.nix
-+++ b/pkgs/by-name/co/cosmic-edit/package.nix
-@@ -16,17 +16,17 @@
+diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+index f931d3df52e6..5ecdbe58e6ef 100644
+--- a/pkgs/by-name/co/cosmic-files/package.nix
++++ b/pkgs/by-name/co/cosmic-files/package.nix
+@@ -12,17 +12,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-edit";
+   pname = "cosmic-files";
 -  version = "1.0.0-beta.1.1";
 +  version = "1.0.0-beta.2";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-edit";
+     repo = "cosmic-files";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-Zd/vTNZt9tPXryOwo2U68FtIul7xiRcz5N4Heuyicoc=";
-+    hash = "sha256-AIx7lZSWApdNMETVxTXmAeMcDlPFitG5lLlhAi+NUF0=";
+-    hash = "sha256-pSjmsWsGGhjCekMTX8iiNVbF5X33zg5YVDWtemjIDWU=";
++    hash = "sha256-D4oyuNSGMGRLRkPmKYIXUCTZh94QJuUYBbpiLA4szKk=";
    };
  
--  cargoHash = "sha256-YfD06RAQPZRwapd0fhNsZ0tx+0JMNDXiPJIWwDhmG0M=";
-+  cargoHash = "sha256-RwBrZ6cgr/7qmZZ+680otWQSWZyW04QE/102l+bKtpc=";
+-  cargoHash = "sha256-7RANj+aXdmBVO66QDgcNrrU4qEGK4Py4+ZctYWU1OO8=";
++  cargoHash = "sha256-GLO5d+NRaKIlc7K1CZ0YH9kp6Q0rVfh0sJRjMLqPTBY=";
  
-   postPatch = ''
-     substituteInPlace justfile --replace-fail '#!/usr/bin/env' "#!$(command -v env)"
+   nativeBuildInputs = [
+     just
