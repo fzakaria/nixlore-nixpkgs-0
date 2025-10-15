@@ -1,27 +1,23 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sv-lang: 7.0 -> 9.1
-Date: Wed, 15 Oct 2025 17:20:05 +0000
-Message-ID: <452145.rc2433399324@nixpkgs.nixlore.dev>
-In-Reply-To: <452145.rc2431595655@nixpkgs.nixlore.dev>
-References: <452145@nixpkgs.nixlore.dev> <452145.rc2431595655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop: 7.73.0 -> 7.75.1
+Date: Wed, 15 Oct 2025 17:21:13 +0000
+Message-ID: <452197.rc2433402497@nixpkgs.nixlore.dev>
+In-Reply-To: <452197.rc2433053704@nixpkgs.nixlore.dev>
+References: <452197@nixpkgs.nixlore.dev> <452197.rc2433053704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452145#discussion_r2433399324
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452197#discussion_r2433402497
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
-> @@ -13,18 +13,19 @@
-> [...]
->    };
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -52,13 +52,13 @@ let
+>      '';
+>    });
 >  
->    postPatch = ''
-> -    substituteInPlace external/CMakeLists.txt \
-> -      --replace-fail 'set(mimalloc_min_version "2.1")' 'set(mimalloc_min_version "${lib.versions.majorMinor mimalloc.version}")'
-> +    substituteInPlace external/CMakeLists.txt --replace-fail \
-> +      'set(mimalloc_min_version "2.2")' \
-> +      'set(mimalloc_min_version "${lib.versions.majorMinor mimalloc.version}")'
+> -  version = "7.73.0";
+> +  version = "7.74.0";
 
-Yea sure thing.  I'll do it when I get out of class.
+Done
