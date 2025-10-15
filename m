@@ -1,15 +1,70 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway: coredump starting around mid Sept 2025
-Date: Wed, 15 Oct 2025 18:43:29 +0000
-Message-ID: <449198.c3407795052@nixpkgs.nixlore.dev>
-In-Reply-To: <449198@nixpkgs.nixlore.dev>
-References: <449198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
+Date: Wed, 15 Oct 2025 18:46:29 +0000
+Message-ID: <449426.c3407804622@nixpkgs.nixlore.dev>
+In-Reply-To: <449426@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449198#issuecomment-3407795052
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#issuecomment-3407804622
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some investigation. There hasn't been a bump to sway between those commits I posted (I think), but wlroots has been bumped from 0.19.0 to 0.19.1, which seems to be the cause of the issue, see here https://github.com/swaywm/sway/issues/8896 . There is a fix [here](https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/5134) that I'll try to apply, and see if it fixes my issue :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449426`
+Commit: `464a3365026fb8bcab243d2a6756ce4f9761730a`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 14 packages built:
+
+- budgie-control-center
+- budgie-control-center.debug
+- firewalld-gui
+- gnome-control-center
+- gnome-control-center.debug
+- networkmanagerapplet
+- networkmanagerapplet.man
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 14 packages built:
+
+- budgie-control-center
+- budgie-control-center.debug
+- firewalld-gui
+- gnome-control-center
+- gnome-control-center.debug
+- networkmanagerapplet
+- networkmanagerapplet.man
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
