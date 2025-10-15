@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uv: 0.9.2 -> 0.9.3
-Date: Wed, 15 Oct 2025 18:23:53 +0000
-Message-ID: <452307.r3341738893@nixpkgs.nixlore.dev>
-In-Reply-To: <452307@nixpkgs.nixlore.dev>
-References: <452307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {gpclient,gpauth}: add darwin support
+Date: Wed, 15 Oct 2025 18:24:09 +0000
+Message-ID: <452228.c3407733749@nixpkgs.nixlore.dev>
+In-Reply-To: <452228@nixpkgs.nixlore.dev>
+References: <452228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452307#pullrequestreview-3341738893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452228#issuecomment-3407733749
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > how about
+> > ```nix
+> > platforms = with lib.platforms; linux ++ drawin;
+> > ```
+> 
+> @yzx9 Great input. I recall that if the derivation builds fine on linux and darwin, the best practice was to remove the `platforms` attribute because that is the default if it is omitted. Has this changed? And do we have this best practice documented somewhere for people who forget such things easily like me😃?
 
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I'm not sure about such practice, there are platforms besides linux/darwin.
