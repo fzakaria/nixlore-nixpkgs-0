@@ -1,110 +1,81 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "[Assassin]" <ShyAssassin@assassin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vrcx: make overridable
-Date: Wed, 15 Oct 2025 04:21:28 +0000
-Message-ID: <452151.patch.a593a8bed131@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vrcx: 2025.09.10 -> 2025.10.11
+Date: Wed, 15 Oct 2025 04:21:29 +0000
+Message-ID: <452151.patch.141aa7669e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <452151@nixpkgs.nixlore.dev>
 References: <452151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452151/commits/a593a8bed13196b88f91813413936d338c0a89df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452151/commits/141aa7669e4ec2d4dce1f47115206ff3568ae149
 X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 991df1e96a49faf4d071b05559a8c55098c02ec7)
+(cherry picked from commit c61b92251504e99f519f74b78426727fefd7bd0f)
 ---
- pkgs/by-name/vr/vrcx/package.nix | 53 +++++++++++++++-----------------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ pkgs/by-name/vr/vrcx/package.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index c6f81c42fc2e..20cd2f40a8ff 100644
+index 20cd2f40a8ff..db80c19e8455 100644
 --- a/pkgs/by-name/vr/vrcx/package.nix
 +++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -11,10 +11,12 @@
+@@ -11,35 +11,38 @@
    stdenv,
  }:
  let
--  pname = "vrcx";
--  version = "2025.09.10";
-   dotnet = dotnetCorePackages.dotnet_9;
+-  dotnet = dotnetCorePackages.dotnet_9;
    electron = electron_37;
-+in
-+buildNpmPackage (finalAttrs: {
-+  pname = "vrcx";
-+  version = "2025.09.10";
++  dotnet = dotnetCorePackages.dotnet_9;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "vrcx";
+-  version = "2025.09.10";
++  version = "2025.10.11";
  
    src = fetchFromGitHub {
-     owner = "vrcx-team";
-@@ -23,29 +25,6 @@ let
-     hash = "sha256-7axYnsImG+VllQE1rhr8NmuMCm5t3bgNYGIIn9j2wMk=";
+-    owner = "vrcx-team";
+     repo = "VRCX";
+-    rev = "b233bbc299fca9a956db387b83d90a4dbba61175";
+-    hash = "sha256-7axYnsImG+VllQE1rhr8NmuMCm5t3bgNYGIIn9j2wMk=";
++    owner = "vrcx-team";
++    rev = "cb6bc979d9371b89b289b6cb0bb8b6f60b350bc7";
++    hash = "sha256-0LnFXSLyby5b2gSIse7Qld4cQlwNAFHSuGGqk6B9TZY=";
    };
  
--  backend = buildDotnetModule {
--    inherit version src;
--    pname = "${pname}-backend";
--
--    dotnet-sdk = dotnet.sdk;
--    dotnet-runtime = dotnet.runtime;
--    projectFile = "Dotnet/VRCX-Electron.csproj";
--
--    nugetDeps = ./deps.json;
--
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out/build/Electron
--      cp -r build/Electron/* $out/build/Electron/
--
--      runHook postInstall
--    '';
--  };
--in
--buildNpmPackage {
--  inherit pname version src;
--
-   npmDepsHash = "sha256-VFYWXPhZrg3q2PW4kWfVr5/DY8W6Uf1mvnwfB4mVBrs=";
-   npmFlags = [ "--ignore-scripts" ];
+-  npmDepsHash = "sha256-VFYWXPhZrg3q2PW4kWfVr5/DY8W6Uf1mvnwfB4mVBrs=";
+-  npmFlags = [ "--ignore-scripts" ];
    makeCacheWritable = true;
-@@ -76,7 +55,7 @@ buildNpmPackage {
-     mkdir -p "$out/share/vrcx"
-     cp -r build/*-unpacked/resources "$out/share/vrcx/"
-     mkdir -p "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
--    cp -r ${backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
-+    cp -r ${finalAttrs.passthru.backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
++  npmFlags = [ "--ignore-scripts" ];
++  npmDepsHash = "sha256-giWeXrsiFaZOh5zs7L4L0w3wcnD/F3TyrMM/POfOTvE=";
  
-     makeWrapper '${electron}/bin/electron' "$out/bin/vrcx"  \
-       --add-flags "--ozone-platform-hint=auto"              \
-@@ -107,7 +86,25 @@ buildNpmPackage {
+   nativeBuildInputs = [
+     makeWrapper
+     copyDesktopItems
    ];
  
-   passthru = {
--    inherit backend;
-+    backend = buildDotnetModule {
-+      pname = "${finalAttrs.pname}-backend";
-+      inherit (finalAttrs) version src;
++  preBuild = ''
++    # Build fails at executing dart from sass-embedded
++    rm -r node_modules/sass-embedded*
++  '';
 +
-+      dotnet-sdk = dotnet.sdk;
-+      dotnet-runtime = dotnet.runtime;
-+      projectFile = "Dotnet/VRCX-Electron.csproj";
-+
-+      nugetDeps = ./deps.json;
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p $out/build/Electron
-+        cp -r build/Electron/* $out/build/Electron/
-+
-+        runHook postInstall
-+      '';
-+    };
-   };
+   buildPhase = ''
+     runHook preBuild
  
-   meta = {
-@@ -126,4 +123,4 @@ buildNpmPackage {
-     platforms = lib.platforms.linux;
-     broken = !stdenv.hostPlatform.isx86_64;
-   };
--}
-+})
+-    # need to run vue-demi postinstall for pinia
+-    node ./node_modules/vue-demi/scripts/postinstall.js
+-    env PLATFORM=linux npm exec webpack -- --config webpack.config.js --mode production
++    env PLATFORM=linux npm exec vite build src
+     node ./src-electron/patch-package-version.js
+     npm exec electron-builder -- --dir \
+       -c.electronDist=${electron.dist} \
+@@ -64,7 +67,7 @@ buildNpmPackage (finalAttrs: {
+       --set DOTNET_ROOT ${dotnet.runtime}/share/dotnet      \
+       --prefix PATH : ${lib.makeBinPath [ dotnet.runtime ]}
+ 
+-    install -Dm644 VRCX.png "$out/share/icons/hicolor/256x256/apps/vrcx.png"
++    install -Dm644 images/VRCX.png "$out/share/icons/hicolor/256x256/apps/vrcx.png"
+ 
+     runHook postInstall
+   '';
