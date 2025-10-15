@@ -1,53 +1,92 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages: clean up after removals
-Date: Wed, 15 Oct 2025 22:24:42 +0000
-Message-ID: <452393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages: drop unused patch file
+Date: Wed, 15 Oct 2025 22:24:43 +0000
+Message-ID: <452393.patch.b07052d9d2be@nixpkgs.nixlore.dev>
+In-Reply-To: <452393@nixpkgs.nixlore.dev>
+References: <452393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452393/commits/b07052d9d2be74c50505d21d16c2d0011b4cecd8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../patches/encoding-Cabal-2.0.patch          | 67 -------------------
+ 1 file changed, 67 deletions(-)
+ delete mode 100644 pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452393
-base-commit: 0b63c854c7e2b73a8fab53b6a6ccd3eaf2b53994
+diff --git a/pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch b/pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch
+deleted file mode 100644
+index 510e450945b8..000000000000
+--- a/pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch
++++ /dev/null
+@@ -1,67 +0,0 @@
+-From 67bb87ceff53f0178c988dd4e15eeb2daee92b84 Mon Sep 17 00:00:00 2001
+-From: Gregor Kleen <pngwjpgh@users.noreply.github.com>
+-Date: Tue, 20 Feb 2018 17:46:24 +0100
+-Subject: [PATCH] Relax upper version bounds on dependencies
+-
+----
+- Setup.hs       | 20 ++++++++++++++++----
+- encoding.cabal |  4 ++--
+- stack.yaml     |  4 ++--
+- 3 files changed, 20 insertions(+), 8 deletions(-)
+-
+-diff --git a/Setup.hs b/Setup.hs
+-index de719e6..fe5b84c 100644
+---- a/Setup.hs
+-+++ b/Setup.hs
+-@@ -1,13 +1,25 @@
+-+{-# LANGUAGE CPP #-}
+-+
+- module Main where
+- 
+- import Distribution.Simple
+- import Data.Encoding.Preprocessor.Mapping
+- import Data.Encoding.Preprocessor.XMLMappingBuilder
+- 
+-+#if MIN_VERSION_Cabal(2,0,0)
+-+main = defaultMainWithHooks (simpleUserHooks
+-+                             {hookedPreProcessors = ( ("mapping" , \_ _ _ -> mappingPreprocessor)
+-+                                                    : ("mapping2", \_ _ _ -> mappingPreprocessor)
+-+                                                    : ("xml"     , \_ _ _ -> xmlPreprocessor)
+-+                                                    : (hookedPreProcessors simpleUserHooks)
+-+                                                    )
+-+                             })
+-+#else
+- main = defaultMainWithHooks (simpleUserHooks
+--                             {hookedPreProcessors = (("mapping",\_ _ -> mappingPreprocessor)
+--                                                     :("mapping2",\_ _ -> mappingPreprocessor)
+--                                                     :("xml",\_ _ -> xmlPreprocessor)
+--                                                     :(hookedPreProcessors simpleUserHooks)
+-+                             {hookedPreProcessors = ( ("mapping" , \_ _ -> mappingPreprocessor)
+-+                                                    : ("mapping2", \_ _ -> mappingPreprocessor)
+-+                                                    : ("xml"     , \_ _ -> xmlPreprocessor)
+-+                                                    : (hookedPreProcessors simpleUserHooks)
+-                                                     )
+-                              })
+-+#endif
+-diff --git a/encoding.cabal b/encoding.cabal
+-index ec20617..f221715 100644
+---- a/encoding.cabal
+-+++ b/encoding.cabal
+-@@ -36,7 +36,7 @@ Source-Repository this
+- 
+- Custom-Setup
+-   Setup-Depends: base >=3 && <5,
+--                 Cabal >=1.24 && <1.25,
+-+                 Cabal >=1.24 && <2.1,
+-                  containers,
+-                  filepath,
+-                  ghc-prim,
+-@@ -51,7 +51,7 @@ Library
+-                  extensible-exceptions >=0.1 && <0.2,
+-                  ghc-prim >=0.3 && <0.6,
+-                  mtl >=2.0 && <2.3,
+--                 regex-compat >=0.71 && <0.95
+-+                 regex-compat >=0.71 && <0.96
+- 
+-   Extensions: CPP
+- 
