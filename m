@@ -1,24 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davix: 0.8.7 -> 0.8.10
-Date: Wed, 15 Oct 2025 14:05:48 +0000
-Message-ID: <450957.rc2432706888@nixpkgs.nixlore.dev>
-In-Reply-To: <450957.rc2425182617@nixpkgs.nixlore.dev>
-References: <450957@nixpkgs.nixlore.dev> <450957.rc2425182617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-drivers: 4.15.4 -> 4.16.0
+Date: Wed, 15 Oct 2025 14:42:33 +0000
+Message-ID: <450968.c3406811587@nixpkgs.nixlore.dev>
+In-Reply-To: <450968@nixpkgs.nixlore.dev>
+References: <450968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450957#discussion_r2432706888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968#issuecomment-3406811587
+X-GitHub-Login: Keksgesicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gf/gfal2/package.nix b/pkgs/by-name/gf/gfal2/package.nix
-> @@ -123,7 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ]
->      ++ lib.optionals finalAttrs.passthru.enablePluginStatus.xrootd [
->        "-DXROOTD_INCLUDE_DIR=${xrootd.dev}/include/xrootd"
-> -    ];
-> +    ]
-> +    ++ [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
+Do you mind rebased onto the HEAD of master? Have not looked what the merge conflict exactly is.
 
-And it recommends 3.10 instead of 3.5
+From my side this is fine. We probably now have to find a team member who can approve you es an maintainer. But rebase first to solve the merge conflict.
