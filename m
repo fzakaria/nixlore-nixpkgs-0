@@ -1,418 +1,114 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libressl: move to by-name
-Date: Wed, 15 Oct 2025 10:31:42 +0000
-Message-ID: <452212.patch.e88a19be009e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libressl_{3_9,4_0,4_1,4_2}: use a patch for cmake pkgconfig paths
+Date: Wed, 15 Oct 2025 10:31:43 +0000
+Message-ID: <452212.patch.74a66882e939@nixpkgs.nixlore.dev>
 In-Reply-To: <452212@nixpkgs.nixlore.dev>
 References: <452212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452212/commits/e88a19be009e6306bc09d71409820c9a4b244b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452212/commits/74a66882e93973c59cb52c06ec6484155d0ceb67
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libressl/default.nix          | 175 ++++++++++++++++++
- pkgs/by-name/li/libressl/package.nix          |   5 +
- .../libraries/libressl/default.nix            | 175 ------------------
- pkgs/top-level/all-packages.nix               |   4 +-
- 4 files changed, 181 insertions(+), 178 deletions(-)
- create mode 100644 pkgs/by-name/li/libressl/default.nix
- create mode 100644 pkgs/by-name/li/libressl/package.nix
- delete mode 100644 pkgs/development/libraries/libressl/default.nix
+ .../cmake-install-full-dirs.3.9.patch         | 17 +++++++++++++++
+ pkgs/by-name/li/libressl/default.nix          | 21 +++++++++++++------
+ 2 files changed, 32 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/li/libressl/cmake-install-full-dirs.3.9.patch
 
+diff --git a/pkgs/by-name/li/libressl/cmake-install-full-dirs.3.9.patch b/pkgs/by-name/li/libressl/cmake-install-full-dirs.3.9.patch
+new file mode 100644
+index 000000000000..69a4b102be64
+--- /dev/null
++++ b/pkgs/by-name/li/libressl/cmake-install-full-dirs.3.9.patch
+@@ -0,0 +1,17 @@
++diff --git c/CMakeLists.txt w/CMakeLists.txt
++index 01a42fb..1a9a505 100644
++--- c/CMakeLists.txt
+++++ w/CMakeLists.txt
++@@ -515,9 +515,9 @@ if(ENABLE_LIBRESSL_INSTALL)
++ 	if(NOT MSVC)
++ 		# Create pkgconfig files.
++ 		set(prefix      ${CMAKE_INSTALL_PREFIX})
++-		set(exec_prefix \${prefix})
++-		set(libdir      \${exec_prefix}/${CMAKE_INSTALL_LIBDIR})
++-		set(includedir  \${prefix}/include)
+++		set(exec_prefix ${CMAKE_INSTALL_FULL_BINDIR})
+++		set(libdir      ${CMAKE_INSTALL_FULL_LIBDIR})
+++		set(includedir  ${CMAKE_INSTALL_FULL_INCLUDEDIR})
++ 		if(PLATFORM_LIBS)
++ 			string(REGEX REPLACE ";" " -l" PLATFORM_LDADD ";${PLATFORM_LIBS}")
++ 		endif()
 diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
-new file mode 100644
-index 000000000000..7528e89a33d6
---- /dev/null
+index 7528e89a33d6..f4cbfbc673df 100644
+--- a/pkgs/by-name/li/libressl/default.nix
 +++ b/pkgs/by-name/li/libressl/default.nix
-@@ -0,0 +1,175 @@
-+{
-+  stdenv,
-+  fetchurl,
-+  lib,
-+  cmake,
-+  cacert,
-+  fetchpatch,
-+  buildShared ? !stdenv.hostPlatform.isStatic,
-+}:
-+
-+let
-+  ldLibPathEnvName = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-+
-+  generic =
-+    {
-+      version,
-+      hash,
-+      patches ? [ ],
-+      postPatch ? "",
-+      knownVulnerabilities ? [ ],
-+    }:
-+    stdenv.mkDerivation {
-+      pname = "libressl";
-+      inherit version;
-+
-+      src = fetchurl {
-+        url = "mirror://openbsd/LibreSSL/libressl-${version}.tar.gz";
-+        inherit hash;
-+      };
-+
-+      nativeBuildInputs = [ cmake ];
-+
-+      cmakeFlags = [
-+        "-DENABLE_NC=ON"
-+        # Ensure that the output libraries do not require an executable stack.
-+        # Without this define, assembly files in libcrypto do not include a
-+        # .note.GNU-stack section, and if that section is missing from any object,
-+        # the linker will make the stack executable.
-+        "-DCMAKE_C_FLAGS=-DHAVE_GNU_STACK"
-+        # libressl will append this to the regular prefix for libdir
-+        "-DCMAKE_INSTALL_LIBDIR=lib"
-+
-+        "-DTLS_DEFAULT_CA_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt"
-+      ]
-+      ++ lib.optional buildShared "-DBUILD_SHARED_LIBS=ON";
-+
-+      # The autoconf build is broken as of 2.9.1, resulting in the following error:
-+      # libressl-2.9.1/tls/.libs/libtls.a', needed by 'handshake_table'.
-+      # Fortunately LibreSSL provides a CMake build as well, so opt for CMake by
-+      # removing ./configure pre-config.
-+      preConfigure = ''
-+        rm configure
-+        substituteInPlace CMakeLists.txt \
-+          --replace-fail 'exec_prefix \''${prefix}' "exec_prefix ${placeholder "bin"}" \
-+          --replace-fail 'libdir      \''${exec_prefix}' 'libdir \''${prefix}'
-+      '';
-+
-+      inherit patches;
-+
-+      postPatch = ''
-+        patchShebangs tests/
-+      ''
-+      + postPatch;
-+
-+      doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
-+      preCheck = ''
-+        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
-+        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
-+      '';
-+      postCheck = ''
-+        export ${ldLibPathEnvName}=$PREVIOUS_${ldLibPathEnvName}
-+      '';
-+
-+      outputs = [
-+        "bin"
-+        "dev"
-+        "out"
-+        "man"
-+        "nc"
-+      ];
-+
-+      postFixup = ''
-+        moveToOutput "bin/nc" "$nc"
-+        moveToOutput "bin/openssl" "$bin"
-+        moveToOutput "bin/ocspcheck" "$bin"
-+        moveToOutput "share/man/man1/nc.1.gz" "$nc"
-+      '';
-+
-+      meta = {
-+        description = "Free TLS/SSL implementation";
-+        homepage = "https://www.libressl.org";
-+        license = with lib.licenses; [
-+          publicDomain
-+          bsdOriginal
-+          bsd0
-+          bsd3
-+          gpl3
-+          isc
-+          openssl
-+        ];
-+        platforms = lib.platforms.all;
-+        maintainers = with lib.maintainers; [
-+          thoughtpolice
-+          fpletz
-+        ];
-+        inherit knownVulnerabilities;
-+
-+        # OpenBSD believes that PowerPC should be always-big-endian;
-+        # this assumption seems to have propagated into recent
-+        # releases of libressl.  Since libressl is aliased to many
-+        # other packages (e.g. netcat) it's important to fail early
-+        # here, otherwise it's very difficult to figure out why
-+        # libressl is getting dragged into a failing build.
-+        badPlatforms = with lib.systems.inspect.patterns; [
-+          (lib.recursiveUpdate isPower64 isLittleEndian)
-+        ];
-+      };
-+    };
-+in
-+{
-+  libressl_3_9 = generic {
-+    version = "3.9.2";
-+    hash = "sha256-ewMdrGSlnrbuMwT3/7ddrTOrjJ0nnIR/ksifuEYGj5c=";
-+
-+    patches = [
-+      # Fixes build on ppc64
-+      # https://github.com/libressl/portable/pull/1073
-+      (fetchpatch {
-+        url = "https://github.com/libressl/portable/commit/e6c7de3f03c51fbdcf5ad88bf12fe9e128521f0d.patch";
-+        hash = "sha256-LJy3fjbnc9h5DG3/+8bLECwJeBpPxy3hU8sPuhovmcw=";
-+      })
-+    ];
-+  };
-+
-+  libressl_4_0 = generic {
-+    version = "4.0.0";
-+    hash = "sha256-TYQZVfCsw9/HHQ49018oOvRhIiNQ4mhD/qlzHAJGoeQ=";
-+    # Fixes build on loongarch64
-+    # https://github.com/libressl/portable/pull/1146
-+    patches = [
-+      (fetchpatch {
-+        name = "0100-ALT-basic-loongarch64-support.patch";
-+        url = "https://git.altlinux.org/gears/L/LibreSSL.git?p=LibreSSL.git;a=blob_plain;f=patches/0100-ALT-basic-loongarch64-support.patch;hb=70ddea860b8b62531bd3968bf4d7a5c4b7086776";
-+        stripLen = 2;
-+        extraPrefix = "";
-+        postFetch = ''
-+          substituteInPlace "$out" \
-+            --replace-fail "a//dev/null" "/dev/null"
-+        '';
-+        hash = "sha256-dEdtmHHiR7twAqgebXv1Owle/KYCak71NhDCp0PdseU=";
-+      })
-+    ];
-+  };
-+
-+  libressl_4_1 = generic {
-+    version = "4.1.0";
-+    hash = "sha256-D3HBa9NL2qzNy5al2UpJIb+2EuxuDrp6gNiFTu/Yu2E=";
-+    # Fixes build on loongarch64
-+    # https://github.com/libressl/portable/pull/1184
-+    postPatch = ''
-+      mkdir -p include/arch/loongarch64
-+      cp ${
-+        fetchurl {
-+          url = "https://github.com/libressl/portable/raw/refs/tags/v4.1.0/include/arch/loongarch64/opensslconf.h";
-+          hash = "sha256-68dw5syUy1z6GadCMR4TR9+0UQX6Lw/CbPWvjHGAhgo=";
-+        }
-+      } include/arch/loongarch64/opensslconf.h
-+    '';
-+  };
-+
-+  libressl_4_2 = generic {
-+    version = "4.2.0";
-+    hash = "sha256-D326RNfLjfjVPyz78ZVSVLwSjgCJWV8aui+s+u6ECLI=";
-+  };
-+}
-diff --git a/pkgs/by-name/li/libressl/package.nix b/pkgs/by-name/li/libressl/package.nix
-new file mode 100644
-index 000000000000..f9b05eb9555b
---- /dev/null
-+++ b/pkgs/by-name/li/libressl/package.nix
-@@ -0,0 +1,5 @@
-+{
-+  libressl_4_2,
-+}:
-+
-+libressl_4_2
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-deleted file mode 100644
-index 7528e89a33d6..000000000000
---- a/pkgs/development/libraries/libressl/default.nix
-+++ /dev/null
-@@ -1,175 +0,0 @@
--{
--  stdenv,
--  fetchurl,
--  lib,
--  cmake,
--  cacert,
--  fetchpatch,
--  buildShared ? !stdenv.hostPlatform.isStatic,
--}:
--
--let
--  ldLibPathEnvName = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
--
--  generic =
--    {
--      version,
--      hash,
--      patches ? [ ],
--      postPatch ? "",
--      knownVulnerabilities ? [ ],
--    }:
--    stdenv.mkDerivation {
--      pname = "libressl";
--      inherit version;
--
--      src = fetchurl {
--        url = "mirror://openbsd/LibreSSL/libressl-${version}.tar.gz";
--        inherit hash;
--      };
--
--      nativeBuildInputs = [ cmake ];
--
--      cmakeFlags = [
--        "-DENABLE_NC=ON"
--        # Ensure that the output libraries do not require an executable stack.
--        # Without this define, assembly files in libcrypto do not include a
--        # .note.GNU-stack section, and if that section is missing from any object,
--        # the linker will make the stack executable.
--        "-DCMAKE_C_FLAGS=-DHAVE_GNU_STACK"
+@@ -37,9 +37,6 @@ let
+         # .note.GNU-stack section, and if that section is missing from any object,
+         # the linker will make the stack executable.
+         "-DCMAKE_C_FLAGS=-DHAVE_GNU_STACK"
 -        # libressl will append this to the regular prefix for libdir
 -        "-DCMAKE_INSTALL_LIBDIR=lib"
 -
--        "-DTLS_DEFAULT_CA_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt"
--      ]
--      ++ lib.optional buildShared "-DBUILD_SHARED_LIBS=ON";
--
--      # The autoconf build is broken as of 2.9.1, resulting in the following error:
--      # libressl-2.9.1/tls/.libs/libtls.a', needed by 'handshake_table'.
--      # Fortunately LibreSSL provides a CMake build as well, so opt for CMake by
--      # removing ./configure pre-config.
--      preConfigure = ''
--        rm configure
+         "-DTLS_DEFAULT_CA_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt"
+       ]
+       ++ lib.optional buildShared "-DBUILD_SHARED_LIBS=ON";
+@@ -50,9 +47,6 @@ let
+       # removing ./configure pre-config.
+       preConfigure = ''
+         rm configure
 -        substituteInPlace CMakeLists.txt \
 -          --replace-fail 'exec_prefix \''${prefix}' "exec_prefix ${placeholder "bin"}" \
 -          --replace-fail 'libdir      \''${exec_prefix}' 'libdir \''${prefix}'
--      '';
--
--      inherit patches;
--
--      postPatch = ''
--        patchShebangs tests/
--      ''
--      + postPatch;
--
--      doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
--      preCheck = ''
--        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
--        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
--      '';
--      postCheck = ''
--        export ${ldLibPathEnvName}=$PREVIOUS_${ldLibPathEnvName}
--      '';
--
--      outputs = [
--        "bin"
--        "dev"
--        "out"
--        "man"
--        "nc"
--      ];
--
--      postFixup = ''
--        moveToOutput "bin/nc" "$nc"
--        moveToOutput "bin/openssl" "$bin"
--        moveToOutput "bin/ocspcheck" "$bin"
--        moveToOutput "share/man/man1/nc.1.gz" "$nc"
--      '';
--
--      meta = {
--        description = "Free TLS/SSL implementation";
--        homepage = "https://www.libressl.org";
--        license = with lib.licenses; [
--          publicDomain
--          bsdOriginal
--          bsd0
--          bsd3
--          gpl3
--          isc
--          openssl
--        ];
--        platforms = lib.platforms.all;
--        maintainers = with lib.maintainers; [
--          thoughtpolice
--          fpletz
--        ];
--        inherit knownVulnerabilities;
--
--        # OpenBSD believes that PowerPC should be always-big-endian;
--        # this assumption seems to have propagated into recent
--        # releases of libressl.  Since libressl is aliased to many
--        # other packages (e.g. netcat) it's important to fail early
--        # here, otherwise it's very difficult to figure out why
--        # libressl is getting dragged into a failing build.
--        badPlatforms = with lib.systems.inspect.patterns; [
--          (lib.recursiveUpdate isPower64 isLittleEndian)
--        ];
--      };
--    };
--in
--{
--  libressl_3_9 = generic {
--    version = "3.9.2";
--    hash = "sha256-ewMdrGSlnrbuMwT3/7ddrTOrjJ0nnIR/ksifuEYGj5c=";
--
--    patches = [
--      # Fixes build on ppc64
--      # https://github.com/libressl/portable/pull/1073
--      (fetchpatch {
--        url = "https://github.com/libressl/portable/commit/e6c7de3f03c51fbdcf5ad88bf12fe9e128521f0d.patch";
--        hash = "sha256-LJy3fjbnc9h5DG3/+8bLECwJeBpPxy3hU8sPuhovmcw=";
--      })
--    ];
--  };
--
--  libressl_4_0 = generic {
--    version = "4.0.0";
--    hash = "sha256-TYQZVfCsw9/HHQ49018oOvRhIiNQ4mhD/qlzHAJGoeQ=";
--    # Fixes build on loongarch64
--    # https://github.com/libressl/portable/pull/1146
--    patches = [
--      (fetchpatch {
--        name = "0100-ALT-basic-loongarch64-support.patch";
--        url = "https://git.altlinux.org/gears/L/LibreSSL.git?p=LibreSSL.git;a=blob_plain;f=patches/0100-ALT-basic-loongarch64-support.patch;hb=70ddea860b8b62531bd3968bf4d7a5c4b7086776";
--        stripLen = 2;
--        extraPrefix = "";
--        postFetch = ''
--          substituteInPlace "$out" \
--            --replace-fail "a//dev/null" "/dev/null"
--        '';
--        hash = "sha256-dEdtmHHiR7twAqgebXv1Owle/KYCak71NhDCp0PdseU=";
--      })
--    ];
--  };
--
--  libressl_4_1 = generic {
--    version = "4.1.0";
--    hash = "sha256-D3HBa9NL2qzNy5al2UpJIb+2EuxuDrp6gNiFTu/Yu2E=";
--    # Fixes build on loongarch64
--    # https://github.com/libressl/portable/pull/1184
--    postPatch = ''
--      mkdir -p include/arch/loongarch64
--      cp ${
--        fetchurl {
--          url = "https://github.com/libressl/portable/raw/refs/tags/v4.1.0/include/arch/loongarch64/opensslconf.h";
--          hash = "sha256-68dw5syUy1z6GadCMR4TR9+0UQX6Lw/CbPWvjHGAhgo=";
--        }
--      } include/arch/loongarch64/opensslconf.h
--    '';
--  };
--
--  libressl_4_2 = generic {
--    version = "4.2.0";
--    hash = "sha256-D326RNfLjfjVPyz78ZVSVLwSjgCJWV8aui+s+u6ECLI=";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15788f08675b..da496fc6e12c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8320,15 +8320,13 @@ with pkgs;
-   watcherclient = with python313Packages; toPythonApplication python-watcherclient;
-   zunclient = with python313Packages; toPythonApplication python-zunclient;
+       '';
  
--  inherit (callPackages ../development/libraries/libressl { })
-+  inherit (callPackages ../by-name/li/libressl { })
-     libressl_3_9
-     libressl_4_0
-     libressl_4_1
-     libressl_4_2
-     ;
+       inherit patches;
+@@ -116,6 +110,11 @@ let
+         ];
+       };
+     };
++  # https://github.com/libressl/portable/pull/1206
++  common-cmake-install-full-dirs-patch = fetchpatch {
++    url = "https://github.com/libressl/portable/commit/a15ea0710398eaeed3be53cf643e80a1e80c981d.patch";
++    hash = "sha256-Mlf4SrGCCqALQicbGtmVGdkdfcE8DEGYkOuVyG2CozM=";
++  };
+ in
+ {
+   libressl_3_9 = generic {
+@@ -129,6 +128,9 @@ in
+         url = "https://github.com/libressl/portable/commit/e6c7de3f03c51fbdcf5ad88bf12fe9e128521f0d.patch";
+         hash = "sha256-LJy3fjbnc9h5DG3/+8bLECwJeBpPxy3hU8sPuhovmcw=";
+       })
++      # common-cmake-install-full-dirs-patch doesn't apply for this version, so
++      # this is a manual backport
++      ./cmake-install-full-dirs.3.9.patch
+     ];
+   };
  
--  libressl = libressl_4_2;
--
-   openssl = openssl_3_5;
+@@ -149,6 +151,7 @@ in
+         '';
+         hash = "sha256-dEdtmHHiR7twAqgebXv1Owle/KYCak71NhDCp0PdseU=";
+       })
++      common-cmake-install-full-dirs-patch
+     ];
+   };
  
-   openssl_legacy = openssl.override {
+@@ -166,10 +169,16 @@ in
+         }
+       } include/arch/loongarch64/opensslconf.h
+     '';
++    patches = [
++      common-cmake-install-full-dirs-patch
++    ];
+   };
+ 
+   libressl_4_2 = generic {
+     version = "4.2.0";
+     hash = "sha256-D326RNfLjfjVPyz78ZVSVLwSjgCJWV8aui+s+u6ECLI=";
++    patches = [
++      common-cmake-install-full-dirs-patch
++    ];
+   };
+ }
