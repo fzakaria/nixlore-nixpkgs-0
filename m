@@ -1,17 +1,15 @@
 From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tarantool: 2.10.4 -> 3.5.0
-Date: Wed, 15 Oct 2025 08:22:01 +0000
-Message-ID: <441797.r3339023828@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 08:25:22 +0000
+Message-ID: <441797.merged.1760516722@nixpkgs.nixlore.dev>
 In-Reply-To: <441797@nixpkgs.nixlore.dev>
 References: <441797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797#pullrequestreview-3339023828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Merged into master as 57fda386eb8fa05af7ab65c62874bf6ba22ea94a.
