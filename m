@@ -1,25 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: 2509.1 -> 2510
-Date: Wed, 15 Oct 2025 16:29:48 +0000
-Message-ID: <450537.rc2433267656@nixpkgs.nixlore.dev>
-In-Reply-To: <450537.rc2433255756@nixpkgs.nixlore.dev>
-References: <450537@nixpkgs.nixlore.dev> <450537.rc2433255756@nixpkgs.nixlore.dev>
+Subject: Re: gcc enable-default-pie change breaks at least one exotic cross system
+Date: Wed, 15 Oct 2025 16:30:28 +0000
+Message-ID: <450146.c3407331607@nixpkgs.nixlore.dev>
+In-Reply-To: <450146@nixpkgs.nixlore.dev>
+References: <450146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450537#discussion_r2433267656
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450146#issuecomment-3407331607
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -44,6 +43,10 @@ let
->  
->    pkgsCross32 = pkgsCross.gnu32;
->    pkgsCross64 = pkgsCross.gnu64;
-> +
-> +  llvmPackages32 = pkgsCross32.buildPackages.llvmPackages;
-> +  llvmPackages64 = pkgsCross64.buildPackages.llvmPackages;
-> +
-
-Done
+`newlib` again. I wonder if we should condition this on `targetPlatform.libc`
