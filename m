@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocmPackages.hipblaslt: massively reduce peak disk space usage
-Date: Wed, 15 Oct 2025 19:50:30 +0000
-Message-ID: <451188.r3342007402@nixpkgs.nixlore.dev>
-In-Reply-To: <451188@nixpkgs.nixlore.dev>
-References: <451188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: electron_35 -> electron_37
+Date: Wed, 15 Oct 2025 19:51:21 +0000
+Message-ID: <451292.merged.1760557881@nixpkgs.nixlore.dev>
+In-Reply-To: <451292@nixpkgs.nixlore.dev>
+References: <451292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451188#pullrequestreview-3342007402
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451292
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Merged into master as 438c2771591eafb8e6164f3d7b74a2c8ecb96048.
