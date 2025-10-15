@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 12.5.0 -> 12.5.1
-Date: Wed, 15 Oct 2025 20:43:30 +0000
-Message-ID: <452360.c3408205740@nixpkgs.nixlore.dev>
-In-Reply-To: <452360@nixpkgs.nixlore.dev>
-References: <452360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fireminipro: init at v0.0.7
+Date: Wed, 15 Oct 2025 20:44:47 +0000
+Message-ID: <452097.rc2433895123@nixpkgs.nixlore.dev>
+In-Reply-To: <452097.rc2431251733@nixpkgs.nixlore.dev>
+References: <452097@nixpkgs.nixlore.dev> <452097.rc2431251733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452360#issuecomment-3408205740
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452097#discussion_r2433895123
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fi/fireminipro/package.nix b/pkgs/by-name/fi/fireminipro/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Jartza";
+> +    repo = "fireminipro";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-+flVdPInMBnQgQyqXkbvrMcth0/4yII36xdjSnfe+wE=";
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452360`
-Commit: `77f31fa4452132c10530423284d35e263aa9749c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnspec
+FWIW, `strictDeps = true;` is almost aways preferred IMO.  This is not a style choice, but rather making sure we don't shoot ourselves in the foot.  There's `nativeBuildInputs` and `buildInputs`, they are different, therefore separate.  Many builders already does that by default, for example, `buildRustPackage`.
