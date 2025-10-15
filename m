@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.8.2 -> 1.8.4
-Date: Wed, 15 Oct 2025 09:44:38 +0000
-Message-ID: <452055.c3405522296@nixpkgs.nixlore.dev>
-In-Reply-To: <452055@nixpkgs.nixlore.dev>
-References: <452055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-xtrabackup_{8_4,8_0}: update to fix build with cmake4
+Date: Wed, 15 Oct 2025 09:58:35 +0000
+Message-ID: <451612.c3405576578@nixpkgs.nixlore.dev>
+In-Reply-To: <451612@nixpkgs.nixlore.dev>
+References: <451612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452055#issuecomment-3405522296
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451612#issuecomment-3405576578
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-452055-to-release-25.05 origin/release-25.05
-cd .worktree/backport-452055-to-release-25.05
-git switch --create backport-452055-to-release-25.05
-git cherry-pick -x d6c630f2bbac2486fcef6f2f781ee586a57adc99
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451612`
+Commit: `3957c7612e702da6c26fc225f922a7c4526144e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- percona-xtrabackup (percona-xtrabackup_8_4)
+- percona-xtrabackup_8_0
