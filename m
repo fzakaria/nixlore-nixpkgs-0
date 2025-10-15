@@ -1,44 +1,40 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] cosmic-osd: 1.0.0-beta.1.1 -> 1.0.0-beta.2
-Date: Wed, 15 Oct 2025 17:18:28 +0000
-Message-ID: <452317.patch.edf3920564d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] cosmic-panel: 1.0.0-beta.1.1 -> 1.0.0-beta.2
+Date: Wed, 15 Oct 2025 17:18:29 +0000
+Message-ID: <452317.patch.d8cfd5d22056@nixpkgs.nixlore.dev>
 In-Reply-To: <452317@nixpkgs.nixlore.dev>
 References: <452317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317/commits/edf3920564d59cf4b35084dee74b156ee811f84f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317/commits/d8cfd5d22056bf5d8febc2e325a950b773258d00
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-osd/compare/epoch-1.0.0-beta.1.1...epoch-1.0.0-beta.2
+Diff: https://github.com/pop-os/cosmic-panel/compare/epoch-1.0.0-beta.1.1...epoch-1.0.0-beta.2
 ---
- pkgs/by-name/co/cosmic-osd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-panel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index 0dcc4b8dc4b5..32ae263c5019 100644
---- a/pkgs/by-name/co/cosmic-osd/package.nix
-+++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+index ff40a8512385..3c8e1265058f 100644
+--- a/pkgs/by-name/co/cosmic-panel/package.nix
++++ b/pkgs/by-name/co/cosmic-panel/package.nix
+@@ -11,14 +11,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-osd";
+   pname = "cosmic-panel";
 -  version = "1.0.0-beta.1.1";
 +  version = "1.0.0-beta.2";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-osd";
+     repo = "cosmic-panel";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-tsP4dlHmzuf5QgByDWbuigMrpgnJAjuNsYwWDSutCoI=";
-+    hash = "sha256-xGVB1RGbraTUORcEE5I70wxwnUpe/itMQyNaxCh1bfY=";
+-    hash = "sha256-gSTvF6Zcixh5/uYZuUiCIdBlXJj31+lISBwLujTuOfo=";
++    hash = "sha256-d21/ydBbT/lWudx9+hEDu7PlbIbORr3tqWcvMzenxr8=";
    };
  
--  cargoHash = "sha256-YcNvvK+Zf8nSS5YjS5iaoipogstiyBdNY7LhWPsz9xQ=";
-+  cargoHash = "sha256-v6/lWqGG3uFSFgw77M0kGM+cK9wSiuaGaciPqz/wFIQ=";
- 
-   nativeBuildInputs = [
-     libcosmicAppHook
+   cargoHash = "sha256-8KOl581VmsfE7jiVFXy3ZDIfAqnaJuiDd7paqiFI/mk=";
