@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Wed, 15 Oct 2025 13:57:33 +0000
-Message-ID: <450602.c3406581899@nixpkgs.nixlore.dev>
-In-Reply-To: <450602@nixpkgs.nixlore.dev>
-References: <450602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davix: 0.8.7 -> 0.8.10
+Date: Wed, 15 Oct 2025 14:05:48 +0000
+Message-ID: <450957.rc2432706888@nixpkgs.nixlore.dev>
+In-Reply-To: <450957.rc2425182617@nixpkgs.nixlore.dev>
+References: <450957@nixpkgs.nixlore.dev> <450957.rc2425182617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#issuecomment-3406581899
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450957#discussion_r2432706888
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I wrote a descent comment near the `doInstallCheck = false;` line in the keymap-drawer override - indeed if `keymap-drawer` only needs the devicetree grammer it can take the risk that things don't work well with the other grammars. @MattSturgeon please verify that it functions correctly, and the PR should be good to go.
+> diff --git a/pkgs/by-name/gf/gfal2/package.nix b/pkgs/by-name/gf/gfal2/package.nix
+> @@ -123,7 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ]
+>      ++ lib.optionals finalAttrs.passthru.enablePluginStatus.xrootd [
+>        "-DXROOTD_INCLUDE_DIR=${xrootd.dev}/include/xrootd"
+> -    ];
+> +    ]
+> +    ++ [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
+
+And it recommends 3.10 instead of 3.5
