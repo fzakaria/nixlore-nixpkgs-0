@@ -1,86 +1,92 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/73] haskell.compiler.ghc9121: drop
-Date: Wed, 15 Oct 2025 13:10:57 +0000
-Message-ID: <452254.patch.0b63c854c7e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/73] haskellPackages: drop unused patch file
+Date: Wed, 15 Oct 2025 13:10:58 +0000
+Message-ID: <452254.patch.b07052d9d2be@nixpkgs.nixlore.dev>
 In-Reply-To: <452254@nixpkgs.nixlore.dev>
 References: <452254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254/commits/0b63c854c7e2b73a8fab53b6a6ccd3eaf2b53994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254/commits/b07052d9d2be74c50505d21d16c2d0011b4cecd8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest 9.12.x minor release is 9.12.2, which is also in Stackage Nightly
-2025-09-01.
-
-Thus, dropping according to the GHC Deprecation Policy.
 ---
- pkgs/development/compilers/ghc/9.12.1.nix |  4 ----
- pkgs/top-level/haskell-packages.nix       | 13 -------------
- pkgs/top-level/release-haskell.nix        |  2 --
- 3 files changed, 19 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/9.12.1.nix
+ .../patches/encoding-Cabal-2.0.patch          | 67 -------------------
+ 1 file changed, 67 deletions(-)
+ delete mode 100644 pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch
 
-diff --git a/pkgs/development/compilers/ghc/9.12.1.nix b/pkgs/development/compilers/ghc/9.12.1.nix
+diff --git a/pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch b/pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch
 deleted file mode 100644
-index 6dd4bac79411..000000000000
---- a/pkgs/development/compilers/ghc/9.12.1.nix
+index 510e450945b8..000000000000
+--- a/pkgs/development/haskell-modules/patches/encoding-Cabal-2.0.patch
 +++ /dev/null
-@@ -1,4 +0,0 @@
--import ./common-hadrian.nix {
--  version = "9.12.1";
--  sha256 = "4a7410bdeec70f75717087b8f94bf5a6598fd61b3a0e1f8501d8f10be1492754";
--}
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 302518c3b1e2..30c7a15e6ff4 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -115,14 +115,6 @@ in
-         inherit buildTargetLlvmPackages llvmPackages;
-       };
-       ghc910 = compiler.ghc9103;
--      ghc9121 = callPackage ../development/compilers/ghc/9.12.1.nix {
--        bootPkgs =
--          # No suitable bindist packaged yet
--          bb.packages.ghc9103;
--        inherit (buildPackages.python3Packages) sphinx;
--        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        inherit buildTargetLlvmPackages llvmPackages;
--      };
-       ghc9122 = callPackage ../development/compilers/ghc/9.12.2.nix {
-         bootPkgs =
-           # No suitable bindist packaged yet
-@@ -213,11 +205,6 @@ in
-         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
-       };
-       ghc910 = packages.ghc9103;
--      ghc9121 = callPackage ../development/haskell-modules {
--        buildHaskellPackages = bh.packages.ghc9121;
--        ghc = bh.compiler.ghc9121;
--        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.12.x.nix { };
--      };
-       ghc9122 = callPackage ../development/haskell-modules {
-         buildHaskellPackages = bh.packages.ghc9122;
-         ghc = bh.compiler.ghc9122;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index aa0c3407873c..c61df578ae16 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -68,7 +68,6 @@ let
-     ghc984
-     ghc9102
-     ghc9103
--    # exclude ghc9121 due to severe miscompilation bug
-     ghc9122
-   ];
- 
-@@ -539,7 +538,6 @@ let
-       ] released;
-       Cabal_3_10_3_0 = lib.subtractLists [
-         # time < 1.13 conflicts with time == 1.14.*
--        compilerNames.ghc9121
-         compilerNames.ghc9122
-       ] released;
-       Cabal_3_12_1_0 = released;
+@@ -1,67 +0,0 @@
+-From 67bb87ceff53f0178c988dd4e15eeb2daee92b84 Mon Sep 17 00:00:00 2001
+-From: Gregor Kleen <pngwjpgh@users.noreply.github.com>
+-Date: Tue, 20 Feb 2018 17:46:24 +0100
+-Subject: [PATCH] Relax upper version bounds on dependencies
+-
+----
+- Setup.hs       | 20 ++++++++++++++++----
+- encoding.cabal |  4 ++--
+- stack.yaml     |  4 ++--
+- 3 files changed, 20 insertions(+), 8 deletions(-)
+-
+-diff --git a/Setup.hs b/Setup.hs
+-index de719e6..fe5b84c 100644
+---- a/Setup.hs
+-+++ b/Setup.hs
+-@@ -1,13 +1,25 @@
+-+{-# LANGUAGE CPP #-}
+-+
+- module Main where
+- 
+- import Distribution.Simple
+- import Data.Encoding.Preprocessor.Mapping
+- import Data.Encoding.Preprocessor.XMLMappingBuilder
+- 
+-+#if MIN_VERSION_Cabal(2,0,0)
+-+main = defaultMainWithHooks (simpleUserHooks
+-+                             {hookedPreProcessors = ( ("mapping" , \_ _ _ -> mappingPreprocessor)
+-+                                                    : ("mapping2", \_ _ _ -> mappingPreprocessor)
+-+                                                    : ("xml"     , \_ _ _ -> xmlPreprocessor)
+-+                                                    : (hookedPreProcessors simpleUserHooks)
+-+                                                    )
+-+                             })
+-+#else
+- main = defaultMainWithHooks (simpleUserHooks
+--                             {hookedPreProcessors = (("mapping",\_ _ -> mappingPreprocessor)
+--                                                     :("mapping2",\_ _ -> mappingPreprocessor)
+--                                                     :("xml",\_ _ -> xmlPreprocessor)
+--                                                     :(hookedPreProcessors simpleUserHooks)
+-+                             {hookedPreProcessors = ( ("mapping" , \_ _ -> mappingPreprocessor)
+-+                                                    : ("mapping2", \_ _ -> mappingPreprocessor)
+-+                                                    : ("xml"     , \_ _ -> xmlPreprocessor)
+-+                                                    : (hookedPreProcessors simpleUserHooks)
+-                                                     )
+-                              })
+-+#endif
+-diff --git a/encoding.cabal b/encoding.cabal
+-index ec20617..f221715 100644
+---- a/encoding.cabal
+-+++ b/encoding.cabal
+-@@ -36,7 +36,7 @@ Source-Repository this
+- 
+- Custom-Setup
+-   Setup-Depends: base >=3 && <5,
+--                 Cabal >=1.24 && <1.25,
+-+                 Cabal >=1.24 && <2.1,
+-                  containers,
+-                  filepath,
+-                  ghc-prim,
+-@@ -51,7 +51,7 @@ Library
+-                  extensible-exceptions >=0.1 && <0.2,
+-                  ghc-prim >=0.3 && <0.6,
+-                  mtl >=2.0 && <2.3,
+--                 regex-compat >=0.71 && <0.95
+-+                 regex-compat >=0.71 && <0.96
+- 
+-   Extensions: CPP
+- 
