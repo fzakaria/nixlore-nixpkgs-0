@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] nixos/ups: remove Slice from UPS shutdown service
-Date: Wed, 15 Oct 2025 05:26:24 +0000
-Message-ID: <452019.merged.1760505984@nixpkgs.nixlore.dev>
-In-Reply-To: <452019@nixpkgs.nixlore.dev>
-References: <452019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.9.10 -> 2025.11.6
+Date: Wed, 15 Oct 2025 05:29:15 +0000
+Message-ID: <451589.c3404579992@nixpkgs.nixlore.dev>
+In-Reply-To: <451589@nixpkgs.nixlore.dev>
+References: <451589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452019
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451589#issuecomment-3404579992
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3de97fde6df98516b2b2fcc32e6928f8abb2493a.
+Tests on Darwin are only failing when the sandbox is on. When it's off they're ok. It's been like that for quite some time.
+
+Borg is failing because my passthrough test for 'usage' is failing. I'm pretty sure it just needs this PR https://github.com/NixOS/nixpkgs/issues/451692 because there were changes in 'usage' script in mise. Will confirm this later.
+
+Tl;dr I think this can be merged.
