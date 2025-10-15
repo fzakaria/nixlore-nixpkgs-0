@@ -1,39 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] python312Packages.langchain-openai: 0.3.28 -> 0.3.35
-Date: Wed, 15 Oct 2025 18:28:45 +0000
-Message-ID: <452333.patch.ceb61fb56a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] python312Packages.langchain-anthropic: 0.3.18 -> 0.3.22
+Date: Wed, 15 Oct 2025 18:28:46 +0000
+Message-ID: <452333.patch.621f13cbf350@nixpkgs.nixlore.dev>
 In-Reply-To: <452333@nixpkgs.nixlore.dev>
 References: <452333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452333/commits/ceb61fb56a012e0dd789dd20c7f9f59eb9534e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452333/commits/621f13cbf3501e069fe15e88187d9bc5535ccc31
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-openai/default.nix | 4 ++--
+ .../python-modules/langchain-anthropic/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 43b3e238e1ae..6004409a4bf0 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -32,14 +32,14 @@
+diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
+index b330ff4c5bf5..bb5b24be8274 100644
+--- a/pkgs/development/python-modules/langchain-anthropic/default.nix
++++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-openai";
--  version = "0.3.28";
-+  version = "0.3.35";
+   pname = "langchain-anthropic";
+-  version = "0.3.18";
++  version = "0.3.22";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-openai==${version}";
--    hash = "sha256-HpAdCHxmfGJcqXArvtlYagNuEBGBjrbICIwh9nI0qMQ=";
-+    hash = "sha256-pPourcms515ncBlaq05Nd+0JpZLKSaPcKJB6yDRTcxM=";
+     tag = "langchain-anthropic==${version}";
+-    hash = "sha256-ZedCz4FyKowhxLVpHrBsmGKHkMCA5yW7ui6LI0QGQ44=";
++    hash = "sha256-Ef2sdqvphbt2g5YDuDj/ptVDg1Wp5LBI30+5Jmnh1u0=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/openai";
+   sourceRoot = "${src.name}/libs/partners/anthropic";
