@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gotcha" <gotcha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslogng: 4.10.1 -> 4.10.2
-Date: Wed, 15 Oct 2025 11:39:47 +0000
-Message-ID: <451945.merged.1760528387@nixpkgs.nixlore.dev>
-In-Reply-To: <451945@nixpkgs.nixlore.dev>
-References: <451945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.6.0 -> 1.11.0
+Date: Wed, 15 Oct 2025 11:42:15 +0000
+Message-ID: <451624.c3405995972@nixpkgs.nixlore.dev>
+In-Reply-To: <451624@nixpkgs.nixlore.dev>
+References: <451624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451945
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451624#issuecomment-3405995972
+X-GitHub-Login: gotcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd49ec54ba37e0142eeea8a28aa46256c762cf5.
+See https://github.com/gotcha/nixpkgs-review-gha/actions/runs/18469810376
