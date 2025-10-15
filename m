@@ -1,17 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] evil-winrm: 3.5 -> 3.7, fix kerberos issue, add ssl provider support
-Date: Wed, 15 Oct 2025 01:04:03 +0000
-Message-ID: <452021.r3338025043@nixpkgs.nixlore.dev>
-In-Reply-To: <452021@nixpkgs.nixlore.dev>
-References: <452021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: fix nix expression for `BindPaths`
+Date: Wed, 15 Oct 2025 01:23:49 +0000
+Message-ID: <452015.merged.1760491429@nixpkgs.nixlore.dev>
+In-Reply-To: <452015@nixpkgs.nixlore.dev>
+References: <452015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452021#pullrequestreview-3338025043
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452015
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+Merged into master as 2f8917306a51cd24e036a3fb61e9c4998775a608.
