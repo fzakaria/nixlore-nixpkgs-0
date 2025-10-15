@@ -1,51 +1,25 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lite-xl: fix SDL3 dependency linking
-Date: Wed, 15 Oct 2025 15:55:08 +0000
-Message-ID: <452287.c3407162982@nixpkgs.nixlore.dev>
-In-Reply-To: <452287@nixpkgs.nixlore.dev>
-References: <452287@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 15:56:28 +0000
+Message-ID: <452287.rc2433139403@nixpkgs.nixlore.dev>
+In-Reply-To: <452287.patch.eba774055734@nixpkgs.nixlore.dev>
+References: <452287@nixpkgs.nixlore.dev> <452287.patch.eba774055734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452287#issuecomment-3407162982
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452287#discussion_r2433139403
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/lite-xl/package.nix b/pkgs/by-name/li/lite-xl/package.nix
+> @@ -39,6 +39,12 @@ stdenv.mkDerivation {
+>      sdl3
+>    ];
+>  
+> +  # Fix SDL3 static linking issue
+> +  postPatch = ''
+> +    substituteInPlace src/meson.build \
+> +      --replace "dependency('sdl3', static: true)" "dependency('sdl3', static: false)"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 452287`
-Commit: [`46df75826bce9955d2df89eebe5347f63354adf1`](https://github.com/NixOS/nixpkgs/commit/46df75826bce9955d2df89eebe5347f63354adf1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46df75826bce9955d2df89eebe5347f63354adf1..pull/452287/head))
-Merge: [`fb8134f4c0021b6f1345db34b417639de9d64d60`](https://github.com/NixOS/nixpkgs/commit/fb8134f4c0021b6f1345db34b417639de9d64d60)
-
-Logs: https://github.com/ProxyVT/nixpkgs-review-gha/actions/runs/18534605381
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lite-xl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lite-xl
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lite-xl
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lite-xl
+It should be substituted with something like `--replace-warn` or `--replace-fail`. Otherwise LGTM
