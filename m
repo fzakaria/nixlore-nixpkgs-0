@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/limesurvey: nginx support
-Date: Wed, 15 Oct 2025 13:44:31 +0000
-Message-ID: <448680.merged.1760535871@nixpkgs.nixlore.dev>
-In-Reply-To: <448680@nixpkgs.nixlore.dev>
-References: <448680@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mautrix-discord: registration tokens are not generated
+Date: Wed, 15 Oct 2025 23:52:22 +0000
+Message-ID: <448989.c3408664065@nixpkgs.nixlore.dev>
+In-Reply-To: <448989@nixpkgs.nixlore.dev>
+References: <448989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448680
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448989#issuecomment-3408664065
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af0bfe2d3a929f65c0faf58eed9d663d50a052d6.
+> [@kfiz](https://github.com/kfiz) let me know if that works, I _think_ it should fix it
+
+LGTM.
