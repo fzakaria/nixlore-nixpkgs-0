@@ -1,17 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equilux-theme: drop gnome-themes-extra dependency, modernize derivation
-Date: Wed, 15 Oct 2025 14:40:21 +0000
-Message-ID: <452188.r3340791983@nixpkgs.nixlore.dev>
-In-Reply-To: <452188@nixpkgs.nixlore.dev>
-References: <452188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaak: 2025.1.2 -> 2025.6.1
+Date: Wed, 15 Oct 2025 14:40:50 +0000
+Message-ID: <452278.rc2432841326@nixpkgs.nixlore.dev>
+In-Reply-To: <452278.patch.2cbdeaade8dc@nixpkgs.nixlore.dev>
+References: <452278@nixpkgs.nixlore.dev> <452278.patch.2cbdeaade8dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452188#pullrequestreview-3340791983
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452278#discussion_r2432841326
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
+> @@ -95,13 +106,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        ln -s ${protobuf}/include src-tauri/vendored/protoc/include
+>      '';
+>  
+> +  tauriBuildFlags = [
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+This is what they are using in the CI, if we don't set this it will be complaining about not being able to load the updater plugin
