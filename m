@@ -1,62 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.platformdirs: 4.3.8 -> 4.5.0
-Date: Wed, 15 Oct 2025 18:09:14 +0000
-Message-ID: <452330.patch.6b37b1747972@nixpkgs.nixlore.dev>
-In-Reply-To: <452330@nixpkgs.nixlore.dev>
-References: <452330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: 1.2.8 -> 1.2.11
+Date: Wed, 15 Oct 2025 18:09:16 +0000
+Message-ID: <452106.c3407684698@nixpkgs.nixlore.dev>
+In-Reply-To: <452106@nixpkgs.nixlore.dev>
+References: <452106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452330/commits/6b37b1747972abe0747f934804ec285f6aa9e8a5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452106#issuecomment-3407684698
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/platformdirs/compare/4.3.8...4.5.0
 
-Changelog: https://github.com/tox-dev/platformdirs/releases/tag/4.4.0
-           https://github.com/tox-dev/platformdirs/releases/tag/4.5.0
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452106`
+Commit: `fc589be5c3c497e5a79380bbd0e3fe9a6a263413`
+
 ---
- .../python-modules/platformdirs/default.nix      | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
-index 80d109154203..6ea5d6b7361e 100644
---- a/pkgs/development/python-modules/platformdirs/default.nix
-+++ b/pkgs/development/python-modules/platformdirs/default.nix
-@@ -12,16 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "platformdirs";
--  version = "4.3.8";
-+  version = "4.5.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
--    owner = "platformdirs";
-+    owner = "tox-dev";
-     repo = "platformdirs";
-     tag = version;
--    hash = "sha256-ePaEpsBkTomRX+RJsed8aJtefl5WCW/N9IT8ae4+ln4=";
-+    hash = "sha256-ESXp9I6SL13BdsQLCUcfS8kwqayURCEguhINnK6Dd6k=";
-   };
- 
-   build-system = [
-@@ -37,11 +35,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "platformdirs" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Module for determining appropriate platform-specific directories";
-     homepage = "https://platformdirs.readthedocs.io/";
--    changelog = "https://github.com/platformdirs/platformdirs/releases/tag/${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fab ];
-+    changelog = "https://github.com/tox-dev/platformdirs/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+  :white_check_mark: 1 package built:
+
+- ente-web
