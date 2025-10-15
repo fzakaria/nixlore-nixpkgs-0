@@ -1,15 +1,26 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove patternspandemic
-Date: Wed, 15 Oct 2025 00:52:08 +0000
-Message-ID: <452095.r3338011178@nixpkgs.nixlore.dev>
-In-Reply-To: <452095@nixpkgs.nixlore.dev>
-References: <452095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: transition from pytestFlagsArray (2nd round)
+Date: Wed, 15 Oct 2025 00:54:17 +0000
+Message-ID: <452102.rc2430850941@nixpkgs.nixlore.dev>
+In-Reply-To: <452102.patch.3c5331225fb0@nixpkgs.nixlore.dev>
+References: <452102@nixpkgs.nixlore.dev> <452102.patch.3c5331225fb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452095#pullrequestreview-3338011178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452102#discussion_r2430850941
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be something like `maintainers: remove patternspandemic`.
+> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
+> @@ -290,7 +290,7 @@ buildPythonPackage {
+>    ++ optional-dependencies.api
+>    ++ optional-dependencies.similarity;
+>  
+> -  pytestFlagsArray = [
+> +  enabledTestPaths = [
+>      "test/python/*"
+
+```suggestion
+    "test/python"
+```
