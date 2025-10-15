@@ -1,25 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sdr-j-fm:_3.16-unstable-2023-12-07_=E2=86=92_3.?= =?utf-8?q?20-2025-10-07?=
-Date: Tue, 14 Oct 2025 18:16:21 +0000
-Message-ID: <448315.rc2430051090@nixpkgs.nixlore.dev>
-In-Reply-To: <448315.rc2430008734@nixpkgs.nixlore.dev>
-References: <448315@nixpkgs.nixlore.dev> <448315.rc2430008734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: add reflink for reflink option
+Date: Wed, 15 Oct 2025 13:26:27 +0000
+Message-ID: <448236.c3406448319@nixpkgs.nixlore.dev>
+In-Reply-To: <448236@nixpkgs.nixlore.dev>
+References: <448236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448315#discussion_r2430051090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448236#issuecomment-3406448319
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdr-j-fm/package.nix b/pkgs/by-name/sd/sdr-j-fm/package.nix
-> @@ -17,23 +16,15 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "sdr-j-fm";
-> -  version = "3.20";
-> +  version = "3.20-2025-10-07";
-
-Thanks!
-
-- https://github.com/NixOS/nixpkgs/pull/452016
+Thanks for the :+1: @nadir-ishiguro - if you would have commented I would have merged this earlier. Due to a small issue with beets 2.5.1 and `reflink`, I'm closing this in favor of https://github.com/NixOS/nixpkgs/pull/452251 .
