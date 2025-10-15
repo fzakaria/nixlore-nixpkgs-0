@@ -1,26 +1,19 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] lomiri.*: Fix CMake 4 compat
-Date: Wed, 15 Oct 2025 10:09:54 +0000
-Message-ID: <450821.rc2431972666@nixpkgs.nixlore.dev>
-In-Reply-To: <450821.rc2430196545@nixpkgs.nixlore.dev>
-References: <450821@nixpkgs.nixlore.dev> <450821.rc2430196545@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 10:10:41 +0000
+Message-ID: <450821.c3405629982@nixpkgs.nixlore.dev>
+In-Reply-To: <450821@nixpkgs.nixlore.dev>
+References: <450821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2431972666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#issuecomment-3405629982
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/development/trust-store/default.nix b/pkgs/desktops/lomiri/development/trust-store/default.nix
-> @@ -56,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
->      # Fix compatibility with glog 0.7.x
->      # Remove when https://gitlab.com/ubports/development/core/trust-store/-/merge_requests/18 merged & in release
->      ./1001-treewide-Switch-to-glog-CMake-module.patch
-> +
-> +    # Fix compatibility with CMake 4
-> +    # Remove when https://gitlab.com/ubports/development/core/trust-store/-/merge_requests/20 merged & in release
-> +    ./1002-3rd_party-xdg-CMakeLists.txt-Bump-minimum-version-to.patch
-> +    ./1003-CMakeLists.txt-Bump-minimum-version-to-3.10.patch
+Latest commit should either fix `dbus-cpp`, or make the output abit more verbose to help with debugging.
 
-Fetching the fix now.
+> Command: `nixpkgs-review pr 450821 --package nixosTests.lomiri`
+
+(If you want to be *super* thorough, some of the packages that are end-user applications also have their own VM tests, like `lomiri.teleports`. But I don't think any of them to have functional changes from any of this.)
