@@ -1,19 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtkclient: Init at 2.0.1/HEAD
-Date: Wed, 15 Oct 2025 18:07:33 +0000
-Message-ID: <447819.c3407677040@nixpkgs.nixlore.dev>
-In-Reply-To: <447819@nixpkgs.nixlore.dev>
-References: <447819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: Small fixups
+Date: Wed, 15 Oct 2025 19:57:42 +0000
+Message-ID: <447693.c3408039175@nixpkgs.nixlore.dev>
+In-Reply-To: <447693@nixpkgs.nixlore.dev>
+References: <447693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447819#issuecomment-3407677040
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447693#issuecomment-3408039175
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fwiw, duplicate of #432318
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Perhaps we could merge the two together? I note yours doesn't install `udev` rules, or have distinct `propagatedBuildInputs`/`buildInputs`, which may affect `mtkclient`.
-
-I think both MRs add something, but working together to merge them both would be beneficial.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5948
