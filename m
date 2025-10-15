@@ -1,27 +1,34 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
+Subject: Re: [PATCH 0/1] python313Packages.cyclonedx-python-lib: 11.1.0 -> 11.2.0
 Date: Wed, 15 Oct 2025 20:30:43 +0000
-Message-ID: <452275.rc2433859900@nixpkgs.nixlore.dev>
-In-Reply-To: <452275.rc2433638592@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev> <452275.rc2433638592@nixpkgs.nixlore.dev>
+Message-ID: <452363.c3408165108@nixpkgs.nixlore.dev>
+In-Reply-To: <452363@nixpkgs.nixlore.dev>
+References: <452363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433859900
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452363#issuecomment-3408165108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-> @@ -1,67 +1,91 @@
-> [...]
-> -    mkdir -p $out/lib
-> -    cp -r runtime $out/lib
-> -    installShellCompletion contrib/completion/hx.{bash,fish,zsh}
-> -    mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
-> -    cp contrib/Helix.desktop $out/share/applications
-> -    cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
-> -  '';
-> +    propagatedBuildInputs = [
+## `nixpkgs-review` result
 
-Then I removed it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452363`
+Commit: `d0ef75efd297469194105d6adf4d4281a372dc9c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python313Packages.cyclonedx-python-lib
+- python313Packages.cyclonedx-python-lib.dist
