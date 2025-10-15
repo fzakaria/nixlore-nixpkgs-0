@@ -1,19 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Wed, 15 Oct 2025 17:06:16 +0000
-Message-ID: <450602.c3407452846@nixpkgs.nixlore.dev>
-In-Reply-To: <450602@nixpkgs.nixlore.dev>
-References: <450602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davix: 0.8.7 -> 0.8.10
+Date: Wed, 15 Oct 2025 17:34:27 +0000
+Message-ID: <450957.rc2433436920@nixpkgs.nixlore.dev>
+In-Reply-To: <450957.rc2425182617@nixpkgs.nixlore.dev>
+References: <450957@nixpkgs.nixlore.dev> <450957.rc2425182617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#issuecomment-3407452846
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450957#discussion_r2433436920
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also: looking back at [the last nixpkgs-review](https://github.com/NixOS/nixpkgs/pull/450602#issuecomment-3392311756), we also had build failures for `python3Packages.llama-index-readers-docling`, `streamcontroller`, and x86_64-darwin had 194 failures(!). I'm assuming these are already failing on master and aren't related to this PR?
+> diff --git a/pkgs/by-name/gf/gfal2/package.nix b/pkgs/by-name/gf/gfal2/package.nix
+> @@ -123,7 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ]
+>      ++ lib.optionals finalAttrs.passthru.enablePluginStatus.xrootd [
+>        "-DXROOTD_INCLUDE_DIR=${xrootd.dev}/include/xrootd"
+> -    ];
+> +    ]
+> +    ++ [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
 
-- `python3Packages.llama-index-readers-docling` is already failing on `master`.
-- `streamcontroller` seems like a false negative - built for me just now.
-- The 194 x86_64-darwin failures seem too like a false negative - it's impossible there will be such a large gap between it and `aarch64-darwin`. I observed that twice already, even with a single package modified in a PR - something in the community's `x86_64-darwin` is a bit flaky.
+Yes, that makes sense. I have updated the gfal2 package file so patch the source code. Although this is quite verbose, because gfal2 sets the minimum CMake version in every file in the repo :slightly_smiling_face:
