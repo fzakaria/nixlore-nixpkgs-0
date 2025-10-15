@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: fix typo
-Date: Wed, 15 Oct 2025 08:54:39 +0000
-Message-ID: <451794.c3405297502@nixpkgs.nixlore.dev>
-In-Reply-To: <451794@nixpkgs.nixlore.dev>
-References: <451794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctodo: Fix cmake build
+Date: Wed, 15 Oct 2025 08:55:18 +0000
+Message-ID: <451976.merged.1760518518@nixpkgs.nixlore.dev>
+In-Reply-To: <451976@nixpkgs.nixlore.dev>
+References: <451976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451794#issuecomment-3405297502
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451976
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are othe inter peters in the codebase, fyi
-
-```console
-$ rg -i interpeter
-doc/doc-support/python-interpreter-table.nix
-64:  | Package | Aliases | Interpeter |
-
-pkgs/development/haskell-modules/hackage-packages.nix
-294680:      description = "A DSL to describe common shell operations and interpeters for running them locally and remotely";
-
-pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh
-33:            # remove ${pname}-${version}-${python-interpeter}-nspkg.pth
-```
+Merged into master as 5779dda62c106dedfbcdace44ed19fae71097387.
