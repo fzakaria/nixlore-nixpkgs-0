@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20251009 -> 1.0.2.20251014
-Date: Wed, 15 Oct 2025 01:53:18 +0000
-Message-ID: <452130.patch.d91e19f3606c@nixpkgs.nixlore.dev>
-In-Reply-To: <452130@nixpkgs.nixlore.dev>
-References: <452130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 2025.628.4510 -> 2025.924.154138
+Date: Wed, 15 Oct 2025 01:56:13 +0000
+Message-ID: <452119.c3404235180@nixpkgs.nixlore.dev>
+In-Reply-To: <452119@nixpkgs.nixlore.dev>
+References: <452119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452130/commits/d91e19f3606cb9494ef116b74d49e7b69f0a25f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452119#issuecomment-3404235180
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index d2a38727ee84..1a93ca841fd9 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20251009";
-+  version = "1.0.2.20251014";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tCiozQ9Gi79f2flWNwuTBKDO7n/eqC/8RwHwUJ8bpBM=";
-+    hash = "sha256-y9Fnq+B+dcHyJGPiy5gE/BzrEguZ9aTy4CqfT0IFCXE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452119  --build-args='-L' -p nixosTests.sunshine`
+Commit: [`a8204d9160dd1cfc5efcf621563348314a8df02f`](https://github.com/NixOS/nixpkgs/commit/a8204d9160dd1cfc5efcf621563348314a8df02f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8204d9160dd1cfc5efcf621563348314a8df02f..pull/452119/head))
+Merge: [`b9c8798139ad27aa09a185de0d371ba52e177f24`](https://github.com/NixOS/nixpkgs/commit/b9c8798139ad27aa09a185de0d371ba52e177f24)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18514632056
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sunshine
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nixosTests.sunshine
