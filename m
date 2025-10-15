@@ -1,52 +1,97 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: calibre (march)
-Date: Wed, 15 Oct 2025 15:17:49 +0000
-Message-ID: <452283@nixpkgs.nixlore.dev>
+Subject: Build failure: lite-xl
+Date: Wed, 15 Oct 2025 15:17:53 +0000
+Message-ID: <452284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452283
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452284
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Stable (25.05)
+- Unstable (25.11)
 
 ### Steps to reproduce
 
-rebuild with march and mtune, I don't think it affects this since it looks like its just compiling with -O3
+`nix build nixpkgs#lite-xl`
 
 ### Can Hydra reproduce this build failure?
 
-Please select the Hydra Status.
+Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-_No response_
+https://hydra.nixos.org/build/309917942
 
 ### Relevant log output
-It's over the character limit for github.
-https://pastebin.com/jwiCk9nM
 
-### Additional context
+```console
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/k8zwjac6z4n86vwdji53a6pm1c8dhi0f-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+mesonConfigurePhase flags: --prefix=/nix/store/fp9n6xxcc1nbz8z5qdr1ss63l6i3p7z8-lite-xl-2.1.8 --libdir=/nix/store/fp9>
+The Meson build system
+Version: 1.9.0
+Source dir: /build/source
+Build dir: /build/source/build
+Build type: native build
+Project name: lite-xl
+Project version: 2.1.8
+C compiler for the host machine: gcc (gcc 14.3.0 "gcc (GCC) 14.3.0")
+C linker for the host machine: gcc ld.bfd 2.44
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program git found: NO
+Message:
+Configuring start.lua using configuration
+...skipping...
+Project version: 2.1.8
+C compiler for the host machine: gcc (gcc 14.3.0 "gcc (GCC) 14.3.0")
+C linker for the host machine: gcc ld.bfd 2.44
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program git found: NO
+Message:
+Configuring start.lua using configuration
+Library m found: YES
+Library dl found: YES
+Found pkg-config: YES (/nix/store/k9s1w95rqfr14lb5xms1lwzrq1yiinzz-pkg-config-wrapper-0.29.2/bin/pkg-config) 0.29.2
+Run-time dependency lua5.4 found: YES 5.4.7
+Run-time dependency libpcre2-8 found: YES 10.46
+Run-time dependency freetype2 found: YES 26.2.20
+Found CMake: /nix/store/2lrbixyw95bjg0x1aav648r0h0zsj2jl-cmake-4.1.1/bin/cmake (4.1.1)
+Run-time dependency sdl3 found: NO 
 
-_No response_
+src/meson.build:62:10: ERROR: Dependency lookup for sdl3 with method 'pkgconfig' failed: Could not generate libs for >
+Package alsa was not found in the pkg-config search path.
+Perhaps you should add the directory containing `alsa.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'alsa', required by 'sdl3', not found
+```
 
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20250815.ad7196a`
+ - host os: `Linux 6.12.51, NixOS, 25.11 (Xantusia), 25.11.20251010.0b4defa`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/fbnlawcsvls3033n9ddi81grgw030881-source`
+ - version: `nix-env (Nix) 2.32pre20250919_07b96c1d`
+ - nixpkgs: `/nix/store/nbbcr40rk108j1pckbn3g09php4j1r32-source`
 
 ### Notify maintainers
 
-@pSub
+@luftmensch-luftmensch 
+@sefidel 
 
 ---
 
@@ -67,4 +112,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/452283
+GitHub: https://github.com/NixOS/nixpkgs/issues/452284
