@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.90.8 -> 3.90.9
-Date: Wed, 15 Oct 2025 19:02:22 +0000
-Message-ID: <452344.patch.bca045c724cb@nixpkgs.nixlore.dev>
-In-Reply-To: <452344@nixpkgs.nixlore.dev>
-References: <452344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
+Date: Wed, 15 Oct 2025 19:04:13 +0000
+Message-ID: <452275.rc2433653166@nixpkgs.nixlore.dev>
+In-Reply-To: <452275.patch.9b5c482303b7@nixpkgs.nixlore.dev>
+References: <452275@nixpkgs.nixlore.dev> <452275.patch.9b5c482303b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452344/commits/bca045c724cb60982938d002ab7a6db89b38df9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433653166
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trufflehog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -1,67 +1,91 @@
+> [...]
+> -  # This release tarball includes source code for the tree-sitter grammars,
+> -  # which is not ordinarily part of the repository.
+> -  src = fetchzip {
+> -    url = "https://github.com/helix-editor/helix/releases/download/${final.version}/helix-${final.version}-source.tar.xz";
+> -    hash = "sha256-Pj/lfcQXRWqBOTTWt6+Gk61F9F1UmeCYr+26hGdG974=";
+> -    stripRoot = false;
+> -  };
+> +    runtimeDir = runCommand "helix-runtime" { } (
 
-diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
-index 25abc137b217..4d5a074dc4f9 100644
---- a/pkgs/by-name/tr/trufflehog/package.nix
-+++ b/pkgs/by-name/tr/trufflehog/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.90.8";
-+  version = "3.90.9";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     tag = "v${version}";
--    hash = "sha256-TF+nMpHTv67EIVtiNyJsGW14dN4zbp7OoO+tQeRPq+M=";
-+    hash = "sha256-XxFgki6haUbfHkhOMuYJW8zNBsJ6a8Rir7s6GqLTbho=";
-   };
- 
--  vendorHash = "sha256-BeC4W2oIWAFzZnKpwFh1s3c6riNXYHs3dV+UyD/FhJ8=";
-+  vendorHash = "sha256-pP8dT211fq/y5Z0poLqJngCY45ba1vJilmkpgnCUHhY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+This could probably be done with something like `buildEnv` rather than building the links manually.
