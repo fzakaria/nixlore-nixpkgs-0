@@ -1,44 +1,55 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] xdg-desktop-portal-cosmic: 1.0.0-beta.1.1 -> 1.0.0-beta.2
-Date: Wed, 15 Oct 2025 17:18:40 +0000
-Message-ID: <452317.patch.4558c3fe8f92@nixpkgs.nixlore.dev>
-In-Reply-To: <452317@nixpkgs.nixlore.dev>
-References: <452317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockpit: 348 -> 349
+Date: Wed, 15 Oct 2025 17:19:49 +0000
+Message-ID: <452319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317/commits/4558c3fe8f929ae0dee66ca35d54997ab9e6b9eb
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452319
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/xdg-desktop-portal-cosmic/compare/epoch-1.0.0-beta.1.1...epoch-1.0.0-beta.2
----
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream release notes: <https://github.com/cockpit-project/cockpit/releases/tag/349>
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index d82a321cd69c..3264cf67b9e8 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
--  version = "1.0.0-beta.1.1";
-+  version = "1.0.0-beta.2";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-EkhOa1Tircgyta98Zf4ZaV/tR4zZh4/bU35xjn3xU8c=";
-+    hash = "sha256-3FmNaT9tfDttINSbkwEaNW5i5hk9jH+fmMAg0UagttA=";
-   };
- 
--  cargoHash = "sha256-uJKwwESkzqweM4JunnMIsDE8xhCyjFFZs1GiJAwnbG8=";
-+  cargoHash = "sha256-gaDVt/0QPFZHnt9veUo5bvZECxKZcIrja/QdLBn/Xi4=";
- 
-   separateDebugInfo = true;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452319
+base-commit: aed6e56f036583ea0934a1106d40a3c77cb12587
