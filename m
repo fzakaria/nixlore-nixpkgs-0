@@ -1,78 +1,33 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] godot: 4.5-stable -> 4.5.1-stable
-Date: Wed, 15 Oct 2025 17:47:10 +0000
-Message-ID: <452328.patch.b306c675381f@nixpkgs.nixlore.dev>
-In-Reply-To: <452328@nixpkgs.nixlore.dev>
-References: <452328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reserve a top-level "alt" attrset for overlaying onto
+Date: Wed, 15 Oct 2025 17:49:35 +0000
+Message-ID: <452282.r3341626204@nixpkgs.nixlore.dev>
+In-Reply-To: <452282@nixpkgs.nixlore.dev>
+References: <452282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452328/commits/b306c675381fb696ab30be19aa88de3c9a4003dd
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452282#pullrequestreview-3341626204
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/godot/4.5/default.nix     |  8 ++++----
- pkgs/development/tools/godot/common.nix          |  3 +--
- .../tools/godot/fix-freetype-link-error.patch    | 16 ----------------
- 3 files changed, 5 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/development/tools/godot/fix-freetype-link-error.patch
+Changes requested.
 
-diff --git a/pkgs/development/tools/godot/4.5/default.nix b/pkgs/development/tools/godot/4.5/default.nix
-index 0db38e4de8b3..ef4e38e5d920 100644
---- a/pkgs/development/tools/godot/4.5/default.nix
-+++ b/pkgs/development/tools/godot/4.5/default.nix
-@@ -1,11 +1,11 @@
- {
--  version = "4.5-stable";
--  hash = "sha256-ENDgZBM/bgL+Wlvy6GhE8a5Lyj44OqH7nOF3y74Bf/8=";
-+  version = "4.5.1-stable";
-+  hash = "sha256-8iMhn40y7aVL6Xjvo34ZtfygJYWwDmCnTxUJcV3AQCI=";
-   default = {
--    exportTemplatesHash = "sha256-N12DtmF5T5F0bS3sm1aamdTST4WnDE7ABoqvsYtVHVM=";
-+    exportTemplatesHash = "sha256-GZivN/E4doTiwhHNtIPa9JL8ZNxrEglr3c3KJbaRDIY=";
-   };
-   mono = {
--    exportTemplatesHash = "sha256-rRGCBdiuMEurhPqTdZC9G0OpVnu3+CvneGeMiRzoWLs=";
-+    exportTemplatesHash = "sha256-xCVjMGG7SfQ5C9zs4rnOaLOwvjxxCVtAZE2PbxexFG4=";
-     nugetDeps = ./deps.json;
-   };
- }
-diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-index bdd87b4a96b5..a50cf1bb6c1a 100644
---- a/pkgs/development/tools/godot/common.nix
-+++ b/pkgs/development/tools/godot/common.nix
-@@ -426,8 +426,7 @@ let
-           # Fix a crash in the mono test project build. It no longer seems to
-           # happen in 4.4, but an existing fix couldn't be identified.
-           ./CSharpLanguage-fix-crash-in-reload_assemblies-after-.patch
--        ]
--        ++ lib.optional (lib.versionAtLeast version "4.5") ./fix-freetype-link-error.patch;
-+        ];
- 
-         postPatch = ''
-           # this stops scons from hiding e.g. NIX_CFLAGS_COMPILE
-diff --git a/pkgs/development/tools/godot/fix-freetype-link-error.patch b/pkgs/development/tools/godot/fix-freetype-link-error.patch
-deleted file mode 100644
-index 6ae73c6aa68b..000000000000
---- a/pkgs/development/tools/godot/fix-freetype-link-error.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/modules/freetype/SCsub b/modules/freetype/SCsub
--index 0a52ef46c5..c932900037 100644
----- a/modules/freetype/SCsub
--+++ b/modules/freetype/SCsub
--@@ -62,9 +62,9 @@ if env["builtin_freetype"]:
--     if env["brotli"]:
--         env_freetype.Append(CPPDEFINES=["FT_CONFIG_OPTION_USE_BROTLI"])
-- 
---    env_freetype.Prepend(CPPEXTPATH=[thirdparty_dir + "/include"])
--+    env_freetype.Prepend(CPPPATH=[thirdparty_dir + "/include"])
--     # Also needed in main env for scene/
---    env.Prepend(CPPEXTPATH=[thirdparty_dir + "/include"])
--+    env.Prepend(CPPPATH=[thirdparty_dir + "/include"])
-- 
--     env_freetype.Append(CPPDEFINES=["FT2_BUILD_LIBRARY", "FT_CONFIG_OPTION_USE_PNG", "FT_CONFIG_OPTION_SYSTEM_ZLIB"])
-- 
-\ No newline at end of file
+I'm not convinced we're going to want to do this. This blocks a perfectly valid package name, for no good reason - or at least I can't see it, yet. Instead of adding more special stuff to `pkgs`, I think it would be better to remove. Ideally, `pkgs` would *only* contain packages.
+
+Some questions:
+- Which problem are you trying to solve exactly? You listed a few, but clearly this is not solving all of them:
+  - "evaluation overhead": How is this going to help with evaluation?
+  - "lack of conventions for composition": I don't see how this introduces any more conventions - overlays are free to add anything they want to `alt`, so the same problems will persist, right?
+  - "naming clashes": you'd have the same thing inside `alt` with multiple overlays.
+  - "no indication of which packages are original and which are overlayed": Once the package is used via `alt`, this information is also not present anymore, at least not for code referring to that package. So who exactly has that indication to tell the difference? The reader of the source code? There are probably better ways for that case.
+- Why is it important to know whether a package is coming from Nixpkgs or an overlay? What could you do with that information?
+- Why does this problem only exist at the top-level package set and not on nested package sets like `python3Packages` for example?
+- I have no idea what "political decentralization" means here?
+- What is "it" in "Wait for it to get into Nixpkgs"?
+- Forking? Flakes? Instead of an `alt` top-level attribute? I sure must be missing something about this, and why a fork or flakes would be a suitable replacement.
+
+---
+
+TLDR: This needs a much better motivation. I don't think we'll want to do this.
