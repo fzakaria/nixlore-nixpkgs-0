@@ -1,64 +1,289 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.mypy-boto3-*: updates
-Date: Wed, 15 Oct 2025 20:37:19 +0000
-Message-ID: <452349.c3408187651@nixpkgs.nixlore.dev>
-In-Reply-To: <452349@nixpkgs.nixlore.dev>
-References: <452349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
+Date: Wed, 15 Oct 2025 20:41:09 +0000
+Message-ID: <452275.c3408199082@nixpkgs.nixlore.dev>
+In-Reply-To: <452275@nixpkgs.nixlore.dev>
+References: <452275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452349#issuecomment-3408187651
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3408199082
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+  Runtime closure now
+```
+/nix/store/0ja5daq2yay3svg6f48spyfby7pgy5bm-xgcc-14.3.0-libgcc                          	 197.1 KiB
+/nix/store/7ndy5820h69n1pgd13viph1qjq6zhhkj-libunistring-1.3                            	   2.0 MiB
+/nix/store/wwqyxsvmg41q5ckfvvv6wa50nwvz9dv4-libidn2-2.3.8                               	   2.3 MiB
+/nix/store/qhw0sp183mqd04x5jp75981kwya64npv-glibc-2.40-66                               	  31.3 MiB
+/nix/store/8b9srwwmrwmh1yl613cwwj7gydl87br6-gcc-14.3.0-libgcc                           	 197.1 KiB
+/nix/store/xp989kyfg52803fmkzbz5py35jphcpgd-gcc-14.3.0-lib                              	  41.0 MiB
+/nix/store/020qc5i4c8wni2a4x1hgxwll6z0w9pg7-helix-tree-sitter-tablegen-3e9c482          	  41.1 MiB
+/nix/store/05489dgiq0hkfaqwh1ni0i8rcffxk68k-helix-tree-sitter-gotmpl-395a33e            	  41.3 MiB
+/nix/store/0dv0cbs90c40k7mcm4pkyfbix2l77z7p-helix-tree-sitter-ini-32b3186               	  41.0 MiB
+/nix/store/0k0lhhk3gwv20mnmknjb9ibpcda37nb9-helix-tree-sitter-elm-df4cb63               	  41.2 MiB
+/nix/store/0lxk3sghkl0jpagwzcc4anrpkxcv56qn-helix-tree-sitter-pem-be67a43               	  41.0 MiB
+/nix/store/0n8xqpy6zvz3pclbrh63mm9bzpw23lsz-helix-tree-sitter-d-5566f8c                 	  43.5 MiB
+/nix/store/0p45dibdb7rys7b9m28pzk6lybngh5lg-helix-tree-sitter-ada-ba0894e               	  41.3 MiB
+/nix/store/0qhl01vp3dg12h4dnq99isl7rmhbd806-helix-tree-sitter-rescript-5e2a44a          	  41.8 MiB
+/nix/store/0rrkp8wrc9a58xgpfafpga5n9br7sdag-helix-tree-sitter-jq-13990f5                	  41.1 MiB
+/nix/store/0v6vvqhh6z8z70z4qfmi7sshz7v2bxnw-helix-tree-sitter-ghostty-8438a93           	  41.1 MiB
+/nix/store/0vx2q51rgdk4y5xv3r67mgcrn6g75agi-helix-tree-sitter-adl-2787d04               	  41.0 MiB
+/nix/store/0wpr7np1jprsrk2mwy0p3jnq6xsk2a05-helix-tree-sitter-tlaplus-4ba91b0           	  45.7 MiB
+/nix/store/0z1c5lalg309xl87c9qxv8wm4j0n33lg-helix-tree-sitter-javascript-f772967        	  41.4 MiB
+/nix/store/13bsm700sha0fyqzqr2fsxcwrwpnpmx6-helix-tree-sitter-lean-d984261              	  56.0 MiB
+/nix/store/16v1bircihm0311abcrvgwak8cr7l7zy-helix-tree-sitter-fortran-f0f2f10           	  41.4 MiB
+/nix/store/1ak8x8rsh2vcfmsdg2qjvg71aw2hcrd5-helix-tree-sitter-crystal-76afc1f           	  46.8 MiB
+/nix/store/1gvcbfi8wnssxaliqy1zw1fwgj3vf5as-helix-tree-sitter-toml-7cff70b              	  41.1 MiB
+/nix/store/1i24n6cwjmv30cqr1k2cxay15k0f34zw-helix-tree-sitter-nim-c5f0ce3               	  49.7 MiB
+/nix/store/1m3hzcifb0sh3ssk9nqkf5vcvr06d5jy-helix-tree-sitter-clojure-e57c569           	  41.1 MiB
+/nix/store/1yr9287ha4jvvrnq5kw6p50snm3rk0dk-helix-tree-sitter-openscad-acc196e          	  41.1 MiB
+/nix/store/1zk3wv7ymnfkwgk3jvy2cb32val9b131-helix-tree-sitter-r-cc04302                 	  41.3 MiB
+/nix/store/2141w252vzg6xmp4m069yr41v61j1yvh-helix-tree-sitter-cpon-0d01fcd              	  41.0 MiB
+/nix/store/2gyg6xnm87yd15yh725bggjs8rw8smrj-helix-tree-sitter-properties-579b62f        	  41.0 MiB
+/nix/store/2kkipk7nhhh15sv8b0661p150lkgsp03-helix-tree-sitter-meson-32a83e8             	  41.1 MiB
+/nix/store/2m6ghfdr1a6w2n6d04dd6flam6b6sg4i-helix-tree-sitter-astro-947e930             	  41.1 MiB
+/nix/store/2xckjnqdaqzr4ga97lhnfp9332n575g7-helix-tree-sitter-quint-eebbd01             	  41.1 MiB
+/nix/store/31c00qy4v3vv1jqv77hcsrrqrqj5nnnf-helix-tree-sitter-task-f2cb435              	  41.0 MiB
+/nix/store/32iymmz0175s1101c85qz9l7d6vvgksn-helix-tree-sitter-amber-c6df3ec             	  41.2 MiB
+/nix/store/33y96mxhrvx7s64sin2almgfpymb5gcl-helix-tree-sitter-php-only-cf1f4a0          	  41.7 MiB
+/nix/store/396m8i4kz1i1zp65xx3y4xfh38nq7x4a-helix-tree-sitter-perl-72a08a4              	  43.2 MiB
+/nix/store/3b3w61qh6ncwsmxf63sk8547mx32zxcd-helix-tree-sitter-wat-2ca28a9               	  41.2 MiB
+/nix/store/3iran2swy3y0l8sz892xdk1316600kra-helix-tree-sitter-xtc-7bc11b7               	  41.0 MiB
+/nix/store/3kmsnxif5b0p0nf5lb4w7j65v70p6xwx-helix-tree-sitter-vala-c9eea93              	  41.6 MiB
+/nix/store/3l6qzc43iw7mxcmj1mg1p7jcpbrg99gs-helix-tree-sitter-markdoc-5ffe71b           	  41.0 MiB
+/nix/store/3v0mc4kflbybmi9lym5x78b9d7p0gcyv-helix-tree-sitter-pug-13e9195               	  41.2 MiB
+/nix/store/3zbgfi6wfayy2wyw08y87766zxqnpz3x-helix-tree-sitter-fga-5005e8d               	  41.1 MiB
+/nix/store/41jsd231gpqvwi1s7w0szykna3xdhb4m-helix-tree-sitter-svelte-60ea1d6            	  41.1 MiB
+/nix/store/4638k8xzybhiqnk8078k4q6qsaldr8fh-helix-tree-sitter-llvm-c14cb83              	  42.3 MiB
+/nix/store/465f741h1qnx8kvhylg0f2wh6a7n70qz-helix-tree-sitter-jsdoc-189a6a4             	  41.0 MiB
+/nix/store/4hv2mybh6bvivc4q104gs4bbh92nw3da-helix-tree-sitter-po-417cee9                	  41.0 MiB
+/nix/store/4k26la88gh4mjbsr901fi991s1f912av-helix-tree-sitter-rust-1f63b33              	  42.0 MiB
+/nix/store/4nxha5jgpk3v10qisabj3qdr7s334082-helix-tree-sitter-elvish-e50787c            	  41.2 MiB
+/nix/store/4zsbdm8m0v6x64s9c7axqwnibwdvs8cz-helix-tree-sitter-hosts-301b937             	  41.0 MiB
+/nix/store/5431p4a35xgipxk6l80i95qby5na260a-helix-tree-sitter-supercollider-3b35bd0     	  41.2 MiB
+/nix/store/5sg4li02jsi6cz4l2adnn7mk3j0fp601-helix-tree-sitter-rego-9ac75e7              	  41.1 MiB
+/nix/store/65m10smvvh0ckf02m635yb0a3zh39xzz-helix-tree-sitter-jjdescription-1613b8c     	  41.0 MiB
+/nix/store/66mnmhlz3f19vg5c622hwjz4264i333f-helix-tree-sitter-capnp-fc6e2ad             	  41.1 MiB
+/nix/store/6a8hq9f2p37krh133zb1dpxhlw2vv458-helix-tree-sitter-bash-487734f              	  42.3 MiB
+/nix/store/6cqgl8rwyd5s11rhdayvnjrv145iyr7d-helix-tree-sitter-hcl-9e3ec98               	  41.1 MiB
+/nix/store/6gikahsnwal34krlxd0bmxz3qyjk0gb9-helix-tree-sitter-scss-c478c68              	  41.1 MiB
+/nix/store/6h8m09d60cb8a25mrafaa12ahk3hah4r-helix-tree-sitter-purescript-f541f95        	  42.2 MiB
+/nix/store/72ly6knamdplk3v31xhrhw2ph738x5z9-helix-tree-sitter-devicetree-877adbf        	  41.1 MiB
+/nix/store/7gs2fx85r0x1g47gql3gbifviywg2aiy-helix-tree-sitter-ruby-206c707              	  43.0 MiB
+/nix/store/7lpvqp78rqrzmzjai8y29111mzwjhgf0-helix-tree-sitter-t32-6da5e3c               	  41.4 MiB
+/nix/store/7q5cj152ns6mpq0dkc32ckgarf7w7nnv-helix-tree-sitter-cylc-30dd40d              	  41.1 MiB
+/nix/store/803glyyl5wp2b2a4f73mvsdh90mwxl15-helix-tree-sitter-sshclientconfig-e45c6d5   	  41.8 MiB
+/nix/store/80mnh30avx93x8msx8q3qmzvix48cj41-helix-tree-sitter-wren-6748694              	  41.1 MiB
+/nix/store/844zjknrk9fpn9pcwf22xri216rvzqwh-helix-tree-sitter-odin-6c6b07e              	  43.2 MiB
+/nix/store/847218ii7kg0dzank16bmdihrvcsbmhr-helix-tree-sitter-fennel-cfbfa47            	  41.2 MiB
+/nix/store/8ipxf490js184q7x0y9f0lndmdqqgihh-helix-tree-sitter-scheme-af3af6c            	  41.1 MiB
+/nix/store/90hjz8xm1d091illlbiwsilc13wwqgp4-helix-tree-sitter-opencl-8e1d24a            	  41.5 MiB
+/nix/store/92j4flnbj9z37ny7gxxq6s1vfwidkxwj-helix-tree-sitter-cairo-4c6a256             	  41.4 MiB
+/nix/store/9a0ji8znx360yp78vgdb52zsfwzpp6pw-helix-tree-sitter-cel-9f2b65d               	  41.1 MiB
+/nix/store/9bs0xfp4ai0nm183rbyja0fcv0lbakvm-helix-tree-sitter-dunstrc-9cb9d5c           	  41.0 MiB
+/nix/store/9c7g2kr8xvmmw5lab4qvchsrmr8114ga-helix-tree-sitter-csv-d3dbf91               	  41.0 MiB
+/nix/store/9dzyyvfk26gxs86nky6rps4n0l9vsxy0-helix-tree-sitter-sql-b9d1095               	  43.0 MiB
+/nix/store/9j3fps2pi24zrk1z0q3gc5x8nrb479rs-helix-tree-sitter-ungrammar-a7e1046         	  41.0 MiB
+/nix/store/9jdyv2axwjhm8vliink0l75r0f1f0zia-helix-tree-sitter-php-f860e59               	  41.7 MiB
+/nix/store/9qj6v9yp2zh6dkb3z5wf0ck5biclv3r4-helix-tree-sitter-solidity-f7f5251          	  41.5 MiB
+/nix/store/9s0335sffj7w1cy693088k3z1afgfnjr-helix-tree-sitter-dbml-2e2fa56              	  41.1 MiB
+/nix/store/9x0w68a26gjwr8bwip426xl5xcm7lr6n-helix-tree-sitter-vento-3b32474             	  41.0 MiB
+/nix/store/acvzay7l34iqzxkjf68cyj41ap9f3gqv-helix-tree-sitter-org-698bb1a               	  41.5 MiB
+/nix/store/af4l8znsg135gpfl7fyc5nym9mdm5vk1-helix-tree-sitter-glimmer-5dc6d10           	  41.1 MiB
+/nix/store/agbsl7rwdynsm4cd6d8vx6b01v41r0sv-helix-tree-sitter-circom-0215052            	  41.1 MiB
+/nix/store/an2rsqzlgv0jfg5ics6ykjbb96jsk2w5-helix-tree-sitter-c-sharp-b5eb574           	  45.9 MiB
+/nix/store/b0ch3ir0d9yl2mj6lgr72932qy49k1dr-helix-tree-sitter-ocaml-interface-9965d20   	  45.3 MiB
+/nix/store/b0l0cj3s2qf68rbqgc7szn0ixiax9qkj-helix-tree-sitter-dot-9172307               	  41.1 MiB
+/nix/store/b2ka3y7vnw88lnbn8g164va2c1az8ji9-helix-tree-sitter-vhs-9534865               	  41.0 MiB
+/nix/store/b2nbkm9id6gn1ik3iik054vg88kjyrak-helix-tree-sitter-gitcommit-a716678         	  42.0 MiB
+/nix/store/b7x0xzbb9qg4p53x1pybrizvdhjy2dac-helix-tree-sitter-luau-ec187ca              	  41.5 MiB
+/nix/store/ba1ij8akp33z2x20vypd0544lg957iyi-helix-tree-sitter-forth-9018923             	  41.1 MiB
+/nix/store/bapspdnmzgqkpvv2fzjkhcbc6c4wsvp0-helix-tree-sitter-elixir-02a6f7f            	  42.4 MiB
+/nix/store/bfkagi5zmjxg8ihjnxk5xpdxfqnwslbm-helix-tree-sitter-prolog-d8d415f            	  41.0 MiB
+/nix/store/bh3j3z80zr4ip1g4qbzfar5ksvywxvfb-helix-tree-sitter-hocon-c390f10             	  41.1 MiB
+/nix/store/bic6ah4jsz9msxbq7d91l6xxb8qqqs3n-helix-tree-sitter-json-7307675              	  41.0 MiB
+/nix/store/bs8fbf1kmaqjd25pjf9l0ab0n1x6zbp2-helix-tree-sitter-inko-7860637              	  41.2 MiB
+/nix/store/c8nzdyjac27bnfx9m78qy25grirga7my-helix-tree-sitter-scala-7891815             	  44.6 MiB
+/nix/store/c8pbrjn5qvalqwm6srfqz751v0m3hdaw-helix-tree-sitter-gleam-ee93c63             	  41.4 MiB
+/nix/store/c97zipnm99avna0653zpgcj7czf7l91a-helix-tree-sitter-sway-e491a00              	  41.6 MiB
+/nix/store/ccbdy8xlsqp3r610fv4lz04d03bxknv3-helix-tree-sitter-swift-57c1c6d             	  43.8 MiB
+/nix/store/ch3bpzjrsskr8ijn4z1s96bi176i43jy-helix-tree-sitter-elisp-e5524fd             	  41.1 MiB
+/nix/store/cy919gg7j3cw8hpymvdgcnw452yqvyxb-helix-tree-sitter-blueprint-863cea9         	  41.1 MiB
+/nix/store/cza33j9kkg319b4llf9jnjr9i2zg3mj7-helix-tree-sitter-wgsl-272e89e              	  41.1 MiB
+/nix/store/d06ql5m877d49snblhn9n97d1m2knbi8-helix-tree-sitter-lpf-db7372e               	  41.1 MiB
+/nix/store/d1lh65r7b2lgvlab9ynn29352rlfrck9-helix-tree-sitter-ledger-1f864fb            	  41.1 MiB
+/nix/store/d3acvln6cxdl8s489gr80r1clp77clv9-helix-tree-sitter-smali-5ae51e1             	  41.3 MiB
+/nix/store/d51454d1d0dmpm94jvwsj67pchqkxdlp-helix-tree-sitter-cmake-6e51463             	  41.1 MiB
+/nix/store/d7qs6j72fand5kjj89v5vbv3pydk4a4x-helix-tree-sitter-sml-bd4055d               	  43.0 MiB
+/nix/store/dclqdh2w491xdd3004sy09hc1rdakcdj-helix-tree-sitter-make-a4b9187              	  41.2 MiB
+/nix/store/dkmwwxp81cjhciqf5ncbqrrlzmskzqkr-helix-tree-sitter-snakemake-e909815         	  41.9 MiB
+/nix/store/dny22jnazslinaiv1icbi2wr2rnnfpqg-helix-tree-sitter-gowork-6dd9dd7            	  41.0 MiB
+/nix/store/dq8lh58ar31d7l4f01yxrc7g9dh8xjd5-helix-tree-sitter-cpp-56455f4               	  44.4 MiB
+/nix/store/dv5nwsihb3byqqb2g2w4x485djwwkq24-helix-tree-sitter-sourcepawn-f2af8d0        	  41.5 MiB
+/nix/store/dw1yx961zmwzjrjh8ls6vi4hg2hhx7kf-helix-tree-sitter-query-a6674e2             	  41.1 MiB
+/nix/store/dxl7m6zw608ckm4dg31mrizzy7dxylah-helix-tree-sitter-wesl-94ee612              	  41.2 MiB
+/nix/store/f0rcd2pjpbwmc0hvhh523f3x0j9pvhiw-helix-tree-sitter-fish-a78aef9              	  41.1 MiB
+/nix/store/f7ixni1rdyh0ilqmmcp8g6d3yqpkhcws-helix-tree-sitter-koka-96d070c              	  41.3 MiB
+/nix/store/fazp0s98cslyzg3jqxiqj4crar1h3yh5-helix-tree-sitter-vhdl-32d3e3d              	  42.4 MiB
+/nix/store/fghj48b2pljfv9gacncd42vwqc1nqq0l-helix-tree-sitter-heex-f6b83f3              	  41.0 MiB
+/nix/store/fqj505niqv4cwbr7yy4n64y1awdmhd15-helix-tree-sitter-gitattributes-3dd5080     	  41.0 MiB
+/nix/store/g5x2yi295g8jrf890542zd0q29jm5a3z-helix-tree-sitter-gherkin-43873ee           	  41.0 MiB
+/nix/store/g9jqd7h767py8l78c02d9ms07sx46jrw-helix-tree-sitter-tcl-56ad1fa               	  41.1 MiB
+/nix/store/g9xhr2yf8s70bkrv4jl4l4liqaa4ga75-helix-tree-sitter-spade-78bf09a             	  41.1 MiB
+/nix/store/gnw2in6xvm0a8drd5rnvyy79r19ykq3s-helix-tree-sitter-qmljs-0b2b25b             	  42.3 MiB
+/nix/store/gvflp4zgqqvnkb1ddyi1kpp1d1pmc57z-helix-tree-sitter-embedded-template-d21df11 	  41.0 MiB
+/nix/store/gwk6qnar6b7map5qj8871yv3i47i3iwc-helix-tree-sitter-latex-8c75e93             	  43.1 MiB
+/nix/store/h3yw4gw9zfwgfb0gxs494h8xqz07s9r9-helix-tree-sitter-djot-67e6e23              	  41.5 MiB
+/nix/store/h8d7235x5lfrwk9kiwrhgiri8k4nc18q-helix-tree-sitter-yaml-0e36bed              	  41.2 MiB
+/nix/store/h9jmsh8yl49q58xn05wn89baiv6snqmp-helix-tree-sitter-twig-085648e              	  41.1 MiB
+/nix/store/h9p8l4z6df4zrmapavxr6pb8dn36a80l-helix-tree-sitter-htmldjango-3a64316        	  41.1 MiB
+/nix/store/hxx3a3aax6xy6by0gbcma8pg20nwvxgb-helix-tree-sitter-strace-2b18fdf            	  41.0 MiB
+/nix/store/i1rfpqcjh777msgj2nhqykzh6dpni1xh-helix-tree-sitter-alloy-3e18eb4             	  41.0 MiB
+/nix/store/i9l5chwwnkdp9j7x3mrz1188iva9346f-helix-tree-sitter-gomod-6efb596             	  41.0 MiB
+/nix/store/ijsv7b26vdd6rk1b7yn5qaywlwyv8dbz-helix-tree-sitter-earthfile-dbfb970         	  41.5 MiB
+/nix/store/im8g0fpnxmv90fs4rcrkli9fr61cqiqs-helix-tree-sitter-groovy-235009a            	  41.7 MiB
+/nix/store/iq6g19y0klk1j1zz3imkfnzhw9av6brh-helix-tree-sitter-templ-db66241             	  41.3 MiB
+/nix/store/irv049kr5ibsg9ih697ml0p034pjbvyz-helix-tree-sitter-gren-76554f4              	  41.2 MiB
+/nix/store/j46axj8sl2rlkw11lyrppk8dcjas4a7i-helix-tree-sitter-cue-8a5f273               	  41.3 MiB
+/nix/store/j7d3q2qcfkwlnq1i9bcj2ra7qhh0sz98-helix-tree-sitter-gemini-3cc5e4b            	  41.0 MiB
+/nix/store/jsr1aanmv3dx541i006v43gzzddq1i1w-helix-tree-sitter-gitignore-f4685bf         	  41.0 MiB
+/nix/store/jsx3f3l88lc2rmq9whf5js5fgx0dwdbw-helix-tree-sitter-awk-a799bc5               	  41.3 MiB
+/nix/store/jwhws73h3dfws7bgh0khz1h6hk9c4cgg-helix-tree-sitter-fsharp-996ea99            	  44.9 MiB
+/nix/store/k6r28582v7ii6qp4rd9rwva9gvdp8sp7-helix-tree-sitter-hare-07035a2              	  41.2 MiB
+/nix/store/k8yq5k690kfcgwg0jbr1v1zflnq7005m-helix-tree-sitter-tera-e8d679a              	  41.1 MiB
+/nix/store/ka1j7zblhxadg2wi0ivsfdzmq4hdz3w1-helix-tree-sitter-pest-a8a98a8              	  41.0 MiB
+/nix/store/kbp23pdfyyazk5g464kx2csl9ih72zpx-helix-tree-sitter-prql-09e158c              	  41.2 MiB
+/nix/store/kfbd787k99x9g3m4qyvh8r8ngplvq1h1-helix-tree-sitter-slang-327b1b8             	  46.2 MiB
+/nix/store/kfcfmjhr1pailply6vsflp1isq7swjic-helix-tree-sitter-nickel-88d836a            	  41.2 MiB
+/nix/store/kvab5daws180dmmxpzggc6bsi458admz-helix-tree-sitter-mermaid-d787c66           	  41.2 MiB
+/nix/store/kwrc8nm88izgbczniqy5p57cm2mv5657-helix-tree-sitter-css-769203d               	  41.1 MiB
+/nix/store/l0bfwl5p39hbzj1wbqbzzhh4qv0qqbdy-helix-tree-sitter-typespec-0ee0554          	  41.2 MiB
+/nix/store/l0zn3bxksyz0zzvgbdrwrxs1fm5nnshm-helix-tree-sitter-godot-resource-2ffb90d    	  41.0 MiB
+/nix/store/l378fw19i5x3wnsh2yvqiz2ixr40sml0-helix-tree-sitter-kotlin-c4ddea3            	  46.0 MiB
+/nix/store/l47q8hkqs9lhrdcyzljha767z9wkdbhv-helix-tree-sitter-pod-0bf8387               	  41.0 MiB
+/nix/store/l49hzc2hyxjd516nynd9p3jfb3bm4flr-helix-tree-sitter-log-62cfe30               	  41.2 MiB
+/nix/store/l6h468sdmyr6hxmfs88gqrs4wq8yrd1q-helix-tree-sitter-jsonnet-0475a50           	  41.1 MiB
+/nix/store/ladvsfb9ch9fidcfgr2ir413a5dv7gnr-helix-tree-sitter-uxntal-d684060            	  41.0 MiB
+/nix/store/lcn5r97ayy581fqablhgwwysizwqvr3v-helix-tree-sitter-clarity-7fa5482           	  41.1 MiB
+/nix/store/lg9pdvgyxq4v9f20wiwr8x52b6611sg1-helix-tree-sitter-slint-f11da7e             	  41.3 MiB
+/nix/store/lhx6mqfw469hpx67zbjh5ajbhg7i2zyc-helix-tree-sitter-werk-92b0f7f              	  41.1 MiB
+/nix/store/llvybq2n1i6bnj9ra8mscsgdb2b25p17-helix-tree-sitter-caddyfile-b04bdb4         	  41.2 MiB
+/nix/store/lmjqx62qfg884mjb1xy4vpmsyvig7brd-helix-tree-sitter-mojo-3d7c53b              	  41.6 MiB
+/nix/store/lpg0z1zlxpxgc0d3ia6vria2m4dcxhs7-helix-tree-sitter-just-8d03cfd              	  41.1 MiB
+/nix/store/lqs4bxlc1vn4y6j0hx1r7c2rv1q5hrpn-helix-tree-sitter-zig-eb7d58c               	  41.7 MiB
+/nix/store/lsswsb2pbykxp7sfmvgcgc0mw67zj7lc-helix-tree-sitter-verilog-4457145           	  58.4 MiB
+/nix/store/lzwrn6hib3jbg2j8pkvk4hvx8dlz0x8g-helix-tree-sitter-markdown_inline-62516e8   	  41.3 MiB
+/nix/store/m0lq80swfq1zkpiy37wxjwmhhyg2rqp4-helix-tree-sitter-smithy-8327eb8            	  41.1 MiB
+/nix/store/m3sir60my0gqv728g257lh99rrgc6hna-helix-tree-sitter-ink-8486e9b               	  41.1 MiB
+/nix/store/m509g9fc87w96dkkkn2qd6w6svdxbszk-helix-tree-sitter-ocaml-9965d20             	  45.8 MiB
+/nix/store/m6vmpl5n68lsp82y8r1hrbl199fl4zcz-helix-tree-sitter-bitbake-10bacac           	  41.7 MiB
+/nix/store/ml9x2dm7jyv7jx44l3sac4babj5yf8cf-helix-tree-sitter-matlab-b0a0198            	  41.2 MiB
+/nix/store/n2f46gr9d5gs598ab2a56bl3l31n6knk-helix-tree-sitter-todotxt-3937c5c           	  41.0 MiB
+/nix/store/n4xpcpm1skjy9a21yid1vqscvyh821sk-helix-tree-sitter-nix-1b69cf1               	  41.1 MiB
+/nix/store/n774lq4kmwqsqwyp2x3n8ayi8h6pni6q-helix-tree-sitter-gpr-cea857d               	  41.1 MiB
+/nix/store/n8pgic24ir7l26xnvvzkg63iw4gmkdac-helix-tree-sitter-gas-60f4436               	  41.0 MiB
+/nix/store/nivbzb4ss6i092kbvl1jwc07cmh299ix-helix-tree-sitter-llvm-mir-d166ff8          	  41.2 MiB
+/nix/store/nls8crxcdafxrs4rl39p8fym5ayf866p-helix-tree-sitter-powershell-c9316be        	  41.7 MiB
+/nix/store/nxn1jfc51ranhzj1x1vmsya2ycby71a3-helix-tree-sitter-pkl-c03f04a               	  41.3 MiB
+/nix/store/nzppgc5ch8la97zva0xbvhb7h0cynvcv-helix-tree-sitter-haskell-0975ef7           	  44.7 MiB
+/nix/store/p3dk0phpac6npvif9dg13flg2fiazn3y-helix-tree-sitter-spicedb-a4e4645           	  41.0 MiB
+/nix/store/p4618dsa50j5cdyxkk1r9ncbpqpiqdiw-helix-tree-sitter-bibtex-ccfd77d            	  41.0 MiB
+/nix/store/p4ym31nk2cwjg5bllri2l9qvvysxsv08-helix-tree-sitter-nu-358c4f5                	  43.7 MiB
+/nix/store/p74cjijcdxmjprz341j48vq1vqb5bp8j-helix-tree-sitter-git-rebase-d8a4207        	  41.0 MiB
+/nix/store/p7lfikhbfz3phhrzyr2l5l9i0jkvbfwd-helix-tree-sitter-erlang-33a3e4f            	  41.6 MiB
+/nix/store/paiymkwzd04k0zxj3m21697d73dkhl6x-helix-tree-sitter-esdl-df83acc              	  41.1 MiB
+/nix/store/pi14fx780c6w94vpb99g9lffnqvgny07-helix-tree-sitter-vue-91fe275               	  41.1 MiB
+/nix/store/pibkjcavc8whk5cwvkl923dja1933fwl-helix-tree-sitter-haskell-persistent-58a6ccf	  41.2 MiB
+/nix/store/piiagjy4jjpy1m6l8yfv1kr0llvkn2z9-helix-tree-sitter-dockerfile-087daa2        	  41.1 MiB
+/nix/store/piw5kp0mmajn4f3zi1fdbp66957avrm1-helix-tree-sitter-markdown-62516e8          	  41.4 MiB
+/nix/store/pkg9y4sm0mhyn1vlccvklmpvnfm5bkjh-helix-tree-sitter-agda-c21c3a0              	  43.1 MiB
+/nix/store/pq3l50jlw30pjsv4anhaz7x1kf0srm85-helix-tree-sitter-thrift-68fd0d8            	  41.1 MiB
+/nix/store/pqs0jryyzwgm9k5mmdgcn185z4xcax1w-helix-tree-sitter-json5-c23f7a9             	  41.1 MiB
+/nix/store/pr2cm8hjwlvaihl5lsr1rk78l9af32jz-helix-tree-sitter-jinja2-a533cd3            	  41.0 MiB
+/nix/store/prnn9ihm9fh585p0s2blqlm4xkdlxkjh-helix-tree-sitter-rust-format-args-84ffe55  	  41.0 MiB
+/nix/store/pv9k3qyydsml981cqi9pd9anjjd5ymiz-helix-tree-sitter-dart-e398400              	  42.0 MiB
+/nix/store/qh9w6bkq0r2vqfrjs590q81nxj2k47v9-helix-tree-sitter-ponylang-ef66b15          	  46.2 MiB
+/nix/store/qnghgpfgdjs4qi9yc52n3rxxjzgiyg8l-helix-tree-sitter-hyprlang-27af9b7          	  41.1 MiB
+/nix/store/qp9xdy4hxxm7bqckcjn0xhmmyj8limxd-helix-tree-sitter-julia-e84f10d             	  49.7 MiB
+/nix/store/qys3780049wkii9bfg9873s3qpwyhgnn-helix-tree-sitter-blade-4c66efe             	  42.0 MiB
+/nix/store/r0cwy47nz8qnknlkidkbgikxha97v15a-helix-tree-sitter-pascal-2fd40f4            	  41.7 MiB
+/nix/store/r0p9iq3qggwa2psxz81iny23r4vj3i9r-helix-tree-sitter-hurl-cd1a0ad              	  41.2 MiB
+/nix/store/r197kj6zp0f9n44akqhkr2v9fyd7ahg6-helix-tree-sitter-mail-8e60f38              	  41.0 MiB
+/nix/store/r7ca8dm6p2r0333xg5m5j9qjwyjp343q-helix-tree-sitter-debian-9b3f4b7            	  41.0 MiB
+/nix/store/rafnxa79sfxd29xdwhb2s95rzv89f6n6-helix-tree-sitter-ohm-80f14f0               	  41.1 MiB
+/nix/store/rghsizk7fj80r5nfbisv97k6q4mxix46-helix-tree-sitter-nginx-b4b61db             	  41.1 MiB
+/nix/store/rqbv1c52aiz26ad9rppqj82nskpk3mby-helix-tree-sitter-graphql-5e66e96           	  41.1 MiB
+/nix/store/rri10wgiz6c4vvcbyb1l26g4rdyk4gff-helix-tree-sitter-ld-0e9695a                	  41.2 MiB
+/nix/store/rvcdcp6ifkyb2jal3nsxbzbs83rm0p5i-helix-tree-sitter-lua-88e4464               	  41.1 MiB
+/nix/store/rz7yds6blp5d0z119v92nk0fv1y2s1w0-helix-tree-sitter-html-cbb91a0              	  41.0 MiB
+/nix/store/rzdrxx0gmy6yjndw9r5m5bc1cvp4waq3-helix-tree-sitter-textproto-568471b         	  41.0 MiB
+/nix/store/s0bz5jp31lkr0g6hxyrf09ys1l53sq6i-helix-tree-sitter-go-64457ea                	  41.2 MiB
+/nix/store/s4fkv47vgv6awj14x7w1z15inq22ih7z-helix-tree-sitter-gdscript-1f1e782          	  41.2 MiB
+/nix/store/s6bkcbjhsxmvykxy9fgj8ad9kidikmmy-helix-tree-sitter-kdl-3ca569b               	  41.1 MiB
+/nix/store/sgkbk9j75rza9f6f5y0393j8pbw0bycv-helix-tree-sitter-gn-e18d6e3                	  41.0 MiB
+/nix/store/shknj8axd8d52a9cfgz17s4zmga5z8hl-helix-tree-sitter-tsx-b1bf482               	  42.2 MiB
+/nix/store/shqkk7ia9445azr6jyjy9ikrcwlccsyz-helix-tree-sitter-edoc-74774af              	  41.1 MiB
+/nix/store/siby08ngsl9dwa9iscy198h44ffmy1v7-helix-tree-sitter-fidl-bdbb635              	  41.1 MiB
+/nix/store/sv6ll942xm9fbsak02lw4dpi8kzl011g-helix-tree-sitter-yuck-e3d91a3              	  41.1 MiB
+/nix/store/sxdy700r01fsf0v5ri9bm5p76hcqkljm-helix-tree-sitter-dtd-6116bec               	  41.1 MiB
+/nix/store/v34967s6ma6lva1q9p351p14ygp3sx74-helix-tree-sitter-iex-39f20bb               	  41.0 MiB
+/nix/store/v3f23iqbzp3k5a21sq3s84s98p3f1fna-helix-tree-sitter-ql-1fd627a                	  41.3 MiB
+/nix/store/v5w9vll6aqbpfqpjwy60zxwrh698gli7-helix-tree-sitter-teal-3db6559              	  41.1 MiB
+/nix/store/v7nm8nk0yfnm5g8wpbwmxhnpqhf824z5-helix-tree-sitter-diff-fd74c78              	  41.0 MiB
+/nix/store/v7rx19960xbcilwnhpvx112d92zjr9p0-helix-tree-sitter-yara-eb3ede2              	  41.1 MiB
+/nix/store/v88kgr4d5jdhjrqynaqcnmkxgnlxmg3z-helix-tree-sitter-rst-25e6328               	  41.1 MiB
+/nix/store/vf2cqhjfsgy3bwicixp45c6crlrz1rsh-helix-tree-sitter-c-7175a6d                 	  41.4 MiB
+/nix/store/vk0fhp4mlmc6wv7qs1ch2c7kgr2q1spk-helix-tree-sitter-xml-48a7c2b               	  41.1 MiB
+/nix/store/w1mqii4q6jy75r69ipg539j8xiffjs7j-helix-tree-sitter-nasm-570f3d7              	  41.7 MiB
+/nix/store/w757j5h0nlsd57zhgq7h40bxq4ci33c1-helix-tree-sitter-eex-f742f2f               	  41.0 MiB
+/nix/store/wbwlvi996y4gsjgmv7bwlmb4f23mzrk2-helix-tree-sitter-regex-e1cfca3             	  41.0 MiB
+/nix/store/wdpc1iz67np6fglvs91jv4li8f54mpg2-helix-tree-sitter-wast-2ca28a9              	  41.2 MiB
+/nix/store/whgwy1a6925s88sdvin0l5vgc9qb5jgd-helix-tree-sitter-bicep-0092c7d             	  41.2 MiB
+/nix/store/wkgidjnvzxcam9nyh0i04w4ni8adwjx8-helix-tree-sitter-glsl-88408ff              	  41.5 MiB
+/nix/store/wq83ik7wx1dsa73z1cqhy6lmzgjm3ifq-helix-tree-sitter-xit-7d79024               	  41.0 MiB
+/nix/store/x4h0ply8if25zsy1prdyy8ali5y4bd0g-helix-tree-sitter-dhall-affb6ee             	  41.3 MiB
+/nix/store/x4k96w78h8l39cbbifl2n9n01c66srbg-helix-tree-sitter-robot-322e4cc             	  41.1 MiB
+/nix/store/x6d4i7c969iygpl9cjaslyjpfv83is9v-helix-tree-sitter-koto-b420f79              	  44.6 MiB
+/nix/store/x87kfhvkdnzvlq3kgbx0xczs6kr15d81-helix-tree-sitter-proto-778ab6e             	  41.1 MiB
+/nix/store/xpx86a1yb82vmm7lvk29jqgx2vs6mfqg-helix-tree-sitter-ron-7893855               	  41.1 MiB
+/nix/store/xqlivjsyvss4cdxslw00rfa8w09mhahd-helix-tree-sitter-typescript-b1bf482        	  42.1 MiB
+/nix/store/xs95kncmk7nlgl71v19qg5dw7dkfp368-helix-tree-sitter-hoon-1d5df35              	  42.1 MiB
+/nix/store/xsdgli259vpky7qs91p5l46k1ml2q31p-helix-tree-sitter-python-4bfdd90            	  41.5 MiB
+/nix/store/y05gysfvkcnrrh78scrs1vg63i4ccp9q-helix-tree-sitter-passwd-2023939            	  41.0 MiB
+/nix/store/y2h2qfrymndq19ybf45v59nl0nf4s880-helix-tree-sitter-unison-3c97db7            	  42.4 MiB
+/nix/store/y4qp22fb4yh0464z4by3pnf5h0vi5m0d-helix-tree-sitter-typst-13863dd             	  41.8 MiB
+/nix/store/y6qpl059369mqx6lw8psqk4wh9nwhkj3-helix-tree-sitter-v-59a8889                 	  42.8 MiB
+/nix/store/y955xwfkirsl0pbi6a3a8hky4ivfpwx4-helix-tree-sitter-java-09d650d              	  41.4 MiB
+/nix/store/ya5srlk7b2hgbf5m0hsa1sa1mkk78y0w-helix-tree-sitter-wit-c917790               	  41.1 MiB
+/nix/store/ya7h9i46hqmc4pl62nvsj3d7ylbnaliv-helix-tree-sitter-comment-aefcc28           	  41.0 MiB
+/nix/store/yf2787whwsca7z5wdbvpnpz60vdf102r-helix-tree-sitter-git-config-9c2a1b7        	  41.0 MiB
+/nix/store/z6grs7dj805587s3s1rmz0k49sa27h10-helix-tree-sitter-tact-ec57ab2              	  41.1 MiB
+/nix/store/z8mj8dfp1a8mhi29pfjlq6za8dmxgsgs-helix-tree-sitter-move-8bc0d16              	  41.2 MiB
+/nix/store/zjpv1mqgjs9qdshq5y2kppyg8jxp1djb-helix-tree-sitter-janet-simple-51271e2      	  41.0 MiB
+/nix/store/zkx9j6cb60gky0f9mmgbj647q6hb1h5i-helix-tree-sitter-ldif-0a91720              	  41.0 MiB
+/nix/store/zn1isj71hw35hr4sm46sjxkq2rvxzr4d-helix-tree-sitter-prisma-eca2596            	  41.1 MiB
+/nix/store/zpn1s5mpl79n5hyrzjdhblmlajvvv30d-helix-tree-sitter-bass-501133e              	  41.0 MiB
+/nix/store/zpz2fvjhml1h654zb426pgn0vcn6cyk4-helix-tree-sitter-beancount-f3741a3         	  41.1 MiB
+/nix/store/r8lxjiapf1j6vaf5d3g6y4l8lkmsbpz4-grammars                                    	 223.7 MiB
+/nix/store/r6cbjlfd1sls11hsv2iiggr32f725vwz-helix-runtime                               	 225.3 MiB
+/nix/store/amfmjbh3n23bbznwahgmvc904304ddsd-helix-25.07.1                               	 253.8 MiB
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+256 elements (253.8 MiB in total)
 
-Command: `nixpkgs-review pr 452349`
-Commit: `4ae0e74c999227375c695f584c2b60fda54a2005`
+  Runtime closure before
+```
+/nix/store/0ja5daq2yay3svg6f48spyfby7pgy5bm-xgcc-14.3.0-libgcc	 197.1 KiB
+/nix/store/7ndy5820h69n1pgd13viph1qjq6zhhkj-libunistring-1.3  	   2.0 MiB
+/nix/store/wwqyxsvmg41q5ckfvvv6wa50nwvz9dv4-libidn2-2.3.8     	   2.3 MiB
+/nix/store/776irwlgfb65a782cxmyk61pck460fs9-glibc-2.40-66     	  31.3 MiB
+/nix/store/8zm936ys1dkqv2710j0w09r2mk0kj5n9-gcc-14.3.0-libgcc 	 197.1 KiB
+/nix/store/41ym1jm1b7j3rhglk82gwg9jml26z1km-gcc-14.3.0-lib    	  41.0 MiB
+/nix/store/l8q6dxphk30l62r1g3fz4jvgwa0cgzv5-helix-25.07.1     	 254.2 MiB
+```
+7 elements (254.2 MiB in total)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-appstream
-- python312Packages.mypy-boto3-appstream.dist
-- python312Packages.mypy-boto3-backup
-- python312Packages.mypy-boto3-backup.dist
-- python312Packages.mypy-boto3-connect
-- python312Packages.mypy-boto3-connect.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-transcribe
-- python312Packages.mypy-boto3-transcribe.dist
-- python312Packages.mypy-boto3-transfer
-- python312Packages.mypy-boto3-transfer.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-appstream
-- python313Packages.mypy-boto3-appstream.dist
-- python313Packages.mypy-boto3-backup
-- python313Packages.mypy-boto3-backup.dist
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-connect.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-transcribe
-- python313Packages.mypy-boto3-transcribe.dist
-- python313Packages.mypy-boto3-transfer
-- python313Packages.mypy-boto3-transfer.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+The total size is similar but obviously the amount of derivations in the closure increased.
