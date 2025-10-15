@@ -1,33 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat10: 10.1.47 -> 10.1.48
-Date: Wed, 15 Oct 2025 12:08:54 +0000
-Message-ID: <452231.patch.5a6121f6742c@nixpkgs.nixlore.dev>
-In-Reply-To: <452231@nixpkgs.nixlore.dev>
-References: <452231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] equilux-theme: drop gnome-themes-extra dependency, modernize derivation
+Date: Wed, 15 Oct 2025 12:09:21 +0000
+Message-ID: <452188.c3406087523@nixpkgs.nixlore.dev>
+In-Reply-To: <452188@nixpkgs.nixlore.dev>
+References: <452188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452231/commits/5a6121f6742c5487e2fdf22b473ed1a46ae588bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452188#issuecomment-3406087523
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 3877e627adcf..102068cda4d0 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -65,8 +65,8 @@ in
-   };
- 
-   tomcat10 = common {
--    version = "10.1.47";
--    hash = "sha256-pqPfam1tuW5J4gxZc6WyNKEYW88cGn7zo2yuTDaM+FI=";
-+    version = "10.1.48";
-+    hash = "sha256-bAAMIBNs8q7QRhQpl4GEFqFgwOUWwfuiRUS00J26lRM=";
-   };
- 
-   tomcat11 = common {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452188`
+Commit: [`8803be75c3b145d73f587b074dd85c5441e7b8d4`](https://github.com/NixOS/nixpkgs/commit/8803be75c3b145d73f587b074dd85c5441e7b8d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8803be75c3b145d73f587b074dd85c5441e7b8d4..pull/452188/head))
+Merge: [`623442fc0f320c4cfc399f43fbb729dee8953b59`](https://github.com/NixOS/nixpkgs/commit/623442fc0f320c4cfc399f43fbb729dee8953b59)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527691666
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- equilux-theme
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- equilux-theme
