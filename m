@@ -1,17 +1,42 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reserve a top-level "alt" attrset for overlaying onto
-Date: Wed, 15 Oct 2025 15:19:17 +0000
-Message-ID: <452282.c3406986567@nixpkgs.nixlore.dev>
-In-Reply-To: <452282@nixpkgs.nixlore.dev>
-References: <452282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Packaged sglauncher from SGDE
+Date: Wed, 15 Oct 2025 15:20:16 +0000
+Message-ID: <452256.rc2432996840@nixpkgs.nixlore.dev>
+In-Reply-To: <452256.patch.4ab69e938117@nixpkgs.nixlore.dev>
+References: <452256@nixpkgs.nixlore.dev> <452256.patch.4ab69e938117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452282#issuecomment-3406986567
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452256#discussion_r2432996840
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/sg/sglauncher/package.nix b/pkgs/by-name/sg/sglauncher/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +stdenv.mkDerivation {
+> +  pname = "sglauncher";
+> +  version = "1.0";
+> +  src = fetchgit {
+> +    url = "https://codeberg.org/ItsZariep/SGLauncher";
+> +    hash = "sha256-NEAEqH4r7GG8f41ysbmGEyiWPYrc792rTlmMBp2csmw=";
+> +  };
 
-https://discourse.nixos.org/t/not-rfc-reserve-a-top-level-alt-attrset-reserved-for-overlaying-onto/70921/1
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  pname = "sg-launcher";
+  version = "1.1";
+
+  src = fetchFromGitea {
+    domain = "codeberg.org";
+    owner = "ItsZariep";
+    repo = "SGLauncher";
+    rev = finalAttrs.version;
+    hash = "sha256-zIhutvtNA0UJ8+nMWv2t6hMpO9wkYI2sjSNT78ggn58=";
+  };
+```
+1. Why don't use the latest version (1.1)?
+2. Replace `fetchgit` with `fetchFromGitea`
+3. Use `finalAttrs` pattern: `stdenv.mkDerivation (finalAttrs: { ... })`
