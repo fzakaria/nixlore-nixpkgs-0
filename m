@@ -1,25 +1,27 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphone: Can't verify certificate.
-Date: Wed, 15 Oct 2025 19:00:20 +0000
-Message-ID: <452331.c3407844416@nixpkgs.nixlore.dev>
-In-Reply-To: <452331@nixpkgs.nixlore.dev>
-References: <452331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
+Date: Wed, 15 Oct 2025 19:00:52 +0000
+Message-ID: <452275.rc2433645344@nixpkgs.nixlore.dev>
+In-Reply-To: <452275.r3341850407@nixpkgs.nixlore.dev>
+References: <452275@nixpkgs.nixlore.dev> <452275.r3341850407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452331#issuecomment-3407844416
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433645344
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, I was hoping to be able to avoid having to package their custom mbedtls, but oh well ¯\\\_(ツ)\_/¯
+> diff --git a/pkgs/by-name/he/helix/grammars.nix b/pkgs/by-name/he/helix/grammars.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +      # Strip failed on darwin: strip: error: symbols referenced by indirect symbol table entries that can't be stripped
+> +      fixupPhase = lib.optionalString stdenv.isLinux ''
+> +        runHook preFixup
+> +        $STRIP $out/$NAME.so
+> +        runHook postFixup
+> +      '';
+> +    };
 
-Can you check if the app from [this PR](https://github.com/NixOS/nixpkgs/pull/452342) works for you?
-
-You can build & run it with:
-
-```
-nix run "github:Naxdy/nixpkgs?ref=work/linphone-mbedtls#linphone"
-```
-
-Unfortunately my SIP provider doesn't have TLS, so I cannot check it myself.
+Should probably add a meta block and mark it as broken on static. I also wonder what licenses each of the grammars are distributed under.
