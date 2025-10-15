@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqlcheck: fix minimum cmake version, mark as broken on darwin
-Date: Wed, 15 Oct 2025 06:13:45 +0000
-Message-ID: <451899.merged.1760508825@nixpkgs.nixlore.dev>
-In-Reply-To: <451899@nixpkgs.nixlore.dev>
-References: <451899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signaturepdf: 1.9.0 -> 1.9.1
+Date: Wed, 15 Oct 2025 06:15:04 +0000
+Message-ID: <451946.r3338535232@nixpkgs.nixlore.dev>
+In-Reply-To: <451946@nixpkgs.nixlore.dev>
+References: <451946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451899
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451946#pullrequestreview-3338535232
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac694a4bc2ed718638b3f05d39405020dcf20de.
+Approved.
+
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
