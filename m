@@ -1,27 +1,42 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
+Subject: [PATCH 1/1] prom2json: 1.4.2 -> 1.5.0
 Date: Wed, 15 Oct 2025 20:42:00 +0000
-Message-ID: <452275.rc2433888502@nixpkgs.nixlore.dev>
-In-Reply-To: <452275.rc2433645344@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev> <452275.rc2433645344@nixpkgs.nixlore.dev>
+Message-ID: <452370.patch.3b2a552ad14f@nixpkgs.nixlore.dev>
+In-Reply-To: <452370@nixpkgs.nixlore.dev>
+References: <452370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433888502
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452370/commits/3b2a552ad14f76199a1d24d7b7c29dd98262b63f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/grammars.nix b/pkgs/by-name/he/helix/grammars.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +      # Strip failed on darwin: strip: error: symbols referenced by indirect symbol table entries that can't be stripped
-> +      fixupPhase = lib.optionalString stdenv.isLinux ''
-> +        runHook preFixup
-> +        $STRIP $out/$NAME.so
-> +        runHook postFixup
-> +      '';
-> +    };
+---
+ pkgs/servers/monitoring/prometheus/prom2json.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Tested it again on `aarch64-darwin` and I confirm that it works.
+diff --git a/pkgs/servers/monitoring/prometheus/prom2json.nix b/pkgs/servers/monitoring/prometheus/prom2json.nix
+index 72aa74ae48f4..5a5420149c4d 100644
+--- a/pkgs/servers/monitoring/prometheus/prom2json.nix
++++ b/pkgs/servers/monitoring/prometheus/prom2json.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "prom2json";
+-  version = "1.4.2";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "prometheus";
+     repo = "prom2json";
+-    sha256 = "sha256-3A26xMXJv2MMpFoc0zKZdSLg9WCueIsKdRdyM2NsUJw=";
++    sha256 = "sha256-Zd3p1anHleKAkFcHEx7tgpxjTlb5OvdWXFNNyfJ63+w=";
+   };
+ 
+-  vendorHash = "sha256-2XZYc6byupFTR2HCAVSL3wLYWwuzkkhqegzZRTakcgI=";
++  vendorHash = "sha256-PZXuhPpO02ix88RtBpsGaQxgQNVn+LW09rrN66+mCpw=";
+ 
+   meta = with lib; {
+     description = "Tool to scrape a Prometheus client and dump the result as JSON";
