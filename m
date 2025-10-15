@@ -1,16 +1,27 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-state: init at 1.0.3
-Date: Wed, 15 Oct 2025 22:22:13 +0000
-Message-ID: <448005.c3408517835@nixpkgs.nixlore.dev>
-In-Reply-To: <448005@nixpkgs.nixlore.dev>
-References: <448005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: Small fixups
+Date: Wed, 15 Oct 2025 23:19:40 +0000
+Message-ID: <447693.rc2434196289@nixpkgs.nixlore.dev>
+In-Reply-To: <447693.patch.31a736274bd9@nixpkgs.nixlore.dev>
+References: <447693@nixpkgs.nixlore.dev> <447693.patch.31a736274bd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448005#issuecomment-3408517835
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447693#discussion_r2434196289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Overloader6 nope, you're all good !
-Just waiting for CI to finish (`darwin` builds tend to take a while in queue before getting run), and a committer to merge (I'm just a maintainer/reviewer, I haven't the perms to merge anything).
+> diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+> @@ -150,16 +150,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+>    doInstallCheck = true;
+>  
+>    postInstall =
+>      lib.optionalString stdenv.hostPlatform.isLinux ''
+> -      install -D $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
+> +      install -Dm644 $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
+
+Files in the nix store are always world readable.
