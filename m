@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.transformers: 4.57.0 -> 4.57.1
-Date: Wed, 15 Oct 2025 21:14:43 +0000
-Message-ID: <452194.r3342315640@nixpkgs.nixlore.dev>
-In-Reply-To: <452194@nixpkgs.nixlore.dev>
-References: <452194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2025.9.1 -> 2025.10.0
+Date: Wed, 15 Oct 2025 21:14:44 +0000
+Message-ID: <452313.r3342315743@nixpkgs.nixlore.dev>
+In-Reply-To: <452313@nixpkgs.nixlore.dev>
+References: <452313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452194#pullrequestreview-3342315640
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452313#pullrequestreview-3342315743
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>
