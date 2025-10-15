@@ -1,15 +1,15 @@
-From: "ojsef39" <ojsef39@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: not pulled from cache using nixos-unstable instead of nixpks-unstable
-Date: Tue, 14 Oct 2025 20:07:59 +0000
-Message-ID: <440352.closed.1760472479@nixpkgs.nixlore.dev>
-In-Reply-To: <440352@nixpkgs.nixlore.dev>
-References: <440352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: fix building with gcc.arch alderlake
+Date: Wed, 15 Oct 2025 21:46:07 +0000
+Message-ID: <440281.c3408419519@nixpkgs.nixlore.dev>
+In-Reply-To: <440281@nixpkgs.nixlore.dev>
+References: <440281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440352
-X-GitHub-Login: ojsef39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440281#issuecomment-3408419519
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/436031 will likely be merged before this one, hence this will be closed automatically (the patch from this PR is included in VectorChord 0.5.1)
