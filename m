@@ -1,55 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jj-pre-push: 0.2.2 -> 0.3.0
-Date: Wed, 15 Oct 2025 13:08:02 +0000
-Message-ID: <451906.c3406371674@nixpkgs.nixlore.dev>
-In-Reply-To: <451906@nixpkgs.nixlore.dev>
-References: <451906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: 1.8.1 -> 1.9.1
+Date: Wed, 15 Oct 2025 13:11:12 +0000
+Message-ID: <451818.c3406385372@nixpkgs.nixlore.dev>
+In-Reply-To: <451818@nixpkgs.nixlore.dev>
+References: <451818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451906#issuecomment-3406371674
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451818#issuecomment-3406385372
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Patches need to be updated:
+https://github.com/vinegarhq/wine-builds
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 451906`
-Commit: [`6c037de7f8a257c1690990cd92e8e72540a3cb4c`](https://github.com/NixOS/nixpkgs/commit/6c037de7f8a257c1690990cd92e8e72540a3cb4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c037de7f8a257c1690990cd92e8e72540a3cb4c..pull/451906/head))
-Merge: [`3d3c0ddb58265774f967bdcee4624f97468d9427`](https://github.com/NixOS/nixpkgs/commit/3d3c0ddb58265774f967bdcee4624f97468d9427)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527716838
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- jj-pre-push
-- jj-pre-push.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- jj-pre-push
-- jj-pre-push.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- jj-pre-push
-- jj-pre-push.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- jj-pre-push
-- jj-pre-push.dist
+Also I've been running into this issue: Error! err="setup: Wine installation cannot run studio; update wine to >=10.13"
