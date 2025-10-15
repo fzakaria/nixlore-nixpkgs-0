@@ -1,26 +1,75 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentoonz: force CMake compatibility
-Date: Wed, 15 Oct 2025 05:25:38 +0000
-Message-ID: <450433.rc2431159527@nixpkgs.nixlore.dev>
-In-Reply-To: <450433.rc2431058456@nixpkgs.nixlore.dev>
-References: <450433@nixpkgs.nixlore.dev> <450433.rc2431058456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons: fix update scripts
+Date: Wed, 15 Oct 2025 06:01:59 +0000
+Message-ID: <450498.r3338480230@nixpkgs.nixlore.dev>
+In-Reply-To: <450498@nixpkgs.nixlore.dev>
+References: <450498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450433#discussion_r2431159527
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450498#pullrequestreview-3338480230
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentoonz/package.nix b/pkgs/by-name/op/opentoonz/package.nix
-> @@ -126,6 +127,17 @@ stdenv.mkDerivation {
->  
->    postUnpack = "sourceRoot=$sourceRoot/toonz";
->  
-> +  patches = [
-> +    # CMake compatibility hotfix.
-> +    # Please remove after opentoonz-ver > 1.7.1.1
-> +    (fetchpatch2 {
-> +      url = "https://github.com/opentoonz/opentoonz/compare/v1.7.1.1...b56fc841ed94e46fdc5a478e5c135d5404800c9d.patch?full_index=1";
+Approved.
 
-I tried pulling the relevant commits, but it didn't work.  The upstream moves very fast, therefore, the CMakeLists.txt files are constantly changing.  I would have to apply many different commits on top of each other to achieve it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 450498`
+Commit: [`42e0b76d7b58b9770db292eeeae277c4a6fcc45e`](https://github.com/NixOS/nixpkgs/commit/42e0b76d7b58b9770db292eeeae277c4a6fcc45e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42e0b76d7b58b9770db292eeeae277c4a6fcc45e..pull/450498/head))
+Merge: [`6ad3b3abdd9c7f713a595aa5d5cfd73c4bec4dba`](https://github.com/NixOS/nixpkgs/commit/6ad3b3abdd9c7f713a595aa5d5cfd73c4bec4dba)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18519177829
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ankiAddons.adjust-sound-volume
+- ankiAddons.anki-quizlet-importer-extended
+- ankiAddons.passfail2
+- ankiAddons.review-heatmap
+- ankiAddons.reviewer-refocus-card
+- ankiAddons.yomichan-forvo-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ankiAddons.adjust-sound-volume
+- ankiAddons.anki-quizlet-importer-extended
+- ankiAddons.passfail2
+- ankiAddons.review-heatmap
+- ankiAddons.reviewer-refocus-card
+- ankiAddons.yomichan-forvo-server
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- ankiAddons.adjust-sound-volume
+- ankiAddons.anki-quizlet-importer-extended
+- ankiAddons.passfail2
+- ankiAddons.review-heatmap
+- ankiAddons.reviewer-refocus-card
+- ankiAddons.yomichan-forvo-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- ankiAddons.adjust-sound-volume
+- ankiAddons.anki-quizlet-importer-extended
+- ankiAddons.passfail2
+- ankiAddons.review-heatmap
+- ankiAddons.reviewer-refocus-card
+- ankiAddons.yomichan-forvo-server
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
