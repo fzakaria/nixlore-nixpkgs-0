@@ -1,17 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otree: 0.6.1 -> 0.6.2
-Date: Wed, 15 Oct 2025 18:18:55 +0000
-Message-ID: <452277.r3341720585@nixpkgs.nixlore.dev>
-In-Reply-To: <452277@nixpkgs.nixlore.dev>
-References: <452277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.9.2 -> 0.9.3
+Date: Wed, 15 Oct 2025 18:23:53 +0000
+Message-ID: <452307.r3341738893@nixpkgs.nixlore.dev>
+In-Reply-To: <452307@nixpkgs.nixlore.dev>
+References: <452307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452277#pullrequestreview-3341720585
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452307#pullrequestreview-3341738893
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
