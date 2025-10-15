@@ -1,15 +1,15 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprqt6engine: init at 0.1.0
-Date: Wed, 15 Oct 2025 12:10:39 +0000
-Message-ID: <437798.c3406092568@nixpkgs.nixlore.dev>
-In-Reply-To: <437798@nixpkgs.nixlore.dev>
-References: <437798@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 25.05 allows max 100 users
+Date: Wed, 15 Oct 2025 16:31:16 +0000
+Message-ID: <437870.c3407334056@nixpkgs.nixlore.dev>
+In-Reply-To: <437870@nixpkgs.nixlore.dev>
+References: <437870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437798#issuecomment-3406092568
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437870#issuecomment-3407334056
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No luck getting it working yet.
+This not only fails if you have a 100 users on a server. But if you installed an removed 100 users over the lifetime of a server.  NixOS tries to not reuse UIDs if you remove a user and then add another one. So you can run into this quite quickly :/
