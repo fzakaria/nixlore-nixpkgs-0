@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mikeodr" <mikeodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-128: mark as insecure
-Date: Wed, 15 Oct 2025 12:48:12 +0000
-Message-ID: <452245.merged.1760532492@nixpkgs.nixlore.dev>
-In-Reply-To: <452245@nixpkgs.nixlore.dev>
-References: <452245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tsidp: pass dir flag to avoid state being created in $HOME/.config
+Date: Wed, 15 Oct 2025 12:49:59 +0000
+Message-ID: <452238.r3340220886@nixpkgs.nixlore.dev>
+In-Reply-To: <452238@nixpkgs.nixlore.dev>
+References: <452238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452245
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452238#pullrequestreview-3340220886
+X-GitHub-Login: mikeodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6c2a2483c3a6d9c289aab9b9c12ebc0eceb3ad80.
+Approved.
+
+Thanks you beat me to it by about 30min!
+
+Reviewed-by: mikeodr <mikeodr@users.noreply.github.com>
