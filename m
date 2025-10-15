@@ -1,27 +1,31 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Wed, 15 Oct 2025 20:31:40 +0000
-Message-ID: <452275.rc2433862163@nixpkgs.nixlore.dev>
-In-Reply-To: <452275.rc2433653166@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev> <452275.rc2433653166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.20.0 -> 0.22.0
+Date: Wed, 15 Oct 2025 20:33:35 +0000
+Message-ID: <452358.c3408175597@nixpkgs.nixlore.dev>
+In-Reply-To: <452358@nixpkgs.nixlore.dev>
+References: <452358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433862163
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452358#issuecomment-3408175597
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-> @@ -1,67 +1,91 @@
-> [...]
-> -  # This release tarball includes source code for the tree-sitter grammars,
-> -  # which is not ordinarily part of the repository.
-> -  src = fetchzip {
-> -    url = "https://github.com/helix-editor/helix/releases/download/${final.version}/helix-${final.version}-source.tar.xz";
-> -    hash = "sha256-Pj/lfcQXRWqBOTTWt6+Gk61F9F1UmeCYr+26hGdG974=";
-> -    stripRoot = false;
-> -  };
-> +    runtimeDir = runCommand "helix-runtime" { } (
+## `nixpkgs-review` result
 
-I ended up by using `linkFarm`, I hope it's fine for you :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452358`
+Commit: `e024f029ff51dd544f48778927797866756540c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.home_connect
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
