@@ -1,55 +1,59 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "Antonis Kotronakis" <mail@akotro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tsidp: pass dir flag to avoid state being created in $HOME/.config
-Date: Wed, 15 Oct 2025 12:24:46 +0000
-Message-ID: <452238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tsidp: pass dir flag to avoid state being created in $HOME/.config
+Date: Wed, 15 Oct 2025 12:24:47 +0000
+Message-ID: <452238.patch.fd20b1b44bfe@nixpkgs.nixlore.dev>
+In-Reply-To: <452238@nixpkgs.nixlore.dev>
+References: <452238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452238/commits/fd20b1b44bfe538060477b1888eb0ee5a490b251
 X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids state being created in /var/lib/tsidp/.config/tsnet-tsidp as opposed to just /var/lib/tsidp.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/security/tsidp.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452238
-base-commit: 35f590344ff791e6b1d6d6b8f3523467c9217caf
+diff --git a/nixos/modules/services/security/tsidp.nix b/nixos/modules/services/security/tsidp.nix
+index f79c4eceaf3e..4b854cf183ca 100644
+--- a/nixos/modules/services/security/tsidp.nix
++++ b/nixos/modules/services/security/tsidp.nix
+@@ -23,6 +23,8 @@ let
+     nullOr
+     ;
+ 
++  stateDir = "/var/lib/tsidp";
++
+   cfg = config.services.tsidp;
+ in
+ {
+@@ -154,7 +156,7 @@ in
+         ];
+ 
+         environment = {
+-          HOME = "/var/lib/tsidp";
++          HOME = stateDir;
+           TAILSCALE_USE_WIP_CODE = "1"; # Needed while tsidp is in development (< v1.0.0).
+         };
+ 
+@@ -163,6 +165,7 @@ in
+           ExecStart =
+             let
+               args = lib.cli.toGNUCommandLineShell { mkOptionName = k: "-${k}"; } {
++                dir = stateDir;
+                 hostname = cfg.settings.hostName;
+                 port = cfg.settings.port;
+                 local-port = cfg.settings.localPort;
+@@ -179,8 +182,8 @@ in
+           RestartSec = "15";
+ 
+           DynamicUser = true;
+-          StateDirectory = "tsidp";
+-          WorkingDirectory = "/var/lib/tsidp";
++          StateDirectory = baseNameOf stateDir;
++          WorkingDirectory = stateDir;
+           ReadWritePaths = mkIf (cfg.settings.useLocalTailscaled) [
+             "/var/run/tailscale" # needed due to `ProtectSystem = "strict";`
+             "/var/lib/tailscale"
