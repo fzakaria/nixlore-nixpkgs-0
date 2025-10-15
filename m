@@ -1,15 +1,17 @@
-From: "cmdorexe" <cmdorexe@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1c enterprise client: init at (8.3.27.1606)
-Date: Tue, 14 Oct 2025 20:13:24 +0000
-Message-ID: <447739.c3403453749@nixpkgs.nixlore.dev>
-In-Reply-To: <447739@nixpkgs.nixlore.dev>
-References: <447739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.tuxedo-drivers: 4.12.2 -> 4.13.0
+Date: Wed, 15 Oct 2025 00:11:17 +0000
+Message-ID: <447641.r3337946429@nixpkgs.nixlore.dev>
+In-Reply-To: <447641@nixpkgs.nixlore.dev>
+References: <447641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447739#issuecomment-3403453749
-X-GitHub-Login: cmdorexe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447641#pullrequestreview-3337946429
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to my own NUR.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
