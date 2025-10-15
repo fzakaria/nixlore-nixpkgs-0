@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch: 1.9.3 -> 1.9.4
-Date: Wed, 15 Oct 2025 08:51:26 +0000
-Message-ID: <452065.c3405280793@nixpkgs.nixlore.dev>
-In-Reply-To: <452065@nixpkgs.nixlore.dev>
-References: <452065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-bgp: 0.17.0 -> 0.16.1
+Date: Wed, 15 Oct 2025 08:51:31 +0000
+Message-ID: <452146.c3405281125@nixpkgs.nixlore.dev>
+In-Reply-To: <452146@nixpkgs.nixlore.dev>
+References: <452146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452065#issuecomment-3405280793
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452146#issuecomment-3405281125
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+just a patch for v0.16.0
