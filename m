@@ -1,13 +1,13 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fex: 2509.1 -> 2510
-Date: Wed, 15 Oct 2025 16:26:25 +0000
-Message-ID: <450537.rc2433257362@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 16:29:48 +0000
+Message-ID: <450537.rc2433267656@nixpkgs.nixlore.dev>
 In-Reply-To: <450537.rc2433255756@nixpkgs.nixlore.dev>
 References: <450537@nixpkgs.nixlore.dev> <450537.rc2433255756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450537#discussion_r2433257362
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450537#discussion_r2433267656
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  llvmPackages64 = pkgsCross64.buildPackages.llvmPackages;
 > +
 
-The commit should be just bump version, hash update, `fetchpatch`, patch, I think
+Done
