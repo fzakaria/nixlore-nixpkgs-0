@@ -1,15 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] workflows: move eval from push to queue
-Date: Wed, 15 Oct 2025 11:19:27 +0000
-Message-ID: <452217.merged.1760527167@nixpkgs.nixlore.dev>
-In-Reply-To: <452217@nixpkgs.nixlore.dev>
-References: <452217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.4.6 -> 4.4.7
+Date: Wed, 15 Oct 2025 11:21:55 +0000
+Message-ID: <452202.c3405928676@nixpkgs.nixlore.dev>
+In-Reply-To: <452202@nixpkgs.nixlore.dev>
+References: <452202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452217
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452202#issuecomment-3405928676
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b3d18f10fce9830e7dd934fd7c6aa9a55cefcb75.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452202`
+Commit: [`3eab29cf0d2ceb0d7209ca724c5a1d164cebd2be`](https://github.com/NixOS/nixpkgs/commit/3eab29cf0d2ceb0d7209ca724c5a1d164cebd2be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3eab29cf0d2ceb0d7209ca724c5a1d164cebd2be..pull/452202/head))
+Merge: [`d736c2521eda0fdb00be4d91dc0da0c61e18b686`](https://github.com/NixOS/nixpkgs/commit/d736c2521eda0fdb00be4d91dc0da0c61e18b686)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18526931962
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mastodon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mastodon
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
