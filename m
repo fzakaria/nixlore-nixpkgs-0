@@ -1,42 +1,142 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.transformers: 4.57.0 -> 4.57.1
-Date: Wed, 15 Oct 2025 08:42:56 +0000
-Message-ID: <452194.patch.cc1afe07da10@nixpkgs.nixlore.dev>
-In-Reply-To: <452194@nixpkgs.nixlore.dev>
-References: <452194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: 3.3.6 -> 3.3.7
+Date: Wed, 15 Oct 2025 08:43:59 +0000
+Message-ID: <452186.c3405249742@nixpkgs.nixlore.dev>
+In-Reply-To: <452186@nixpkgs.nixlore.dev>
+References: <452186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452194/commits/cc1afe07da10a9db498c33ac07131e04a2556aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452186#issuecomment-3405249742
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/transformers/compare/v4.57.0...v4.57.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/huggingface/transformers/releases/tag/v4.57.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452186`
+Commit: `443c3caf7ddae9606e6bda736fc2367a2499ce0c`
+
 ---
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 5bcecf117e90..7e0541119a91 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -59,14 +59,14 @@
- 
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.57.0";
-+  version = "4.57.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "transformers";
-     tag = "v${version}";
--    hash = "sha256-S89WMCwo0LRMT7EnRKPZwNqZlpFNilr7nqhhLc+7SgQ=";
-+    hash = "sha256-cdrIoCUoVkMIEcaSZAOx5rN1G0WSGU6A3UM0gDar19I=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 57 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 53 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
