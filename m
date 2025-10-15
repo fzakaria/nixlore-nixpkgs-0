@@ -1,15 +1,16 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdash: init at 0-unstable-2023-06-24
-Date: Sun, 05 Oct 2025 19:39:05 +0000
-Message-ID: <427542.c3369278582@nixpkgs.nixlore.dev>
-In-Reply-To: <427542@nixpkgs.nixlore.dev>
-References: <427542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
+Date: Wed, 15 Oct 2025 19:12:14 +0000
+Message-ID: <427528.c3407894746@nixpkgs.nixlore.dev>
+In-Reply-To: <427528@nixpkgs.nixlore.dev>
+References: <427528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427542#issuecomment-3369278582
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3407894746
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@normalcea thanks for checking, I corrected the homepage info.
+Rebased, fixed merge conflicts and tested everything again.
+I also added a switch to disable the patch from the wpa_supplicant package, just in case.
