@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "RustyNova016" <RustyNova016@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_libressl_4.1.0_=E2=86=92_4.2.0?=
-Date: Wed, 15 Oct 2025 15:18:14 +0000
-Message-ID: <451756.closed.1760541494@nixpkgs.nixlore.dev>
-In-Reply-To: <451756@nixpkgs.nixlore.dev>
-References: <451756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alistral: 0.5.14 -> 0.6.0
+Date: Wed, 15 Oct 2025 15:33:30 +0000
+Message-ID: <452009.r3341055741@nixpkgs.nixlore.dev>
+In-Reply-To: <452009@nixpkgs.nixlore.dev>
+References: <452009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451756
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452009#pullrequestreview-3341055741
+X-GitHub-Login: RustyNova016
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Been extremely busy and couldn't do it myself, but yes, there's no new dependencies so just bump the hash and version
+
+Reviewed-by: RustyNova016 <RustyNova016@users.noreply.github.com>
