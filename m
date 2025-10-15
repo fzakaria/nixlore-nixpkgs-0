@@ -1,21 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "mayersj1" <mayersj1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Wed, 15 Oct 2025 16:39:53 +0000
-Message-ID: <449689.c3407367091@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 20:26:55 +0000
+Message-ID: <449689.c3408147331@nixpkgs.nixlore.dev>
 In-Reply-To: <449689@nixpkgs.nixlore.dev>
 References: <449689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3407367091
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3408147331
+X-GitHub-Login: mayersj1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GBHU753 not sure what you're trying to do there, could you please post the command erroring out? Is the `flake.lock` up to date?
-
-I have tested with the following on a `aarch64-darwin` machine:
-
-```bash
-nix build github:matteo-pacini/nixpkgs/gtk3-clang-fixes-2#gtk3-x11
-```
+can verify that on an M1 on Tahoe 26.0.1, the nix build command above succeeded after two failed attempts due to intermittent test issues in libuv and pytest.
