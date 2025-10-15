@@ -1,15 +1,15 @@
-From: "gotcha" <gotcha@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.6.0 -> 1.11.0
-Date: Wed, 15 Oct 2025 11:42:15 +0000
-Message-ID: <451624.c3405995972@nixpkgs.nixlore.dev>
-In-Reply-To: <451624@nixpkgs.nixlore.dev>
-References: <451624@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.nixos-container
+Date: Wed, 15 Oct 2025 11:56:32 +0000
+Message-ID: <451931.c3406040778@nixpkgs.nixlore.dev>
+In-Reply-To: <451931@nixpkgs.nixlore.dev>
+References: <451931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451624#issuecomment-3405995972
-X-GitHub-Login: gotcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451931#issuecomment-3406040778
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/gotcha/nixpkgs-review-gha/actions/runs/18469810376
+Possible fix in #452218
