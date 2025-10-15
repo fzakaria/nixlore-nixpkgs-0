@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.207.4_=E2=86=92_0.208.4?=
-Date: Wed, 15 Oct 2025 19:16:16 +0000
-Message-ID: <452326.c3407920507@nixpkgs.nixlore.dev>
-In-Reply-To: <452326@nixpkgs.nixlore.dev>
-References: <452326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linphonePackages.bctoolbox: swap `openssl` for `bc-mbedtls`
+Date: Wed, 15 Oct 2025 19:16:59 +0000
+Message-ID: <452342.rc2433684577@nixpkgs.nixlore.dev>
+In-Reply-To: <452342.rc2433680987@nixpkgs.nixlore.dev>
+References: <452342@nixpkgs.nixlore.dev> <452342.rc2433680987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452326#issuecomment-3407920507
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452342#discussion_r2433684577
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates for zed-editor in nixpkgs are done automatically by a bot nowadays, no need to create an issue for it shortly after the release.
+> diff --git a/pkgs/applications/networking/instant-messengers/linphone/bc-mbedtls/default.nix b/pkgs/applications/networking/instant-messengers/linphone/bc-mbedtls/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    perl
+> +    python3
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  postPatch = ''
+> +    rm -rf tests
+
+It's not, just a leftover artifact from me messing around some. If it works for you, I'll clean up the PR and undraft it. Thanks for testing! :)
