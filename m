@@ -1,22 +1,26 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] lomiri.*: Fix CMake 4 compat
-Date: Wed, 15 Oct 2025 07:30:28 +0000
-Message-ID: <450821.rc2431433787@nixpkgs.nixlore.dev>
-In-Reply-To: <450821.rc2430176200@nixpkgs.nixlore.dev>
-References: <450821@nixpkgs.nixlore.dev> <450821.rc2430176200@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 07:31:28 +0000
+Message-ID: <450821.rc2431436626@nixpkgs.nixlore.dev>
+In-Reply-To: <450821.rc2430196545@nixpkgs.nixlore.dev>
+References: <450821@nixpkgs.nixlore.dev> <450821.rc2430196545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2431433787
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450821#discussion_r2431436626
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/process-cpp/package.nix b/pkgs/by-name/pr/process-cpp/package.nix
-> @@ -2,6 +2,7 @@
->    lib,
->    stdenv,
->    fetchFromGitLab,
-> +  fetchpatch2,
+> diff --git a/pkgs/desktops/lomiri/development/trust-store/default.nix b/pkgs/desktops/lomiri/development/trust-store/default.nix
+> @@ -56,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      # Fix compatibility with glog 0.7.x
+>      # Remove when https://gitlab.com/ubports/development/core/trust-store/-/merge_requests/18 merged & in release
+>      ./1001-treewide-Switch-to-glog-CMake-module.patch
+> +
+> +    # Fix compatibility with CMake 4
+> +    # Remove when https://gitlab.com/ubports/development/core/trust-store/-/merge_requests/20 merged & in release
+> +    ./1002-3rd_party-xdg-CMakeLists.txt-Bump-minimum-version-to.patch
+> +    ./1003-CMakeLists.txt-Bump-minimum-version-to-3.10.patch
 
-Emily is pushing for a revert of that documentation in https://github.com/NixOS/nixpkgs/pull/406131#issuecomment-3288561990, but as long as our documentation says `fetchpatch2` i won't block on this.
+Will switch to fetching.
