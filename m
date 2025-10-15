@@ -1,17 +1,29 @@
-From: "staedoix" <staedoix@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware regression: MediaTek mt7921e WiFi broken
-Date: Wed, 15 Oct 2025 21:16:13 +0000
-Message-ID: <444538.c3408318196@nixpkgs.nixlore.dev>
-In-Reply-To: <444538@nixpkgs.nixlore.dev>
-References: <444538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 1.7.8 -> 1.8.4
+Date: Wed, 15 Oct 2025 22:59:21 +0000
+Message-ID: <444162.c3408579412@nixpkgs.nixlore.dev>
+In-Reply-To: <444162@nixpkgs.nixlore.dev>
+References: <444162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444538#issuecomment-3408318196
-X-GitHub-Login: staedoix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444162#issuecomment-3408579412
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can folks affected by this please try https://lore.kernel.org/linux-mediatek/20251009020158.1923429-1-mingyen.hsieh@mediatek.com/T/#u ?
+## `nixpkgs-review` result
 
-That fixes it on thinkpad z16 gen 2 (linux-6.17.2)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444162`
+Commit: `51d178588a4f74315fffa592e3b237597d37b231`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
