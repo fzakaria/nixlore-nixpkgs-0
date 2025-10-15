@@ -1,17 +1,15 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobweb-cli: init at 0.9.21
-Date: Wed, 15 Oct 2025 20:08:51 +0000
-Message-ID: <452229.c3408074066@nixpkgs.nixlore.dev>
-In-Reply-To: <452229@nixpkgs.nixlore.dev>
-References: <452229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.leaone-ble: 0.3.0 -> 1.0.0
+Date: Wed, 15 Oct 2025 20:09:17 +0000
+Message-ID: <452140.merged.1760558957@nixpkgs.nixlore.dev>
+In-Reply-To: <452140@nixpkgs.nixlore.dev>
+References: <452140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#issuecomment-3408074066
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452140
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried it a bit more, and I spotted a caveat - you cannot use `kobweb run` command outside an environment like IntelliJ IDEA's terminal - `kotlinNpmInstall` task complains about inability to use its own distribution of Node. possibly, nix-ifying a Kotlin/JS project and building a FHS environment around it can help, but it still requires some amount of per-project hassle and I didn't try that, so I don't know *for sure*.
-
-it is still incredibly useful! seamless experience while in IDEA and access to project generator are worth inclusion in Nixpkgs in my opinion. 8/10!
+Merged into master as c37bb001d84b78661e8d7d8441ce5843a4df4da8.
