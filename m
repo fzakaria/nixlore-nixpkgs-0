@@ -1,218 +1,224 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.torch-bin: 2.8.0 -> 2.9.0
-Date: Wed, 15 Oct 2025 19:26:54 +0000
-Message-ID: <452357.patch.273bfd7726fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.torchaudio-bin: 2.8.0 -> 2.9.0
+Date: Wed, 15 Oct 2025 19:26:55 +0000
+Message-ID: <452357.patch.2508f47a5b7d@nixpkgs.nixlore.dev>
 In-Reply-To: <452357@nixpkgs.nixlore.dev>
 References: <452357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452357/commits/273bfd7726fcee2d1e61a3f7552be6937b936a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452357/commits/2508f47a5b7d9c2f90222572e0ad2a3dfbc2ab1f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/pytorch/compare/v2.8.0...v2.9.0
+Diff: https://github.com/pytorch/audio/releases/tag/v2.9.0
 
-Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.9.0
+Changelog: https://github.com/pytorch/audio/compare/v2.8.0...v2.9.0
 ---
- .../torch/bin/binary-hashes.nix               | 100 +++++++++---------
- .../python-modules/torch/bin/default.nix      |   5 +-
- .../python-modules/torch/bin/prefetch.sh      |   6 +-
- 3 files changed, 56 insertions(+), 55 deletions(-)
+ .../python-modules/torchaudio/bin.nix         |  10 +-
+ .../torchaudio/binary-hashes.nix              | 100 +++++++++---------
+ .../python-modules/torchaudio/prefetch.sh     |   8 +-
+ 3 files changed, 56 insertions(+), 62 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/bin/binary-hashes.nix b/pkgs/development/python-modules/torch/bin/binary-hashes.nix
-index 8001f6822c03..7004610a6ce2 100644
---- a/pkgs/development/python-modules/torch/bin/binary-hashes.nix
-+++ b/pkgs/development/python-modules/torch/bin/binary-hashes.nix
+diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
+index 5334f94ffd81..015521331382 100644
+--- a/pkgs/development/python-modules/torchaudio/bin.nix
++++ b/pkgs/development/python-modules/torchaudio/bin.nix
+@@ -22,7 +22,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "torchaudio";
+-  version = "2.8.0";
++  version = "2.9.0";
+   format = "wheel";
+ 
+   src =
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     in
+     fetchurl srcs;
+ 
+-  disabled = (pythonOlder "3.9") || (pythonAtLeast "3.14");
++  disabled = (pythonOlder "3.10") || (pythonAtLeast "3.15");
+ 
+   buildInputs = [
+     # We need to patch lib/torio/_torio_ffmpeg6
+@@ -64,12 +64,6 @@ buildPythonPackage rec {
+     addAutoPatchelfSearchPath "${torch-bin}/${python.sitePackages}/torch"
+   '';
+ 
+-  preFixup = ''
+-    # TorchAudio loads the newest FFmpeg that works, so get rid of the
+-    # old ones.
+-    rm $out/${python.sitePackages}/torio/lib/{lib,_}torio_ffmpeg{4,5}.*
+-  '';
+-
+   # The wheel-binary is not stripped to avoid the error of `ImportError: libtorch_cuda_cpp.so: ELF load command address/offset not properly aligned.`.
+   dontStrip = true;
+ 
+diff --git a/pkgs/development/python-modules/torchaudio/binary-hashes.nix b/pkgs/development/python-modules/torchaudio/binary-hashes.nix
+index f0bb5feaa82b..c17b723dbd6d 100644
+--- a/pkgs/development/python-modules/torchaudio/binary-hashes.nix
++++ b/pkgs/development/python-modules/torchaudio/binary-hashes.nix
 @@ -7,81 +7,81 @@
  
  version:
  builtins.getAttr version {
 -  "2.8.0" = {
 -    x86_64-linux-39 = {
--      name = "torch-2.8.0-cp39-cp39-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp39-cp39-manylinux_2_28_x86_64.whl";
--      hash = "sha256-uTV6h1laPXsqVlumArlzkqN8VvC4VpjwzPCixY++9ew=";
+-      name = "torchaudio-2.8.0-cp39-cp39-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp39-cp39-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-2QZsae7B8pPC/wqAW/UEc3OQzL9rd8jmfa+DTbhv2kU=";
 -    };
 +  "2.9.0" = {
      x86_64-linux-310 = {
--      name = "torch-2.8.0-cp310-cp310-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
--      hash = "sha256-DJaZnRXPHxPdfJE+CyGpo1VTjmz8EIYaFxWDICkvWVQ=";
-+      name = "torch-2.9.0-cp310-cp310-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-gWVAKG/OJFqK85BKGUqDr5ySkq10Uut5Fgt6Oxzvt+M=";
+-      name = "torchaudio-2.8.0-cp310-cp310-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-oBYelShaC3Ft4hD+4DkhUdYB59o8yGWVAI2Car/0iow=";
++      name = "torchaudio-2.9.0-cp310-cp310-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
++      hash = "sha256-LZJPa5GaJYQe7bo6eSGzjjuri4ayzyOEHjMGM9wuxN8=";
      };
      x86_64-linux-311 = {
--      name = "torch-2.8.0-cp311-cp311-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
--      hash = "sha256-A5udzda9uqEKilzWviLEyz41iaNB5fkEy7Vxyij1W+0=";
-+      name = "torch-2.9.0-cp311-cp311-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-6XwmRHjJ/Ej5GDJ0nZYPHjSa6yFCJOvmX7CUNd1kxZo=";
+-      name = "torchaudio-2.8.0-cp311-cp311-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-9ECd9WfQcjp6OonTLHVSoX4P9vE36iag0mjGZSWbKZU=";
++      name = "torchaudio-2.9.0-cp311-cp311-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
++      hash = "sha256-sPBN7JEXd5pjd8VQHIb8BppCevACyF8IRpQ9aEu6LyM=";
      };
      x86_64-linux-312 = {
--      name = "torch-2.8.0-cp312-cp312-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
--      hash = "sha256-Q1T8Bbt5sgjWmVoEyhzu9qlUexxDNENVdDU9OBxVCHw=";
-+      name = "torch-2.9.0-cp312-cp312-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-h8YtO5XxoicL0Rbb1H3FFcCyA1B2+7SgO0Nl6iieicQ=";
+-      name = "torchaudio-2.8.0-cp312-cp312-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-FFuKDCHPyqFwXGcXPF1DkIfg4SDV2pvDRHRvk3kB0kM=";
++      name = "torchaudio-2.9.0-cp312-cp312-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
++      hash = "sha256-/4OLMXG+bvTkVk4oFFM4FiQqbb6khRezcieFaHFpN2s=";
      };
      x86_64-linux-313 = {
--      name = "torch-2.8.0-cp313-cp313-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
--      hash = "sha256-OoUjaaON7DQ9RezQvDZg95uIoj4Mh40YcH98E79JU48=";
-+      name = "torch-2.9.0-cp313-cp313-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-l97wCH+O8XG5AC6lALr/3UQMe91VnCPDi7+HgbZ+k2Q=";
+-      name = "torchaudio-2.8.0-cp313-cp313-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-QQu46kYiXv5ljl0no4AsGBoiVZEwA2IaXSWlGsqAGNk=";
++      name = "torchaudio-2.9.0-cp313-cp313-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
++      hash = "sha256-6nanCKWpSlxsu/MinlhIMCaLR2X7Aa6CMPG2dEJTog8=";
      };
 -    aarch64-darwin-39 = {
--      name = "torch-2.8.0-cp39-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp39-none-macosx_11_0_arm64.whl";
--      hash = "sha256-a+wfJAlodJ4ju7fqj2YXoI/D2xtMdmtczq34ootBl9k=";
+-      name = "torchaudio-2.8.0-cp39-cp39-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp39-cp39-macosx_11_0_arm64.whl";
+-      hash = "sha256-UiKJ4s1X55QB/VzK6bG8D/LkfzUpCSrfWs9XQn6gxqk=";
 +    x86_64-linux-314 = {
-+      name = "torch-2.9.0-cp314-cp314-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp314-cp314-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-VaIYTtifISC8HiyIfumOUoDe5IvDMOnf4paqE1o3D30=";
++      name = "torchaudio-2.9.0-cp314-cp314-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp314-cp314-manylinux_2_28_x86_64.whl";
++      hash = "sha256-NnfCCwl7w1/DLspPPwon5rTT7nyKYuuiaj51SaOofWw=";
      };
      aarch64-darwin-310 = {
--      name = "torch-2.8.0-cp310-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp310-none-macosx_11_0_arm64.whl";
--      hash = "sha256-pGe0n+iTpqbM6J467lVu39xkpyLXGV/f3XXOyd6hN3k=";
-+      name = "torch-2.9.0-cp310-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0-cp310-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-WUhBk7ASmb9mlSBQWnKynVmgAorkxtlfSSk48YZZIgg=";
+-      name = "torchaudio-2.8.0-cp310-cp310-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp310-cp310-macosx_11_0_arm64.whl";
+-      hash = "sha256-wvRM8nn2c8/N2PV2w0nu6L7fjKqzUaXdeLMpcMw0ohI=";
++      name = "torchaudio-2.9.0-cp310-cp310-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp310-cp310-macosx_11_0_arm64.whl";
++      hash = "sha256-IU0ui+wrIErD9VLz3OrlFVDgapHFhj1dw0HYFpHvZV4=";
      };
      aarch64-darwin-311 = {
--      name = "torch-2.8.0-cp311-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp311-none-macosx_11_0_arm64.whl";
--      hash = "sha256-PQUBfRm8mXQSiORYiIKDpEsO6IHVPwX3L4sc/qiZgSI=";
-+      name = "torch-2.9.0-cp311-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0-cp311-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-qkSDYCWGzJo10c8zdxqZd/BfZCuRYVGKKJ42VIoLd8I=";
+-      name = "torchaudio-2.8.0-cp311-cp311-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp311-cp311-macosx_11_0_arm64.whl";
+-      hash = "sha256-ySdoV9JBxt4levdlwPUfwBGvOMtyVAFJUSGygJEwB88=";
++      name = "torchaudio-2.9.0-cp311-cp311-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp311-cp311-macosx_11_0_arm64.whl";
++      hash = "sha256-Zi60mrJeGitzZ7sHKorQXIpLZQ675wkKWvGh6x1Adnw=";
      };
      aarch64-darwin-312 = {
--      name = "torch-2.8.0-cp312-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp312-none-macosx_11_0_arm64.whl";
--      hash = "sha256-pHt5hr7j9hrSF9ioziRgWAmrQluvNJ+X3nWIFe3S71Q=";
-+      name = "torch-2.9.0-cp312-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0-cp312-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-TeDtjLxFelBtvKQDduIGop7+4QdWoA8fNAS/Z61zfQQ=";
+-      name = "torchaudio-2.8.0-cp312-cp312-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp312-cp312-macosx_11_0_arm64.whl";
+-      hash = "sha256-3e+UvxgeZEfLsF84vqyo9sW7jSud3O0ao0UgJbn8cNM=";
++      name = "torchaudio-2.9.0-cp312-cp312-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp312-cp312-macosx_11_0_arm64.whl";
++      hash = "sha256-q0y8zP2HOw+0H8s5yYaeWe+Eu5Wwk/b1ji0FFyp1ANI=";
      };
      aarch64-darwin-313 = {
--      name = "torch-2.8.0-cp313-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0-cp313-none-macosx_11_0_arm64.whl";
--      hash = "sha256-BX79MKZ3jS7l4jdM1jpj9jMRqm8zMh5ifGVd9gq905A=";
-+      name = "torch-2.9.0-cp313-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0-cp313-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-4kg22Wi1TvTfsFWUABphlYcRrJIkAmKR5OP5L4Om/X8=";
+-      name = "torchaudio-2.8.0-cp313-cp313-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp313-cp313-macosx_11_0_arm64.whl";
+-      hash = "sha256-+FHTLpTKBeRw8MYOJXJuweDrccsspaAga3/QMnLMw8g=";
++      name = "torchaudio-2.9.0-cp313-cp313-macosx_12_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp313-cp313-macosx_12_0_arm64.whl";
++      hash = "sha256-VUnCXbTC2jBuF56aqZmA5/WxgmqNLX3ggSXzlDpWILI=";
      };
 -    aarch64-linux-39 = {
--      name = "torch-2.8.0-cp39-cp39-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp39-cp39-manylinux_2_28_aarch64.whl";
--      hash = "sha256-6si371x8oQba7F6CnfqMpWykdgHbE7QC0mCIYa06uSY=";
+-      name = "torchaudio-2.8.0-cp39-cp39-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp39-cp39-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-739/+oKLjYul06VpuCX8BGlojh6JYr9ld9U4vYrxOH0=";
 +    aarch64-darwin-314 = {
-+      name = "torch-2.9.0-cp314-cp314-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0-cp314-cp314-macosx_11_0_arm64.whl";
-+      hash = "sha256-2OKrf4YBAzC9zDnIsseVWQzHXjffSCPNruLJjW4/9KM=";
++      name = "torchaudio-2.9.0-cp314-cp314-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp314-cp314-macosx_11_0_arm64.whl";
++      hash = "sha256-P6QUR6IRA/zekwtK0r0mNFZaC+z/GlQlU1tPARbA1d8=";
      };
      aarch64-linux-310 = {
--      name = "torch-2.8.0-cp310-cp310-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
--      hash = "sha256-shSYWLg0Cu6x8wVuC/9bgrluQ7WW/kmp26MYRSImEhM=";
-+      name = "torch-2.9.0-cp310-cp310-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-siR5LqVntSx/HOHXiVZ/aSDgb9OzOfoeGwWUiEX3g60=";
+-      name = "torchaudio-2.8.0-cp310-cp310-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp310-cp310-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-08G4WyagmDLROfbW2mtmyutR0uFuCPhYdmXESp4aqPk=";
++      name = "torchaudio-2.9.0-cp310-cp310-manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp310-cp310-manylinux_2_28_aarch64.whl";
++      hash = "sha256-HoTkX3S/WyCLXOWbNvJuweX2NZZULD6+5u3q34XnNWM=";
      };
      aarch64-linux-311 = {
--      name = "torch-2.8.0-cp311-cp311-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
--      hash = "sha256-aAEp797uw9tdo/iO5dKMGx4QO3dK70D51jjizOj42Ng=";
-+      name = "torch-2.9.0-cp311-cp311-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-2nc0HMq6MXYtkjiwlCwWXEWComgY8wRbBSs5zr3XrZ0=";
+-      name = "torchaudio-2.8.0-cp311-cp311-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp311-cp311-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-RXPGBClQwgJ442CKmjgFC6C8cuAEnhu/0knK+FmoAps=";
++      name = "torchaudio-2.9.0-cp311-cp311-manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp311-cp311-manylinux_2_28_aarch64.whl";
++      hash = "sha256-kU8UCBQr3tocqfg03QSWdiX8zHWJO9FQSgGKE6BPG2Y=";
      };
      aarch64-linux-312 = {
--      name = "torch-2.8.0-cp312-cp312-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
--      hash = "sha256-YQ9gDBAjhuWBMn1e/BjA1u3suYILQUDSYWM1SpnNgA0=";
-+      name = "torch-2.9.0-cp312-cp312-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-OmUUNK4SSLBWjBK1+eOsyJQusoN42dBKeTApOLaMbyQ=";
+-      name = "torchaudio-2.8.0-cp312-cp312-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp312-cp312-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-hi4uQL8J2GXl3wgKhMGjm7zvQOQxQPSxc36zo4nTs48=";
++      name = "torchaudio-2.9.0-cp312-cp312-manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp312-cp312-manylinux_2_28_aarch64.whl";
++      hash = "sha256-f5M4i25TbBTWAVtvdSd6i0XvxTL2GzWtwe0GyYqGAD4=";
      };
      aarch64-linux-313 = {
--      name = "torch-2.8.0-cp313-cp313-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
--      hash = "sha256-pQZLXiN3LI0WQGjMfBLgGnX697lI7NlaDUAH10h+XyU=";
-+      name = "torch-2.9.0-cp313-cp313-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-vkQ42NrX8NWl5U8P7viok0RolOyH8QK7HYLcxFGFQuQ=";
+-      name = "torchaudio-2.8.0-cp313-cp313-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.8.0-cp313-cp313-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-CVNam3J8B5PNB8Gs6Z8/NTYmKBvMPjDC8jFOPrydP5Y=";
++      name = "torchaudio-2.9.0-cp313-cp313-manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp313-cp313-manylinux_2_28_aarch64.whl";
++      hash = "sha256-HrDR2sjO+8SlSvshqscqHCWpH3Ppw72F9mhJMKShvl0=";
 +    };
 +    aarch64-linux-314 = {
-+      name = "torch-2.9.0-cp314-cp314-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.9.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-RKrbc1d01KmVJdLsKRJrIwFsRKB7As5sI336YaIj3VI=";
++      name = "torchaudio-2.9.0-cp314-cp314-manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-2.9.0-cp314-cp314-manylinux_2_28_aarch64.whl";
++      hash = "sha256-afRvIb1n6QreM6fQ8M+YJwzWG5j1+CSdOJO+Chaz4x8=";
      };
    };
  }
-diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
-index a24774985149..ace16c5c8c5d 100644
---- a/pkgs/development/python-modules/torch/bin/default.nix
-+++ b/pkgs/development/python-modules/torch/bin/default.nix
-@@ -34,7 +34,7 @@ let
-   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-   srcs = import ./binary-hashes.nix version;
-   unsupported = throw "Unsupported system";
--  version = "2.8.0";
-+  version = "2.9.0";
- in
- buildPythonPackage {
-   inherit version;
-@@ -44,7 +44,7 @@ buildPythonPackage {
- 
-   format = "wheel";
- 
--  disabled = (pythonOlder "3.9") || (pythonAtLeast "3.14");
-+  disabled = (pythonOlder "3.10") || (pythonAtLeast "3.15");
- 
-   src = fetchurl srcs."${stdenv.system}-${pyVerNoDot}" or unsupported;
- 
-@@ -72,6 +72,7 @@ buildPythonPackage {
-       libcusolver
-       libcusparse
-       libcusparse_lt
-+      libnvshmem
-       nccl
-     ]
-   );
-diff --git a/pkgs/development/python-modules/torch/bin/prefetch.sh b/pkgs/development/python-modules/torch/bin/prefetch.sh
-index bfb942c2cad2..354d28362a90 100755
---- a/pkgs/development/python-modules/torch/bin/prefetch.sh
-+++ b/pkgs/development/python-modules/torch/bin/prefetch.sh
+diff --git a/pkgs/development/python-modules/torchaudio/prefetch.sh b/pkgs/development/python-modules/torchaudio/prefetch.sh
+index b3c22e498664..4b289f99bb31 100755
+--- a/pkgs/development/python-modules/torchaudio/prefetch.sh
++++ b/pkgs/development/python-modules/torchaudio/prefetch.sh
 @@ -11,21 +11,21 @@ linux_cpu_bucket="https://download.pytorch.org/whl/cpu"
  darwin_bucket="https://download.pytorch.org/whl/cpu"
  
  url_and_key_list=(
--    "x86_64-linux-39 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp39-cp39-manylinux_2_28_x86_64.whl torch-${version}-cp39-cp39-linux_x86_64.whl"
-     "x86_64-linux-310 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp310-cp310-manylinux_2_28_x86_64.whl torch-${version}-cp310-cp310-linux_x86_64.whl"
-     "x86_64-linux-311 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp311-cp311-manylinux_2_28_x86_64.whl torch-${version}-cp311-cp311-linux_x86_64.whl"
-     "x86_64-linux-312 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp312-cp312-manylinux_2_28_x86_64.whl torch-${version}-cp312-cp312-linux_x86_64.whl"
-     "x86_64-linux-313 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp313-cp313-manylinux_2_28_x86_64.whl torch-${version}-cp313-cp313-linux_x86_64.whl"
--    "aarch64-darwin-39 $darwin_bucket/torch-${version}-cp39-none-macosx_11_0_arm64.whl torch-${version}-cp39-none-macosx_11_0_arm64.whl"
-+    "x86_64-linux-314 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp314-cp314-manylinux_2_28_x86_64.whl torch-${version}-cp314-cp314-linux_x86_64.whl"
-     "aarch64-darwin-310 $darwin_bucket/torch-${version}-cp310-none-macosx_11_0_arm64.whl torch-${version}-cp310-none-macosx_11_0_arm64.whl"
-     "aarch64-darwin-311 $darwin_bucket/torch-${version}-cp311-none-macosx_11_0_arm64.whl torch-${version}-cp311-none-macosx_11_0_arm64.whl"
-     "aarch64-darwin-312 $darwin_bucket/torch-${version}-cp312-none-macosx_11_0_arm64.whl torch-${version}-cp312-none-macosx_11_0_arm64.whl"
-     "aarch64-darwin-313 $darwin_bucket/torch-${version}-cp313-none-macosx_11_0_arm64.whl torch-${version}-cp313-none-macosx_11_0_arm64.whl"
--    "aarch64-linux-39 $linux_cpu_bucket/torch-${version}%2Bcpu-cp39-cp39-manylinux_2_28_aarch64.whl torch-${version}-cp39-cp39-manylinux_2_28_aarch64.whl"
-+    "aarch64-darwin-314 $darwin_bucket/torch-${version}-cp314-cp314-macosx_11_0_arm64.whl torch-${version}-cp314-cp314-macosx_11_0_arm64.whl"
-     "aarch64-linux-310 $linux_cpu_bucket/torch-${version}%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl torch-${version}-cp310-cp310-manylinux_2_28_aarch64.whl"
-     "aarch64-linux-311 $linux_cpu_bucket/torch-${version}%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl torch-${version}-cp311-cp311-manylinux_2_28_aarch64.whl"
-     "aarch64-linux-312 $linux_cpu_bucket/torch-${version}%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl torch-${version}-cp312-cp312-manylinux_2_28_aarch64.whl"
-     "aarch64-linux-313 $linux_cpu_bucket/torch-${version}%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl torch-${version}-cp313-cp313-manylinux_2_28_aarch64.whl"
-+    "aarch64-linux-314 $linux_cpu_bucket/torch-${version}%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl torch-${version}-cp314-cp314-manylinux_2_28_aarch64.whl"
+-    "x86_64-linux-39 $linux_cuda_bucket/torchaudio-${version}%2B${linux_cuda_version}-cp39-cp39-manylinux_2_28_x86_64.whl torchaudio-${version}-cp39-cp39-linux_x86_64.whl"
+     "x86_64-linux-310 $linux_cuda_bucket/torchaudio-${version}%2B${linux_cuda_version}-cp310-cp310-manylinux_2_28_x86_64.whl torchaudio-${version}-cp310-cp310-linux_x86_64.whl"
+     "x86_64-linux-311 $linux_cuda_bucket/torchaudio-${version}%2B${linux_cuda_version}-cp311-cp311-manylinux_2_28_x86_64.whl torchaudio-${version}-cp311-cp311-linux_x86_64.whl"
+     "x86_64-linux-312 $linux_cuda_bucket/torchaudio-${version}%2B${linux_cuda_version}-cp312-cp312-manylinux_2_28_x86_64.whl torchaudio-${version}-cp312-cp312-linux_x86_64.whl"
+     "x86_64-linux-313 $linux_cuda_bucket/torchaudio-${version}%2B${linux_cuda_version}-cp313-cp313-manylinux_2_28_x86_64.whl torchaudio-${version}-cp313-cp313-linux_x86_64.whl"
+-    "aarch64-darwin-39 $darwin_bucket/torchaudio-${version}-cp39-cp39-macosx_11_0_arm64.whl torchaudio-${version}-cp39-cp39-macosx_11_0_arm64.whl"
++    "x86_64-linux-314 $linux_cuda_bucket/torchaudio-${version}%2B${linux_cuda_version}-cp314-cp314-manylinux_2_28_x86_64.whl torchaudio-${version}-cp314-cp314-linux_x86_64.whl"
+     "aarch64-darwin-310 $darwin_bucket/torchaudio-${version}-cp310-cp310-macosx_11_0_arm64.whl torchaudio-${version}-cp310-cp310-macosx_11_0_arm64.whl"
+     "aarch64-darwin-311 $darwin_bucket/torchaudio-${version}-cp311-cp311-macosx_11_0_arm64.whl torchaudio-${version}-cp311-cp311-macosx_11_0_arm64.whl"
+     "aarch64-darwin-312 $darwin_bucket/torchaudio-${version}-cp312-cp312-macosx_11_0_arm64.whl torchaudio-${version}-cp312-cp312-macosx_11_0_arm64.whl"
+-    "aarch64-darwin-313 $darwin_bucket/torchaudio-${version}-cp313-cp313-macosx_11_0_arm64.whl torchaudio-${version}-cp313-cp313-macosx_11_0_arm64.whl"
+-    "aarch64-linux-39 $linux_cpu_bucket/torchaudio-${version}-cp39-cp39-manylinux_2_28_aarch64.whl torchaudio-${version}-cp39-cp39-manylinux2014_aarch64.whl"
++    "aarch64-darwin-313 $darwin_bucket/torchaudio-${version}-cp313-cp313-macosx_12_0_arm64.whl torchaudio-${version}-cp313-cp313-macosx_12_0_arm64.whl"
++    "aarch64-darwin-314 $darwin_bucket/torchaudio-${version}-cp314-cp314-macosx_11_0_arm64.whl torchaudio-${version}-cp314-cp314-macosx_11_0_arm64.whl"
+     "aarch64-linux-310 $linux_cpu_bucket/torchaudio-${version}-cp310-cp310-manylinux_2_28_aarch64.whl torchaudio-${version}-cp310-cp310-manylinux2014_aarch64.whl"
+     "aarch64-linux-311 $linux_cpu_bucket/torchaudio-${version}-cp311-cp311-manylinux_2_28_aarch64.whl torchaudio-${version}-cp311-cp311-manylinux2014_aarch64.whl"
+     "aarch64-linux-312 $linux_cpu_bucket/torchaudio-${version}-cp312-cp312-manylinux_2_28_aarch64.whl torchaudio-${version}-cp312-cp312-manylinux2014_aarch64.whl"
+     "aarch64-linux-313 $linux_cpu_bucket/torchaudio-${version}-cp313-cp313-manylinux_2_28_aarch64.whl torchaudio-${version}-cp313-cp313-manylinux2014_aarch64.whl"
++    "aarch64-linux-314 $linux_cpu_bucket/torchaudio-${version}-cp314-cp314-manylinux_2_28_aarch64.whl torchaudio-${version}-cp314-cp314-manylinux2014_aarch64.whl"
  )
  
- hashfile="binary-hashes-$version.nix"
+ hashfile=binary-hashes-"$version".nix
