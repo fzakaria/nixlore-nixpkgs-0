@@ -1,38 +1,27 @@
-From: "andre4ik3" <andre4ik3@fastmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit: 348 -> 349
-Date: Wed, 15 Oct 2025 17:19:50 +0000
-Message-ID: <452319.patch.c446e3344cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <452319@nixpkgs.nixlore.dev>
-References: <452319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sv-lang: 7.0 -> 9.1
+Date: Wed, 15 Oct 2025 17:20:05 +0000
+Message-ID: <452145.rc2433399324@nixpkgs.nixlore.dev>
+In-Reply-To: <452145.rc2431595655@nixpkgs.nixlore.dev>
+References: <452145@nixpkgs.nixlore.dev> <452145.rc2431595655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452319/commits/c446e3344cd4ad6a6cc5dc1773c46dc573646077
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452145#discussion_r2433399324
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
+> @@ -13,18 +13,19 @@
+> [...]
+>    };
+>  
+>    postPatch = ''
+> -    substituteInPlace external/CMakeLists.txt \
+> -      --replace-fail 'set(mimalloc_min_version "2.1")' 'set(mimalloc_min_version "${lib.versions.majorMinor mimalloc.version}")'
+> +    substituteInPlace external/CMakeLists.txt --replace-fail \
+> +      'set(mimalloc_min_version "2.2")' \
+> +      'set(mimalloc_min_version "${lib.versions.majorMinor mimalloc.version}")'
 
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 7f93bbd32809..add9765fa17e 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -44,13 +44,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit";
--  version = "348";
-+  version = "349";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
-     tag = finalAttrs.version;
--    hash = "sha256-JO+tHrG1fxfDRdGHIDZ6TBLug/6p/vB8RkxC9TLoOuk=";
-+    hash = "sha256-MfZPT0gY3G4Tkp2TQN7HZVgy1oiJU9zrIzaLU8r9FjU=";
-     fetchSubmodules = true;
-   };
- 
+Yea sure thing.  I'll do it when I get out of class.
