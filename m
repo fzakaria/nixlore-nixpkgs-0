@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.9.85 -> 0.9.86
-Date: Wed, 15 Oct 2025 20:05:00 +0000
-Message-ID: <451974.r3342049391@nixpkgs.nixlore.dev>
-In-Reply-To: <451974@nixpkgs.nixlore.dev>
-References: <451974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libbs: 2.16.4 -> 2.16.5
+Date: Wed, 15 Oct 2025 20:09:17 +0000
+Message-ID: <452032.merged.1760558957@nixpkgs.nixlore.dev>
+In-Reply-To: <452032@nixpkgs.nixlore.dev>
+References: <452032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451974#pullrequestreview-3342049391
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452032
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The per-book background image was a bit finnicky with global settings, but it's not a big deal. Aside from that this looks good.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as 56b959d5e62e2c3aecdcee5a4480acf4e8a50b2a.
