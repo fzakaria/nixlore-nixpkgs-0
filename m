@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pigpio: fix after cmake update
-Date: Wed, 15 Oct 2025 17:25:45 +0000
-Message-ID: <452193.c3407521715@nixpkgs.nixlore.dev>
-In-Reply-To: <452193@nixpkgs.nixlore.dev>
-References: <452193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 348 -> 349
+Date: Wed, 15 Oct 2025 17:26:10 +0000
+Message-ID: <452319.c3407523005@nixpkgs.nixlore.dev>
+In-Reply-To: <452319@nixpkgs.nixlore.dev>
+References: <452319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452193#issuecomment-3407521715
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452319#issuecomment-3407523005
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please read:
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452319`
+Commit: `c446e3344cd4ad6a6cc5dc1773c46dc573646077`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cockpit
