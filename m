@@ -1,15 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dislocker: 0.7.3 -> 0.7.3-unstable-2025-09-07
-Date: Wed, 15 Oct 2025 08:09:54 +0000
-Message-ID: <451778.c3405105399@nixpkgs.nixlore.dev>
-In-Reply-To: <451778@nixpkgs.nixlore.dev>
-References: <451778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] imagemagick: 7.1.2-5 -> 7.1.2-6
+Date: Wed, 15 Oct 2025 08:12:45 +0000
+Message-ID: <451988.merged.1760515965@nixpkgs.nixlore.dev>
+In-Reply-To: <451988@nixpkgs.nixlore.dev>
+References: <451988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451778#issuecomment-3405105399
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451988
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased to the latest master now the aarch64-darwin check has passed.
+Merged into release-25.05 as d89c4331e47058fe03e4a28ca1e0abc0cee9e19c.
