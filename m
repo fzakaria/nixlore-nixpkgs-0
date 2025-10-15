@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
-Date: Wed, 15 Oct 2025 15:49:04 +0000
-Message-ID: <450602.rc2433108713@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 16:01:07 +0000
+Message-ID: <450602.rc2433161218@nixpkgs.nixlore.dev>
 In-Reply-To: <450602.patch.447150af5019@nixpkgs.nixlore.dev>
 References: <450602@nixpkgs.nixlore.dev> <450602.patch.447150af5019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2433108713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2433161218
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +        # won't be needed at all.
 > +        doInstallCheck = false;
 
-I've tested this against a project where I use `keymap-drawer`: https://github.com/MattSturgeon/glove80-config/pull/25
+What are your thoughts on:
+```suggestion
+        nativeInstallCheckInputs = [ ];
+```
+?
 
-Everything seems to be working, AFAICT.
+In my mind this may be better, because it still runs the pythonImportsCheck. It'd also run other checks like versionCheckHook, if they were ever configured.[^1]
+
+(I've tested locally that this still builds.)
+
+[^1]: well, I guess that's only half-true. If additional hooks or inputs are needed they'd need to be added back by the override. But this is irrelevant for the current package.
