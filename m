@@ -1,17 +1,20 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scooter: 0.8.1 -> 0.8.2
-Date: Wed, 15 Oct 2025 05:12:51 +0000
-Message-ID: <452116.r3338386125@nixpkgs.nixlore.dev>
-In-Reply-To: <452116@nixpkgs.nixlore.dev>
-References: <452116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] matrix-synapse: 1.139.2 -> 1.140.0
+Date: Wed, 15 Oct 2025 05:13:59 +0000
+Message-ID: <452162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452116#pullrequestreview-3338386125
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #451990.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452162
+base-commit: 89a85625286d25affb037563fd40d12a0fa3661f
