@@ -1,141 +1,270 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rclone-browser: move to pkgs/by-name
-Date: Wed, 15 Oct 2025 18:03:38 +0000
-Message-ID: <452329.patch.1b168e31013d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rclone: move to pkgs/by-name
+Date: Wed, 15 Oct 2025 18:03:39 +0000
+Message-ID: <452329.patch.3de7554e67cd@nixpkgs.nixlore.dev>
 In-Reply-To: <452329@nixpkgs.nixlore.dev>
 References: <452329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452329/commits/1b168e31013d222969f2b9758a6806d38b9e9d2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452329/commits/3de7554e67cde1066ff8408790a4aaa89617d7af
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/sync/rclone/browser.nix        | 48 -------------------
- pkgs/by-name/rc/rclone-browser/package.nix    | 47 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 47 insertions(+), 50 deletions(-)
- delete mode 100644 pkgs/applications/networking/sync/rclone/browser.nix
- create mode 100644 pkgs/by-name/rc/rclone-browser/package.nix
+ .../networking/sync/rclone/default.nix        | 112 ------------------
+ pkgs/by-name/rc/rclone/package.nix            | 112 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 112 insertions(+), 114 deletions(-)
+ delete mode 100644 pkgs/applications/networking/sync/rclone/default.nix
+ create mode 100644 pkgs/by-name/rc/rclone/package.nix
 
-diff --git a/pkgs/applications/networking/sync/rclone/browser.nix b/pkgs/applications/networking/sync/rclone/browser.nix
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
 deleted file mode 100644
-index a6f1316c764c..000000000000
---- a/pkgs/applications/networking/sync/rclone/browser.nix
+index fa6fa70030d6..000000000000
+--- a/pkgs/applications/networking/sync/rclone/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,112 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  buildGoModule,
 -  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--  wrapQtAppsHook,
--  qtbase,
+-  buildPackages,
+-  installShellFiles,
+-  versionCheckHook,
+-  makeWrapper,
+-  enableCmount ? true,
+-  fuse,
+-  fuse3,
+-  macfuse-stubs,
+-  librclone,
+-  nix-update-script,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "rclone-browser";
--  version = "1.8.0";
+-buildGoModule rec {
+-  pname = "rclone";
+-  version = "1.71.1";
+-
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
 -
 -  src = fetchFromGitHub {
--    owner = "kapitainsky";
--    repo = "RcloneBrowser";
--    tag = version;
--    hash = "sha256-Y0QFzpvAV01k9fYN5iMpxd8A+ThLePDtxdG7eX2bk5E=";
+-    owner = "rclone";
+-    repo = "rclone";
+-    tag = "v${version}";
+-    hash = "sha256-CvU07yzqBtQVjNtwnOLnSwULNkDMSmNTNyLFpDYy/w4=";
 -  };
 -
--  patches = [
--    # patch for Qt 5.15, https://github.com/kapitainsky/RcloneBrowser/pull/126
--    (fetchpatch {
--      url = "https://github.com/kapitainsky/RcloneBrowser/commit/ce9cf52e9c584a2cc85a5fa814b0fd7fa9cf0152.patch";
--      hash = "sha256-iAEeYDqW//CvSsu7j0B+aLMeIgr3NiKT2vVgVakTpFo=";
--    })
--  ];
+-  vendorHash = "sha256-Hapwa+WYz6a22HauRjRUl7q0ZlwR/j/zwex0VebgC+g=";
+-
+-  subPackages = [ "." ];
 -
 -  nativeBuildInputs = [
--    cmake
--    wrapQtAppsHook
+-    installShellFiles
+-    makeWrapper
 -  ];
 -
--  cmakeFlags = [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.10" ];
+-  buildInputs = lib.optional enableCmount (
+-    if stdenv.hostPlatform.isDarwin then macfuse-stubs else fuse
+-  );
 -
--  buildInputs = [ qtbase ];
+-  tags = lib.optionals enableCmount [ "cmount" ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/rclone/rclone/fs.Version=${src.tag}"
+-  ];
+-
+-  postConfigure = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    substituteInPlace vendor/github.com/winfsp/cgofuse/fuse/host_cgo.go \
+-        --replace-fail '"libfuse.so.2"' '"${lib.getLib fuse}/lib/libfuse.so.2"'
+-  '';
+-
+-  postInstall =
+-    let
+-      rcloneBin =
+-        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
+-          "$out"
+-        else
+-          lib.getBin buildPackages.rclone;
+-    in
+-    ''
+-      installManPage rclone.1
+-      for shell in bash zsh fish; do
+-        ${rcloneBin}/bin/rclone genautocomplete $shell rclone.$shell
+-        installShellCompletion rclone.$shell
+-      done
+-
+-      # filesystem helpers
+-      ln -s $out/bin/rclone $out/bin/rclonefs
+-      ln -s $out/bin/rclone $out/bin/mount.rclone
+-    ''
+-    +
+-      lib.optionalString (enableCmount && !stdenv.hostPlatform.isDarwin)
+-        # use --suffix here to ensure we don't shadow /run/wrappers/bin/fusermount3,
+-        # as the setuid wrapper is required as non-root on NixOS.
+-        ''
+-          wrapProgram $out/bin/rclone \
+-            --suffix PATH : "${lib.makeBinPath [ fuse3 ]}"
+-        '';
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  doInstallCheck = true;
+-  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+-  versionCheckProgramArg = "version";
+-
+-  passthru = {
+-    tests = {
+-      inherit librclone;
+-    };
+-    updateScript = nix-update-script { };
+-  };
 -
 -  meta = {
--    changelog = "https://github.com/kapitainsky/RcloneBrowser/blob/${src.tag}/CHANGELOG.md";
--    homepage = "https://github.com/kapitainsky/RcloneBrowser";
--    description = "Graphical Frontend to Rclone written in Qt";
--    mainProgram = "rclone-browser";
--    license = lib.licenses.unlicense;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    description = "Command line program to sync files and directories to and from major cloud storage";
+-    homepage = "https://rclone.org";
+-    changelog = "https://github.com/rclone/rclone/blob/v${version}/docs/content/changelog.md";
+-    license = lib.licenses.mit;
+-    mainProgram = "rclone";
+-    maintainers = with lib.maintainers; [
+-      SuperSandro2000
+-    ];
 -  };
 -}
-diff --git a/pkgs/by-name/rc/rclone-browser/package.nix b/pkgs/by-name/rc/rclone-browser/package.nix
+diff --git a/pkgs/by-name/rc/rclone/package.nix b/pkgs/by-name/rc/rclone/package.nix
 new file mode 100644
-index 000000000000..ddb7109bda79
+index 000000000000..fa6fa70030d6
 --- /dev/null
-+++ b/pkgs/by-name/rc/rclone-browser/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/rc/rclone/package.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
 +  stdenv,
++  buildGoModule,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  qt5,
++  buildPackages,
++  installShellFiles,
++  versionCheckHook,
++  makeWrapper,
++  enableCmount ? true,
++  fuse,
++  fuse3,
++  macfuse-stubs,
++  librclone,
++  nix-update-script,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "rclone-browser";
-+  version = "1.8.0";
++buildGoModule rec {
++  pname = "rclone";
++  version = "1.71.1";
++
++  outputs = [
++    "out"
++    "man"
++  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "kapitainsky";
-+    repo = "RcloneBrowser";
-+    tag = version;
-+    hash = "sha256-Y0QFzpvAV01k9fYN5iMpxd8A+ThLePDtxdG7eX2bk5E=";
++    owner = "rclone";
++    repo = "rclone";
++    tag = "v${version}";
++    hash = "sha256-CvU07yzqBtQVjNtwnOLnSwULNkDMSmNTNyLFpDYy/w4=";
 +  };
 +
-+  patches = [
-+    # patch for Qt 5.15, https://github.com/kapitainsky/RcloneBrowser/pull/126
-+    (fetchpatch {
-+      url = "https://github.com/kapitainsky/RcloneBrowser/commit/ce9cf52e9c584a2cc85a5fa814b0fd7fa9cf0152.patch";
-+      hash = "sha256-iAEeYDqW//CvSsu7j0B+aLMeIgr3NiKT2vVgVakTpFo=";
-+    })
-+  ];
++  vendorHash = "sha256-Hapwa+WYz6a22HauRjRUl7q0ZlwR/j/zwex0VebgC+g=";
++
++  subPackages = [ "." ];
 +
 +  nativeBuildInputs = [
-+    cmake
-+    qt5.wrapQtAppsHook
++    installShellFiles
++    makeWrapper
 +  ];
 +
-+  cmakeFlags = [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.10" ];
++  buildInputs = lib.optional enableCmount (
++    if stdenv.hostPlatform.isDarwin then macfuse-stubs else fuse
++  );
 +
-+  buildInputs = [ qt5.qtbase ];
++  tags = lib.optionals enableCmount [ "cmount" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/rclone/rclone/fs.Version=${src.tag}"
++  ];
++
++  postConfigure = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    substituteInPlace vendor/github.com/winfsp/cgofuse/fuse/host_cgo.go \
++        --replace-fail '"libfuse.so.2"' '"${lib.getLib fuse}/lib/libfuse.so.2"'
++  '';
++
++  postInstall =
++    let
++      rcloneBin =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          "$out"
++        else
++          lib.getBin buildPackages.rclone;
++    in
++    ''
++      installManPage rclone.1
++      for shell in bash zsh fish; do
++        ${rcloneBin}/bin/rclone genautocomplete $shell rclone.$shell
++        installShellCompletion rclone.$shell
++      done
++
++      # filesystem helpers
++      ln -s $out/bin/rclone $out/bin/rclonefs
++      ln -s $out/bin/rclone $out/bin/mount.rclone
++    ''
++    +
++      lib.optionalString (enableCmount && !stdenv.hostPlatform.isDarwin)
++        # use --suffix here to ensure we don't shadow /run/wrappers/bin/fusermount3,
++        # as the setuid wrapper is required as non-root on NixOS.
++        ''
++          wrapProgram $out/bin/rclone \
++            --suffix PATH : "${lib.makeBinPath [ fuse3 ]}"
++        '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
++  versionCheckProgramArg = "version";
++
++  passthru = {
++    tests = {
++      inherit librclone;
++    };
++    updateScript = nix-update-script { };
++  };
 +
 +  meta = {
-+    changelog = "https://github.com/kapitainsky/RcloneBrowser/blob/${src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/kapitainsky/RcloneBrowser";
-+    description = "Graphical Frontend to Rclone written in Qt";
-+    mainProgram = "rclone-browser";
-+    license = lib.licenses.unlicense;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ dotlambda ];
++    description = "Command line program to sync files and directories to and from major cloud storage";
++    homepage = "https://rclone.org";
++    changelog = "https://github.com/rclone/rclone/blob/v${version}/docs/content/changelog.md";
++    license = lib.licenses.mit;
++    mainProgram = "rclone";
++    maintainers = with lib.maintainers; [
++      SuperSandro2000
++    ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 294a73b11b90..89a6a84456b2 100644
+index 89a6a84456b2..409587f32711 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12366,8 +12366,6 @@ with pkgs;
+@@ -12364,8 +12364,6 @@ with pkgs;
+     fftw = fftwSinglePrec;
+   };
  
-   rclone = callPackage ../applications/networking/sync/rclone { };
- 
--  rclone-browser = libsForQt5.callPackage ../applications/networking/sync/rclone/browser.nix { };
+-  rclone = callPackage ../applications/networking/sync/rclone { };
 -
    reaper = callPackage ../applications/audio/reaper {
      jackLibrary = libjack2; # Another option is "pipewire.jack".
