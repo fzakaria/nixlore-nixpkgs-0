@@ -1,29 +1,22 @@
 From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs.formats.vimAtoms: init
-Date: Wed, 15 Oct 2025 21:53:56 +0000
-Message-ID: <442722.rc2434075858@nixpkgs.nixlore.dev>
-In-Reply-To: <442722.rc2426262627@nixpkgs.nixlore.dev>
-References: <442722@nixpkgs.nixlore.dev> <442722.rc2426262627@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 22:01:31 +0000
+Message-ID: <442722.c3408467660@nixpkgs.nixlore.dev>
+In-Reply-To: <442722@nixpkgs.nixlore.dev>
+References: <442722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442722#discussion_r2434075858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442722#issuecomment-3408467660
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -1025,6 +1027,95 @@ optionalAttrs allowAliases aliases
-> [...]
-> +            in
-> +            {
-> +              inherit rawVim vimOr;
-> +            }
-> +            // mapAttrs (_name: type: vimOr type) types;
-> +        };
-> +
-> +      generate = name: value: pkgs.writeText name (toVim value);
+Update; I've `nix fmt`-ed to satisfy linter errors, and added some documentation about `mkRaw`
 
-Tree-sitter I think is an AST generator and would require additional glue code to be a validator, or am I wrong thinking?
+... however, for what ever reasons GitHub has, my replies to code review threads all have a "pending" orange text thing next to 'em.  And checking this PR via a private window shows they ain't showing up :eyes: sooo not sure if there's something broken on my end or GitHub's
 
-Also as this patch is currently intended to be generic, it does not assume it'll be used with `let b:varName = <results>` or _inventively_ injected elsewhere within Vim scripts/plugins/RC/etc files, so I'm not sure that checking results here is gonna be a winning strat.
+---
+
+**Edit** okay so I was touched by skill issues, and according to [discussions](https://github.com/orgs/community/discussions/10369
+), apparently GitHub's wisdom is _vast_ and requires submitting replies if one even glances at the "files changed" tab?!
