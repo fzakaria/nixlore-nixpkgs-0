@@ -1,17 +1,35 @@
-From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-drivers: 4.15.4 -> 4.16.0
-Date: Wed, 15 Oct 2025 14:42:33 +0000
-Message-ID: <450968.c3406811587@nixpkgs.nixlore.dev>
-In-Reply-To: <450968@nixpkgs.nixlore.dev>
-References: <450968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
+Date: Wed, 15 Oct 2025 15:46:33 +0000
+Message-ID: <450602.rc2433099430@nixpkgs.nixlore.dev>
+In-Reply-To: <450602.patch.447150af5019@nixpkgs.nixlore.dev>
+References: <450602@nixpkgs.nixlore.dev> <450602.patch.447150af5019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968#issuecomment-3406811587
-X-GitHub-Login: Keksgesicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2433099430
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mind rebased onto the HEAD of master? Have not looked what the merge conflict exactly is.
+> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
+> @@ -18,11 +17,9 @@
+> [...]
+>  }:
+> -let
+> +
+> +buildPythonPackage rec {
+>    version = "0.22.1";
+> -in
+> -buildPythonPackage {
+> -  inherit version;
 
-From my side this is fine. We probably now have to find a team member who can approve you es an maintainer. But rebase first to solve the merge conflict.
+I'd prefer if you didn't touch unrelated parts of the file
+
+```suggestion
+let
+  version = "0.22.1";
+in
+buildPythonPackage {
+  inherit version;
+```
