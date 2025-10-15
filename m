@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: Fix RiscV cross-compilation
-Date: Wed, 15 Oct 2025 00:25:59 +0000
-Message-ID: <451651.c3404084938@nixpkgs.nixlore.dev>
-In-Reply-To: <451651@nixpkgs.nixlore.dev>
-References: <451651@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_candle:_v1.1.8_=E2=86=92_v10.10.4?=
+Date: Wed, 15 Oct 2025 01:02:43 +0000
+Message-ID: <451878.c3404146101@nixpkgs.nixlore.dev>
+In-Reply-To: <451878@nixpkgs.nixlore.dev>
+References: <451878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451651#issuecomment-3404084938
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451878#issuecomment-3404146101
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Genuine question: are you planning on actually running this in RISC-V? I'm happy to approve this if it will actually be used, but I'm slightly hesitant to otherwise. It might be worth it to wait for this change to be merged upstream (assuming you have submitted it upstream), as this is quite a large patch to have to store in the git history permanently, and the version differences have the potential to cause minor behavioral differences between the nixpkg'd version and upstream.
+> Thanks for your efforts <3 I've tried to fix the problem, but so far without success.
+
+Np!  I tried to use `makeWrapper` to prefix the lib path, but it didn't work.  I'm going to leave this as a draft until I have some more time to figure it out.  It looks like the upstream moves very fast and the package hasn't been updated for a while.
