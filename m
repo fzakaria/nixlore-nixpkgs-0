@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/39] Kernel updates for 2025-10-15 (#452227)
-Date: Wed, 15 Oct 2025 12:29:51 +0000
-Message-ID: <452239.patch.9e648f062148@nixpkgs.nixlore.dev>
-In-Reply-To: <452239@nixpkgs.nixlore.dev>
-References: <452239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linux_testing: 6.17-rc7 -> 6.18-rc1
+Date: Wed, 15 Oct 2025 12:30:40 +0000
+Message-ID: <452241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452239/commits/9e648f0621489da621a9a25dc3f91467088728bb
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9e648f0621489da621a9a25dc3f91467088728bb is a merge and has no patch of its own.]
+Bot-based backport to `release-25.05`, triggered by a label in #451595.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452241
+base-commit: b3d18f10fce9830e7dd934fd7c6aa9a55cefcb75
