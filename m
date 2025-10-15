@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forecast: 0-unstable-2025-10-07 -> 0-unstable-2025-10-09
-Date: Wed, 15 Oct 2025 07:01:24 +0000
-Message-ID: <452178.patch.376783063bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <452178@nixpkgs.nixlore.dev>
-References: <452178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.18.5 -> 0.18.6
+Date: Wed, 15 Oct 2025 07:06:03 +0000
+Message-ID: <452139.c3404890388@nixpkgs.nixlore.dev>
+In-Reply-To: <452139@nixpkgs.nixlore.dev>
+References: <452139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452178/commits/376783063bd25b7c32658ce916a31282b6d56c8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452139#issuecomment-3404890388
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forecast/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/forecast/package.nix b/pkgs/by-name/fo/forecast/package.nix
-index 987744b3dfb6..10484c3b568b 100644
---- a/pkgs/by-name/fo/forecast/package.nix
-+++ b/pkgs/by-name/fo/forecast/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "forecast";
--  version = "0-unstable-2025-10-07";
-+  version = "0-unstable-2025-10-09";
- 
-   src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "forecast";
--    rev = "e384cacb53dc58656f56659409060fc16f6a2351";
--    hash = "sha256-BkL4B4RXcntDUjDy5UPUaxSglzcM3h3kKq5LsCtCukw=";
-+    rev = "f4dca2317007bc3316b22456e36a76d50500ccc8";
-+    hash = "sha256-zbL4a5haggMJEN7vbe+v026Qo4BFZvtoH8QaZPmpcBw=";
-   };
- 
--  cargoHash = "sha256-aiKxgUnW711c2vhXDKVt0USTUZD6CyWB3tT6UzjqNSg=";
-+  cargoHash = "sha256-di7zjwI0/6NB2cAih3d7iqwSb+o/607jbgJN1MtbZX8=";
- 
-   nativeBuildInputs = [
-     libcosmicAppHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452139`
+Commit: [`83b3fedcb48b9a95ff348a3dec03776a4af6b726`](https://github.com/NixOS/nixpkgs/commit/83b3fedcb48b9a95ff348a3dec03776a4af6b726) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83b3fedcb48b9a95ff348a3dec03776a4af6b726..pull/452139/head))
+Merge: [`ccb60b12a07862b2520efb976cc8be268a641f95`](https://github.com/NixOS/nixpkgs/commit/ccb60b12a07862b2520efb976cc8be268a641f95)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/18520366627
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
