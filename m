@@ -1,19 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
-Date: Tue, 14 Oct 2025 21:55:04 +0000
-Message-ID: <439323.c3403743315@nixpkgs.nixlore.dev>
-In-Reply-To: <439323@nixpkgs.nixlore.dev>
-References: <439323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tytools: 0.9.8 -> 0.9.9
+Date: Wed, 15 Oct 2025 12:46:44 +0000
+Message-ID: <439071.r3340199548@nixpkgs.nixlore.dev>
+In-Reply-To: <439071@nixpkgs.nixlore.dev>
+References: <439071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3403743315
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439071#pullrequestreview-3340199548
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably one of:
+Approved.
 
-* https://gitlab.haskell.org/ghc/ghc/-/commit/23789c2839fe403c085161b1dbbd762932750881
-* https://gitlab.haskell.org/ghc/ghc/-/commit/0b4316fdc37cfd4f01e989e306991b3a5bf47002
-* https://gitlab.haskell.org/ghc/ghc/-/commit/4cc84ccffb2928af3a9bf3ea6d0262684ac454d4
+Looks good to me:) Thanks a lot for doing it - I wanted to figure out how to update the package to use the new repo but never had enough time.
+
+Reviewed-by: alesya-h <alesya-h@users.noreply.github.com>
