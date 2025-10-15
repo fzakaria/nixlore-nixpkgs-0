@@ -1,15 +1,15 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdf-vm: 0.15.0 -> 0.18.0
-Date: Tue, 14 Oct 2025 10:04:36 +0000
-Message-ID: <439567.c3401060476@nixpkgs.nixlore.dev>
-In-Reply-To: <439567@nixpkgs.nixlore.dev>
-References: <439567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: add support for fish
+Date: Wed, 15 Oct 2025 00:15:03 +0000
+Message-ID: <439958.r3337961024@nixpkgs.nixlore.dev>
+In-Reply-To: <439958@nixpkgs.nixlore.dev>
+References: <439958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439567#issuecomment-3401060476
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439958#pullrequestreview-3337961024
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rriski maybe approve it as well then and let's hope that one of the maitainers with merge privileges swoops in and merges this
+Could we use `lib.getExe` instead of `${fish}/bin/fish`?
