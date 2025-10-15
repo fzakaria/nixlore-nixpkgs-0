@@ -1,15 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: support darwin platforms
-Date: Wed, 15 Oct 2025 16:23:19 +0000
-Message-ID: <449760.c3407303968@nixpkgs.nixlore.dev>
-In-Reply-To: <449760@nixpkgs.nixlore.dev>
-References: <449760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix clang builds
+Date: Wed, 15 Oct 2025 16:39:53 +0000
+Message-ID: <449689.c3407367091@nixpkgs.nixlore.dev>
+In-Reply-To: <449689@nixpkgs.nixlore.dev>
+References: <449689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449760#issuecomment-3407303968
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3407367091
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A gentle reminder: this is a first-time contributor. If you're asking for rewrites, etc., kindly provide an example or suggested change.
+@GBHU753 not sure what you're trying to do there, could you please post the command erroring out? Is the `flake.lock` up to date?
+
+I have tested with the following on a `aarch64-darwin` machine:
+
+```bash
+nix build github:matteo-pacini/nixpkgs/gtk3-clang-fixes-2#gtk3-x11
+```
