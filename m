@@ -1,25 +1,17 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Packaged sglauncher from SGDE
-Date: Wed, 15 Oct 2025 14:21:18 +0000
-Message-ID: <452256.rc2432764382@nixpkgs.nixlore.dev>
-In-Reply-To: <452256.patch.f8221ce69a5d@nixpkgs.nixlore.dev>
-References: <452256@nixpkgs.nixlore.dev> <452256.patch.f8221ce69a5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 25.05.3.1 -> 25.11.1.1
+Date: Wed, 15 Oct 2025 14:24:00 +0000
+Message-ID: <452263.r3340701591@nixpkgs.nixlore.dev>
+In-Reply-To: <452263@nixpkgs.nixlore.dev>
+References: <452263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452256#discussion_r2432764382
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452263#pullrequestreview-3340701591
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8,7 +8,7 @@
->       githubId = your-github-id;
->  
->       # Optional
-> -     email = "address@example.org";
-> +     email =  "address@example.org";
+Changes requested.
 
-```suggestion
-     email = "address@example.org";
-```
+Do not merge. `nixosTests.slurm` hangs in `run_PMIx_mpitest`
