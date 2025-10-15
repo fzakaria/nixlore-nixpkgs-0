@@ -1,46 +1,358 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrd: add bin directory and in it a symlink to the bin file
-Date: Tue, 14 Oct 2025 22:50:18 +0000
-Message-ID: <451459.r3337773259@nixpkgs.nixlore.dev>
-In-Reply-To: <451459@nixpkgs.nixlore.dev>
-References: <451459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python3Packages.pymobiledevice3: init at 4.27.3
+Date: Wed, 15 Oct 2025 00:46:35 +0000
+Message-ID: <451546.c3404121593@nixpkgs.nixlore.dev>
+In-Reply-To: <451546@nixpkgs.nixlore.dev>
+References: <451546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451459#pullrequestreview-3337773259
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451546#issuecomment-3404121593
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-## `nixpkgs-review` result for [#451459](https://github.com/NixOS/nixpkgs/pull/451459)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 451459`
-Commit: [`3bbed3fb31f755fb3e9d852198272c11ad51a069`](https://github.com/NixOS/nixpkgs/commit/3bbed3fb31f755fb3e9d852198272c11ad51a069) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bbed3fb31f755fb3e9d852198272c11ad51a069..pull/451459/head))
-Merge: [`3190188a6d41a74bad460c96417e9c2cef8a67dd`](https://github.com/NixOS/nixpkgs/commit/3190188a6d41a74bad460c96417e9c2cef8a67dd)
-
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/18511910852
+Command: `nixpkgs-review pr 451546`
+Commit: `0b6914edffe85ec688cfd39b40fa98688a54e7e4`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 77 packages built:
 
-- tetrd
+- home-assistant-component-tests.smart_meter_texas
+- python312Packages.asn1
+- python312Packages.asn1.dist
+- python312Packages.developer-disk-image
+- python312Packages.developer-disk-image.dist
+- python312Packages.inquirer3
+- python312Packages.inquirer3.dist
+- python312Packages.ipsw-parser
+- python312Packages.ipsw-parser.dist
+- python312Packages.la-panic
+- python312Packages.la-panic.dist
+- python312Packages.lzfse
+- python312Packages.lzfse.dist
+- python312Packages.opack2
+- python312Packages.opack2.dist
+- python312Packages.parameter-decorators
+- python312Packages.parameter-decorators.dist
+- python312Packages.pycrashreport
+- python312Packages.pycrashreport.dist
+- python312Packages.pygnuutils
+- python312Packages.pygnuutils.dist
+- python312Packages.pyimg4
+- python312Packages.pyimg4.dist
+- python312Packages.pykdebugparser
+- python312Packages.pykdebugparser.dist
+- python312Packages.pylzss
+- python312Packages.pylzss.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.python-pcapng
+- python312Packages.python-pcapng.dist
+- python312Packages.pytun-pmd3
+- python312Packages.pytun-pmd3.dist
+- python312Packages.remotezip2
+- python312Packages.remotezip2.dist
+- python312Packages.smart-meter-texas
+- python312Packages.smart-meter-texas.dist
+- python312Packages.sslpsk-pmd3
+- python312Packages.sslpsk-pmd3.dist
+- python313Packages.asn1
+- python313Packages.asn1.dist
+- python313Packages.developer-disk-image
+- python313Packages.developer-disk-image.dist
+- python313Packages.inquirer3
+- python313Packages.inquirer3.dist
+- python313Packages.ipsw-parser
+- python313Packages.ipsw-parser.dist
+- python313Packages.la-panic
+- python313Packages.la-panic.dist
+- python313Packages.lzfse
+- python313Packages.lzfse.dist
+- python313Packages.opack2
+- python313Packages.opack2.dist
+- python313Packages.parameter-decorators
+- python313Packages.parameter-decorators.dist
+- python313Packages.pycrashreport
+- python313Packages.pycrashreport.dist
+- python313Packages.pygnuutils
+- python313Packages.pygnuutils.dist
+- python313Packages.pyimg4
+- python313Packages.pyimg4.dist
+- python313Packages.pykdebugparser
+- python313Packages.pykdebugparser.dist
+- python313Packages.pylzss
+- python313Packages.pylzss.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.python-pcapng
+- python313Packages.python-pcapng.dist
+- python313Packages.pytun-pmd3
+- python313Packages.pytun-pmd3.dist
+- python313Packages.remotezip2
+- python313Packages.remotezip2.dist
+- python313Packages.smart-meter-texas
+- python313Packages.smart-meter-texas.dist
+- python313Packages.sslpsk-pmd3
+- python313Packages.sslpsk-pmd3.dist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 77 packages built:
+
+- home-assistant-component-tests.smart_meter_texas
+- python312Packages.asn1
+- python312Packages.asn1.dist
+- python312Packages.developer-disk-image
+- python312Packages.developer-disk-image.dist
+- python312Packages.inquirer3
+- python312Packages.inquirer3.dist
+- python312Packages.ipsw-parser
+- python312Packages.ipsw-parser.dist
+- python312Packages.la-panic
+- python312Packages.la-panic.dist
+- python312Packages.lzfse
+- python312Packages.lzfse.dist
+- python312Packages.opack2
+- python312Packages.opack2.dist
+- python312Packages.parameter-decorators
+- python312Packages.parameter-decorators.dist
+- python312Packages.pycrashreport
+- python312Packages.pycrashreport.dist
+- python312Packages.pygnuutils
+- python312Packages.pygnuutils.dist
+- python312Packages.pyimg4
+- python312Packages.pyimg4.dist
+- python312Packages.pykdebugparser
+- python312Packages.pykdebugparser.dist
+- python312Packages.pylzss
+- python312Packages.pylzss.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.python-pcapng
+- python312Packages.python-pcapng.dist
+- python312Packages.pytun-pmd3
+- python312Packages.pytun-pmd3.dist
+- python312Packages.remotezip2
+- python312Packages.remotezip2.dist
+- python312Packages.smart-meter-texas
+- python312Packages.smart-meter-texas.dist
+- python312Packages.sslpsk-pmd3
+- python312Packages.sslpsk-pmd3.dist
+- python313Packages.asn1
+- python313Packages.asn1.dist
+- python313Packages.developer-disk-image
+- python313Packages.developer-disk-image.dist
+- python313Packages.inquirer3
+- python313Packages.inquirer3.dist
+- python313Packages.ipsw-parser
+- python313Packages.ipsw-parser.dist
+- python313Packages.la-panic
+- python313Packages.la-panic.dist
+- python313Packages.lzfse
+- python313Packages.lzfse.dist
+- python313Packages.opack2
+- python313Packages.opack2.dist
+- python313Packages.parameter-decorators
+- python313Packages.parameter-decorators.dist
+- python313Packages.pycrashreport
+- python313Packages.pycrashreport.dist
+- python313Packages.pygnuutils
+- python313Packages.pygnuutils.dist
+- python313Packages.pyimg4
+- python313Packages.pyimg4.dist
+- python313Packages.pykdebugparser
+- python313Packages.pykdebugparser.dist
+- python313Packages.pylzss
+- python313Packages.pylzss.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.python-pcapng
+- python313Packages.python-pcapng.dist
+- python313Packages.pytun-pmd3
+- python313Packages.pytun-pmd3.dist
+- python313Packages.remotezip2
+- python313Packages.remotezip2.dist
+- python313Packages.smart-meter-texas
+- python313Packages.smart-meter-texas.dist
+- python313Packages.sslpsk-pmd3
+- python313Packages.sslpsk-pmd3.dist
 
 ---
 ### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 80 packages built:
+
+- python312Packages.apple-compress
+- python312Packages.apple-compress.dist
+- python312Packages.asn1
+- python312Packages.asn1.dist
+- python312Packages.developer-disk-image
+- python312Packages.developer-disk-image.dist
+- python312Packages.inquirer3
+- python312Packages.inquirer3.dist
+- python312Packages.ipsw-parser
+- python312Packages.ipsw-parser.dist
+- python312Packages.la-panic
+- python312Packages.la-panic.dist
+- python312Packages.lzfse
+- python312Packages.lzfse.dist
+- python312Packages.opack2
+- python312Packages.opack2.dist
+- python312Packages.parameter-decorators
+- python312Packages.parameter-decorators.dist
+- python312Packages.pycrashreport
+- python312Packages.pycrashreport.dist
+- python312Packages.pygnuutils
+- python312Packages.pygnuutils.dist
+- python312Packages.pyimg4
+- python312Packages.pyimg4.dist
+- python312Packages.pykdebugparser
+- python312Packages.pykdebugparser.dist
+- python312Packages.pylzss
+- python312Packages.pylzss.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.python-pcapng
+- python312Packages.python-pcapng.dist
+- python312Packages.pytun-pmd3
+- python312Packages.pytun-pmd3.dist
+- python312Packages.remotezip2
+- python312Packages.remotezip2.dist
+- python312Packages.smart-meter-texas
+- python312Packages.smart-meter-texas.dist
+- python312Packages.sslpsk-pmd3
+- python312Packages.sslpsk-pmd3.dist
+- python313Packages.apple-compress
+- python313Packages.apple-compress.dist
+- python313Packages.asn1
+- python313Packages.asn1.dist
+- python313Packages.developer-disk-image
+- python313Packages.developer-disk-image.dist
+- python313Packages.inquirer3
+- python313Packages.inquirer3.dist
+- python313Packages.ipsw-parser
+- python313Packages.ipsw-parser.dist
+- python313Packages.la-panic
+- python313Packages.la-panic.dist
+- python313Packages.lzfse
+- python313Packages.lzfse.dist
+- python313Packages.opack2
+- python313Packages.opack2.dist
+- python313Packages.parameter-decorators
+- python313Packages.parameter-decorators.dist
+- python313Packages.pycrashreport
+- python313Packages.pycrashreport.dist
+- python313Packages.pygnuutils
+- python313Packages.pygnuutils.dist
+- python313Packages.pyimg4
+- python313Packages.pyimg4.dist
+- python313Packages.pykdebugparser
+- python313Packages.pykdebugparser.dist
+- python313Packages.pylzss
+- python313Packages.pylzss.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.python-pcapng
+- python313Packages.python-pcapng.dist
+- python313Packages.pytun-pmd3
+- python313Packages.pytun-pmd3.dist
+- python313Packages.remotezip2
+- python313Packages.remotezip2.dist
+- python313Packages.smart-meter-texas
+- python313Packages.smart-meter-texas.dist
+- python313Packages.sslpsk-pmd3
+- python313Packages.sslpsk-pmd3.dist
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
 
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+  :white_check_mark: 80 packages built:
+
+- python312Packages.apple-compress
+- python312Packages.apple-compress.dist
+- python312Packages.asn1
+- python312Packages.asn1.dist
+- python312Packages.developer-disk-image
+- python312Packages.developer-disk-image.dist
+- python312Packages.inquirer3
+- python312Packages.inquirer3.dist
+- python312Packages.ipsw-parser
+- python312Packages.ipsw-parser.dist
+- python312Packages.la-panic
+- python312Packages.la-panic.dist
+- python312Packages.lzfse
+- python312Packages.lzfse.dist
+- python312Packages.opack2
+- python312Packages.opack2.dist
+- python312Packages.parameter-decorators
+- python312Packages.parameter-decorators.dist
+- python312Packages.pycrashreport
+- python312Packages.pycrashreport.dist
+- python312Packages.pygnuutils
+- python312Packages.pygnuutils.dist
+- python312Packages.pyimg4
+- python312Packages.pyimg4.dist
+- python312Packages.pykdebugparser
+- python312Packages.pykdebugparser.dist
+- python312Packages.pylzss
+- python312Packages.pylzss.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.python-pcapng
+- python312Packages.python-pcapng.dist
+- python312Packages.pytun-pmd3
+- python312Packages.pytun-pmd3.dist
+- python312Packages.remotezip2
+- python312Packages.remotezip2.dist
+- python312Packages.smart-meter-texas
+- python312Packages.smart-meter-texas.dist
+- python312Packages.sslpsk-pmd3
+- python312Packages.sslpsk-pmd3.dist
+- python313Packages.apple-compress
+- python313Packages.apple-compress.dist
+- python313Packages.asn1
+- python313Packages.asn1.dist
+- python313Packages.developer-disk-image
+- python313Packages.developer-disk-image.dist
+- python313Packages.inquirer3
+- python313Packages.inquirer3.dist
+- python313Packages.ipsw-parser
+- python313Packages.ipsw-parser.dist
+- python313Packages.la-panic
+- python313Packages.la-panic.dist
+- python313Packages.lzfse
+- python313Packages.lzfse.dist
+- python313Packages.opack2
+- python313Packages.opack2.dist
+- python313Packages.parameter-decorators
+- python313Packages.parameter-decorators.dist
+- python313Packages.pycrashreport
+- python313Packages.pycrashreport.dist
+- python313Packages.pygnuutils
+- python313Packages.pygnuutils.dist
+- python313Packages.pyimg4
+- python313Packages.pyimg4.dist
+- python313Packages.pykdebugparser
+- python313Packages.pykdebugparser.dist
+- python313Packages.pylzss
+- python313Packages.pylzss.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.python-pcapng
+- python313Packages.python-pcapng.dist
+- python313Packages.pytun-pmd3
+- python313Packages.pytun-pmd3.dist
+- python313Packages.remotezip2
+- python313Packages.remotezip2.dist
+- python313Packages.smart-meter-texas
+- python313Packages.smart-meter-texas.dist
+- python313Packages.sslpsk-pmd3
+- python313Packages.sslpsk-pmd3.dist
