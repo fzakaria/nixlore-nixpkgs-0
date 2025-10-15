@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/39] linux_6_1: 6.1.155 -> 6.1.156
-Date: Wed, 15 Oct 2025 12:29:49 +0000
-Message-ID: <452239.patch.1bae076f237f@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/39] Merge master into staging-nixos
+Date: Wed, 15 Oct 2025 12:29:50 +0000
+Message-ID: <452239.patch.f2b5b1e6af41@nixpkgs.nixlore.dev>
 In-Reply-To: <452239@nixpkgs.nixlore.dev>
 References: <452239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452239/commits/1bae076f237f231190ca3006c64b82bcda2310e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452239/commits/f2b5b1e6af41a5f3d364b35581250de52c684d52
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 27059b99ba30..e40d19fac90b 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.155",
--        "hash": "sha256:0wsw99h2jsrcx9fff59nqjx66l40vywj8qi3j6yvqpq8xsp8g4y2",
-+        "version": "6.1.156",
-+        "hash": "sha256:13i2l04pmba7dksz2p5kwxgr5bydc5lp7284d4wfsnjf425i9fyl",
-         "lts": true
-     },
-     "5.15": {
+[nixlore: commit f2b5b1e6af41a5f3d364b35581250de52c684d52 is a merge and has no patch of its own.]
