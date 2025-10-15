@@ -1,15 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.{ghc94,ghc96,ghc98}.haskell-language-server: disallow inconsistent dependencies
-Date: Wed, 15 Oct 2025 11:08:25 +0000
-Message-ID: <452213.c3405885936@nixpkgs.nixlore.dev>
-In-Reply-To: <452213@nixpkgs.nixlore.dev>
-References: <452213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] workflows: move eval from push to queue
+Date: Wed, 15 Oct 2025 11:08:31 +0000
+Message-ID: <452217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452213#issuecomment-3405885936
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for cleaning up my mess. :heart:
+Bot-based backport to `release-25.05`, triggered by a label in #451926.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452217
+base-commit: d89c4331e47058fe03e4a28ca1e0abc0cee9e19c
