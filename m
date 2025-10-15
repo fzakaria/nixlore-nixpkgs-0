@@ -1,55 +1,93 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 7.73.0 -> 7.75.1
-Date: Wed, 15 Oct 2025 15:32:29 +0000
-Message-ID: <452197.rc2433046420@nixpkgs.nixlore.dev>
-In-Reply-To: <452197.patch.936aa39307a6@nixpkgs.nixlore.dev>
-References: <452197@nixpkgs.nixlore.dev> <452197.patch.936aa39307a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.31.6 -> 1.31.7
+Date: Wed, 15 Oct 2025 15:32:39 +0000
+Message-ID: <452268.c3407056120@nixpkgs.nixlore.dev>
+In-Reply-To: <452268@nixpkgs.nixlore.dev>
+References: <452268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452197#discussion_r2433046420
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452268#issuecomment-3407056120
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-> @@ -19,16 +19,16 @@ let
->  in
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "ringrtc";
-> -  version = "2.58.1";
-> +  version = "2.59.0";
+## `nixpkgs-review` result
 
-Let's also add validation to prevent version mismatch in the future:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```diff
-diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-index b1cf5cbe46..c3c40bc437 100644
---- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
-+++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-@@ -30,6 +30,11 @@
- 
-   cargoHash = "sha256-n+1pe202U2lljisSRBWeVvuBLyp7jhXG+ovDDi5WV8Q=";
- 
-+  preConfigure = ''
-+    # Cehck for matching webrtc version
-+    grep 'webrtc.version=${webrtc.version}' config/version.properties
-+  '';
-+
-   cargoBuildFlags = [
-     "-p"
-     "ringrtc"
-diff --git a/pkgs/by-name/si/signal-desktop/webrtc.nix b/pkgs/by-name/si/signal-desktop/webrtc.nix
-index 2e586d52cb..efacae7785 100644
---- a/pkgs/by-name/si/signal-desktop/webrtc.nix
-+++ b/pkgs/by-name/si/signal-desktop/webrtc.nix
-@@ -34,7 +34,7 @@
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signal-webrtc";
--  version = finalAttrs.gclientDeps."src".path.rev;
-+  version = finalAttrs.gclientDeps."src".path.tag;
- 
-   gclientDeps = gclient2nix.importGclientDeps ./webrtc-sources.json;
-   sourceRoot = "src";
+Command: `nixpkgs-review pr 452268`
+Commit: [`22a3483151c2ec676fbb9539047548bbac0e92d4`](https://github.com/NixOS/nixpkgs/commit/22a3483151c2ec676fbb9539047548bbac0e92d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22a3483151c2ec676fbb9539047548bbac0e92d4..pull/452268/head))
+Merge: [`e799c8be7200076ada6a912767dfb22b160ac1d5`](https://github.com/NixOS/nixpkgs/commit/e799c8be7200076ada6a912767dfb22b160ac1d5)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18533434838
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-452268-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jasonxue1.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jasonxue1.cachix.org-1:3Lba8nYWxm/CfZlES29xVoaQLE5uHsoHgl2YfntmVns=
+  ' \
+  /nix/store/pk51rlkbhi9mk4fgqj5b3gm1n9dc78h5-basedpyright-1.31.7
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-452268-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jasonxue1.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jasonxue1.cachix.org-1:3Lba8nYWxm/CfZlES29xVoaQLE5uHsoHgl2YfntmVns=
+  ' \
+  /nix/store/7mn44rhz0jcrxpaz5jx7h3b57zqyrb3y-basedpyright-1.31.7
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-452268-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jasonxue1.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jasonxue1.cachix.org-1:3Lba8nYWxm/CfZlES29xVoaQLE5uHsoHgl2YfntmVns=
+  ' \
+  /nix/store/fibf3zmx4yi4f2qw8d4rzv2p1scp78h5-basedpyright-1.31.7
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-452268-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jasonxue1.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jasonxue1.cachix.org-1:3Lba8nYWxm/CfZlES29xVoaQLE5uHsoHgl2YfntmVns=
+  ' \
+  /nix/store/qj59w1smlx69a3i2jp2zy9lslyg21khq-basedpyright-1.31.7
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- basedpyright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- basedpyright
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- basedpyright
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- basedpyright
