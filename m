@@ -1,24 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
-Date: Wed, 15 Oct 2025 22:46:14 +0000
-Message-ID: <449426.rc2434150345@nixpkgs.nixlore.dev>
-In-Reply-To: <449426.patch.ab69ad70eb57@nixpkgs.nixlore.dev>
-References: <449426@nixpkgs.nixlore.dev> <449426.patch.ab69ad70eb57@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 22:46:34 +0000
+Message-ID: <449426.r3342578775@nixpkgs.nixlore.dev>
+In-Reply-To: <449426@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2434150345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#pullrequestreview-3342578775
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/networkmanagerapplet/package.nix b/pkgs/by-name/ne/networkmanagerapplet/package.nix
-> @@ -73,6 +73,9 @@ stdenv.mkDerivation rec {
->    postPatch = ''
->      chmod +x meson_post_install.py # patchShebangs requires executable file
->      patchShebangs meson_post_install.py
-> +
-> +    # Prevent applet from autostarting in COSMIC, which has its own built-in network applet
-> +    sed -i '/^NotShowIn=/ s/;*$/;COSMIC;/' nm-applet.desktop.in
-
-Could this be achieved with `substituteInPlace`?
+a
