@@ -1,41 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.aioairq: 0.4.6 -> 0.4.7
-Date: Wed, 15 Oct 2025 21:07:42 +0000
-Message-ID: <452378.patch.d9ec980478fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.aioairq: modernize
+Date: Wed, 15 Oct 2025 21:07:43 +0000
+Message-ID: <452378.patch.c41da0ca6084@nixpkgs.nixlore.dev>
 In-Reply-To: <452378@nixpkgs.nixlore.dev>
 References: <452378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452378/commits/d9ec980478fcb79064ae5e0f698bb96f0364fc2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452378/commits/c41da0ca60847bad0dc71dcc53f04fde7a679cef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CorantGmbH/aioairq/compare/v0.4.6...v0.4.7
+- add changelog to meta
 ---
- pkgs/development/python-modules/aioairq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioairq/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aioairq/default.nix b/pkgs/development/python-modules/aioairq/default.nix
-index 585f29d14f13..623f09030df8 100644
+index 623f09030df8..9ea35440fe9f 100644
 --- a/pkgs/development/python-modules/aioairq/default.nix
 +++ b/pkgs/development/python-modules/aioairq/default.nix
-@@ -12,7 +12,7 @@
+@@ -6,7 +6,6 @@
+   pycryptodome,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "aioairq";
--  version = "0.4.6";
-+  version = "0.4.7";
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "0.4.7";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "CorantGmbH";
      repo = "aioairq";
-     tag = "v${version}";
--    hash = "sha256-XlOVCDWbcdh8VjNxlEcVNttRN3mw19AXlIIQJ1II144=";
-+    hash = "sha256-CliY2MfkRfpOmWM70vDRxG6tY2eoaPiRFHb0qt2Kmyw=";
-   };
+@@ -31,9 +28,6 @@ buildPythonPackage rec {
+     pycryptodome
+   ];
  
-   build-system = [ setuptools ];
+-  # Module has no tests
+-  #doCheck = false;
+-
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
+@@ -49,6 +43,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library to retrieve data from air-Q devices";
+     homepage = "https://github.com/CorantGmbH/aioairq";
++    changelog = "https://github.com/CorantGmbH/aioairq/releases/tag/${src.tag}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
