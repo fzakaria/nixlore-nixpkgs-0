@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] percona-xtrabackup_{8_4,8_0}: update to fix build with cmake4
-Date: Wed, 15 Oct 2025 10:22:02 +0000
-Message-ID: <451612.c3405683490@nixpkgs.nixlore.dev>
-In-Reply-To: <451612@nixpkgs.nixlore.dev>
-References: <451612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nemorosa: init at 0.3.0
+Date: Wed, 15 Oct 2025 10:23:06 +0000
+Message-ID: <451915.rc2432017307@nixpkgs.nixlore.dev>
+In-Reply-To: <451915.rc2428549541@nixpkgs.nixlore.dev>
+References: <451915@nixpkgs.nixlore.dev> <451915.rc2428549541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451612#issuecomment-3405683490
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451915#discussion_r2432017307
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise, got the wrong clipboard *again*... One time i'll get it!
+> diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    ++ uvicorn.optional-dependencies.standard;
+> +
+> +  pythonImportsCheck = [ "nemorosa" ];
+> +
+> +  meta = {
+> +    description = "Specialized cross-seeding tool designed for music torrents";
+> +    homepage = "https://github.com/KyokoMiki/nemorosa";
+> +    changelog = "https://github.com/KyokoMiki/nemorosa/releases";
+
+See #336454. I think the "don't nit about it" at the end is right, whatever one's personal opinion might, there is no point holding a review on this at the current stage of `meta.changelog` usage in nixpkgs.
