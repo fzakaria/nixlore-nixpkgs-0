@@ -1,51 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-gui: 8.11.12 -> 8.11.14, add maintainer
-Date: Wed, 15 Oct 2025 10:04:34 +0000
-Message-ID: <452203.c3405603016@nixpkgs.nixlore.dev>
-In-Reply-To: <452203@nixpkgs.nixlore.dev>
-References: <452203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-networkd: Add missing option in netdev Tunnel
+Date: Wed, 15 Oct 2025 10:07:05 +0000
+Message-ID: <452205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452203#issuecomment-3405603016
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452205
+X-GitHub-Login: albertlarsan68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It exists since systemd 254 (https://www.freedesktop.org/software/systemd/man/latest/systemd.netdev.html#IgnoreDontFragment=)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 452203`
-Commit: [`2754f00047433ea8656b6ef64cba669b8cccfcbd`](https://github.com/NixOS/nixpkgs/commit/2754f00047433ea8656b6ef64cba669b8cccfcbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2754f00047433ea8656b6ef64cba669b8cccfcbd..pull/452203/head))
-Merge: [`711d69bf51890fabb81d341bceb2374d3fd62d43`](https://github.com/NixOS/nixpkgs/commit/711d69bf51890fabb81d341bceb2374d3fd62d43)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18525033624
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- _1password-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
+GitHub: https://github.com/NixOS/nixpkgs/pull/452205
+base-commit: 1ff342edec0e60b6ed2c5434bb9a8ccb65d42252
