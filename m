@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_yt-dlp_2025.09.26_=E2=86=92_2025.10.14?=
-Date: Wed, 15 Oct 2025 14:59:25 +0000
-Message-ID: <452118.closed.1760540365@nixpkgs.nixlore.dev>
-In-Reply-To: <452118@nixpkgs.nixlore.dev>
-References: <452118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] yt-dlp: 2025.09.26 -> 2025.10.14
+Date: Wed, 15 Oct 2025 15:00:13 +0000
+Message-ID: <452280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452118
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.05`, triggered by a label in #452122.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452280
+base-commit: ea5bdc8c82c4af8cd3bada322e67a1de4f948e0b
