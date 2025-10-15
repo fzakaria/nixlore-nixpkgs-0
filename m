@@ -1,55 +1,15 @@
-From: "Yaya" <github@uwu.is>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-casts: 0.10.5 -> 0.11.0
-Date: Wed, 15 Oct 2025 14:39:01 +0000
-Message-ID: <452279.patch.f3ebfd40852c@nixpkgs.nixlore.dev>
-In-Reply-To: <452279@nixpkgs.nixlore.dev>
-References: <452279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
+Date: Wed, 15 Oct 2025 14:39:04 +0000
+Message-ID: <452218.c3406796632@nixpkgs.nixlore.dev>
+In-Reply-To: <452218@nixpkgs.nixlore.dev>
+References: <452218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452279/commits/f3ebfd40852c3c8acef193672128d254c64f0d52
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#issuecomment-3406796632
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/FelicianoTech/pocket-casts-desktop-app/releases/tag/v0.11.0
-- Diff: https://github.com/FelicianoTech/pocket-casts-desktop-app/compare/v0.10.5...v0.11.0
-
-Includes a bump to Electron 38.
----
- pkgs/by-name/po/pocket-casts/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
-index 4e1c109f8a35..a358441430f5 100644
---- a/pkgs/by-name/po/pocket-casts/package.nix
-+++ b/pkgs/by-name/po/pocket-casts/package.nix
-@@ -5,23 +5,23 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   makeWrapper,
--  electron_36,
-+  electron_38,
- }:
- let
--  electron = electron_36;
-+  electron = electron_38;
- in
- buildNpmPackage rec {
-   pname = "pocket-casts";
--  version = "0.10.5";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "felicianotech";
-     repo = "pocket-casts-desktop-app";
-     rev = "v${version}";
--    hash = "sha256-LB0SOAcgCZuNKOWhL9m4cDF9q+voVd+2OYVeKTq7OB0=";
-+    hash = "sha256-ZOOJAChKCLfwI8olQ2NSk8OaoEQ9wXNS6jwotc6fdnQ=";
-   };
- 
--  npmDepsHash = "sha256-i8IKH3sacYWLa2GtcJSoWCy5eV9vC79dP9WVN2Iy7DE=";
-+  npmDepsHash = "sha256-hSSo2Wv5UXoowt+1JuUQPWO4vI/FiICtscIFttOgniA=";
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+This looks pretty good imho, can you target it to the perl-updates branch so we can include it with the 5.42 bump?
