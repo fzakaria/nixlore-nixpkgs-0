@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.90.8 -> 3.90.9
-Date: Wed, 15 Oct 2025 20:53:23 +0000
-Message-ID: <452344.merged.1760561603@nixpkgs.nixlore.dev>
-In-Reply-To: <452344@nixpkgs.nixlore.dev>
-References: <452344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.0.1 -> 2.1.0
+Date: Wed, 15 Oct 2025 20:54:10 +0000
+Message-ID: <452365.r3342237792@nixpkgs.nixlore.dev>
+In-Reply-To: <452365@nixpkgs.nixlore.dev>
+References: <452365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452344
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452365#pullrequestreview-3342237792
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67a50618fb885f50a0d3e8bcbb15223a9cc523c6.
+Approved.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
