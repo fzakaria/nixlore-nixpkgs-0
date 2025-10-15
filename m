@@ -1,12 +1,12 @@
 From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoci: 0.5.1 -> 0.6.0
-Date: Wed, 15 Oct 2025 14:57:35 +0000
-Message-ID: <452258.c3406883288@nixpkgs.nixlore.dev>
-In-Reply-To: <452258@nixpkgs.nixlore.dev>
-References: <452258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.15.6 -> 1.15.7
+Date: Wed, 15 Oct 2025 14:58:17 +0000
+Message-ID: <452267.c3406886084@nixpkgs.nixlore.dev>
+In-Reply-To: <452267@nixpkgs.nixlore.dev>
+References: <452267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452258#issuecomment-3406883288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452267#issuecomment-3406886084
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452258`
-Commit: [`9540547b8d34fbc80c688f569d44d6c3523fef51`](https://github.com/NixOS/nixpkgs/commit/9540547b8d34fbc80c688f569d44d6c3523fef51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9540547b8d34fbc80c688f569d44d6c3523fef51..pull/452258/head))
-Merge: [`9966f4b734b18724eec26e0eff0f0584761b841e`](https://github.com/NixOS/nixpkgs/commit/9966f4b734b18724eec26e0eff0f0584761b841e)
+Command: `nixpkgs-review pr 452267`
+Commit: [`6dc29424d0c136e0ec921864d8800e360f630d1f`](https://github.com/NixOS/nixpkgs/commit/6dc29424d0c136e0ec921864d8800e360f630d1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6dc29424d0c136e0ec921864d8800e360f630d1f..pull/452267/head))
+Merge: [`c2bd57d0fe74b120ee1e18925e36c94521bcfc21`](https://github.com/NixOS/nixpkgs/commit/c2bd57d0fe74b120ee1e18925e36c94521bcfc21)
 
-Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18532215839
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18532113461
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- umoci
+- cargo-binstall
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- umoci
+- cargo-binstall
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- umoci
+- cargo-binstall
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- umoci
+- cargo-binstall
