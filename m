@@ -1,39 +1,57 @@
-From: "Albert Larsan" <albertlarsan@albertlarsan.fr>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-networkd: Add missing option in netdev Tunnel
-Date: Wed, 15 Oct 2025 10:07:06 +0000
-Message-ID: <452205.patch.ec2ce20ac487@nixpkgs.nixlore.dev>
-In-Reply-To: <452205@nixpkgs.nixlore.dev>
-References: <452205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-still: 24.8.7.2 -> 25.2.6.2
+Date: Wed, 15 Oct 2025 10:20:03 +0000
+Message-ID: <452206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452205/commits/ec2ce20ac487f459423d94320fd786577a61e4df
-X-GitHub-Login: albertlarsan68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452206
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It exists since systemd 254 (https://www.freedesktop.org/software/systemd/man/latest/systemd.netdev.html#IgnoreDontFragment=)
----
- nixos/modules/system/boot/networkd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+`libreoffice-fresh` has already been updated in #439277, but `libreoffice-still` was stuck in a previous version.
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 2a197362211f..ef037b816156 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -376,6 +376,7 @@ let
-             "TOS"
-             "TTL"
-             "DiscoverPathMTU"
-+            "IgnoreDontFragment"
-             "IPv6FlowLabel"
-             "CopyDSCP"
-             "EncapsulationLimit"
-@@ -398,6 +399,7 @@ let
-           (assertInt "TTL")
-           (assertRange "TTL" 0 255)
-           (assertValueOneOf "DiscoverPathMTU" boolValues)
-+          (assertValueOneOf "IgnoreDontFragment" boolValues)
-           (assertValueOneOf "CopyDSCP" boolValues)
-           (assertValueOneOf "Mode" [
-             "ip6ip6"
+Ran the update script and skipped the failing tests.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452206
+base-commit: a1e78df65004cdd996464a34a83b7e4b0e3147ae
