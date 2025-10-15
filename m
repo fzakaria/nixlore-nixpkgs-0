@@ -1,40 +1,101 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libint: 2.11.1 -> 2.11.2
-Date: Wed, 15 Oct 2025 12:23:20 +0000
-Message-ID: <452237.patch.1959860dcaea@nixpkgs.nixlore.dev>
-In-Reply-To: <452237@nixpkgs.nixlore.dev>
-References: <452237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20251009 -> 1.0.2.20251014
+Date: Wed, 15 Oct 2025 12:23:24 +0000
+Message-ID: <452062.c3406143608@nixpkgs.nixlore.dev>
+In-Reply-To: <452062@nixpkgs.nixlore.dev>
+References: <452062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452237/commits/1959860dcaea3d9843f72435be198875e6648015
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452062#issuecomment-3406143608
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-index 5dbd4e287070..50140fcc6cb4 100644
---- a/pkgs/development/libraries/libint/default.nix
-+++ b/pkgs/development/libraries/libint/default.nix
-@@ -128,7 +128,7 @@ assert (
- 
- let
-   pname = "libint";
--  version = "2.11.1";
-+  version = "2.11.2";
- 
-   meta = {
-     description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
-@@ -151,7 +151,7 @@ let
-       owner = "evaleev";
-       repo = "libint";
-       rev = "v${version}";
--      hash = "sha256-oV/RWWfD0Kf2egI40fV8z2atG+4Cs+9+Wvy0euNNjtM=";
-+      hash = "sha256-pqv3lpaLtbSNi1oC361YeCg57Bb8jQ8eNzU3q4US1vc=";
-     };
- 
-     # Replace hardcoded "/bin/rm" with normal "rm"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452062`
+Commit: [`7448c1add54b0aa690226a2dafadc41bd4f6c8e5`](https://github.com/NixOS/nixpkgs/commit/7448c1add54b0aa690226a2dafadc41bd4f6c8e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7448c1add54b0aa690226a2dafadc41bd4f6c8e5..pull/452062/head))
+Merge: [`bda95eb6457d1c9c4ed67f845e8afba2178e06ab`](https://github.com/NixOS/nixpkgs/commit/bda95eb6457d1c9c4ed67f845e8afba2178e06ab)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527707581
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
