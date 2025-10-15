@@ -1,27 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] frezze: init at 0.1.3
-Date: Wed, 15 Oct 2025 01:04:02 +0000
-Message-ID: <450501.rc2430861097@nixpkgs.nixlore.dev>
-In-Reply-To: <450501.rc2430777771@nixpkgs.nixlore.dev>
-References: <450501@nixpkgs.nixlore.dev> <450501.rc2430777771@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 01:14:47 +0000
+Message-ID: <450501.r3338038545@nixpkgs.nixlore.dev>
+In-Reply-To: <450501@nixpkgs.nixlore.dev>
+References: <450501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450501#discussion_r2430861097
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450501#pullrequestreview-3338038545
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frezze/package.nix b/pkgs/by-name/fr/frezze/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "frezze";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-zJi0cTh60vyiQ9SDKl9IVmaAbdyJmOv2eJc+LA9oFlk=";
-> +  };
-> +
-> +  cargoHash = "sha256-jnEaC5X7NqTucWIX94txhDaSSos2t74v+jAYZKzyVdg=";
-> +
-> +  passthru.updateScript = nix-update-script { };
+Approved.
 
-You are good, no worries.
+lgtm
+
+Reviewed-by: koibtw <koibtw@users.noreply.github.com>
