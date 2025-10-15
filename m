@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xnviewmp: 1.9.4 -> 1.9.5
-Date: Wed, 15 Oct 2025 07:57:34 +0000
-Message-ID: <452187.patch.c76a3da66bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <452187@nixpkgs.nixlore.dev>
-References: <452187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-cpp: fix build with fmt 11
+Date: Wed, 15 Oct 2025 07:59:00 +0000
+Message-ID: <452150.rc2431515126@nixpkgs.nixlore.dev>
+In-Reply-To: <452150.rc2431499446@nixpkgs.nixlore.dev>
+References: <452150@nixpkgs.nixlore.dev> <452150.rc2431499446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452187/commits/c76a3da66bdd675b3cc3b0b52f8b361f665233e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452150#discussion_r2431515126
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xn/xnviewmp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/av/avro-cpp/package.nix b/pkgs/by-name/av/avro-cpp/package.nix
+> @@ -18,8 +19,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchpatch2 {
+> +      url = "https://github.com/apache/avro/commit/7543169105ff3331c3bc9a13b96e38f2361ad0b9.patch";
+> +      hash = "sha256-1bf779becb1c5112745f443b9cc52a7a141181dd1710354b8b1b43415bbc1053";
+> +    })
+> +    (fetchpatch2 {
+> +      url = "https://github.com/apache/avro/commit/dc7bbd086283bb61dfabd8fcdf980d22f30c7a93.patch";
+> +      hash = "sha256-a8a4b33872887a632e2e230a2b347f5739c923ff4151a80ee485779dfa8d76aa";
+> +    })
 
-diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-index c1e10b9424ed..2e004a88dac2 100644
---- a/pkgs/by-name/xn/xnviewmp/package.nix
-+++ b/pkgs/by-name/xn/xnviewmp/package.nix
-@@ -25,11 +25,11 @@ let
- in
- appimageTools.wrapType2 rec {
-   pname = "xnviewmp";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchurl {
-     url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.17-x86_64.AppImage";
--    hash = "sha256-EOVnBeYsYODZPymii9e0t/GbrEm15Ms4KKFWaw6s418=";
-+    hash = "sha256-flLFyl4c0+kaQyXXzCpK/uSQ4tvRBUEYSgC4wqf4QMw=";
-   };
- 
-   nativeBuildInputs = [
+@wolfgangwalther thanks, i think i know whats going on, it passes locally because other version of the patch is in my local store
