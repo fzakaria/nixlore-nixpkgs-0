@@ -1,17 +1,20 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint-odoo: 9.3.18 -> 9.3.21
-Date: Wed, 15 Oct 2025 07:24:10 +0000
-Message-ID: <452072.r3338787875@nixpkgs.nixlore.dev>
-In-Reply-To: <452072@nixpkgs.nixlore.dev>
-References: <452072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] k3s: remove yajo as maintainer
+Date: Wed, 15 Oct 2025 07:24:13 +0000
+Message-ID: <452182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452072#pullrequestreview-3338787875
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #447723.
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452182
+base-commit: 3de97fde6df98516b2b2fcc32e6928f8abb2493a
