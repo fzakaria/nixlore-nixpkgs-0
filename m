@@ -1,38 +1,60 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr: Fix build the easy way
-Date: Wed, 15 Oct 2025 14:25:19 +0000
-Message-ID: <452270.patch.15a0b401bf61@nixpkgs.nixlore.dev>
-In-Reply-To: <452270@nixpkgs.nixlore.dev>
-References: <452270@nixpkgs.nixlore.dev>
+Subject: Update Request: python3Packages.platformdirs 4.3.8 -> 4.5.0
+Date: Wed, 15 Oct 2025 14:26:33 +0000
+Message-ID: <452271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452270/commits/15a0b401bf61a2894d1e02469d2c5417581bfcd0
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452271
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-CMake Error at 3rdparty/googletest/googletest/CMakeLists.txt:48 (cmake_minimum_required):
-  Compatibility with CMake < 3.5 has been removed from CMake.
-```
+### Nixpkgs version
 
-https://www.github.com/YosysHQ/nextpnr/issues/1578
+- Unstable (25.11)
+
+### Package name
+
+python3Packages.platformdirs
+
+### Upstream version
+
+4.5.0
+
+### Nixpkgs version
+
+4.3.8
+
+### Changelog
+
+https://github.com/tox-dev/platformdirs/releases/tag/4.5.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@fabaff
+
 ---
- pkgs/by-name/ne/nextpnr/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
-index f293b4e6351b..56a680a6284c 100644
---- a/pkgs/by-name/ne/nextpnr/package.nix
-+++ b/pkgs/by-name/ne/nextpnr/package.nix
-@@ -80,6 +80,9 @@ stdenv.mkDerivation rec {
- 
-       "-DHIMBAECHEL_GOWIN_DEVICES=all"
-       "-DHIMBAECHEL_PRJBEYOND_DB=${prjbeyond_src}"
-+      # https://github.com/YosysHQ/nextpnr/issues/1578
-+      # `Compatibility with CMake < 3.5 has been removed from CMake.`
-+      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-     ]
-     ++ (lib.optional enableGui "-DBUILD_GUI=ON");
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/452271
