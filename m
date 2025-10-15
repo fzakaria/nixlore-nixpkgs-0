@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pingus: unstable-0.7.6.0.20191104 -> 0.7.6-unstable-2025-07-21
-Date: Wed, 15 Oct 2025 01:37:58 +0000
-Message-ID: <451098.c3404202232@nixpkgs.nixlore.dev>
-In-Reply-To: <451098@nixpkgs.nixlore.dev>
-References: <451098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xalan-c: fix CMake 4 issues
+Date: Wed, 15 Oct 2025 08:10:48 +0000
+Message-ID: <451348.r3338977649@nixpkgs.nixlore.dev>
+In-Reply-To: <451348@nixpkgs.nixlore.dev>
+References: <451348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451098#issuecomment-3404202232
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451348#pullrequestreview-3338977649
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why CI does not build the added packages based on commit titles here.
+Approved.
 
-One commit per package looks fine though.
-
-Looks fine to me except for apparent duplication of one description.
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
