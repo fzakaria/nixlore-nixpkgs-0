@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davix: 0.8.7 -> 0.8.10
-Date: Wed, 15 Oct 2025 19:53:07 +0000
-Message-ID: <450957.r3342006742@nixpkgs.nixlore.dev>
-In-Reply-To: <450957@nixpkgs.nixlore.dev>
-References: <450957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: run tests by using GH source
+Date: Wed, 15 Oct 2025 19:58:58 +0000
+Message-ID: <450602.rc2433777977@nixpkgs.nixlore.dev>
+In-Reply-To: <450602.rc2433099430@nixpkgs.nixlore.dev>
+References: <450602@nixpkgs.nixlore.dev> <450602.rc2433099430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450957#pullrequestreview-3342006742
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450602#discussion_r2433777977
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be good to go if `davix`, `davix-copy`, `gfal2`, and`gfal2.tests` build.
+> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
+> @@ -18,11 +17,9 @@
+> [...]
+>  }:
+> -let
+> +
+> +buildPythonPackage rec {
+>    version = "0.22.1";
+> -in
+> -buildPythonPackage {
+> -  inherit version;
+
+OK since it is your package, and you insist I won't mind minimizing the diff.
