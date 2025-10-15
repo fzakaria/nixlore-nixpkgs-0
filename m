@@ -1,55 +1,49 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] dotnet: october 2025 releases
-Date: Wed, 15 Oct 2025 11:47:22 +0000
-Message-ID: <452225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] dotnet: update script fixes for october 2025 releases
+Date: Wed, 15 Oct 2025 11:47:23 +0000
+Message-ID: <452225.patch.4726dc86b6cd@nixpkgs.nixlore.dev>
+In-Reply-To: <452225@nixpkgs.nixlore.dev>
+References: <452225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452225/commits/4726dc86b6cd5e32fd19827b0dd3be4c1f78fa9c
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @NixOS/dotnet
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/dotnet/update.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452225
-base-commit: dadbe2884320fa558dc4994f286234b917c49a46
+diff --git a/pkgs/development/compilers/dotnet/update.nix b/pkgs/development/compilers/dotnet/update.nix
+index fbbac2845c4b..b3c59d020bd0 100644
+--- a/pkgs/development/compilers/dotnet/update.nix
++++ b/pkgs/development/compilers/dotnet/update.nix
+@@ -115,14 +115,18 @@ writeScript "update-dotnet-vmr.sh" ''
+       tarballHash=$(nix-hash --to-sri --type sha256 "''${prefetch[0]}")
+       tarball=''${prefetch[1]}
+ 
+-      curl -fssL "$sigUrl" -o release.sig
+-
+-      (
+-          export GNUPGHOME=$PWD/.gnupg
+-          trap 'gpgconf --kill all' EXIT
+-          gpg --batch --import ${releaseKey}
+-          gpg --batch --verify release.sig "$tarball"
+-      )
++      # recent dotnet 10 releases don't have a signature for the github tarball
++      if [[ ! $sigUrl = */dotnet-source-* ]]; then
++        curl -fssL "$sigUrl" -o release.sig
++
++        (
++            export GNUPGHOME=$PWD/.gnupg
++            mkdir -m 700 -p $GNUPGHOME
++            trap 'gpgconf --kill all' EXIT
++            gpg --no-autostart --batch --import ${releaseKey}
++            gpg --no-autostart --batch --verify release.sig "$tarball"
++        )
++      fi
+ 
+       tar --strip-components=1 --no-wildcards-match-slash --wildcards -xzf "$tarball" \*/eng/Versions.props \*/global.json \*/prep\*.sh
+       artifactsVersion=$(xq -r '.Project.PropertyGroup |
