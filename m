@@ -1,129 +1,38 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bcachefs-tools: cleanup, reorganise
-Date: Wed, 15 Oct 2025 17:00:01 +0000
-Message-ID: <452314.patch.4c6e1894f5c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linuxPackages_latest.bcachefs: update for 6.18
+Date: Wed, 15 Oct 2025 17:00:02 +0000
+Message-ID: <452314.patch.80776b6dc9d0@nixpkgs.nixlore.dev>
 In-Reply-To: <452314@nixpkgs.nixlore.dev>
 References: <452314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452314/commits/4c6e1894f5c419a412d59ec3ea39d42d8e0675b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452314/commits/80776b6dc9d0259e81a3cfded28afaf1d84ce292
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add github repo as downloadPage
+https://github.com/koverstreet/bcachefs-tools/commit/456f73c36e0776f8da9ded8f0977fbce417beca0
+Tools is now compatible with Kernel version 6.18
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 47 +++++++++++-----------
- 1 file changed, 24 insertions(+), 23 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index be3dd4d2f6bd..7aea4cb71836 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -37,6 +37,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-CnRB/iS1NZ0Ebsi12wXFvVb0qdv0V9q1oC3nLj13mqs=";
+diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+index e2eab3c2b944..b9b4667a4d99 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+@@ -38,11 +38,12 @@ stdenv.mkDerivation {
+ 
+     inherit (bcachefs-tools.meta)
+       homepage
++      downloadPage
+       license
+       maintainers
+       platforms
+       ;
+ 
+-    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.18");
++    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.19");
    };
- 
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-50xy1nqDctgz/lXd5JsfaU6yxDoRCQRtiYBwuEuiKFA=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
-+  '';
-+
-   nativeBuildInputs = [
-     pkg-config
-     cargo
-@@ -51,7 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libaio
-     keyutils
-     lz4
--
-     libsodium
-     liburcu
-     libuuid
-@@ -62,16 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional fuseSupport fuse3;
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    src = finalAttrs.src;
--    hash = "sha256-50xy1nqDctgz/lXd5JsfaU6yxDoRCQRtiYBwuEuiKFA=";
--  };
--
--  outputs = [
--    "out"
--    "dkms"
--  ];
--
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-     "VERSION=${finalAttrs.version}"
-@@ -83,6 +82,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
-   ]
-   ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
-+
-+  enableParallelBuilding = true;
-+
-   installFlags = [
-     "install"
-     "install_dkms"
-@@ -96,6 +98,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # FIXME: Try enabling this once the default linux kernel is at least 6.7
-   doCheck = false; # needs bcachefs module loaded on builder
- 
-+  preCheck = lib.optionalString (!fuseSupport) ''
-+    rm tests/test_fuse.py
-+  '';
-+  checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [
-     udevCheckHook
-@@ -103,16 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   versionCheckProgramArg = "version";
- 
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
--  '';
--
--  preCheck = lib.optionalString (!fuseSupport) ''
--    rm tests/test_fuse.py
--  '';
--  checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
--
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd bcachefs \
-       --bash <($out/sbin/bcachefs completions bash) \
-@@ -120,6 +117,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --fish <($out/sbin/bcachefs completions fish)
-   '';
- 
-+  outputs = [
-+    "out"
-+    "dkms"
-+  ];
-+
-   passthru = {
-     # See NOTE in linux-kernels.nix
-     kernelModule = import ./kernel-module.nix finalAttrs.finalPackage;
-@@ -132,11 +134,10 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
--  enableParallelBuilding = true;
--
-   meta = {
-     description = "Tool for managing bcachefs filesystems";
-     homepage = "https://bcachefs.org/";
-+    downloadPage = "https://github.com/koverstreet/bcachefs-tools";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
-       davidak
+ }
