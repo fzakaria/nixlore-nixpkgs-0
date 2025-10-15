@@ -1,12 +1,12 @@
 From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.nixos-container
-Date: Wed, 15 Oct 2025 11:56:32 +0000
-Message-ID: <451931.c3406040778@nixpkgs.nixlore.dev>
-In-Reply-To: <451931@nixpkgs.nixlore.dev>
-References: <451931@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: perlPackage.ModuleBuildTiny (cross-compile)
+Date: Wed, 15 Oct 2025 11:57:25 +0000
+Message-ID: <451646.c3406043487@nixpkgs.nixlore.dev>
+In-Reply-To: <451646@nixpkgs.nixlore.dev>
+References: <451646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451931#issuecomment-3406040778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451646#issuecomment-3406043487
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
