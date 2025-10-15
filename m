@@ -1,32 +1,30 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] python3Packages.langchain: disable tests that require langsmith API access
-Date: Wed, 15 Oct 2025 18:28:49 +0000
-Message-ID: <452333.patch.600116e80c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] python3Packages.langchain-fireworks: mark as broken until 1.0 API releases are out
+Date: Wed, 15 Oct 2025 18:28:50 +0000
+Message-ID: <452333.patch.ce3eede048a6@nixpkgs.nixlore.dev>
 In-Reply-To: <452333@nixpkgs.nixlore.dev>
 References: <452333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452333/commits/600116e80c962d1b6c2c646a90033d2ef747e19c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452333/commits/ce3eede048a61256ad7ff00243e41fc64a69fb0b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/langchain-fireworks/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index e70c99e93005..48c92f92bae5 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -131,6 +131,9 @@ buildPythonPackage rec {
-     # AssertionError: (failed string match due to terminal control chars in output)
-     # https://github.com/langchain-ai/langchain/issues/32150
-     "test_filecallback"
-+    # Requires access to langchain api
-+    "test_deduplication"
-+    "test_indexing_force_update"
-   ];
- 
-   disabledTestPaths = [
+diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
+index 730476cf819d..54dcb96c9874 100644
+--- a/pkgs/development/python-modules/langchain-fireworks/default.nix
++++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
+@@ -79,5 +79,7 @@ buildPythonPackage rec {
+     maintainers = [
+       lib.maintainers.sarahec
+     ];
++    # TODO Remove after the rest of langchain reaches 1.0
++    broken = true;
+   };
+ }
