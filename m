@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-base: 0.12.6 -> 0.13.0
+Subject: Re: [PATCH 0/1] ddnet: 19.4 -> 19.5
 Date: Wed, 15 Oct 2025 12:10:24 +0000
-Message-ID: <452128.c3406091727@nixpkgs.nixlore.dev>
-In-Reply-To: <452128@nixpkgs.nixlore.dev>
-References: <452128@nixpkgs.nixlore.dev>
+Message-ID: <452220.c3406091729@nixpkgs.nixlore.dev>
+In-Reply-To: <452220@nixpkgs.nixlore.dev>
+References: <452220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452128#issuecomment-3406091727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452220#issuecomment-3406091729
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,64 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452128`
-Commit: [`77a49d559a37141cfee2d75be3a44592cde2fe73`](https://github.com/NixOS/nixpkgs/commit/77a49d559a37141cfee2d75be3a44592cde2fe73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77a49d559a37141cfee2d75be3a44592cde2fe73..pull/452128/head))
-Merge: [`4317c7b1b91343f96099e5b6be42dfcec45af1a8`](https://github.com/NixOS/nixpkgs/commit/4317c7b1b91343f96099e5b6be42dfcec45af1a8)
+Command: `nixpkgs-review pr 452220`
+Commit: [`669636f37e3f85585acd4bbe01945f88abefaa5a`](https://github.com/NixOS/nixpkgs/commit/669636f37e3f85585acd4bbe01945f88abefaa5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/669636f37e3f85585acd4bbe01945f88abefaa5a..pull/452220/head))
+Merge: [`174b677fb062e5ca491e1ff639b22f14429f2ed6`](https://github.com/NixOS/nixpkgs/commit/174b677fb062e5ca491e1ff639b22f14429f2ed6)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527699934
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18527686126
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.pykalman
-- python312Packages.pykalman.dist
-- python312Packages.scikit-base
-- python312Packages.scikit-base.dist
-- python313Packages.pykalman
-- python313Packages.pykalman.dist
-- python313Packages.scikit-base
-- python313Packages.scikit-base.dist
+- ddnet
+- ddnet-server
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.pykalman
-- python312Packages.pykalman.dist
-- python312Packages.scikit-base
-- python312Packages.scikit-base.dist
-- python313Packages.pykalman
-- python313Packages.pykalman.dist
-- python313Packages.scikit-base
-- python313Packages.scikit-base.dist
+- ddnet
+- ddnet-server
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.pykalman
-- python312Packages.pykalman.dist
-- python312Packages.scikit-base
-- python312Packages.scikit-base.dist
-- python313Packages.pykalman
-- python313Packages.pykalman.dist
-- python313Packages.scikit-base
-- python313Packages.scikit-base.dist
+- ddnet
+- ddnet-server
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.pykalman
-- python312Packages.pykalman.dist
-- python312Packages.scikit-base
-- python312Packages.scikit-base.dist
-- python313Packages.pykalman
-- python313Packages.pykalman.dist
-- python313Packages.scikit-base
-- python313Packages.scikit-base.dist
+- ddnet
+- ddnet-server
