@@ -1,27 +1,32 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Wed, 15 Oct 2025 19:13:51 +0000
-Message-ID: <452275.rc2433677591@nixpkgs.nixlore.dev>
-In-Reply-To: <452275.rc2433638592@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev> <452275.rc2433638592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
+Date: Wed, 15 Oct 2025 19:14:22 +0000
+Message-ID: <452306.c3407911424@nixpkgs.nixlore.dev>
+In-Reply-To: <452306@nixpkgs.nixlore.dev>
+References: <452306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2433677591
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#issuecomment-3407911424
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-> @@ -1,67 +1,91 @@
-> [...]
-> -    mkdir -p $out/lib
-> -    cp -r runtime $out/lib
-> -    installShellCompletion contrib/completion/hx.{bash,fish,zsh}
-> -    mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
-> -    cp contrib/Helix.desktop $out/share/applications
-> -    cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
-> -  '';
-> +    propagatedBuildInputs = [
+## `nixpkgs-review` result
 
-It's [done upstream](https://github.com/helix-editor/helix/blob/master/default.nix#L49). [Here](https://github.com/helix-editor/helix/pull/14247) more info. However it looked unnecessary to me too, I wanted to try without and check the runtime closure but I forgot. I'll try and I'll let you know.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452306 --package llvmPackages_21.flang --package llvmPackages_21.flang-rt --package llvmPackages_21.clang --package llvmPackages_21.mlir`
+Commit: `17f5d754b59666c9558db102c824b481b0578047`
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- llvmPackages_21.clang
+- llvmPackages_21.flang
+- llvmPackages_21.flang-rt
+- llvmPackages_21.flang-rt.dev (llvmPackages_21.flang-rt.dev.dev)
+- llvmPackages_21.mlir
+- llvmPackages_21.mlir.dev (llvmPackages_21.mlir.dev.dev)
