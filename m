@@ -1,35 +1,55 @@
-From: "Alexander V. Nikolaev" <avnick@gmail.com>
+From: "David Flatz" <david@upcs.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brltty: add pkg-config for build (fix crosscompilation)
-Date: Wed, 15 Oct 2025 12:29:14 +0000
-Message-ID: <452240.patch.b80bd9544df7@nixpkgs.nixlore.dev>
-In-Reply-To: <452240@nixpkgs.nixlore.dev>
-References: <452240@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/39] nixos/fontconfig: add test for allowBitmaps
+Date: Wed, 15 Oct 2025 12:29:15 +0000
+Message-ID: <452239.patch.62cf69dface8@nixpkgs.nixlore.dev>
+In-Reply-To: <452239@nixpkgs.nixlore.dev>
+References: <452239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452240/commits/b80bd9544df78c785106718552504076d142216d
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452239/commits/62cf69dface826069cc90d5d532b63375e03756b
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removed now unneeded pkg-config from nativeBuildInputs
-
-Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
 ---
- pkgs/by-name/br/brltty/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/all-tests.nix               |  1 +
+ nixos/tests/fontconfig-bitmap-fonts.nix | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 nixos/tests/fontconfig-bitmap-fonts.nix
 
-diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
-index 5885c511d333..a2bba6ec5aa2 100644
---- a/pkgs/by-name/br/brltty/package.nix
-+++ b/pkgs/by-name/br/brltty/package.nix
-@@ -29,8 +29,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-MoDYjHU6aJY9e5cgjm9InOEDGCs+jvlEurMWg9wo4RY=";
-   };
- 
-+  depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
--    pkg-config
-     python3.pkgs.cython
-     python3.pkgs.setuptools
-     tcl # One of build scripts require tclsh
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d4270fc0ff31..80ce99b2c748 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -566,6 +566,7 @@ in
+   fluent-bit = runTest ./fluent-bit.nix;
+   fluentd = runTest ./fluentd.nix;
+   fluidd = runTest ./fluidd.nix;
++  fontconfig-bitmap-fonts = runTest ./fontconfig-bitmap-fonts.nix;
+   fontconfig-default-fonts = runTest ./fontconfig-default-fonts.nix;
+   forgejo = import ./forgejo.nix {
+     inherit runTest;
+diff --git a/nixos/tests/fontconfig-bitmap-fonts.nix b/nixos/tests/fontconfig-bitmap-fonts.nix
+new file mode 100644
+index 000000000000..776b62e06f46
+--- /dev/null
++++ b/nixos/tests/fontconfig-bitmap-fonts.nix
+@@ -0,0 +1,17 @@
++{ lib, ... }:
++{
++  name = "fontconfig-bitmap-fonts";
++
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      fonts.packages = [
++        pkgs.terminus_font
++      ];
++      fonts.fontconfig.allowBitmaps = true;
++    };
++
++  testScript = ''
++    machine.succeed("fc-list | grep Terminus")
++  '';
++}
