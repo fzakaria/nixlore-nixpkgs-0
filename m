@@ -1,64 +1,115 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] protonvpn-cli,protonvpn-cli_2,python3Packages.protonvpn-nm-lib: remove
-Date: Thu, 16 Oct 2025 09:11:14 +0000
-Message-ID: <452524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] protonvpn-cli: remove
+Date: Thu, 16 Oct 2025 09:11:15 +0000
+Message-ID: <452524.patch.bc4cf3302482@nixpkgs.nixlore.dev>
+In-Reply-To: <452524@nixpkgs.nixlore.dev>
+References: <452524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452524/commits/bc4cf3302482440a17766c7ea0122a328c70d5ba
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove some Proton VPN CLI packages that are now deprecated and no longer working due to Proton VPN API changes since 2025-03-31.
+protonvpn-cli source code was removed from upstream.
+Use protonvpn-gui instead.
 
-* protonvpn-cli
-  * Has been removed from upstream: https://github.com/protonvpn/linux-cli is now 404
-* python3Packages.protonvpn-nm-lib
-  * Has been removed from upstream: https://github.com/ProtonVPN/protonvpn-nm-lib is now 404
-* protonvpn-cli_2
-  * Has been [deprecated](https://github.com/Rafficer/linux-cli-community?tab=readme-ov-file#deprecation-notice) as this client is now longer compatible with the Proton VPN servers since 2025-03-31.
-
-Working alternatives are to use `protonvpn-gui` official package or to [generate VPN configuration files manually](https://protonvpn.com/support/vpn-config-download/)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/protonvpn/linux-cli is now 404
 ---
+ .../networking/protonvpn-cli/default.nix      | 60 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/applications/networking/protonvpn-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452524
-base-commit: 4cd7c037c21c81f490592ee6099fc42cb8892039
+diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
+deleted file mode 100644
+index 1d77b76825ea..000000000000
+--- a/pkgs/applications/networking/protonvpn-cli/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  pythonOlder,
+-  fetchFromGitHub,
+-  protonvpn-nm-lib,
+-  pythondialog,
+-  dialog,
+-  wrapGAppsNoGuiHook,
+-  gobject-introspection,
+-  glib,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "protonvpn-cli";
+-  version = "3.13.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "protonvpn";
+-    repo = "linux-cli";
+-    tag = version;
+-    sha256 = "sha256-KhfogC23i7THe6YZJ6Sy1+q83vZupHsS69NurHCeo8I=";
+-  };
+-
+-  nativeBuildInputs = [
+-    wrapGAppsNoGuiHook
+-    gobject-introspection
+-  ];
+-
+-  buildInputs = [
+-    glib
+-  ];
+-
+-  propagatedBuildInputs = [
+-    protonvpn-nm-lib
+-    pythondialog
+-    dialog
+-  ];
+-
+-  dontWrapGApps = true;
+-
+-  makeWrapperArgs = [
+-    "\${gappsWrapperArgs[@]}"
+-  ];
+-
+-  # Project has a dummy test
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Linux command-line client for ProtonVPN";
+-    homepage = "https://github.com/protonvpn/linux-cli";
+-    maintainers = [ ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    mainProgram = "protonvpn-cli";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 100178208b70..a21bca701ad7 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2209,6 +2209,7 @@ mapAliases {
+   protobuf3_21 = protobuf_21; # Added 2023-10-05
+   protoc-gen-connect-es = throw "'protoc-gen-connect-es' has been removed because it is deprecated upstream. Functionality has been integrated into 'protoc-gen-es' v2."; # Added 2025-02-18
+   protonup = protonup-ng; # Added 2022-11-06
++  protonvpn-cli = throw "protonvpn-cli source code was removed from upstream. Use protonvpn-gui instead."; # Added 2025-10-16
+   protonvpn-gui_legacy = throw "protonvpn-gui_legacy source code was removed from upstream. Use protonvpn-gui instead."; # Added 2024-10-12
+   proton-caller = throw "'proton-caller' has been removed from nixpkgs due to being unmaintained and lack of upstream maintenance."; # Added 2025-09-25
+   proton-vpn-local-agent = lib.warnOnInstantiate "'proton-vpn-local-agent' has been renamed to 'python3Packages.proton-vpn-local-agent'" (
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5634a13c2734..000e2a936724 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12213,7 +12213,6 @@ with pkgs;
+     // (config.profanity or { })
+   );
+ 
+-  protonvpn-cli = python3Packages.callPackage ../applications/networking/protonvpn-cli { };
+   protonvpn-cli_2 = python3Packages.callPackage ../applications/networking/protonvpn-cli/2.nix { };
+ 
+   protonvpn-gui = python3Packages.callPackage ../applications/networking/protonvpn-gui { };
