@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr: Fix build the easy way
-Date: Thu, 16 Oct 2025 10:48:16 +0000
-Message-ID: <452270.c3410276312@nixpkgs.nixlore.dev>
-In-Reply-To: <452270@nixpkgs.nixlore.dev>
-References: <452270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colloid-gtk-theme: drop gnome-themes-extra dependency, modernize derivation
+Date: Thu, 16 Oct 2025 10:48:37 +0000
+Message-ID: <452189.merged.1760611717@nixpkgs.nixlore.dev>
+In-Reply-To: <452189@nixpkgs.nixlore.dev>
+References: <452189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452270#issuecomment-3410276312
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452189
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging to fix the build issue.
-
-Before this fix breaks, the upstream will probably have merged https://github.com/YosysHQ/nextpnr/pull/1579 to address the issue properly
+Merged into master as 1a61bfc28e085a95706466c28d6ba8c886b98581.
