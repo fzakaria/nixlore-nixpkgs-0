@@ -1,37 +1,55 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "jpaju" <jpaju@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dabtools: fix build failure with cmake 4
-Date: Thu, 16 Oct 2025 19:17:02 +0000
-Message-ID: <452689.patch.739d7af5d252@nixpkgs.nixlore.dev>
-In-Reply-To: <452689@nixpkgs.nixlore.dev>
-References: <452689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metals: 1.6.2 -> 1.6.3
+Date: Thu, 16 Oct 2025 19:21:05 +0000
+Message-ID: <452690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452689/commits/739d7af5d2526013313df9c5adb3bd6c849bcae2
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452690
+X-GitHub-Login: jpaju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CMake 4 is no longer retro compatible with versions < 3.5
----
- pkgs/by-name/da/dabtools/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+https://scalameta.org/metals/blog/2025/10/16/osmium
 
-diff --git a/pkgs/by-name/da/dabtools/package.nix b/pkgs/by-name/da/dabtools/package.nix
-index 176909ca5431..ce554e4b7300 100644
---- a/pkgs/by-name/da/dabtools/package.nix
-+++ b/pkgs/by-name/da/dabtools/package.nix
-@@ -30,6 +30,13 @@ stdenv.mkDerivation {
-     libusb1
-   ];
- 
-+  #  CMake 4 is no longer retro compatible with versions < 3.5
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt src/CMakeLists.txt --replace-fail \
-+      "cmake_minimum_required(VERSION 2.8)" \
-+      "cmake_minimum_required(VERSION 3.5)"
-+  '';
-+
-   meta = with lib; {
-     description = "Commandline tools for DAB and DAB+ digital radio broadcasts";
-     homepage = "https://github.com/Opendigitalradio/dabtools";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452690
+base-commit: 33b811141f7b8b65b80e2da3dc38db3a7c3a4db6
