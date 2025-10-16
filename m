@@ -1,20 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] bitwarden-cli: 2025.4.0 -> 2025.5.0
-Date: Thu, 16 Oct 2025 17:24:24 +0000
-Message-ID: <452655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitwarden-cli: 2025.4.0 -> 2025.5.0
+Date: Thu, 16 Oct 2025 17:24:25 +0000
+Message-ID: <452655.patch.a0e44f72f8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <452655@nixpkgs.nixlore.dev>
+References: <452655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452655/commits/a0e44f72f8dccdde4875635cbc2d57504e7d1bc9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #414079.
+Diff: https://github.com/bitwarden/clients/compare/refs/tags/cli-v2025.4.0...refs/tags/cli-v2025.5.0
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2025.5.0
+(cherry picked from commit 4c3eaa9dae561c84cd124809a3d1ddc80e1b63ab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/452655
-base-commit: b7902c4646e82d9bf8415ea84cd30db01c4f69ce
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+index cefd69f51428..e7340fdd355e 100644
+--- a/pkgs/by-name/bi/bitwarden-cli/package.nix
++++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "bitwarden-cli";
+-  version = "2025.4.0";
++  version = "2025.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     tag = "cli-v${version}";
+-    hash = "sha256-sWphSdxh07GS7GPlNVxK7zoXMTGLjT7qTLfH1nsIiQQ=";
++    hash = "sha256-8jVKwqKhTfhur226SER4sb1i4dY+TjJRYmOY8YtO6CY=";
+   };
+ 
+   postPatch = ''
+@@ -29,7 +29,7 @@ buildNpmPackage rec {
+ 
+   nodejs = nodejs_20;
+ 
+-  npmDepsHash = "sha256-/BOzDt+wgnWedWfShPkAhaeujBBQTDlZdtiKl3wrOqE=";
++  npmDepsHash = "sha256-0IoBPRGdtkMeTrT5cqZLHB/WrUCONtsJ6YHh0y4K5Ls=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     cctools
