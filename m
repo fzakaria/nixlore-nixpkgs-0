@@ -1,51 +1,57 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lintspec: 0.10.0 -> 0.11.4
-Date: Thu, 16 Oct 2025 01:47:03 +0000
-Message-ID: <452281.c3408869929@nixpkgs.nixlore.dev>
-In-Reply-To: <452281@nixpkgs.nixlore.dev>
-References: <452281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] leatherman, cpp-hocon, libwhereami: fix build failure with cmake 4
+Date: Thu, 16 Oct 2025 01:47:19 +0000
+Message-ID: <452446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452281#issuecomment-3408869929
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452446
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix `leatherman` and its dependant pacakges, `cpp-hocon` & `libwhereami`, build failure on newer cmake 4.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-Command: `nixpkgs-review pr 452281`
-Commit: [`4a8ce7b9769669383311c562cda49e66ec3106e8`](https://github.com/NixOS/nixpkgs/commit/4a8ce7b9769669383311c562cda49e66ec3106e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a8ce7b9769669383311c562cda49e66ec3106e8..pull/452281/head))
-Merge: [`66a6eda0e0319e81584c0316e653055792d19b38`](https://github.com/NixOS/nixpkgs/commit/66a6eda0e0319e81584c0316e653055792d19b38)
+## Things done
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546252476
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- lintspec
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lintspec
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lintspec
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lintspec
+GitHub: https://github.com/NixOS/nixpkgs/pull/452446
+base-commit: 6c2cec3cb82760741e51fdd29025d89b75ed333d
