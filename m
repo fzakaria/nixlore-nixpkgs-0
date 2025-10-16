@@ -1,29 +1,20 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clementine, qjson, liblastfm: fix build failure with cmake 4
-Date: Thu, 16 Oct 2025 01:05:22 +0000
-Message-ID: <452435.c3408776300@nixpkgs.nixlore.dev>
-In-Reply-To: <452435@nixpkgs.nixlore.dev>
-References: <452435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] komikku: 1.86.0 -> 1.87.0
+Date: Thu, 16 Oct 2025 01:07:03 +0000
+Message-ID: <452436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452435#issuecomment-3408776300
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #443146.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452435`
-Commit: `a116a20da1b8177958b28a02eedc7a0864b2b9e5`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- clementine
-- libsForQt5.liblastfm (plasma5Packages.liblastfm)
-- libsForQt5.qjson (plasma5Packages.qjson)
+GitHub: https://github.com/NixOS/nixpkgs/pull/452436
+base-commit: 73f0dae421034365b3b9da09ca3fa9d957541f14
