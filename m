@@ -1,12 +1,12 @@
 From: "Connor" <cspear1994@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] Add vintagestory-server package.
-Date: Thu, 16 Oct 2025 01:24:42 +0000
-Message-ID: <452440.patch.9189f5b06f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] vintagestory-server: init at 1.21.5
+Date: Thu, 16 Oct 2025 01:24:43 +0000
+Message-ID: <452440.patch.8181b96631c3@nixpkgs.nixlore.dev>
 In-Reply-To: <452440@nixpkgs.nixlore.dev>
 References: <452440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452440/commits/9189f5b06f1bebfb97ad20efc5ab858afe4bdaf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452440/commits/8181b96631c304f262da6bb0c691257d0ab01f43
 X-GitHub-Login: cspeardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
