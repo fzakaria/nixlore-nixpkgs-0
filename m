@@ -1,17 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
-Date: Thu, 16 Oct 2025 11:03:11 +0000
-Message-ID: <428283.c3410328381@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 11:29:13 +0000
+Message-ID: <428283.c3410425604@nixpkgs.nixlore.dev>
 In-Reply-To: <428283@nixpkgs.nixlore.dev>
 References: <428283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3410328381
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3410425604
+X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested basic functionality of binary on x86_64-linux.
+Building on aarch64-darwin still seems to fail, similarly to https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3166702739
 
-Could someone verify that it still works on MacOS?
+Error tail containing the ENAMETOOLONG
+```
+  • custom electronDist provided but no zip found; assuming unpacked electron directory.  electronDist= expectedFile=electron-v37.6.1-linux-arm64.zip
+  • copying Electron  source=/private/tmp/nix-build-feishin-0.20.0.drv-0/source destination=/private/tmp/nix-build-feishin-0.20.0.drv-0/source/dist/linux-arm64-unpacked
+  ⨯ ENAMETOOLONG: name too long, copyfile '/private/tmp/nix-build-feishin-0.20.0.drv-0/source/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/node_modules/.pnpm/@mantine+core@8.2.8_@mantine+hooks@8.2.8_react@19.1.0__@types+react@18.3.23_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/@mantine/core/lib/core/MantineProvider/color-functions/default-variant-colors-resolver/default-variant-colors-resolver.d.ts' -> '/private/tmp/nix-build-feishin-0.20.0.drv-0/source/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/node_modules/.pnpm/@mantine+core@8.2.8_@mantine+hooks@8.2.8_react@19.1.0__@types+react@18.3.23_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/@mantine/core/lib/core/MantineProvider/color-functions/default-variant-colors-resolver/default-variant-colors-resolver.d.ts'  failedTask=build stackTrace=Error: ENAMETOOLONG: name too long, copyfile '/private/tmp/nix-build-feishin-0.20.0.drv-0/source/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/node_modules/.pnpm/@mantine+core@8.2.8_@mantine+hooks@8.2.8_react@19.1.0__@types+react@18.3.23_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/@mantine/core/lib/core/MantineProvider/color-functions/default-variant-colors-resolver/default-variant-colors-resolver.d.ts' -> '/private/tmp/nix-build-feishin-0.20.0.drv-0/source/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/dist/linux-arm64-unpacked/node_modules/.pnpm/@mantine+core@8.2.8_@mantine+hooks@8.2.8_react@19.1.0__@types+react@18.3.23_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/@mantine/core/lib/core/MantineProvider/color-functions/default-variant-colors-resolver/default-variant-colors-resolver.d.ts'
+  ```
