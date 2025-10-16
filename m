@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readest: 0.9.86 -> 0.9.87
-Date: Thu, 16 Oct 2025 08:54:51 +0000
-Message-ID: <452521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readest: 0.9.86 -> 0.9.87
+Date: Thu, 16 Oct 2025 08:54:52 +0000
+Message-ID: <452521.patch.b6fec8999850@nixpkgs.nixlore.dev>
+In-Reply-To: <452521@nixpkgs.nixlore.dev>
+References: <452521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452521/commits/b6fec8999850699d3c6f1f4a1c7fbc76f386e0ca
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/readest/readest/releases/tag/v0.9.87
 Diff: https://github.com/readest/readest/compare/v0.9.86...v0.9.87
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/readest/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452521
-base-commit: 1bc15e0a62570a0210088526110832b5bbe848bc
+diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+index 8d886dcc3cf8..5bb9c95fb875 100644
+--- a/pkgs/by-name/re/readest/package.nix
++++ b/pkgs/by-name/re/readest/package.nix
+@@ -20,13 +20,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "readest";
+-  version = "0.9.86";
++  version = "0.9.87";
+ 
+   src = fetchFromGitHub {
+     owner = "readest";
+     repo = "readest";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/H0ZYbVl4d/s4e7jkQUobZTZZPpIiC9H48wfmPqGUWk=";
++    hash = "sha256-icTltmxgquOpWByo+7ZTIvD2WVuf+X6vF1ghmgs1pH0=";
+     fetchSubmodules = true;
+   };
+ 
