@@ -1,66 +1,90 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [25.05] sdl3: 3.2.20 -> 3.2.24, cleanup deps
-Date: Thu, 16 Oct 2025 02:23:16 +0000
-Message-ID: <452455@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] ibus: modernize
+Date: Thu, 16 Oct 2025 02:23:17 +0000
+Message-ID: <452455.patch.d7d4d3bd4d61@nixpkgs.nixlore.dev>
+In-Reply-To: <452455@nixpkgs.nixlore.dev>
+References: <452455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452455/commits/d7d4d3bd4d61ac648736fdf7d182667748ed25a3
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a big backport of all the improvements we've seen to SDL3 in unstable recently. AFAICT, none have been breaking, but bring pretty big benefits in maintenance, cross compilation, and of course bringing us up to the latest version in stable!
-
-Here's the obligatory list of all PRs backported - and thanks to the original authors of each :)
-
-- https://github.com/NixOS/nixpkgs/pull/413222
-- https://github.com/NixOS/nixpkgs/pull/418644
-- https://github.com/NixOS/nixpkgs/pull/414472
-- https://github.com/NixOS/nixpkgs/pull/418646
-- https://github.com/NixOS/nixpkgs/pull/439652
-- https://github.com/NixOS/nixpkgs/pull/448146
-
-Also supersedes https://github.com/NixOS/nixpkgs/pull/425265
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 1771f3a821490c2e0ded1bfff948b591c18ed7e6)
 ---
+ pkgs/tools/inputmethods/ibus/default.nix | 28 ++++++++++++++----------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452455
-base-commit: d0dedcb81d45b5e0afe13d8b101fb27d80157795
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 7089ed2d0c57..6c73cc571d99 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -34,6 +34,8 @@
+   buildPackages,
+   runtimeShell,
+   nixosTests,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -59,15 +61,15 @@ let
+       '';
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ibus";
+   version = "1.5.31";
+ 
+   src = fetchFromGitHub {
+     owner = "ibus";
+     repo = "ibus";
+-    rev = version;
+-    sha256 = "sha256-YMCtLIK/9iUdS37Oiow7WMhFFPKhomNXvzWbLzlUkdQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-YMCtLIK/9iUdS37Oiow7WMhFFPKhomNXvzWbLzlUkdQ=";
+   };
+ 
+   patches = [
+@@ -173,12 +175,14 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   enableParallelBuilding = true;
++  strictDeps = true;
+ 
+   doCheck = false; # requires X11 daemon
++
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    $out/bin/ibus version
+-  '';
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++  versionCheckProgram = "${placeholder "out"}/bin/ibus";
+ 
+   postInstall = ''
+     # It has some hardcoded FHS paths and also we do not use it
+@@ -197,13 +201,15 @@ stdenv.mkDerivation rec {
+     tests = {
+       installed-tests = nixosTests.installed-tests.ibus;
+     };
++    updateScript = nix-update-script { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/ibus/ibus/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/ibus/ibus";
+     description = "Intelligent Input Bus, input method framework";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ ttuegel ];
++    license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ ttuegel ];
+   };
+-}
++})
