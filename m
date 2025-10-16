@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sudoer777" <sudoer777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 0-unstable-2025-09-30 -> 0-unstable-2025-10-15
-Date: Thu, 16 Oct 2025 11:54:28 +0000
-Message-ID: <450542.merged.1760615668@nixpkgs.nixlore.dev>
-In-Reply-To: <450542@nixpkgs.nixlore.dev>
-References: <450542@nixpkgs.nixlore.dev>
+Subject: Re: gcc enable-default-pie change breaks at least one exotic cross system
+Date: Thu, 16 Oct 2025 21:36:57 +0000
+Message-ID: <450146.c3412950476@nixpkgs.nixlore.dev>
+In-Reply-To: <450146@nixpkgs.nixlore.dev>
+References: <450146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450542
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450146#issuecomment-3412950476
+X-GitHub-Login: sudoer777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d1f6df5e189570d6a24bbb80cb5731a63fa41d2.
+I am trying to compile `riscv-pk` for `riscv64-embedded` and am getting this error now as well. Not sure if there is a way to override it?
