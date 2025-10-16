@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] garnet: 1.0.83 -> 1.0.84
-Date: Thu, 16 Oct 2025 03:51:19 +0000
-Message-ID: <452439.merged.1760586679@nixpkgs.nixlore.dev>
-In-Reply-To: <452439@nixpkgs.nixlore.dev>
-References: <452439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC Beta 2
+Date: Thu, 16 Oct 2025 04:38:01 +0000
+Message-ID: <452317.r3343031348@nixpkgs.nixlore.dev>
+In-Reply-To: <452317@nixpkgs.nixlore.dev>
+References: <452317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452439
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317#pullrequestreview-3343031348
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f26539a240e6d435f0bdce49df7c4bb253f3f913.
+Approved.
+
+Great work as always, thank you Heitor!
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
