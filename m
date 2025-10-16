@@ -1,17 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-19 -> GE-Proton10-20
-Date: Thu, 16 Oct 2025 20:40:32 +0000
-Message-ID: <452634.r3346936933@nixpkgs.nixlore.dev>
-In-Reply-To: <452634@nixpkgs.nixlore.dev>
-References: <452634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-camo: 2.7.0 -> 2.7.1
+Date: Thu, 16 Oct 2025 20:40:45 +0000
+Message-ID: <452602.r3346937471@nixpkgs.nixlore.dev>
+In-Reply-To: <452602@nixpkgs.nixlore.dev>
+References: <452602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452634#pullrequestreview-3346936933
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452602#pullrequestreview-3346937471
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
