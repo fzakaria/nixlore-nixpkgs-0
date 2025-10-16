@@ -1,40 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.policy-sentry: modernize
-Date: Thu, 16 Oct 2025 13:06:52 +0000
-Message-ID: <452588.patch.f85f52f9f479@nixpkgs.nixlore.dev>
-In-Reply-To: <452588@nixpkgs.nixlore.dev>
-References: <452588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add fastnetmon_web_api systemd service
+Date: Thu, 16 Oct 2025 13:11:51 +0000
+Message-ID: <452563.rc2435860404@nixpkgs.nixlore.dev>
+In-Reply-To: <452563.patch.342436c5f8ed@nixpkgs.nixlore.dev>
+References: <452563@nixpkgs.nixlore.dev> <452563.patch.342436c5f8ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452588/commits/f85f52f9f4798a9928959454b07546398247e805
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452563#discussion_r2435860404
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the restriction for Python version older than 3.8.
----
- pkgs/development/python-modules/policy-sentry/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/fastnetmon-advanced.nix b/nixos/modules/services/networking/fastnetmon-advanced.nix
+> @@ -170,6 +172,31 @@ in
+> [...]
+> +        unitConfig = {
+> +          # Disable logic which shuts service when we do too many restarts
+> +          # We do restarts from sudo fcli commit and it's expected that we may have many restarts
+> +          # Details: https://github.com/systemd/systemd/issues/2416
+> +          StartLimitInterval = 0;
+> +        };
+> +        serviceConfig = {
+> +          ExecStart = "${pkgs.fastnetmon-advanced}/bin/fcli";
 
-diff --git a/pkgs/development/python-modules/policy-sentry/default.nix b/pkgs/development/python-modules/policy-sentry/default.nix
-index 76ecc9cf126c..b994f1b4803c 100644
---- a/pkgs/development/python-modules/policy-sentry/default.nix
-+++ b/pkgs/development/python-modules/policy-sentry/default.nix
-@@ -6,7 +6,6 @@
-   fetchFromGitHub,
-   orjson,
-   pytestCheckHook,
--  pythonOlder,
-   pyyaml,
-   requests,
-   schema,
-@@ -18,8 +17,6 @@ buildPythonPackage rec {
-   version = "0.14.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "salesforce";
-     repo = "policy_sentry";
+Just to make sure I'm following this correctly, this tool is a long lasting process? Or will it run over and over to configure the service? If the latter, would it be better to just run the tool as a `ExecStartPost` on the main service instead?
+
+I tried looking at https://fastnetmon.com/docs-fnm-advanced/advanced-cli-reference/, but it's not really making me any wiser.
