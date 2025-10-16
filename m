@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talhelper: 3.0.37 -> 3.0.38
+Subject: Re: [PATCH 0/1] opencode: 0.15.2 -> 0.15.4
 Date: Thu, 16 Oct 2025 20:41:31 +0000
-Message-ID: <452503.merged.1760647291@nixpkgs.nixlore.dev>
-In-Reply-To: <452503@nixpkgs.nixlore.dev>
-References: <452503@nixpkgs.nixlore.dev>
+Message-ID: <452506.merged.1760647291@nixpkgs.nixlore.dev>
+In-Reply-To: <452506@nixpkgs.nixlore.dev>
+References: <452506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452503
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452506
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1330646d4fa0a9e5e0b755f7b5bb03f68dcf6f46.
+Merged into master as c26a44448944d194c6cc75716c1f94fbb3e88cfd.
