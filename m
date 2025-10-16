@@ -1,27 +1,27 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: support darwin platforms
-Date: Thu, 16 Oct 2025 14:57:30 +0000
-Message-ID: <449760.rc2436358387@nixpkgs.nixlore.dev>
-In-Reply-To: <449760.rc2436313682@nixpkgs.nixlore.dev>
-References: <449760@nixpkgs.nixlore.dev> <449760.rc2436313682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: 2.5.0 -> 2.6.0
+Date: Thu, 16 Oct 2025 15:50:02 +0000
+Message-ID: <450036.rc2436539455@nixpkgs.nixlore.dev>
+In-Reply-To: <450036.rc2436025970@nixpkgs.nixlore.dev>
+References: <450036@nixpkgs.nixlore.dev> <450036.rc2436025970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449760#discussion_r2436358387
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450036#discussion_r2436539455
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/linux.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/linux.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+> @@ -21,28 +21,16 @@
 > [...]
-> +    ln -s "$out/usr/lib" "$out/lib"
-> +
-> +    gappsWrapperArgs+=(--argv0 "$out/bin/.thunderbird-wrapped")
-> +
-> +    # See: https://github.com/mozilla/policy-templates/blob/master/README.md
-> +    mkdir -p "$out/lib/thunderbird-bin-${version}/distribution";
-> +    ln -s ${policiesJson} "$out/lib/thunderbird-bin-${version}/distribution/policies.json";
-> +  '';
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "apache";
+>      repo = "buildstream";
+>      tag = version;
+> -    hash = "sha256-/kGmAHx10//iVeqLXwcIWNI9FGIi0LlNJW+s6v0yU3Q=";
+> +    hash = "sha256-gEGAiywNJkAA3Nika3M74999uy7ORx8evdfitn/teic=";
 
-Didn't know hooks didn't ran when overriding the phase like this.
+:thinking: are you sure it's not a stale hash? It would be strange if @Sigmanificient and I both had the same transient error which produces the same hash. If you change one character of the hash does the build fail and suggest the hash you currently have?
