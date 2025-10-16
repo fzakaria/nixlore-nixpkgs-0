@@ -1,57 +1,32 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "Redhawk18" <redhawk76767676@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencolorio: Use special gcc flag to avoid ub on march=native builds
-Date: Thu, 16 Oct 2025 18:29:16 +0000
-Message-ID: <452672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencolorio: disable ffp-contract due to failing tests on march builds
+Date: Thu, 16 Oct 2025 18:29:17 +0000
+Message-ID: <452672.patch.fecb61db25ff@nixpkgs.nixlore.dev>
+In-Reply-To: <452672@nixpkgs.nixlore.dev>
+References: <452672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452672/commits/fecb61db25ffff21046c3e046cb12f8f3891c7bd
 X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang does not reproduce the error. (happens in gcc x64 v3 and v4 march builds) If anyone can come up with the expression for marking the package as broken on gcc march builds I'd be grateful.
-
-update: Gcc blindly tries to optimize all float operations instead of just marked ones.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/opencolorio/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452672
-base-commit: bfa46cf6d4d0c07b4c27d87225466b5e6a895425
+diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+index 97bab2a6df9a..963d642fa0ad 100644
+--- a/pkgs/development/libraries/opencolorio/default.nix
++++ b/pkgs/development/libraries/opencolorio/default.nix
+@@ -67,6 +67,9 @@ stdenv.mkDerivation rec {
+     openexr
+   ];
+ 
++  # Gcc blindly tries to optimize all float operations instead of just marked ones.
++  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=122304
++  CXXFLAGS = "-ffp-contract=on";
+   cmakeFlags = [
+     "-DOCIO_INSTALL_EXT_PACKAGES=NONE"
+     "-DOCIO_USE_SSE2NEON=OFF"
