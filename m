@@ -1,22 +1,17 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.formats.vimAtoms: init
-Date: Wed, 15 Oct 2025 22:01:31 +0000
-Message-ID: <442722.c3408467660@nixpkgs.nixlore.dev>
-In-Reply-To: <442722@nixpkgs.nixlore.dev>
-References: <442722@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_discourse_3.4.7_=E2=86=92_3.5.1?=
+Date: Thu, 16 Oct 2025 09:47:12 +0000
+Message-ID: <442563.c3410067782@nixpkgs.nixlore.dev>
+In-Reply-To: <442563@nixpkgs.nixlore.dev>
+References: <442563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442722#issuecomment-3408467660
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442563#issuecomment-3410067782
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update; I've `nix fmt`-ed to satisfy linter errors, and added some documentation about `mkRaw`
+Changed this to 3.5.1 following https://meta.discourse.org/t/3-5-1-security-and-maintenance-release/383511
 
-... however, for what ever reasons GitHub has, my replies to code review threads all have a "pending" orange text thing next to 'em.  And checking this PR via a private window shows they ain't showing up :eyes: sooo not sure if there's something broken on my end or GitHub's
-
----
-
-**Edit** okay so I was touched by skill issues, and according to [discussions](https://github.com/orgs/community/discussions/10369
-), apparently GitHub's wisdom is _vast_ and requires submitting replies if one even glances at the "files changed" tab?!
+fyi: @mweinelt
