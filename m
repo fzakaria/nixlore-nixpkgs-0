@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] vintagestory-server: init at 1.21.5
-Date: Thu, 16 Oct 2025 20:17:19 +0000
-Message-ID: <452440.closed.1760645839@nixpkgs.nixlore.dev>
-In-Reply-To: <452440@nixpkgs.nixlore.dev>
-References: <452440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedock: 0.18.2 -> 0.18.3
+Date: Thu, 16 Oct 2025 20:17:46 +0000
+Message-ID: <452381.r3346861053@nixpkgs.nixlore.dev>
+In-Reply-To: <452381@nixpkgs.nixlore.dev>
+References: <452381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452381#pullrequestreview-3346861053
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
