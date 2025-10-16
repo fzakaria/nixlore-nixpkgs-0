@@ -1,35 +1,15 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DBI: fix gnu -> musl cross
-Date: Thu, 16 Oct 2025 16:28:32 +0000
-Message-ID: <452642.patch.2e30a0f7fcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <452642@nixpkgs.nixlore.dev>
-References: <452642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.13.3 -> 1.13.4
+Date: Thu, 16 Oct 2025 16:29:11 +0000
+Message-ID: <452635.merged.1760632151@nixpkgs.nixlore.dev>
+In-Reply-To: <452635@nixpkgs.nixlore.dev>
+References: <452635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452642/commits/2e30a0f7fcd1edfd91fc71af63b14f040cd2b953
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452635
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4c712e9d854e..3a3f19fdc94d 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -9990,8 +9990,10 @@ with self;
-       hash = "sha256-Ipe5neCeZwhmQLWQaZ4OmC+0adpjqT/ijcFHgtt6U8g=";
-     };
- 
--    env = lib.optionalAttrs stdenv.cc.isGNU {
--      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+    env = {
-+      NIX_CFLAGS_COMPILE =
-+        lib.optionalString stdenv.cc.isGNU "-Wno-error=incompatible-pointer-types"
-+        + lib.optionalString stdenv.hostPlatform.isMusl " -Doff64_t=off_t";
-     };
- 
-     postInstall = lib.optionalString (perl ? crossVersion) ''
+Merged into master as 6e78f8ffd38d3a4df979e549febe971f2682f546.
