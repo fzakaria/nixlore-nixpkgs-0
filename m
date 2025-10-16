@@ -1,16 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Wed, 15 Oct 2025 19:12:14 +0000
-Message-ID: <427528.c3407894746@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 06:59:34 +0000
+Message-ID: <427528.c3409453330@nixpkgs.nixlore.dev>
 In-Reply-To: <427528@nixpkgs.nixlore.dev>
 References: <427528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3407894746
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3409453330
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, fixed merge conflicts and tested everything again.
-I also added a switch to disable the patch from the wpa_supplicant package, just in case.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5950
