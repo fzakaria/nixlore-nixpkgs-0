@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ckoehler" <ckoehler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix clang builds
-Date: Wed, 15 Oct 2025 20:31:56 +0000
-Message-ID: <449689.c3408169838@nixpkgs.nixlore.dev>
-In-Reply-To: <449689@nixpkgs.nixlore.dev>
-References: <449689@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rubyPackages_3_3.nokogiri
+Date: Thu, 16 Oct 2025 01:29:14 +0000
+Message-ID: <449970.c3408845837@nixpkgs.nixlore.dev>
+In-Reply-To: <449970@nixpkgs.nixlore.dev>
+References: <449970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449689#issuecomment-3408169838
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3408845837
+X-GitHub-Login: ckoehler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar friendly ping - is it worth waiting for the upstream MR to be in, or can this be merged?
+Excuse my ignorance: when would this make it into nixpkgs-unstable?
