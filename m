@@ -1,55 +1,35 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.DBI: fix gnu -> musl cross
-Date: Thu, 16 Oct 2025 16:28:31 +0000
-Message-ID: <452642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.DBI: fix gnu -> musl cross
+Date: Thu, 16 Oct 2025 16:28:32 +0000
+Message-ID: <452642.patch.2e30a0f7fcd1@nixpkgs.nixlore.dev>
+In-Reply-To: <452642@nixpkgs.nixlore.dev>
+References: <452642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452642/commits/2e30a0f7fcd1edfd91fc71af63b14f040cd2b953
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This is a dependency of nix/nix-expr/nix-functional-tests, which means we can't `nix.enable = true` on a nixos built with gnu -> musl cross until this is fixed.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/perl-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452642
-base-commit: ff9a77e1185e57b6023a5ea488f02fdd483cc7e8
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4c712e9d854e..3a3f19fdc94d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9990,8 +9990,10 @@ with self;
+       hash = "sha256-Ipe5neCeZwhmQLWQaZ4OmC+0adpjqT/ijcFHgtt6U8g=";
+     };
+ 
+-    env = lib.optionalAttrs stdenv.cc.isGNU {
+-      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++    env = {
++      NIX_CFLAGS_COMPILE =
++        lib.optionalString stdenv.cc.isGNU "-Wno-error=incompatible-pointer-types"
++        + lib.optionalString stdenv.hostPlatform.isMusl " -Doff64_t=off_t";
+     };
+ 
+     postInstall = lib.optionalString (perl ? crossVersion) ''
