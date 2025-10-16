@@ -1,27 +1,47 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: add dep nfs-utils
-Date: Thu, 16 Oct 2025 21:34:49 +0000
-Message-ID: <452098.rc2437521847@nixpkgs.nixlore.dev>
-In-Reply-To: <452098.rc2431119627@nixpkgs.nixlore.dev>
-References: <452098@nixpkgs.nixlore.dev> <452098.rc2431119627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {gpclient,gpauth}: add darwin support
+Date: Thu, 16 Oct 2025 21:56:20 +0000
+Message-ID: <452228.c3412991852@nixpkgs.nixlore.dev>
+In-Reply-To: <452228@nixpkgs.nixlore.dev>
+References: <452228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452098#discussion_r2437521847
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452228#issuecomment-3412991852
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-> @@ -24,7 +29,16 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +  ]
-> +  ++ lib.optionals isLinux [ makeWrapper ];
-> +
-> +  postFixup = lib.optionalString isLinux ''
-> +    wrapProgram $out/bin/lockbook \
-> +      --prefix PATH : "${lib.makeBinPath [ nfs-utils ]}"
+## `nixpkgs-review` result
 
-I think in this situation it is unavoidable, the value will change significantly based on context, and for us this is the lowest overall complexity solution.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452228`
+Commit: [`720ca1f5ee6e03beb6a3b9f71e257532f72f9756`](https://github.com/NixOS/nixpkgs/commit/720ca1f5ee6e03beb6a3b9f71e257532f72f9756) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/720ca1f5ee6e03beb6a3b9f71e257532f72f9756..pull/452228/head))
+Merge: [`dca3ba03b8cc92ceee796389387e149b5046b1ba`](https://github.com/NixOS/nixpkgs/commit/dca3ba03b8cc92ceee796389387e149b5046b1ba)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18575356963
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
