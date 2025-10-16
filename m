@@ -1,18 +1,21 @@
-From: "krizSolution" <krizSolution@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-drm
-Date: Thu, 16 Oct 2025 08:07:17 +0000
-Message-ID: <452057.c3409700001@nixpkgs.nixlore.dev>
-In-Reply-To: <452057@nixpkgs.nixlore.dev>
-References: <452057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
+Date: Thu, 16 Oct 2025 08:09:55 +0000
+Message-ID: <452218.c3409709986@nixpkgs.nixlore.dev>
+In-Reply-To: <452218@nixpkgs.nixlore.dev>
+References: <452218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452057#issuecomment-3409700001
-X-GitHub-Login: krizSolution
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#issuecomment-3409709986
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran in the same issue and might be able to give additional information.
-
-when i run a `nix derivation show` on the store mentioned in the first error (error: builder for '/nix/store/xxx-nvidia-x11-570.153.02-6.17.1.drv' failed with exit code 2) i get the information on missing experimental feature "nix command".
-thing is, i can't add that experimental feature anymore, as i need to do a rebuild-switch to get it active. and build fails because of nvidia-drm, which again needs "nix command"... kinda running in circles
+```
+Attempt to reload Scalar/Util.pm aborted.
+Compilation failed in require at /nix/store/mgzbr737rwk9k80nfcgr40mk69n5kf39-perl-aarch64-unknown-linux-gnu-5.42.0/lib/perl5/5.42.0/aarch64-linux/Data/Dumper.pm line 285.
+Couldn't run Build.PL:  at lib/Module/Build/Compat.pm line 341.
+```
+While building Module-Build-Tiny.
+nixos-containers doesn't depend on this anymore, but I go to fix probably
