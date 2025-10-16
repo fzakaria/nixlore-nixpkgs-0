@@ -1,27 +1,22 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mgrrx" <mgrrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows: makeScope -> makeScopeWithSplicing
-Date: Thu, 16 Oct 2025 19:29:20 +0000
-Message-ID: <447492.rc2437230029@nixpkgs.nixlore.dev>
-In-Reply-To: <447492.rc2437222834@nixpkgs.nixlore.dev>
-References: <447492@nixpkgs.nixlore.dev> <447492.rc2437222834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow disabling the sudoers rule of SSM
+Date: Thu, 16 Oct 2025 20:27:33 +0000
+Message-ID: <447125.rc2437382599@nixpkgs.nixlore.dev>
+In-Reply-To: <447125.rc2387353908@nixpkgs.nixlore.dev>
+References: <447125@nixpkgs.nixlore.dev> <447125.rc2387353908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447492#discussion_r2437230029
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447125#discussion_r2437382599
+X-GitHub-Login: mgrrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
-> @@ -3,49 +3,53 @@
-> [...]
-> +          buildPackages.llvmPackages.clangNoLibcxx
-> +        else
-> +          buildPackages.gccWithoutTargetLibc.override (old: {
-> +            bintools = old.bintools.override {
-> +              libc = stdenv.cc.libc;
-> +            };
-> +            libc = stdenv.cc.libc;
-> +          })
+> diff --git a/nixos/modules/services/misc/amazon-ssm-agent.nix b/nixos/modules/services/misc/amazon-ssm-agent.nix
+> @@ -43,6 +43,7 @@ in
+>  
+>    options.services.amazon-ssm-agent = {
+>      enable = lib.mkEnableOption "Amazon SSM agent";
+> +    disableSudoersRule = lib.mkEnableOption "Whether to disable automatic generation of sudoers entry";
 
-I have no clue what this special stdenv is trying to do, so I just grabbed libc from stdenv so it doesn't require the top-level libc as an input. But I'll revert it back to the top-level if that's wrong
+Any update on this @SuperSandro2000 ?
