@@ -1,27 +1,23 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keyguard: 1.15.0 -> 1.15.2
-Date: Thu, 16 Oct 2025 11:34:05 +0000
-Message-ID: <451551.c3410441812@nixpkgs.nixlore.dev>
-In-Reply-To: <451551@nixpkgs.nixlore.dev>
-References: <451551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sunpy: 7.0.1 -> 7.0.2, unbreak; python3Packages.astropy-extension-helpers: merge into python3Packages.extension-helpers
+Date: Thu, 16 Oct 2025 11:38:03 +0000
+Message-ID: <451089.rc2435575903@nixpkgs.nixlore.dev>
+In-Reply-To: <451089.patch.777bff68be6c@nixpkgs.nixlore.dev>
+References: <451089@nixpkgs.nixlore.dev> <451089.patch.777bff68be6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451551#issuecomment-3410441812
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451089#discussion_r2435575903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/extension-helpers/default.nix b/pkgs/development/python-modules/extension-helpers/default.nix
+> @@ -17,7 +19,7 @@ buildPythonPackage rec {
+>    version = "1.4.0";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.8";
+> +  disabled = pythonOlder "3.10";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451551`
-Commit: `a8ff1279630df65f1bbd2127ac8609dcd6ecfaea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keyguard
+We don't have any Python older than that.
