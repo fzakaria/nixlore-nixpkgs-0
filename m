@@ -1,59 +1,57 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcm2niix: 1.0.20241211 -> 1.0.20250506
-Date: Thu, 16 Oct 2025 08:22:23 +0000
-Message-ID: <452463.c3409753419@nixpkgs.nixlore.dev>
-In-Reply-To: <452463@nixpkgs.nixlore.dev>
-References: <452463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okms-cli: 0.3.5 -> 0.4.0
+Date: Thu, 16 Oct 2025 08:36:49 +0000
+Message-ID: <452517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452463#issuecomment-3409753419
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452517
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/ovh/okms-cli/compare/v0.3.5...v0.4.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/ovh/okms-cli/releases/tag/v0.4.0
 
-Command: `nixpkgs-review pr 452463`
-Commit: [`07087c2893c616b18f8e7f798d72b82a398bec84`](https://github.com/NixOS/nixpkgs/commit/07087c2893c616b18f8e7f798d72b82a398bec84) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07087c2893c616b18f8e7f798d72b82a398bec84..pull/452463/head))
-Merge: [`5238018c6520a3c650a952905b30587455c104b5`](https://github.com/NixOS/nixpkgs/commit/5238018c6520a3c650a952905b30587455c104b5)
+## Things done
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18554597948
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 5 packages built:
-
-- dcm2niix
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- dcm2niix
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dcm2niix
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dcm2niix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452517
+base-commit: 3b8a01a3cf41846ef64a6ad7168db5fd06cf3bfa
