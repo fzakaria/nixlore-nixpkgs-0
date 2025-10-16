@@ -1,17 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "simon-wg" <simon-wg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: 2.11.1 -> 2.11.2
-Date: Thu, 16 Oct 2025 10:42:06 +0000
-Message-ID: <452237.r3344157249@nixpkgs.nixlore.dev>
-In-Reply-To: <452237@nixpkgs.nixlore.dev>
-References: <452237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: refactor variants into separate packages
+Date: Thu, 16 Oct 2025 10:45:28 +0000
+Message-ID: <452315.rc2435428172@nixpkgs.nixlore.dev>
+In-Reply-To: <452315.rc2434463867@nixpkgs.nixlore.dev>
+References: <452315@nixpkgs.nixlore.dev> <452315.rc2434463867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452237#pullrequestreview-3344157249
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452315#discussion_r2435428172
+X-GitHub-Login: simon-wg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/monaspace-frozen/package.nix b/pkgs/by-name/mo/monaspace-frozen/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    "out"
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    pushd Frozen\ Fonts
+> +    install -Dm644 **/*.ttf -t $out/share/fonts/truetype
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+True, I fix :+1:
