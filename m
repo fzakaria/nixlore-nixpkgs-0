@@ -1,27 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nlohmann_json: add char8_t patch
-Date: Thu, 16 Oct 2025 22:25:29 +0000
-Message-ID: <450853.rc2437604603@nixpkgs.nixlore.dev>
-In-Reply-To: <450853.rc2437571491@nixpkgs.nixlore.dev>
-References: <450853@nixpkgs.nixlore.dev> <450853.rc2437571491@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 22:26:43 +0000
+Message-ID: <450853.r3347206001@nixpkgs.nixlore.dev>
+In-Reply-To: <450853@nixpkgs.nixlore.dev>
+References: <450853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450853#discussion_r2437604603
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450853#pullrequestreview-3347206001
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nl/nlohmann_json/package.nix b/pkgs/by-name/nl/nlohmann_json/package.nix
-> @@ -25,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # https://github.com/nlohmann/json/pull/4736
-> +    (fetchpatch {
-> +      name = "fix-char8_t.patch";
-> +      url = "https://github.com/nlohmann/json/commit/756ca22ec5b0d89b5d107b4c30891d1293650c87.patch?full_index=1";
-> +      hash = "sha256-OK8FIXClj5paZNiEvPwJWr5PxyVYtJ3zkRlcZoe8d20=";
-> +    })
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isMusl [
+Approved.
 
-Cleaned it up--does it look better now?
+Diff LGTM, waiting for build.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
