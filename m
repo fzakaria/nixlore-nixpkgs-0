@@ -1,59 +1,65 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tocaia: init at 0.9.0
-Date: Thu, 16 Oct 2025 13:34:33 +0000
-Message-ID: <452598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tocaia: init at 0.9.0
+Date: Thu, 16 Oct 2025 13:34:34 +0000
+Message-ID: <452598.patch.94d2bea2af56@nixpkgs.nixlore.dev>
+In-Reply-To: <452598@nixpkgs.nixlore.dev>
+References: <452598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452598/commits/94d2bea2af56f82675d243e4313fe8cbd3f6ae6a
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces #452481
-
-Tested with: gopher://gopher.quux.org:70/1/
-
 Signed-off-by: lucasew <lucas59356@gmail.com>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/to/tocaia/package.nix | 39 ++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/to/tocaia/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452598
-base-commit: 6636bd361020cad3981c3e00493f93276b6f3176
+diff --git a/pkgs/by-name/to/tocaia/package.nix b/pkgs/by-name/to/tocaia/package.nix
+new file mode 100644
+index 000000000000..1ba0b6493120
+--- /dev/null
++++ b/pkgs/by-name/to/tocaia/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gitUpdater,
++  versionCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tocaia";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "manipuladordedados";
++    repo = "tocaia";
++    tag = finalAttrs.version;
++    hash = "sha256-Np+Awn5KGoAbeoUEkcAeVwnNCqI2Iy+19Zj1RkNfgXU=";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "Portable TUI Gopher client written in C89 for POSIX systems";
++    homepage = "https://github.com/manipuladordedados/tocaia";
++    changelog = "https://github.com/manipuladordedados/tocaia/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ manipuladordedados ];
++    mainProgram = "tocaia";
++  };
++})
