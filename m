@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 7.73.0 -> 7.75.1
-Date: Thu, 16 Oct 2025 05:53:43 +0000
-Message-ID: <452197.c3409281429@nixpkgs.nixlore.dev>
-In-Reply-To: <452197@nixpkgs.nixlore.dev>
-References: <452197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coal: 3.0.1 -> 3.0.2
+Date: Thu, 16 Oct 2025 06:00:43 +0000
+Message-ID: <452451.closed.1760594443@nixpkgs.nixlore.dev>
+In-Reply-To: <452451@nixpkgs.nixlore.dev>
+References: <452451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452197#issuecomment-3409281429
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452451
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version is out
+Closed without merging.
