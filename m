@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lock: 1.7.5 -> 1.7.6
-Date: Thu, 16 Oct 2025 00:15:14 +0000
-Message-ID: <452415.patch.6d01de72e550@nixpkgs.nixlore.dev>
-In-Reply-To: <452415@nixpkgs.nixlore.dev>
-References: <452415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] docker_28: 28.4.0 -> 28.5.1
+Date: Thu, 16 Oct 2025 00:15:49 +0000
+Message-ID: <452416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452415/commits/6d01de72e550fed152e21ff3556da0c09ac52320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452416
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e63fa6031824306bdbadaf33137e00be3bf57c3)
----
- pkgs/by-name/lo/lock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #451486.
 
-diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
-index 862a8eaa0e60..92cab5748015 100644
---- a/pkgs/by-name/lo/lock/package.nix
-+++ b/pkgs/by-name/lo/lock/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lock";
--  version = "1.7.5";
-+  version = "1.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "konstantintutsch";
-     repo = "Lock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vm1Tv3av9x5KZcUwL/yvnE7MeHhdFEutOpbgyWJRR0g=";
-+    hash = "sha256-DfHQKz+DuBnISsX4s0I4+3dvSsCDVGHYp5kcSaUrfjM=";
-   };
- 
-   strictDeps = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452416
+base-commit: 73f0dae421034365b3b9da09ca3fa9d957541f14
