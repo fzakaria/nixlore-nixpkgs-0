@@ -1,41 +1,39 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] beetsPackages.copyartifacts: reorder arguments a bit
-Date: Thu, 16 Oct 2025 10:15:17 +0000
-Message-ID: <452540.patch.5b12b31e5481@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] beetsPackages.filetote: put build-system nearer src
+Date: Thu, 16 Oct 2025 10:15:18 +0000
+Message-ID: <452540.patch.a1fc43f7efb7@nixpkgs.nixlore.dev>
 In-Reply-To: <452540@nixpkgs.nixlore.dev>
 References: <452540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452540/commits/5b12b31e548167e88319e33c64c42171490770ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452540/commits/a1fc43f7efb744f48006eb829e7e74abee5df8cd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/beets/plugins/copyartifacts.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/audio/beets/plugins/filetote.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/plugins/copyartifacts.nix b/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-index 49bc0dadf797..7b873cbc2d42 100644
---- a/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-+++ b/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-@@ -27,14 +27,14 @@ python3Packages.buildPythonApplication rec {
-     sed -i -e 's/util\.py3_path/os.fsdecode/g' tests/_common.py
+diff --git a/pkgs/tools/audio/beets/plugins/filetote.nix b/pkgs/tools/audio/beets/plugins/filetote.nix
+index 62af7d48b2a4..9f2c49375639 100644
+--- a/pkgs/tools/audio/beets/plugins/filetote.nix
++++ b/pkgs/tools/audio/beets/plugins/filetote.nix
+@@ -23,12 +23,14 @@ python3Packages.buildPythonApplication rec {
+     substituteInPlace pyproject.toml --replace-fail "poetry-core<2.0.0" "poetry-core"
    '';
  
--  nativeBuildInputs = [
--    beets
--  ];
--
-   build-system = with python3Packages; [
-     setuptools
-   ];
- 
-+  nativeBuildInputs = [
-+    beets
++  build-system = [
++    python3Packages.poetry-core
 +  ];
 +
-   dependencies = with python3Packages; [
-     six
+   nativeBuildInputs = [
+     beets
    ];
+ 
+-  build-system = [ python3Packages.poetry-core ];
+-
+   dependencies = with python3Packages; [
+     mediafile
+     reflink
