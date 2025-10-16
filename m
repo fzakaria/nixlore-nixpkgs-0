@@ -1,56 +1,38 @@
-From: "Redlonghead" <Redlonghead@users.noreply.github.com>
+From: "Redlonghead" <git@beardit.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pakku: 1.2.1 -> 1.3.2
-Date: Thu, 16 Oct 2025 00:25:32 +0000
-Message-ID: <452421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pakku: 1.2.1 -> 1.3.2
+Date: Thu, 16 Oct 2025 00:25:33 +0000
+Message-ID: <452421.patch.db5f53dc540d@nixpkgs.nixlore.dev>
+In-Reply-To: <452421@nixpkgs.nixlore.dev>
+References: <452421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452421/commits/db5f53dc540dea261a85f623ca4fc1c089da9ed7
 X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/juraj-hrivnak/Pakku/releases/tag/v1.3.0
-- https://github.com/juraj-hrivnak/Pakku/releases/tag/v1.3.1
-- https://github.com/juraj-hrivnak/Pakku/releases/tag/v1.3.2
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pa/pakku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452421
-base-commit: 2d12e648e0c332efd59960bc0786fc63144babdc
+diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
+index a2797f8228d7..aabd286227cd 100644
+--- a/pkgs/by-name/pa/pakku/package.nix
++++ b/pkgs/by-name/pa/pakku/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pakku";
+-  version = "1.2.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "juraj-hrivnak";
+     repo = "Pakku";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hWQq2awZV07wX4jK9K/QoXekrlZukuDv6CtY1O09ZkQ=";
++    hash = "sha256-PVET+A9LVWnqLCXz3R9EP7gk6GOViSzhRLrXTjNFPaA=";
+   };
+ 
+   gradleBuildTask = "jvmJar";
