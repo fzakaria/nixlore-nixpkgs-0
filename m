@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.comet-ml: 3.53.1 -> 3.53.2
-Date: Thu, 16 Oct 2025 00:51:05 +0000
-Message-ID: <452433.patch.66dce9eb50e4@nixpkgs.nixlore.dev>
-In-Reply-To: <452433@nixpkgs.nixlore.dev>
-References: <452433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.8.2 -> 0.9.0
+Date: Thu, 16 Oct 2025 00:53:21 +0000
+Message-ID: <452431.c3408759710@nixpkgs.nixlore.dev>
+In-Reply-To: <452431@nixpkgs.nixlore.dev>
+References: <452431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452433/commits/66dce9eb50e40ab4b1c1e4520604b3fa1198b764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452431#issuecomment-3408759710
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/comet-ml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
-index 372c6040e738..61a9e17c83f2 100644
---- a/pkgs/development/python-modules/comet-ml/default.nix
-+++ b/pkgs/development/python-modules/comet-ml/default.nix
-@@ -23,12 +23,12 @@
- 
- buildPythonPackage rec {
-   pname = "comet-ml";
--  version = "3.53.1";
-+  version = "3.53.2";
- 
-   src = fetchPypi {
-     pname = "comet_ml";
-     inherit version;
--    hash = "sha256-r3abmDqYzJOtdYswe4jK6xkVqGNtzUgSIAMtCLW5rBI=";
-+    hash = "sha256-8OEcuC79Kf4CTCxKkzIMle9zph27UvE9f1P3Wt0/eGM=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452431`
+Commit: [`a43cb50b7385fc4a14bb38ff8009163c66f39842`](https://github.com/NixOS/nixpkgs/commit/a43cb50b7385fc4a14bb38ff8009163c66f39842) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a43cb50b7385fc4a14bb38ff8009163c66f39842..pull/452431/head))
+Merge: [`efee92e4bfb4e5520809ba3632eafb38a82dbcf9`](https://github.com/NixOS/nixpkgs/commit/efee92e4bfb4e5520809ba3632eafb38a82dbcf9)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/18546762965
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
