@@ -1,17 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: osdlyrics: Unable to start daemon
-Date: Tue, 14 Oct 2025 12:23:00 +0000
-Message-ID: <431993.c3401530162@nixpkgs.nixlore.dev>
-In-Reply-To: <431993@nixpkgs.nixlore.dev>
-References: <431993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/dotnet: add meenzen
+Date: Thu, 16 Oct 2025 11:43:33 +0000
+Message-ID: <431566.c3410471550@nixpkgs.nixlore.dev>
+In-Reply-To: <431566@nixpkgs.nixlore.dev>
+References: <431566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431993#issuecomment-3401530162
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431566#issuecomment-3410471550
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the main executable to find the units, you need to add it to `services.dbus.packages`;
+@meenzen @superherointj I just noticed you both have pending requests to join the team (via the usual github process).  I thought it was supposed to be automated based on team-list.nix (as with this PR), but that doesn't seem to be working.
 
-But the second error needs fixing; at some point this derivation should have been migrated to `wrapGAppsNoGuiHook` + `gobject-introspection`.
+I'll see if I can figure out what's going on
