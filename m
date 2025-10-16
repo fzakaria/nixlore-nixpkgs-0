@@ -1,51 +1,46 @@
 From: "nartsisss" <nartsiss@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] slumber: remove rec
-Date: Thu, 16 Oct 2025 14:01:03 +0000
-Message-ID: <452607.patch.1c9710063c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] slumber: add version check hook, update script
+Date: Thu, 16 Oct 2025 14:01:04 +0000
+Message-ID: <452607.patch.bf3af1ab33b5@nixpkgs.nixlore.dev>
 In-Reply-To: <452607@nixpkgs.nixlore.dev>
 References: <452607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452607/commits/1c9710063c8219e5f5a0ee87609faccee2e8707b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452607/commits/bf3af1ab33b5bb45ad0483711600546fd27b9800
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slumber/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sl/slumber/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/sl/slumber/package.nix b/pkgs/by-name/sl/slumber/package.nix
-index e3760ae1dd59..c9f0edbb47d3 100644
+index c9f0edbb47d3..f412ef12f5e0 100644
 --- a/pkgs/by-name/sl/slumber/package.nix
 +++ b/pkgs/by-name/sl/slumber/package.nix
-@@ -4,14 +4,14 @@
+@@ -2,6 +2,8 @@
+   lib,
+   fetchFromGitHub,
    rustPlatform,
++  versionCheckHook,
++  nix-update-script,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "slumber";
-   version = "4.2.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -17,6 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "LucasPickering";
-     repo = "slumber";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wEQPyp0J7p2TuJwH/fQv5fhenUY3MNIq0oazFJAj9lM=";
-   };
+   cargoHash = "sha256-Nz/Z2KJ8jJAsTASwnvleRpJ88UHGe7dktO0FkCOPdu4=";
  
-@@ -20,9 +20,9 @@ rustPlatform.buildRustPackage rec {
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
    meta = {
      description = "Terminal-based HTTP/REST client";
      homepage = "https://slumber.lucaspickering.me";
--    changelog = "https://github.com/LucasPickering/slumber/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/LucasPickering/slumber/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     mainProgram = "slumber";
-     maintainers = with lib.maintainers; [ javaes ];
-   };
--}
-+})
