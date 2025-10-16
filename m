@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop CrazedProgrammer
-Date: Thu, 16 Oct 2025 19:44:56 +0000
-Message-ID: <449678.merged.1760643896@nixpkgs.nixlore.dev>
-In-Reply-To: <449678@nixpkgs.nixlore.dev>
-References: <449678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.8b1140.54 -> 21.0.8b1148.57
+Date: Thu, 16 Oct 2025 20:56:59 +0000
+Message-ID: <449963.merged.1760648219@nixpkgs.nixlore.dev>
+In-Reply-To: <449963@nixpkgs.nixlore.dev>
+References: <449963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449678
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9548126be868797f4ad41201051e2eae8bf6535.
+Merged into master as c6a008700fd896da185847c851b0cec394b3c868.
