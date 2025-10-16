@@ -1,15 +1,15 @@
-From: "Nvim" <Nvim@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Build Failures with CMake 4
-Date: Wed, 15 Oct 2025 19:19:40 +0000
-Message-ID: <445447.c3407930942@nixpkgs.nixlore.dev>
-In-Reply-To: <445447@nixpkgs.nixlore.dev>
-References: <445447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 5.15.0.1 -> 5.16.0.2
+Date: Thu, 16 Oct 2025 01:15:25 +0000
+Message-ID: <445263.c3408796090@nixpkgs.nixlore.dev>
+In-Reply-To: <445263@nixpkgs.nixlore.dev>
+References: <445263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3407930942
-X-GitHub-Login: Nvim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445263#issuecomment-3408796090
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`renderdoc` is impacted as well
+Limited scope of the PR to the version bump only to hopefully get this update through.
