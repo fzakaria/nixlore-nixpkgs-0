@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.smp: 3.3.2 -> 4.0.0
-Date: Thu, 16 Oct 2025 12:13:20 +0000
-Message-ID: <452570.patch.804cdf88a6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <452570@nixpkgs.nixlore.dev>
-References: <452570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-10-13
+Date: Thu, 16 Oct 2025 12:14:59 +0000
+Message-ID: <452571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452570/commits/804cdf88a6c02fcd0fd35345083da4bcb076d53a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/smp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #451622.
 
-diff --git a/pkgs/development/python-modules/smp/default.nix b/pkgs/development/python-modules/smp/default.nix
-index 37eb2452d93f..6f91918ec1b9 100644
---- a/pkgs/development/python-modules/smp/default.nix
-+++ b/pkgs/development/python-modules/smp/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "smp";
--  version = "3.3.2";
-+  version = "4.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "JPHutchins";
-     repo = "smp";
-     tag = version;
--    hash = "sha256-klMFJOKGSy6s16M+9wQhSvLSWdNPO/IMNdY5RW+wyFc=";
-+    hash = "sha256-V6TGDG05sebn0IF3j0EbkozfO4X1DL3nnwrGOSh+Wuc=";
-   };
- 
-   build-system = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452571
+base-commit: 1d6d8cc72b4ff5ca022105fbcb7a2527c4f240fd
