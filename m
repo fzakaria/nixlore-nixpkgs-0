@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.exchangelib: 5.5.1 -> 5.6.0
-Date: Thu, 16 Oct 2025 07:38:04 +0000
-Message-ID: <452507.patch.aa2ed41e2247@nixpkgs.nixlore.dev>
-In-Reply-To: <452507@nixpkgs.nixlore.dev>
-References: <452507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_zen: 6.17.1 -> 6.17.2
+Date: Thu, 16 Oct 2025 07:38:18 +0000
+Message-ID: <452508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452507/commits/aa2ed41e22475db66ff05fb4bae1196652e35928
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/exchangelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #452208.
 
-diff --git a/pkgs/development/python-modules/exchangelib/default.nix b/pkgs/development/python-modules/exchangelib/default.nix
-index f36ed73d6c36..651591c02ab7 100644
---- a/pkgs/development/python-modules/exchangelib/default.nix
-+++ b/pkgs/development/python-modules/exchangelib/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "exchangelib";
--  version = "5.5.1";
-+  version = "5.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "ecederstrand";
-     repo = "exchangelib";
-     tag = "v${version}";
--    hash = "sha256-HO88wM0yzETWS0eBnLABCjYHGE5wFpcjQgC8wsSumWA=";
-+    hash = "sha256-tmJq0AZLuOic63ziIr173lbz6sDF/u75Y2ASYnHHDTM=";
-   };
- 
-   pythonRelaxDeps = [ "defusedxml" ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452508
+base-commit: fce1723794c1df60167b0e002588e4a0564117f4
