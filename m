@@ -1,25 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [staging-next] Qt 6.10
-Date: Thu, 16 Oct 2025 06:10:40 +0000
-Message-ID: <449572.c3409325709@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 06:12:15 +0000
+Message-ID: <449572.c3409329100@nixpkgs.nixlore.dev>
 In-Reply-To: <449572@nixpkgs.nixlore.dev>
 References: <449572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449572#issuecomment-3409325709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449572#issuecomment-3409329100
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect this is what broke `obs-studio`:
-https://hydra.nixos.org/build/309918659
-```
-  Target "obs-studio" links to:
-
-    Qt::GuiPrivate
-
-  but the target was not found.  Possible reasons include: [...]
-```
-
-/cc the staging-next PR #449539 and obs maintainers: @jb55 @materusPL @fpletz
+Known change, you now need to explicitly opt into linking private Qt APIs. Let me check upstream real quick.
