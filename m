@@ -1,55 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lincity: fix darwin
-Date: Thu, 16 Oct 2025 20:32:24 +0000
-Message-ID: <452710.c3412739086@nixpkgs.nixlore.dev>
-In-Reply-To: <452710@nixpkgs.nixlore.dev>
-References: <452710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.farith: init at 0.1
+Date: Thu, 16 Oct 2025 20:33:26 +0000
+Message-ID: <452704.rc2437395406@nixpkgs.nixlore.dev>
+In-Reply-To: <452704.patch.c981be7e0c75@nixpkgs.nixlore.dev>
+References: <452704@nixpkgs.nixlore.dev> <452704.patch.c981be7e0c75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452710#issuecomment-3412739086
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452704#discussion_r2437395406
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/farith/default.nix b/pkgs/development/ocaml-modules/farith/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    hash = "sha256-9TGKeL3DXKEf2RLpkjOTC8aDQeLKSM9QUIiSkFCQW+8=";
+> +  };
+> +
+> +  propogatedBuildInputs = [
+> +    base
+> +  ];
+> +
+> +  buildInputs = [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 452710`
-Commit: [`6ca711c512c4d93dbe127d49556c5a9ffa3ed08d`](https://github.com/NixOS/nixpkgs/commit/6ca711c512c4d93dbe127d49556c5a9ffa3ed08d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ca711c512c4d93dbe127d49556c5a9ffa3ed08d..pull/452710/head))
-Merge: [`a97905fed3f5fc0a984de99cdafe1dd517faec6b`](https://github.com/NixOS/nixpkgs/commit/a97905fed3f5fc0a984de99cdafe1dd517faec6b)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18573615288
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lincity
-- tests.pkgs-lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lincity
-- tests.pkgs-lib
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- lincity
-- tests.pkgs-lib
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- lincity
-- tests.pkgs-lib
+```suggestion
+  ppx_compare
+```
