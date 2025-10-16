@@ -1,53 +1,161 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.83.112 -> 1.83.118
-Date: Thu, 16 Oct 2025 00:43:06 +0000
-Message-ID: <452429.patch.2237beb4d978@nixpkgs.nixlore.dev>
-In-Reply-To: <452429@nixpkgs.nixlore.dev>
-References: <452429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aioairq: 0.4.6 -> 0.4.7
+Date: Thu, 16 Oct 2025 00:45:41 +0000
+Message-ID: <452378.c3408748664@nixpkgs.nixlore.dev>
+In-Reply-To: <452378@nixpkgs.nixlore.dev>
+References: <452378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452429/commits/2237beb4d9789f6b374542a93959c9c3aea04678
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452378#issuecomment-3408748664
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.app/t/release-channel-1-83-118/644134
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index da7814cc6d12..ab0839301615 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.83.112";
-+  version = "1.83.118";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-IqPxbt3nCIrrqr3yVS0gDdiYsQ2OXVm3dabY8AH7IK0=";
-+      hash = "sha256-daHMBEGYJBLYu2HP2oY1wYLhVC61DNT6EFlK/PBzqcw=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-Q0V5V9JYGAgKAV3L43fy5I8ojIcxyU7C5OnqvatlkPE=";
-+      hash = "sha256-KjcRXDxXAkhgAXgALzCN828+ovp2HURKL+VWT2DIMVI=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-bHePzMfb/FcCkH2aWqi8669mYcfTT/908ZasxOhFDHk=";
-+      hash = "sha256-EnCEuLqYdV3gSwvcT19FUtRbPm79TdjUzL39sKpPTd8=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-DNtEb7stYQ5uG+L7pdXXQZp/6dtx9eUlLgM0MpNLJac=";
-+      hash = "sha256-brj0EvOwX0i82ndPHBS9mqfliq/YnXyxGeiz4nA1qNw=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452378`
+Commit: [`c41da0ca60847bad0dc71dcc53f04fde7a679cef`](https://github.com/NixOS/nixpkgs/commit/c41da0ca60847bad0dc71dcc53f04fde7a679cef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c41da0ca60847bad0dc71dcc53f04fde7a679cef..pull/452378/head))
+Merge: [`b51b373f869423267b789af46fdbd498d6964081`](https://github.com/NixOS/nixpkgs/commit/b51b373f869423267b789af46fdbd498d6964081)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546243952
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.airq
+- python312Packages.aioairq
+- python312Packages.aioairq.dist
+- python313Packages.aioairq
+- python313Packages.aioairq.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.airq
+- python312Packages.aioairq
+- python312Packages.aioairq.dist
+- python313Packages.aioairq
+- python313Packages.aioairq.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.aioairq
+- python312Packages.aioairq.dist
+- python313Packages.aioairq
+- python313Packages.aioairq.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+python312Packages.aioairq
+<pre>                    try:
+                        sock.bind(sa)
+                    except OSError as err:
+                        msg = (&#x27;error while attempting &#x27;
+                               &#x27;to bind on address %r: %s&#x27;
+                               % (sa, str(err).lower()))
+                        if err.errno == errno.EADDRNOTAVAIL:
+                            # Assume the family is not enabled (bpo-30945)
+                            sockets.pop()
+                            sock.close()
+                            if self._debug:
+                                logger.warning(msg)
+                            continue
+&gt;                       raise OSError(err.errno, msg) from None
+E                       PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127.0.0.1&#x27;, 0): [errno 1] operation not permitted
+
+/nix/store/lykhqadwwlc89lxiyvpms7hkx1nxznw6-python3-3.12.11/lib/python3.12/asyncio/base_events.py:1584: PermissionError
+=========================== short test summary info ============================
+ERROR tests/test_core.py::test_hanging_response_triggers_total_timeout - PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127....
+========================= 43 passed, 1 error in 1.01s ==========================</pre>
+
+python313Packages.aioairq
+<pre>                    try:
+                        sock.bind(sa)
+                    except OSError as err:
+                        msg = (&#x27;error while attempting &#x27;
+                               &#x27;to bind on address %r: %s&#x27;
+                               % (sa, str(err).lower()))
+                        if err.errno == errno.EADDRNOTAVAIL:
+                            # Assume the family is not enabled (bpo-30945)
+                            sockets.pop()
+                            sock.close()
+                            if self._debug:
+                                logger.warning(msg)
+                            continue
+&gt;                       raise OSError(err.errno, msg) from None
+E                       PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127.0.0.1&#x27;, 0): [errno 1] operation not permitted
+
+/nix/store/sq1pdvjw1sfn54dzh7495cfc7p37qa2h-python3-3.13.7/lib/python3.13/asyncio/base_events.py:1630: PermissionError
+=========================== short test summary info ============================
+ERROR tests/test_core.py::test_hanging_response_triggers_total_timeout - PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127....
+========================= 43 passed, 1 error in 0.97s ==========================</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.aioairq
+- python312Packages.aioairq.dist
+- python313Packages.aioairq
+- python313Packages.aioairq.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.aioairq
+<pre>                    try:
+                        sock.bind(sa)
+                    except OSError as err:
+                        msg = (&#x27;error while attempting &#x27;
+                               &#x27;to bind on address %r: %s&#x27;
+                               % (sa, str(err).lower()))
+                        if err.errno == errno.EADDRNOTAVAIL:
+                            # Assume the family is not enabled (bpo-30945)
+                            sockets.pop()
+                            sock.close()
+                            if self._debug:
+                                logger.warning(msg)
+                            continue
+&gt;                       raise OSError(err.errno, msg) from None
+E                       PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127.0.0.1&#x27;, 0): [errno 1] operation not permitted
+
+/nix/store/d5bvj78dzx6wjnz13vawcjb3pa5hpdkv-python3-3.12.11/lib/python3.12/asyncio/base_events.py:1584: PermissionError
+=========================== short test summary info ============================
+ERROR tests/test_core.py::test_hanging_response_triggers_total_timeout - PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127....
+========================= 43 passed, 1 error in 0.46s ==========================</pre>
+
+python313Packages.aioairq
+<pre>                    try:
+                        sock.bind(sa)
+                    except OSError as err:
+                        msg = (&#x27;error while attempting &#x27;
+                               &#x27;to bind on address %r: %s&#x27;
+                               % (sa, str(err).lower()))
+                        if err.errno == errno.EADDRNOTAVAIL:
+                            # Assume the family is not enabled (bpo-30945)
+                            sockets.pop()
+                            sock.close()
+                            if self._debug:
+                                logger.warning(msg)
+                            continue
+&gt;                       raise OSError(err.errno, msg) from None
+E                       PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127.0.0.1&#x27;, 0): [errno 1] operation not permitted
+
+/nix/store/xjpv7j44jn7mifw8r69p7shrsh1aqmnf-python3-3.13.7/lib/python3.13/asyncio/base_events.py:1630: PermissionError
+=========================== short test summary info ============================
+ERROR tests/test_core.py::test_hanging_response_triggers_total_timeout - PermissionError: [Errno 1] error while attempting to bind on address (&#x27;127....
+========================= 43 passed, 1 error in 0.42s ==========================</pre>
