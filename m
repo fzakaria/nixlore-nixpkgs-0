@@ -1,17 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-gmessages: 0.6.5 -> 25.11
-Date: Thu, 16 Oct 2025 13:16:25 +0000
-Message-ID: <443459.c3410850579@nixpkgs.nixlore.dev>
-In-Reply-To: <443459@nixpkgs.nixlore.dev>
-References: <443459@nixpkgs.nixlore.dev>
+Subject: Re: non-nixos systems without locale-archive installed give perl warnings
+Date: Thu, 16 Oct 2025 19:54:35 +0000
+Message-ID: <443346.c3412623598@nixpkgs.nixlore.dev>
+In-Reply-To: <443346@nixpkgs.nixlore.dev>
+References: <443346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443459#issuecomment-3410850579
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443346#issuecomment-3412623598
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to v25.10
-https://mau.fi/blog/2025-10-mautrix-release/
-https://github.com/mautrix/gmessages/releases/v0.2510.0
+> Speaking of this, LOCPATH is only respected for non-setuid binaries. Is this behavior being respected for our patched-in LOCALE_ARCHIVE env variable too?
+
+I reported this and it was fixed in https://github.com/NixOS/nixpkgs/pull/407951.
