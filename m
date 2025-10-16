@@ -1,51 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitwarden-cli: 2025.4.0 -> 2025.5.0
-Date: Thu, 16 Oct 2025 17:24:25 +0000
-Message-ID: <452655.patch.a0e44f72f8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwarden-cli: mark broken on Darwin
+Date: Thu, 16 Oct 2025 17:24:26 +0000
+Message-ID: <452655.patch.09ccd1dc56df@nixpkgs.nixlore.dev>
 In-Reply-To: <452655@nixpkgs.nixlore.dev>
 References: <452655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452655/commits/a0e44f72f8dccdde4875635cbc2d57504e7d1bc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452655/commits/09ccd1dc56df1ae8d78936901d1a6cad7ae09c26
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/refs/tags/cli-v2025.4.0...refs/tags/cli-v2025.5.0
-
-Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2025.5.0
-(cherry picked from commit 4c3eaa9dae561c84cd124809a3d1ddc80e1b63ab)
+(cherry picked from commit d004e444135eba374cdf723afb623fbd4955a264)
 ---
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index cefd69f51428..e7340fdd355e 100644
+index e7340fdd355e..85ee2cb8631f 100644
 --- a/pkgs/by-name/bi/bitwarden-cli/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage rec {
-   pname = "bitwarden-cli";
--  version = "2025.4.0";
-+  version = "2025.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "cli-v${version}";
--    hash = "sha256-sWphSdxh07GS7GPlNVxK7zoXMTGLjT7qTLfH1nsIiQQ=";
-+    hash = "sha256-8jVKwqKhTfhur226SER4sb1i4dY+TjJRYmOY8YtO6CY=";
+@@ -97,6 +97,8 @@ buildNpmPackage rec {
    };
  
-   postPatch = ''
-@@ -29,7 +29,7 @@ buildNpmPackage rec {
- 
-   nodejs = nodejs_20;
- 
--  npmDepsHash = "sha256-/BOzDt+wgnWedWfShPkAhaeujBBQTDlZdtiKl3wrOqE=";
-+  npmDepsHash = "sha256-0IoBPRGdtkMeTrT5cqZLHB/WrUCONtsJ6YHh0y4K5Ls=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     cctools
+   meta = {
++    # https://github.com/NixOS/nixpkgs/issues/339576
++    broken = stdenv.hostPlatform.isDarwin;
+     changelog = "https://github.com/bitwarden/clients/releases/tag/${src.tag}";
+     description = "Secure and free password manager for all of your devices";
+     homepage = "https://bitwarden.com";
