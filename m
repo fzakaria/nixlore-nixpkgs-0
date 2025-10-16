@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
-Date: Thu, 16 Oct 2025 20:58:46 +0000
-Message-ID: <449426.rc2437453134@nixpkgs.nixlore.dev>
-In-Reply-To: <449426.rc2434150345@nixpkgs.nixlore.dev>
-References: <449426@nixpkgs.nixlore.dev> <449426.rc2434150345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: do not define an empty supportedFilesystems list
+Date: Thu, 16 Oct 2025 22:39:56 +0000
+Message-ID: <449291.merged.1760654396@nixpkgs.nixlore.dev>
+In-Reply-To: <449291@nixpkgs.nixlore.dev>
+References: <449291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2437453134
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449291
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/networkmanagerapplet/package.nix b/pkgs/by-name/ne/networkmanagerapplet/package.nix
-> @@ -73,6 +73,9 @@ stdenv.mkDerivation rec {
->    postPatch = ''
->      chmod +x meson_post_install.py # patchShebangs requires executable file
->      patchShebangs meson_post_install.py
-> +
-> +    # Prevent applet from autostarting in COSMIC, which has its own built-in network applet
-> +    sed -i '/^NotShowIn=/ s/;*$/;COSMIC;/' nm-applet.desktop.in
-
-This is correct. I was indeed referring to the second argument. I consider `substituteInPlace` a better tradeoff as it prevents dead code from piling up (at the cost of requiring more maintenance).
+Merged into master as 2fa8510fd758e409e9772d2a58ef8700f74833ae.
