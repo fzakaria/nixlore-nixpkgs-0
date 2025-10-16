@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: disable tests that fail on Darwin
-Date: Wed, 15 Oct 2025 22:18:42 +0000
-Message-ID: <452044.c3408511063@nixpkgs.nixlore.dev>
-In-Reply-To: <452044@nixpkgs.nixlore.dev>
-References: <452044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiter: 0.8.2 -> 0.11.0
+Date: Thu, 16 Oct 2025 00:41:02 +0000
+Message-ID: <451740.c3408742448@nixpkgs.nixlore.dev>
+In-Reply-To: <451740@nixpkgs.nixlore.dev>
+References: <451740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452044#issuecomment-3408511063
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451740#issuecomment-3408742448
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64-darwin is losing relevance every day. I'm all for just keeping it as a best-effort derivation at this point. I don't even have a real x86_64-darwin machine to test on; at best I can use rosetta.
+I'm working on the broken packages in #452333. This also includes the `jiter` upgrade but I can drop that commit if and when this PR gets merged.
