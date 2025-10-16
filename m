@@ -1,15 +1,73 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: time (aarch64-darwin)
-Date: Thu, 16 Oct 2025 18:43:47 +0000
-Message-ID: <452394.c3412347640@nixpkgs.nixlore.dev>
-In-Reply-To: <452394@nixpkgs.nixlore.dev>
-References: <452394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.7 -> 1.31.8
+Date: Thu, 16 Oct 2025 18:47:05 +0000
+Message-ID: <452314.c3412366425@nixpkgs.nixlore.dev>
+In-Reply-To: <452314@nixpkgs.nixlore.dev>
+References: <452314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452394#issuecomment-3412347640
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452314#issuecomment-3412366425
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken by https://github.com/NixOS/nixpkgs/pull/442631. `__sighandler_t` is glibc-specific. The upstream bug is https://savannah.gnu.org/bugs/?66450. The patch used here was proposed as a fix, but https://lists.gnu.org/archive/html/bug-time/2025-10/msg00000.html is probably a better fix. I’ve opened https://github.com/NixOS/nixpkgs/pull/452676 with that patch as a fix.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452314`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18567132881
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- linuxPackages_lqx.bcachefs (linuxKernel.packages.linux_lqx.bcachefs)
+
+  :white_check_mark: 6 packages built:
+
+- bcachefs-tools
+- bcachefs-tools.dkms
+- linuxKernel.packages.linux_6_16.bcachefs
+- linuxPackages_latest.bcachefs (linuxKernel.packages.linux_6_17.bcachefs)
+- linuxPackages_xanmod_latest.bcachefs (linuxKernel.packages.linux_xanmod_latest.bcachefs, linuxPackages_xanmod_stable.bcachefs)
+- linuxPackages_zen.bcachefs (linuxKernel.packages.linux_zen.bcachefs)
+
+---
+
+Error logs: `x86_64-linux`
+
+linuxPackages_lqx.bcachefs
+<pre>  CC [M]  src/fs/bcachefs/data/update.o
+  CC [M]  src/fs/bcachefs/data/write.o
+  CC [M]  src/fs/bcachefs/debug/async_objs.o
+  CC [M]  src/fs/bcachefs/debug/debug.o
+src/fs/bcachefs/data/write.c: In function &#x27;__wp_update_state&#x27;:
+src/fs/bcachefs/data/write.c:634:32: error: &#x27;struct task_struct&#x27; has no member named &#x27;se&#x27;
+  634 |                 u64 runtime = p-&gt;se.sum_exec_runtime +
+      |                                ^~
+src/fs/bcachefs/data/write.c:635:33: error: &#x27;struct task_struct&#x27; has no member named &#x27;se&#x27;
+  635 |                         (now - p-&gt;se.exec_start);
+      |                                 ^~
+make[5]: *** [/nix/store/w67qmmzzqkpkqrzwjn7gag6d9srkcmp1-linux-lqx-6.16.11-dev/lib/modules/6.16.11-lqx1/source/scripts/Makefile.build:287: src/fs/bcachefs/data/write.o] Error 1
+make[5]: *** Waiting for unfinished jobs....
+make[4]: *** [/nix/store/w67qmmzzqkpkqrzwjn7gag6d9srkcmp1-linux-lqx-6.16.11-dev/lib/modules/6.16.11-lqx1/source/scripts/Makefile.build:555: src/fs/bcachefs] Error 2
+make[3]: *** [/nix/store/w67qmmzzqkpkqrzwjn7gag6d9srkcmp1-linux-lqx-6.16.11-dev/lib/modules/6.16.11-lqx1/source/Makefile:2001: .] Error 2
+make[2]: *** [/nix/store/w67qmmzzqkpkqrzwjn7gag6d9srkcmp1-linux-lqx-6.16.11-dev/lib/modules/6.16.11-lqx1/source/Makefile:248: __sub-make] Error 2
+make[2]: Leaving directory &#x27;/build/bcachefs-tools-1.31.11-dkms&#x27;
+make[1]: *** [/nix/store/w67qmmzzqkpkqrzwjn7gag6d9srkcmp1-linux-lqx-6.16.11-dev/lib/modules/6.16.11-lqx1/source/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory &#x27;/nix/store/w67qmmzzqkpkqrzwjn7gag6d9srkcmp1-linux-lqx-6.16.11-dev/lib/modules/6.16.11-lqx1/build&#x27;
+make: *** [Makefile:9: default] Error 2</pre>
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- bcachefs-tools
+- bcachefs-tools.dkms
+- linuxKernel.packages.linux_6_16.bcachefs
+- linuxPackages_latest.bcachefs (linuxKernel.packages.linux_6_17.bcachefs)
