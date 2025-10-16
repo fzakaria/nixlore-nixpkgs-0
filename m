@@ -1,18 +1,23 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctor-with-extensions: remove asciidoctor-mathematical extension
-Date: Thu, 16 Oct 2025 07:46:02 +0000
-Message-ID: <452255.r3343486439@nixpkgs.nixlore.dev>
-In-Reply-To: <452255@nixpkgs.nixlore.dev>
-References: <452255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-base: 0.12.6 -> 0.13.0
+Date: Thu, 16 Oct 2025 07:51:33 +0000
+Message-ID: <452128.rc2434927675@nixpkgs.nixlore.dev>
+In-Reply-To: <452128.patch.b8a82c51eb95@nixpkgs.nixlore.dev>
+References: <452128@nixpkgs.nixlore.dev> <452128.patch.b8a82c51eb95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452255#pullrequestreview-3343486439
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452128#discussion_r2434927675
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pykalman/default.nix b/pkgs/development/python-modules/pykalman/default.nix
+> @@ -23,12 +24,16 @@ buildPythonPackage rec {
+>  
+>    build-system = [ setuptools ];
+>  
+> +  nativeBuildInputs = [ pythonRelaxDepsHook ];
+> +
 
-- [x] The extension is called "asciidoctor-mathematica**l**" with an `l` at the end. Please correct commit message and PR title accordingly.
-- [x] Dropping this extension from asciidoctor-with-extensions is a breaking change and should thus be mentioned in the release notes.
+This is not required to use `pythonRelaxDeps`.
