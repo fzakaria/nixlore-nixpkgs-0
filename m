@@ -1,68 +1,46 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lenovo-legion: build with qt6; modernize
-Date: Thu, 16 Oct 2025 06:41:03 +0000
-Message-ID: <452491.patch.1eda97a42d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lenovo-legion: set platform to `x86_64-linux`
+Date: Thu, 16 Oct 2025 06:41:04 +0000
+Message-ID: <452491.patch.d3f93869f6b3@nixpkgs.nixlore.dev>
 In-Reply-To: <452491@nixpkgs.nixlore.dev>
 References: <452491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452491/commits/1eda97a42d984e168db1ee0502187432af647167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452491/commits/d3f93869f6b396195ddfcef3c5b3751d2161f841
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Which is the only supported one.
 ---
- pkgs/os-specific/linux/lenovo-legion/app.nix | 11 ++++++++---
- pkgs/top-level/all-packages.nix              |  2 +-
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/lenovo-legion/app.nix     | 2 +-
+ pkgs/os-specific/linux/lenovo-legion/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-index 652d4ea29d88..81b3468c5a10 100644
+index 81b3468c5a10..472947f1b0dd 100644
 --- a/pkgs/os-specific/linux/lenovo-legion/app.nix
 +++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
-@@ -5,12 +5,13 @@
-   wrapQtAppsHook,
-   python3,
-   nix-update-script,
-+  qtbase,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "lenovo-legion-app";
-   version = "0.0.20-unstable-2025-07-11";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "johnfanv2";
-@@ -21,10 +22,14 @@ python3.pkgs.buildPythonApplication rec {
- 
-   sourceRoot = "${src.name}/python/legion_linux";
- 
--  nativeBuildInputs = [ wrapQtAppsHook ];
-+  build-system = with python3.pkgs; [
-+    setuptools
-+    wrapQtAppsHook
-+  ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     pyqt6
-+    qtbase
-     argcomplete
-     pillow
-     pyyaml
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 294a73b11b90..3e1748a00cee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11719,7 +11719,7 @@ with pkgs;
- 
-   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
- 
--  lenovo-legion = libsForQt5.callPackage ../os-specific/linux/lenovo-legion/app.nix { };
-+  lenovo-legion = qt6Packages.callPackage ../os-specific/linux/lenovo-legion/app.nix { };
- 
-   libkiwix = callPackage ../applications/misc/kiwix/lib.nix { };
- 
+@@ -64,7 +64,7 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Utility to control Lenovo Legion laptop";
+     homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
+     license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     maintainers = with lib.maintainers; [
+       ulrikstrid
+       logger
+diff --git a/pkgs/os-specific/linux/lenovo-legion/default.nix b/pkgs/os-specific/linux/lenovo-legion/default.nix
+index 006d929bd8a3..22a33305043c 100644
+--- a/pkgs/os-specific/linux/lenovo-legion/default.nix
++++ b/pkgs/os-specific/linux/lenovo-legion/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+     description = "Linux kernel module for controlling fan and power in Lenovo Legion laptops";
+     homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
+     license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     maintainers = [ lib.maintainers.ulrikstrid ];
+     broken = kernel.kernelOlder "5.15";
+   };
