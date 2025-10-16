@@ -1,31 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocmPackages.hipblaslt: massively reduce peak disk space usage
-Date: Thu, 16 Oct 2025 15:02:24 +0000
-Message-ID: <451188.rc2436382729@nixpkgs.nixlore.dev>
-In-Reply-To: <451188.rc2436320809@nixpkgs.nixlore.dev>
-References: <451188@nixpkgs.nixlore.dev> <451188.rc2436320809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: disable getopt-gnu/posix tests on gnu -> musl cross
+Date: Thu, 16 Oct 2025 15:54:30 +0000
+Message-ID: <451147.rc2436555378@nixpkgs.nixlore.dev>
+In-Reply-To: <451147.patch.42364f3a0fcf@nixpkgs.nixlore.dev>
+References: <451147@nixpkgs.nixlore.dev> <451147.patch.42364f3a0fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451188#discussion_r2436382729
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451147#discussion_r2436555378
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/hipblaslt/default.nix b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
-> @@ -86,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
->    env.ROCM_PATH = "${clr}";
->    env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
->    env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
-> +  env.LD_PRELOAD = "${jemalloc}/lib/libjemalloc.so";
+> diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
+> @@ -58,6 +58,11 @@ stdenv.mkDerivation rec {
+> [...]
+>          sed -i -E 's:test-time::g' gnulib-tests/Makefile.in
+>        ''
+> +    else if (stdenv.buildPlatform.isGnu && stdenv.hostPlatform.isMusl) then
+> +      ''
+> +        sed -i -E 's:test-getopt-gnu::g' gnulib-tests/Makefile.in
+> +        sed -i -E 's:test-getopt-posix::g' gnulib-tests/Makefile.in
+> +      ''
+>      else
 
-Well it's just for the duration of the build AFAICT. If it's to affect the existing tooling in the store we'd either need to apply it always, build a second copy that has it patchelf-ed, or a wrapper which sets LD_PRELOAD.
-
-IMO a comment explaining the benefits and maybe using `lib.getLib` would be sufficient tweaks
-
-```suggestion
-  # has around x improvement (or y benefit) when running z
-  env.LD_PRELOAD = "${lib.getLib jemalloc}/lib/libjemalloc.so";
-```
-
-I'd say `stdenv.hostPlatform.extensions.sharedLibrary` would be unnecessary being linux only but could also be included
+Should we comment the bug and a description of why ?
