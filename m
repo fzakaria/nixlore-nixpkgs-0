@@ -1,51 +1,57 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tocaia: init at 0.9.0
-Date: Thu, 16 Oct 2025 08:19:48 +0000
-Message-ID: <452481.c3409744443@nixpkgs.nixlore.dev>
-In-Reply-To: <452481@nixpkgs.nixlore.dev>
-References: <452481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidenv: fingerprint latest versions
+Date: Thu, 16 Oct 2025 08:19:50 +0000
+Message-ID: <452515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452481#issuecomment-3409744443
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452515
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The update script needs the old version present in the version file, so give it something to use.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This results in things like https://nixpkgs-update-logs.nix-community.org/androidenv.test-suite/2025-08-25.log ("Old version 04991d25" not present in master derivation file with contents:")
 
-Command: `nixpkgs-review pr 452481`
-Commit: [`89a6070021e9167967ba54c94eb8d46f5a833022`](https://github.com/NixOS/nixpkgs/commit/89a6070021e9167967ba54c94eb8d46f5a833022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89a6070021e9167967ba54c94eb8d46f5a833022..pull/452481/head))
-Merge: [`fca4b5306660b754ada1a5a83bd5b8bec1d12104`](https://github.com/NixOS/nixpkgs/commit/fca4b5306660b754ada1a5a83bd5b8bec1d12104)
+## Things done
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18554596131
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- tocaia
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tocaia
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tocaia
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tocaia
+GitHub: https://github.com/NixOS/nixpkgs/pull/452515
+base-commit: 712d4f21219bcbfcf1efe763fc533efe5ba8296d
