@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "cspeardev" <cspeardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.12 -> LTS 24.16
-Date: Thu, 16 Oct 2025 19:56:57 +0000
-Message-ID: <452254.c3412630209@nixpkgs.nixlore.dev>
-In-Reply-To: <452254@nixpkgs.nixlore.dev>
-References: <452254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] vintagestory-server: init at 1.21.5
+Date: Thu, 16 Oct 2025 20:06:14 +0000
+Message-ID: <452440.rc2437334690@nixpkgs.nixlore.dev>
+In-Reply-To: <452440.rc2435965353@nixpkgs.nixlore.dev>
+References: <452440@nixpkgs.nixlore.dev> <452440.rc2435965353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452254#issuecomment-3412630209
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452440#discussion_r2437334690
+X-GitHub-Login: cspeardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was enabled for all staging-esque branches, because it's the only way to make sure that things you merge are *actually* correct, when merged (linting, formatting, eval, etc.). A PR-based check can always introduce regressions when merging multiple PRs with interactions.
+> diff --git a/pkgs/by-name/vi/vintagestory-server/package.nix b/pkgs/by-name/vi/vintagestory-server/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  sourceRoot = ".";
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp -r * $out/
 
-For now, we can still push simple fixes directly. This will not change anytime soon. For that to change, we'd first need to implement all periodic merges as PR, as discussed in https://github.com/NixOS/nixpkgs/issues/424345.
-
-(Edit: And changing this would also require figuring out a replacement for the merge-base/staging stuff, because that requires the ability to push directly into staging as well...)
+Yes, this would work better and is more in line with the existing `vintagestory` package. Addressed in https://github.com/NixOS/nixpkgs/pull/452440/commits/2f18b541aa1d71142d8964b392f8e858ecd42e57
