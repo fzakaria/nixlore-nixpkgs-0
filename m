@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipxe: 1.21.1-unstable-2025-10-09 -> 1.21.1-unstable-2025-10-16
-Date: Thu, 16 Oct 2025 17:10:11 +0000
-Message-ID: <452651.patch.b7efe648b32d@nixpkgs.nixlore.dev>
-In-Reply-To: <452651@nixpkgs.nixlore.dev>
-References: <452651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DBI: fix gnu -> musl cross
+Date: Thu, 16 Oct 2025 17:12:46 +0000
+Message-ID: <452642.rc2436783579@nixpkgs.nixlore.dev>
+In-Reply-To: <452642.rc2436725816@nixpkgs.nixlore.dev>
+References: <452642@nixpkgs.nixlore.dev> <452642.rc2436725816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452651/commits/b7efe648b32d15325624b5212e2e5a9ae58749af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452642#discussion_r2436783579
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipxe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -9990,8 +9990,10 @@ with self;
+> [...]
+>      };
+>  
+> -    env = lib.optionalAttrs stdenv.cc.isGNU {
+> -      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+> +    env = {
+> +      NIX_CFLAGS_COMPILE =
+> +        lib.optionalString stdenv.cc.isGNU "-Wno-error=incompatible-pointer-types"
+> +        + lib.optionalString stdenv.hostPlatform.isMusl " -Doff64_t=off_t";
 
-diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
-index 647090889eb1..89299e2ef688 100644
---- a/pkgs/by-name/ip/ipxe/package.nix
-+++ b/pkgs/by-name/ip/ipxe/package.nix
-@@ -48,7 +48,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ipxe";
--  version = "1.21.1-unstable-2025-10-09";
-+  version = "1.21.1-unstable-2025-10-16";
- 
-   nativeBuildInputs = [
-     mtools
-@@ -66,8 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ipxe";
-     repo = "ipxe";
--    rev = "1cc1f1cd4f06e297552b3cf15d43ee23f5fa1ce2";
--    hash = "sha256-h316o/6hg6x9RWt760UXa39hArkjc0AyKS/he6OKhoA=";
-+    rev = "c1badf71ca22f94277873ebc6171bfa41a50e378";
-+    hash = "sha256-emPO4DRVr/rQZgr+Tnvg3+oijhh9IzG1TH0BWu96oBY=";
-   };
- 
-   # Calling syslinux on a FAT image isn't going to work on Aarch64.
+`lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE/proto.h` is where the error is emitted, so I'm not sure if this is an issue with perl itself, or not. I couldn't find any references to off64_t upstream at https://github.com/perl5-dbi/dbi
+
+```
+DBI-aarch64-linux> aarch64-unknown-linux-musl-clang -c   -D_REENTRANT -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -pipe -fstack-protector-strong -I/no-such-path/include -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -O2   -DVERSION=\"1.647\" -DXS_VERSION=\"1.647\" -fPIC "-I/nix/store/xi08qryndrv2a2vih9s4n5kzfp8hzn9r-perl-5.40.0/lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE"  -W -Wall -Wpointer-arith -Wbad-function-cast -Wno-comment -Wno-sign-compare -Wno-cast-qual Perl.c
+DBI-aarch64-linux> In file included from Perl.xs:7:
+DBI-aarch64-linux> In file included from ./DBIXS.h:24:
+DBI-aarch64-linux> In file included from /nix/store/xi08qryndrv2a2vih9s4n5kzfp8hzn9r-perl-5.40.0/lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE/perl.h:4496:
+DBI-aarch64-linux> In file included from /nix/store/xi08qryndrv2a2vih9s4n5kzfp8hzn9r-perl-5.40.0/lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE/iperlsys.h:50:
+DBI-aarch64-linux> /nix/store/xi08qryndrv2a2vih9s4n5kzfp8hzn9r-perl-5.40.0/lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE/perlio.h:252:15: error: unknown type name 'off64_t'; did you mean 'off_t'?
+DBI-aarch64-linux>   252 | PERL_CALLCONV Off_t PerlIO_tell(PerlIO *);
+DBI-aarch64-linux>       |               ^~~~~
+DBI-aarch64-linux>       |               off_t
+DBI-aarch64-linux> /nix/store/xi08qryndrv2a2vih9s4n5kzfp8hzn9r-perl-5.40.0/lib/perl5/5.40.0/aarch64-linux-thread-multi/CORE/perl.h:3358:22: note: expanded from macro 'Off_t'
+DBI-aarch64-linux>  3358 | #       define Off_t off64_t
+DBI-aarch64-linux>       |                      ^
+DBI-aarch64-linux> /nix/store/09wrz4lqmc47s9vha6hipnhajs6gz82s-musl-aarch64-unknown-linux-musl-1.2.5-dev/include/bits/alltypes.h:170:16: note: 'off_t' declared here
+DBI-aarch64-linux>   170 | typedef _Int64 off_t;
+```
