@@ -1,59 +1,40 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orange{3,-{canvas-core,widget-base}}: remove lucasew as maintainer
-Date: Thu, 16 Oct 2025 14:02:31 +0000
-Message-ID: <452608.patch.8bc84de847f0@nixpkgs.nixlore.dev>
-In-Reply-To: <452608@nixpkgs.nixlore.dev>
-References: <452608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport godot: 4.5-stable -> 4.5.1-stable to release 25.05
+Date: Thu, 16 Oct 2025 14:03:07 +0000
+Message-ID: <452569.c3411054899@nixpkgs.nixlore.dev>
+In-Reply-To: <452569@nixpkgs.nixlore.dev>
+References: <452569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452608/commits/8bc84de847f011ae4434ce7cb13095e2f7f5f4be
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452569#issuecomment-3411054899
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/development/python-modules/orange-canvas-core/default.nix | 2 +-
- pkgs/development/python-modules/orange-widget-base/default.nix | 2 +-
- pkgs/development/python-modules/orange3/default.nix            | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
-index 91ad4e2334c1..4b6a2ec1b297 100644
---- a/pkgs/development/python-modules/orange-canvas-core/default.nix
-+++ b/pkgs/development/python-modules/orange-canvas-core/default.nix
-@@ -97,7 +97,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/biolab/orange-canvas-core";
-     changelog = "https://github.com/biolab/orange-canvas-core/releases/tag/${src.tag}";
-     license = [ lib.licenses.gpl3 ];
--    maintainers = [ lib.maintainers.lucasew ];
-+    maintainers = [ ];
-     # Segmentation fault during tests
-     broken = stdenv.hostPlatform.isDarwin;
-   };
-diff --git a/pkgs/development/python-modules/orange-widget-base/default.nix b/pkgs/development/python-modules/orange-widget-base/default.nix
-index 02e7ab81f7b9..f24813598ffa 100644
---- a/pkgs/development/python-modules/orange-widget-base/default.nix
-+++ b/pkgs/development/python-modules/orange-widget-base/default.nix
-@@ -66,6 +66,6 @@ buildPythonPackage rec {
-     description = "Implementation of the base OWBaseWidget class and utilities for use in Orange Canvas workflows";
-     homepage = "https://github.com/biolab/orange-widget-base";
-     license = [ lib.licenses.gpl3Plus ];
--    maintainers = [ lib.maintainers.lucasew ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
-index 30a49b4edc40..945b5ef986aa 100644
---- a/pkgs/development/python-modules/orange3/default.nix
-+++ b/pkgs/development/python-modules/orange3/default.nix
-@@ -222,7 +222,7 @@ let
-       homepage = "https://orangedatamining.com/";
-       changelog = "https://github.com/biolab/orange3/blob/${src.tag}/CHANGELOG.md";
-       license = [ lib.licenses.gpl3Plus ];
--      maintainers = [ lib.maintainers.lucasew ];
-+      maintainers = [ ];
-       mainProgram = "orange-canvas";
-     };
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452569`
+Commit: `8d38796901177e692b8d3756c8491a41f4e6f9db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- godotPackages_4_5.export-template
+- godotPackages_4_5.export-template-mono
+- godotPackages_4_5.export-template-mono.debug
+- godotPackages_4_5.export-template.debug
+- godot_4_5-export-templates-bin (godotPackages_4_5.export-templates-bin)
+- godotPackages_4_5.export-templates-mono-bin
+- godot_4_5 (godotPackages_4_5.godot)
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_5-mono.debug (godotPackages_4_5.godot-mono.debug)
+- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
+- godot_4_5.debug (godotPackages_4_5.godot.debug)
+- godot_4_5.man (godotPackages_4_5.godot.man)
+- tests.devShellTools.nixos
+- tests.devShellTools.unstructuredDerivationInputEnv
