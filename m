@@ -1,51 +1,32 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkbootimg-osm0sis: init at 2022.11.09-unstable-2025-03-10
-Date: Thu, 16 Oct 2025 05:41:31 +0000
-Message-ID: <449433.c3409254965@nixpkgs.nixlore.dev>
-In-Reply-To: <449433@nixpkgs.nixlore.dev>
-References: <449433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: add missing dependencies
+Date: Thu, 16 Oct 2025 06:50:39 +0000
+Message-ID: <449426.rc2434768237@nixpkgs.nixlore.dev>
+In-Reply-To: <449426.rc2434150345@nixpkgs.nixlore.dev>
+References: <449426@nixpkgs.nixlore.dev> <449426.rc2434150345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449433#issuecomment-3409254965
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449426#discussion_r2434768237
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/networkmanagerapplet/package.nix b/pkgs/by-name/ne/networkmanagerapplet/package.nix
+> @@ -73,6 +73,9 @@ stdenv.mkDerivation rec {
+>    postPatch = ''
+>      chmod +x meson_post_install.py # patchShebangs requires executable file
+>      patchShebangs meson_post_install.py
+> +
+> +    # Prevent applet from autostarting in COSMIC, which has its own built-in network applet
+> +    sed -i '/^NotShowIn=/ s/;*$/;COSMIC;/' nm-applet.desktop.in
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+As far as I'm aware and according to the [manual](https://nixos.org/manual/nixpkgs/stable/#fun-substitute), `substitute` doesn't allow the use of regular expressions.
 
-Command: `nixpkgs-review pr 449433`
-Commit: [`7b91962a8477575e2d35ed51fa294f3fb2270901`](https://github.com/NixOS/nixpkgs/commit/7b91962a8477575e2d35ed51fa294f3fb2270901) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b91962a8477575e2d35ed51fa294f3fb2270901..pull/449433/head))
-Merge: [`f8849e5a27f0e6b44c811f8014fa01541535d898`](https://github.com/NixOS/nixpkgs/commit/f8849e5a27f0e6b44c811f8014fa01541535d898)
+We could achieve the same result here by hard-coding the current upstream value for NotShowIn:
+```
+substituteInPlace nm-applet.desktop.in \
+    --replace-fail "NotShowIn=KDE;GNOME;" "NotShowIn=KDE;GNOME;COSMIC;"
+```
 
-Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/18551363180
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mkbootimg-osm0sis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mkbootimg-osm0sis
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mkbootimg-osm0sis
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mkbootimg-osm0sis
+Would that be preferred in the long run?
