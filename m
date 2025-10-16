@@ -1,17 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.15.2 -> 0.15.4
-Date: Thu, 16 Oct 2025 16:31:56 +0000
-Message-ID: <452506.c3411706170@nixpkgs.nixlore.dev>
-In-Reply-To: <452506@nixpkgs.nixlore.dev>
-References: <452506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: added pkgconfig
+Date: Thu, 16 Oct 2025 16:35:32 +0000
+Message-ID: <452456.rc2436675555@nixpkgs.nixlore.dev>
+In-Reply-To: <452456.patch.cf387b1aed88@nixpkgs.nixlore.dev>
+References: <452456@nixpkgs.nixlore.dev> <452456.patch.cf387b1aed88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452506#issuecomment-3411706170
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452456#discussion_r2436675555
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey thanks for the update I saw, there's already [15.4](https://github.com/sst/opencode/releases/tag/v0.15.4) out. Could you update to that version in this PR.
+> diff --git a/pkgs/by-name/ht/httplib/package.nix b/pkgs/by-name/ht/httplib/package.nix
+> @@ -17,18 +18,36 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    buildInputs = [ openssl ];
+>  
+>    strictDeps = true;
+>  
+> +  pkgconfigItems = [
+> +    (makePkgconfigItem rec {
+> +      name = "httplib";
+> +      version = finalAttrs.version;
 
-Done!
+```suggestion
+      inherit (finalAttrs) version;
+```
