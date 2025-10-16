@@ -1,15 +1,17 @@
-From: "sudoer777" <sudoer777@users.noreply.github.com>
+From: "IkeLyons" <IkeLyons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc enable-default-pie change breaks at least one exotic cross system
-Date: Thu, 16 Oct 2025 21:36:57 +0000
-Message-ID: <450146.c3412950476@nixpkgs.nixlore.dev>
-In-Reply-To: <450146@nixpkgs.nixlore.dev>
-References: <450146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: add versions
+Date: Thu, 16 Oct 2025 22:48:53 +0000
+Message-ID: <450373.c3413150881@nixpkgs.nixlore.dev>
+In-Reply-To: <450373@nixpkgs.nixlore.dev>
+References: <450373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450146#issuecomment-3412950476
-X-GitHub-Login: sudoer777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450373#issuecomment-3413150881
+X-GitHub-Login: IkeLyons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to compile `riscv-pk` for `riscv64-embedded` and am getting this error now as well. Not sure if there is a way to override it?
+> Yes, i forgot about the script, i can update it.
+
+Just want to note that I fixed the update script in this pr :) https://github.com/NixOS/nixpkgs/pull/447815
