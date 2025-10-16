@@ -1,75 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cvise: fix `unifdef.patch` (crashes otherwise)
-Date: Thu, 16 Oct 2025 19:56:33 +0000
-Message-ID: <452703.patch.de5759ecbcb6@nixpkgs.nixlore.dev>
-In-Reply-To: <452703@nixpkgs.nixlore.dev>
-References: <452703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.farith: init at 0.1
+Date: Thu, 16 Oct 2025 19:57:43 +0000
+Message-ID: <452704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452703/commits/de5759ecbcb69fc4110be8a76264409202414b24
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452704
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `cvise` does not even parse:
+Homepage: https://git.frama-c.com/pub/farith
 
-    $ cvise --help |& unnix
-      File "/<<NIX>>/cvise-2.12.0/bin/.cvise-wrapped", line 96
-        programs['unifdef'] = '/<<NIX>>/unifdef-2.12/bin/unifdef'
-        ^^^^^^^^
-    SyntaxError: expected 'except' or 'finally' block
+## Things done
 
-Happens because the patch applies to the unrelated bit of the source.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-While at it added minimal `cvise --help` test.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/tools/misc/cvise/default.nix   | 12 ++++++++++++
- pkgs/development/tools/misc/cvise/unifdef.patch |  7 ++++---
- 2 files changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
-index 332cf7aea9ec..bddf56345a9c 100644
---- a/pkgs/development/tools/misc/cvise/default.nix
-+++ b/pkgs/development/tools/misc/cvise/default.nix
-@@ -13,6 +13,8 @@
-   pebble,
-   psutil,
-   pytestCheckHook,
-+  testers,
-+  cvise,
- }:
- 
- buildPythonApplication rec {
-@@ -78,6 +80,16 @@ buildPythonApplication rec {
-     "test_simple_reduction"
-   ];
- 
-+  passthru = {
-+    tests = {
-+      # basic syntax check
-+      help-output = testers.testVersion {
-+        package = cvise;
-+        command = "cvise --version";
-+      };
-+    };
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/marxin/cvise";
-     description = "Super-parallel Python port of C-Reduce";
-diff --git a/pkgs/development/tools/misc/cvise/unifdef.patch b/pkgs/development/tools/misc/cvise/unifdef.patch
-index d15ca6dce0bd..e584730d6146 100644
---- a/pkgs/development/tools/misc/cvise/unifdef.patch
-+++ b/pkgs/development/tools/misc/cvise/unifdef.patch
-@@ -1,6 +1,7 @@
----- a/cvise.py
--+++ b/cvise.py
--@@ -93,4 +93,5 @@ def find_external_programs():
-+--- a/cvise/utils/externalprograms.py
-++++ b/cvise/utils/externalprograms.py
-+@@ -43,5 +43,6 @@ def find_external_programs():
-+ 
-      # Special case for clang-format
-      programs['clang-format'] = '@CLANG_FORMAT_PATH@'
- +    programs['unifdef'] = '@UNIFDEF@'
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452704
+base-commit: 588bc1512a41737d94f44d7a74b1d31c8b1fc82c
