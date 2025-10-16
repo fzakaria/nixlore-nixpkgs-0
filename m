@@ -1,40 +1,282 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_32: 2.32.0 -> 2.32.1
-Date: Thu, 16 Oct 2025 22:38:36 +0000
-Message-ID: <452753.patch.fa4aa2d0b2b8@nixpkgs.nixlore.dev>
-In-Reply-To: <452753@nixpkgs.nixlore.dev>
-References: <452753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Backport 452225 to release 25.05
+Date: Thu, 16 Oct 2025 22:40:27 +0000
+Message-ID: <452686.c3413137703@nixpkgs.nixlore.dev>
+In-Reply-To: <452686@nixpkgs.nixlore.dev>
+References: <452686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452753/commits/fa4aa2d0b2b820bfdd33081b0ea438e6b1fbd784
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452686#issuecomment-3413137703
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.32.0...2.32.1
----
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index ee010b6a3e04..201c83f142dd 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -180,14 +180,14 @@ lib.makeExtensible (
-       nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
- 
-       nixComponents_2_32 = nixDependencies.callPackage ./modular/packages.nix rec {
--        version = "2.32.0";
-+        version = "2.32.1";
-         inherit (self.nix_2_31.meta) maintainers teams;
-         otherSplices = generateSplicesForNixComponents "nixComponents_2_32";
-         src = fetchFromGitHub {
-           owner = "NixOS";
-           repo = "nix";
-           tag = version;
--          hash = "sha256-OOd7dFe0tX0CVPygR7U6cqs5fiJAvFO1el1QmjDG1GM=";
-+          hash = "sha256-pApD0gpaklYkgZ9oZCtuAcAcYeUxR9FUOAlOtflZr+Q=";
-         };
-       };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452686`
+Commit: `8e9020941c66085d7667f51ffb7da33d581f4046`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- eddie
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- python313Packages.pythonnet
+- python313Packages.pythonnet.dist
+
+  :x: 1 package failed to build:
+
+- github-runner
+
+  :white_check_mark: 218 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- am2rlauncher
+- assetripper
+- audiothekar
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- bililiverecorder
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- bs-manager
+- btcpayserver
+- btcpayserver-altcoins
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- cavalier
+- celeste64
+- certdump
+- ciderpress2
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- docfx
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_3xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_8_0_3xx
+- dotnetCorePackages.sdk_8_0_3xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- gitversion
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_4.godot-mono, godot_4-mono, godot_4_4-mono)
+- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_4.godot-mono.debug, godot_4-mono.debug, godot_4_4-mono.debug)
+- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_4.godot-mono.man, godot_4-mono.man, godot_4_4-mono.man)
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_4.export-template-mono)
+- godotPackages.export-template-mono.debug (godotPackages_4.export-template-mono.debug, godotPackages_4_4.export-template-mono.debug)
+- godotPackages_4_3.export-template-mono
+- godotPackages_4_3.export-template-mono.debug
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
+- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
+- godotPackages_4_5.export-template-mono
+- godotPackages_4_5.export-template-mono.debug
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_5-mono.debug (godotPackages_4_5.godot-mono.debug)
+- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
+- grayjay
+- hedgemodmanager
+- ilspycmd
+- imewlconverter
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- liborbispkg-pkgtool
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- min-ed-launcher
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- naps2
+- nbxplorer
+- netcoredbg
+- nexusmods-app
+- nexusmods-app-unfree
+- obj2tiles
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- patchcil
+- pbm
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.bump-my-version
+- python313Packages.bump-my-version.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+- qbittorrent-cli
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- retrospy
+- rockstarlang
+- roslyn-ls
+- ryubing
+- ryujinx
+- rzls
+- scarab
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- sonarr
+- sourcegit
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tests.devShellTools.nixos
+- tests.devShellTools.unstructuredDerivationInputEnv
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tests.writers.simple.fsharpNoNugetDeps
+- tone
+- torrentstream
+- upgrade-assistant
+- v2rayn
+- vintagestory
+- vrcadvert
+- vrcx
+- vscode-extensions.ms-azuretools.vscode-bicep
+- whisparr
+- windmill
+- wiseunpacker
+- xivlauncher
+- yafc-ce
+
+---
+
+Error logs: `x86_64-linux`
+
+github-runner
+<pre>  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_RefreshRunnerCredentialsFailure_ShouldReportTelemetry [4 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_InvalidRunnerQualifiedId_ShouldReportTelemetry [2 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_RefreshRunnerSettingsWithDifferentRunnerId_ShouldReportTelemetry [4 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_UpdateRunnerCredentials_ShouldSucceed [4 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_InvalidConfigType_ShouldReportTelemetry [2 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_RefreshOAuthCredentialsWithDifferentClientId_ShouldReportTelemetry [4 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_RunnerAdminService_ShouldThrowNotSupported [3 ms]
+  Passed GitHub.Runner.Tests.Listener.RunnerConfigUpdaterL0.UpdateRunnerConfigAsync_UpdateRunnerSettings_IgnoredEmptyRefreshResult [2 ms]
+  Passed GitHub.Runner.Common.Tests.Worker.HandlerL0.PrepareExecution_PopulateTelemetry_RepoActions [3 ms]
+  Passed GitHub.Runner.Common.Tests.Worker.HandlerL0.PrepareExecution_PopulateTelemetry_DockerActions [&lt; 1 ms]
+[xUnit.net 00:00:15.04]   Finished:    Test
+  Passed GitHub.Runner.Common.Tests.Listener.Configuration.ArgumentValidatorTestsL0.NonEmptyValidator [&lt; 1 ms]
+  Passed GitHub.Runner.Common.Tests.Listener.Configuration.ArgumentValidatorTestsL0.ServerUrlValidator [&lt; 1 ms]
+  Passed GitHub.Runner.Common.Tests.Listener.Configuration.ArgumentValidatorTestsL0.AuthSchemeValidator [&lt; 1 ms]
+
+Test Run Failed.
+Total tests: 705
+     Passed: 704
+     Failed: 1
+ Total time: 16.0705 Seconds</pre>
