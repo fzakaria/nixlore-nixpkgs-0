@@ -1,49 +1,51 @@
-From: "Samuel Meenzen" <samuel@meenzen.net>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-authentication-service: 1.3.0 -> 1.4.1
-Date: Thu, 16 Oct 2025 00:35:58 +0000
-Message-ID: <452425.patch.69ea3cdbaeca@nixpkgs.nixlore.dev>
-In-Reply-To: <452425@nixpkgs.nixlore.dev>
-References: <452425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espflash: 4.1.0 -> 4.2.0, use finalAttrs
+Date: Thu, 16 Oct 2025 00:36:44 +0000
+Message-ID: <452402.c3408736454@nixpkgs.nixlore.dev>
+In-Reply-To: <452402@nixpkgs.nixlore.dev>
+References: <452402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452425/commits/69ea3cdbaeca7a14f6e2dd69651392c5fc0d3405
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452402#issuecomment-3408736454
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.4.1
----
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index 8f7ecc652b86..4ea3f367a50b 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -18,21 +18,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-authentication-service";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iwQ+ItcpjShEyRi3RI0IuXXmlfzamGFHrdZpp7wBBis=";
-+    hash = "sha256-9mQXWpGy+oFK5cEWeW88CSZQqfpmOAUS1x9KkyEMg+0=";
-   };
- 
--  cargoHash = "sha256-FgV2YfU2iqlYwoq3WCaM52fDmgKIQg2gx5q68P3Mhf0=";
-+  cargoHash = "sha256-3ODOJY8/hksbMak8SsQP87rOnCd7+1G0wD4m5daPrbk=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
--    hash = "sha256-PGT8UCjsgyARHw2/lbCAMSNQr/5FqbDz0Auf90jjHLk=";
-+    hash = "sha256-UgvT81DR4pWlQRfQgmecp+AOUSih4+/v7c1ApIDf3Ts=";
-   };
- 
-   npmRoot = "frontend";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452402`
+Commit: [`d07fc57b7ea290e972f8718d97559d7fe0c0a191`](https://github.com/NixOS/nixpkgs/commit/d07fc57b7ea290e972f8718d97559d7fe0c0a191) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d07fc57b7ea290e972f8718d97559d7fe0c0a191..pull/452402/head))
+Merge: [`045e59ee22476896d6e0ce3e93547c4d9576d5f2`](https://github.com/NixOS/nixpkgs/commit/045e59ee22476896d6e0ce3e93547c4d9576d5f2)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546241909
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- espflash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- espflash
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- espflash
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- espflash
