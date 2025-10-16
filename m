@@ -1,57 +1,38 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "Yechiel Worenklein" <41305372+yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pinchflat: make TZ variable optional
-Date: Thu, 16 Oct 2025 16:56:13 +0000
-Message-ID: <452647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pinchflat: make TZ variable optional This is to prvent an error while building time.timeZone is set to null (default)
+Date: Thu, 16 Oct 2025 16:56:14 +0000
+Message-ID: <452647.patch.b317daf271c2@nixpkgs.nixlore.dev>
+In-Reply-To: <452647@nixpkgs.nixlore.dev>
+References: <452647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452647/commits/b317daf271c26de054685f27d012712da275b376
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an error when timezone is set to null (default) by providing a fallback to UTC
-
-pinchflat services relys on config.time.timeZone to set TZ environment variable, while time.timeZone is set by default to null which triggers an error when built.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/misc/pinchflat.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452647
-base-commit: baec30520edb033ea5a6bac67b869d52b5c3631f
+diff --git a/nixos/modules/services/misc/pinchflat.nix b/nixos/modules/services/misc/pinchflat.nix
+index a4eee7463697..e33fb88cef63 100644
+--- a/nixos/modules/services/misc/pinchflat.nix
++++ b/nixos/modules/services/misc/pinchflat.nix
+@@ -147,7 +147,6 @@ in
+         StateDirectory = baseNameOf stateDir;
+         Environment = [
+           "PORT=${builtins.toString cfg.port}"
+-          "TZ=${config.time.timeZone}"
+           "MEDIA_PATH=${cfg.mediaDir}"
+           "CONFIG_PATH=${stateDir}"
+           "DATABASE_PATH=${stateDir}/db/pinchflat.db"
+@@ -160,6 +159,7 @@ in
+           "PHX_SERVER=true"
+         ]
+         ++ optional cfg.selfhosted [ "RUN_CONTEXT=selfhosted" ]
++        ++ optional (!isNull config.time.timeZone) "TZ=${config.time.timeZone}"
+         ++ attrValues (mapAttrs (name: value: name + "=" + builtins.toString value) cfg.extraConfig);
+         EnvironmentFile = optional (cfg.secretsFile != null) cfg.secretsFile;
+         ExecStartPre = "${lib.getExe' cfg.package "migrate"}";
