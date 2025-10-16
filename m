@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monotonic-alignment-search: 0.2.0 -> 0.2.1
-Date: Thu, 16 Oct 2025 20:18:51 +0000
-Message-ID: <452462.merged.1760645931@nixpkgs.nixlore.dev>
-In-Reply-To: <452462@nixpkgs.nixlore.dev>
-References: <452462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syrics: 0.1.2.4 -> 0.1.2.5
+Date: Thu, 16 Oct 2025 20:27:34 +0000
+Message-ID: <452509.r3346892070@nixpkgs.nixlore.dev>
+In-Reply-To: <452509@nixpkgs.nixlore.dev>
+References: <452509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452509#pullrequestreview-3346892070
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c60f3db817c8c0e2eb6d7df9e6374eb3581a35c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
