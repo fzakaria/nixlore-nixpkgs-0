@@ -1,55 +1,63 @@
-From: "JulianJacobi" <JulianJacobi@users.noreply.github.com>
+From: "Julian Jacobi" <julian.jacobi@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add fastnetmon_web_api systemd service
-Date: Thu, 16 Oct 2025 11:44:01 +0000
-Message-ID: <452563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add fastnetmon_web_api systemd service
+Date: Thu, 16 Oct 2025 11:44:02 +0000
+Message-ID: <452563.patch.342436c5f8ed@nixpkgs.nixlore.dev>
+In-Reply-To: <452563@nixpkgs.nixlore.dev>
+References: <452563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452563/commits/342436c5f8ed7712baff9906f08300958fae2619
 X-GitHub-Login: JulianJacobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added fastnetmon web api service. Without that service the fastnetmon web api is not useable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/fastnetmon-advanced.nix        | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452563
-base-commit: 87f7a51e24f5088fcfcae94af2043bb7897014a5
+diff --git a/nixos/modules/services/networking/fastnetmon-advanced.nix b/nixos/modules/services/networking/fastnetmon-advanced.nix
+index c57b5a6b6600..5a74757197e9 100644
+--- a/nixos/modules/services/networking/fastnetmon-advanced.nix
++++ b/nixos/modules/services/networking/fastnetmon-advanced.nix
+@@ -70,6 +70,8 @@ in
+   options.services.fastnetmon-advanced = with lib; {
+     enable = mkEnableOption "the fastnetmon-advanced DDoS Protection daemon";
+ 
++    enableWebApi = mkEnableOption "the fastnetmon-advanced DDoS Protection web API daemon";
++
+     settings = mkOption {
+       description = ''
+         Extra configuration options to declaratively load into FastNetMon Advanced.
+@@ -170,6 +172,31 @@ in
+         };
+       };
+ 
++      systemd.services.fastnetmon_web_api = lib.mkIf cfg.enableWebApi {
++        wantedBy = [ "multi-user.target" ];
++        after = [ "fastnetmon.service" ];
++        unitConfig = {
++          # Disable logic which shuts service when we do too many restarts
++          # We do restarts from sudo fcli commit and it's expected that we may have many restarts
++          # Details: https://github.com/systemd/systemd/issues/2416
++          StartLimitInterval = 0;
++        };
++        serviceConfig = {
++          ExecStart = "${pkgs.fastnetmon-advanced}/bin/fcli";
++
++          Restart = "on-failure";
++          RestartSec = "5s";
++        };
++        environment = {
++          HTTP_API_MODE = "on";
++          API_HOST = "127.0.0.1";
++        };
++      };
++
++      systemd.tmpfiles.rules = lib.mkIf cfg.enableWebApi [
++        "d /var/log/fastnetmon 0755 root root"
++      ];
++
+       security.polkit.enable = true;
+       security.polkit.extraConfig = ''
+         polkit.addRule(function(action, subject) {
