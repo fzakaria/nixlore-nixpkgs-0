@@ -1,53 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.05] frigate: fix arbitrary file read in export api
-Date: Thu, 16 Oct 2025 10:59:20 +0000
-Message-ID: <452552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frigate: fix arbitrary file read in export api
+Date: Thu, 16 Oct 2025 10:59:21 +0000
+Message-ID: <452552.patch.5cb435148bfe@nixpkgs.nixlore.dev>
+In-Reply-To: <452552@nixpkgs.nixlore.dev>
+References: <452552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452552/commits/5cb435148bfee2cf5d5743a2599429e40c74b455
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+https://github.com/blakeblackshear/frigate/security/advisories/GHSA-8gv4-5jr9-v96j
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2025-62382
 ---
+ pkgs/by-name/fr/frigate/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452552
-base-commit: fce1723794c1df60167b0e002588e4a0564117f4
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index 1ba1470bdadf..5f6306cf115c 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -4,6 +4,7 @@
+   callPackage,
+   python312,
+   fetchFromGitHub,
++  fetchpatch,
+   fetchurl,
+   rocmPackages,
+   sqlite-vec,
+@@ -62,7 +63,15 @@ python.pkgs.buildPythonApplication rec {
+ 
+   inherit src;
+ 
+-  patches = [ ./constants.patch ];
++  patches = [
++    ./constants.patch
++
++    (fetchpatch {
++      name = "CVE-2025-62382.patch";
++      url = "https://github.com/blakeblackshear/frigate/commit/4d582062fba09f69fb40658fbe02b4f527dc46af.patch";
++      hash = "sha256-AqIpE3CHI/YADr3wb6bdvZGxrtBy26+dsrMt9CZTA40=";
++    })
++  ];
+ 
+   postPatch = ''
+     echo 'VERSION = "${version}"' > frigate/version.py
