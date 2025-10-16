@@ -1,71 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rerun: 0.25.1 -> 0.26.0
-Date: Thu, 16 Oct 2025 21:21:23 +0000
-Message-ID: <452737.patch.4774894f780a@nixpkgs.nixlore.dev>
-In-Reply-To: <452737@nixpkgs.nixlore.dev>
-References: <452737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-initrd: only include glibc nss modules on gnu systems
+Date: Thu, 16 Oct 2025 21:21:39 +0000
+Message-ID: <452738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452737/commits/4774894f780ad71a78296e6dd1240ad1e4363808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452738
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rerun-io/rerun/compare/0.25.1...0.26.0
+## Things done
 
-Changelog: https://github.com/rerun-io/rerun/blob/0.26.0/CHANGELOG.md
+nss modules don't make sense on musl anyway, and this causes glibc to leak into a system configured to be musl only
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/rerun/package.nix                     | 6 +++---
- pkgs/development/python-modules/rerun-sdk/default.nix | 2 ++
- 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index 24d03ffe4464..6ee6084d8082 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -34,13 +34,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rerun";
--  version = "0.25.1";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "rerun-io";
-     repo = "rerun";
-     tag = finalAttrs.version;
--    hash = "sha256-YppVNVfVqOATLCoUvpeYYrhivKBb6f4G1JCG1Bl+cjc=";
-+    hash = "sha256-aJKrC8cDYHpOEUdzLKJP7t/hn/fOFz2aulz+8BsuXZk=";
-   };
- 
-   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '"rerun_sdk/rerun_cli/rerun"' '"rerun_sdk/rerun"'
-   '';
- 
--  cargoHash = "sha256-jUn7b6t5hS7KjdymxTTP8mKLT671QgKrv7R9uiOkmJU=";
-+  cargoHash = "sha256-oRmOydykTPL8YwyFdD/OqDhHXlUnY5NJewfIQkdMaC4=";
- 
-   cargoBuildFlags = [ "--package rerun-cli" ];
-   cargoTestFlags = [ "--package rerun-cli" ];
-diff --git a/pkgs/development/python-modules/rerun-sdk/default.nix b/pkgs/development/python-modules/rerun-sdk/default.nix
-index c0b2e143a8fb..3251c3adf049 100644
---- a/pkgs/development/python-modules/rerun-sdk/default.nix
-+++ b/pkgs/development/python-modules/rerun-sdk/default.nix
-@@ -20,6 +20,7 @@
-   # tests
-   datafusion,
-   pytestCheckHook,
-+  tomli,
-   torch,
- }:
- 
-@@ -67,6 +68,7 @@ buildPythonPackage {
-   nativeCheckInputs = [
-     datafusion
-     pytestCheckHook
-+    tomli
-     torch
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452738
+base-commit: cf9a69ee7b879a9bc477c2498aae2edbc8364c82
