@@ -1,61 +1,55 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ddgs: v9.5.5 -> v9.6.1
-Date: Thu, 16 Oct 2025 22:03:16 +0000
-Message-ID: <452746.patch.f649c74172c7@nixpkgs.nixlore.dev>
-In-Reply-To: <452746@nixpkgs.nixlore.dev>
-References: <452746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msnake: fix build failure with cmake 4
+Date: Thu, 16 Oct 2025 22:04:21 +0000
+Message-ID: <452717.c3413008976@nixpkgs.nixlore.dev>
+In-Reply-To: <452717@nixpkgs.nixlore.dev>
+References: <452717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452746/commits/f649c74172c75ae6587a2d6636809ceebb068bfd
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452717#issuecomment-3413008976
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deedy5/ddgs/compare/v9.5.5...v9.6.1
----
- pkgs/development/python-modules/ddgs/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ddgs/default.nix b/pkgs/development/python-modules/ddgs/default.nix
-index f4381e115d1b..807215234445 100644
---- a/pkgs/development/python-modules/ddgs/default.nix
-+++ b/pkgs/development/python-modules/ddgs/default.nix
-@@ -6,19 +6,21 @@
-   click,
-   primp,
-   lxml,
-+  httpx,
-+  h2,
-   versionCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "ddgs";
--  version = "9.5.5";
-+  version = "9.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "deedy5";
-     repo = "ddgs";
-     tag = "v${version}";
--    hash = "sha256-Pwl6fCEBj+eUXYEf4wCTw1fpKZh3j4IVC6SW0Vqcmf4=";
-+    hash = "sha256-NaOwklHea3TUDa2M23X549IiX5zP87N9qWKkr5PObLY=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -27,7 +29,12 @@ buildPythonPackage rec {
-     click
-     primp
-     lxml
--  ];
-+    httpx
-+    h2
-+  ]
-+  ++ httpx.optional-dependencies.http2
-+  ++ httpx.optional-dependencies.socks
-+  ++ httpx.optional-dependencies.brotli;
- 
-   nativeCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "version";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452717`
+Commit: [`4d4cf8fa3c9238e9b1684d496d7fa309004d0b67`](https://github.com/NixOS/nixpkgs/commit/4d4cf8fa3c9238e9b1684d496d7fa309004d0b67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d4cf8fa3c9238e9b1684d496d7fa309004d0b67..pull/452717/head))
+Merge: [`95a2ce4198fd2bd9d5d0f8a0baf5f3373fa37b30`](https://github.com/NixOS/nixpkgs/commit/95a2ce4198fd2bd9d5d0f8a0baf5f3373fa37b30)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18575856676
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- msnake
+- tests.pkgs-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- msnake
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- msnake
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- msnake
+- tests.pkgs-lib
