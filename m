@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] cruise: init at 1.1.0
-Date: Thu, 16 Oct 2025 14:27:12 +0000
-Message-ID: <451256.merged.1760624832@nixpkgs.nixlore.dev>
-In-Reply-To: <451256@nixpkgs.nixlore.dev>
-References: <451256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.hipblaslt: massively reduce peak disk space usage
+Date: Thu, 16 Oct 2025 14:50:33 +0000
+Message-ID: <451188.rc2436320809@nixpkgs.nixlore.dev>
+In-Reply-To: <451188.patch.bfd0d13dc984@nixpkgs.nixlore.dev>
+References: <451188@nixpkgs.nixlore.dev> <451188.patch.bfd0d13dc984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451188#discussion_r2436320809
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b3b07e25431d4838ff1c296c57f31b96eece3f40.
+> diff --git a/pkgs/development/rocm-modules/6/hipblaslt/default.nix b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
+> @@ -86,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    env.ROCM_PATH = "${clr}";
+>    env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
+>    env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
+> +  env.LD_PRELOAD = "${jemalloc}/lib/libjemalloc.so";
+
+Can we patchElf this?
