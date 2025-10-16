@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] yt-dlp: 2025.09.26 -> 2025.10.14
-Date: Thu, 16 Oct 2025 00:14:19 +0000
-Message-ID: <452280.merged.1760573659@nixpkgs.nixlore.dev>
-In-Reply-To: <452280@nixpkgs.nixlore.dev>
-References: <452280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] badkeys: 0.0.13 -> 0.0.14
+Date: Thu, 16 Oct 2025 00:14:33 +0000
+Message-ID: <452414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 73f0dae421034365b3b9da09ca3fa9d957541f14.
+Bot-based backport to `release-25.05`, triggered by a label in #441681.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452414
+base-commit: 73f0dae421034365b3b9da09ca3fa9d957541f14
