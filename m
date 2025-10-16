@@ -1,23 +1,31 @@
-From: "fusion44" <fusion44@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.6.0 -> 1.11.0
-Date: Thu, 16 Oct 2025 13:49:15 +0000
-Message-ID: <451624.c3410984947@nixpkgs.nixlore.dev>
-In-Reply-To: <451624@nixpkgs.nixlore.dev>
-References: <451624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dislocker: 0.7.3 -> 0.7.3-unstable-2025-09-07
+Date: Thu, 16 Oct 2025 14:46:59 +0000
+Message-ID: <451778.rc2436303357@nixpkgs.nixlore.dev>
+In-Reply-To: <451778.rc2435038730@nixpkgs.nixlore.dev>
+References: <451778@nixpkgs.nixlore.dev> <451778.rc2435038730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451624#issuecomment-3410984947
-X-GitHub-Login: fusion44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451778#discussion_r2436303357
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`1.10.2` has some auto generated new tests that result in names like:
-```
-    "--skip=test_replayed_session::vec_cargo_run_quiet_p_goose_server_bin_goosed_mcp_developer_vec_calltoolrequestparam_name_text_editor_into_arguments_some_object_command_view_path_goose_crates_goose_tests_tmp_goose_txt_calltoolrequestparam_name_text_editor_into_arguments_some_object_command_str_replace_path_goose_crates_goose_tests_tmp_goose_txt_old_str_goose_new_str_goose_modified_by_test_calltoolrequestparam_name_shell_into_arguments_some_object_command_cat_goose_crates_goose_tests_tmp_goose_txt_calltoolrequestparam_name_text_editor_into_arguments_some_object_command_str_replace_path_goose_crates_goose_tests_tmp_goose_txt_old_str_goose_modified_by_test_new_str_goose_calltoolrequestparam_name_list_windows_into_arguments_some_object_vec_expects"
-```
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -28668,6 +28668,13 @@
+> [...]
+>      name = "Yannik Sander";
+>    };
+> +  yuannan = {
+> +    email = "Brandon@Emergence.Ltd";
+> +    github = "yuannan";
+> +    githubId = 8006928;
+> +    name = "Yuannan (Brandon) Lin";
+> +    keys = [ { fingerprint = "7587 6BA4 8C27 04FD AB9E A5B2 DC3C 66F2 BB0C 695A"; } ];
 
-Should I maybe patch out the whole file in the patch phase so we don't clutter the skip section in the script as much? 
+I sign with a SSH key. This is the SSH key in GPG format.
 
-Edit - please don't merge yet. 1.10.2 contains a bug that should be fixed in next version:
-https://github.com/block/goose/pull/5202
+Can I leave the SSH key fingerprint which is `JZMy2bq5BHNyN7wKk7/YdlviPfOIcsAL1Yjy6b3rMPE`?
+
+Or is it GPG only?
