@@ -1,19 +1,27 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoldat: unstable-2022-07-02 -> unstable-2024-04-21
-Date: Thu, 16 Oct 2025 18:03:07 +0000
-Message-ID: <452334.rc2436962475@nixpkgs.nixlore.dev>
-In-Reply-To: <452334.rc2434007057@nixpkgs.nixlore.dev>
-References: <452334@nixpkgs.nixlore.dev> <452334.rc2434007057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.3.0 -> 1.4.1
+Date: Thu, 16 Oct 2025 18:17:18 +0000
+Message-ID: <452425.c3412220075@nixpkgs.nixlore.dev>
+In-Reply-To: <452425@nixpkgs.nixlore.dev>
+References: <452425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452334#discussion_r2436962475
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452425#issuecomment-3412220075
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensoldat/zip.patch b/pkgs/by-name/op/opensoldat/zip.patch
-> @@ -0,0 +1,13 @@
-> +diff --git a/create_smod.py b/create_smod.py
+## `nixpkgs-review` result
 
-Indeed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452425`
+Commit: `69ea3cdbaeca7a14f6e2dd69651392c5fc0d3405`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-authentication-service
