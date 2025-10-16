@@ -1,55 +1,54 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rendercv: Fix render issue with pycache
-Date: Thu, 16 Oct 2025 15:51:00 +0000
-Message-ID: <452636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rendercv: Fix render issue with pycache
+Date: Thu, 16 Oct 2025 15:51:01 +0000
+Message-ID: <452636.patch.b11352781800@nixpkgs.nixlore.dev>
+In-Reply-To: <452636@nixpkgs.nixlore.dev>
+References: <452636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452636/commits/b113527818001f80ea5d24d163265c3384488190
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #452622
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/rendercv/package.nix               |  4 ++++
+ pkgs/by-name/re/rendercv/remove_pycache_copy.patch | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/re/rendercv/remove_pycache_copy.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452636
-base-commit: 69f82ce0da87ed6df22220a086f6d257ae888932
+diff --git a/pkgs/by-name/re/rendercv/package.nix b/pkgs/by-name/re/rendercv/package.nix
+index 01c7872ff46c..107c12e4c3f0 100644
+--- a/pkgs/by-name/re/rendercv/package.nix
++++ b/pkgs/by-name/re/rendercv/package.nix
+@@ -64,6 +64,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   doCheck = true;
+ 
++  patches = [
++    ./remove_pycache_copy.patch
++  ];
++
+   meta = {
+     description = "Typst-based CV/resume generator";
+     homepage = "https://rendercv.com";
+diff --git a/pkgs/by-name/re/rendercv/remove_pycache_copy.patch b/pkgs/by-name/re/rendercv/remove_pycache_copy.patch
+new file mode 100644
+index 000000000000..b6ad6bf4e7f7
+--- /dev/null
++++ b/pkgs/by-name/re/rendercv/remove_pycache_copy.patch
+@@ -0,0 +1,13 @@
++diff --git a/./rendercv/renderer/renderer.py.orig b/./rendercv/renderer/renderer.py
++index 94c2ac0..97c18ea 100644
++--- a/./rendercv/renderer/renderer.py.orig
+++++ b/./rendercv/renderer/renderer.py
++@@ -87,7 +87,7 @@ def copy_theme_files_to_output_directory(
++         except TypeError:
++             suffix = ""
++ 
++-        if suffix not in dont_copy_files_with_these_extensions:
+++        if suffix not in dont_copy_files_with_these_extensions and theme_file.name != "__pycache__":
++             if theme_file.is_dir():
++                 shutil.copytree(
++                     str(theme_file),
