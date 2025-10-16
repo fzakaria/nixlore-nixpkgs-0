@@ -1,23 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add dinixMinimal
-Date: Thu, 16 Oct 2025 00:35:25 +0000
-Message-ID: <452304.c3408734283@nixpkgs.nixlore.dev>
-In-Reply-To: <452304@nixpkgs.nixlore.dev>
-References: <452304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] everforest-gtk-theme: 0-unstable-2023-03-20 -> 0-unstable-2025-10-15
+Date: Thu, 16 Oct 2025 00:35:39 +0000
+Message-ID: <452259.c3408734589@nixpkgs.nixlore.dev>
+In-Reply-To: <452259@nixpkgs.nixlore.dev>
+References: <452259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452304#issuecomment-3408734283
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452259#issuecomment-3408734589
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @Lillecarl thanks for the PR! i noticed the CI was failing on code formatting... :sweat_smile: so i took the liberty of fixing that for you, as well as making your commits follow the expected messaging style
+## `nixpkgs-review` result
 
-i looked at `dinit` again and what specifically we are using `util-linux` for and realized there should be no reason to actually use `util-linux` at all... so let's just make `util-linuxMinimal` the only value if that works for you
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452259`
+Commit: [`824d4c6cef7ff34ec0013c02d8fa39e1de61b8ba`](https://github.com/NixOS/nixpkgs/commit/824d4c6cef7ff34ec0013c02d8fa39e1de61b8ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/824d4c6cef7ff34ec0013c02d8fa39e1de61b8ba..pull/452259/head))
+Merge: [`33b063c90704b588b64da7caf94fd61fb095f46a`](https://github.com/NixOS/nixpkgs/commit/33b063c90704b588b64da7caf94fd61fb095f46a)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546257187
 
 ---
+### `x86_64-linux`
 
-of course if i have overstepped by pushing to your branch please feel free to force push back whatever you like :bowing_man:
+  :white_check_mark: 1 package built:
 
-let me know what you think - thanks!
+- everforest-gtk-theme
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- everforest-gtk-theme
