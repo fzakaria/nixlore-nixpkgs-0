@@ -1,17 +1,29 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy-bin: 1.35.4 -> 1.36.0
-Date: Thu, 16 Oct 2025 14:26:17 +0000
-Message-ID: <452101.r3345197021@nixpkgs.nixlore.dev>
-In-Reply-To: <452101@nixpkgs.nixlore.dev>
-References: <452101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: add dep nfs-utils
+Date: Thu, 16 Oct 2025 14:27:41 +0000
+Message-ID: <452098.rc2436195671@nixpkgs.nixlore.dev>
+In-Reply-To: <452098.rc2431119627@nixpkgs.nixlore.dev>
+References: <452098@nixpkgs.nixlore.dev> <452098.rc2431119627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452101#pullrequestreview-3345197021
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452098#discussion_r2436195671
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
+> @@ -24,7 +29,16 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +  ]
+> +  ++ lib.optionals isLinux [ makeWrapper ];
+> +
+> +  postFixup = lib.optionalString isLinux ''
+> +    wrapProgram $out/bin/lockbook \
+> +      --prefix PATH : "${lib.makeBinPath [ nfs-utils ]}"
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+It's not optional, it's one of the primary intended ways to use the CLI long term. 
+
+Overall this CLI has very few dependencies, is there a reason you're hesitant to add nfs-utils as a dependency?
