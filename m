@@ -1,55 +1,49 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-pgrx_0_14_1: drop
-Date: Thu, 16 Oct 2025 09:14:08 +0000
-Message-ID: <452526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-pgrx_0_14_1: drop
+Date: Thu, 16 Oct 2025 09:14:09 +0000
+Message-ID: <452526.patch.69d8010a1f25@nixpkgs.nixlore.dev>
+In-Reply-To: <452526@nixpkgs.nixlore.dev>
+References: <452526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452526/commits/69d8010a1f25a5eceb4e76e67f5c5478bd7ded19
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No longer used in nixpkgs since #436031.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/tools/rust/cargo-pgrx/pinned.nix | 6 ------
+ pkgs/top-level/all-packages.nix                   | 1 -
+ 2 files changed, 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452526
-base-commit: 4cd7c037c21c81f490592ee6099fc42cb8892039
+diff --git a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
+index 4277e2835aa7..5a7594dd6fec 100644
+--- a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
++++ b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
+@@ -12,12 +12,6 @@
+     cargoHash = "sha256-pnMxWWfvr1/AEp8DvG4awig8zjdHizJHoZ5RJA8CL08=";
+   };
+ 
+-  cargo-pgrx_0_14_1 = {
+-    version = "0.14.1";
+-    hash = "sha256-oMToAhKkRiCyC8JYS0gmo/XX3QVcVtF5mUV0aQjd+p8=";
+-    cargoHash = "sha256-RawGAQGtG2QVDCMbwjmUEaH6rDeRiBvvJsGCY8wySw0=";
+-  };
+-
+   cargo-pgrx_0_16_0 = {
+     version = "0.16.0";
+     hash = "sha256-emNR7fXNVD9sY/Mdno7mwpH6l/7AD28cBUsFRn9je50=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5634a13c2734..659b705ee86a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5421,7 +5421,6 @@ with pkgs;
+   inherit (callPackages ../development/tools/rust/cargo-pgrx { })
+     cargo-pgrx_0_12_0_alpha_1
+     cargo-pgrx_0_12_6
+-    cargo-pgrx_0_14_1
+     cargo-pgrx_0_16_0
+     cargo-pgrx
+     ;
