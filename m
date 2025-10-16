@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sunshine_2025.628.4510_=E2=86=92_2025.924.1?= =?utf-8?q?54138?=
-Date: Thu, 16 Oct 2025 19:28:36 +0000
-Message-ID: <445607.closed.1760642916@nixpkgs.nixlore.dev>
-In-Reply-To: <445607@nixpkgs.nixlore.dev>
-References: <445607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvise: 2.11.0 -> 2.12.0
+Date: Thu, 16 Oct 2025 19:57:01 +0000
+Message-ID: <445714.c3412630684@nixpkgs.nixlore.dev>
+In-Reply-To: <445714@nixpkgs.nixlore.dev>
+References: <445714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445607
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445714#issuecomment-3412630684
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Caused a runtime regression. Proposed the fix as:
+- https://github.com/NixOS/nixpkgs/pull/452703
