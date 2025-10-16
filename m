@@ -1,43 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: 0.16.1 -> 0.16.2
-Date: Thu, 16 Oct 2025 01:44:39 +0000
-Message-ID: <452445.patch.1dbbadddcf3b@nixpkgs.nixlore.dev>
-In-Reply-To: <452445@nixpkgs.nixlore.dev>
-References: <452445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lintspec: 0.10.0 -> 0.11.4
+Date: Thu, 16 Oct 2025 01:47:03 +0000
+Message-ID: <452281.c3408869929@nixpkgs.nixlore.dev>
+In-Reply-To: <452281@nixpkgs.nixlore.dev>
+References: <452281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452445/commits/1dbbadddcf3b7ce4be49c20d4b8589ff8659d3f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452281#issuecomment-3408869929
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blakeblackshear/frigate/releases/tag/v0.16.2
-https://github.com/blakeblackshear/frigate/security/advisories/GHSA-8gv4-5jr9-v96j
+## `nixpkgs-review` result
 
-Fixes: CVE-2025-62382
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452281`
+Commit: [`4a8ce7b9769669383311c562cda49e66ec3106e8`](https://github.com/NixOS/nixpkgs/commit/4a8ce7b9769669383311c562cda49e66ec3106e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a8ce7b9769669383311c562cda49e66ec3106e8..pull/452281/head))
+Merge: [`66a6eda0e0319e81584c0316e653055792d19b38`](https://github.com/NixOS/nixpkgs/commit/66a6eda0e0319e81584c0316e653055792d19b38)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546252476
+
 ---
- pkgs/by-name/fr/frigate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
-index 2c40adfc6276..0d6bfc29aa1d 100644
---- a/pkgs/by-name/fr/frigate/package.nix
-+++ b/pkgs/by-name/fr/frigate/package.nix
-@@ -13,14 +13,14 @@
- }:
- 
- let
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     name = "frigate-${version}-source";
-     owner = "blakeblackshear";
-     repo = "frigate";
-     tag = "v${version}";
--    hash = "sha256-Uhqs9n4igP9+BtIHiEiurjvKfo2prIXnnVXqyPDbzQ8=";
-+    hash = "sha256-8Lm4iLRdMqgZvy24WS1SOkbj855c2t9yg8n91WMg5Fg=";
-   };
- 
-   frigate-web = callPackage ./web.nix {
+  :white_check_mark: 1 package built:
+
+- lintspec
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lintspec
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lintspec
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lintspec
