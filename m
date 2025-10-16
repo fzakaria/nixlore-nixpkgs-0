@@ -1,19 +1,15 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winboat: init at 0.8.7
-Date: Thu, 16 Oct 2025 12:56:52 +0000
-Message-ID: <451068.r3344710074@nixpkgs.nixlore.dev>
-In-Reply-To: <451068@nixpkgs.nixlore.dev>
-References: <451068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] cruise: init at 1.1.0
+Date: Thu, 16 Oct 2025 14:27:12 +0000
+Message-ID: <451256.merged.1760624832@nixpkgs.nixlore.dev>
+In-Reply-To: <451256@nixpkgs.nixlore.dev>
+References: <451256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451068#pullrequestreview-3344710074
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451256
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Definitely looks cleaner to use `pkgsCross` and `buildGoModule`. I didn't think of this. Thanks!
-
-Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
+Merged into release-25.05 as b3b07e25431d4838ff1c296c57f31b96eece3f40.
