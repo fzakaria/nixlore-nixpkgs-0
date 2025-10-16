@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.youtube-transcript-api: 1.2.2 -> 1.2.3
-Date: Thu, 16 Oct 2025 20:37:06 +0000
-Message-ID: <452532.merged.1760647026@nixpkgs.nixlore.dev>
-In-Reply-To: <452532@nixpkgs.nixlore.dev>
-References: <452532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codecrafters-cli: 40 -> 42
+Date: Thu, 16 Oct 2025 20:37:32 +0000
+Message-ID: <452469.merged.1760647052@nixpkgs.nixlore.dev>
+In-Reply-To: <452469@nixpkgs.nixlore.dev>
+References: <452469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452469
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81c393585322c98870327591cc8a667f65e7cfeb.
+Merged into master as b121b58b696115097706b7b5b1ee6c2c98ac1706.
