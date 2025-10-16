@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] windows: makeScope -> makeScopeWithSplicing
-Date: Thu, 16 Oct 2025 19:26:28 +0000
-Message-ID: <447492.rc2437222834@nixpkgs.nixlore.dev>
-In-Reply-To: <447492.patch.1cfbe94e3896@nixpkgs.nixlore.dev>
-References: <447492@nixpkgs.nixlore.dev> <447492.patch.1cfbe94e3896@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 19:29:20 +0000
+Message-ID: <447492.rc2437230029@nixpkgs.nixlore.dev>
+In-Reply-To: <447492.rc2437222834@nixpkgs.nixlore.dev>
+References: <447492@nixpkgs.nixlore.dev> <447492.rc2437222834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447492#discussion_r2437222834
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447492#discussion_r2437230029
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            libc = stdenv.cc.libc;
 > +          })
 
-you shouldn't need to do this change I don't think? I was happy that I cleaned up the top-level `libc` to be correct in native and cross!
+I have no clue what this special stdenv is trying to do, so I just grabbed libc from stdenv so it doesn't require the top-level libc as an input. But I'll revert it back to the top-level if that's wrong
