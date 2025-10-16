@@ -1,45 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xautoclick: fix build with cmake4
-Date: Thu, 16 Oct 2025 21:11:28 +0000
-Message-ID: <452733.patch.5bb16a45aca5@nixpkgs.nixlore.dev>
-In-Reply-To: <452733@nixpkgs.nixlore.dev>
-References: <452733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-10-09 -> 1.21.1-unstable-2025-10-16
+Date: Thu, 16 Oct 2025 21:11:32 +0000
+Message-ID: <452651.merged.1760649092@nixpkgs.nixlore.dev>
+In-Reply-To: <452651@nixpkgs.nixlore.dev>
+References: <452651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452733/commits/5bb16a45aca523a45ff5c7c879ec26d7591ab5ca
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452651
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xautoclick/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/xa/xautoclick/package.nix b/pkgs/by-name/xa/xautoclick/package.nix
-index be79532cef07..f79f0f95aea2 100644
---- a/pkgs/by-name/xa/xautoclick/package.nix
-+++ b/pkgs/by-name/xa/xautoclick/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   xorg,
-   pkg-config,
-   cmake,
-@@ -28,6 +29,14 @@ stdenv.mkDerivation rec {
-     sha256 = "GN3zI5LQnVmRC0KWffzUTHKrxcqnstiL55hopwTTwpE=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "bump-cmake-required-version.patch";
-+      url = "https://github.com/qarkai/xautoclick/commit/a6cd4058fa7d8579bf4ada3f48441f333fca9dab.patch?full_index=1";
-+      hash = "sha256-4ovcaVrXQqFZX85SnewtfjZpipcGTw52ZrTkT6iWZQM=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Merged into master as 32966648fe8c0aaa6f0793c08b6c4d24edee6835.
