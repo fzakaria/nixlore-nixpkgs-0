@@ -1,33 +1,17 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-whatsapp: update meta.{description,homepage}
-Date: Thu, 16 Oct 2025 14:19:00 +0000
-Message-ID: <452616.patch.b7a6a4661608@nixpkgs.nixlore.dev>
-In-Reply-To: <452616@nixpkgs.nixlore.dev>
-References: <452616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: 12.1.2 -> 12.2.0
+Date: Thu, 16 Oct 2025 14:20:04 +0000
+Message-ID: <452556.r3345156829@nixpkgs.nixlore.dev>
+In-Reply-To: <452556@nixpkgs.nixlore.dev>
+References: <452556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452616/commits/b7a6a466160865037e8805cb771835c10d22f161
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452556#pullrequestreview-3345156829
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We need to sync the dependencies. see [mitmproxy/mitmproxy@`v12.1.2...v12.2.0`#diff-50c86b7ed8](https://github.com/mitmproxy/mitmproxy/compare/v12.1.2...v12.2.0#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711)
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index 9cd6c845e82c..6a8a649f619f 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -41,8 +41,8 @@ buildGoModule rec {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
--    homepage = "https://github.com/tulir/mautrix-whatsapp";
--    description = "Matrix <-> Whatsapp hybrid puppeting/relaybot bridge";
-+    homepage = "https://github.com/mautrix/whatsapp";
-+    description = "Matrix-WhatsApp puppeting bridge";
-     license = licenses.agpl3Plus;
-     maintainers = with maintainers; [
-       vskilet
+passlib can go passlib, also in pythonRelaxDeps and we got a new dependency on bcrypt
