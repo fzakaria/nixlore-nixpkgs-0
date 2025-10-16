@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcm2niix: 1.0.20241211 -> 1.0.20250506
-Date: Thu, 16 Oct 2025 03:07:12 +0000
-Message-ID: <452463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcm2niix: 1.0.20241211 -> 1.0.20250506
+Date: Thu, 16 Oct 2025 03:07:13 +0000
+Message-ID: <452463.patch.07087c2893c6@nixpkgs.nixlore.dev>
+In-Reply-To: <452463@nixpkgs.nixlore.dev>
+References: <452463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452463/commits/07087c2893c616b18f8e7f798d72b82a398bec84
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/rordenlab/dcm2niix/compare/v1.0.20241211...v1.0.20250506
 
 Changelog: https://github.com/rordenlab/dcm2niix/releases/tag/v1.0.20250506
-
-related: #445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dc/dcm2niix/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452463
-base-commit: 6c6e6d9b1de28d9110fecceef70a68a6a5d54cc4
+diff --git a/pkgs/by-name/dc/dcm2niix/package.nix b/pkgs/by-name/dc/dcm2niix/package.nix
+index f25ae85bd22a..d6174316fd2f 100644
+--- a/pkgs/by-name/dc/dcm2niix/package.nix
++++ b/pkgs/by-name/dc/dcm2niix/package.nix
+@@ -19,21 +19,21 @@ let
+   cloudflareZlib = fetchFromGitHub {
+     owner = "ningfei";
+     repo = "zlib";
+-    # HEAD revision of the gcc.amd64 branch on 2025-01-05. Reminder to update
++    # HEAD revision of the gcc.amd64 branch on 2025-10-15. Reminder to update
+     # whenever bumping package version.
+-    rev = "1cb075520d254005cde193982f1856b877fd39d8";
+-    hash = "sha256-1+V7XwYOYqSzcFK86V+gDILGwAqKGQ+HSlXphWtqSvk=";
++    rev = "7d9d0b20249fd459c69e4b98bc569b7157f3018c";
++    hash = "sha256-WnD9pOnM6J3nCLBKYb28+JaIy0z/9csbn+AsyWZQnLs=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.0.20241211";
++  version = "1.0.20250506";
+   pname = "dcm2niix";
+ 
+   src = fetchFromGitHub {
+     owner = "rordenlab";
+     repo = "dcm2niix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NpvtMCcyVfYlnvXjyvTDsa71IxUhi8FepX82qRSG7TA=";
++    hash = "sha256-KtUWrm3Nq3khDxpaQ4W57y+h/gPeEMwfzBv4XYkAhoA=";
+   };
+ 
+   patches = lib.optionals withCloudflareZlib [
