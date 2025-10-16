@@ -1,17 +1,15 @@
-From: "igsha" <igsha@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3pystatus: 3.35-unstable-2024-06-13 -> 3.35-unstable-2025-06-24
-Date: Thu, 16 Oct 2025 19:10:38 +0000
-Message-ID: <452605.r3346609420@nixpkgs.nixlore.dev>
-In-Reply-To: <452605@nixpkgs.nixlore.dev>
-References: <452605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.24.1 -> 2.25.0
+Date: Thu, 16 Oct 2025 19:10:42 +0000
+Message-ID: <452682.c3412487076@nixpkgs.nixlore.dev>
+In-Reply-To: <452682@nixpkgs.nixlore.dev>
+References: <452682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452605#pullrequestreview-3346609420
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452682#issuecomment-3412487076
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: igsha <igsha@users.noreply.github.com>
+Enabled Auto Merge (#306934)
