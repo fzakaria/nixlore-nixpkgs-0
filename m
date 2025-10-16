@@ -1,35 +1,72 @@
 From: "Connor" <cspear1994@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] maintainers: add cspeardev
-Date: Thu, 16 Oct 2025 01:24:41 +0000
-Message-ID: <452440.patch.259d1b02a2e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] Add vintagestory-server package.
+Date: Thu, 16 Oct 2025 01:24:42 +0000
+Message-ID: <452440.patch.9189f5b06f1b@nixpkgs.nixlore.dev>
 In-Reply-To: <452440@nixpkgs.nixlore.dev>
 References: <452440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452440/commits/259d1b02a2e02a7fe1dd172314bacdce40926e46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452440/commits/9189f5b06f1bebfb97ad20efc5ab858afe4bdaf4
 X-GitHub-Login: cspeardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../vintagestory-server.nix                   | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/vi/vintagestory-server/vintagestory-server.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a07d0e41b379..cc3860e47d06 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5416,6 +5416,12 @@
-     githubId = 398996;
-     name = "Christopher Singley";
-   };
-+  cspeardev = {
-+    email = "cspeardev@gmail.com";
-+    github = "cspeardev";
-+    githubId = 66444285;
-+    name = "Connor Spear";
+diff --git a/pkgs/by-name/vi/vintagestory-server/vintagestory-server.nix b/pkgs/by-name/vi/vintagestory-server/vintagestory-server.nix
+new file mode 100644
+index 000000000000..9fc16d96e3da
+--- /dev/null
++++ b/pkgs/by-name/vi/vintagestory-server/vintagestory-server.nix
+@@ -0,0 +1,47 @@
++{ lib, stdenv, fetchurl, autoPatchelfHook, dotnet-runtime_8, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "vintagestory-server";
++  version = "1.21.5";
++
++  src = fetchurl {
++    url =
++      "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_${version}.tar.gz";
++    sha256 = "sha256-Js9l53S2156whJlV/D3m0id+lDerEfsQaMotWJ0sygM=";
 +  };
-   cswank = {
-     email = "craigswank@gmail.com";
-     github = "cswank";
++
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
++  buildInputs = [ stdenv.cc.cc.lib dotnet-runtime_8 ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r * $out/
++
++    cat <<EOF > $out/bin/vintagestory-server
++    #!/usr/bin/env bash
++    cd "$out"
++    exec dotnet VintagestoryServer.dll "\$@"
++    EOF
++
++    chmod +x $out/bin/vintagestory-server
++
++    wrapProgram $out/bin/vintagestory-server \
++      --prefix PATH : ${lib.makeBinPath [ dotnet-runtime_8 ]}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://vintagestory.at/";
++    description =
++      "Dedicated server for Vintage Story, an in-development indie sandbox game about innovation and exploration";
++    platforms = [ "x86_64-linux" ];
++    license = licenses.unfree;
++    mainProgram = "VintageStoryServer";
++    maintainers = with maintainers; [ cspeardev ];
++  };
++}
