@@ -1,17 +1,15 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mautrix-discord: registration tokens are not generated
-Date: Wed, 15 Oct 2025 23:52:22 +0000
-Message-ID: <448989.c3408664065@nixpkgs.nixlore.dev>
-In-Reply-To: <448989@nixpkgs.nixlore.dev>
-References: <448989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
+Date: Thu, 16 Oct 2025 02:13:12 +0000
+Message-ID: <449048.c3408911064@nixpkgs.nixlore.dev>
+In-Reply-To: <449048@nixpkgs.nixlore.dev>
+References: <449048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448989#issuecomment-3408664065
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#issuecomment-3408911064
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@kfiz](https://github.com/kfiz) let me know if that works, I _think_ it should fix it
-
-LGTM.
+@MrMebelMan happy for you to add a python module. Could you rebase on latest master to remove the failed checks.
