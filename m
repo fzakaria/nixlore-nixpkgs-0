@@ -1,39 +1,20 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pandoc: update test fixture for djot >= 0.1.2.3
-Date: Thu, 16 Oct 2025 19:47:48 +0000
-Message-ID: <452699.patch.4751f8141abe@nixpkgs.nixlore.dev>
-In-Reply-To: <452699@nixpkgs.nixlore.dev>
-References: <452699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] postfix-tlspol: 1.8.18 -> 1.8.19
+Date: Thu, 16 Oct 2025 19:48:24 +0000
+Message-ID: <452700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452699/commits/4751f8141abebfc4a66ac8b43174590fdcd8aa2b
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #452688.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 102c5f4b74ba..f39a6328f27b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -852,6 +852,16 @@ with haskellLib;
-     ))
-   ];
- 
-+  pandoc = appendPatches [
-+    # Adjust text fixtures for djot >= 0.1.2.3, patch extracted from unrelated change.
-+    (pkgs.fetchpatch {
-+      name = "pandoc-djot-0.1.2.3.patch";
-+      url = "https://github.com/jgm/pandoc/commit/643712ca70b924c0edcc059699aa1ee42234be34.patch";
-+      hash = "sha256-khDkb1PzC0fTaWTq3T04UvgoI+XefOJMaTV1d3Du8BU=";
-+      includes = [ "test/djot-reader.native" ];
-+    })
-+  ] super.pandoc;
-+
-   # Too strict bounds on QuickCheck (<2.15), containers (<0.7), hashable (<1.5), pandoc (<3.7)
-   # https://github.com/jaspervdj/patat/issues/194
-   patat = doJailbreak super.patat;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452700
+base-commit: 65f275a59bec21c38eba78816d3ded3216f1611b
