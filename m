@@ -1,40 +1,58 @@
-From: "Jaakko Paju" <36770267+JPaju@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 1.6.2 -> 1.6.3
-Date: Thu, 16 Oct 2025 19:21:06 +0000
-Message-ID: <452690.patch.ce3204924c39@nixpkgs.nixlore.dev>
-In-Reply-To: <452690@nixpkgs.nixlore.dev>
-References: <452690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blitz: fix build failure with cmake 4
+Date: Thu, 16 Oct 2025 19:21:29 +0000
+Message-ID: <452691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452690/commits/ce3204924c39834e84dc643e2e04e2e811687557
-X-GitHub-Login: jpaju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452691
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metals/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix `blitz` build failure on newer cmake 4.
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/pkgs/by-name/me/metals/package.nix b/pkgs/by-name/me/metals/package.nix
-index a8912e8127dd..511e53de4577 100644
---- a/pkgs/by-name/me/metals/package.nix
-+++ b/pkgs/by-name/me/metals/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metals";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   deps = stdenv.mkDerivation {
-     name = "metals-deps-${finalAttrs.version}";
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-WcPgX0GZSqpVVAzQ1zCxuRCkwcuR/8bwGjSCpHneeio=";
-+    outputHash = "sha256-H5rIpz547pXID86OUPMtKGNcC5d5kxMMEUvaqDck2yo";
-   };
- 
-   nativeBuildInputs = [
+CMake 4 is no longer retro compatible with versions < 3.5 cmake_minimum_required was already to an upper version, but not cmake_policy
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452691
+base-commit: 33b811141f7b8b65b80e2da3dc38db3a7c3a4db6
