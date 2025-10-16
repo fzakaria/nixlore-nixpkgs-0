@@ -1,46 +1,51 @@
-From: "nartsisss" <nartsiss@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] slumber: add version check hook, update script
-Date: Thu, 16 Oct 2025 14:01:04 +0000
-Message-ID: <452607.patch.bf3af1ab33b5@nixpkgs.nixlore.dev>
-In-Reply-To: <452607@nixpkgs.nixlore.dev>
-References: <452607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tocaia: init at 0.9.0
+Date: Thu, 16 Oct 2025 14:01:12 +0000
+Message-ID: <452598.c3411045298@nixpkgs.nixlore.dev>
+In-Reply-To: <452598@nixpkgs.nixlore.dev>
+References: <452598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452607/commits/bf3af1ab33b5bb45ad0483711600546fd27b9800
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452598#issuecomment-3411045298
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slumber/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sl/slumber/package.nix b/pkgs/by-name/sl/slumber/package.nix
-index c9f0edbb47d3..f412ef12f5e0 100644
---- a/pkgs/by-name/sl/slumber/package.nix
-+++ b/pkgs/by-name/sl/slumber/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -17,6 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Nz/Z2KJ8jJAsTASwnvleRpJ88UHGe7dktO0FkCOPdu4=";
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Terminal-based HTTP/REST client";
-     homepage = "https://slumber.lucaspickering.me";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452598`
+Commit: [`3b33874430c801b929b19679a45b015dfd022298`](https://github.com/NixOS/nixpkgs/commit/3b33874430c801b929b19679a45b015dfd022298) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b33874430c801b929b19679a45b015dfd022298..pull/452598/head))
+Merge: [`e2197507966d0307fb1b2c2e70b2cffe62c16340`](https://github.com/NixOS/nixpkgs/commit/e2197507966d0307fb1b2c2e70b2cffe62c16340)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/18563605763
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tocaia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tocaia
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tocaia
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tocaia
