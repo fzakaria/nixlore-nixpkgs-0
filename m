@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.207.4 -> 0.208.4
-Date: Thu, 16 Oct 2025 19:14:37 +0000
-Message-ID: <452633.c3412498708@nixpkgs.nixlore.dev>
-In-Reply-To: <452633@nixpkgs.nixlore.dev>
-References: <452633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.24.1 -> 2.25.0
+Date: Thu, 16 Oct 2025 19:14:38 +0000
+Message-ID: <452682.merged.1760642078@nixpkgs.nixlore.dev>
+In-Reply-To: <452682@nixpkgs.nixlore.dev>
+References: <452682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452633#issuecomment-3412498708
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452682
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created #452680 in parallel before this PR was undrafted, once my review has been addressed they are identical so we can merge this one instead.
+Merged into master as cbf2c62012adf5c488ea4b7d396c72f133050f22.
