@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
-Date: Wed, 15 Oct 2025 17:14:52 +0000
-Message-ID: <439323.c3407481551@nixpkgs.nixlore.dev>
-In-Reply-To: <439323@nixpkgs.nixlore.dev>
-References: <439323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Thu, 16 Oct 2025 17:50:03 +0000
+Message-ID: <439308.r3346212497@nixpkgs.nixlore.dev>
+In-Reply-To: <439308@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3407481551
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#pullrequestreview-3346212497
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed the 9.12.1 drop onto haskell-updates already.
+Approved.
+
+Retested latest changes locally. Package still building and running as expected!
+
+Reviewed-by: ruffsl <ruffsl@users.noreply.github.com>
