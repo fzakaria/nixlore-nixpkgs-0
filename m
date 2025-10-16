@@ -1,53 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.visitors:_20250212_=E2=86=92_20251010?=
-Date: Thu, 16 Oct 2025 04:50:26 +0000
-Message-ID: <452475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.visitors:_20250212_=E2=86=92_20251010?=
+Date: Thu, 16 Oct 2025 04:50:27 +0000
+Message-ID: <452475.patch.74c2ce699515@nixpkgs.nixlore.dev>
+In-Reply-To: <452475@nixpkgs.nixlore.dev>
+References: <452475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452475/commits/74c2ce699515ceffdd8c0616768c97c39777ad75
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/visitors/default.nix         | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452475
-base-commit: e339a83822c76460cf36ae8f1a5212a7398ff72f
+diff --git a/pkgs/development/ocaml-modules/visitors/default.nix b/pkgs/development/ocaml-modules/visitors/default.nix
+index b4459cfaae65..5eaf5eb853ee 100644
+--- a/pkgs/development/ocaml-modules/visitors/default.nix
++++ b/pkgs/development/ocaml-modules/visitors/default.nix
+@@ -5,22 +5,26 @@
+   ppxlib,
+   ppx_deriving,
+   result,
++  version ? if lib.versionAtLeast ppxlib.version "0.36" then "20251010" else "20250212",
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "visitors";
+-  version = "20250212";
+-
+-  duneVersion = "3";
++  inherit version;
+ 
+   minimalOCamlVersion = "4.08";
+ 
+   src = fetchFromGitLab {
+     owner = "fpottier";
+-    repo = pname;
+-    rev = version;
++    repo = "visitors";
++    tag = version;
+     domain = "gitlab.inria.fr";
+-    sha256 = "sha256-AFD4+vriwVGt6lzDyIDuIMadakcgB4j235yty5qqFgQ=";
++    hash =
++      {
++        "20250212" = "sha256-AFD4+vriwVGt6lzDyIDuIMadakcgB4j235yty5qqFgQ=";
++        "20251010" = "sha256-3CHXECMHf/UWtLvy7fiOaxx6EizRRtm9HpqRxcRjH3I=";
++      }
++      ."${version}";
+   };
+ 
+   propagatedBuildInputs = [
