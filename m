@@ -1,12 +1,12 @@
 From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clementine, qjson, liblastfm: fix build failure with cmake 4
-Date: Thu, 16 Oct 2025 20:27:12 +0000
-Message-ID: <452435.c3412724453@nixpkgs.nixlore.dev>
-In-Reply-To: <452435@nixpkgs.nixlore.dev>
-References: <452435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leatherman, cpp-hocon, libwhereami: fix build failure with cmake 4
+Date: Thu, 16 Oct 2025 20:27:44 +0000
+Message-ID: <452446.c3412725924@nixpkgs.nixlore.dev>
+In-Reply-To: <452446@nixpkgs.nixlore.dev>
+References: <452446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452435#issuecomment-3412724453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452446#issuecomment-3412725924
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 452435`
-Commit: `74f5641755f28fb1fa05a5b737b46bbba3a1fb0b`
+Command: `nixpkgs-review pr 452446`
+Commit: `e0e6288837dca9720dfdcbd9ab516ab02e8c14ce`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- clementine
-- libsForQt5.liblastfm (plasma5Packages.liblastfm)
-- libsForQt5.qjson (plasma5Packages.qjson)
+- cpp-hocon
+- leatherman
+- libwhereami
 - tests.pkgs-lib
