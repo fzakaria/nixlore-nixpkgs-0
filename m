@@ -1,43 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.numpy: 2.3.3 -> 2.3.4
-Date: Thu, 16 Oct 2025 06:48:20 +0000
-Message-ID: <452493.patch.75e171bdfacc@nixpkgs.nixlore.dev>
-In-Reply-To: <452493@nixpkgs.nixlore.dev>
-References: <452493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.nvidiaPackages.legacy_535: 535.261.03 -> 535.274.02
+Date: Thu, 16 Oct 2025 06:48:57 +0000
+Message-ID: <452490.merged.1760597337@nixpkgs.nixlore.dev>
+In-Reply-To: <452490@nixpkgs.nixlore.dev>
+References: <452490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452493/commits/75e171bdfacc52cda5213a9fb107b2aba7521789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452490
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/numpy/numpy/compare/v2.3.3...v2.3.4
-
-Changelog: https://github.com/numpy/numpy/releases/tag/v2.3.4
----
- pkgs/development/python-modules/numpy/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
-index 84d1173a0465..7bbd7781cb83 100644
---- a/pkgs/development/python-modules/numpy/2.nix
-+++ b/pkgs/development/python-modules/numpy/2.nix
-@@ -60,7 +60,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "numpy";
--  version = "2.3.3";
-+  version = "2.3.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -70,7 +70,7 @@ buildPythonPackage rec {
-     repo = "numpy";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-6RMzF5vOWSX7gL3mps9ECClJF3mNqL1mexM6j8/yfdc=";
-+    hash = "sha256-MfL7UQeSuxJIEQzY/0LIuScyBCilINt8e+zAeUNPmH0=";
-   };
- 
-   patches = lib.optionals python.hasDistutilsCxxPatch [
+Merged into release-25.05 as fce1723794c1df60167b0e002588e4a0564117f4.
