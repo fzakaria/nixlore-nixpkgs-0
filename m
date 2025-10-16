@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.momonga: 0.1.5 -> 0.2.0
-Date: Thu, 16 Oct 2025 13:42:48 +0000
-Message-ID: <452601.patch.cbc2f68c7526@nixpkgs.nixlore.dev>
-In-Reply-To: <452601@nixpkgs.nixlore.dev>
-References: <452601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.epson-projector: 0.5.1 -> 0.6.0
+Date: Thu, 16 Oct 2025 13:47:47 +0000
+Message-ID: <452599.c3410977460@nixpkgs.nixlore.dev>
+In-Reply-To: <452599@nixpkgs.nixlore.dev>
+References: <452599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452601/commits/cbc2f68c7526920f4d3d6a999519ddce1b7683d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452599#issuecomment-3410977460
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/momonga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/momonga/default.nix b/pkgs/development/python-modules/momonga/default.nix
-index d894d4f698e6..6bf9248cb9de 100644
---- a/pkgs/development/python-modules/momonga/default.nix
-+++ b/pkgs/development/python-modules/momonga/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "momonga";
--  version = "0.1.5";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nbtk";
-     repo = "momonga";
-     tag = "v${version}";
--    hash = "sha256-sc81L71DJq+XiIYUSMH6knfaPfV7cng/Sp0ZTY6N7ZI=";
-+    hash = "sha256-afPTJH1cVG4Ts6k1GwTJmSZgVZa0ejUERWgNumIUkbs=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452599`
+Commit: `1600ab265c0d327d5150aeae417962361436ba7f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.epson
+- python312Packages.epson-projector
+- python312Packages.epson-projector.dist
+- python313Packages.epson-projector
+- python313Packages.epson-projector.dist
