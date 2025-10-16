@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
-Date: Thu, 16 Oct 2025 19:33:56 +0000
-Message-ID: <448839.merged.1760643236@nixpkgs.nixlore.dev>
-In-Reply-To: <448839@nixpkgs.nixlore.dev>
-References: <448839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librespeed: init
+Date: Thu, 16 Oct 2025 22:30:48 +0000
+Message-ID: <448889.rc2437611605@nixpkgs.nixlore.dev>
+In-Reply-To: <448889.rc2434457719@nixpkgs.nixlore.dev>
+References: <448889@nixpkgs.nixlore.dev> <448889.rc2434457719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448889#discussion_r2437611605
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ef6063ef6a29c4140d8c258a741980792f62e01.
+> diff --git a/nixos/modules/services/web-apps/librespeed.nix b/nixos/modules/services/web-apps/librespeed.nix
+> @@ -0,0 +1,446 @@
+> [...]
+> +            lib.concatLines
+> +          ]}
+> +          }
+> +        '';
+> +        passAsFile = [ "serversList" ];
+> +      }
+> +      ''
+> +        cp -r ${pkgs.librespeed-rust}/assets $out
+
+Yeah, we should always use cfg.package regardless. I did not test anything with the go package and I don't think we really need to support it.
