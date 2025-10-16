@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.openrgb-python: 0.3.5 -> 0.3.6
-Date: Thu, 16 Oct 2025 14:27:16 +0000
-Message-ID: <452621.patch.8a41cb8406e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.openrgb-python: modernize
+Date: Thu, 16 Oct 2025 14:27:17 +0000
+Message-ID: <452621.patch.9b1a991212e1@nixpkgs.nixlore.dev>
 In-Reply-To: <452621@nixpkgs.nixlore.dev>
 References: <452621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452621/commits/8a41cb8406e28fd71c3f3ea88ae8fcf4ededd2a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452621/commits/9b1a991212e1ed1948ed190b749f914e616da491
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed restriction for Python version older than 3.7.
 ---
- pkgs/development/python-modules/openrgb-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/openrgb-python/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/openrgb-python/default.nix b/pkgs/development/python-modules/openrgb-python/default.nix
-index c8569e645056..704495e95379 100644
+index 704495e95379..490c63c1c1f9 100644
 --- a/pkgs/development/python-modules/openrgb-python/default.nix
 +++ b/pkgs/development/python-modules/openrgb-python/default.nix
-@@ -8,14 +8,14 @@
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "openrgb-python";
--  version = "0.3.5";
-+  version = "0.3.6";
+@@ -11,8 +10,6 @@ buildPythonPackage rec {
+   version = "0.3.6";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-06efPdVHkZG9uR1W+bQcZzxqqEYXlKpmuXmiRk36TZA=";
-+    hash = "sha256-86jy8hoOgQocdCeapjaRFO9PKx/TW9kcN16UKSWNVps=";
-   };
- 
-   build-system = [ setuptools ];
+     hash = "sha256-86jy8hoOgQocdCeapjaRFO9PKx/TW9kcN16UKSWNVps=";
