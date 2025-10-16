@@ -1,39 +1,84 @@
-From: "Colin" <colin@uninsane.org>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] ibusMinimal: fix cross compilation
-Date: Thu, 16 Oct 2025 02:23:20 +0000
-Message-ID: <452455.patch.8d1d40fbfeec@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] sdl3: expose installed-tests in outputs
+Date: Thu, 16 Oct 2025 02:23:21 +0000
+Message-ID: <452455.patch.d45155c70cd1@nixpkgs.nixlore.dev>
 In-Reply-To: <452455@nixpkgs.nixlore.dev>
 References: <452455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452455/commits/8d1d40fbfeec78ed009c4eaae9b716a0d7e0a298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452455/commits/d45155c70cd1bdfa13bccc54eac3e7a417321be5
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e3f4f3452b406c616c442bccb3a7aeea3ffd28ce)
----
- pkgs/tools/inputmethods/ibus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The `installedTests` contains various test binaries,
+some of which only useful on a running system.
+Motivation for providing this output is to eventually test
+tray support in a VM test, which needs a running dbus session.
 
-diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-index be026ce2ee19..5ac1c41c3ebc 100644
---- a/pkgs/tools/inputmethods/ibus/default.nix
-+++ b/pkgs/tools/inputmethods/ibus/default.nix
-@@ -178,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
-     isocodes
-     json-glib
-     libX11
-+    vala # for share/vala/Makefile.vapigen (PKG_CONFIG_VAPIGEN_VAPIGEN)
-   ]
-   ++ lib.optionals (!libOnly) [
-     gtk3
-@@ -185,7 +186,6 @@ stdenv.mkDerivation (finalAttrs: {
-     gdk-pixbuf
-     libdbusmenu-gtk3
-     libnotify
--    vala # for share/vala/Makefile.vapigen (PKG_CONFIG_VAPIGEN_VAPIGEN)
-   ]
-   ++ lib.optionals withWayland [
-     libxkbcommon
+(cherry picked from commit 73f255a43c87f536429e24435be84b6a38ee5abe)
+---
+ pkgs/by-name/sd/sdl3/package.nix | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 36977e5affa0..88ba44d722db 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -58,11 +58,15 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+   version = "3.2.20";
+ 
+-  outputs = [
+-    "lib"
+-    "dev"
+-    "out"
+-  ];
++  outputs =
++    [
++      "lib"
++      "dev"
++      "out"
++    ]
++    ++ lib.optionals testSupport [
++      "installedTests"
++    ];
+ 
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+@@ -73,9 +77,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch =
+     # Tests timeout on Darwin
++    # `testtray` loads assets from a relative path, which we are patching to be absolute
+     lib.optionalString testSupport ''
+       substituteInPlace test/CMakeLists.txt \
+         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
++
++      substituteInPlace test/testtray.c \
++        --replace-warn '../test/' '${placeholder "installedTests"}/share/assets/'
+     ''
+     + lib.optionalString waylandSupport ''
+       substituteInPlace src/video/wayland/SDL_waylandmessagebox.c \
+@@ -165,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SDL_X11" x11Support)
+ 
+     (lib.cmakeBool "SDL_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "SDL_INSTALL_TESTS" testSupport)
+   ];
+ 
+   doCheck = testSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+@@ -180,6 +189,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ) "-rpath ${lib.makeLibraryPath (finalAttrs.dlopenBuildInputs)}";
+   };
+ 
++  postInstall = lib.optionalString testSupport ''
++    moveToOutput "share/installed-tests" "$installedTests"
++    moveToOutput "libexec/installed-tests" "$installedTests"
++    install -Dm 444 -t $installedTests/share/assets test/*.bmp
++  '';
++
+   passthru = {
+     # Building this in its own derivation to make sure the rpath hack above propagate to users
+     debug-text-example = stdenv.mkDerivation (finalAttrs': {
