@@ -1,8 +1,8 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Thu, 16 Oct 2025 15:18:35 +0000
-Message-ID: <452275.closed.1760627915@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 15:18:39 +0000
+Message-ID: <452275.reopened.1760627919@nixpkgs.nixlore.dev>
 In-Reply-To: <452275@nixpkgs.nixlore.dev>
 References: <452275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
