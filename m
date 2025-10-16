@@ -1,15 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oracle.oracle-java: init at 24.0.0
-Date: Tue, 14 Oct 2025 19:34:13 +0000
-Message-ID: <431463.c3403316415@nixpkgs.nixlore.dev>
-In-Reply-To: <431463@nixpkgs.nixlore.dev>
-References: <431463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: add FHS support
+Date: Thu, 16 Oct 2025 18:16:45 +0000
+Message-ID: <431116.c3412217724@nixpkgs.nixlore.dev>
+In-Reply-To: <431116@nixpkgs.nixlore.dev>
+References: <431116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431463#issuecomment-3403316415
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431116#issuecomment-3412217724
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR broke `master`, reverted in #452037, please resubmit a new PR.
+I don't know about other tools, but I think optional FHS support should be enabled for Rider.
+
+It might be good to open this as an option.
+I hope a solution is found.
