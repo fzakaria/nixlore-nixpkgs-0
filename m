@@ -1,46 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aioesphomeapi: disable tests on darwin
-Date: Thu, 16 Oct 2025 22:10:37 +0000
-Message-ID: <452747.patch.f81663034510@nixpkgs.nixlore.dev>
-In-Reply-To: <452747@nixpkgs.nixlore.dev>
-References: <452747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ddgs: v9.5.5 -> v9.6.1
+Date: Thu, 16 Oct 2025 22:11:33 +0000
+Message-ID: <452746.c3413025047@nixpkgs.nixlore.dev>
+In-Reply-To: <452746@nixpkgs.nixlore.dev>
+References: <452746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452747/commits/f81663034510cc01e8d88d91b897ac4da5765fe9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452746#issuecomment-3413025047
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to the lack of network sandboxing on darwin parallel builds of this
-package, e.g. during nixpkgs-review, leads to conflicting socket binds,
-which makes one of the packages fail.
+## `nixpkgs-review` result
 
-This issues stretches over multiple files, so that it is tedious to
-disasble these tests selectivly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452746`
+Commit: `f649c74172c75ae6587a2d6636809ceebb068bfd`
+
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index c731241cdba1..c23132d65d2e 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -59,6 +60,10 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  # Lack of network sandboxing leads to conflicting listeners when testing
-+  # this package e.g. in nixpkgs-review on the two suppoted python package sets.
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-   disabledTestPaths = [
-     # benchmarking requires pytest-codespeed
-     "tests/benchmarks"
+  :white_check_mark: 15 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.ddgs
+- python312Packages.ddgs.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- tests.pkgs-lib
