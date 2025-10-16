@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-apiserver: 3.30.3 -> 3.30.4
-Date: Thu, 16 Oct 2025 21:10:08 +0000
-Message-ID: <452732.patch.872489c82b11@nixpkgs.nixlore.dev>
-In-Reply-To: <452732@nixpkgs.nixlore.dev>
-References: <452732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eloquent: 1.2 -> 1.3
+Date: Thu, 16 Oct 2025 21:10:19 +0000
+Message-ID: <452713.c3412861931@nixpkgs.nixlore.dev>
+In-Reply-To: <452713@nixpkgs.nixlore.dev>
+References: <452713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452732/commits/872489c82b11c3d06dea821b2d19abeded783a6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452713#issuecomment-3412861931
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index caa60413028a..61f6526bab8e 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -14,16 +14,16 @@ builtins.mapAttrs
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "3.30.3";
-+      version = "3.30.4";
- 
-       src = fetchFromGitHub {
-         owner = "projectcalico";
-         repo = "calico";
-         rev = "v${version}";
--        hash = "sha256-Z2kYUak/zzO0IsKQyQ6sb3UD4QUZ9+9vGGVfl4qdPF8=";
-+        hash = "sha256-WhEdSmJxTLOYke7Jszca+P7dWCLs9tZF074Okl4vDpw=";
-       };
- 
--      vendorHash = "sha256-C9sge+xNTsW30PF2wJhRUNI1YEmXInD+xcboCtcC9kc=";
-+      vendorHash = "sha256-W+rHPYCuP9rK/f8yYutP4Cac8cJ6XKtoVAxCeqPtpsM=";
- 
-       inherit doCheck subPackages;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452713`
+Commit: `b7c1c552491e9e6e68e4b04ab810cdf306b83858`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- eloquent
+- tests.pkgs-lib
