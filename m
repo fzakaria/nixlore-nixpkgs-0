@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taco: fix build failure with cmake 4
-Date: Thu, 16 Oct 2025 10:47:36 +0000
-Message-ID: <452442.merged.1760611656@nixpkgs.nixlore.dev>
-In-Reply-To: <452442@nixpkgs.nixlore.dev>
-References: <452442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: Fix build the easy way
+Date: Thu, 16 Oct 2025 10:48:16 +0000
+Message-ID: <452270.c3410276312@nixpkgs.nixlore.dev>
+In-Reply-To: <452270@nixpkgs.nixlore.dev>
+References: <452270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452442
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452270#issuecomment-3410276312
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb144753bf67e2e16830371cce881ca012b7c883.
+Merging to fix the build issue.
+
+Before this fix breaks, the upstream will probably have merged https://github.com/YosysHQ/nextpnr/pull/1579 to address the issue properly
