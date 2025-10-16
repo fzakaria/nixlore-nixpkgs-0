@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nlohmann_json: add char8_t patch
-Date: Thu, 16 Oct 2025 22:11:42 +0000
-Message-ID: <450853.rc2437584264@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 22:25:29 +0000
+Message-ID: <450853.rc2437604603@nixpkgs.nixlore.dev>
 In-Reply-To: <450853.rc2437571491@nixpkgs.nixlore.dev>
 References: <450853@nixpkgs.nixlore.dev> <450853.rc2437571491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450853#discussion_r2437584264
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450853#discussion_r2437604603
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ]
 > +  ++ lib.optionals stdenv.hostPlatform.isMusl [
 
-Maybe a unclean rebase? Last commit is https://github.com/NixOS/nixpkgs/commit/45439ecf584b1c6597f066109d17833e4d294b71
+Cleaned it up--does it look better now?
