@@ -1,13 +1,13 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diffutils: disable getopt-gnu/posix tests on gnu -> musl cross
-Date: Thu, 16 Oct 2025 15:54:30 +0000
-Message-ID: <451147.rc2436555378@nixpkgs.nixlore.dev>
-In-Reply-To: <451147.patch.42364f3a0fcf@nixpkgs.nixlore.dev>
-References: <451147@nixpkgs.nixlore.dev> <451147.patch.42364f3a0fcf@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 16:09:39 +0000
+Message-ID: <451147.rc2436606431@nixpkgs.nixlore.dev>
+In-Reply-To: <451147.rc2436555378@nixpkgs.nixlore.dev>
+References: <451147@nixpkgs.nixlore.dev> <451147.rc2436555378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451147#discussion_r2436555378
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451147#discussion_r2436606431
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ''
 >      else
 
-Should we comment the bug and a description of why ?
+It seems obvious given how it appears above for FreeBSD too. The logical `if (stdenv.buildPlatform.isGnu && stdenv.hostPlatform.isMusl)` already serves the function of that comment IMO
