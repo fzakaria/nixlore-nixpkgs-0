@@ -1,34 +1,42 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] sdl3: remove zenity from buildInputs
-Date: Thu, 16 Oct 2025 02:23:29 +0000
-Message-ID: <452455.patch.b99ff22510dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] sdl3: 3.2.22 -> 3.2.24
+Date: Thu, 16 Oct 2025 02:23:30 +0000
+Message-ID: <452455.patch.6262a5f5ba2f@nixpkgs.nixlore.dev>
 In-Reply-To: <452455@nixpkgs.nixlore.dev>
 References: <452455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452455/commits/b99ff22510dc52cbafff65562ed35ffadd2f6b7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452455/commits/6262a5f5ba2f6739f46c902dbf5d357ce1e4ddd6
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
-(cherry picked from commit 56852299a63c9781fbb96298d253f36ad5bbd25e)
+Changes: https://github.com/libsdl-org/SDL/releases/tag/release-3.2.24
+(cherry picked from commit ba18d8224ce1ca6ced12b21f1a497944322916db)
 ---
- pkgs/by-name/sd/sdl3/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 5d852fa43202..bc61072675a9 100644
+index bc61072675a9..2b731ad3c896 100644
 --- a/pkgs/by-name/sd/sdl3/package.nix
 +++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -150,8 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # thus, it also does not have to care about gtk integration,
-       # so using ibusMinimal avoids an unnecessarily large closure here.
-       ibusMinimal
--    ]
--    ++ lib.optional waylandSupport zenity;
-+    ];
+@@ -57,7 +57,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
  
-   cmakeFlags = [
-     (lib.cmakeBool "SDL_ALSA" alsaSupport)
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+-  version = "3.2.22";
++  version = "3.2.24";
+ 
+   outputs = [
+     "lib"
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-4jGfw2hNZTGuae2DMLz8xJBtfNu5abIN5GlNIKDOUpw=";
++    hash = "sha256-LUkj9Rrf+zOW0IdV7aGccb/5bKh3TWf1IGtQkCDHd4k=";
+   };
+ 
+   postPatch =
