@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.ibis-framework: 10.8.0 -> 11.0.0; python3Packages.narwhals, python3Packages.pandera: fixes
-Date: Thu, 16 Oct 2025 22:01:17 +0000
-Message-ID: <452337.c3413002147@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 22:04:31 +0000
+Message-ID: <452337.c3413009324@nixpkgs.nixlore.dev>
 In-Reply-To: <452337@nixpkgs.nixlore.dev>
 References: <452337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452337#issuecomment-3413002147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452337#issuecomment-3413009324
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,33 +20,36 @@ Command: `nixpkgs-review pr 452337`
 Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 24 packages failed to build:
 
-- picosnitch
-- picosnitch.dist
-
-  :x: 16 packages failed to build:
-
-- python312Packages.fmpy
-- python312Packages.fmpy.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
+- piper-tts
+- piper-tts.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.holistic-trace-analysis
+- python312Packages.holistic-trace-analysis.dist
 - python312Packages.llama-index-readers-docling
 - python312Packages.llama-index-readers-docling.dist
 - python312Packages.sasmodels
 - python312Packages.sasmodels.dist
-- python313Packages.fmpy
-- python313Packages.fmpy.dist
-- python313Packages.heudiconv
-- python313Packages.heudiconv.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
 - python313Packages.llama-index-readers-docling
 - python313Packages.llama-index-readers-docling.dist
 - python313Packages.sasmodels
 - python313Packages.sasmodels.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- tts
+- tts.dist
+- wyoming-piper
+- wyoming-piper.dist
 
-  :white_check_mark: 584 packages built:
+  :white_check_mark: 477 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
@@ -54,42 +57,29 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - aider-chat-with-browser.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- alpaca
 - apkleaks
 - apkleaks.dist
 - beets (beetsPackages.beets, beetsPackages.beets-stable, python313Packages.beets)
 - beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist, python313Packages.beets.dist)
 - beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc, python313Packages.beets.doc)
 - beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man, python313Packages.beets.man)
-- calibre
 - checkov
 - checkov.dist
-- contact
-- contact.dist
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
 - cve-bin-tool
 - cve-bin-tool.dist
 - das
 - das.dist
 - deeptools
 - deeptools.dist
-- exo
-- exo.dist
 - flattenReferencesGraph
 - flattenReferencesGraph.dist
-- hp2p
 - jadx
 - marimo (python313Packages.marimo)
 - marimo.dist (python313Packages.marimo.dist)
 - multiqc
 - multiqc.dist
-- newelle
 - pianotrans
 - pianotrans.dist
-- piper-tts
-- piper-tts.dist
-- pitivi
 - prowler
 - prowler.dist
 - python312Packages.altair
@@ -112,20 +102,12 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.chart-studio.dist
 - python312Packages.coiled
 - python312Packages.coiled.dist
-- python312Packages.compressai
-- python312Packages.compressai.dist
-- python312Packages.crewai
-- python312Packages.crewai.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
 - python312Packages.dash
 - python312Packages.dash-bootstrap-components
 - python312Packages.dash-bootstrap-components.dist
 - python312Packages.dash-bootstrap-templates
 - python312Packages.dash-bootstrap-templates.dist
 - python312Packages.dash.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
 - python312Packages.energyflow
 - python312Packages.energyflow.dist
 - python312Packages.experiment-utilities
@@ -140,8 +122,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.gradio.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
-- python312Packages.holistic-trace-analysis
-- python312Packages.holistic-trace-analysis.dist
 - python312Packages.holoviews
 - python312Packages.holoviews.dist
 - python312Packages.hvplot
@@ -160,18 +140,12 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.k-diffusion.dist
 - python312Packages.kmapper
 - python312Packages.kmapper.dist
-- python312Packages.kokoro
-- python312Packages.kokoro.dist
 - python312Packages.layoutparser
 - python312Packages.layoutparser.dist
 - python312Packages.leidenalg
 - python312Packages.leidenalg.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
 - python312Packages.librosa
 - python312Packages.librosa.dist
-- python312Packages.lida
-- python312Packages.lida.dist
 - python312Packages.lifelines
 - python312Packages.lifelines.dist
 - python312Packages.linearmodels
@@ -237,8 +211,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-milvus
 - python312Packages.llama-index-vector-stores-milvus.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
@@ -246,8 +218,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.llama-parse.dist
 - python312Packages.marimo
 - python312Packages.marimo.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
 - python312Packages.mlcroissant
 - python312Packages.mlcroissant.dist
 - python312Packages.msticpy
@@ -260,10 +230,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.neurokit2.dist
 - python312Packages.niaarm
 - python312Packages.niaarm.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
 - python312Packages.optuna
 - python312Packages.optuna-dashboard
 - python312Packages.optuna-dashboard.dist
@@ -280,16 +246,12 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.pdfplumber.dist
 - python312Packages.piano-transcription-inference
 - python312Packages.piano-transcription-inference.dist
-- python312Packages.plopp
-- python312Packages.plopp.dist
 - python312Packages.plotly
 - python312Packages.plotly.dist
 - python312Packages.pyannote-audio
 - python312Packages.pyannote-audio.dist
 - python312Packages.pyannote-pipeline
 - python312Packages.pyannote-pipeline.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
 - python312Packages.pyreadstat
@@ -308,14 +270,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.skops.dist
 - python312Packages.skrl
 - python312Packages.skrl.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
 - python312Packages.spacy
 - python312Packages.spacy-curated-transformers
 - python312Packages.spacy-curated-transformers.dist
@@ -334,24 +288,16 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python312Packages.sumo.dist
 - python312Packages.synergy
 - python312Packages.synergy.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
 - python312Packages.textacy
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torchcrepe
 - python312Packages.torchcrepe.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
 - python312Packages.unstructured-inference
 - python312Packages.unstructured-inference.dist
 - python312Packages.vega
@@ -376,18 +322,12 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python313Packages.chart-studio.dist
 - python313Packages.coiled
 - python313Packages.coiled.dist
-- python313Packages.compressai
-- python313Packages.compressai.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
 - python313Packages.dash
 - python313Packages.dash-bootstrap-components
 - python313Packages.dash-bootstrap-components.dist
 - python313Packages.dash-bootstrap-templates
 - python313Packages.dash-bootstrap-templates.dist
 - python313Packages.dash.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
 - python313Packages.energyflow
 - python313Packages.energyflow.dist
 - python313Packages.experiment-utilities
@@ -422,18 +362,12 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python313Packages.k-diffusion.dist
 - python313Packages.kmapper
 - python313Packages.kmapper.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
 - python313Packages.layoutparser
 - python313Packages.layoutparser.dist
 - python313Packages.leidenalg
 - python313Packages.leidenalg.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
 - python313Packages.librosa
 - python313Packages.librosa.dist
-- python313Packages.lida
-- python313Packages.lida.dist
 - python313Packages.lifelines
 - python313Packages.lifelines.dist
 - python313Packages.linearmodels
@@ -497,15 +431,11 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python313Packages.llama-index-vector-stores-google.dist
 - python313Packages.llama-index-vector-stores-milvus
 - python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
 - python313Packages.llama-parse
 - python313Packages.llama-parse.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
 - python313Packages.mlcroissant
 - python313Packages.mlcroissant.dist
 - python313Packages.msticpy
@@ -518,10 +448,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python313Packages.neurokit2.dist
 - python313Packages.niaarm
 - python313Packages.niaarm.dist
-- python313Packages.nipype
-- python313Packages.nipype.dist
-- python313Packages.niworkflows
-- python313Packages.niworkflows.dist
 - python313Packages.optuna
 - python313Packages.optuna-dashboard
 - python313Packages.optuna-dashboard.dist
@@ -538,16 +464,12 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python313Packages.pdfplumber.dist
 - python313Packages.piano-transcription-inference
 - python313Packages.piano-transcription-inference.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
 - python313Packages.plotly
 - python313Packages.plotly.dist
 - python313Packages.pyannote-audio
 - python313Packages.pyannote-audio.dist
 - python313Packages.pyannote-pipeline
 - python313Packages.pyannote-pipeline.dist
-- python313Packages.pybids
-- python313Packages.pybids.dist
 - python313Packages.pyreadstat
 - python313Packages.pyreadstat.dist
 - python313Packages.reflex
@@ -564,14 +486,6 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - python313Packages.skops.dist
 - python313Packages.skrl
 - python313Packages.skrl.dist
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-dtef.dist
-- python313Packages.skytemple-files
-- python313Packages.skytemple-files.dist
-- python313Packages.skytemple-ssb-debugger
-- python313Packages.skytemple-ssb-debugger.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
 - python313Packages.spacy
 - python313Packages.spacy-curated-transformers
 - python313Packages.spacy-curated-transformers.dist
@@ -588,22 +502,14 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - streamlit.dist (python313Packages.streamlit.dist)
 - python313Packages.synergy
 - python313Packages.synergy.dist
-- python313Packages.templateflow
-- python313Packages.templateflow.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torchcrepe
 - python313Packages.torchcrepe.dist
 - python313Packages.torchlibrosa
 - python313Packages.torchlibrosa.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
 - python313Packages.unstructured-inference
 - python313Packages.unstructured-inference.dist
 - python313Packages.vega
@@ -614,28 +520,40 @@ Commit: `c0e2ae170896aaf295749b50ca39becb511e7442`
 - whisperx.dist (python313Packages.whisperx.dist)
 - quark-engine
 - quark-engine.dist
-- rembg
-- rembg.dist
-- skytemple
-- skytemple.dist
-- supergee
 - tests.pkgs-lib
 - theharvester
 - theharvester.dist
 - tocpdf
 - tocpdf.dist
-- tts
-- tts.dist
-- unbook
 - unstructured-api
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
-- wyoming-piper
-- wyoming-piper.dist
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-darwin`
+
+python312Packages.holistic-trace-analysis
+<pre>
+  See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_config.py::HtaConfigTestCase::test_constructor_no_config_file - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_constructor_one_config_file - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_config_all - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_config_default_values - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_config_file_paths - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_config_multiple_levels - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_config_one_level - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_default_paths - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_env_options - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_config.py::HtaConfigTestCase::test_get_test_data_path - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/test_config.json&#x27;
+FAILED tests/test_critical_path_analysis.py::CriticalPathAnalysisTestCase::test_critical_path_breakdown_and_save_restore - PermissionError: [Errno 13] Permission denied: &#x27;/tmp/my_saved_cp_graph/trace_data.csv&#x27;
+FAILED tests/test_symbol_table.py::TraceSymbolTableTestCase::test_add_symbols_multi_processing - EOFError
+FAILED tests/test_symbol_table.py::TraceSymbolTableTestCase::test_query_symbols_multi_processes - EOFError
+FAILED tests/test_symbol_table.py::TraceSymbolTableTestCase::test_symbol_pattern_match - EOFError
+===== 14 failed, 133 passed, 9 skipped, 144 warnings in 318.04s (0:05:18) ======</pre>
 
 python312Packages.sasmodels
 <pre>Running phase: patchPhase
@@ -653,7 +571,7 @@ pypa build flags: --no-isolation --outdir dist/ --wheel
 * Getting build dependencies for wheel...
 
 Traceback (most recent call last):
-  File &quot;/nix/store/jrmxrzvcszx28bx2p8rq5r6k600b0x2z-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py&quot;, line 402, in _call_hook
+  File &quot;/nix/store/alwr0vjixb2k7pni18zicnkwkfv9m0dc-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py&quot;, line 402, in _call_hook
     raise BackendUnavailable(
 pyproject_hooks._impl.BackendUnavailable: Cannot import &#x27;hatchling.build&#x27;
 
@@ -673,7 +591,7 @@ pypa build flags: --no-isolation --outdir dist/ --wheel
 * Getting build dependencies for wheel...
 
 Traceback (most recent call last):
-  File &quot;/nix/store/5x6qv3l05ykslysl3k94hz4vxf88hnfs-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_impl.py&quot;, line 402, in _call_hook
+  File &quot;/nix/store/r6nfsg4x0j0vjlrjmy9zvblyf8p5v2yb-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_impl.py&quot;, line 402, in _call_hook
     raise BackendUnavailable(
     ...&lt;4 lines&gt;...
     )
