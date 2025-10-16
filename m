@@ -1,38 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.gen_js_api: 1.1.5 -> 1.1.7
-Date: Thu, 16 Oct 2025 13:28:39 +0000
-Message-ID: <452596.patch.74f6535b79ce@nixpkgs.nixlore.dev>
-In-Reply-To: <452596@nixpkgs.nixlore.dev>
-References: <452596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioshelly: 13.12.0 -> 13.14.0
+Date: Thu, 16 Oct 2025 13:29:33 +0000
+Message-ID: <452592.c3410902713@nixpkgs.nixlore.dev>
+In-Reply-To: <452592@nixpkgs.nixlore.dev>
+References: <452592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452596/commits/74f6535b79ce0cd6bd6aba8073a97b04e20364d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452592#issuecomment-3410902713
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/gen_js_api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/gen_js_api/default.nix b/pkgs/development/ocaml-modules/gen_js_api/default.nix
-index aafae7b6ff9e..fd6ccf1d819d 100644
---- a/pkgs/development/ocaml-modules/gen_js_api/default.nix
-+++ b/pkgs/development/ocaml-modules/gen_js_api/default.nix
-@@ -11,13 +11,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "gen_js_api";
--  version = "1.1.5";
-+  version = "1.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "LexiFi";
-     repo = "gen_js_api";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-baK+/y0s08hHC8/+P7RKOboFnALQpndxBMuhI1WKf2o=";
-+    sha256 = "sha256-84NeiaVR3aZZ7akIJnW3gqKWxR7tmJFqJBJOlj/19wY=";
-   };
- 
-   minimalOCamlVersion = "4.11";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452592`
+Commit: `47af83123e686d40966c720daf01b1fa6bd2af0f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 54 packages built:
+
+- home-assistant-component-tests.acaia
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eq3btsmart
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.gardena_bluetooth
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.husqvarna_automower_ble
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.idasen_desk
+- home-assistant-component-tests.improv_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.iron_os
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.kulersky
+- home-assistant-component-tests.lamarzocco
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.leaone
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.medcom_ble
+- home-assistant-component-tests.melnor
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.motionblinds_ble
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.probe_plus
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- home-assistant-component-tests.zeroconf
+- python312Packages.aioshelly
+- python312Packages.aioshelly.dist
+- python313Packages.aioshelly
+- python313Packages.aioshelly.dist
