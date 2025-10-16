@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.11.2 -> 1.11.3
-Date: Thu, 16 Oct 2025 11:47:09 +0000
-Message-ID: <452346.merged.1760615229@nixpkgs.nixlore.dev>
-In-Reply-To: <452346@nixpkgs.nixlore.dev>
-References: <452346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: 28.12 -> 29.0
+Date: Thu, 16 Oct 2025 11:48:06 +0000
+Message-ID: <452289.r3344412288@nixpkgs.nixlore.dev>
+In-Reply-To: <452289@nixpkgs.nixlore.dev>
+References: <452289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452346
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452289#pullrequestreview-3344412288
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4761938de837cc984ddc1e9a1ce7b481f61a2937.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
