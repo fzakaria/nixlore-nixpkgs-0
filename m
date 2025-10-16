@@ -1,15 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onscripter: init at 20230825
-Date: Thu, 16 Oct 2025 03:10:59 +0000
-Message-ID: <451514.c3408998640@nixpkgs.nixlore.dev>
-In-Reply-To: <451514@nixpkgs.nixlore.dev>
-References: <451514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.2.1.1 -> 2025.2.4
+Date: Thu, 16 Oct 2025 03:24:00 +0000
+Message-ID: <451104.c3409019744@nixpkgs.nixlore.dev>
+In-Reply-To: <451104@nixpkgs.nixlore.dev>
+References: <451104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451514#issuecomment-3408998640
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451104#issuecomment-3409019744
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this also needs a `throw` for `onscripter-en` in `aliases.nix`.
+Hi, do we need approval from the whole jetbrains team?
+This PR already has outdated versions, do I wait for it to be merged, or can I just update everything in this PR?
