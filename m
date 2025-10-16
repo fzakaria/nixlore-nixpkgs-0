@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtail: 3.2.19 -> 3.2.20
-Date: Thu, 16 Oct 2025 00:30:09 +0000
-Message-ID: <452422.patch.8f7fc071ecaf@nixpkgs.nixlore.dev>
-In-Reply-To: <452422@nixpkgs.nixlore.dev>
-References: <452422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.28.2 -> 0.3.30.2
+Date: Thu, 16 Oct 2025 00:33:54 +0000
+Message-ID: <452412.c3408732179@nixpkgs.nixlore.dev>
+In-Reply-To: <452412@nixpkgs.nixlore.dev>
+References: <452412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452422/commits/8f7fc071ecafc8938217c36d088a6eb1ea5a9dc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452412#issuecomment-3408732179
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mt/mtail/package.nix b/pkgs/by-name/mt/mtail/package.nix
-index 2a4ff4daa26b..7e8eee04a0be 100644
---- a/pkgs/by-name/mt/mtail/package.nix
-+++ b/pkgs/by-name/mt/mtail/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "mtail";
--  version = "3.2.19";
-+  version = "3.2.20";
- 
-   src = fetchFromGitHub {
-     owner = "jaqx0r";
-     repo = "mtail";
-     rev = "v${version}";
--    hash = "sha256-rAN5k3XjDTSmdp2E5pa5W+nK4J8l5+sPqSFQRdjebmA=";
-+    hash = "sha256-w895q6J0o4a4y3YwGWyu5tpv7ow9RNWEFQVIMDJo43Y=";
-   };
- 
--  vendorHash = "sha256-SMdEowzg53uori/Ge+GE4542wswBU2kgdyAXxeKQiiU=";
-+  vendorHash = "sha256-hVguLf/EkTz7Z8lTT9tCQ8iGO5asSkrsW+u8D1ND+dw=";
- 
-   nativeBuildInputs = [
-     gotools # goyacc
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452412`
+Commit: [`3e0fa4f113b564a89f00b16ef8865289e1692f59`](https://github.com/NixOS/nixpkgs/commit/3e0fa4f113b564a89f00b16ef8865289e1692f59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e0fa4f113b564a89f00b16ef8865289e1692f59..pull/452412/head))
+Merge: [`f6e62768a9cfee89491904c64df6c5601067d48e`](https://github.com/NixOS/nixpkgs/commit/f6e62768a9cfee89491904c64df6c5601067d48e)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546240429
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmstudio
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
