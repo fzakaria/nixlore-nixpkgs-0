@@ -1,51 +1,45 @@
 From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nushellPlugins.highlight: 1.4.8+0.106.0 -> 1.4.10+0.108.0
-Date: Thu, 16 Oct 2025 19:05:56 +0000
-Message-ID: <452687.patch.aeb5c13c42bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nushellPlugins.semver: 0.11.7 -> 0.11.8
+Date: Thu, 16 Oct 2025 19:05:57 +0000
+Message-ID: <452687.patch.c5dc09908f84@nixpkgs.nixlore.dev>
 In-Reply-To: <452687@nixpkgs.nixlore.dev>
 References: <452687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687/commits/aeb5c13c42bd34765daf951d875e4871a0121732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687/commits/c5dc09908f842d8f5e6a8a67491e4cd2725b4a39
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cptpiepmatz/nu-plugin-highlight/compare/v1.4.8+0.106.0...v1.4.10+0.108.0
----
- pkgs/shells/nushell/plugins/highlight.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Diff: https://github.com/abusch/nu_plugin_semver/compare/v0.11.7...v0.11.8
 
-diff --git a/pkgs/shells/nushell/plugins/highlight.nix b/pkgs/shells/nushell/plugins/highlight.nix
-index 9c166c97a772..2c119c71a676 100644
---- a/pkgs/shells/nushell/plugins/highlight.nix
-+++ b/pkgs/shells/nushell/plugins/highlight.nix
-@@ -9,17 +9,17 @@
+Changelog: https://github.com/abusch/nu_plugin_semver/blob/v0.11.8/CHANGELOG.md
+---
+ pkgs/shells/nushell/plugins/semver.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/nushell/plugins/semver.nix b/pkgs/shells/nushell/plugins/semver.nix
+index c969b47ba2b3..a02cad83c534 100644
+--- a/pkgs/shells/nushell/plugins/semver.nix
++++ b/pkgs/shells/nushell/plugins/semver.nix
+@@ -7,16 +7,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_highlight";
--  version = "1.4.8+0.106.0";
-+  version = "1.4.10+0.108.0";
+   pname = "nu_plugin_semver";
+-  version = "0.11.7";
++  version = "0.11.8";
  
    src = fetchFromGitHub {
-     owner = "cptpiepmatz";
-     repo = "nu-plugin-highlight";
+     owner = "abusch";
+     repo = "nu_plugin_semver";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-H7bCX13miQECEPCOT2eF+TBkUU3qff+LhOiA008GLdI=";
-+    hash = "sha256-ynvLvGMxFiYOYGPDdlv1509lWU5DpfBK9Mwa9gLeHsI=";
-     fetchSubmodules = true;
+-    hash = "sha256-RrkOVo5MTLtVAp6d+Y1oP3jwImXeofXRdGXRFlwYA9I=";
++    hash = "sha256-ui9zyE5g4LiU2+Csv4p0D61fmPXaDMhnpQ34ggEg3eA=";
    };
  
--  cargoHash = "sha256-Qf6qEY6imcI0rfktGl5ErsbT+HCDgTohl+NKFsrQbzA=";
-+  cargoHash = "sha256-Xq7ctnzcrSPzo3M3p3Vxtj0U0U9Miw+2VuyYs6P3GlQ=";
+-  cargoHash = "sha256-vKrwoPn8MLjzTrR7p3SH7I2LKKieJCm4tuarp4hktKA=";
++  cargoHash = "sha256-5W0GbKz18rQ+3TjNanzV4H4LE/7TLZ+8/FbGHffE2RY=";
  
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   passthru.update-script = nix-update-script { };
  
-@@ -34,6 +34,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/cptpiepmatz/nu-plugin-highlight";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mgttlinger ];
--    broken = true;
-   };
- })
