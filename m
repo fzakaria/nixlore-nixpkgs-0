@@ -1,23 +1,28 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC Beta 2
-Date: Thu, 16 Oct 2025 20:26:47 +0000
-Message-ID: <452317.rc2437381138@nixpkgs.nixlore.dev>
-In-Reply-To: <452317.rc2436765300@nixpkgs.nixlore.dev>
-References: <452317@nixpkgs.nixlore.dev> <452317.rc2436765300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastpass-cli: fix build failure with cmake 4
+Date: Thu, 16 Oct 2025 20:27:06 +0000
+Message-ID: <452443.c3412724095@nixpkgs.nixlore.dev>
+In-Reply-To: <452443@nixpkgs.nixlore.dev>
+References: <452443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317#discussion_r2437381138
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452443#issuecomment-3412724095
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-randr/package.nix b/pkgs/by-name/co/cosmic-randr/package.nix
-> @@ -12,7 +12,7 @@
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "cosmic-randr";
-> -  version = "1.0.0-beta.1.1";
-> +  version = "1.0.0-beta.2";
+## `nixpkgs-review` result
 
-I think the diff between tags already make it clear
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452443`
+Commit: `a01287160bdf417dbec55449f9e4037a86d71340`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lastpass-cli
+- tests.pkgs-lib
