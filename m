@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-camo: 2.7.0 -> 2.7.1
-Date: Thu, 16 Oct 2025 13:49:34 +0000
-Message-ID: <452602.patch.05def826056f@nixpkgs.nixlore.dev>
-In-Reply-To: <452602@nixpkgs.nixlore.dev>
-References: <452602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 16.11.0 -> 16.11.1
+Date: Thu, 16 Oct 2025 13:51:04 +0000
+Message-ID: <452585.merged.1760622664@nixpkgs.nixlore.dev>
+In-Reply-To: <452585@nixpkgs.nixlore.dev>
+References: <452585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452602/commits/05def826056fe4a0ef598803292240167c99a6d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-camo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-camo/package.nix b/pkgs/by-name/go/go-camo/package.nix
-index 5534cd613f22..bb3b0737c665 100644
---- a/pkgs/by-name/go/go-camo/package.nix
-+++ b/pkgs/by-name/go/go-camo/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGo125Module rec {
-   pname = "go-camo";
--  version = "2.7.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "cactus";
-     repo = "go-camo";
-     tag = "v${version}";
--    hash = "sha256-CuEnJcbLcehmAj+TCx3VbRLWhYhbzYaXfV6qweuoooA=";
-+    hash = "sha256-gAlbSUYa3yxEfPzJQHDzM0XJ/ap93qgMnSTg3irtHMw=";
-   };
- 
--  vendorHash = "sha256-3Yl0x02KcYG5+FVuON54NlO+ehvgvywep4Hu9sQ6nN4=";
-+  vendorHash = "sha256-Qv5DFa4XDJw4e6sLbTUN59bRxMUCMXrPZJmCF7OhumY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into master as b9a738087436cd71830c20280844e58b1a8c33eb.
