@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresplit: 0-unstable-2025-10-02 -> 0-unstable-2025-10-15
-Date: Thu, 16 Oct 2025 20:26:00 +0000
-Message-ID: <452409.merged.1760646360@nixpkgs.nixlore.dev>
-In-Reply-To: <452409@nixpkgs.nixlore.dev>
-References: <452409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC Beta 2
+Date: Thu, 16 Oct 2025 20:26:47 +0000
+Message-ID: <452317.rc2437381138@nixpkgs.nixlore.dev>
+In-Reply-To: <452317.rc2436765300@nixpkgs.nixlore.dev>
+References: <452317@nixpkgs.nixlore.dev> <452317.rc2436765300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452409
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452317#discussion_r2437381138
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2b481a535e618f99358959afdfad6ed026d0edc.
+> diff --git a/pkgs/by-name/co/cosmic-randr/package.nix b/pkgs/by-name/co/cosmic-randr/package.nix
+> @@ -12,7 +12,7 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "cosmic-randr";
+> -  version = "1.0.0-beta.1.1";
+> +  version = "1.0.0-beta.2";
+
+I think the diff between tags already make it clear
