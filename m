@@ -1,8 +1,8 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpmalloc: init at 1.4.5
-Date: Thu, 16 Oct 2025 18:53:15 +0000
-Message-ID: <451140.closed.1760640795@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 18:53:20 +0000
+Message-ID: <451140.reopened.1760640800@nixpkgs.nixlore.dev>
 In-Reply-To: <451140@nixpkgs.nixlore.dev>
 References: <451140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
