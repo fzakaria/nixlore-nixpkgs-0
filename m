@@ -1,26 +1,20 @@
-From: "Blui42" <Blui42@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] treewide: fix composer hashes that were broken by composer update
-Date: Fri, 17 Oct 2025 14:08:43 +0000
-Message-ID: <452933.rc2440165649@nixpkgs.nixlore.dev>
-In-Reply-To: <452933.patch.48bc243a6338@nixpkgs.nixlore.dev>
-References: <452933@nixpkgs.nixlore.dev> <452933.patch.48bc243a6338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 141.0.3537.71 -> 141.0.3537.85
+Date: Fri, 17 Oct 2025 14:09:26 +0000
+Message-ID: <452940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452933#discussion_r2440165649
-X-GitHub-Login: Blui42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-> @@ -214,6 +214,12 @@ code, while others choose not to.
->  
->  In Nix, there are multiple approaches to building a Composer-based project.
->  
-> +::: {.warning}
-> +`buildComposerProject2` has a [known bug](https://github.com/NixOS/nixpkgs/issues/451395)
-> +where the `vendorHash` changes every a Composer release happens that changes the
+Bot-based backport to `release-25.05`, triggered by a label in #452918.
 
-```suggestion
-where the `vendorHash` changes every time a Composer release happens that changes the
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452940
+base-commit: eb0f9264e15131c42f2b05441f206af97bed1749
