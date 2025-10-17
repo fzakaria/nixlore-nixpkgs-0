@@ -1,15 +1,17 @@
-From: "Allsimon" <Allsimon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot: 1.11.4 -> 1.14.6
-Date: Fri, 17 Oct 2025 18:21:28 +0000
-Message-ID: <446913.closed.1760725288@nixpkgs.nixlore.dev>
-In-Reply-To: <446913@nixpkgs.nixlore.dev>
-References: <446913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 3.3.2 -> 3.3.3
+Date: Fri, 17 Oct 2025 23:03:53 +0000
+Message-ID: <446744.c3417462381@nixpkgs.nixlore.dev>
+In-Reply-To: <446744@nixpkgs.nixlore.dev>
+References: <446744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446913
-X-GitHub-Login: Allsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446744#issuecomment-3417462381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2597
