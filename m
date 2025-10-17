@@ -1,199 +1,55 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.python-whois: 0.9.5 -> 0.9.6
-Date: Fri, 17 Oct 2025 13:08:40 +0000
-Message-ID: <452894.c3415558844@nixpkgs.nixlore.dev>
-In-Reply-To: <452894@nixpkgs.nixlore.dev>
-References: <452894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 141.0.7390.76-1 -> 141.0.7390.107-1
+Date: Fri, 17 Oct 2025 13:15:16 +0000
+Message-ID: <452925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452894#issuecomment-3415558844
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452925
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Same underlying changes as #452233
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://chromereleases.googleblog.com/2025/10/stable-channel-update-for-desktop_14.html
 
-Command: `nixpkgs-review pr 452894`
-Commit: [`eebcf391bfb21ee19179758a8c2391a1ad20649b`](https://github.com/NixOS/nixpkgs/commit/eebcf391bfb21ee19179758a8c2391a1ad20649b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eebcf391bfb21ee19179758a8c2391a1ad20649b..pull/452894/head))
-Merge: [`48700a6ec84dd28245dd9fbb67c66171c9c70132`](https://github.com/NixOS/nixpkgs/commit/48700a6ec84dd28245dd9fbb67c66171c9c70132)
+This update includes 1 security fix.
 
-Logs: https://github.com/thiagokokada/nixpkgs-review-gha/actions/runs/18593460059
+CVEs:
+CVE-2025-11756
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 2 packages failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- baddns
-- baddns.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 7 packages built:
-
-- offensive-azure
-- offensive-azure.dist
-- python312Packages.python-whois
-- python312Packages.python-whois.dist
-- python313Packages.python-whois
-- python313Packages.python-whois.dist
-- tests.pkgs-lib
-
----
-
-Error logs: `x86_64-linux`
-
-baddns
-<pre>        else:
-            registered_domain = ext.registered_domain
-        log.debug(f&quot;Extracted base domain [{registered_domain}] from [{self.target}]&quot;)
-        log.debug(f&quot;Submitting WHOIS query for {registered_domain}&quot;)
-        try:
-            w = await asyncio.to_thread(whois.whois, registered_domain, quiet=True)
-            log.debug(f&quot;Got response to whois request for {registered_domain}&quot;)
-            self.whois_result = {&quot;type&quot;: &quot;response&quot;, &quot;data&quot;: w}
-&gt;       except whois.parser.PywhoisError as e:
-               ^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-
-/build/source/baddns/lib/whoismanager.py:28: AttributeError
-=========================== short test summary info ============================
-FAILED tests/cli_test.py::test_cli_cname_nxdomain - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_js - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_css - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_csp - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_cors - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-================= 5 failed, 30 passed, 10 deselected in 0.95s ==================</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- baddns
-- baddns.dist
-
-  :white_check_mark: 7 packages built:
-
-- offensive-azure
-- offensive-azure.dist
-- python312Packages.python-whois
-- python312Packages.python-whois.dist
-- python313Packages.python-whois
-- python313Packages.python-whois.dist
-- tests.pkgs-lib
-
----
-
-Error logs: `aarch64-linux`
-
-baddns
-<pre>        else:
-            registered_domain = ext.registered_domain
-        log.debug(f&quot;Extracted base domain [{registered_domain}] from [{self.target}]&quot;)
-        log.debug(f&quot;Submitting WHOIS query for {registered_domain}&quot;)
-        try:
-            w = await asyncio.to_thread(whois.whois, registered_domain, quiet=True)
-            log.debug(f&quot;Got response to whois request for {registered_domain}&quot;)
-            self.whois_result = {&quot;type&quot;: &quot;response&quot;, &quot;data&quot;: w}
-&gt;       except whois.parser.PywhoisError as e:
-               ^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-
-/build/source/baddns/lib/whoismanager.py:28: AttributeError
-=========================== short test summary info ============================
-FAILED tests/cli_test.py::test_cli_cname_nxdomain - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_js - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_css - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_csp - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_cors - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-================= 5 failed, 30 passed, 10 deselected in 0.77s ==================</pre>
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- baddns
-- baddns.dist
-
-  :white_check_mark: 7 packages built:
-
-- offensive-azure
-- offensive-azure.dist
-- python312Packages.python-whois
-- python312Packages.python-whois.dist
-- python313Packages.python-whois
-- python313Packages.python-whois.dist
-- tests.pkgs-lib
-
----
-
-Error logs: `x86_64-darwin`
-
-baddns
-<pre>        else:
-            registered_domain = ext.registered_domain
-        log.debug(f&quot;Extracted base domain [{registered_domain}] from [{self.target}]&quot;)
-        log.debug(f&quot;Submitting WHOIS query for {registered_domain}&quot;)
-        try:
-            w = await asyncio.to_thread(whois.whois, registered_domain, quiet=True)
-            log.debug(f&quot;Got response to whois request for {registered_domain}&quot;)
-            self.whois_result = {&quot;type&quot;: &quot;response&quot;, &quot;data&quot;: w}
-&gt;       except whois.parser.PywhoisError as e:
-               ^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-
-/nix/build/nix-5769-2378733609/source/baddns/lib/whoismanager.py:28: AttributeError
-=========================== short test summary info ============================
-FAILED tests/cli_test.py::test_cli_cname_nxdomain - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_js - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_css - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_csp - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_cors - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-================= 5 failed, 30 passed, 10 deselected in 1.15s ==================</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- baddns
-- baddns.dist
-
-  :white_check_mark: 7 packages built:
-
-- offensive-azure
-- offensive-azure.dist
-- python312Packages.python-whois
-- python312Packages.python-whois.dist
-- python313Packages.python-whois
-- python313Packages.python-whois.dist
-- tests.pkgs-lib
-
----
-
-Error logs: `aarch64-darwin`
-
-baddns
-<pre>        else:
-            registered_domain = ext.registered_domain
-        log.debug(f&quot;Extracted base domain [{registered_domain}] from [{self.target}]&quot;)
-        log.debug(f&quot;Submitting WHOIS query for {registered_domain}&quot;)
-        try:
-            w = await asyncio.to_thread(whois.whois, registered_domain, quiet=True)
-            log.debug(f&quot;Got response to whois request for {registered_domain}&quot;)
-            self.whois_result = {&quot;type&quot;: &quot;response&quot;, &quot;data&quot;: w}
-&gt;       except whois.parser.PywhoisError as e:
-               ^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-
-/nix/build/nix-6493-3262421914/source/baddns/lib/whoismanager.py:28: AttributeError
-=========================== short test summary info ============================
-FAILED tests/cli_test.py::test_cli_cname_nxdomain - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_js - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_css - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_csp - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-FAILED tests/references_test.py::test_references_direct_cors - AttributeError: module &#x27;whois.parser&#x27; has no attribute &#x27;PywhoisError&#x27;
-================= 5 failed, 30 passed, 10 deselected in 0.56s ==================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/452925
+base-commit: 4e4dfda28bd13305d978758371d84b70d84ae0f9
