@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-19 -> GE-Proton10-20
-Date: Fri, 17 Oct 2025 18:34:44 +0000
-Message-ID: <452634.r3351483572@nixpkgs.nixlore.dev>
-In-Reply-To: <452634@nixpkgs.nixlore.dev>
-References: <452634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pcscd: etc
+Date: Fri, 17 Oct 2025 18:36:10 +0000
+Message-ID: <452666.r3351482321@nixpkgs.nixlore.dev>
+In-Reply-To: <452666@nixpkgs.nixlore.dev>
+References: <452666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452634#pullrequestreview-3351483572
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452666#pullrequestreview-3351482321
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Use the same settings as the upstream definition
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+This is not the same upstream, right? Else the configuration would've already been there since we're using `systemd.packages`.
