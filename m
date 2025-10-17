@@ -1,32 +1,45 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verus-bin: init at version 0.2025.08.23.bb6fd4e
-Date: Fri, 17 Oct 2025 01:14:14 +0000
-Message-ID: <452386.c3413427656@nixpkgs.nixlore.dev>
-In-Reply-To: <452386@nixpkgs.nixlore.dev>
-References: <452386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftlint: 0.61.0 -> 0.62.1
+Date: Fri, 17 Oct 2025 01:22:06 +0000
+Message-ID: <452210.c3413438381@nixpkgs.nixlore.dev>
+In-Reply-To: <452210@nixpkgs.nixlore.dev>
+References: <452210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452386#issuecomment-3413427656
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452210#issuecomment-3413438381
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this package needs [rustup with the right toolchain installed at runtime](https://github.com/verus-lang/verus/blob/main/INSTALL.md#4-install-the-correct-rust-toolchain), e.g.
+## `nixpkgs-review` result
 
-```
-verus: rustup not found, or not executable
-verus needs a rustup installation
-run the following command (in a bash-compatible shell) to install rustup:
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.88.0-x86_64-unknown-linux-gnu
-or visit https://rustup.rs/ for more information
-error: failed to execute rust_verify Os { code: 2, kind: NotFound, message: "No such file or directory" }
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-or with `rust_verify`.
+Command: `nixpkgs-review pr 452210`
+Commit: [`8f93050009418801c9cb2ee3d1c6e2d05b389222`](https://github.com/NixOS/nixpkgs/commit/8f93050009418801c9cb2ee3d1c6e2d05b389222) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f93050009418801c9cb2ee3d1c6e2d05b389222..pull/452210/head))
+Merge: [`08754d47572e9e3019e9bddf9b4ed8b08729673c`](https://github.com/NixOS/nixpkgs/commit/08754d47572e9e3019e9bddf9b4ed8b08729673c)
 
-```
-./result/bin/rust_verify: error while loading shared libraries: librustc_driver-277627f6f3b9f29c.so: cannot open shared object file: No such file or directory
-```
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18579297459
 
-I have a [source build](https://github.com/stephen-huan/verus-flake) but verus requires rust 1.88.0 and z3 4.12.5 (current nixpkgs versions 1.89.0 and 4.15.3 respectively) and does not build with the latest versions. My flake uses [rust-overlay](https://github.com/oxalica/rust-overlay) to get the right rust toolchain which is not going to work in the context of nixpkgs.
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- swiftlint
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- swiftlint
