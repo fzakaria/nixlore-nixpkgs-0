@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quisk: 4.2.44 -> 4.2.46
-Date: Fri, 17 Oct 2025 09:36:57 +0000
-Message-ID: <450885.merged.1760693817@nixpkgs.nixlore.dev>
-In-Reply-To: <450885@nixpkgs.nixlore.dev>
-References: <450885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legendsbrowser2: init at 2.0.10
+Date: Fri, 17 Oct 2025 12:10:08 +0000
+Message-ID: <450632.c3415293116@nixpkgs.nixlore.dev>
+In-Reply-To: <450632@nixpkgs.nixlore.dev>
+References: <450632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450885
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450632#issuecomment-3415293116
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef25efe3b8df601653f1c5c3934b4f915d049146.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 450632`
+Commit: `0c594d355cba053efc1323814a373d59457f0ff0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- legendsbrowser2
