@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ndi-6: 6.2.0 -> 6.2.1.0
-Date: Fri, 17 Oct 2025 15:39:47 +0000
-Message-ID: <445990.closed.1760715587@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 15:39:50 +0000
+Message-ID: <445990.reopened.1760715590@nixpkgs.nixlore.dev>
 In-Reply-To: <445990@nixpkgs.nixlore.dev>
 References: <445990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
