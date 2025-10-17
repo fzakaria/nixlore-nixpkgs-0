@@ -1,17 +1,15 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.holistic-trace-analysis: fix tests on Darwin
-Date: Fri, 17 Oct 2025 10:28:48 +0000
-Message-ID: <452716.r3349361201@nixpkgs.nixlore.dev>
-In-Reply-To: <452716@nixpkgs.nixlore.dev>
-References: <452716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eloquent: 1.2 -> 1.3
+Date: Fri, 17 Oct 2025 10:39:45 +0000
+Message-ID: <452713.merged.1760697585@nixpkgs.nixlore.dev>
+In-Reply-To: <452713@nixpkgs.nixlore.dev>
+References: <452713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452716#pullrequestreview-3349361201
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452713
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jherland <jherland@users.noreply.github.com>
+Merged into master as 81ae16096523a8b90c0e007786d7f0635743f8b0.
