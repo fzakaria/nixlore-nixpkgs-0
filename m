@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxglove-studio: 2.37.0 -> 2.38.0
-Date: Fri, 17 Oct 2025 13:15:27 +0000
-Message-ID: <452926.patch.2bfb9113c317@nixpkgs.nixlore.dev>
-In-Reply-To: <452926@nixpkgs.nixlore.dev>
-References: <452926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zerobin: fix homepage url
+Date: Fri, 17 Oct 2025 13:16:11 +0000
+Message-ID: <452837.merged.1760706971@nixpkgs.nixlore.dev>
+In-Reply-To: <452837@nixpkgs.nixlore.dev>
+References: <452837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452926/commits/2bfb9113c3171e49c04ecc23d14b0a2c2fc4c8e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452837
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foxglove-studio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
-index f3b8479644af..cdcdc274793a 100644
---- a/pkgs/by-name/fo/foxglove-studio/package.nix
-+++ b/pkgs/by-name/fo/foxglove-studio/package.nix
-@@ -20,11 +20,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "foxglove-studio";
--  version = "2.37.0";
-+  version = "2.38.0";
- 
-   src = fetchurl {
-     url = "https://get.foxglove.dev/desktop/v${finalAttrs.version}/foxglove-studio-${finalAttrs.version}-linux-amd64.deb";
--    hash = "sha256-XY+RclsP8uQS5aKe1FopdItAjbQ9uWQ8uVD9pb9n42U=";
-+    hash = "sha256-GXWxiKPpOTgoMGcI8y9Hbesmv/jOOJxKnCl4RvkYNqQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 6a33e60b319154dc4cf9205e6a06cd0229a26aa0.
