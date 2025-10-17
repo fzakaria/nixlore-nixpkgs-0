@@ -1,21 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pro-office-calculator: Display issues, font not loading
-Date: Fri, 17 Oct 2025 15:21:06 +0000
-Message-ID: <450983.c3416024424@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 16:50:34 +0000
+Message-ID: <450983.c3416344561@nixpkgs.nixlore.dev>
 In-Reply-To: <450983@nixpkgs.nixlore.dev>
 References: <450983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450983#issuecomment-3416024424
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450983#issuecomment-3416344561
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An example of the weird menus:
-https://github.com/user-attachments/assets/928c3c97-3fd6-49c6-beb4-e6138155cf81
+@iedame if I were to throw a wild guess, the app gets themed when it shouldn't. Because I replicated the issue you have by running `QT_STYLE_OVERRIDE=HighConstrastInverse procalc`; funny enough, the numbers are there, they're just barely visible because they are grey and blend in. This also applies to your screenshot. That said, I also noticed that if I am not focused on the app window (I am running Niri), then it renders properly...
 
-And how it should look:
-https://github.com/user-attachments/assets/826e3022-3a4c-4bc8-b999-2aac63b78f0b
-
-The Steam version seems to ignore the theme and do not change the color of UI elements.
+Nevertheless, since you mentioned the Steam version ignores theming (I assuming the game runs 'light' by default?), then it's better to run the game by passing a style override that forces a light theme.
