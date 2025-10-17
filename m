@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.6.4 -> 0.6.5
-Date: Fri, 17 Oct 2025 17:44:27 +0000
-Message-ID: <452773.merged.1760723067@nixpkgs.nixlore.dev>
-In-Reply-To: <452773@nixpkgs.nixlore.dev>
-References: <452773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.random-user-agent: remove
+Date: Fri, 17 Oct 2025 17:44:41 +0000
+Message-ID: <452990.c3416507368@nixpkgs.nixlore.dev>
+In-Reply-To: <452990@nixpkgs.nixlore.dev>
+References: <452990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452773
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452990#issuecomment-3416507368
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8293ef57ec41cb7f0695a2d433fdd62e978816a4.
+> I would add `fake-useragent` for now
+
+It's best to open an upstream PR for that change and then use `fetchpatch`.
