@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.formats.plist: init
-Date: Fri, 17 Oct 2025 13:17:02 +0000
-Message-ID: <448839.c3415590214@nixpkgs.nixlore.dev>
-In-Reply-To: <448839@nixpkgs.nixlore.dev>
-References: <448839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.10.3 -> 0.10.4
+Date: Fri, 17 Oct 2025 14:32:56 +0000
+Message-ID: <448773.merged.1760711576@nixpkgs.nixlore.dev>
+In-Reply-To: <448773@nixpkgs.nixlore.dev>
+References: <448773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448839#issuecomment-3415590214
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good, I'd suspect that it's caused by toString.  I'll open a PR now.
+Merged into release-25.05 as ab328bf8b890be8dfc37dbe9c7c96033ac424442.
