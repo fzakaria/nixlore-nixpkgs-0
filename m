@@ -1,21 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ovito: init at 3.14.1
-Date: Fri, 17 Oct 2025 13:34:31 +0000
-Message-ID: <452864.c3415650719@nixpkgs.nixlore.dev>
-In-Reply-To: <452864@nixpkgs.nixlore.dev>
-References: <452864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famly-fetch: init at 0.3.0
+Date: Fri, 17 Oct 2025 13:36:26 +0000
+Message-ID: <452904.rc2440059549@nixpkgs.nixlore.dev>
+In-Reply-To: <452904.rc2440030179@nixpkgs.nixlore.dev>
+References: <452904@nixpkgs.nixlore.dev> <452904.rc2440030179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452864#issuecomment-3415650719
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452904#discussion_r2440059549
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OP, note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
+> diff --git a/pkgs/by-name/fa/famly-fetch/package.nix b/pkgs/by-name/fa/famly-fetch/package.nix
+> @@ -0,0 +1,41 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
 
-See more in the contributing docs.
-
-May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
-
-Also pay attention to CI
+Done, thanks!
