@@ -1,89 +1,56 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/dictd: init
-Date: Fri, 17 Oct 2025 08:32:18 +0000
-Message-ID: <452862.patch.b5b6abac3317@nixpkgs.nixlore.dev>
-In-Reply-To: <452862@nixpkgs.nixlore.dev>
-References: <452862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rmg: 0.8.0 -> 0.8.8
+Date: Fri, 17 Oct 2025 08:34:00 +0000
+Message-ID: <452863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452862/commits/b5b6abac33177e2a186feda59e7a39b0e0548703
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452863
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix     |  1 +
- nixos/tests/dictd.nix         | 29 +++++++++++++++++++++++++++++
- pkgs/servers/dict/default.nix |  3 +++
- 3 files changed, 33 insertions(+)
- create mode 100644 nixos/tests/dictd.nix
+Changelog: https://github.com/Rosalie241/RMG/releases/tag/v0.8.8
+https://github.com/Rosalie241/RMG/compare/v0.8.0...v0.8.8
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1f1f5ae5e043..933135a19533 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -449,6 +449,7 @@ in
-   devpi-server = runTest ./devpi-server.nix;
-   dex-oidc = runTest ./dex-oidc.nix;
-   dhparams = runTest ./dhparams.nix;
-+  dictd = runTest ./dictd.nix;
-   disable-installer-tools = runTest ./disable-installer-tools.nix;
-   discourse = runTest {
-     imports = [ ./discourse.nix ];
-diff --git a/nixos/tests/dictd.nix b/nixos/tests/dictd.nix
-new file mode 100644
-index 000000000000..83faf870711f
---- /dev/null
-+++ b/nixos/tests/dictd.nix
-@@ -0,0 +1,29 @@
-+{ lib, pkgs, ... }:
-+{
-+  name = "dictd";
-+  meta.maintainers = with lib.maintainers; [
-+    h7x4
-+  ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      services.dictd = {
-+        enable = true;
-+        DBs = with pkgs.dictdDBs; [
-+          jpn2eng
-+          eng2jpn
-+        ];
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("dictd.service")
-+    machine.wait_for_open_port(2628)
-+
-+    machine.succeed("dict --serverinfo | grep 'On machine: up'")
-+    machine.succeed("dict --dbs | grep '${pkgs.dictdDBs.jpn2eng.name}'")
-+    machine.succeed("dict -d '${pkgs.dictdDBs.jpn2eng.name}' 例え | grep example")
-+    machine.succeed("dict -d '${pkgs.dictdDBs.eng2jpn.name}' example | grep 例え")
-+  '';
-+}
-diff --git a/pkgs/servers/dict/default.nix b/pkgs/servers/dict/default.nix
-index d3c74dfab9be..0deed5dcc609 100644
---- a/pkgs/servers/dict/default.nix
-+++ b/pkgs/servers/dict/default.nix
-@@ -8,6 +8,7 @@
-   libmaa,
-   zlib,
-   libtool,
-+  nixosTests,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -47,6 +48,8 @@ stdenv.mkDerivation rec {
-     install -Dm444 -t $out/share/doc/${pname} NEWS README
-   '';
- 
-+  passthru.tests.nixos = nixosTests.dictd;
-+
-   meta = {
-     description = "Dict protocol server and client";
-     homepage = "http://www.dict.org";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452863
+base-commit: 90c5252536decb2fb4d49586c273249c250342e4
