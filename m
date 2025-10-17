@@ -1,19 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.21.8 -> 1.21.9
-Date: Fri, 17 Oct 2025 17:53:56 +0000
-Message-ID: <452999.r3351327760@nixpkgs.nixlore.dev>
-In-Reply-To: <452999@nixpkgs.nixlore.dev>
-References: <452999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.50 -> 0.11.51
+Date: Fri, 17 Oct 2025 17:54:12 +0000
+Message-ID: <452917.merged.1760723652@nixpkgs.nixlore.dev>
+In-Reply-To: <452917@nixpkgs.nixlore.dev>
+References: <452917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452999#pullrequestreview-3351327760
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452917
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+Merged into master as f83275f4d6b8820400d9109407151d07c735f9e4.
