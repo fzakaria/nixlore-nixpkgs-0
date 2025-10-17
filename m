@@ -1,22 +1,26 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/komga: Fails to resolve DNS inside service
-Date: Fri, 17 Oct 2025 03:43:42 +0000
-Message-ID: <452799.c3413713086@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 03:46:32 +0000
+Message-ID: <452799.c3413721502@nixpkgs.nixlore.dev>
 In-Reply-To: <452799@nixpkgs.nixlore.dev>
 References: <452799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452799#issuecomment-3413713086
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452799#issuecomment-3413721502
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setting my issuer to ipv6.google.com doesn't fail to resolve the URL but excepts because the configuration returned from the URL is invalid:
-```
-Oct 16 23:34:22 bard komga[2965941]: 2025-10-16T23:34:22.388-04:00  WARN 2965941 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'securityConfiguration' defined in URL [jar:nested:/nix/store/vgy7ajji0jjaysnbl547c6n842g2hri3-komga-1.23.5.jar/!BOOT-INF/classes/!/org/gotson/komga/infrastructure/security/SecurityConfiguration.class]: Unsatisfied dependency expressed through constructor parameter 12: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [org/springframework/boot/autoconfigure/security/oauth2/client OAuth2ClientConfigurations$ClientRegistrationRepositoryConfiguration.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Unable to resolve Configuration with the provided Issuer of "https://ipv6.google.com/application/o/komga/"
-```
+> as far as systemd settings, ipv6 is explicitly allowed: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/komga.nix#L152-L156
+> 
+> [RestrictAddressFamilies](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RestrictAddressFamilies)
 
-Instead of getting "no such host" the above exception causes a restart loop so I'm not seeing the same issue you are.
+I saw, which is why it makes me think that something about systemd is making it fail. I am running systemd-resolved on this system, so /etc/resolv.conf is technically pointing to localhost, but AFAIK it should be accessible, no?
 
-Maybe the komga docker container you're running is resolving DNS differently from the host OS? Can you run with `--net=host` and see if you still experience the issue?
+Also, I have added a bogus A record to the host, and I still get unknown host (instead of connection refused).
+I should mention the Komga host itself has no IPv4 connectivity. But again, I think the issue is more about DNS than IP protocol.
+
+EDIT: spoke too soon, I am getting connection refused (hard to tell between the restart, sorry about that) for IPv4 (which makes no sense but ok)
+
+EDIT 2: Podman with `--net=host` works too. Is there an easy way to disable all the systemd hardening so I can rule that out?
