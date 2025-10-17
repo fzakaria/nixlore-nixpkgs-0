@@ -1,17 +1,17 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: non-nixos systems without locale-archive installed give perl warnings
-Date: Thu, 16 Oct 2025 19:54:35 +0000
-Message-ID: <443346.c3412623598@nixpkgs.nixlore.dev>
-In-Reply-To: <443346@nixpkgs.nixlore.dev>
-References: <443346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turnon: 2.7.4 -> 2.9.3
+Date: Fri, 17 Oct 2025 18:51:31 +0000
+Message-ID: <443407.c3416711474@nixpkgs.nixlore.dev>
+In-Reply-To: <443407@nixpkgs.nixlore.dev>
+References: <443407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443346#issuecomment-3412623598
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443407#issuecomment-3416711474
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Speaking of this, LOCPATH is only respected for non-setuid binaries. Is this behavior being respected for our patched-in LOCALE_ARCHIVE env variable too?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I reported this and it was fixed in https://github.com/NixOS/nixpkgs/pull/407951.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5958
