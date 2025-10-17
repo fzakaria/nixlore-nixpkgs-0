@@ -1,12 +1,12 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] phpPackages.php-parallel-lint: fix composer hash
-Date: Fri, 17 Oct 2025 13:44:15 +0000
-Message-ID: <452933.patch.78c0fd2b0888@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] phpPackages.phpinsights: fix composer hash
+Date: Fri, 17 Oct 2025 13:44:16 +0000
+Message-ID: <452933.patch.52568d69618a@nixpkgs.nixlore.dev>
 In-Reply-To: <452933@nixpkgs.nixlore.dev>
 References: <452933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452933/commits/78c0fd2b0888d2badae3448afcaeed7e8194ba36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452933/commits/52568d69618a9f96b3fc75331417ae9e56e80dcf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,19 @@ Content-Transfer-Encoding: 8bit
 Confirmed with diffoscope that only the composer-generated code did change.
 See #451395
 ---
- pkgs/development/php-packages/php-parallel-lint/default.nix | 2 +-
+ pkgs/development/php-packages/phpinsights/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
-index bed0420642c7..e7f93224f1ab 100644
---- a/pkgs/development/php-packages/php-parallel-lint/default.nix
-+++ b/pkgs/development/php-packages/php-parallel-lint/default.nix
+diff --git a/pkgs/development/php-packages/phpinsights/default.nix b/pkgs/development/php-packages/phpinsights/default.nix
+index 5562277b4cd7..13d0ebf7b640 100644
+--- a/pkgs/development/php-packages/phpinsights/default.nix
++++ b/pkgs/development/php-packages/phpinsights/default.nix
 @@ -17,7 +17,7 @@ php.buildComposerProject2 (finalAttrs: {
    };
  
    composerLock = ./composer.lock;
--  vendorHash = "sha256-ySdLlqlGKZ6LgmAOBMkBNoCAqWrgMwE/Cj6ZEPEsCko=";
-+  vendorHash = "sha256-AQAASj5vrSE1xkJ/SZHU4GwOWNobe9ES0Yo+YrLH354=";
+-  vendorHash = "sha256-CwIfRmwJREz24Qj6J2PKQp+ix+/ZXo1oamcHc1fPUoc=";
++  vendorHash = "sha256-uy8/bkgjDXnt544S70IOwX9I8U0lMLAkbiBDYXyJBcY=";
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
