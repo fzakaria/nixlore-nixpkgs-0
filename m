@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dsniff: build failure
-Date: Fri, 17 Oct 2025 12:32:24 +0000
-Message-ID: <444046.c3415386668@nixpkgs.nixlore.dev>
-In-Reply-To: <444046@nixpkgs.nixlore.dev>
-References: <444046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeno: init at 2.0.15
+Date: Fri, 17 Oct 2025 20:40:48 +0000
+Message-ID: <443941.r3351988550@nixpkgs.nixlore.dev>
+In-Reply-To: <443941@nixpkgs.nixlore.dev>
+References: <443941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444046#issuecomment-3415386668
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443941#pullrequestreview-3351988550
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please review https://github.com/NixOS/nixpkgs/pull/452911
+Approved.
 
-also pinging maintainers helps visibility :)
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
