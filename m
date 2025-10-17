@@ -1,55 +1,38 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] uqmi: unstable-2024-01-16 -> unstable-2025-07-30
-Date: Fri, 17 Oct 2025 17:25:36 +0000
-Message-ID: <452993.patch.2225505e18cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] udebug: unstable-2023-12-06 -> unstable-2025-09-28
+Date: Fri, 17 Oct 2025 17:25:37 +0000
+Message-ID: <452993.patch.02b1390e71e3@nixpkgs.nixlore.dev>
 In-Reply-To: <452993@nixpkgs.nixlore.dev>
 References: <452993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993/commits/2225505e18cca95ed0e6e4b578cb2d93e3a26a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993/commits/02b1390e71e30a91bf98726fcecb475340c80b85
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uq/uqmi/package.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/by-name/ud/udebug/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/uq/uqmi/package.nix b/pkgs/by-name/uq/uqmi/package.nix
-index 6ee2d0f28f04..f4706afbf70d 100644
---- a/pkgs/by-name/uq/uqmi/package.nix
-+++ b/pkgs/by-name/uq/uqmi/package.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/by-name/ud/udebug/package.nix b/pkgs/by-name/ud/udebug/package.nix
+index eb21aab56c84..0a2c8d6b3713 100644
+--- a/pkgs/by-name/ud/udebug/package.nix
++++ b/pkgs/by-name/ud/udebug/package.nix
+@@ -12,12 +12,12 @@
  
  stdenv.mkDerivation {
-   pname = "uqmi";
--  version = "unstable-2024-01-16";
-+  version = "unstable-2025-07-30";
+   pname = "udebug";
+-  version = "unstable-2023-12-06";
++  version = "unstable-2025-09-28";
  
    src = fetchgit {
-     url = "https://git.openwrt.org/project/uqmi.git";
--    rev = "c3488b831ce6285c8107704156b9b8ed7d59deb3";
--    hash = "sha256-O5CeLk0WYuBs3l5xBUk9kXDRMzFvYSRoqP28KJ5Ztos=";
-+    rev = "7914da43cddaaf6cfba116260c81e6e9adffd5ab";
-+    hash = "sha256-Ny5Jd/6N1nTcv2GGP1YLFe+ljn15sUQJVAEVPvYtz3M=";
+     url = "https://git.openwrt.org/project/udebug.git";
+-    rev = "6d3f51f9fda706f0cf4732c762e4dbe8c21e12cf";
+-    hash = "sha256-5dowoFZn9I2IXMQ3Pz+2Eo3rKfihLzjca84MytQIXcU=";
++    rev = "5327524e715332daaebf6b04c155d2880d230979";
++    hash = "sha256-Zcbbo7Jo7JxNSjUlbB2m2Id8crdxzKc/QFeduPGvows=";
    };
  
-   postPatch = ''
-@@ -33,13 +33,9 @@ stdenv.mkDerivation {
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = toString (
--    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
--      # Needed with GCC 12 but breaks on darwin (with clang) or older gcc
--      "-Wno-error=dangling-pointer"
--      "-Wno-error=maybe-uninitialized"
--    ]
--    ++ lib.optionals stdenv.cc.isClang [
--      "-Wno-error=sometimes-uninitialized"
-+    lib.optionals stdenv.cc.isClang [
-+      # error: unknown warning option '-Wno-dangling-pointer' [-Werror,-Wunknown-warning-option]
-+      "-Wno-error=unknown-warning-option"
-     ]
-   );
- 
+   buildInputs = [
