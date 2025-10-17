@@ -1,56 +1,80 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rar: 7.01 -> 7.12; generate manpage from rar.txt
-Date: Fri, 17 Oct 2025 21:25:57 +0000
-Message-ID: <453045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rar: 7.01 -> 7.12
+Date: Fri, 17 Oct 2025 21:25:58 +0000
+Message-ID: <453045.patch.3c8d4111e7b6@nixpkgs.nixlore.dev>
+In-Reply-To: <453045@nixpkgs.nixlore.dev>
+References: <453045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045/commits/3c8d4111e7b619802fde80876be41c0cc2be1c40
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-From what I found this man page was manually created from the rar.txt file and it hasn't been updated since 2014 (rar v5.x.)
-Downloading the file from aur fails a lot of times for me in CI builds.
-I think it would be better to just remove it. Although we can try to generate it from the rar.txt that's included alongside the rar binary.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/rar/package.nix | 12 ++++--------
+ pkgs/by-name/ra/rar/update.sh   |  5 ++---
+ 2 files changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453045
-base-commit: 85a03d7c9812447f9149ee10d081bc7ee22a77f4
+diff --git a/pkgs/by-name/ra/rar/package.nix b/pkgs/by-name/ra/rar/package.nix
+index 45794631b5b9..55f220a9f398 100644
+--- a/pkgs/by-name/ra/rar/package.nix
++++ b/pkgs/by-name/ra/rar/package.nix
+@@ -7,25 +7,21 @@
+ }:
+ 
+ let
+-  version = "7.01";
++  version = "7.12";
+   downloadVersion = lib.replaceStrings [ "." ] [ "" ] version;
+   # Use `./update.sh` to generate the entries below
+   srcs = {
+-    i686-linux = {
+-      url = "https://www.rarlab.com/rar/rarlinux-x32-${downloadVersion}.tar.gz";
+-      hash = "sha256-1CSbxM7arGpn4Yj5fHEFKcDURFPrC2+XptLoaDH8LDs=";
+-    };
+     x86_64-linux = {
+       url = "https://www.rarlab.com/rar/rarlinux-x64-${downloadVersion}.tar.gz";
+-      hash = "sha256-34iWajylsSmIOuAT6kV7c2537qWFHc+gT+JT/trWrw8=";
++      hash = "sha256-Yw2andExNnJzZnvuB5rRA/Rp8bfNvJtCpPKDzCmTurI=";
+     };
+     aarch64-darwin = {
+       url = "https://www.rarlab.com/rar/rarmacos-arm-${downloadVersion}.tar.gz";
+-      hash = "sha256-BjEJFzKyRpN4XL6KYW7ykQcSxqF4tYr2dCFf50JHH38=";
++      hash = "sha256-lQeOD1n/0F6+ZlpVfp1NHAcxVqJ3fZFn9sQg7kSKg8U=";
+     };
+     x86_64-darwin = {
+       url = "https://www.rarlab.com/rar/rarmacos-x64-${downloadVersion}.tar.gz";
+-      hash = "sha256-1ExnVDre49wWwB/BKP/L9xdYOMx8qkeZfmObJ7xm4dY=";
++      hash = "sha256-Wzp5Izpc4usNldBEb3OZCeNyByTTJegoxbDD8HNnCPo=";
+     };
+   };
+   manSrc = fetchurl {
+diff --git a/pkgs/by-name/ra/rar/update.sh b/pkgs/by-name/ra/rar/update.sh
+index f81562727f29..2ac315343d48 100755
+--- a/pkgs/by-name/ra/rar/update.sh
++++ b/pkgs/by-name/ra/rar/update.sh
+@@ -42,12 +42,12 @@ updateHash() {
+     hash=$(nix store prefetch-file --json "$url" | jq -r .hash)
+     currentHash=$(cd "$DIRNAME" && nix "${NIX_FLAGS[@]}" eval --raw "$NIXPKGS_ROOT#legacyPackages.$nix_arch.rar.src.outputHash")
+ 
+-    sed -i "s|$currentHash|$hash|g" "$DIRNAME/default.nix"
++    sed -i "s|$currentHash|$hash|g" "$DIRNAME/package.nix"
+ }
+ 
+ updateVersion() {
+     local -r version="$1"
+-    sed -i "s|version = \"[0-9.]*\";|version = \"$version\";|g" "$DIRNAME/default.nix"
++    sed -i "s|version = \"[0-9.]*\";|version = \"$version\";|g" "$DIRNAME/package.nix"
+ }
+ 
+ latestVersion="${1:-}"
+@@ -70,7 +70,6 @@ if [[ "$currentVersion" == "$latestVersion" ]]; then
+     exit 0
+ fi
+ 
+-updateHash "$latestVersion" x32 linux i686-linux
+ updateHash "$latestVersion" x64 linux x86_64-linux
+ updateHash "$latestVersion" arm macos aarch64-darwin
+ updateHash "$latestVersion" x64 macos x86_64-darwin
