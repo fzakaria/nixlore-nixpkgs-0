@@ -1,26 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Fri, 17 Oct 2025 13:16:54 +0000
-Message-ID: <450864.rc2440003133@nixpkgs.nixlore.dev>
-In-Reply-To: <450864@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.chacha: drop
+Date: Fri, 17 Oct 2025 14:06:12 +0000
+Message-ID: <451050.r3350536767@nixpkgs.nixlore.dev>
+In-Reply-To: <451050@nixpkgs.nixlore.dev>
+References: <451050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2440003133
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451050#pullrequestreview-3350536767
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/get-teams.sh b/ci/get-teams.sh
-> @@ -0,0 +1,28 @@
-> +#!/usr/bin/env bash
-> +
-> +set -euo pipefail
-> +
-> +ORG=$1
-> +REPO=$2
-> +
-> +# Takes a list of teams as JSON input, returns
+Approved.
 
-The rest of the comment seems to be missing?
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
