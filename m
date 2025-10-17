@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-geometric: disable test that fails on Darwin
-Date: Fri, 17 Oct 2025 08:36:18 +0000
-Message-ID: <452667.merged.1760690178@nixpkgs.nixlore.dev>
-In-Reply-To: <452667@nixpkgs.nixlore.dev>
-References: <452667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.19 -> 2025.19.1
+Date: Fri, 17 Oct 2025 08:39:19 +0000
+Message-ID: <452752.r3348919529@nixpkgs.nixlore.dev>
+In-Reply-To: <452752@nixpkgs.nixlore.dev>
+References: <452752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452667
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452752#pullrequestreview-3348919529
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b2538b6af8dd0d2564e4f985275d992c210ea37.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
