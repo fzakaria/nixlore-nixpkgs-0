@@ -1,45 +1,59 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/komga: Fails to resolve DNS inside service
-Date: Fri, 17 Oct 2025 04:29:43 +0000
-Message-ID: <452799.c3413835228@nixpkgs.nixlore.dev>
-In-Reply-To: <452799@nixpkgs.nixlore.dev>
-References: <452799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sentry-cli: fix build on Darwin
+Date: Fri, 17 Oct 2025 04:29:51 +0000
+Message-ID: <452812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452799#issuecomment-3413835228
-X-GitHub-Login: blackxored
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452812
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found something: it seems like without `mkForce` the `ProcSubset` option is not set correctly. Very puzzling since I copied the serviceConfig from the source into my module and it worked there as well, so I diffed the file on disk and here it is:
-(stock being the service unmodified)
+Supersedes #448301.
+Closes #441427.
+Closes #452661.
 
-```diff
---- k1.service	2025-10-16 21:20:16.511236319 -0700
-+++ k2-stock.service	2025-10-16 21:22:01.659946582 -0700
-@@ -18,7 +18,7 @@
- PrivateDevices=true
- PrivateTmp=true
- PrivateUsers=true
--ProcSubset=all
-+ProcSubset=pid
- ProtectClock=true
- ProtectControlGroups=true
- ProtectHostname=true
-```
+I have tested that the built binary runs (`sentry-cli --version`), but not that the catalog parsing functionality works. If anyone knows how and is able to test that, that'd be great.
 
-And it works when it's set to `all`, ~but why isn't set to that when using the module is beyond me.~
+## Things done
 
-Hmmm, here's why:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-error: The option `systemd.services.komga.serviceConfig.ProcSubset' has conflicting definition values:
-     - In `/nix/store/lvx7qn6l7bbmq354d188ik8s06lmzg4s-source/nixos/modules/services/web-apps/komga.nix': "pid"
-     - In `/nix/store/jaskkavbnwnif91g63w2vhapam6xgljr-source/modules/infra/media/komga.nix': "all"
-     Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I am looking at Github and that says `all`.  😕 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-But yeah, this appears to be the option that's giving trouble. From what little I've read about it since, I would assume the JVM is using /proc in some way to detect IPv6 support (maybe checking `/proc/net/if_inet6`), failing that and then trying to resolve my host over v4 which would indeed fail since it has no A record. What's puzzling is that is fixed on master (apparently because of something else?) and I'm seeing this here.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452812
+base-commit: 0a50e70912ff3b30dd007de06fc72ca13c7f2644
