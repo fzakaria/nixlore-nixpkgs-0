@@ -1,28 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tocaia: init at 0.9.0
-Date: Fri, 17 Oct 2025 14:34:55 +0000
-Message-ID: <452598.c3415861068@nixpkgs.nixlore.dev>
-In-Reply-To: <452598@nixpkgs.nixlore.dev>
-References: <452598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: 12.1.2 -> 12.2.0
+Date: Fri, 17 Oct 2025 14:37:16 +0000
+Message-ID: <452556.c3415868817@nixpkgs.nixlore.dev>
+In-Reply-To: <452556@nixpkgs.nixlore.dev>
+References: <452556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452598#issuecomment-3415861068
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452556#issuecomment-3415868817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452598`
-Commit: `94d2bea2af56f82675d243e4313fe8cbd3f6ae6a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tests.pkgs-lib
-- tocaia
+If I would write proper English, people would also understand what I want 🤦🏼 I just pushed the passlib removal. Thanks!
