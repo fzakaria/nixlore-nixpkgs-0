@@ -1,18 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add desktop files
-Date: Fri, 17 Oct 2025 02:26:20 +0000
-Message-ID: <451601.c3413535980@nixpkgs.nixlore.dev>
-In-Reply-To: <451601@nixpkgs.nixlore.dev>
-References: <451601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ollama: 0.12.3 -> 0.12.5
+Date: Fri, 17 Oct 2025 03:34:32 +0000
+Message-ID: <452000.c3413694246@nixpkgs.nixlore.dev>
+In-Reply-To: <452000@nixpkgs.nixlore.dev>
+References: <452000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451601#issuecomment-3413535980
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452000#issuecomment-3413694246
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I maintain `mgba` and co-maintain `gzdoom`, both of which already have a desktop file.
-~~I don't know about the other packages in your list, as I neither use or maintain them.~~
-
-I took a look at each packages, it seems like only `zandronum` and `dwarf-fortress` are missing a desktop file.
+I'm assuming you're talking about `ollama-rocm`, not darwin. `ollama-rocm` fails to build on current master with the same error, so it seems that the problem isn't with the ollama update, but with the `rocmPackages` libs, probably `rocblas` in particular.
