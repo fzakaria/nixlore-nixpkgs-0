@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyheos: 1.0.5 -> 1.0.6
-Date: Fri, 17 Oct 2025 13:06:35 +0000
-Message-ID: <452924.patch.0ebd496e4662@nixpkgs.nixlore.dev>
-In-Reply-To: <452924@nixpkgs.nixlore.dev>
-References: <452924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.71 -> 141.0.3537.85
+Date: Fri, 17 Oct 2025 13:08:35 +0000
+Message-ID: <452918.c3415558456@nixpkgs.nixlore.dev>
+In-Reply-To: <452918@nixpkgs.nixlore.dev>
+References: <452918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452924/commits/0ebd496e466230115aa4e623b4d2aade27560419
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452918#issuecomment-3415558456
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyheos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyheos/default.nix b/pkgs/development/python-modules/pyheos/default.nix
-index da1f9fefc08c..ff7bb86ceae7 100644
---- a/pkgs/development/python-modules/pyheos/default.nix
-+++ b/pkgs/development/python-modules/pyheos/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyheos";
--  version = "1.0.5";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "andrewsayre";
-     repo = "pyheos";
-     tag = version;
--    hash = "sha256-waOeUAvQtx8klFVGnMHi6/OI2s6fxgVjB8aBlaKtklQ=";
-+    hash = "sha256-CqUeDIHRD+stIVr9nMqfKUExVHPq8gbIzsZg8U36E7I=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452918`
+Commit: [`b15b391250693a7dbd41d168fc4ae20c9658c251`](https://github.com/NixOS/nixpkgs/commit/b15b391250693a7dbd41d168fc4ae20c9658c251) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b15b391250693a7dbd41d168fc4ae20c9658c251..pull/452918/head))
+Merge: [`d7f3d01c0e44c504e86956d94c3159190de048b4`](https://github.com/NixOS/nixpkgs/commit/d7f3d01c0e44c504e86956d94c3159190de048b4)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18593394571
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- tests.pkgs-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
