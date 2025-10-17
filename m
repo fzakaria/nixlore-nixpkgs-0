@@ -1,39 +1,52 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] [Backport release-25.05] golds: 0.8.1 -> 0.8.2
-Date: Fri, 17 Oct 2025 06:43:50 +0000
-Message-ID: <452839.patch.53b9185f084b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] [Backport release-25.05] opengist: 1.10.0 -> 1.11.1
+Date: Fri, 17 Oct 2025 06:43:51 +0000
+Message-ID: <452839.patch.8f159f4ca80f@nixpkgs.nixlore.dev>
 In-Reply-To: <452839@nixpkgs.nixlore.dev>
 References: <452839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452839/commits/53b9185f084bb4c21b227c6bbe30b7b631de1a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452839/commits/8f159f4ca80f98ec3be53b1cb1fdc3ba96a5ccea
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33748b93c6734e152730c3b002fff3b2fe5ab3e2)
+(cherry picked from commit 307bfbd5d4e3336c55d23617527a3d396cc6c519)
 ---
- pkgs/by-name/go/golds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opengist/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/go/golds/package.nix b/pkgs/by-name/go/golds/package.nix
-index afb45254578d..618952753b36 100644
---- a/pkgs/by-name/go/golds/package.nix
-+++ b/pkgs/by-name/go/golds/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
+index d1f4254b7d08..4e25e98dffdd 100644
+--- a/pkgs/by-name/op/opengist/package.nix
++++ b/pkgs/by-name/op/opengist/package.nix
+@@ -13,13 +13,13 @@
+ buildGoModule (finalAttrs: {
+   pname = "opengist";
  
- buildGoModule rec {
-   pname = "golds";
--  version = "0.8.1";
-+  version = "0.8.2";
+-  version = "1.10.0";
++  version = "1.11.1";
  
    src = fetchFromGitHub {
-     owner = "go101";
-     repo = "golds";
-     tag = "v${version}";
--    hash = "sha256-RM9ltqkOByOg1ZUF7ZXZcWTivlUKrNbZYgcFpwRwNUk=";
-+    hash = "sha256-6jtBwET3JSSh2DQq9MtLn2YokfK9ODYtYrcfI0W8m5I=";
+     owner = "thomiceli";
+     repo = "opengist";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cSPKtcD1V+WTSCkgi8eKhGbtW+WdCoetbiSrNvEVRW4=";
++    hash = "sha256-TlUaen8uCj4Ba2gOWG32Gk4KIDvitXai5qv4PTeizYo=";
    };
  
-   # nixpkgs is not using the go distpack archive and missing a VERSION file in the source
+   frontend = buildNpmPackage {
+@@ -43,10 +43,10 @@ buildGoModule (finalAttrs: {
+       cp -R public $out
+     '';
+ 
+-    npmDepsHash = "sha256-Uh+oXd//G/lPAMXRxijjEOpQNmeXK/XCIU7DJN3ujaY=";
++    npmDepsHash = "sha256-zBao/EoAolkgMvqQPqN0P2VC4tT6gkQPqIk4HyfXC7o=";
+   };
+ 
+-  vendorHash = "sha256-m2f9+PEMjVhlXs7b1neEWO0VY1fQSfe+T1aNEdtML28=";
++  vendorHash = "sha256-NGRJuNSypmIc8G0wMW7HT+LkP5i5n/p3QH8FyU9pF5w=";
+ 
+   tags = [ "fs_embed" ];
+ 
