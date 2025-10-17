@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cootshk" <cootshk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libpyfoscamcgi: 0.0.7 -> 0.0.8
-Date: Fri, 17 Oct 2025 05:07:20 +0000
-Message-ID: <452818.patch.3fa4025f7a43@nixpkgs.nixlore.dev>
-In-Reply-To: <452818@nixpkgs.nixlore.dev>
-References: <452818@nixpkgs.nixlore.dev>
+Subject: Re: luaPackages.lux-lua: not added to `LUA_CPATH` when used with `withPackages`
+Date: Fri, 17 Oct 2025 05:09:02 +0000
+Message-ID: <452815.c3413911782@nixpkgs.nixlore.dev>
+In-Reply-To: <452815@nixpkgs.nixlore.dev>
+References: <452815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452818/commits/3fa4025f7a430e52ec73dffc4cff98a666a26898
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452815#issuecomment-3413911782
+X-GitHub-Login: cootshk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libpyfoscamcgi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/libpyfoscamcgi/default.nix b/pkgs/development/python-modules/libpyfoscamcgi/default.nix
-index d26b01670720..83c137ad2471 100644
---- a/pkgs/development/python-modules/libpyfoscamcgi/default.nix
-+++ b/pkgs/development/python-modules/libpyfoscamcgi/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "libpyfoscamcgi";
--  version = "0.0.7";
-+  version = "0.0.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Foscam-wangzhengyu";
-     repo = "libfoscamcgi";
-     tag = "v${version}";
--    hash = "sha256-QthzyMdZ2iberDmbeqf6MaUv8lH5xhlZLL8ZAlapvIk=";
-+    hash = "sha256-5sgCKlgtS3PWh9osY1X9UzG1DAi3/ipIf+5gf5jF0vQ=";
-   };
- 
-   build-system = [ setuptools ];
+I haven't had access to a laptop with `nix` on it to check (my Linux laptop is having ssd issues), but in my experience installing lux-lua via nix will print the warning 100% of the time.
