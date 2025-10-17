@@ -1,28 +1,20 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaldi: fix cmake 4 compatibility
-Date: Fri, 17 Oct 2025 13:23:53 +0000
-Message-ID: <452907.c3415612207@nixpkgs.nixlore.dev>
-In-Reply-To: <452907@nixpkgs.nixlore.dev>
-References: <452907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 141.0.7390.76-1 -> 141.0.7390.107-1
+Date: Fri, 17 Oct 2025 13:24:25 +0000
+Message-ID: <452930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452907#issuecomment-3415612207
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #452925.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452907`
-Commit: `4e53002835c222ba85e599b42b694300ee1d9130`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- kaldi
-- tests.pkgs-lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/452930
+base-commit: b146f60d59cdc9c1559f604b480675a89b00ef6b
