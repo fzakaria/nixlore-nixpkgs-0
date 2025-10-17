@@ -1,36 +1,57 @@
-From: "K900" <me@0upti.me>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kio: 6.19.0 -> 6.19.1
-Date: Fri, 17 Oct 2025 08:21:24 +0000
-Message-ID: <452859.patch.9322fdf5616e@nixpkgs.nixlore.dev>
-In-Reply-To: <452859@nixpkgs.nixlore.dev>
-References: <452859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dl-librescore: 0.35.29 -> 0.35.32
+Date: Fri, 17 Oct 2025 08:23:00 +0000
+Message-ID: <452860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452859/commits/9322fdf5616e9966cb0b70479896c974d18d4985
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452860
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hotfix release.
----
- pkgs/kde/generated/sources/frameworks.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves #430574.
 
-diff --git a/pkgs/kde/generated/sources/frameworks.json b/pkgs/kde/generated/sources/frameworks.json
-index 4b0d09e80eea..8afd6118bb0b 100644
---- a/pkgs/kde/generated/sources/frameworks.json
-+++ b/pkgs/kde/generated/sources/frameworks.json
-@@ -175,9 +175,9 @@
-     "hash": "sha256-/IJTJqprjBMhlH/1I9PQBu70xl/eQPN5xpANBpZ/rhw="
-   },
-   "kio": {
--    "version": "6.19.0",
--    "url": "mirror://kde/stable/frameworks/6.19/kio-6.19.0.tar.xz",
--    "hash": "sha256-Bt5M5ckarJGhJ8UL2cqtb73vJsbIYWTtKKVGqOTPBWc="
-+    "version": "6.19.1",
-+    "url": "mirror://kde/stable/frameworks/6.19/kio-6.19.1.tar.xz",
-+    "hash": "sha256-Lw6nr0yiJwMfDwNBojLRhtQNsAHVu2KH75+kvKEn7j8="
-   },
-   "kirigami": {
-     "version": "6.19.0",
+https://github.com/LibreScore/dl-librescore/releases/tag/v0.35.32
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452860
+base-commit: bf6c247197207c792cb979550f1e8b25e9d3c205
