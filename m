@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsniff: 2.4b1+debian-34 -> 2.4b1+debian-35
-Date: Fri, 17 Oct 2025 18:21:26 +0000
-Message-ID: <452911.c3416619175@nixpkgs.nixlore.dev>
-In-Reply-To: <452911@nixpkgs.nixlore.dev>
-References: <452911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: 3.0.2.1058 -> 3.1.1.1075
+Date: Fri, 17 Oct 2025 18:21:32 +0000
+Message-ID: <452927.c3416619502@nixpkgs.nixlore.dev>
+In-Reply-To: <452927@nixpkgs.nixlore.dev>
+References: <452927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452911#issuecomment-3416619175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452927#issuecomment-3416619502
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452911`
-Commit: [`7af9db4c34027d128c7646bfab94507166a417bd`](https://github.com/NixOS/nixpkgs/commit/7af9db4c34027d128c7646bfab94507166a417bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7af9db4c34027d128c7646bfab94507166a417bd..pull/452911/head))
-Merge: [`65ffce366068a3f93b5c7d2bd96cff7df84726a6`](https://github.com/NixOS/nixpkgs/commit/65ffce366068a3f93b5c7d2bd96cff7df84726a6)
+Command: `nixpkgs-review pr 452927`
+Commit: [`bec743ed31283efec53146841b188dc886665653`](https://github.com/NixOS/nixpkgs/commit/bec743ed31283efec53146841b188dc886665653) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bec743ed31283efec53146841b188dc886665653..pull/452927/head))
+Merge: [`a43bd1eea9e841c8bd8d551071d1743bea6c1bfb`](https://github.com/NixOS/nixpkgs/commit/a43bd1eea9e841c8bd8d551071d1743bea6c1bfb)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600608818
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600607401
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- dsniff
+- resilio-sync
 - tests.pkgs-lib
 
 ---
@@ -35,7 +35,7 @@ Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600608
 
   :white_check_mark: 2 packages built:
 
-- dsniff
+- resilio-sync
 - tests.pkgs-lib
 
 ---
