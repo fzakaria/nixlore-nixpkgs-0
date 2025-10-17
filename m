@@ -1,23 +1,59 @@
-From: "nagapraneethk" <nagapraneethk@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.random-user-agent: remove
-Date: Fri, 17 Oct 2025 17:28:53 +0000
-Message-ID: <452990.c3416459873@nixpkgs.nixlore.dev>
-In-Reply-To: <452990@nixpkgs.nixlore.dev>
-References: <452990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httraqt: fix build with cmake4
+Date: Fri, 17 Oct 2025 17:29:45 +0000
+Message-ID: <452995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452990#issuecomment-3416459873
-X-GitHub-Login: nagapraneethk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452995
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Note on CI Failures
+- part of #445447:
+  - #452979
 
-The failing "Eval" checks are expected because this PR removes `random-user-agent`, which breaks its only reverse dependency `conkeyscan`. 
+This is not the prettiest fix, but i was not going to bump the package, knowing the latest version made a move to qt6 (i tried).
+I also dont know how sourceforge works, so i could not retrieve a patch.
 
-As mentioned in the PR description, I plan to submit a follow-up PR to fix `conkeyscan` by either:
-1. Updating it to use `fake-useragent` as an alternative
-2. Removing it if maintainers determine it's also unmaintained
+## Things done
 
-The successful "Build" checks confirm that the removal itself is clean and doesn't break any other packages.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452995
+base-commit: 52c622a1cb9163e098b269719aae579248c6a01c
