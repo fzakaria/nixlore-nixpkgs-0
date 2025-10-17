@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_34: init at 1.34.1+k3s1
-Date: Fri, 17 Oct 2025 11:17:53 +0000
-Message-ID: <451748.c3415062216@nixpkgs.nixlore.dev>
-In-Reply-To: <451748@nixpkgs.nixlore.dev>
-References: <451748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.macfsevents, python3Packages.tabcmd: fix compilation
+Date: Fri, 17 Oct 2025 11:42:16 +0000
+Message-ID: <451853.r3349767841@nixpkgs.nixlore.dev>
+In-Reply-To: <451853@nixpkgs.nixlore.dev>
+References: <451853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451748#issuecomment-3415062216
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451853#pullrequestreview-3349767841
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @marcusramberg :-)
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
