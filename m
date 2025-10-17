@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.20.0 -> 5.21.0
-Date: Fri, 17 Oct 2025 15:56:35 +0000
-Message-ID: <452518.merged.1760716595@nixpkgs.nixlore.dev>
-In-Reply-To: <452518@nixpkgs.nixlore.dev>
-References: <452518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use default python3 for kluctl
+Date: Fri, 17 Oct 2025 16:03:21 +0000
+Message-ID: <452519.c3416170859@nixpkgs.nixlore.dev>
+In-Reply-To: <452519@nixpkgs.nixlore.dev>
+References: <452519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452518
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452519#issuecomment-3416170859
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 689a0c5dadcaf985aadc29a3b0d5b8600d5016c6.
+I'll look into adding a test that calls kluctl render to make sure that the Jinja version kluctl bundles is compatible. Thanks for the feedback. (I do think it's pretty silly considering Jinja2 is pure Python, so it won't be high on the list)
