@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openrgb-python: 0.3.5 -> 0.3.6
-Date: Fri, 17 Oct 2025 17:26:46 +0000
-Message-ID: <452621.r3351234278@nixpkgs.nixlore.dev>
-In-Reply-To: <452621@nixpkgs.nixlore.dev>
-References: <452621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.9 -> 1.12.10
+Date: Fri, 17 Oct 2025 17:27:21 +0000
+Message-ID: <452624.c3416455653@nixpkgs.nixlore.dev>
+In-Reply-To: <452624@nixpkgs.nixlore.dev>
+References: <452624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452621#pullrequestreview-3351234278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452624#issuecomment-3416455653
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+What about the nixos test failure?
