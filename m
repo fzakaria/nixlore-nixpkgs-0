@@ -1,15 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {gpclient,gpauth}: add darwin support
-Date: Fri, 17 Oct 2025 07:28:40 +0000
-Message-ID: <452228.c3414219733@nixpkgs.nixlore.dev>
-In-Reply-To: <452228@nixpkgs.nixlore.dev>
-References: <452228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftlint: 0.61.0 -> 0.62.1
+Date: Fri, 17 Oct 2025 08:37:45 +0000
+Message-ID: <452210.merged.1760690265@nixpkgs.nixlore.dev>
+In-Reply-To: <452210@nixpkgs.nixlore.dev>
+References: <452210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452228#issuecomment-3414219733
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452210
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for your time and @emilazy for pointing out the process around style nitpick.  @Prince213, thanks for your input, I applied it because to me it looks better as well but I agree that this should be up to the author.
+Merged into master as 82ac95e84b256d16317632c3f816c3adc83bbc48.
