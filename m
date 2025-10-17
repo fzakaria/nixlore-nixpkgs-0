@@ -1,19 +1,28 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: 1.6.2 -> 1.7.0
-Date: Fri, 17 Oct 2025 13:26:31 +0000
-Message-ID: <452804.r3350371276@nixpkgs.nixlore.dev>
-In-Reply-To: <452804@nixpkgs.nixlore.dev>
-References: <452804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famly-fetch: init at 0.3.0
+Date: Fri, 17 Oct 2025 13:26:36 +0000
+Message-ID: <452904.rc2440030179@nixpkgs.nixlore.dev>
+In-Reply-To: <452904.patch.c33b13959bea@nixpkgs.nixlore.dev>
+References: <452904@nixpkgs.nixlore.dev> <452904.patch.c33b13959bea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452804#pullrequestreview-3350371276
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452904#discussion_r2440030179
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fa/famly-fetch/package.nix b/pkgs/by-name/fa/famly-fetch/package.nix
+> @@ -0,0 +1,41 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
+```suggestion
+python3Packages.buildPythonApplication rec {
+```
+a bit more convenient to override
