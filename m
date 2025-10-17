@@ -1,57 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] box64: 0.3.6 -> 0.3.8
-Date: Fri, 17 Oct 2025 17:21:01 +0000
-Message-ID: <452991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] box64: 0.3.6 -> 0.3.8
+Date: Fri, 17 Oct 2025 17:21:02 +0000
+Message-ID: <452991.patch.9fea8b5c5dbd@nixpkgs.nixlore.dev>
+In-Reply-To: <452991@nixpkgs.nixlore.dev>
+References: <452991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452991/commits/9fea8b5c5dbd756dd84c2c4c22430c896fd9a8a4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ptitSeb/box64/releases/tag/v0.3.8
-
-Checked `.passthru.tests` on aarch64-linux.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/emulators/box64/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452991
-base-commit: 34761aab73dd38c9b61f92838c9055a96e46593c
+diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
+index 894c6711a23e..1960fc844bcd 100644
+--- a/pkgs/applications/emulators/box64/default.nix
++++ b/pkgs/applications/emulators/box64/default.nix
+@@ -21,13 +21,13 @@ assert
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "box64";
+-  version = "0.3.6";
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ptitSeb";
+     repo = "box64";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Z8r7aonVj7VSifgLKx/L7VRdGNnQtTvS4mjI+2+uPxY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PVzv1790UhWbqLmw/93+mU3Gw8lQek7NBls4LXks4wQ=";
+   };
+ 
+   # Setting cpu doesn't seem to work (or maybe isn't enough / gets overwritten by the wrapper's arch flag?), errors about unsupported instructions for target
