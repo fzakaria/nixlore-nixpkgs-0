@@ -1,101 +1,28 @@
-From: "DannyDannyDanny" <dth@taiga.ai>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fix: alphabetize order + add trailingg newline
-Date: Fri, 17 Oct 2025 14:38:04 +0000
-Message-ID: <452947.patch.b92c3365c9ab@nixpkgs.nixlore.dev>
-In-Reply-To: <452947@nixpkgs.nixlore.dev>
-References: <452947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianobooster: fix CMake 4 build
+Date: Fri, 17 Oct 2025 14:38:19 +0000
+Message-ID: <452910.c3415872354@nixpkgs.nixlore.dev>
+In-Reply-To: <452910@nixpkgs.nixlore.dev>
+References: <452910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452947/commits/b92c3365c9ab92e2d040269314649d830d653e49
-X-GitHub-Login: DannyDannyDanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452910#issuecomment-3415872354
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/love/11.nix | 50 +++++++++++------------
- 1 file changed, 25 insertions(+), 25 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
-index ecb230122d24..5bffd914ed39 100644
---- a/pkgs/development/interpreters/love/11.nix
-+++ b/pkgs/development/interpreters/love/11.nix
-@@ -1,26 +1,26 @@
- {
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  pkg-config,
-   SDL2,
--  openal,
--  luajit,
--  lua5_1,
--  freetype,
--  physfs,
--  libmodplug,
--  mpg123,
--  libvorbis,
--  libogg,
--  libtheora,
-   cmake,
-+  fetchFromGitHub,
-+  lib,
-   libjpeg,
-+  libmodplug,
-+  libogg,
-   libpng,
-+  libtheora,
-+  libvorbis,
-   libwebp,
-+  lua5_1,
-+  luajit,
-   mesa,
-+  mpg123,
-+  openal,
-+  physfs,
-+  pkg-config,
-+  stdenv,
-   xorg,
-   zlib,
-+  freetype,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -41,20 +41,20 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    zlib
--    libpng
--    libjpeg
--    libwebp
--    freetype
--    physfs
--    openal
-     SDL2
--    libvorbis
-+    freetype
-+    libjpeg
-+    libmodplug
-     libogg
-+    libpng
-     libtheora
--    libmodplug
--    mpg123
-+    libvorbis
-+    libwebp
-     lua5_1
-+    mpg123
-+    openal
-+    physfs
-+    zlib
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     mesa
-@@ -138,4 +138,4 @@ stdenv.mkDerivation rec {
-       dannydannydanny
-     ];
-   };
--}
-\ No newline at end of file
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452910`
+Commit: `7c97ff04478bff3d85ba2dbe16276a8385c0108a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pianobooster
