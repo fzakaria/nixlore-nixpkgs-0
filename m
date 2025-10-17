@@ -1,42 +1,217 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.xknx: 3.9.1 -> 3.10.0
-Date: Fri, 17 Oct 2025 10:40:20 +0000
-Message-ID: <452897.patch.1de98f776923@nixpkgs.nixlore.dev>
-In-Reply-To: <452897@nixpkgs.nixlore.dev>
-References: <452897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] python312Packages.mypy-boto3-*: updates
+Date: Fri, 17 Oct 2025 10:40:46 +0000
+Message-ID: <452888.c3414915973@nixpkgs.nixlore.dev>
+In-Reply-To: <452888@nixpkgs.nixlore.dev>
+References: <452888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452897/commits/1de98f77692366fb5de2336f8cda1c92e623e559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452888#issuecomment-3414915973
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/XKNX/xknx/compare/3.9.1...3.10.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/XKNX/xknx/releases/tag/3.10.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452888`
+Commit: `48a920abdf9597e47eac57a3110c265d208f89d4`
+
 ---
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 67a6df8c1844..e7e06f673eb8 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "xknx";
--  version = "3.9.1";
-+  version = "3.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = "xknx";
-     tag = version;
--    hash = "sha256-BcUZ2wNrWFapYNbvDXQgKQvXEEx/+z79AaPZHsdPRpo=";
-+    hash = "sha256-tkZ0Hltpd5DARxYc05LjDTlB62jsJJJ8v/oUuVPT/uo=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 191 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-acm-pca
+- python312Packages.mypy-boto3-acm-pca.dist
+- python312Packages.mypy-boto3-amplify
+- python312Packages.mypy-boto3-amplify.dist
+- python312Packages.mypy-boto3-apigatewaymanagementapi
+- python312Packages.mypy-boto3-apigatewaymanagementapi.dist
+- python312Packages.mypy-boto3-apprunner
+- python312Packages.mypy-boto3-apprunner.dist
+- python312Packages.mypy-boto3-autoscaling-plans
+- python312Packages.mypy-boto3-autoscaling-plans.dist
+- python312Packages.mypy-boto3-batch
+- python312Packages.mypy-boto3-batch.dist
+- python312Packages.mypy-boto3-billingconductor
+- python312Packages.mypy-boto3-billingconductor.dist
+- python312Packages.mypy-boto3-customer-profiles
+- python312Packages.mypy-boto3-customer-profiles.dist
+- python312Packages.mypy-boto3-databrew
+- python312Packages.mypy-boto3-databrew.dist
+- python312Packages.mypy-boto3-dataexchange
+- python312Packages.mypy-boto3-dataexchange.dist
+- python312Packages.mypy-boto3-dlm
+- python312Packages.mypy-boto3-dlm.dist
+- python312Packages.mypy-boto3-gamelift
+- python312Packages.mypy-boto3-gamelift.dist
+- python312Packages.mypy-boto3-globalaccelerator
+- python312Packages.mypy-boto3-globalaccelerator.dist
+- python312Packages.mypy-boto3-grafana
+- python312Packages.mypy-boto3-grafana.dist
+- python312Packages.mypy-boto3-identitystore
+- python312Packages.mypy-boto3-identitystore.dist
+- python312Packages.mypy-boto3-ivs
+- python312Packages.mypy-boto3-ivs-realtime
+- python312Packages.mypy-boto3-ivs-realtime.dist
+- python312Packages.mypy-boto3-ivs.dist
+- python312Packages.mypy-boto3-kafka
+- python312Packages.mypy-boto3-kafka.dist
+- python312Packages.mypy-boto3-keyspaces
+- python312Packages.mypy-boto3-keyspaces.dist
+- python312Packages.mypy-boto3-kms
+- python312Packages.mypy-boto3-kms.dist
+- python312Packages.mypy-boto3-lex-models
+- python312Packages.mypy-boto3-lex-models.dist
+- python312Packages.mypy-boto3-lexv2-runtime
+- python312Packages.mypy-boto3-lexv2-runtime.dist
+- python312Packages.mypy-boto3-lookoutequipment
+- python312Packages.mypy-boto3-lookoutequipment.dist
+- python312Packages.mypy-boto3-m2
+- python312Packages.mypy-boto3-m2.dist
+- python312Packages.mypy-boto3-machinelearning
+- python312Packages.mypy-boto3-machinelearning.dist
+- python312Packages.mypy-boto3-marketplace-entitlement
+- python312Packages.mypy-boto3-marketplace-entitlement.dist
+- python312Packages.mypy-boto3-mediapackagev2
+- python312Packages.mypy-boto3-mediapackagev2.dist
+- python312Packages.mypy-boto3-medical-imaging
+- python312Packages.mypy-boto3-medical-imaging.dist
+- python312Packages.mypy-boto3-memorydb
+- python312Packages.mypy-boto3-memorydb.dist
+- python312Packages.mypy-boto3-migrationhub-config
+- python312Packages.mypy-boto3-migrationhub-config.dist
+- python312Packages.mypy-boto3-osis
+- python312Packages.mypy-boto3-osis.dist
+- python312Packages.mypy-boto3-personalize
+- python312Packages.mypy-boto3-personalize-runtime
+- python312Packages.mypy-boto3-personalize-runtime.dist
+- python312Packages.mypy-boto3-personalize.dist
+- python312Packages.mypy-boto3-pinpoint-sms-voice
+- python312Packages.mypy-boto3-pinpoint-sms-voice.dist
+- python312Packages.mypy-boto3-polly
+- python312Packages.mypy-boto3-polly.dist
+- python312Packages.mypy-boto3-pricing
+- python312Packages.mypy-boto3-pricing.dist
+- python312Packages.mypy-boto3-qldb
+- python312Packages.mypy-boto3-qldb-session
+- python312Packages.mypy-boto3-qldb-session.dist
+- python312Packages.mypy-boto3-qldb.dist
+- python312Packages.mypy-boto3-route53-recovery-control-config
+- python312Packages.mypy-boto3-route53-recovery-control-config.dist
+- python312Packages.mypy-boto3-ssm
+- python312Packages.mypy-boto3-ssm-contacts
+- python312Packages.mypy-boto3-ssm-contacts.dist
+- python312Packages.mypy-boto3-ssm.dist
+- python312Packages.mypy-boto3-timestream-query
+- python312Packages.mypy-boto3-timestream-query.dist
+- python312Packages.mypy-boto3-voice-id
+- python312Packages.mypy-boto3-voice-id.dist
+- python312Packages.mypy-boto3-workspaces-web
+- python312Packages.mypy-boto3-workspaces-web.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-acm-pca
+- python313Packages.mypy-boto3-acm-pca.dist
+- python313Packages.mypy-boto3-amplify
+- python313Packages.mypy-boto3-amplify.dist
+- python313Packages.mypy-boto3-apigatewaymanagementapi
+- python313Packages.mypy-boto3-apigatewaymanagementapi.dist
+- python313Packages.mypy-boto3-apprunner
+- python313Packages.mypy-boto3-apprunner.dist
+- python313Packages.mypy-boto3-autoscaling-plans
+- python313Packages.mypy-boto3-autoscaling-plans.dist
+- python313Packages.mypy-boto3-batch
+- python313Packages.mypy-boto3-batch.dist
+- python313Packages.mypy-boto3-billingconductor
+- python313Packages.mypy-boto3-billingconductor.dist
+- python313Packages.mypy-boto3-customer-profiles
+- python313Packages.mypy-boto3-customer-profiles.dist
+- python313Packages.mypy-boto3-databrew
+- python313Packages.mypy-boto3-databrew.dist
+- python313Packages.mypy-boto3-dataexchange
+- python313Packages.mypy-boto3-dataexchange.dist
+- python313Packages.mypy-boto3-dlm
+- python313Packages.mypy-boto3-dlm.dist
+- python313Packages.mypy-boto3-gamelift
+- python313Packages.mypy-boto3-gamelift.dist
+- python313Packages.mypy-boto3-globalaccelerator
+- python313Packages.mypy-boto3-globalaccelerator.dist
+- python313Packages.mypy-boto3-grafana
+- python313Packages.mypy-boto3-grafana.dist
+- python313Packages.mypy-boto3-identitystore
+- python313Packages.mypy-boto3-identitystore.dist
+- python313Packages.mypy-boto3-ivs
+- python313Packages.mypy-boto3-ivs-realtime
+- python313Packages.mypy-boto3-ivs-realtime.dist
+- python313Packages.mypy-boto3-ivs.dist
+- python313Packages.mypy-boto3-kafka
+- python313Packages.mypy-boto3-kafka.dist
+- python313Packages.mypy-boto3-keyspaces
+- python313Packages.mypy-boto3-keyspaces.dist
+- python313Packages.mypy-boto3-kms
+- python313Packages.mypy-boto3-kms.dist
+- python313Packages.mypy-boto3-lex-models
+- python313Packages.mypy-boto3-lex-models.dist
+- python313Packages.mypy-boto3-lexv2-runtime
+- python313Packages.mypy-boto3-lexv2-runtime.dist
+- python313Packages.mypy-boto3-lookoutequipment
+- python313Packages.mypy-boto3-lookoutequipment.dist
+- python313Packages.mypy-boto3-m2
+- python313Packages.mypy-boto3-m2.dist
+- python313Packages.mypy-boto3-machinelearning
+- python313Packages.mypy-boto3-machinelearning.dist
+- python313Packages.mypy-boto3-marketplace-entitlement
+- python313Packages.mypy-boto3-marketplace-entitlement.dist
+- python313Packages.mypy-boto3-mediapackagev2
+- python313Packages.mypy-boto3-mediapackagev2.dist
+- python313Packages.mypy-boto3-medical-imaging
+- python313Packages.mypy-boto3-medical-imaging.dist
+- python313Packages.mypy-boto3-memorydb
+- python313Packages.mypy-boto3-memorydb.dist
+- python313Packages.mypy-boto3-migrationhub-config
+- python313Packages.mypy-boto3-migrationhub-config.dist
+- python313Packages.mypy-boto3-osis
+- python313Packages.mypy-boto3-osis.dist
+- python313Packages.mypy-boto3-personalize
+- python313Packages.mypy-boto3-personalize-runtime
+- python313Packages.mypy-boto3-personalize-runtime.dist
+- python313Packages.mypy-boto3-personalize.dist
+- python313Packages.mypy-boto3-pinpoint-sms-voice
+- python313Packages.mypy-boto3-pinpoint-sms-voice.dist
+- python313Packages.mypy-boto3-polly
+- python313Packages.mypy-boto3-polly.dist
+- python313Packages.mypy-boto3-pricing
+- python313Packages.mypy-boto3-pricing.dist
+- python313Packages.mypy-boto3-qldb
+- python313Packages.mypy-boto3-qldb-session
+- python313Packages.mypy-boto3-qldb-session.dist
+- python313Packages.mypy-boto3-qldb.dist
+- python313Packages.mypy-boto3-route53-recovery-control-config
+- python313Packages.mypy-boto3-route53-recovery-control-config.dist
+- python313Packages.mypy-boto3-ssm
+- python313Packages.mypy-boto3-ssm-contacts
+- python313Packages.mypy-boto3-ssm-contacts.dist
+- python313Packages.mypy-boto3-ssm.dist
+- python313Packages.mypy-boto3-timestream-query
+- python313Packages.mypy-boto3-timestream-query.dist
+- python313Packages.mypy-boto3-voice-id
+- python313Packages.mypy-boto3-voice-id.dist
+- python313Packages.mypy-boto3-workspaces-web
+- python313Packages.mypy-boto3-workspaces-web.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
+- tests.pkgs-lib
