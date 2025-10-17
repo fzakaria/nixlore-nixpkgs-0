@@ -1,15 +1,18 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovhcloud-cli: 0.6.0 -> 0.7.1
-Date: Fri, 17 Oct 2025 09:50:24 +0000
-Message-ID: <452692.merged.1760694624@nixpkgs.nixlore.dev>
-In-Reply-To: <452692@nixpkgs.nixlore.dev>
-References: <452692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nushell: 0.107.0 -> 0.108.0
+Date: Fri, 17 Oct 2025 10:12:04 +0000
+Message-ID: <452687.c3414789456@nixpkgs.nixlore.dev>
+In-Reply-To: <452687@nixpkgs.nixlore.dev>
+References: <452687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452692
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687#issuecomment-3414789456
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0c993bc531b8e253c5f13bceed5ce1a04ea9574.
+Why are you upgrading the plugins to a version that is not compatible with 0.108.0.
+
+Nushell 0.108.0
+desktop_notification 0.107.0
