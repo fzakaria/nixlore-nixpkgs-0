@@ -1,30 +1,91 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wyoming-openwakeword: 1.10.0 -> 2.0.0
-Date: Fri, 17 Oct 2025 19:21:09 +0000
-Message-ID: <452714.rc2441007741@nixpkgs.nixlore.dev>
-In-Reply-To: <452714.rc2440704759@nixpkgs.nixlore.dev>
-References: <452714@nixpkgs.nixlore.dev> <452714.rc2440704759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rure: 0.2.3 -> 0.2.4
+Date: Fri, 17 Oct 2025 19:22:57 +0000
+Message-ID: <452705.c3416808481@nixpkgs.nixlore.dev>
+In-Reply-To: <452705@nixpkgs.nixlore.dev>
+References: <452705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452714#discussion_r2441007741
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452705#issuecomment-3416808481
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopen-wakeword/default.nix b/pkgs/development/python-modules/pyopen-wakeword/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    owner = "rhasspy";
-> +    repo = "pyopen-wakeword";
-> +    tag = "v${version}";
-> +    hash = "sha256-LJ0pHP4nsTx3GPuWUwOwNuXR9tUKABqSHnLSvMlfm1Y=";
-> +  };
-> +
-> +  postPatch = ''
-> +    python ./script/copy_lib
+## `nixpkgs-review` result
 
-Yeah, breaks with cross.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-        > Running phase: patchPhase
-        > /nix/store/q0hnxwsrf1a21qyzijq9jywnb79j165x-stdenv-linux/setup: line 259: /nix/store/v92l5j7izhl03qfmg7grhm7dr3kmbv6d-python3-aarch64-unknown-linux-gnu-3.13.7/bin/python3.13: cannot execute binary file: Exec format error
+Command: `nixpkgs-review pr 452705`
+Commit: [`0b49e53d16e87d500cf62c3faebfab32e5c6c90f`](https://github.com/NixOS/nixpkgs/commit/0b49e53d16e87d500cf62c3faebfab32e5c6c90f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b49e53d16e87d500cf62c3faebfab32e5c6c90f..pull/452705/head))
+Merge: [`a699a8be3f6ff8cb64391176bcdaf107e1e0b3e8`](https://github.com/NixOS/nixpkgs/commit/a699a8be3f6ff8cb64391176bcdaf107e1e0b3e8)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600623268
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- haskellPackages.jacinda
+- haskellPackages.jacinda.data
+- haskellPackages.jacinda.doc
+- haskellPackages.regex-rure
+- haskellPackages.regex-rure.doc
+- jacinda
+- jacinda.data
+- jacinda.doc
+- rure
+- rure.dev
+- tests.pkgs-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- haskellPackages.jacinda
+- haskellPackages.jacinda.data
+- haskellPackages.jacinda.doc
+- haskellPackages.regex-rure
+- haskellPackages.regex-rure.doc
+- jacinda
+- jacinda.data
+- jacinda.doc
+- rure
+- rure.dev
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 11 packages built:
+
+- haskellPackages.jacinda
+- haskellPackages.jacinda.data
+- haskellPackages.jacinda.doc
+- haskellPackages.regex-rure
+- haskellPackages.regex-rure.doc
+- jacinda
+- jacinda.data
+- jacinda.doc
+- rure
+- rure.dev
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 11 packages built:
+
+- haskellPackages.jacinda
+- haskellPackages.jacinda.data
+- haskellPackages.jacinda.doc
+- haskellPackages.regex-rure
+- haskellPackages.regex-rure.doc
+- jacinda
+- jacinda.data
+- jacinda.doc
+- rure
+- rure.dev
+- tests.pkgs-lib
