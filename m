@@ -1,22 +1,55 @@
-From: "netthier" <netthier@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use default python3 for kluctl
-Date: Fri, 17 Oct 2025 09:44:07 +0000
-Message-ID: <452519.c3414681881@nixpkgs.nixlore.dev>
-In-Reply-To: <452519@nixpkgs.nixlore.dev>
-References: <452519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-encryption-sdk-cli: fix urllib3 override
+Date: Fri, 17 Oct 2025 09:49:00 +0000
+Message-ID: <452542.c3414697060@nixpkgs.nixlore.dev>
+In-Reply-To: <452542@nixpkgs.nixlore.dev>
+References: <452542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452519#issuecomment-3414681881
-X-GitHub-Login: netthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452542#issuecomment-3414697060
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the motivation for using an explicit Python while most of the ecosystem in nixpkgs just sticks with python3?
+## `nixpkgs-review` result
 
-Apart from the points mentioned in my previous comments, the whole `KLUCTL_USE_SYSTEM_PYTHON` was created specifically as a workaround for NixOS after patching the embedded Python version proved difficult. Our kluctl package here still embeds a whole Python distribution that remains unused, so I'd also question how much storage we're actually saving relative to the size of kluctl itself by not pulling in an older Python version.
-I wouldn't discount the "the version you see in Nix is tested properly" so easily either. Nix is probably the only platform that uses a non-embedded version of Python, and the original intent in pinning our version was to match the environment everywhere else.
-I know there was a case a few versions ago where using Python 3.11 instead of 3.10 caused kluctl to generate some deprecation warnings while running, but it didn't prevent kluctl from working as intended.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-But I do get that it should work in theory, if we had any tests here that called Python (e.g. `kluctl render`) and checked if the output was as expected and free of deprecation messages or errors, I'd be more comfortable merging this and we wouldn't need to rely on an unknown number of unstable kluctl users to report issues.
-Would you be ready to add that as part of this PR?
+Command: `nixpkgs-review pr 452542`
+Commit: [`fd9654e451166b1e14ddc4d39cd464ec067542fe`](https://github.com/NixOS/nixpkgs/commit/fd9654e451166b1e14ddc4d39cd464ec067542fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd9654e451166b1e14ddc4d39cd464ec067542fe..pull/452542/head))
+Merge: [`4cd5f025b943570a001c5b48ca10e688d3d136ba`](https://github.com/NixOS/nixpkgs/commit/4cd5f025b943570a001c5b48ca10e688d3d136ba)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/18588187748
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- aws-encryption-sdk-cli
+- aws-encryption-sdk-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- aws-encryption-sdk-cli
+- aws-encryption-sdk-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- aws-encryption-sdk-cli
+- aws-encryption-sdk-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- aws-encryption-sdk-cli
+- aws-encryption-sdk-cli.dist
