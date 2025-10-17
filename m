@@ -1,31 +1,37 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zerobin: set meta.changelog
-Date: Fri, 17 Oct 2025 18:20:24 +0000
-Message-ID: <453004.patch.e335f7b3da30@nixpkgs.nixlore.dev>
-In-Reply-To: <453004@nixpkgs.nixlore.dev>
-References: <453004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fna3d: fix CMake 4.0 incompatibility by upgrading to 25.10
+Date: Fri, 17 Oct 2025 18:20:48 +0000
+Message-ID: <452952.c3416616980@nixpkgs.nixlore.dev>
+In-Reply-To: <452952@nixpkgs.nixlore.dev>
+References: <452952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453004/commits/e335f7b3da307047fc2d26c725c7352246e5411a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452952#issuecomment-3416616980
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9a47a4d1dd7fd33b40f1cb3e9e634b5448a8595)
----
- pkgs/by-name/ze/zerobin/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zerobin/package.nix b/pkgs/by-name/ze/zerobin/package.nix
-index 69e0b9d5c7cd..78129a498170 100644
---- a/pkgs/by-name/ze/zerobin/package.nix
-+++ b/pkgs/by-name/ze/zerobin/package.nix
-@@ -62,6 +62,7 @@ python3Packages.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Client side encrypted pastebin";
-     homepage = "https://github.com/Tygs/0bin";
-+    changelog = "https://github.com/Tygs/0bin/releases/tag/v${version}";
-     license = licenses.wtfpl;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ julm ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452952`
+Commit: [`42ee273a97dae19ee32f4039704870d9b823b4fe`](https://github.com/NixOS/nixpkgs/commit/42ee273a97dae19ee32f4039704870d9b823b4fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42ee273a97dae19ee32f4039704870d9b823b4fe..pull/452952/head))
+Merge: [`e2ca566687b3460d83fb9fe39e896821f946af5d`](https://github.com/NixOS/nixpkgs/commit/e2ca566687b3460d83fb9fe39e896821f946af5d)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600594771
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fna3d
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fna3d
