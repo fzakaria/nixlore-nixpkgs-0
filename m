@@ -1,30 +1,57 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pianobooster: fix CMake 4 build
-Date: Fri, 17 Oct 2025 12:31:03 +0000
-Message-ID: <452910.patch.7c97ff04478b@nixpkgs.nixlore.dev>
-In-Reply-To: <452910@nixpkgs.nixlore.dev>
-References: <452910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dsniff: 2.4b1+debian-34 -> 2.4b1+debian-35
+Date: Fri, 17 Oct 2025 12:31:20 +0000
+Message-ID: <452911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452910/commits/7c97ff04478bff3d85ba2dbe16276a8385c0108a
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452911
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pianobooster/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Fixes: https://github.com/NixOS/nixpkgs/issues/444046
 
-diff --git a/pkgs/by-name/pi/pianobooster/package.nix b/pkgs/by-name/pi/pianobooster/package.nix
-index 69336826e737..955ad3953a16 100644
---- a/pkgs/by-name/pi/pianobooster/package.nix
-+++ b/pkgs/by-name/pi/pianobooster/package.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-     "-DOpenGL_GL_PREFERENCE=GLVND"
-     "-DUSE_JACK=ON"
-   ];
+(fixes the build)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. -> tested only tcpkill
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452911
+base-commit: d731affebe1ddf3e1541bba27fa4f221292d6efa
