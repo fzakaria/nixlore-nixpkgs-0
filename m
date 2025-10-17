@@ -1,24 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-initrd: only include glibc nss modules on gnu systems
-Date: Fri, 17 Oct 2025 03:13:55 +0000
-Message-ID: <452738.rc2438153895@nixpkgs.nixlore.dev>
-In-Reply-To: <452738.rc2437990351@nixpkgs.nixlore.dev>
-References: <452738@nixpkgs.nixlore.dev> <452738.rc2437990351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lincity: fix darwin
+Date: Fri, 17 Oct 2025 03:36:30 +0000
+Message-ID: <452710.rc2438215146@nixpkgs.nixlore.dev>
+In-Reply-To: <452710.rc2438021779@nixpkgs.nixlore.dev>
+References: <452710@nixpkgs.nixlore.dev> <452710.rc2438021779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452738#discussion_r2438153895
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452710#discussion_r2438215146
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -586,7 +583,8 @@ in
->          "${pkgs.bashNonInteractive}/bin"
->        ]
->        ++ jobScripts
-> -      ++ map (c: builtins.removeAttrs c [ "text" ]) (builtins.attrValues cfg.contents);
-> +      ++ map (c: builtins.removeAttrs c [ "text" ]) (builtins.attrValues cfg.contents)
-> +      ++ lib.optional (!pkgs.hostPlatform.isMusl) "${pkgs.glibc}/lib/libnss_files.so.2";
+> diff --git a/pkgs/by-name/li/lincity/package.nix b/pkgs/by-name/li/lincity/package.nix
+> @@ -66,6 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    postPatch = ''
+>      sed -e 's@\[MPS_INFO_CHARS\]@[MPS_INFO_CHARS+8]@' -i mps.c -i mps.h
+> +
+> +    ${lib.optionalString stdenv.isDarwin ''
 
-@MatthewCroughan I doubt that. This is a very particular situation where quite literally the only thing that matters is whether "glibc" is the libc.
+Done, thank you!
