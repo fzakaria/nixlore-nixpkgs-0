@@ -1,42 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulletty: 0.1.8 -> 0.1.9
-Date: Fri, 17 Oct 2025 12:53:51 +0000
-Message-ID: <452921.patch.e2f67eb246cb@nixpkgs.nixlore.dev>
-In-Reply-To: <452921@nixpkgs.nixlore.dev>
-References: <452921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.105.06808 -> 1.105.16954
+Date: Fri, 17 Oct 2025 12:57:34 +0000
+Message-ID: <452801.c3415503849@nixpkgs.nixlore.dev>
+In-Reply-To: <452801@nixpkgs.nixlore.dev>
+References: <452801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452921/commits/e2f67eb246cb160dacbf358153dc5ab6d7b124ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452801#issuecomment-3415503849
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulletty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bulletty/package.nix b/pkgs/by-name/bu/bulletty/package.nix
-index 653592f22499..9251f04ed060 100644
---- a/pkgs/by-name/bu/bulletty/package.nix
-+++ b/pkgs/by-name/bu/bulletty/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bulletty";
--  version = "0.1.8";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "CrociDB";
-     repo = "bulletty";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MVXz3ozAL26EYWAsarFbRR0cmAtaRpxcQROsLye56yE=";
-+    hash = "sha256-fNMUdZ5WoDUVShiKl4pitkcOlHYTKXUVfiAHVqpdWmo=";
-   };
- 
--  cargoHash = "sha256-Q9h9VUTeFvP6pkQKj7y2pKVpoeg1hyoAbXMhAaO5zh8=";
-+  cargoHash = "sha256-ZdJtFPEjPDQSUEtdPv3uIH44wa6mGPzm/KRp5VTOb1Y=";
- 
-   # perl is required for bulletty package build for openssl
-   nativeBuildInputs = with pkgs; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452801 -p vscodium -p nixosTests.vscodium`
+Commit: [`787081e932f20b668a4b6692fd901f84c8f10d08`](https://github.com/NixOS/nixpkgs/commit/787081e932f20b668a4b6692fd901f84c8f10d08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/787081e932f20b668a4b6692fd901f84c8f10d08..pull/452801/head))
+Merge: [`458fb2f5341b40fbc69aa6ebaec5c0c9cb6ded99`](https://github.com/NixOS/nixpkgs/commit/458fb2f5341b40fbc69aa6ebaec5c0c9cb6ded99)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18593169768
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.vscodium.wayland
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.vscodium.xorg
+
+  :white_check_mark: 1 package built:
+
+- vscodium
+
+---
+
+Error logs: `x86_64-linux`
+
+nixosTests.vscodium.wayland
+<pre>  File &quot;/nix/store/8cydwk6gq6d948n95h9bddvx98wq4mql-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/machine/__init__.py&quot;, line 956, in get_screen_text_variants
+    with self._managed_screenshot() as screenshot_path:
+         ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/62fdlzq1x1ak2lsxp4ij7ip5k9nia3hc-python3-3.13.7/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
+    return next(self.gen)
+  File &quot;/nix/store/8cydwk6gq6d948n95h9bddvx98wq4mql-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/machine/__init__.py&quot;, line 846, in _managed_screenshot
+    self.send_monitor_command(f&quot;screendump {screenshot_path}&quot;)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/8cydwk6gq6d948n95h9bddvx98wq4mql-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/machine/__init__.py&quot;, line 323, in send_monitor_command
+    self.run_callbacks()
+    ~~~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/8cydwk6gq6d948n95h9bddvx98wq4mql-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/machine/__init__.py&quot;, line 1250, in run_callbacks
+    callback()
+    ~~~~~~~~^^
+  File &quot;/nix/store/8cydwk6gq6d948n95h9bddvx98wq4mql-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/driver.py&quot;, line 306, in check_polling_conditions
+    condition.maybe_raise()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/8cydwk6gq6d948n95h9bddvx98wq4mql-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/polling_condition.py&quot;, line 66, in maybe_raise
+    raise PollingConditionError(self.status_message(False))
+test_driver.polling_condition.PollingConditionError: Polling condition failed: codium_running</pre>
