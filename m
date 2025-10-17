@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: fix hash after upstream tag was moved
-Date: Fri, 17 Oct 2025 23:08:26 +0000
-Message-ID: <453051.merged.1760742506@nixpkgs.nixlore.dev>
-In-Reply-To: <453051@nixpkgs.nixlore.dev>
-References: <453051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefect: 3.4.23 -> 3.4.24
+Date: Fri, 17 Oct 2025 23:10:13 +0000
+Message-ID: <452989.merged.1760742613@nixpkgs.nixlore.dev>
+In-Reply-To: <452989@nixpkgs.nixlore.dev>
+References: <452989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452989
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26a926bff39d4e34b2fec441d4bd20eb6303f1a2.
+Merged into master as 9fce632b72cce4fe9f66de6a7851178a244455d5.
