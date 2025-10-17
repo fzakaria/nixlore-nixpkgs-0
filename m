@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dart: 3.9.3 -> 3.9.4
-Date: Fri, 17 Oct 2025 15:14:12 +0000
-Message-ID: <449364.closed.1760714052@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 15:14:15 +0000
+Message-ID: <449364.reopened.1760714055@nixpkgs.nixlore.dev>
 In-Reply-To: <449364@nixpkgs.nixlore.dev>
 References: <449364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
