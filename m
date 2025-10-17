@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.random-user-agent: remove
-Date: Fri, 17 Oct 2025 17:44:41 +0000
-Message-ID: <452990.c3416507368@nixpkgs.nixlore.dev>
-In-Reply-To: <452990@nixpkgs.nixlore.dev>
-References: <452990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: 0.3.13 -> 0.3.14
+Date: Fri, 17 Oct 2025 17:44:57 +0000
+Message-ID: <452981.r3351301689@nixpkgs.nixlore.dev>
+In-Reply-To: <452981@nixpkgs.nixlore.dev>
+References: <452981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452990#issuecomment-3416507368
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452981#pullrequestreview-3351301689
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would add `fake-useragent` for now
+Approved.
 
-It's best to open an upstream PR for that change and then use `fetchpatch`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
