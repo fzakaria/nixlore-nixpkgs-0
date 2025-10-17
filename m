@@ -1,34 +1,19 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nushell: 0.107.0 -> 0.108.0
-Date: Fri, 17 Oct 2025 14:42:56 +0000
-Message-ID: <452687.c3415889557@nixpkgs.nixlore.dev>
-In-Reply-To: <452687@nixpkgs.nixlore.dev>
-References: <452687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkb-switch-i3: fix build with cmake4
+Date: Fri, 17 Oct 2025 14:45:15 +0000
+Message-ID: <452722.r3350689578@nixpkgs.nixlore.dev>
+In-Reply-To: <452722@nixpkgs.nixlore.dev>
+References: <452722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687#issuecomment-3415889557
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452722#pullrequestreview-3350689578
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 452687`
-Commit: `904611e9ce8f67f8a79d6e69438ea1e28bec5610`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-- nushellPlugins.skim
-- tests.pkgs-lib
-- tests.writers.simple.nu
+Reviewed-by: iedame <iedame@users.noreply.github.com>
