@@ -1,55 +1,34 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zeyple: patch deprecated python stdlib feature
-Date: Fri, 17 Oct 2025 18:44:42 +0000
-Message-ID: <453011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zeyple: add missing pre/post hooks
+Date: Fri, 17 Oct 2025 18:44:43 +0000
+Message-ID: <453011.patch.0f58a0e06dac@nixpkgs.nixlore.dev>
+In-Reply-To: <453011@nixpkgs.nixlore.dev>
+References: <453011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453011/commits/0f58a0e06dac78ffd3813af83b8e8d4b1aaf8bc5
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/infertux/zeyple/issues/76
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ze/zeyple/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453011
-base-commit: 497db84afb40314f86be9e640891a657df9f1570
+diff --git a/pkgs/by-name/ze/zeyple/package.nix b/pkgs/by-name/ze/zeyple/package.nix
+index 7bf788f6ea8d..7e72eae1652e 100644
+--- a/pkgs/by-name/ze/zeyple/package.nix
++++ b/pkgs/by-name/ze/zeyple/package.nix
+@@ -19,7 +19,11 @@ python3Packages.buildPythonApplication {
+ 
+   propagatedBuildInputs = [ python3Packages.gpgme ];
+   installPhase = ''
++    runHook preInstall
++
+     install -Dm755 $src/zeyple/zeyple.py $out/bin/zeyple
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
