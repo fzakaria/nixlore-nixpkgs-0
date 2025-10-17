@@ -1,59 +1,107 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0; parmmg: 1.4.0-unstable-2024-04-22 -> 1.5.0
-Date: Fri, 17 Oct 2025 20:40:17 +0000
-Message-ID: <453036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0
+Date: Fri, 17 Oct 2025 20:40:18 +0000
+Message-ID: <453036.patch.7997be85a28f@nixpkgs.nixlore.dev>
+In-Reply-To: <453036@nixpkgs.nixlore.dev>
+References: <453036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036/commits/7997be85a28f51c8fc295238625ce9e5d3eddad6
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mmg/parmmg mainly used by freefem/elmerfem
-
-upgrade to lateset release fix build with cmake4
-
-IMO, mmg/parmmg should make vtk the private interface. However, that's beyond my scope.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mm/mmg/package.nix | 59 +++++++++++++++++++++++----------
+ 1 file changed, 41 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453036
-base-commit: 1f71fe342fb95f3ad1e06e31f62abc1cc4122a18
+diff --git a/pkgs/by-name/mm/mmg/package.nix b/pkgs/by-name/mm/mmg/package.nix
+index f9587f9670f5..5ee5814cfd14 100644
+--- a/pkgs/by-name/mm/mmg/package.nix
++++ b/pkgs/by-name/mm/mmg/package.nix
+@@ -1,43 +1,66 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
+   fetchFromGitHub,
+-  unstableGitUpdater,
+   cmake,
+   perl,
++  scotch,
++  vtk,
++  withVtk ? false,
++  testers,
+ }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mmg";
+-  version = "5.7.3-unstable-2024-05-31";
++  version = "5.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MmgTools";
+     repo = "mmg";
+-    rev = "5a73683f84fe422031921bef4ced8905d8b9eb7e";
+-    hash = "sha256-8m4iDsJdjlzuXatfIIZCY8RgrEp4BQihhmQfytu8aaU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jiOScvzyO+bN2wYwcQmWhLkLSkTWVplMrXKRFttGisw=";
+   };
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++
++  postPatch = ''
++    patchShebangs --build scripts
++  '';
+ 
+   nativeBuildInputs = [
+     cmake
+-    perl
++    perl # required for generating fortran headers
+   ];
+ 
+-  preConfigure = ''
+-    patchShebangs ./
+-  '';
++  propagatedBuildInputs = [
++    scotch
++  ]
++  ++ lib.optional withVtk vtk;
+ 
+   cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS:BOOL=TRUE"
+-    "-DMMG_INSTALL_PRIVATE_HEADERS=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "MMG_INSTALL_PRIVATE_HEADERS" true) # required by downstream parmmg
++    (lib.cmakeBool "USE_ELAS" false)
++    (lib.cmakeBool "USE_SCOTCH" true)
++    (lib.cmakeBool "USE_VTK" withVtk)
++    (lib.cmakeBool "PMMG_CALL" vtk.mpiSupport)
+   ];
+ 
+-  meta = with lib; {
++  passthru.tests = {
++    cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "mmg" ];
++      package = finalAttrs.finalPackage;
++    };
++  };
++
++  meta = {
+     description = "Open source software for bidimensional and tridimensional remeshing";
+     homepage = "http://www.mmgtools.org/";
+-    platforms = platforms.unix;
+-    license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ mkez ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ mkez ];
+   };
+-}
++})
