@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-mermaid: 0.16.0 -> 0.16.2
-Date: Fri, 17 Oct 2025 13:41:14 +0000
-Message-ID: <452932.patch.afd39ffbac70@nixpkgs.nixlore.dev>
-In-Reply-To: <452932@nixpkgs.nixlore.dev>
-References: <452932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.105.06808 -> 1.105.16954
+Date: Fri, 17 Oct 2025 13:42:36 +0000
+Message-ID: <452801.c3415680343@nixpkgs.nixlore.dev>
+In-Reply-To: <452801@nixpkgs.nixlore.dev>
+References: <452801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452932/commits/afd39ffbac700ed696fdee83842309302cae4c4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452801#issuecomment-3415680343
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook-mermaid/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://hydra.nixos.org/build/310133294/nixlog/1:
+```
+wayland # [   12.613531] systemd-coredump[964]: Process 825 (.cage-wrapped) of user 1000 dumped core.
+```
+Reverting 1999606c8ce9812841cbf6f3cd98c05de73679d9 ("cage: 0.2.0 -> 0.2.1", cc @alyssais) seems to unbreak the `nixosTests.vscodium.wayland` failure.
 
-diff --git a/pkgs/by-name/md/mdbook-mermaid/package.nix b/pkgs/by-name/md/mdbook-mermaid/package.nix
-index c9ed04e07dd7..82f8b291c839 100644
---- a/pkgs/by-name/md/mdbook-mermaid/package.nix
-+++ b/pkgs/by-name/md/mdbook-mermaid/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-mermaid";
--  version = "0.16.0";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "badboy";
-     repo = "mdbook-mermaid";
-     tag = "v${version}";
--    hash = "sha256-Zn8jMlohSGlQFyKCUscS/jMiOU8kVzLva0GpHCMeOXc=";
-+    hash = "sha256-RbicO3TN7cnfm71OdsVbehgA5LJ1EHE26nXg0Gh1U6o=";
-   };
- 
--  cargoHash = "sha256-AgFSsEDtOE4HKhJbqC0y0R5G79jHksEnhKd5/humaK0=";
-+  cargoHash = "sha256-WMPk/UPNfNXjJKUcczbQPOy9bwy2ZSR5DPmvwtcJ5ys=";
- 
-   meta = {
-     description = "Preprocessor for mdbook to add mermaid.js support";
+https://github.com/user-attachments/assets/6f761c63-4015-479b-a1c7-faf9b33199c7
+
+Since this is already failing [on Hydra](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.vscodium.wayland.x86_64-linux) I think I will not block on merging this...
