@@ -1,121 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
-Date: Fri, 17 Oct 2025 18:55:53 +0000
-Message-ID: <452792.c3416722995@nixpkgs.nixlore.dev>
-In-Reply-To: <452792@nixpkgs.nixlore.dev>
-References: <452792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-17 -> GE-Proton10-19
+Date: Fri, 17 Oct 2025 18:57:15 +0000
+Message-ID: <453012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#issuecomment-3416722995
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #451650.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 452792`
-Commit: [`eb4545fe9104bc1065131e7958b0187e0f1c67b4`](https://github.com/NixOS/nixpkgs/commit/eb4545fe9104bc1065131e7958b0187e0f1c67b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb4545fe9104bc1065131e7958b0187e0f1c67b4..pull/452792/head))
-Merge: [`ba8d85d0ab61309d6875ea58a509e016693cd10c`](https://github.com/NixOS/nixpkgs/commit/ba8d85d0ab61309d6875ea58a509e016693cd10c)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600616252
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- croncpp
-- dragonflydb
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.meta-memcache
-- python312Packages.meta-memcache-socket
-- python312Packages.meta-memcache-socket.dist
-- python312Packages.meta-memcache.dist
-- python312Packages.uhashring
-- python312Packages.uhashring.dist
-- python313Packages.meta-memcache
-- python313Packages.meta-memcache-socket
-- python313Packages.meta-memcache-socket.dist
-- python313Packages.meta-memcache.dist
-- python313Packages.uhashring
-- python313Packages.uhashring.dist
-- tests.pkgs-lib
-- uni-algo
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- croncpp
-- dragonflydb
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.meta-memcache
-- python312Packages.meta-memcache-socket
-- python312Packages.meta-memcache-socket.dist
-- python312Packages.meta-memcache.dist
-- python312Packages.uhashring
-- python312Packages.uhashring.dist
-- python313Packages.meta-memcache
-- python313Packages.meta-memcache-socket
-- python313Packages.meta-memcache-socket.dist
-- python313Packages.meta-memcache.dist
-- python313Packages.uhashring
-- python313Packages.uhashring.dist
-- tests.pkgs-lib
-- uni-algo
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- croncpp
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.meta-memcache
-- python312Packages.meta-memcache-socket
-- python312Packages.meta-memcache-socket.dist
-- python312Packages.meta-memcache.dist
-- python312Packages.uhashring
-- python312Packages.uhashring.dist
-- python313Packages.meta-memcache
-- python313Packages.meta-memcache-socket
-- python313Packages.meta-memcache-socket.dist
-- python313Packages.meta-memcache.dist
-- python313Packages.uhashring
-- python313Packages.uhashring.dist
-- tests.pkgs-lib
-- uni-algo
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- croncpp
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.meta-memcache
-- python312Packages.meta-memcache-socket
-- python312Packages.meta-memcache-socket.dist
-- python312Packages.meta-memcache.dist
-- python312Packages.uhashring
-- python312Packages.uhashring.dist
-- python313Packages.meta-memcache
-- python313Packages.meta-memcache-socket
-- python313Packages.meta-memcache-socket.dist
-- python313Packages.meta-memcache.dist
-- python313Packages.uhashring
-- python313Packages.uhashring.dist
-- tests.pkgs-lib
-- uni-algo
+GitHub: https://github.com/NixOS/nixpkgs/pull/453012
+base-commit: 81b927b14b7b3988334d5282ef9cba802e193fe1
