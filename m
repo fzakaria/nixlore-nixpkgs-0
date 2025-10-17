@@ -1,27 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lenovo-legion: use unstable update script; build with qt6
-Date: Fri, 17 Oct 2025 14:40:11 +0000
-Message-ID: <452491.rc2440256230@nixpkgs.nixlore.dev>
-In-Reply-To: <452491.rc2435632583@nixpkgs.nixlore.dev>
-References: <452491@nixpkgs.nixlore.dev> <452491.rc2435632583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laravel: 5.20.0 -> 5.21.0
+Date: Fri, 17 Oct 2025 15:02:53 +0000
+Message-ID: <452518.c3415954642@nixpkgs.nixlore.dev>
+In-Reply-To: <452518@nixpkgs.nixlore.dev>
+References: <452518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452491#discussion_r2440256230
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452518#issuecomment-3415954642
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-> @@ -4,12 +4,14 @@
-> [...]
-> +  qtbase,
->  }:
->  
->  python3.pkgs.buildPythonApplication rec {
->    pname = "lenovo-legion-app";
-> -  version = "0.0.21-unstable-2025-07-11";
-> -  format = "setuptools";
-> +  version = "0.0.20-unstable-2025-07-11";
-
-No problem.
+@heisfer I see you have not accepted the invitation to the NixOS org, when you became a maintainer and thus can't be requested for review properly. Also you're missing some of the privileges that maintainers get (closing issues and PRs etc. - triage rights). Please consider asking for another invite, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers how to.
