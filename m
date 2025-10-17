@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/46] python312Packages.mypy-boto3-memorydb: 1.40.46 -> 1.40.54
-Date: Fri, 17 Oct 2025 10:32:57 +0000
-Message-ID: <452888.patch.2cdee42588e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/46] python312Packages.mypy-boto3-migrationhub-config: 1.40.19 -> 1.40.54
+Date: Fri, 17 Oct 2025 10:32:58 +0000
+Message-ID: <452888.patch.ad8294c762c5@nixpkgs.nixlore.dev>
 In-Reply-To: <452888@nixpkgs.nixlore.dev>
 References: <452888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452888/commits/2cdee42588e20ba2f512e15f9fc1251bbd674efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452888/commits/ad8294c762c59de7dfd0587b9e01ac36a1bff178
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index fa958d4e9543..d030bfbf8a77 100644
+index d030bfbf8a77..6aeb1c840db1 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -897,8 +897,8 @@ in
-       "sha256-pDcksj0s3L+AKKXDe9fmcYxDdQDa5uVdbtJLGSvW0X0=";
+@@ -917,8 +917,8 @@ in
+       "sha256-SVy3+tok3qsJv76TiaOIPVSnJiGxfuPgAYT+bi3Kxss=";
  
-   mypy-boto3-memorydb =
--    buildMypyBoto3Package "memorydb" "1.40.46"
--      "sha256-3es+4YZbr+k3NgCoBdgrMwXVe/jH6cV7Lo2Fq3MZsJw=";
-+    buildMypyBoto3Package "memorydb" "1.40.54"
-+      "sha256-f/tGLKRnpzMDLAzQH1W7sUjGljb04Ws5Tidh8lL0pWE=";
+   mypy-boto3-migrationhub-config =
+-    buildMypyBoto3Package "migrationhub-config" "1.40.19"
+-      "sha256-uxtinLEnvT6+BS2xAMiD8GsfQOEUTp0pTKQdxBx8yc8=";
++    buildMypyBoto3Package "migrationhub-config" "1.40.54"
++      "sha256-djL6fA1ekMWn1Alc3mchrdydGCkVXsDtKNc/fG4xGL0=";
  
-   mypy-boto3-meteringmarketplace =
-     buildMypyBoto3Package "meteringmarketplace" "1.40.0"
+   mypy-boto3-migrationhuborchestrator =
+     buildMypyBoto3Package "migrationhuborchestrator" "1.40.0"
