@@ -1,31 +1,19 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {gpclient,gpauth}: add darwin support
-Date: Fri, 17 Oct 2025 01:46:48 +0000
-Message-ID: <452228.rc2437997031@nixpkgs.nixlore.dev>
-In-Reply-To: <452228.patch.7bf963ef1f01@nixpkgs.nixlore.dev>
-References: <452228@nixpkgs.nixlore.dev> <452228.patch.7bf963ef1f01@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 01:47:07 +0000
+Message-ID: <452228.r3347677584@nixpkgs.nixlore.dev>
+In-Reply-To: <452228@nixpkgs.nixlore.dev>
+References: <452228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452228#discussion_r2437997031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452228#pullrequestreview-3347677584
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
-> @@ -43,14 +46,11 @@ rustPlatform.buildRustPackage rec {
-> [...]
->        binary-eater
->        m1dugh
->      ];
-> -    platforms = [
-> -      "aarch64-linux"
-> -      "x86_64-linux"
-> -    ];
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+Approved.
 
-Just a nitpick:
+Diff LGTM
 
-```suggestion
-    platforms = with lib.platforms; linux ++ darwin;
-```
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
