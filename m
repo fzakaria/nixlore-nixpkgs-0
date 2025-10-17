@@ -1,19 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 3.3.2 -> 3.3.3
-Date: Fri, 17 Oct 2025 07:02:16 +0000
-Message-ID: <446744.r3348581788@nixpkgs.nixlore.dev>
-In-Reply-To: <446744@nixpkgs.nixlore.dev>
-References: <446744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] filezilla: 3.68.1 -> 3.69.3 ; libfilezilla: 0.49.0 -> 0.51.1 ; both: add iedame to maintainers
+Date: Fri, 17 Oct 2025 13:16:53 +0000
+Message-ID: <446649.c3415589692@nixpkgs.nixlore.dev>
+In-Reply-To: <446649@nixpkgs.nixlore.dev>
+References: <446649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446744#pullrequestreview-3348581788
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446649#issuecomment-3415589692
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Built and tested on aarch64-darwin.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5956
