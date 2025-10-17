@@ -1,35 +1,31 @@
 From: "Francesco Zanini" <francesco@zanini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] soapysdr-with-plugins: split linux-only plugins
-Date: Fri, 17 Oct 2025 15:47:33 +0000
-Message-ID: <452963.patch.6c6fc51ae9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libbladeRF: fix build on darwin
+Date: Fri, 17 Oct 2025 15:47:34 +0000
+Message-ID: <452963.patch.4e9fd819e20e@nixpkgs.nixlore.dev>
 In-Reply-To: <452963@nixpkgs.nixlore.dev>
 References: <452963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963/commits/6c6fc51ae9f628cedb3da5fa5e412f5c54b94615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963/commits/4e9fd819e20e59b4daf99ff21a87d4ce6e16590b
 X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow clean-build of soapysdr-with-plugins on Darwin.
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libbladeRF/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f38323f85cb8..ffd5aad353fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8593,8 +8593,10 @@ with pkgs;
-       soapyplutosdr
-       soapyremote
-       soapyrtlsdr
-+    ]
-+    ++ (lib.optionals stdenv.hostPlatform.isLinux [
-       soapyuhd
--    ];
-+    ]);
+diff --git a/pkgs/by-name/li/libbladeRF/package.nix b/pkgs/by-name/li/libbladeRF/package.nix
+index 4ae2c179ad30..c1c6af08ebb3 100644
+--- a/pkgs/by-name/li/libbladeRF/package.nix
++++ b/pkgs/by-name/li/libbladeRF/package.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
++    NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable -Wno-error=tautological-overlap-compare";
    };
  
-   spandsp = callPackage ../development/libraries/spandsp { };
+   hardeningDisable = [ "fortify" ];
