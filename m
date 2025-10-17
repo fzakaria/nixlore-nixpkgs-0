@@ -1,53 +1,55 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcpad: init at 7.6.0
-Date: Fri, 17 Oct 2025 18:44:12 +0000
-Message-ID: <452802.c3416690604@nixpkgs.nixlore.dev>
-In-Reply-To: <452802@nixpkgs.nixlore.dev>
-References: <452802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zeyple: patch deprecated python stdlib feature
+Date: Fri, 17 Oct 2025 18:44:42 +0000
+Message-ID: <453011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452802#issuecomment-3416690604
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453011
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See https://github.com/infertux/zeyple/issues/76
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 452802`
-Commit: [`34ba0ddc895882b2ee15312c9ff3b551f924c2f1`](https://github.com/NixOS/nixpkgs/commit/34ba0ddc895882b2ee15312c9ff3b551f924c2f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34ba0ddc895882b2ee15312c9ff3b551f924c2f1..pull/452802/head))
-Merge: [`dd6ab54e02155071356d8ad82b0f51f3bb648e43`](https://github.com/NixOS/nixpkgs/commit/dd6ab54e02155071356d8ad82b0f51f3bb648e43)
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600614148
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- calcpad
-- tests.pkgs-lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- calcpad
-- tests.pkgs-lib
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tests.pkgs-lib
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tests.pkgs-lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/453011
+base-commit: 497db84afb40314f86be9e640891a657df9f1570
