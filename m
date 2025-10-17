@@ -1,40 +1,40 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.formats.plist: don't test path
-Date: Fri, 17 Oct 2025 13:46:31 +0000
-Message-ID: <452934.patch.6f8bb63800f7@nixpkgs.nixlore.dev>
-In-Reply-To: <452934@nixpkgs.nixlore.dev>
-References: <452934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 141.0.7390.76-1 -> 141.0.7390.107-1
+Date: Fri, 17 Oct 2025 13:46:42 +0000
+Message-ID: <452930.r3350450391@nixpkgs.nixlore.dev>
+In-Reply-To: <452930@nixpkgs.nixlore.dev>
+References: <452930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452934/commits/6f8bb63800f74c41c4421f950e2aca40fcef1f72
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452930#pullrequestreview-3350450391
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference: https://hydra.nixos.org/build/310233987/nixlog/1/tail
----
- pkgs/pkgs-lib/tests/formats.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 12fbd2ddd4cc..ccbda6b7086e 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -1034,7 +1034,6 @@ runBuildTests {
-           };
-         }
-       ];
--      path = ./testfile;
-     };
-     expected = ''
-       <?xml version="1.0" encoding="UTF-8"?>
-@@ -1074,8 +1073,6 @@ runBuildTests {
-       ''\t''\t''\t</dict>
-       ''\t''\t</dict>
-       ''\t</array>
--      ''\t<key>path</key>
--      ''\t<string>${toString ./testfile}</string>
-       ''\t<key>str</key>
-       ''\t<string>foo</string>
-       ''\t<key>true</key>
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/jmjwkmhricwwcca8ppx7h9gvi7kh53dp-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452930`
+Commit: `0d2b1dc16fc69fd5dadc1004bf35472638d279d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tests.devShellTools.nixos
+- tests.devShellTools.unstructuredDerivationInputEnv
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
