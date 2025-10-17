@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workrave: 1.10.53 -> 1.10.54
-Date: Fri, 17 Oct 2025 00:46:26 +0000
-Message-ID: <452771.patch.1bbc50aea145@nixpkgs.nixlore.dev>
-In-Reply-To: <452771@nixpkgs.nixlore.dev>
-References: <452771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] forgejo: fix `checkPhase` regression
+Date: Fri, 17 Oct 2025 00:50:34 +0000
+Message-ID: <452772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452771/commits/1bbc50aea145c237dba44f22fccc548241785b13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452772
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/workrave/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes a regression introduced in #452623 (5de92a8b79f3e0c3fcf75de3c7b6e5e38890732f).
 
-diff --git a/pkgs/by-name/wo/workrave/package.nix b/pkgs/by-name/wo/workrave/package.nix
-index 1a84f57c656f..9a5c7ffc7d6d 100644
---- a/pkgs/by-name/wo/workrave/package.nix
-+++ b/pkgs/by-name/wo/workrave/package.nix
-@@ -33,13 +33,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "workrave";
--  version = "1.10.53";
-+  version = "1.10.54";
- 
-   src = fetchFromGitHub {
-     repo = "workrave";
-     owner = "rcaelers";
-     rev = "v" + lib.concatStringsSep "_" (lib.splitVersion version);
--    sha256 = "sha256-Dt0KY6nchcGZLyiUGGS4pnVagreIhuQpSq2DdvWqtn8=";
-+    sha256 = "sha256-pbMkzwxgKc4vjFhBeOf513hFytYiTPST19L8Nq4CVTg=";
-   };
- 
-   nativeBuildInputs = [
+Forgejo v13 made the `GO_TEST_PACKAGES` variable lazy in [1], which causes our custom `show-backend-tests` `make` target to return an empty string, which in turn causes our `checkPhase` to not run a single `go` test.
+
+To fix this, we need to slightly modify our custom make target to reference the newly introduced `compute-go-test-packages` target as a dependency.
+
+[1]: https://codeberg.org/forgejo/forgejo/pulls/9208
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452772
+base-commit: c69325956f91b4de3a4ef17abe15b717fca75dec
