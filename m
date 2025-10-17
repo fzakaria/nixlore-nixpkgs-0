@@ -1,101 +1,15 @@
-From: "DannyDannyDanny" <dth@taiga.ai>
+From: "DannyDannyDanny" <DannyDannyDanny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fix: alphabetize order + add trailingg newline
-Date: Fri, 17 Oct 2025 16:56:16 +0000
-Message-ID: <452982.patch.b92c3365c9ab@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/6]_Merge_remote-tracking_branch_'upstream/master'_into?= =?utf-8?q?_love-darwin-fix-u=E2=80=A6?=
+Date: Fri, 17 Oct 2025 16:56:17 +0000
+Message-ID: <452982.patch.916f83b60f4a@nixpkgs.nixlore.dev>
 In-Reply-To: <452982@nixpkgs.nixlore.dev>
 References: <452982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452982/commits/b92c3365c9ab92e2d040269314649d830d653e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452982/commits/916f83b60f4af9d17ed5fbb3d37935e187d383c1
 X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/love/11.nix | 50 +++++++++++------------
- 1 file changed, 25 insertions(+), 25 deletions(-)
-
-diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
-index ecb230122d24..5bffd914ed39 100644
---- a/pkgs/development/interpreters/love/11.nix
-+++ b/pkgs/development/interpreters/love/11.nix
-@@ -1,26 +1,26 @@
- {
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  pkg-config,
-   SDL2,
--  openal,
--  luajit,
--  lua5_1,
--  freetype,
--  physfs,
--  libmodplug,
--  mpg123,
--  libvorbis,
--  libogg,
--  libtheora,
-   cmake,
-+  fetchFromGitHub,
-+  lib,
-   libjpeg,
-+  libmodplug,
-+  libogg,
-   libpng,
-+  libtheora,
-+  libvorbis,
-   libwebp,
-+  lua5_1,
-+  luajit,
-   mesa,
-+  mpg123,
-+  openal,
-+  physfs,
-+  pkg-config,
-+  stdenv,
-   xorg,
-   zlib,
-+  freetype,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -41,20 +41,20 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    zlib
--    libpng
--    libjpeg
--    libwebp
--    freetype
--    physfs
--    openal
-     SDL2
--    libvorbis
-+    freetype
-+    libjpeg
-+    libmodplug
-     libogg
-+    libpng
-     libtheora
--    libmodplug
--    mpg123
-+    libvorbis
-+    libwebp
-     lua5_1
-+    mpg123
-+    openal
-+    physfs
-+    zlib
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     mesa
-@@ -138,4 +138,4 @@ stdenv.mkDerivation rec {
-       dannydannydanny
-     ];
-   };
--}
-\ No newline at end of file
-+}
+[nixlore: commit 916f83b60f4af9d17ed5fbb3d37935e187d383c1 is a merge and has no patch of its own.]
