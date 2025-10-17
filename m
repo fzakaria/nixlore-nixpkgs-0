@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcdr: 2.3.2 -> 2.3.3
-Date: Fri, 17 Oct 2025 17:47:33 +0000
-Message-ID: <452944.r3351309678@nixpkgs.nixlore.dev>
-In-Reply-To: <452944@nixpkgs.nixlore.dev>
-References: <452944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.9.24 -> 2025.10.15
+Date: Fri, 17 Oct 2025 17:48:30 +0000
+Message-ID: <452949.r3351311852@nixpkgs.nixlore.dev>
+In-Reply-To: <452949@nixpkgs.nixlore.dev>
+References: <452949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452944#pullrequestreview-3351309678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452949#pullrequestreview-3351311852
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
