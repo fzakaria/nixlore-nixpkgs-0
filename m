@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-09-30 -> 0-unstable-2025-10-17
+Subject: Re: [PATCH 0/1] libretro.vba-m: 0-unstable-2024-10-21 -> 0-unstable-2025-10-17
 Date: Fri, 17 Oct 2025 09:03:37 +0000
-Message-ID: <452814.merged.1760691817@nixpkgs.nixlore.dev>
-In-Reply-To: <452814@nixpkgs.nixlore.dev>
-References: <452814@nixpkgs.nixlore.dev>
+Message-ID: <452842.merged.1760691817@nixpkgs.nixlore.dev>
+In-Reply-To: <452842@nixpkgs.nixlore.dev>
+References: <452842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452842
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3022f58d97c8020eda939c96c91ceb7886ced019.
+Merged into master as efade40408b2de8879abfbba8a2f98c4ddeb6309.
