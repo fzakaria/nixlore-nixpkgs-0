@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luwen: 0.7.13 -> 0.7.14
-Date: Fri, 17 Oct 2025 19:39:27 +0000
-Message-ID: <453025.patch.2e4ae00a23c5@nixpkgs.nixlore.dev>
-In-Reply-To: <453025@nixpkgs.nixlore.dev>
-References: <453025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
+Date: Fri, 17 Oct 2025 19:40:10 +0000
+Message-ID: <452978.rc2441052048@nixpkgs.nixlore.dev>
+In-Reply-To: <452978.patch.c63c673e9988@nixpkgs.nixlore.dev>
+References: <452978@nixpkgs.nixlore.dev> <452978.patch.c63c673e9988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453025/commits/2e4ae00a23c524ff0b0f11366cb61118baebcd1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978#discussion_r2441052048
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luwen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/steel-language-server/package.nix b/pkgs/by-name/st/steel-language-server/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    maintainers = with lib.maintainers; [
+> +      HeitorAugustoLN
+> +      higherorderlogic
+> +    ];
+> +    mainProgram = "steel-language-server";
+> +    platforms = lib.platforms.unix;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +  };
 
-diff --git a/pkgs/by-name/lu/luwen/package.nix b/pkgs/by-name/lu/luwen/package.nix
-index 545910442f5a..0a075faf559e 100644
---- a/pkgs/by-name/lu/luwen/package.nix
-+++ b/pkgs/by-name/lu/luwen/package.nix
-@@ -6,13 +6,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "luwen";
--  version = "0.7.13";
-+  version = "0.7.14";
- 
-   src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "luwen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2l+rcWP9Ms0bvvSvZIA4DjH6bIloQGxzRTE1ShP6hEE=";
-+    hash = "sha256-KhkABISkR37MjEwgroVtywYNCxgfwXyM5LG2CIJhu3M=";
-   };
- 
-   postUnpack = ''
+```suggestion
+  meta = steel.meta // {
+    description = "Steel language server";
+    mainProgram = "steel-language-server";
+    # If you don't want to be a maintainer of steel
+    # maintainers = steel.meta.maintainers ++ [ lib.maintainers.higherorderlogic ];
+  };
+```
