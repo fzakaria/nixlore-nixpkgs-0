@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] capstone_4, edb: fix build failure with cmake 4
-Date: Fri, 17 Oct 2025 17:46:12 +0000
-Message-ID: <452783.c3416511052@nixpkgs.nixlore.dev>
-In-Reply-To: <452783@nixpkgs.nixlore.dev>
-References: <452783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.3.0 -> 0.4.0
+Date: Fri, 17 Oct 2025 17:46:25 +0000
+Message-ID: <452784.merged.1760723185@nixpkgs.nixlore.dev>
+In-Reply-To: <452784@nixpkgs.nixlore.dev>
+References: <452784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452783#issuecomment-3416511052
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452784
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The question must be raised - is there any need for `capstone_4` any more? It's only reverse dependencies seem to be its own python library.
+Merged into master as af1be99225bf296c6cec871ffbef8c2adc129473.
