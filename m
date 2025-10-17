@@ -1,15 +1,15 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use default python3 for kluctl
-Date: Fri, 17 Oct 2025 16:03:21 +0000
-Message-ID: <452519.c3416170859@nixpkgs.nixlore.dev>
-In-Reply-To: <452519@nixpkgs.nixlore.dev>
-References: <452519@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.visitors:_20250212_=E2=86=92_2025?= =?utf-8?q?1010?=
+Date: Fri, 17 Oct 2025 17:02:01 +0000
+Message-ID: <452475.merged.1760720521@nixpkgs.nixlore.dev>
+In-Reply-To: <452475@nixpkgs.nixlore.dev>
+References: <452475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452519#issuecomment-3416170859
-X-GitHub-Login: Lillecarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452475
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into adding a test that calls kluctl render to make sure that the Jinja version kluctl bundles is compatible. Thanks for the feedback. (I do think it's pretty silly considering Jinja2 is pure Python, so it won't be high on the list)
+Merged into master as 56b6bf96d187335571d1580ec3686a482ae7d6fa.
