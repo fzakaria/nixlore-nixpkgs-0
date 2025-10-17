@@ -1,76 +1,57 @@
-From: "mksafavi" <mksafavi@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rar: generate manpage from rar.txt
-Date: Fri, 17 Oct 2025 21:25:59 +0000
-Message-ID: <453045.patch.ba269f70bcbe@nixpkgs.nixlore.dev>
-In-Reply-To: <453045@nixpkgs.nixlore.dev>
-References: <453045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.optimistix: 0.0.10 -> 0.0.11
+Date: Fri, 17 Oct 2025 21:26:14 +0000
+Message-ID: <453046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045/commits/ba269f70bcbef87f55c9f868d08c5862aa885de9
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453046
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rar/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rar/package.nix b/pkgs/by-name/ra/rar/package.nix
-index 55f220a9f398..c8ff6a36e996 100644
---- a/pkgs/by-name/ra/rar/package.nix
-+++ b/pkgs/by-name/ra/rar/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   autoPatchelfHook,
-   installShellFiles,
-+  perl,
- }:
- 
- let
-@@ -24,11 +25,6 @@ let
-       hash = "sha256-Wzp5Izpc4usNldBEb3OZCeNyByTTJegoxbDD8HNnCPo=";
-     };
-   };
--  manSrc = fetchurl {
--    url = "https://aur.archlinux.org/cgit/aur.git/plain/rar.1?h=rar&id=8e39a12e88d8a3b168c496c44c18d443c876dd10";
--    name = "rar.1";
--    hash = "sha256-93cSr9oAsi+xHUtMsUvICyHJe66vAImS2tLie7nt8Uw=";
--  };
- in
- stdenv.mkDerivation {
-   pname = "rar";
-@@ -44,9 +40,17 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     installShellFiles
-+    perl
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
- 
-+  postPatch = ''
-+    perl -0777 -i -pe 's/ ([\w .-]+\n) ~+\n/=head1 \U$1/g' rar.txt
-+    perl -0777 -i -pe 's/ (Copyrights)/=head1 \U$1/g;' rar.txt
-+    mv rar.txt rar.1.pod
-+    pod2man -c "RAR User's Manual" -n "RAR" -r "rar ${version}" -s 1 rar.1.pod > rar.1
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -54,14 +58,11 @@ stdenv.mkDerivation {
-     install -Dm755 default.sfx -t "$out/lib"
-     install -Dm644 {acknow.txt,license.txt} -t "$out/share/doc/rar"
-     install -Dm644 rarfiles.lst -t "$out/etc"
-+    installManPage rar.1
- 
-     runHook postInstall
-   '';
- 
--  postInstall = ''
--    installManPage ${manSrc}
--  '';
--
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
+## Things done
+
+Diff: https://github.com/patrick-kidger/optimistix/compare/v0.0.10...v0.0.11
+Changelog: https://github.com/patrick-kidger/optimistix/releases/tag/v0.0.11
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453046
+base-commit: c231242f00f120aa8523290fbfdbfdadd3818c66
