@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] posting: 2.9.1 -> 2.9.2
-Date: Fri, 17 Oct 2025 07:57:14 +0000
-Message-ID: <452852.patch.e2fdee19aa38@nixpkgs.nixlore.dev>
-In-Reply-To: <452852@nixpkgs.nixlore.dev>
-References: <452852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] mautrix-signal: 0.8.7 -> 25.10
+Date: Fri, 17 Oct 2025 07:57:59 +0000
+Message-ID: <452853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452852/commits/e2fdee19aa388a2fd638b987c01aa985f6fbcd19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452853
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/posting/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #452625.
 
-diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
-index 707e4c5bca3d..cf897cd5022a 100644
---- a/pkgs/by-name/po/posting/package.nix
-+++ b/pkgs/by-name/po/posting/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "posting";
--  version = "2.9.1";
-+  version = "2.9.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "darrenburns";
-     repo = "posting";
-     tag = version;
--    hash = "sha256-YaN7kuGRZ6UJTuf2vYDnIinyzMzsKDQEA4B5SmmggA4=";
-+    hash = "sha256-BX1D9XgBqRIfavDxAQH7mPP/dnayQu3xSSAF6/JSM54=";
-   };
- 
-   pythonRelaxDeps = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452853
+base-commit: 6f60478a36a1d6e5381172a1732dfe51bdd127bd
