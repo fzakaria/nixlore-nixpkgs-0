@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superhtml: 0.6.1 -> 0.6.2
-Date: Fri, 17 Oct 2025 14:03:30 +0000
-Message-ID: <452905.merged.1760709810@nixpkgs.nixlore.dev>
-In-Reply-To: <452905@nixpkgs.nixlore.dev>
-References: <452905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.71 -> 141.0.3537.85
+Date: Fri, 17 Oct 2025 14:04:29 +0000
+Message-ID: <452918.r3350527409@nixpkgs.nixlore.dev>
+In-Reply-To: <452918@nixpkgs.nixlore.dev>
+References: <452918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452905
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452918#pullrequestreview-3350527409
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0438149b933f1838c5cf72fe7fd652000fb9f9c0.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
