@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-reader: 0-unstable-2025-10-09 -> 0-unstable-2025-10-12
-Date: Fri, 17 Oct 2025 09:15:32 +0000
-Message-ID: <452871.patch.f15bf0ab8206@nixpkgs.nixlore.dev>
-In-Reply-To: <452871@nixpkgs.nixlore.dev>
-References: <452871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymc: 5.25.1 -> 5.26.0
+Date: Fri, 17 Oct 2025 09:23:55 +0000
+Message-ID: <452872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452871/commits/f15bf0ab82063e0fa0ba6b411b5d6406b9d9db4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452872
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-index 02f84e4ea9a1..f865177284e3 100644
---- a/pkgs/by-name/co/cosmic-reader/package.nix
-+++ b/pkgs/by-name/co/cosmic-reader/package.nix
-@@ -19,13 +19,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-reader";
--  version = "0-unstable-2025-10-09";
-+  version = "0-unstable-2025-10-12";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-reader";
--    rev = "8d02b136b0b558de09a2de0c99511a8bf0bb99cd";
--    hash = "sha256-ldmrn2R6gZ+heXARqsMShWCDazH8MGA9Rm2M65T1aqI=";
-+    rev = "35bf8c556bbff415e1149d7cbf267d2b6ff6f300";
-+    hash = "sha256-721Y1VbBPWMXcH8rt5AyO2GFV1Q70kHnG4TAPmeX414=";
-   };
- 
-   cargoHash = "sha256-4ofAtZN3FpYwNahinldALbdEJA5lDwa+CUsVIISnSTc=";
+## Things done
+
+Diff: https://github.com/pymc-devs/pymc/compare/v5.25.1...v5.26.0
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v5.26.0
+
+cc @nidabdella @ferrine
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/452872
+base-commit: 88ee2ac331edc3ce9f9df92aaf824592473ed868
