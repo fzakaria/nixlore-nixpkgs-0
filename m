@@ -1,15 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 25.05 allows max 100 users
-Date: Thu, 16 Oct 2025 13:42:08 +0000
-Message-ID: <437870.reopened.1760622128@nixpkgs.nixlore.dev>
-In-Reply-To: <437870@nixpkgs.nixlore.dev>
-References: <437870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Fri, 17 Oct 2025 01:11:59 +0000
+Message-ID: <437723.c3413424692@nixpkgs.nixlore.dev>
+In-Reply-To: <437723@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437870
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3413424692
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Changes:
+
+- rebased on `master`
+- `cuda_cudart` and `cuda_nvml_dev` no longer symlink their stub into `lib` (in preparation for a hook to strip them after linking)
+- introduced `gdrcopy`
+- introduced `libnvshmem` (but not yet the Python library because what a pain that looks like)
+  - building it from source instead of using the redist because source-based builds should always be preferred
+  - looks like the python package, `nvshmem4py`, has dependencies on some stuff we've not yet packaged
+
+Still need to update the `libcublasmp` package to make use of `libnvshmem`.
