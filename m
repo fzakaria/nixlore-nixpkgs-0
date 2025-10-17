@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
-Date: Fri, 17 Oct 2025 05:00:47 +0000
-Message-ID: <452816.patch.58241d94da03@nixpkgs.nixlore.dev>
-In-Reply-To: <452816@nixpkgs.nixlore.dev>
-References: <452816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.10.1 -> 25.10.3
+Date: Fri, 17 Oct 2025 05:01:01 +0000
+Message-ID: <452793.merged.1760677261@nixpkgs.nixlore.dev>
+In-Reply-To: <452793@nixpkgs.nixlore.dev>
+References: <452793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452816/commits/58241d94da038ebb55078ad536e2e14a91eb950f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452793
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index 293aebc76c04..2f687d856398 100644
---- a/pkgs/development/python-modules/langchain-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-mongodb";
--  version = "0.2.0";
-+  version = "0.2.0.dev1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-mongodb==${version}";
--    hash = "sha256-Jd9toXkS9dGtSIrJQ/5W+swV1z2BJOJKBtkyGzj3oSc=";
-+    hash = "sha256-WWWOs0hg0hTWUGA7e8lkl4oUI1yVL0HJEq+wyx9YYcE=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/mongodb";
+Merged into master as 46a066f36a1c02ae429828644122a899f0d2f653.
