@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] agda: parameterize agda infrastructure by Agda executable name
-Date: Fri, 17 Oct 2025 15:49:11 +0000
-Message-ID: <452961.c3416125807@nixpkgs.nixlore.dev>
-In-Reply-To: <452961@nixpkgs.nixlore.dev>
-References: <452961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] neovim[-unwrapped]: 0.11.3 -> 0.11.4
+Date: Fri, 17 Oct 2025 15:49:58 +0000
+Message-ID: <452960.merged.1760716198@nixpkgs.nixlore.dev>
+In-Reply-To: <452960@nixpkgs.nixlore.dev>
+References: <452960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452961#issuecomment-3416125807
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452960
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds sensible. Is this used anywhere though? If not, maybe you can add a derivation to the tests that builds something with agda2hs?
+Merged into release-25.05 as da40493a1c275ff4207537e81d37118397eca6e5.
