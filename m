@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.10.4 -> 0.10.5
-Date: Fri, 17 Oct 2025 21:08:37 +0000
-Message-ID: <453041.patch.521e5ae2027f@nixpkgs.nixlore.dev>
-In-Reply-To: <453041@nixpkgs.nixlore.dev>
-References: <453041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
+Date: Fri, 17 Oct 2025 21:09:37 +0000
+Message-ID: <452792.rc2441258297@nixpkgs.nixlore.dev>
+In-Reply-To: <452792.patch.c3f511b9e678@nixpkgs.nixlore.dev>
+References: <452792@nixpkgs.nixlore.dev> <452792.patch.c3f511b9e678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453041/commits/521e5ae2027feed4937c38fcfc5531c23d2e9184
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#discussion_r2441258297
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/dr/dragonflydb/package.nix b/pkgs/by-name/dr/dragonflydb/package.nix
+> @@ -1,109 +1,275 @@
+> [...]
+> +  };
+> +
+> +  lua-dragonfly = fetchFromGitHub {
+> +    owner = "dragonflydb";
+> +    repo = "lua";
+> +    tag = "Dragonfly-5.4.6a";
+> +    hash = "sha256-uLNe+hLihu4wMW/wstGnYdPa2bGPC5UiNE+VyNIYY2c=";
+> +  };
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 2707f2da497b..829393d9bec0 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS) wrapper plugin";
--  hash = "sha256-czgTZXlW+LdTKGtX7JJtG7qAbnWlQpunMY92WiC+X8A=";
-+  hash = "sha256-GHl8Uo2U6K1yirfjwuD43ixkVtGdbZ2qxk0cySRLXys=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -16,6 +16,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.10.4.wasm";
--  version = "0.10.4";
-+  url = "https://plugins.dprint.dev/biome-0.10.5.wasm";
-+  version = "0.10.5";
- }
+Same here.
