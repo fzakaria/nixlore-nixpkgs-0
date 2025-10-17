@@ -1,20 +1,19 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] reaper-sws-extension: 2.14.0.3 -> 2.14.0.7
-Date: Fri, 17 Oct 2025 20:47:53 +0000
-Message-ID: <449183.c3417123959@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 20:51:05 +0000
+Message-ID: <449183.c3417139011@nixpkgs.nixlore.dev>
 In-Reply-To: <449183@nixpkgs.nixlore.dev>
 References: <449183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449183#issuecomment-3417123959
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449183#issuecomment-3417139011
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 The Mac version is broken. We could use some help there as we don't have any Mac machines.
-
-Quoting @pancaek's comment from the other pr:
-> `dontUnpack=true;` stops the files from being moved to the right place, and I'd originally set dontUnpack because the dylib made the standard unpackPhase fail. We may need to patch the dylib with libraries futher but I can't test that without a darwin machine.
+> > Could you please apply the CMake hotfix from #452817? Let's try to get this one merged instead, and I'll close #452817 once it's applied. Thanks!
 > 
-> We might still want to leave it marked broken until someone on darwin can test it for me, not sure what the policy is for that.
+> Hi. Is the patch still necessary? I get the cmake error on `2.14.0.3`. But version `2.14.0.7` compiles for me . If it's still needed let me know, I'll add your commit to this PR.
+
+Weird, the build failed without the CMake patch on my machine when I last checked.  Please see #452617.
