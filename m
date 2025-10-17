@@ -1,57 +1,72 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.optimistix: 0.0.10 -> 0.0.11
-Date: Fri, 17 Oct 2025 21:26:14 +0000
-Message-ID: <453046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.optimistix: 0.0.10 -> 0.0.11
+Date: Fri, 17 Oct 2025 21:26:15 +0000
+Message-ID: <453046.patch.391cd8e5ce5d@nixpkgs.nixlore.dev>
+In-Reply-To: <453046@nixpkgs.nixlore.dev>
+References: <453046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453046/commits/391cd8e5ce5d75902dbf8daafbb2727414bef095
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/patrick-kidger/optimistix/compare/v0.0.10...v0.0.11
+
 Changelog: https://github.com/patrick-kidger/optimistix/releases/tag/v0.0.11
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/optimistix/default.nix     | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453046
-base-commit: c231242f00f120aa8523290fbfdbfdadd3818c66
+diff --git a/pkgs/development/python-modules/optimistix/default.nix b/pkgs/development/python-modules/optimistix/default.nix
+index c46ddfa1daf8..271ab8520c73 100644
+--- a/pkgs/development/python-modules/optimistix/default.nix
++++ b/pkgs/development/python-modules/optimistix/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "optimistix";
+-  version = "0.0.10";
++  version = "0.0.11";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "patrick-kidger";
+     repo = "optimistix";
+     tag = "v${version}";
+-    hash = "sha256-stVPHzv0XNd0I31N2Cj0QYrMmhImyx0cablqZfKBFrM=";
++    hash = "sha256-tTE/f1dYDpTmrqL1D7h7UyqT2gN9+Y1mNJZcjmdHtno=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -53,18 +53,23 @@ buildPythonPackage rec {
+     pytest-xdist
+   ];
+ 
+-  pytestFlags = [
+-    # Since jax 0.5.3:
+-    # DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+-    "-Wignore::DeprecationWarning"
+-  ];
+-
+   disabledTests = [
+     # assert Array(False, dtype=bool)
+     # +  where Array(False, dtype=bool) = tree_allclose(Array(0.12993518, dtype=float64), Array(0., dtype=float64, weak_type=True), atol=0.0001, rtol=0.0001)
+     "test_least_squares"
+   ];
+ 
++  disabledTestPaths = [
++    # Require circular dependency diffrax
++    "tests/test_compat.py"
++    "tests/test_fixed_point.py"
++    "tests/test_lbfgs_linear_operator.py"
++    "tests/test_least_squares.py"
++    "tests/test_minimise.py"
++    "tests/test_misc.py"
++    "tests/test_root_find.py"
++  ];
++
+   meta = {
+     description = "Nonlinear optimisation (root-finding, least squares, ...) in JAX+Equinox";
+     homepage = "https://github.com/patrick-kidger/optimistix";
