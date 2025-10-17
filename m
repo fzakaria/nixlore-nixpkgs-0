@@ -1,55 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xv: fix build, add xrandr support
-Date: Fri, 17 Oct 2025 19:00:10 +0000
-Message-ID: <452756.c3416737532@nixpkgs.nixlore.dev>
-In-Reply-To: <452756@nixpkgs.nixlore.dev>
-References: <452756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wyoming-openwakeword: 1.10.0 -> 2.0.0
+Date: Fri, 17 Oct 2025 19:01:24 +0000
+Message-ID: <452714.rc2440953959@nixpkgs.nixlore.dev>
+In-Reply-To: <452714.rc2440702834@nixpkgs.nixlore.dev>
+References: <452714@nixpkgs.nixlore.dev> <452714.rc2440702834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452756#issuecomment-3416737532
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452714#discussion_r2440953959
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pyopen-wakeword/default.nix b/pkgs/development/python-modules/pyopen-wakeword/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Alternative Python library for openWakeWord";
+> +    homepage = "https://github.com/rhasspy/pyopen-wakeword/tree/main";
+> +    changelog = "https://github.com/rhasspy/pyopen-wakeword/blob/${src.tag}/CHANGELOG.md";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ hexa ];
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 452756`
-Commit: [`716201e481a49089d5ab0906e735ec3ed26b8719`](https://github.com/NixOS/nixpkgs/commit/716201e481a49089d5ab0906e735ec3ed26b8719) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/716201e481a49089d5ab0906e735ec3ed26b8719..pull/452756/head))
-Merge: [`b52f6cf0810b27b1c36ec957cd3d7577f6958ca8`](https://github.com/NixOS/nixpkgs/commit/b52f6cf0810b27b1c36ec957cd3d7577f6958ca8)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600617608
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tests.pkgs-lib
-- xv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tests.pkgs-lib
-- xv
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- tests.pkgs-lib
-- xv
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- tests.pkgs-lib
-- xv
+I tried updating tensorflow-lite, but it is an annoying bazel build and I won't sink time into that. The chances of me getting tf source builds to work is low.
