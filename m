@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.21.8 -> 1.21.9
-Date: Fri, 17 Oct 2025 17:54:23 +0000
-Message-ID: <452999.c3416532907@nixpkgs.nixlore.dev>
-In-Reply-To: <452999@nixpkgs.nixlore.dev>
-References: <452999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme: 25.10.04.2 -> 25.10.14
+Date: Fri, 17 Oct 2025 17:55:34 +0000
+Message-ID: <452854.merged.1760723734@nixpkgs.nixlore.dev>
+In-Reply-To: <452854@nixpkgs.nixlore.dev>
+References: <452854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452999#issuecomment-3416532907
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452854
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka merge not possible, check suite failed: 
-Check suite GitHub Actions has the state: failure
+Merged into master as c571cb35ebe6bf6ad651129952fb55ba3f7a116b.
