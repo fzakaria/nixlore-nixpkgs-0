@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxslim: 0.1.82 -> 0.1.92
-Date: Fri, 17 Oct 2025 15:10:08 +0000
-Message-ID: <450683.c3415978893@nixpkgs.nixlore.dev>
-In-Reply-To: <450683@nixpkgs.nixlore.dev>
-References: <450683@nixpkgs.nixlore.dev>
+Subject: Re: pro-office-calculator: Display issues, font not loading
+Date: Fri, 17 Oct 2025 15:14:58 +0000
+Message-ID: <450983.c3415998003@nixpkgs.nixlore.dev>
+In-Reply-To: <450983@nixpkgs.nixlore.dev>
+References: <450983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450683#issuecomment-3415978893
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450983#issuecomment-3415998003
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ferrine I see you have not accepted the invitation to the NixOS org, when you became a maintainer and thus can't be requested for review properly. Also you're missing some of the privileges that maintainers get (closing issues and PRs etc. - triage rights). Please consider asking for another invite, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers how to.
+It looks like this for me, clicking only changes the color of the button momentarily and no number is displayed:
+https://github.com/user-attachments/assets/c0c38011-5f3f-4891-8602-f65322189cc8
+
+I may have found the source of that problem. I was using **Breeze Dark** theme. Switching between Breeze and its dark theme I can see the numbers while on the non-dark theme.
+
+I'm not familiar why this is happening though, the Steam version works as expected with the dark theme.
+Any ideias @pmiddend?
