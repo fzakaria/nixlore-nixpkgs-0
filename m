@@ -1,24 +1,67 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
-Date: Fri, 17 Oct 2025 21:02:38 +0000
-Message-ID: <452792.rc2441247050@nixpkgs.nixlore.dev>
-In-Reply-To: <452792.rc2441244762@nixpkgs.nixlore.dev>
-References: <452792@nixpkgs.nixlore.dev> <452792.rc2441244762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0; parmmg: 1.4.0-unstable-2024-04-22 -> 1.5.0
+Date: Fri, 17 Oct 2025 21:06:04 +0000
+Message-ID: <453036.c3417218187@nixpkgs.nixlore.dev>
+In-Reply-To: <453036@nixpkgs.nixlore.dev>
+References: <453036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#discussion_r2441247050
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036#issuecomment-3417218187
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragonflydb/package.nix b/pkgs/by-name/dr/dragonflydb/package.nix
-> @@ -112,6 +278,9 @@ stdenv.mkDerivation {
->      homepage = "https://dragonflydb.io/";
->      license = licenses.bsl11;
->      platforms = platforms.linux;
-> -    maintainers = with maintainers; [ yureien ];
-> +    maintainers = with maintainers; [
-> +      typedrat
+## `nixpkgs-review` result
 
-Seriously, I could NEVER.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453036`
+Commit: [`bebeb07a8b897cbaa5e5086f099bde6307d64073`](https://github.com/NixOS/nixpkgs/commit/bebeb07a8b897cbaa5e5086f099bde6307d64073) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bebeb07a8b897cbaa5e5086f099bde6307d64073..pull/453036/head))
+Merge: [`d776437cf7890cce31d2fdd536a7297366479a6f`](https://github.com/NixOS/nixpkgs/commit/d776437cf7890cce31d2fdd536a7297366479a6f)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18604521944
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
