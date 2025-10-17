@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.33 -> 0.6.34
-Date: Fri, 17 Oct 2025 06:22:51 +0000
-Message-ID: <452668.merged.1760682171@nixpkgs.nixlore.dev>
-In-Reply-To: <452668@nixpkgs.nixlore.dev>
-References: <452668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toot: 0.50.1 -> 0.51.0
+Date: Fri, 17 Oct 2025 06:23:51 +0000
+Message-ID: <452650.r3348484963@nixpkgs.nixlore.dev>
+In-Reply-To: <452650@nixpkgs.nixlore.dev>
+References: <452650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452668
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452650#pullrequestreview-3348484963
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da7d30b70b3cd984736027db8fa8a8aafe3a9cf5.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
