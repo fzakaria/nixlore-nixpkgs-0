@@ -1,55 +1,58 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "n0099" <n@n0099.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: allow using `security.dhparams` via `sslDhparam = true`
-Date: Fri, 17 Oct 2025 16:27:40 +0000
-Message-ID: <452972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: allow using `security.dhparams` via `sslDhparam = true` Currently `security.dhparams` is only used by `services.dovecot2` : https://github.com/NixOS/nixpkgs/blob/98ff3f9af2684f6136c24beef08f5e2033fc5389/nixos/modules/services/mail/dovecot.nix#L627-L630 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Date: Fri, 17 Oct 2025 16:27:41 +0000
+Message-ID: <452972.patch.22f3caf7471f@nixpkgs.nixlore.dev>
+In-Reply-To: <452972@nixpkgs.nixlore.dev>
+References: <452972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452972/commits/22f3caf7471fcb3cb7615f8a28c14ac465d7ca42
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `security.dhparams` is only used by `services.dovecot2` : https://github.com/NixOS/nixpkgs/blob/98ff3f9af2684f6136c24beef08f5e2033fc5389/nixos/modules/services/mail/dovecot.nix#L627-L630
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../modules/services/web-servers/nginx/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452972
-base-commit: dceb569952695477fc9e2d407175e079343f42ae
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index a29ad656cad9..e07c0a8e9bdf 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -202,7 +202,11 @@ let
+ 
+             ssl_protocols ${cfg.sslProtocols};
+             ${optionalString (cfg.sslCiphers != null) "ssl_ciphers ${cfg.sslCiphers};"}
+-            ${optionalString (cfg.sslDhparam != null) "ssl_dhparam ${cfg.sslDhparam};"}
++            ${optionalString (cfg.sslDhparam != false)
++              "ssl_dhparam ${
++                if cfg.sslDhparam == true then config.security.dhparams.params.nginx.path else cfg.sslDhparam
++              };"
++            }
+ 
+             ${optionalString cfg.recommendedTlsSettings ''
+               # Keep in sync with https://ssl-config.mozilla.org/#server=nginx&config=intermediate
+@@ -982,10 +986,10 @@ in
+       };
+ 
+       sslDhparam = mkOption {
+-        type = types.nullOr types.path;
+-        default = null;
++        type = types.either types.path types.bool;
++        default = false;
+         example = "/path/to/dhparams.pem";
+-        description = "Path to DH parameters file.";
++        description = "Path to DH parameters file, or `true` to generate with `security.dhparms.params.nginx`.";
+       };
+ 
+       proxyResolveWhileRunning = mkOption {
+@@ -1652,6 +1656,8 @@ in
+       in
+       listToAttrs acmePairs;
+ 
++    security.dhparams.params.nginx = lib.mkIf (cfg.sslDhparam == true) { };
++
+     users.users = optionalAttrs (cfg.user == "nginx") {
+       nginx = {
+         group = cfg.group;
