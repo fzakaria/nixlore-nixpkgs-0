@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shgew" <shgew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy: 12.1.2 -> 12.2.0
-Date: Fri, 17 Oct 2025 14:37:16 +0000
-Message-ID: <452556.c3415868817@nixpkgs.nixlore.dev>
-In-Reply-To: <452556@nixpkgs.nixlore.dev>
-References: <452556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nushell: 0.107.0 -> 0.108.0
+Date: Fri, 17 Oct 2025 14:42:56 +0000
+Message-ID: <452687.c3415889557@nixpkgs.nixlore.dev>
+In-Reply-To: <452687@nixpkgs.nixlore.dev>
+References: <452687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452556#issuecomment-3415868817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687#issuecomment-3415889557
+X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I would write proper English, people would also understand what I want 🤦🏼 I just pushed the passlib removal. Thanks!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452687`
+Commit: `904611e9ce8f67f8a79d6e69438ea1e28bec5610`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- nushell
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.skim
+- tests.pkgs-lib
+- tests.writers.simple.nu
