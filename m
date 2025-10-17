@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waagent: 2.14.0.0 -> 2.14.0.1
-Date: Wed, 15 Oct 2025 14:31:48 +0000
-Message-ID: <430823.c3406760012@nixpkgs.nixlore.dev>
-In-Reply-To: <430823@nixpkgs.nixlore.dev>
-References: <430823@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_dl-librescore_0.35.29_=E2=86=92_0.35.32?=
+Date: Fri, 17 Oct 2025 08:37:13 +0000
+Message-ID: <430574.c3414448680@nixpkgs.nixlore.dev>
+In-Reply-To: <430574@nixpkgs.nixlore.dev>
+References: <430574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430823#issuecomment-3406760012
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430574#issuecomment-3414448680
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-430823-to-release-25.05 origin/release-25.05
-cd .worktree/backport-430823-to-release-25.05
-git switch --create backport-430823-to-release-25.05
-git cherry-pick -x 508dd8afbe75e97da249bc8a2840ff8b19fe45d8
-```
+Can you please test https://github.com/NixOS/nixpkgs/pull/452860?
