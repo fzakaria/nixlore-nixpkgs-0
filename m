@@ -1,51 +1,51 @@
 From: "Alexis Williams" <alexis@typedr.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] croncpp: init at 2023.03.30
-Date: Fri, 17 Oct 2025 02:23:59 +0000
-Message-ID: <452792.patch.3974c53827d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] uni-algo: init at 1.2.0
+Date: Fri, 17 Oct 2025 02:24:00 +0000
+Message-ID: <452792.patch.b3605e26ae5b@nixpkgs.nixlore.dev>
 In-Reply-To: <452792@nixpkgs.nixlore.dev>
 References: <452792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792/commits/3974c53827d125d006662ea3ccda8391b9a11932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792/commits/b3605e26ae5becc3706698342bde34b5ffc54dbf
 X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/croncpp/package.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/by-name/un/uni-algo/package.nix | 28 ++++++++++++++++++++++++++++
  1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/cr/croncpp/package.nix
+ create mode 100644 pkgs/by-name/un/uni-algo/package.nix
 
-diff --git a/pkgs/by-name/cr/croncpp/package.nix b/pkgs/by-name/cr/croncpp/package.nix
+diff --git a/pkgs/by-name/un/uni-algo/package.nix b/pkgs/by-name/un/uni-algo/package.nix
 new file mode 100644
-index 000000000000..db6430949da0
+index 000000000000..fcb105180de9
 --- /dev/null
-+++ b/pkgs/by-name/cr/croncpp/package.nix
++++ b/pkgs/by-name/un/uni-algo/package.nix
 @@ -0,0 +1,28 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
 +  cmake,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "croncpp";
-+  version = "2023.03.30";
++  pname = "uni-algo";
++  version = "1.2.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "mariusbancila";
-+    repo = "croncpp";
++    owner = "uni-algo";
++    repo = "uni-algo";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SBjNzy54OGEMemBp+c1gaH90Dc7ySL915z4E64cBWTI=";
++    hash = "sha256-IyQrL/DWDj87GplSGJC4iQJAzNURLh9TRko5l+EIfuU=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
 +
 +  meta = with lib; {
-+    description = "C++11/14/17 header-only cross-platform library for handling CRON expressions";
-+    homepage = "https://github.com/mariusbancila/croncpp";
++    description = "Unicode Algorithms Implementation for C/C++";
++    homepage = "https://github.com/uni-algo/uni-algo";
 +    license = licenses.mit;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ typedrat ];
