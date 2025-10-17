@@ -1,17 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer{7,8}: force xorg display mode
-Date: Fri, 17 Oct 2025 08:09:06 +0000
-Message-ID: <452755.r3348791016@nixpkgs.nixlore.dev>
-In-Reply-To: <452755@nixpkgs.nixlore.dev>
-References: <452755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-geometric: disable test that fails on Darwin
+Date: Fri, 17 Oct 2025 08:32:32 +0000
+Message-ID: <452667.r3348892207@nixpkgs.nixlore.dev>
+In-Reply-To: <452667@nixpkgs.nixlore.dev>
+References: <452667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452755#pullrequestreview-3348791016
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452667#pullrequestreview-3348892207
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix, I made a VM with sway, reproduced the issue and confirmed this PR fixed it.
+Approved.
 
-`ciscoPacketTracer8` requires `wayland` as a build input, do you think it could work on Wayland natively? I'm still mainly on X11 and don't know much about Wayland, but I imagine it needs to be passed somewhere else too.
+I was not able to reproduce on the community builder, but I approve as this is apparently happening on some configurations only.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
