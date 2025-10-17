@@ -1,15 +1,20 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2025-09-07T16-13-09Z -> 2025-10-15T17-29-55Z
-Date: Fri, 17 Oct 2025 16:13:29 +0000
-Message-ID: <452777.merged.1760717609@nixpkgs.nixlore.dev>
-In-Reply-To: <452777@nixpkgs.nixlore.dev>
-References: <452777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dns:_10.1.0_=E2=86=92_10.2.1?=
+Date: Fri, 17 Oct 2025 16:13:56 +0000
+Message-ID: <452823.rc2440510577@nixpkgs.nixlore.dev>
+In-Reply-To: <452823.rc2440314350@nixpkgs.nixlore.dev>
+References: <452823@nixpkgs.nixlore.dev> <452823.rc2440314350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452777
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452823#discussion_r2440510577
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 744b1e2da98dd495c05ce13a8239dd50a5abb179.
+> diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
+> @@ -18,13 +18,13 @@
+>  
+>  buildDunePackage rec {
+
+Sounds good. I’ve just amended this PR to remove the `rec`.
