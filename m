@@ -1,15 +1,15 @@
-From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.17 -> 2.0.21
-Date: Fri, 17 Oct 2025 23:22:47 +0000
-Message-ID: <452941.c3417501395@nixpkgs.nixlore.dev>
-In-Reply-To: <452941@nixpkgs.nixlore.dev>
-References: <452941@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qtwebengine
+Date: Fri, 17 Oct 2025 23:22:49 +0000
+Message-ID: <453053.c3417501429@nixpkgs.nixlore.dev>
+In-Reply-To: <453053@nixpkgs.nixlore.dev>
+References: <453053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452941#issuecomment-3417501395
-X-GitHub-Login: quinn-dougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453053#issuecomment-3417501429
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they published 2.0.22 an hour ago https://www.npmjs.com/package/@anthropic-ai/claude-code?activeTab=versions
+https://hydra.nixos.org/build/310194088
