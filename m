@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpreplay: fix build with cmake4
-Date: Fri, 17 Oct 2025 00:16:43 +0000
-Message-ID: <452745.c3413317650@nixpkgs.nixlore.dev>
-In-Reply-To: <452745@nixpkgs.nixlore.dev>
-References: <452745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xautoclick: fix build with cmake4
+Date: Fri, 17 Oct 2025 00:24:28 +0000
+Message-ID: <452733.c3413336127@nixpkgs.nixlore.dev>
+In-Reply-To: <452733@nixpkgs.nixlore.dev>
+References: <452733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452745#issuecomment-3413317650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452733#issuecomment-3413336127
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452745`
-Commit: [`2c198eddd602e141962c4d3e98729092821d738c`](https://github.com/NixOS/nixpkgs/commit/2c198eddd602e141962c4d3e98729092821d738c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c198eddd602e141962c4d3e98729092821d738c..pull/452745/head))
-Merge: [`f677d2a7f73b1c8c8c5d60bce519100e99f2ef35`](https://github.com/NixOS/nixpkgs/commit/f677d2a7f73b1c8c8c5d60bce519100e99f2ef35)
+Command: `nixpkgs-review pr 452733`
+Commit: [`5bb16a45aca523a45ff5c7c879ec26d7591ab5ca`](https://github.com/NixOS/nixpkgs/commit/5bb16a45aca523a45ff5c7c879ec26d7591ab5ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bb16a45aca523a45ff5c7c879ec26d7591ab5ca..pull/452733/head))
+Merge: [`bf2b0c01b2500f6d43f2a81dcfeaa3112b9c9f14`](https://github.com/NixOS/nixpkgs/commit/bf2b0c01b2500f6d43f2a81dcfeaa3112b9c9f14)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18578204095
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18578372525
 
 ---
 ### `x86_64-linux`
@@ -28,7 +28,7 @@ Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18578204095
   :white_check_mark: 2 packages built:
 
 - tests.pkgs-lib
-- udpreplay
+- xautoclick
 
 ---
 ### `aarch64-linux`
@@ -36,7 +36,7 @@ Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18578204095
   :white_check_mark: 2 packages built:
 
 - tests.pkgs-lib
-- udpreplay
+- xautoclick
 
 ---
 ### `x86_64-darwin` (sandbox = true)
