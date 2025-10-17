@@ -1,56 +1,32 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] uclient: unstable-2023-04-13 -> unstable-2025-10-03
-Date: Fri, 17 Oct 2025 17:25:33 +0000
-Message-ID: <452993.patch.924ad3375bf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] ucode: mark as supported on darwin
+Date: Fri, 17 Oct 2025 17:25:34 +0000
+Message-ID: <452993.patch.28aef0851763@nixpkgs.nixlore.dev>
 In-Reply-To: <452993@nixpkgs.nixlore.dev>
 References: <452993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993/commits/924ad3375bf8c09d55d2f8e30b2daf5fa9562cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993/commits/28aef0851763b89959529ab71f295cb21ce30c3d
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This just works on darwin now, and it's required to unbreak uclient on darwin
 ---
- pkgs/by-name/uc/uclient/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/by-name/uc/ucode/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/uc/uclient/package.nix b/pkgs/by-name/uc/uclient/package.nix
-index a80896b15c92..186076019768 100644
---- a/pkgs/by-name/uc/uclient/package.nix
-+++ b/pkgs/by-name/uc/uclient/package.nix
-@@ -5,23 +5,29 @@
-   cmake,
-   pkg-config,
-   libubox,
-+  ucode,
-+  json_c,
- }:
- 
- stdenv.mkDerivation {
-   pname = "uclient";
--  version = "unstable-2023-04-13";
-+  version = "unstable-2025-10-03";
- 
-   src = fetchgit {
-     url = "https://git.openwrt.org/project/uclient.git";
--    rev = "007d945467499f43656b141171d31f5643b83a6c";
--    hash = "sha256-A47dyVc2MtOL6aImZ0b3SMWH2vzjfAXzRAOF4nfH6S0=";
-+    rev = "dc909ca71bc884c0e5362e1d7cc7808696cb2add";
-+    hash = "sha256-jrhLBB3Mb7FvxMtKxG7e7D/hcyygTjx868POGtF+Dcc=";
+diff --git a/pkgs/by-name/uc/ucode/package.nix b/pkgs/by-name/uc/ucode/package.nix
+index d3e1c4e603a2..30fb32cbcb2f 100644
+--- a/pkgs/by-name/uc/ucode/package.nix
++++ b/pkgs/by-name/uc/ucode/package.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     description = "JavaScript-like language with optional templating";
+     homepage = "https://github.com/jow-/ucode";
+     license = licenses.isc;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ mkg20001 ];
    };
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-   ];
--  buidInputs = [ libubox ];
-+  buildInputs = [
-+    libubox
-+    ucode
-+    json_c
-+  ];
- 
-   preConfigure = ''
-     sed -e 's|ubox_include_dir libubox/ustream-ssl.h|ubox_include_dir libubox/ustream-ssl.h HINTS ${libubox}/include|g' \
+ }
