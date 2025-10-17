@@ -1,27 +1,19 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dislocker: 0.7.3 -> 0.7.3-unstable-2025-09-07
-Date: Fri, 17 Oct 2025 21:36:01 +0000
-Message-ID: <451778.rc2441318726@nixpkgs.nixlore.dev>
-In-Reply-To: <451778.rc2435038730@nixpkgs.nixlore.dev>
-References: <451778@nixpkgs.nixlore.dev> <451778.rc2435038730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freifunk-meshviewer: init at 12.6.0
+Date: Fri, 17 Oct 2025 23:20:22 +0000
+Message-ID: <451741.c3417498194@nixpkgs.nixlore.dev>
+In-Reply-To: <451741@nixpkgs.nixlore.dev>
+References: <451741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451778#discussion_r2441318726
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451741#issuecomment-3417498194
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -28668,6 +28668,13 @@
-> [...]
->      name = "Yannik Sander";
->    };
-> +  yuannan = {
-> +    email = "Brandon@Emergence.Ltd";
-> +    github = "yuannan";
-> +    githubId = 8006928;
-> +    name = "Yuannan (Brandon) Lin";
-> +    keys = [ { fingerprint = "7587 6BA4 8C27 04FD AB9E A5B2 DC3C 66F2 BB0C 695A"; } ];
+> We still need to figure out the best way for linking in the config file. We could do that by symlinking to like `/etc/configfile`, which is created by the module, or we link the meshviewer files and the config to like `/run/meshviewer/files/` and so everything is at one place. What do you think?
 
-I've removed this from the maintainers, please let me know if there is anything else you would like me to removed. Excited to contribute more once I've got these basics down 😄.
+Since the config file does not necessarily need to be linked by the package, I think we should just go with linking everything to one place (e.g. `/run/meshviewer/files`) using the module, which can be used as the web root then. That also gives us more flexibility.
+
+I think this is good to go.
