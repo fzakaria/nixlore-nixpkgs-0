@@ -1,23 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] beets{,Packages}: rewrite / reform
-Date: Thu, 16 Oct 2025 22:59:23 +0000
-Message-ID: <452540.r3347172397@nixpkgs.nixlore.dev>
-In-Reply-To: <452540@nixpkgs.nixlore.dev>
-References: <452540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] diesel-cli: 2.2.12 -> 2.3.2
+Date: Fri, 17 Oct 2025 05:13:01 +0000
+Message-ID: <452459.merged.1760677981@nixpkgs.nixlore.dev>
+In-Reply-To: <452459@nixpkgs.nixlore.dev>
+References: <452459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452540#pullrequestreview-3347172397
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452459
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Very cool, thanks for the refactor :)
-
-Only a few nitpicks, but from looking through the code it looks good to me.
-
-**Note that I haven't actually tested functionality.**
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Merged into release-25.05 as 3505cc786a3de316aa4b352b33bbd68b1aada886.
