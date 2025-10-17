@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] burpsuite: 2025.9.4 -> 2025.9.5
-Date: Fri, 17 Oct 2025 15:07:49 +0000
-Message-ID: <451821.closed.1760713669@nixpkgs.nixlore.dev>
+Date: Fri, 17 Oct 2025 15:07:53 +0000
+Message-ID: <451821.reopened.1760713673@nixpkgs.nixlore.dev>
 In-Reply-To: <451821@nixpkgs.nixlore.dev>
 References: <451821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
