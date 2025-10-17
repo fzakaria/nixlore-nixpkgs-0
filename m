@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {gpclient,gpauth}: add darwin support
-Date: Fri, 17 Oct 2025 21:50:27 +0000
-Message-ID: <452228.merged.1760737827@nixpkgs.nixlore.dev>
-In-Reply-To: <452228@nixpkgs.nixlore.dev>
-References: <452228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Packaged sglauncher from SGDE
+Date: Fri, 17 Oct 2025 21:52:11 +0000
+Message-ID: <452256.closed.1760737931@nixpkgs.nixlore.dev>
+In-Reply-To: <452256@nixpkgs.nixlore.dev>
+References: <452256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452228
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452256
+X-GitHub-Login: Reylak-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d14869b5c048ff42deab456d481b73ddb6c43ade.
+Closed without merging.
