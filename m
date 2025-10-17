@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-17 -> GE-Proton10-19
-Date: Fri, 17 Oct 2025 18:57:15 +0000
-Message-ID: <453012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-17 -> GE-Proton10-19
+Date: Fri, 17 Oct 2025 18:57:16 +0000
+Message-ID: <453012.patch.a1df55ad3792@nixpkgs.nixlore.dev>
+In-Reply-To: <453012@nixpkgs.nixlore.dev>
+References: <453012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453012/commits/a1df55ad3792659c7dc84f49188401f937914880
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #451650.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/GloriousEggroll/proton-ge-custom/compare/GE-Proton10-17...GE-Proton10-19
+(cherry picked from commit 513f98adb404923f6bd32f4da5ff01314eee95bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/453012
-base-commit: 81b927b14b7b3988334d5282ef9cba802e193fe1
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+index a6deb791adb6..40d377d04e20 100644
+--- a/pkgs/by-name/pr/proton-ge-bin/package.nix
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "proton-ge-bin";
+-  version = "GE-Proton10-17";
++  version = "GE-Proton10-19";
+ 
+   src = fetchzip {
+     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
+-    hash = "sha256-GMwAAKuaBhDv1TvAuW9DVcXSYPRM87NP6NnJfk8O8ZU=";
++    hash = "sha256-vV009ZlYFEAI1jkfMql46QnJXekRup5TqajVSc57f3U=";
+   };
+ 
+   dontUnpack = true;
