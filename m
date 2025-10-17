@@ -1,54 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] doc: add warning about composer bug
-Date: Fri, 17 Oct 2025 13:44:20 +0000
-Message-ID: <452933.patch.c965f5142f27@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] doc/php: fix typo
+Date: Fri, 17 Oct 2025 13:44:21 +0000
+Message-ID: <452933.patch.48bc243a6338@nixpkgs.nixlore.dev>
 In-Reply-To: <452933@nixpkgs.nixlore.dev>
 References: <452933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452933/commits/c965f5142f27d400307bf09209847d3be3ff954c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452933/commits/48bc243a6338381a24e0317b8ee3252cfcba86f2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Blui42 <61911304+Blui42@users.noreply.github.com>
 ---
- doc/languages-frameworks/php.section.md            | 6 ++++++
- pkgs/development/php-packages/composer/default.nix | 7 +++++++
- 2 files changed, 13 insertions(+)
+ doc/languages-frameworks/php.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-index 9f221679ce22..a61c27db84a3 100644
+index a61c27db84a3..988fa659f0aa 100644
 --- a/doc/languages-frameworks/php.section.md
 +++ b/doc/languages-frameworks/php.section.md
-@@ -214,6 +214,12 @@ code, while others choose not to.
+@@ -216,7 +216,7 @@ In Nix, there are multiple approaches to building a Composer-based project.
  
- In Nix, there are multiple approaches to building a Composer-based project.
+ ::: {.warning}
+ `buildComposerProject2` has a [known bug](https://github.com/NixOS/nixpkgs/issues/451395)
+-where the `vendorHash` changes every a Composer release happens that changes the
++where the `vendorHash` changes every time a Composer release happens that changes the
+ `autoload.php` or vendored composer code.
+ :::
  
-+::: {.warning}
-+`buildComposerProject2` has a [known bug](https://github.com/NixOS/nixpkgs/issues/451395)
-+where the `vendorHash` changes every a Composer release happens that changes the
-+`autoload.php` or vendored composer code.
-+:::
-+
- One such method is the `php.buildComposerProject2` helper function, which serves
- as a wrapper around `mkDerivation`.
- 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index e44f8f9777a6..c36e401e3b15 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -14,6 +14,13 @@
-   versionCheckHook,
- }:
- 
-+/*
-+    XXX IMPORTANT
-+
-+    Make sure to check if the `vendorHash` of `buildComposerProject2` changes when updating!
-+    See https://github.com/NixOS/nixpkgs/issues/451395
-+*/
-+
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "composer";
-   version = "2.8.12";
