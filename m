@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ben" <38633150+Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] proggyfonts: update homepage URL
-Date: Fri, 17 Oct 2025 04:00:33 +0000
-Message-ID: <452807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proggyfonts: update homepage URL
+Date: Fri, 17 Oct 2025 04:00:34 +0000
+Message-ID: <452807.patch.dafef6daacc2@nixpkgs.nixlore.dev>
+In-Reply-To: <452807@nixpkgs.nixlore.dev>
+References: <452807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452807/commits/dafef6daacc2a0956b42e33dacf160faeda0ee96
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #439896.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2a271fcec513ac9efd791bc64bbbec2186dfeb28)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/452807
-base-commit: 7473e33cc2b6c5a7d15f6387103d2414601d884f
+ pkgs/by-name/pr/proggyfonts/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/proggyfonts/package.nix b/pkgs/by-name/pr/proggyfonts/package.nix
+index 046798a444aa..4f78c8f9cef7 100644
+--- a/pkgs/by-name/pr/proggyfonts/package.nix
++++ b/pkgs/by-name/pr/proggyfonts/package.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://www.upperbounds.net";
++    homepage = "https://github.com/bluescan/proggyfonts";
+     description = "Set of fixed-width screen fonts that are designed for code listings";
+     license = licenses.mit;
+     platforms = platforms.all;
