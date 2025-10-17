@@ -1,15 +1,18 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.33.0 -> 1.34.0
-Date: Fri, 17 Oct 2025 09:37:41 +0000
-Message-ID: <452286.merged.1760693861@nixpkgs.nixlore.dev>
-In-Reply-To: <452286@nixpkgs.nixlore.dev>
-References: <452286@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-drm
+Date: Fri, 17 Oct 2025 09:39:22 +0000
+Message-ID: <452057.c3414667260@nixpkgs.nixlore.dev>
+In-Reply-To: <452057@nixpkgs.nixlore.dev>
+References: <452057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452286
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452057#issuecomment-3414667260
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17e4a22a042e8841c65331984d89614f20df8c89.
+> I had the nix-command flakes option built into my system nix config. I removed it and the nvidia options, and then rebuilt: no problems. I rebooted. Following reboot, I then added nvidia back in and tried to rebuild; I got the same error as before.
+
+leave the nix command options in, then rebuild and then add nvidia back in. 
+What you did is remove both leaving your system in a state without the needed option so you end up getting the same error.
