@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlohmann_json: add char8_t patch
-Date: Fri, 17 Oct 2025 18:36:01 +0000
-Message-ID: <450853.merged.1760726161@nixpkgs.nixlore.dev>
-In-Reply-To: <450853@nixpkgs.nixlore.dev>
-References: <450853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wyoming: 1.7.2 -> 1.8.0
+Date: Fri, 17 Oct 2025 19:06:46 +0000
+Message-ID: <450844.merged.1760728006@nixpkgs.nixlore.dev>
+In-Reply-To: <450844@nixpkgs.nixlore.dev>
+References: <450844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450853
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450844
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5defc89ef8eba85bc8de6dfb0adc16496717e8ae.
+Merged into master as 8b3de5a74fe4aead6a0c73a400c372e58b8961d9.
