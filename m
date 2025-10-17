@@ -1,21 +1,28 @@
-From: "Bricklou" <Bricklou@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.71 -> 141.0.3537.85
-Date: Fri, 17 Oct 2025 13:04:24 +0000
-Message-ID: <452918.r3350284216@nixpkgs.nixlore.dev>
-In-Reply-To: <452918@nixpkgs.nixlore.dev>
-References: <452918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.dupes: init at 0-unstable-2025-10-16
+Date: Fri, 17 Oct 2025 13:04:57 +0000
+Message-ID: <452876.rc2439968710@nixpkgs.nixlore.dev>
+In-Reply-To: <452876.patch.80edf81c02b4@nixpkgs.nixlore.dev>
+References: <452876@nixpkgs.nixlore.dev> <452876.patch.80edf81c02b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452918#pullrequestreview-3350284216
-X-GitHub-Login: Bricklou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452876#discussion_r2439968710
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17586,6 +17586,12 @@
+> [...]
+>      keys = [ { fingerprint = "3B66 ACFA D10F 02AA B1D5  2CB1 8DD0 D81D 7D1F C61A"; } ];
+>    };
+> +  mshnwq = {
+> +    email = "mshnwq.com@gmail.com";
+> +    github = "mshnwq";
+> +    githubId = 68467027;
+> +    name = "Hayan Al-Machnouk";
+> +  };
 
-Approved automatically following the successful run of `nixpkgs-review`.
 
-EDIT: I was having issues with hardware acceleration on videos since 2 versions. It's nice to see they fixed this.
-
-Reviewed-by: Bricklou <Bricklou@users.noreply.github.com>
+Maintainer entry should be added in a separate commit (within this PR! don't open a new one) that _precedes_ newly added content
