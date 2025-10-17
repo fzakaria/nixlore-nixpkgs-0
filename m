@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stasis: init at 0.5.0
-Date: Fri, 17 Oct 2025 19:59:02 +0000
-Message-ID: <452530.c3416917830@nixpkgs.nixlore.dev>
-In-Reply-To: <452530@nixpkgs.nixlore.dev>
-References: <452530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubihsm-shell: fix compile
+Date: Fri, 17 Oct 2025 20:05:34 +0000
+Message-ID: <452514.c3416933110@nixpkgs.nixlore.dev>
+In-Reply-To: <452514@nixpkgs.nixlore.dev>
+References: <452514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452530#issuecomment-3416917830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452514#issuecomment-3416933110
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,38 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452530`
-Commit: [`5cba344dfb709db813f2d576dc0f3b9c4e588909`](https://github.com/NixOS/nixpkgs/commit/5cba344dfb709db813f2d576dc0f3b9c4e588909) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5cba344dfb709db813f2d576dc0f3b9c4e588909..pull/452530/head))
-Merge: [`6c2c44c0a3b3ad718dbac747c0a9e53b9f7a228e`](https://github.com/NixOS/nixpkgs/commit/6c2c44c0a3b3ad718dbac747c0a9e53b9f7a228e)
+Command: `nixpkgs-review pr 452514`
+Commit: [`983d3bd889ad8c829882a1b297cf021b33d0c3e6`](https://github.com/NixOS/nixpkgs/commit/983d3bd889ad8c829882a1b297cf021b33d0c3e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/983d3bd889ad8c829882a1b297cf021b33d0c3e6..pull/452514/head))
+Merge: [`ced53d856e7ac9ad48fe838176fb537b6b8746e3`](https://github.com/NixOS/nixpkgs/commit/ced53d856e7ac9ad48fe838176fb537b6b8746e3)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600633354
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600634284
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- stasis
+- step-kms-plugin
+- yubihsm-shell
 
 ---
 ### `aarch64-linux`
 
+  :white_check_mark: 2 packages built:
+
+- step-kms-plugin
+- yubihsm-shell
+
+---
+### `x86_64-darwin` (sandbox = true)
+
   :white_check_mark: 1 package built:
 
-- stasis
+- yubihsm-shell
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 1 package built:
+
+- yubihsm-shell
