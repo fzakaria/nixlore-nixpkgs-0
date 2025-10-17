@@ -1,21 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.random-user-agent: remove
-Date: Fri, 17 Oct 2025 17:38:27 +0000
-Message-ID: <452990.c3416490849@nixpkgs.nixlore.dev>
-In-Reply-To: <452990@nixpkgs.nixlore.dev>
-References: <452990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jianpu-ly: 1.863 -> 1.864
+Date: Fri, 17 Oct 2025 17:38:32 +0000
+Message-ID: <452827.merged.1760722712@nixpkgs.nixlore.dev>
+In-Reply-To: <452827@nixpkgs.nixlore.dev>
+References: <452827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452990#issuecomment-3416490849
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452827
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine to put multiple packages in a PR and it's the usual way of working. Each PR should pass the automated checks.
-
-Regarding `conkeyscan`:
-1. It's not being used by anything else, it stands alone.
-2. @fabaff added the derivation originally and is the current maintainer. (`maintainers = with lib.maintainers; [ fab ];`) He will know whether it should be removed. 
-
-I would add `fake-useragent` for now and let @fabaff decide whether the whole package should be removed.
+Merged into master as 4686c5aa3259712fa61acc63a30d85e0ab7da468.
