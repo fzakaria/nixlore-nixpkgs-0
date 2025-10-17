@@ -1,55 +1,39 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] {libubox,ustream-ssl,ubus,uci,uclient,ucode,uqmi,udebug}: upgrade, fix build with cmake 4
-Date: Fri, 17 Oct 2025 17:25:28 +0000
-Message-ID: <452993@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] libubox: 0-unstable-2025-07-23 -> 0-unstable-2025-10-14
+Date: Fri, 17 Oct 2025 17:25:29 +0000
+Message-ID: <452993.patch.7dc42057ad35@nixpkgs.nixlore.dev>
+In-Reply-To: <452993@nixpkgs.nixlore.dev>
+References: <452993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993/commits/7dc42057ad3588eb221d3ee7206e9bb4d9b601fc
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes CMake 4 compatibility as well
 ---
+ pkgs/development/libraries/libubox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452993
-base-commit: 497db84afb40314f86be9e640891a657df9f1570
+diff --git a/pkgs/development/libraries/libubox/default.nix b/pkgs/development/libraries/libubox/default.nix
+index 86aef1036258..1804f4587546 100644
+--- a/pkgs/development/libraries/libubox/default.nix
++++ b/pkgs/development/libraries/libubox/default.nix
+@@ -13,12 +13,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "libubox";
+-  version = "0-unstable-2025-07-23";
++  version = "0-unstable-2025-10-14";
+ 
+   src = fetchgit {
+     url = "https://git.openwrt.org/project/libubox.git";
+-    rev = "49056d178f42da98048a5d4c23f83a6f6bc6dd80";
+-    hash = "sha256-sk5r18M0hJ+8CrC2G/rb+XqUmUGer2VBrVbuReHj1dM=";
++    rev = "7d6b9d98d0bdd4e14aedeb7908c28e4b318c8191";
++    hash = "sha256-SBw83zT/tMvmndo4bZ19sLWc493G2jefMhrvqjQ6WJc=";
+   };
+ 
+   cmakeFlags = [
