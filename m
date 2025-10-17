@@ -1,15 +1,32 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaak: 2025.1.2 -> 2025.6.1
-Date: Fri, 17 Oct 2025 14:19:25 +0000
-Message-ID: <452278.merged.1760710765@nixpkgs.nixlore.dev>
-In-Reply-To: <452278@nixpkgs.nixlore.dev>
-References: <452278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.plugwise: 1.7.8 -> 1.8.0
+Date: Fri, 17 Oct 2025 14:46:38 +0000
+Message-ID: <452367.c3415901516@nixpkgs.nixlore.dev>
+In-Reply-To: <452367@nixpkgs.nixlore.dev>
+References: <452367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452278
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452367#issuecomment-3415901516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baec30520edb033ea5a6bac67b869d52b5c3631f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452367`
+Commit: `47c1dfa9b2cc536ac3cbc11c1a91c710fcfd3ea1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- home-assistant-component-tests.plugwise
+- python312Packages.plugwise
+- python312Packages.plugwise.dist
+- python313Packages.plugwise
+- python313Packages.plugwise.dist
+- tests.pkgs-lib
