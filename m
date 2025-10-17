@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitcat: init at 2.0.2
-Date: Fri, 17 Oct 2025 18:51:38 +0000
-Message-ID: <452800.c3416711729@nixpkgs.nixlore.dev>
-In-Reply-To: <452800@nixpkgs.nixlore.dev>
-References: <452800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
+Date: Fri, 17 Oct 2025 18:55:53 +0000
+Message-ID: <452792.c3416722995@nixpkgs.nixlore.dev>
+In-Reply-To: <452792@nixpkgs.nixlore.dev>
+References: <452792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452800#issuecomment-3416711729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#issuecomment-3416722995
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,52 +16,106 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 452800`
-Commit: [`0a1edebb5898a32604983c92405babfd5dfff88a`](https://github.com/NixOS/nixpkgs/commit/0a1edebb5898a32604983c92405babfd5dfff88a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a1edebb5898a32604983c92405babfd5dfff88a..pull/452800/head))
-Merge: [`c3fb2b8fb33c348eb49c29d4a7bb2274436b8bc4`](https://github.com/NixOS/nixpkgs/commit/c3fb2b8fb33c348eb49c29d4a7bb2274436b8bc4)
+Command: `nixpkgs-review pr 452792`
+Commit: [`eb4545fe9104bc1065131e7958b0187e0f1c67b4`](https://github.com/NixOS/nixpkgs/commit/eb4545fe9104bc1065131e7958b0187e0f1c67b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb4545fe9104bc1065131e7958b0187e0f1c67b4..pull/452792/head))
+Merge: [`ba8d85d0ab61309d6875ea58a509e016693cd10c`](https://github.com/NixOS/nixpkgs/commit/ba8d85d0ab61309d6875ea58a509e016693cd10c)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600615696
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600616252
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 2 packages failed to build:
 
-- python312Packages.kitcat
-- python312Packages.kitcat.dist
-- python313Packages.kitcat
-- python313Packages.kitcat.dist
+- croncpp
+- dragonflydb
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.meta-memcache
+- python312Packages.meta-memcache-socket
+- python312Packages.meta-memcache-socket.dist
+- python312Packages.meta-memcache.dist
+- python312Packages.uhashring
+- python312Packages.uhashring.dist
+- python313Packages.meta-memcache
+- python313Packages.meta-memcache-socket
+- python313Packages.meta-memcache-socket.dist
+- python313Packages.meta-memcache.dist
+- python313Packages.uhashring
+- python313Packages.uhashring.dist
 - tests.pkgs-lib
+- uni-algo
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 2 packages failed to build:
 
-- python312Packages.kitcat
-- python312Packages.kitcat.dist
-- python313Packages.kitcat
-- python313Packages.kitcat.dist
+- croncpp
+- dragonflydb
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.meta-memcache
+- python312Packages.meta-memcache-socket
+- python312Packages.meta-memcache-socket.dist
+- python312Packages.meta-memcache.dist
+- python312Packages.uhashring
+- python312Packages.uhashring.dist
+- python313Packages.meta-memcache
+- python313Packages.meta-memcache-socket
+- python313Packages.meta-memcache-socket.dist
+- python313Packages.meta-memcache.dist
+- python313Packages.uhashring
+- python313Packages.uhashring.dist
 - tests.pkgs-lib
+- uni-algo
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 5 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.kitcat
-- python312Packages.kitcat.dist
-- python313Packages.kitcat
-- python313Packages.kitcat.dist
+- croncpp
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.meta-memcache
+- python312Packages.meta-memcache-socket
+- python312Packages.meta-memcache-socket.dist
+- python312Packages.meta-memcache.dist
+- python312Packages.uhashring
+- python312Packages.uhashring.dist
+- python313Packages.meta-memcache
+- python313Packages.meta-memcache-socket
+- python313Packages.meta-memcache-socket.dist
+- python313Packages.meta-memcache.dist
+- python313Packages.uhashring
+- python313Packages.uhashring.dist
 - tests.pkgs-lib
+- uni-algo
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 5 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.kitcat
-- python312Packages.kitcat.dist
-- python313Packages.kitcat
-- python313Packages.kitcat.dist
+- croncpp
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.meta-memcache
+- python312Packages.meta-memcache-socket
+- python312Packages.meta-memcache-socket.dist
+- python312Packages.meta-memcache.dist
+- python312Packages.uhashring
+- python312Packages.uhashring.dist
+- python313Packages.meta-memcache
+- python313Packages.meta-memcache-socket
+- python313Packages.meta-memcache-socket.dist
+- python313Packages.meta-memcache.dist
+- python313Packages.uhashring
+- python313Packages.uhashring.dist
 - tests.pkgs-lib
+- uni-algo
