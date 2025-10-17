@@ -1,97 +1,55 @@
-From: "retblast" <retblast@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neochat: Only opens from a terminal
-Date: Fri, 17 Oct 2025 01:54:36 +0000
-Message-ID: <452789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare: 1.10.11 -> 1.11.3
+Date: Fri, 17 Oct 2025 02:08:42 +0000
+Message-ID: <452754.c3413506908@nixpkgs.nixlore.dev>
+In-Reply-To: <452754@nixpkgs.nixlore.dev>
+References: <452754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452789
-X-GitHub-Login: retblast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452754#issuecomment-3413506908
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 452754`
+Commit: [`1db5c3614e76232f332c38f21c01ba792c3c4cb9`](https://github.com/NixOS/nixpkgs/commit/1db5c3614e76232f332c38f21c01ba792c3c4cb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1db5c3614e76232f332c38f21c01ba792c3c4cb9..pull/452754/head))
+Merge: [`a8242a2de555f05ba33d15d0fce417288223cc8d`](https://github.com/NixOS/nixpkgs/commit/a8242a2de555f05ba33d15d0fce417288223cc8d)
 
-I just try to open it normally, doesn't work. I open it from the terminal, works. I'm on KDE.
-
-### Steps to reproduce
-
-1. Try top open Neochat
-2. Fails
-3. Try to open it from the terminal
-4. works
-
-### Expected behaviour
-
-Neochat launches just fine from the system menu or krunner.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Oct 16 20:53:19 Taihou dbus-daemon[2088]: [session uid=1000 pid=2088] Successfully activated service 'org.kde.neochat'
-Oct 16 20:53:19 Taihou neochat[9979]: qt.dbus.integration: QDBusConnection: couldn't handle call to Teardown, no slot matched
-Oct 16 20:53:19 Taihou neochat[9979]: qt.dbus.integration: QDBusConnection: couldn't handle call to Teardown, no slot matched
-Oct 16 20:53:19 Taihou neochat[9979]: qt.dbus.integration: Could not find slot FakeRunner::Teardown
-Oct 16 20:53:21 Taihou dbus-daemon[2088]: [session uid=1000 pid=2088] Activating service name='org.kde.neochat' requested by ':1.22' (uid=1000 pid=2622 comm="/nix/store/xsr731al807aqvc>
-Oct 16 20:53:21 Taihou systemd[2028]: Started NeoChat - Matrix Client.
-Oct 16 20:53:21 Taihou neochat[10001]: qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-Oct 16 20:53:21 Taihou neochat[10001]: qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-Oct 16 20:53:21 Taihou neochat[10002]: qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-Oct 16 20:53:21 Taihou neochat[10002]: qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-Oct 16 20:53:21 Taihou dbus-daemon[2088]: [session uid=1000 pid=2088] Successfully activated service 'org.kde.neochat'
-Oct 16 20:53:21 Taihou neochat[10001]: qt.dbus.integration: QDBusConnection: couldn't handle call to Teardown, no slot matched
-Oct 16 20:53:21 Taihou neochat[10001]: qt.dbus.integration: QDBusConnection: couldn't handle call to Teardown, no slot matched
-Oct 16 20:53:21 Taihou neochat[10001]: qt.dbus.integration: Could not find slot FakeRunner::Teardown
-Oct 16 20:53:21 Taihou neochat[10002]: QThreadStorage: entry 8 destroyed before end of thread 0x23e4f4c0
-Oct 16 20:53:21 Taihou neochat[10002]: QThreadStorage: entry 4 destroyed before end of thread 0x23e4f4c0
-Oct 16 20:53:21 Taihou neochat[10002]: QThreadStorage: entry 3 destroyed before end of thread 0x23e4f4c0
-lines 975-1013/1013 (END)
-```
-
-### Additional context
-
-I sometimes managed to get it to open, but trying to reopen it doesn't work.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.9-zen1, NixOS, 25.11 (Xantusia), 25.11.20251002.7df7ff7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - nixpkgs: `/nix/store/9v6qa656sq3xc58vkxslqy646p0ajj61-source`
-
-
-### Notify maintainers
-
-@ilya-fedin @K900 @LunNova @mjm @NickCao @SuperSandro2000 @ttuegel
-
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18579533925
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 3 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- rare
+- rare.dist
+- tests.pkgs-lib
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/452789
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rare
+- rare.dist
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
