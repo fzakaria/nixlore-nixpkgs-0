@@ -1,48 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishu: 7.50.13 -> 7.50.14
-Date: Fri, 17 Oct 2025 18:22:11 +0000
-Message-ID: <453005.patch.fd0c349b3792@nixpkgs.nixlore.dev>
-In-Reply-To: <453005@nixpkgs.nixlore.dev>
-References: <453005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] senpai: install desktop file
+Date: Fri, 17 Oct 2025 18:24:01 +0000
+Message-ID: <452903.c3416628077@nixpkgs.nixlore.dev>
+In-Reply-To: <452903@nixpkgs.nixlore.dev>
+References: <452903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453005/commits/fd0c349b37922b6a37be60775b9b5e4119362218
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452903#issuecomment-3416628077
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishu/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/feishu/package.nix b/pkgs/by-name/fe/feishu/package.nix
-index acc5593e92a1..a4a945fa3b67 100644
---- a/pkgs/by-name/fe/feishu/package.nix
-+++ b/pkgs/by-name/fe/feishu/package.nix
-@@ -65,12 +65,12 @@
- let
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/1d078929/Feishu-linux_x64-7.50.13.deb";
--      sha256 = "sha256-wP3Uyz3KiWLADzUhZnPJori2gqdzEm5azUcGv8w1BXM=";
-+      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/e91d15e2/Feishu-linux_x64-7.50.14.deb";
-+      sha256 = "sha256-Ywlf3qi4q5nT3gC9r4ymtFYIrg8xmxapIfO2oQoBdC8=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/05ade0ea/Feishu-linux_arm64-7.50.13.deb";
--      sha256 = "sha256-9YTk3Jx1Ap5ym2N/GiN8YcB6XfyVElSWZV3/O6gJWNE=";
-+      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/f247fca9/Feishu-linux_arm64-7.50.14.deb";
-+      sha256 = "sha256-ecpaw0n6jRq1hdDY3rTzRiN8Ck3BTLt+K1DcxrPI4TE=";
-     };
-   };
- 
-@@ -133,7 +133,7 @@ let
-   ];
- in
- stdenv.mkDerivation {
--  version = "7.50.13";
-+  version = "7.50.14";
-   pname = "feishu";
- 
-   src =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452903`
+Commit: [`8bd70e00e6310d82f0049203e896c56141eb2fdc`](https://github.com/NixOS/nixpkgs/commit/8bd70e00e6310d82f0049203e896c56141eb2fdc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8bd70e00e6310d82f0049203e896c56141eb2fdc..pull/452903/head))
+Merge: [`aca0e488b51f4864d2bfcfca6c0557d882af3d2c`](https://github.com/NixOS/nixpkgs/commit/aca0e488b51f4864d2bfcfca6c0557d882af3d2c)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18600610195
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- senpai
+- tests.pkgs-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- senpai
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- senpai
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- senpai
+- tests.pkgs-lib
