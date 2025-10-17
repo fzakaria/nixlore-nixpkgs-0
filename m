@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2025.9.0 -> 2025.10.0
-Date: Fri, 17 Oct 2025 17:43:07 +0000
-Message-ID: <452985.merged.1760722987@nixpkgs.nixlore.dev>
-In-Reply-To: <452985@nixpkgs.nixlore.dev>
-References: <452985@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dns:_10.1.0_=E2=86=92_10.2.1?=
+Date: Fri, 17 Oct 2025 17:43:24 +0000
+Message-ID: <452823.r3351297517@nixpkgs.nixlore.dev>
+In-Reply-To: <452823@nixpkgs.nixlore.dev>
+References: <452823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452985
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452823#pullrequestreview-3351297517
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c9ce21ba87344bbbe40338e26f23196121839e3.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
