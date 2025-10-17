@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.chacha: drop
-Date: Fri, 17 Oct 2025 14:06:12 +0000
-Message-ID: <451050.r3350536767@nixpkgs.nixlore.dev>
-In-Reply-To: <451050@nixpkgs.nixlore.dev>
-References: <451050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxslim: 0.1.82 -> 0.1.92
+Date: Fri, 17 Oct 2025 15:10:08 +0000
+Message-ID: <450683.c3415978893@nixpkgs.nixlore.dev>
+In-Reply-To: <450683@nixpkgs.nixlore.dev>
+References: <450683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451050#pullrequestreview-3350536767
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450683#issuecomment-3415978893
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+@ferrine I see you have not accepted the invitation to the NixOS org, when you became a maintainer and thus can't be requested for review properly. Also you're missing some of the privileges that maintainers get (closing issues and PRs etc. - triage rights). Please consider asking for another invite, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers how to.
