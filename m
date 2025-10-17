@@ -1,35 +1,59 @@
-From: "trueberryless" <trueberryless@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-cli: npm fails when applying config
-Date: Fri, 17 Oct 2025 05:17:29 +0000
-Message-ID: <452649.c3413925970@nixpkgs.nixlore.dev>
-In-Reply-To: <452649@nixpkgs.nixlore.dev>
-References: <452649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.8.2 -> 0.9.0
+Date: Fri, 17 Oct 2025 05:20:11 +0000
+Message-ID: <452744.c3413930204@nixpkgs.nixlore.dev>
+In-Reply-To: <452744@nixpkgs.nixlore.dev>
+References: <452744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452649#issuecomment-3413925970
-X-GitHub-Login: trueberryless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452744#issuecomment-3413930204
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for being so cheeky and pinging you again @dotlambda
+## `nixpkgs-review` result
 
-How long does it usually take to update the package on nixos.org?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Because I think that it might only have updated the package for unstable? 🤔 [`25.05`](https://search.nixos.org/packages?channel=25.05&query=bitwarden-cli) is still at version `2025.4.0`:
+Command: `nixpkgs-review pr 452744`
+Commit: [`e9ce139b85ca2e99aab4a04545fee3b43b377fd0`](https://github.com/NixOS/nixpkgs/commit/e9ce139b85ca2e99aab4a04545fee3b43b377fd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9ce139b85ca2e99aab4a04545fee3b43b377fd0..pull/452744/head))
+Merge: [`c53bc2b597550dc3fdebc317ad8302466b70e94a`](https://github.com/NixOS/nixpkgs/commit/c53bc2b597550dc3fdebc317ad8302466b70e94a)
 
-https://github.com/user-attachments/assets/19ba9a68-fcff-486d-b67d-f803ec44c43c
-
-Only [unstable](https://search.nixos.org/packages?channel=unstable&query=bitwarden-cli) seems to be at version `2025.9.0`:
-
-https://github.com/user-attachments/assets/7080c0f3-a583-4e9d-8e44-ef3ee4a552a3
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18582976475
 
 ---
+### `x86_64-linux`
 
-Another hint that only unstable got updated is that the change of maintainers of this package only appears on the unstable entry:
+  :white_check_mark: 3 packages built:
 
-https://github.com/user-attachments/assets/aae40d6d-f096-4099-bb72-36b97b9799a4
+- gemini-cli
+- tests.pkgs-lib
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
 
-While the stable entry still only has "dotlambda" as its maintainer.
+---
+### `aarch64-linux`
 
-https://github.com/user-attachments/assets/96f42f8c-064c-435a-a5fc-ea1684dc184d
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- tests.pkgs-lib
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- tests.pkgs-lib
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- tests.pkgs-lib
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
