@@ -1,24 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.random-user-agent: remove
-Date: Fri, 17 Oct 2025 19:59:07 +0000
-Message-ID: <452990.rc2441092881@nixpkgs.nixlore.dev>
-In-Reply-To: <452990.patch.2329cce87dcc@nixpkgs.nixlore.dev>
-References: <452990@nixpkgs.nixlore.dev> <452990.patch.2329cce87dcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
+Date: Fri, 17 Oct 2025 19:59:35 +0000
+Message-ID: <452978.rc2441093654@nixpkgs.nixlore.dev>
+In-Reply-To: <452978.patch.c63c673e9988@nixpkgs.nixlore.dev>
+References: <452978@nixpkgs.nixlore.dev> <452978.patch.c63c673e9988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452990#discussion_r2441092881
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978#discussion_r2441093654
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -717,6 +717,7 @@ mapAliases ({
->    radian = throw "radian has been promoted to a top-level attribute name: `pkgs.radian`"; # added 2025-05-02
->    radicale_infcloud = radicale-infcloud; # added 2024-01-07
->    radio_beam = radio-beam; # added 2023-11-04
-> +  random-user-agent = throw "python3Packages.random-user-agent has been removed as it was abandoned upstream in 2018; use fake-useragent instead"; # Added 2025-10-17
+> diff --git a/pkgs/by-name/st/steel-language-server/package.nix b/pkgs/by-name/st/steel-language-server/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mattwparas";
+> +    repo = "steel";
+> +    rev = "c83d48f657f28017912cc3c1b604c33ab5de0a41";
+> +    hash = "sha256-VVrMXpJwcaUTSR6AElkc7Xu8If0/bUzKklOyo87CdLI=";
+> +  };
+> +
+> +  cargoHash = "sha256-CrmQhOfh7SQ5GvBywmYkfU6wMlgZq2x61+T+mIeQ7z4=";
+
+So this will automatically be updated when steel is
 
 ```suggestion
-  random-user-agent = throw "random-user-agent has been removed as it was abandoned upstream in 2018; use fake-useragent instead"; # Added 2025-10-17
+  inherit (steel)
+    cargoHash
+    postPatch
+    src
+    version
+    ;
 ```
