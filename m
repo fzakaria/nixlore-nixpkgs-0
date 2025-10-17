@@ -1,57 +1,61 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "Xinyang Li" <lixinyang411@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdrmerge: 0.5.0-unstable-2024-08-02 -> 0.5.0-unstable-2025-04-26
-Date: Fri, 17 Oct 2025 20:06:43 +0000
-Message-ID: <453030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdrmerge: 0.5.0-unstable-2024-08-02 -> 0.5.0-unstable-2025-04-26
+Date: Fri, 17 Oct 2025 20:06:44 +0000
+Message-ID: <453030.patch.ae05b5dbc7d9@nixpkgs.nixlore.dev>
+In-Reply-To: <453030@nixpkgs.nixlore.dev>
+References: <453030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453030/commits/ae05b5dbc7d9353f307528c4aeb2b91ae1da2aec
 X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Bump and unbreak HDRMerge. Currently the build failed because cmake minimum version is lower than 3.15, see [build log on hydra](https://hydra.nixos.org/build/310062072/nixlog/1).
-
-Note that due to upstream has removed `FindAlglib.cmake` in commit https://github.com/jcelaya/hdrmerge/commit/d25141de784fd5e09c1b7b12b15482dff260f9c7, we will have to provide `ALGLIB_LIBRARIES` and `ALGLIB_INCLUDES` by ourselves and disable `find_package()` in CMakelist.txt.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hd/hdrmerge/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453030
-base-commit: 95ad093e5c0dca957d792899cdcfdb890e7fd82b
+diff --git a/pkgs/by-name/hd/hdrmerge/package.nix b/pkgs/by-name/hd/hdrmerge/package.nix
+index c743ba7196b8..9e2bd1865945 100644
+--- a/pkgs/by-name/hd/hdrmerge/package.nix
++++ b/pkgs/by-name/hd/hdrmerge/package.nix
+@@ -15,14 +15,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hdrmerge";
+-  version = "0.5.0-unstable-2024-08-02";
++  version = "0.5.0-unstable-2025-04-26";
+   src = fetchFromGitHub {
+     owner = "jcelaya";
+     repo = "hdrmerge";
+-    rev = "e2a46f97498b321b232cc7f145461212677200f1";
+-    hash = "sha256-471gJtF9M36pAId9POG8ZIpNk9H/157EdHqXSAPlhN0=";
++    rev = "3bbe43771ba15b899151721bc14aa57e86b60f2f";
++    hash = "sha256-4FIGchwROXe8qLRBaYih2k9zDll2YoYGDj06SrIqK9Q=";
+   };
+ 
++  # Disable find_package(ALGLIB REQUIRED) in the CMake file by providing a empty
++  # FindALGLIB.cmake, and provide ALGLIB_INCLUDES and ALGLIB_LIBRARIES ourselves
++  preConfigure = ''
++    touch cmake/FindALGLIB.cmake
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -39,12 +45,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   cmakeFlags = [
+-    "-DALGLIB_DIR:PATH=${alglib}"
+-  ];
+-
+-  CXXFLAGS = [
+-    # GCC 13: error: 'uint32_t' does not name a type
+-    "-include cstdint"
++    (lib.cmakeFeature "ALGLIB_INCLUDES" "${alglib}/include/alglib")
++    (lib.cmakeFeature "ALGLIB_LIBRARIES" "alglib3")
+   ];
+ 
+   desktopItems = [
