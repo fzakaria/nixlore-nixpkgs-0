@@ -1,19 +1,17 @@
-From: "jn-sena" <jn-sena@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] everforest-gtk-theme: 0-unstable-2023-03-20 -> 0-unstable-2025-10-15
-Date: Fri, 17 Oct 2025 11:01:05 +0000
-Message-ID: <452259.r3349526524@nixpkgs.nixlore.dev>
-In-Reply-To: <452259@nixpkgs.nixlore.dev>
-References: <452259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linphonePackages.bctoolbox: swap `openssl` for `bc-mbedtls`
+Date: Fri, 17 Oct 2025 11:14:08 +0000
+Message-ID: <452342.c3415049744@nixpkgs.nixlore.dev>
+In-Reply-To: <452342@nixpkgs.nixlore.dev>
+References: <452342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452259#pullrequestreview-3349526524
-X-GitHub-Login: jn-sena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452342#issuecomment-3415049744
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kevincox I'm basically the only maintainer atm, as `jluttine` has been inactive for a while, and `7c6f434c` [isn't actively using the software anymore](https://github.com/NixOS/nixpkgs/pull/444603#issuecomment-3368421687).
 
-Thank you for the PR, looks good to me! There's also https://github.com/NixOS/nixpkgs/pull/404294 in progress for a parameterized build. I think nixpkgs maintainers should decide on what to do and whether to merge?
-
-Reviewed-by: jn-sena <jn-sena@users.noreply.github.com>
+Generally, I don't remove maintainers from packages unless they ask for it specifically.
