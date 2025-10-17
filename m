@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ssh-python: 1.1.1 -> 1.2.0.post1
-Date: Fri, 17 Oct 2025 13:02:18 +0000
-Message-ID: <452923.patch.f9ad3f57f8c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.ssh-python: modernize
+Date: Fri, 17 Oct 2025 13:02:19 +0000
+Message-ID: <452923.patch.0375f028e797@nixpkgs.nixlore.dev>
 In-Reply-To: <452923@nixpkgs.nixlore.dev>
 References: <452923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452923/commits/f9ad3f57f8c38037036a601059fc549678c24327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452923/commits/0375f028e797116a24026a661dec1b7e3d4c82f3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ssh-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ssh-python/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ssh-python/default.nix b/pkgs/development/python-modules/ssh-python/default.nix
-index 2704600d0900..f914721204e4 100644
+index f914721204e4..02c957dd2f54 100644
 --- a/pkgs/development/python-modules/ssh-python/default.nix
 +++ b/pkgs/development/python-modules/ssh-python/default.nix
-@@ -11,14 +11,14 @@
- 
+@@ -12,7 +12,7 @@
  buildPythonPackage rec {
    pname = "ssh-python";
--  version = "1.1.1";
-+  version = "1.2.0.post1";
-   format = "setuptools";
+   version = "1.2.0.post1";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ParallelSSH";
-     repo = "ssh-python";
-     tag = version;
--    hash = "sha256-kidz4uHT5C8TUROLGQUHihemYtwOoWZQNw7ElbwYKLM=";
-+    hash = "sha256-ix6UzyC/mFDVOvfJujwppijmsTrwNtuDAkmikrKKc2o=";
+@@ -22,9 +22,9 @@ buildPythonPackage rec {
    };
  
    build-system = [ setuptools ];
+-  nativeBuildInputs = [
+-    cython
+-  ];
++
++  nativeBuildInputs = [ cython ];
++
+   buildInputs = [
+     openssl
+     zlib
