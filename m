@@ -1,67 +1,32 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0; parmmg: 1.4.0-unstable-2024-04-22 -> 1.5.0
-Date: Fri, 17 Oct 2025 21:06:04 +0000
-Message-ID: <453036.c3417218187@nixpkgs.nixlore.dev>
-In-Reply-To: <453036@nixpkgs.nixlore.dev>
-References: <453036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
+Date: Fri, 17 Oct 2025 21:07:59 +0000
+Message-ID: <452792.rc2441255713@nixpkgs.nixlore.dev>
+In-Reply-To: <452792.patch.c3f511b9e678@nixpkgs.nixlore.dev>
+References: <452792@nixpkgs.nixlore.dev> <452792.patch.c3f511b9e678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036#issuecomment-3417218187
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#discussion_r2441255713
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dr/dragonflydb/package.nix b/pkgs/by-name/dr/dragonflydb/package.nix
+> @@ -1,109 +1,275 @@
+> [...]
+> +    hash = "sha256-68Hx3kIPgyMSdHCUpYr68Cw8V4Umtyd+4VLZc3zUb1s=";
+> +  };
+> +
+> +  jsoncons-dragonfly = fetchFromGitHub {
+> +    owner = "dragonflydb";
+> +    repo = "jsoncons";
+> +    tag = "Dragonfly.178";
+> +    hash = "sha256-cxM95DFFo5z+eImgZzJw+ykaeSDtBF+hw5qo6gnL53s=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`Dragonfly.178` is a branch, not a tag, so this doesn't work.
 
-Command: `nixpkgs-review pr 453036`
-Commit: [`bebeb07a8b897cbaa5e5086f099bde6307d64073`](https://github.com/NixOS/nixpkgs/commit/bebeb07a8b897cbaa5e5086f099bde6307d64073) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bebeb07a8b897cbaa5e5086f099bde6307d64073..pull/453036/head))
-Merge: [`d776437cf7890cce31d2fdd536a7297366479a6f`](https://github.com/NixOS/nixpkgs/commit/d776437cf7890cce31d2fdd536a7297366479a6f)
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18604521944
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- mmg
-- mmg.dev
-- mmg.man
-- parmmg
-- parmmg.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- mmg
-- mmg.dev
-- mmg.man
-- parmmg
-- parmmg.dev
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- mmg
-- mmg.dev
-- mmg.man
-- parmmg
-- parmmg.dev
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- mmg
-- mmg.dev
-- mmg.man
-- parmmg
-- parmmg.dev
+```suggestion
+    rev = "990b0a2077a50a62a486eac2647f0411e65b3bbe";
+    hash = "sha256-cxM95DFFo5z+eImgZzJw+ykaeSDtBF+hw5qo6gnL53s=";
+```
