@@ -1,55 +1,54 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: 141.0.3537.71 -> 141.0.3537.85
-Date: Fri, 17 Oct 2025 12:45:48 +0000
-Message-ID: <452918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 141.0.3537.71 -> 141.0.3537.85
+Date: Fri, 17 Oct 2025 12:45:49 +0000
+Message-ID: <452918.patch.b15b39125069@nixpkgs.nixlore.dev>
+In-Reply-To: <452918@nixpkgs.nixlore.dev>
+References: <452918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452918/commits/b15b391250693a7dbd41d168fc4ae20c9658c251
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mi/microsoft-edge/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/452918
-base-commit: 4e4dfda28bd13305d978758371d84b70d84ae0f9
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index bf696874e437..148b3e32ab9d 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -6,7 +6,7 @@
+   patchelf,
+   bintools,
+   dpkg,
+-  # Linked dynamic libraries.
++  # Linked dynamic libraries
+   alsa-lib,
+   at-spi2-atk,
+   at-spi2-core,
+@@ -55,7 +55,7 @@
+   # Loaded at runtime.
+   libexif,
+   pciutils,
+-  # Additional dependencies according to other distros.
++  # Additional dependencies according to other distros
+   ## Ubuntu
+   curl,
+   liberation_ttf,
+@@ -162,11 +162,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "microsoft-edge";
+-  version = "141.0.3537.71";
++  version = "141.0.3537.85";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-+R7c6xMBpmpVxUkr9Q9ewIGbGY8z5ZRe422sxouPzfI=";
++    hash = "sha256-BNLA4FeKxWZ8t5YMPbWK4z2UerjcVpbcBgotSfczVsA=";
+   };
+ 
+   # With strictDeps on, some shebangs were not being patched correctly
