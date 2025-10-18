@@ -1,51 +1,44 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] victoriametrics: 1.126.0 -> 1.127.0
-Date: Sat, 18 Oct 2025 11:15:29 +0000
-Message-ID: <453195.patch.5f7a8bdc477f@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] linuxPackages.nvidiaPackages.production: 570.153.02 -> 570.195.03
+Date: Sat, 18 Oct 2025 11:15:30 +0000
+Message-ID: <453195.patch.28369a4b82d3@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/5f7a8bdc477f71319244a3e4112a1a1ab9db3151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/28369a4b82d3f484b9917806770bfef689450c1b
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.127.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.126.0...v1.127.0
+https://nvidia.custhelp.com/app/answers/detail/a_id/5703/~/security-bulletin%3A-nvidia-gpu-display-drivers---october-2025
 
-(cherry picked from commit 37ca1da7600b7634ea7d715244bcda18340c0ecf)
+Addresses CVE-2025-23280, CVE-2025-23282, CVE-2025-23300, CVE-2025-23330, CVE-2025-23332, CVE-2025-23345
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index d23ec408ec40..b1766310f304 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 19e411108751..41ed246c4f92 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -72,12 +72,12 @@ rec {
+   stable = if stdenv.hostPlatform.system == "i686-linux" then legacy_390 else production;
  
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.126.0";
-+  version = "1.127.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QVeg/F7oPPgSRTi5jcfTj15bD/7fQoPopahpUP9b0UA=";
-+    hash = "sha256-j0PikCV0VWSfp2rvwssXwvkRGQzFNd6hidZv3bufUuI=";
+   production = generic {
+-    version = "570.153.02";
+-    sha256_64bit = "sha256-FIiG5PaVdvqPpnFA5uXdblH5Cy7HSmXxp6czTfpd4bY=";
+-    sha256_aarch64 = "sha256-FKhtEVChfw/1sV5FlFVmia/kE1HbahDJaxTlpNETlrA=";
+-    openSha256 = "sha256-2DpY3rgQjYFuPfTY4U/5TcrvNqsWWnsOSX0f2TfVgTs=";
+-    settingsSha256 = "sha256-5m6caud68Owy4WNqxlIQPXgEmbTe4kZV2vZyTWHWe+M=";
+-    persistencedSha256 = "sha256-OSo4Od7NmezRdGm7BLLzYseWABwNGdsomBCkOsNvOxA=";
++    version = "570.195.03";
++    sha256_64bit = "sha256-1H3oHZpRNJamCtyc+nL+nhYsZfJyL7lgxPUxvXrF3B4=";
++    sha256_aarch64 = "sha256-o4rgB6vo+Cv90lJywovIyVARRGS3R15zYQUj+f1nzWQ=";
++    openSha256 = "sha256-vCBB/UJgVKHlSEWdgoF45lODr3YJmR6JwjrwWgWszBw=";
++    settingsSha256 = "sha256-mjKkMEPV6W69PO8jKAKxAS861B82CtCpwVTeNr5CqUY=";
++    persistencedSha256 = "sha256-BMpo2PIabhHjZQqUQi/W5DYhgAPmfCdFvXdN6ND2Bfs=";
+     patches = [ gpl_symbols_linux_615_patch ];
    };
  
-   vendorHash = null;
-@@ -60,7 +60,7 @@ buildGoModule (finalAttrs: {
- 
-     # Allow older go versions
-     substituteInPlace go.mod \
--      --replace-fail "go 1.25.0" "go ${finalAttrs.passthru.go.version}"
-+      --replace-fail "go 1.25.1" "go ${finalAttrs.passthru.go.version}"
- 
-     # Increase timeouts in tests to prevent failure on heavily loaded builders
-     substituteInPlace lib/storage/storage_test.go \
