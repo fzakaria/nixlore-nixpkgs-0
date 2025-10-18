@@ -1,17 +1,27 @@
-From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: audit-i686-unknown-linux-gnu-4.1.2-unstable
-Date: Sat, 18 Oct 2025 09:47:59 +0000
-Message-ID: <452179.c3418132624@nixpkgs.nixlore.dev>
-In-Reply-To: <452179@nixpkgs.nixlore.dev>
-References: <452179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensoldat: unstable-2022-07-02 -> unstable-2024-04-21
+Date: Sat, 18 Oct 2025 09:53:03 +0000
+Message-ID: <452334.rc2441964071@nixpkgs.nixlore.dev>
+In-Reply-To: <452334.rc2440314812@nixpkgs.nixlore.dev>
+References: <452334@nixpkgs.nixlore.dev> <452334.rc2440314812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452179#issuecomment-3418132624
-X-GitHub-Login: cronyakatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452334#discussion_r2441964071
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Likely was fixed by [dc53b69](https://github.com/NixOS/nixpkgs/commit/dc53b6976a6b4e5e48a968f886cc5462df34651c)
+> diff --git a/pkgs/by-name/op/opensoldat/package.nix b/pkgs/by-name/op/opensoldat/package.nix
+> @@ -84,20 +94,35 @@ stdenv.mkDerivation rec {
+> [...]
+>    # let them write their state and configuration files
+>    # to $XDG_CONFIG_HOME/soldat/soldat{,server} unless
+>    # the user specifies otherwise.
+>    # TODO(@sternenseemann): rename config dir to opensoldat
+>    postInstall = ''
+> -    for p in $out/bin/soldatserver $out/bin/soldat; do
+> +    for p in $out/bin/opensoldatserver $out/bin/opensoldat; do
+>        configDir="\''${XDG_CONFIG_HOME:-\$HOME/.config}/soldat/$(basename "$p")"
 
-Most likely the build error mentioned there is the same as the one I was experiencing.
+I've updated the wrapper, what do you think ?
