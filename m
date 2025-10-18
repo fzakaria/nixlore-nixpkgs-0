@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] authelia: 4.39.10 -> 4.39.12
-Date: Sat, 18 Oct 2025 11:15:53 +0000
-Message-ID: <453195.patch.cacb1b10e5d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] netgen: remove unused patch
+Date: Sat, 18 Oct 2025 11:15:54 +0000
+Message-ID: <453195.patch.4a07a3442a50@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/cacb1b10e5d6f30f0c4b64513ff9f1f76acf81b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/4a07a3442a5038e9bec21c8a10b41350b99ca08e
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e1770aef6e8ab1d1c2a499d2a7579d66b096c99)
+(cherry picked from commit 597c2c6fa5646d18b4ce4f7e0ffa7a6f75141e82)
 ---
- pkgs/servers/authelia/sources.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ne/netgen/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/servers/authelia/sources.nix b/pkgs/servers/authelia/sources.nix
-index 692905815d37..e11ab232d1cf 100644
---- a/pkgs/servers/authelia/sources.nix
-+++ b/pkgs/servers/authelia/sources.nix
-@@ -1,14 +1,14 @@
- { fetchFromGitHub }:
- rec {
-   pname = "authelia";
--  version = "4.39.10";
-+  version = "4.39.12";
- 
-   src = fetchFromGitHub {
-     owner = "authelia";
-     repo = "authelia";
-     rev = "v${version}";
--    hash = "sha256-v6KxDfl/dG4FEC/6V2io5jYlS6FY/WemnZJ7tpikpyM=";
-+    hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
+diff --git a/pkgs/by-name/ne/netgen/package.nix b/pkgs/by-name/ne/netgen/package.nix
+index 4aae2667dcea..684ee69721b2 100644
+--- a/pkgs/by-name/ne/netgen/package.nix
++++ b/pkgs/by-name/ne/netgen/package.nix
+@@ -45,14 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
    };
--  vendorHash = "sha256-Gvk5AX0kyIYyFmgvb/TGCIEycTjtdxNLHk9sbrU5Ybw=";
--  pnpmDepsHash = "sha256-0evGB5UYphBCrVN3/hJfNXJvDGSz77Cm/s7XW7JNU/o=";
-+  vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
-+  pnpmDepsHash = "sha256-uRwSpy/aZA4hG2rEY8hlD8pXJ7lvNoIa6a3VSZuZgcs=";
- }
+ 
+   patches = [
+-    # disable some platform specified code used by downstream ngsolve
+-    # can be enabled with -march=armv8.3-a+simd when compiling ngsolve
+-    # note compiling netgen itself is not influenced by this feature
+-    (fetchpatch2 {
+-      url = "https://github.com/NGSolve/netgen/pull/197/commits/1d93dfba00f224787cfc2cde1af2ab5d7f5b87f7.patch";
+-      hash = "sha256-3Nom4uGhGLtSGn/k+qKKSxVxrGtGTHqPtcNn3D/gkZU";
+-    })
+-
+     (fetchpatch2 {
+       url = "${patchSource}/use-local-catch2.patch";
+       hash = "sha256-h4ob8tl6mvGt5B0qXRFNcl9MxPXxRhYw+PrGr5iRGGk=";
