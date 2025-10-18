@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stderred: fix cmake-4 build
-Date: Sat, 18 Oct 2025 19:02:22 +0000
-Message-ID: <453225.c3418744306@nixpkgs.nixlore.dev>
-In-Reply-To: <453225@nixpkgs.nixlore.dev>
-References: <453225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktls-utils: fix meta.mainProgram
+Date: Sat, 18 Oct 2025 19:02:35 +0000
+Message-ID: <453204.c3418744396@nixpkgs.nixlore.dev>
+In-Reply-To: <453204@nixpkgs.nixlore.dev>
+References: <453204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453225#issuecomment-3418744306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453204#issuecomment-3418744396
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453225`
-Commit: [`0a5d3535950cefdc0a8a16fdf63053d4260ca39b`](https://github.com/NixOS/nixpkgs/commit/0a5d3535950cefdc0a8a16fdf63053d4260ca39b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a5d3535950cefdc0a8a16fdf63053d4260ca39b..pull/453225/head))
-Merge: [`5c512802c39188dc2d7cdc7da7cee78667233739`](https://github.com/NixOS/nixpkgs/commit/5c512802c39188dc2d7cdc7da7cee78667233739)
+Command: `nixpkgs-review pr 453204`
+Commit: [`2b714d231a7cdeffdb07984b8851e2215cd0aafc`](https://github.com/NixOS/nixpkgs/commit/2b714d231a7cdeffdb07984b8851e2215cd0aafc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b714d231a7cdeffdb07984b8851e2215cd0aafc..pull/453204/head))
+Merge: [`70917c35a3012caa0e135f13240f16809fc47a8e`](https://github.com/NixOS/nixpkgs/commit/70917c35a3012caa0e135f13240f16809fc47a8e)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18619539048
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18619616134
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- stderred
+- ktls-utils
+- ktls-utils.man
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- stderred
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- stderred
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- stderred
+- ktls-utils
+- ktls-utils.man
