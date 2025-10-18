@@ -1,37 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] keycloak: 26.3.4 -> 26.3.5
-Date: Sat, 18 Oct 2025 11:15:52 +0000
-Message-ID: <453195.patch.bc8a961b0020@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] authelia: 4.39.10 -> 4.39.12
+Date: Sat, 18 Oct 2025 11:15:53 +0000
+Message-ID: <453195.patch.cacb1b10e5d6@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/bc8a961b002072f4fb3e557d1baa335305f26f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/cacb1b10e5d6f30f0c4b64513ff9f1f76acf81b4
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4163a8e661cf48528bec5351a2fa8796eb22199f)
+(cherry picked from commit 5e1770aef6e8ab1d1c2a499d2a7579d66b096c99)
 ---
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/authelia/sources.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index 6bca672d32fd..cefbad44861b 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keycloak";
--  version = "26.3.4";
-+  version = "26.3.5";
+diff --git a/pkgs/servers/authelia/sources.nix b/pkgs/servers/authelia/sources.nix
+index 692905815d37..e11ab232d1cf 100644
+--- a/pkgs/servers/authelia/sources.nix
++++ b/pkgs/servers/authelia/sources.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub }:
+ rec {
+   pname = "authelia";
+-  version = "4.39.10";
++  version = "4.39.12";
  
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
--    hash = "sha256-K+7ZUBN3iYGMteP/ycu4M5rJPdIavN144BgOwktdu3g=";
-+    hash = "sha256-y95R+mUkqvfCwnnjyFQOcs03ekezR/yR+61zBx/w/Ow=";
+   src = fetchFromGitHub {
+     owner = "authelia";
+     repo = "authelia";
+     rev = "v${version}";
+-    hash = "sha256-v6KxDfl/dG4FEC/6V2io5jYlS6FY/WemnZJ7tpikpyM=";
++    hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
    };
- 
-   nativeBuildInputs = [
+-  vendorHash = "sha256-Gvk5AX0kyIYyFmgvb/TGCIEycTjtdxNLHk9sbrU5Ybw=";
+-  pnpmDepsHash = "sha256-0evGB5UYphBCrVN3/hJfNXJvDGSz77Cm/s7XW7JNU/o=";
++  vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
++  pnpmDepsHash = "sha256-uRwSpy/aZA4hG2rEY8hlD8pXJ7lvNoIa6a3VSZuZgcs=";
+ }
