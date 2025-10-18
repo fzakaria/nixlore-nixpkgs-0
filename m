@@ -1,81 +1,117 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] regclient: Remove usage of rec and with
-Date: Sat, 18 Oct 2025 15:05:49 +0000
-Message-ID: <453248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] regclient: Remove usage of rec and with
+Date: Sat, 18 Oct 2025 15:05:50 +0000
+Message-ID: <453248.patch.9587a2345ac8@nixpkgs.nixlore.dev>
+In-Reply-To: <453248@nixpkgs.nixlore.dev>
+References: <453248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453248/commits/9587a2345ac8cc9ac4ca2e00f265ecc1b478082c
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Replace usage of `rec` by `finalAttrs`
-* Remove usage of `with`
-* Only install shell completions if host can execute the binaries
-* Remove `tag` unconventional attribute
-* Disable CGo
-
-I am open to any other suggestions to further improve/modernize this derivation
-
-Other improvements I would like to do, but not sure how to:
-
-* Clean up the generated packages
-
-	Currently this generates the following packages
-
-	> - regbot (regbot.regbot, regbot.regctl, regbot.regsync, regclient.regbot)
-	> - regclient
-	> - regctl (regclient.regctl, regctl.regbot, regctl.regctl, regctl.regsync)
-	> - regsync (regclient.regsync, regsync.regbot, regsync.regctl, regsync.regsync)
-
-	I think ideally it should be:
-
-	> - regbot (regclient.regbot)
-	> - regclient
-	> - regctl (regclient.regctl)
-	> - regsync (regclient.regsync)
-
-* Set `mainProgram` for each sub-package for `nix run nixpkgs#regctl` to work
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/regclient/package.nix | 49 +++++++++++++++------------
+ 1 file changed, 28 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453248
-base-commit: ca87acff9ef0ecdc3268770a61d4b1fbaebb0d1e
+diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
+index d6a723d56863..a0ef20843e8a 100644
+--- a/pkgs/by-name/re/regclient/package.nix
++++ b/pkgs/by-name/re/regclient/package.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -16,15 +17,14 @@ let
+   ];
+ in
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "regclient";
+   version = "0.11.3";
+-  tag = "v${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "regclient";
+     repo = "regclient";
+-    rev = tag;
++    tag = "v${finalAttrs.version}";
+     sha256 = "sha256-/gKvjyFOzyTsgMuqCqZaWl2yun7f+eboQ0iLuXHh4lI=";
+   };
+   vendorHash = "sha256-P9ayAWvQY4WgmFTWzk2ZLQ5uwMvIsSfL73C99ROmze8=";
+@@ -34,30 +34,37 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/regclient/regclient/internal/version.vcsTag=${tag}"
++    "-X github.com/regclient/regclient/internal/version.vcsTag=${finalAttrs.src.tag}"
+   ];
+ 
++  env.CGO_ENABLED = 0;
++
+   nativeBuildInputs = [
+     installShellFiles
+     lndir
+   ];
+ 
+-  postInstall = lib.concatMapStringsSep "\n" (bin: ''
+-    export bin=''$${bin}
+-    export outputBin=bin
+-
+-    mkdir -p $bin/bin
+-    mv $out/bin/${bin} $bin/bin
+-
+-    installShellCompletion --cmd ${bin} \
+-      --bash <($bin/bin/${bin} completion bash) \
+-      --fish <($bin/bin/${bin} completion fish) \
+-      --zsh <($bin/bin/${bin} completion zsh)
++  postInstall = lib.concatMapStringsSep "\n" (
++    bin:
++    ''
++      export bin=''$${bin}
++      export outputBin=bin
+ 
+-    lndir -silent $bin $out
++      mkdir -p $bin/bin
++      mv $out/bin/${bin} $bin/bin
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd ${bin} \
++        --bash <($bin/bin/${bin} completion bash) \
++        --fish <($bin/bin/${bin} completion fish) \
++        --zsh <($bin/bin/${bin} completion zsh)
++    ''
++    + ''
++      lndir -silent $bin $out
+ 
+-    unset bin outputBin
+-  '') bins;
++      unset bin outputBin
++    ''
++  ) bins;
+ 
+   checkFlags = [
+     # touches network
+@@ -69,7 +76,7 @@ buildGoModule rec {
+       "${bin}Version" = testers.testVersion {
+         package = regclient;
+         command = "${bin} version";
+-        version = tag;
++        version = finalAttrs.src.tag;
+       };
+     }) bins
+   );
+@@ -80,6 +87,6 @@ buildGoModule rec {
+     description = "Docker and OCI Registry Client in Go and tooling using those libraries";
+     homepage = "https://github.com/regclient/regclient";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ maxbrunet ];
++    maintainers = [ lib.maintainers.maxbrunet ];
+   };
+-}
++})
