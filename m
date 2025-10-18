@@ -1,94 +1,82 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] nixos/sshguard: replace `preStart`/`postStop` with `ExecStartPre`/`ExecStopPost`
-Date: Sat, 18 Oct 2025 17:39:48 +0000
-Message-ID: <453278.patch.58414fbdbe3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] nixos/sshguard: improve code locality for onfigfile content
+Date: Sat, 18 Oct 2025 17:39:49 +0000
+Message-ID: <453278.patch.fda4c7075ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <453278@nixpkgs.nixlore.dev>
 References: <453278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278/commits/58414fbdbe3aad5c8ea680d62ccc6d948c4af40e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278/commits/fda4c7075ccf3231aa1ae1d10969ed623074fbc2
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/sshguard.nix | 51 ++++++++++----------
- 1 file changed, 25 insertions(+), 26 deletions(-)
+ nixos/modules/services/security/sshguard.nix | 39 +++++++++-----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
 diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
-index 09c00d08d73d..d0bd467be1e4 100644
+index d0bd467be1e4..303913d40073 100644
 --- a/nixos/modules/services/security/sshguard.nix
 +++ b/nixos/modules/services/security/sshguard.nix
-@@ -139,32 +139,6 @@ in
-             systemd
-           ];
- 
--      # The sshguard ipsets must exist before we invoke
--      # iptables. sshguard creates the ipsets after startup if
--      # necessary, but if we let sshguard do it, we can't reliably add
--      # the iptables rules because postStart races with the creation
--      # of the ipsets. So instead, we create both the ipsets and
--      # firewall rules before sshguard starts.
--      preStart =
--        lib.optionalString config.networking.firewall.enable ''
--          ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard4 hash:net family inet
--          ${pkgs.iptables}/bin/iptables  -I INPUT -m set --match-set sshguard4 src -j DROP
--        ''
--        + lib.optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
--          ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard6 hash:net family inet6
--          ${pkgs.iptables}/bin/ip6tables -I INPUT -m set --match-set sshguard6 src -j DROP
--        '';
+@@ -6,25 +6,6 @@
+ }:
+ let
+   cfg = config.services.sshguard;
 -
--      postStop =
--        lib.optionalString config.networking.firewall.enable ''
--          ${pkgs.iptables}/bin/iptables  -D INPUT -m set --match-set sshguard4 src -j DROP
--          ${pkgs.ipset}/bin/ipset -quiet destroy sshguard4
--        ''
--        + lib.optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
--          ${pkgs.iptables}/bin/ip6tables -D INPUT -m set --match-set sshguard6 src -j DROP
--          ${pkgs.ipset}/bin/ipset -quiet destroy sshguard6
--        '';
+-  configFile =
+-    let
+-      args = lib.concatStringsSep " " (
+-        [
+-          "-afb"
+-          "-p info"
+-          "-o cat"
+-          "-n1"
+-        ]
+-        ++ (map (name: "-t ${lib.escapeShellArg name}") cfg.services)
+-      );
+-      backend = if config.networking.nftables.enable then "sshg-fw-nft-sets" else "sshg-fw-ipset";
+-    in
+-    pkgs.writeText "sshguard.conf" ''
+-      BACKEND="${pkgs.sshguard}/libexec/${backend}"
+-      LOGREADER="LANG=C ${config.systemd.package}/bin/journalctl ${args}"
+-    '';
 -
-       documentation = [
-         "man:sshguard(8)"
-         "man:sshguard-setup(8)"
-@@ -172,6 +146,22 @@ in
+ in
+ {
  
-       serviceConfig = {
-         Type = "simple";
-+
-+        # The sshguard ipsets must exist before we invoke
-+        # iptables. sshguard creates the ipsets after startup if
-+        # necessary, but if we let sshguard do it, we can't reliably add
-+        # the iptables rules because postStart races with the creation
-+        # of the ipsets. So instead, we create both the ipsets and
-+        # firewall rules before sshguard starts.
-+        ExecStartPre =
-+          lib.optionals config.networking.firewall.enable [
-+            "${pkgs.ipset}/bin/ipset -quiet create -exist sshguard4 hash:net family inet"
-+            "${pkgs.iptables}/bin/iptables  -I INPUT -m set --match-set sshguard4 src -j DROP"
+@@ -112,7 +93,23 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+ 
+-    environment.etc."sshguard.conf".source = configFile;
++    environment.etc."sshguard.conf".text =
++      let
++        args = lib.concatStringsSep " " (
++          [
++            "-afb"
++            "-p info"
++            "-o cat"
++            "-n1"
 +          ]
-+          ++ lib.optionals (config.networking.firewall.enable && config.networking.enableIPv6) [
-+            "${pkgs.ipset}/bin/ipset -quiet create -exist sshguard6 hash:net family inet6"
-+            "${pkgs.iptables}/bin/ip6tables -I INPUT -m set --match-set sshguard6 src -j DROP"
-+          ];
-         ExecStart =
-           let
-             args = lib.concatStringsSep " " (
-@@ -187,6 +177,15 @@ in
-             );
-           in
-           "${pkgs.sshguard}/bin/sshguard ${args}";
-+        ExecStopPost =
-+          lib.optionals config.networking.firewall.enable [
-+            "${pkgs.iptables}/bin/iptables  -D INPUT -m set --match-set sshguard4 src -j DROP"
-+            "${pkgs.ipset}/bin/ipset -quiet destroy sshguard4"
-+          ]
-+          ++ lib.optionals (config.networking.firewall.enable && config.networking.enableIPv6) [
-+            "${pkgs.iptables}/bin/ip6tables -D INPUT -m set --match-set sshguard6 src -j DROP"
-+            "${pkgs.ipset}/bin/ipset -quiet destroy sshguard6"
-+          ];
-         Restart = "always";
-         ProtectSystem = "strict";
-         ProtectHome = "tmpfs";
++          ++ (map (name: "-t ${lib.escapeShellArg name}") cfg.services)
++        );
++        backend = if config.networking.nftables.enable then "sshg-fw-nft-sets" else "sshg-fw-ipset";
++      in
++      ''
++        BACKEND="${pkgs.sshguard}/libexec/${backend}"
++        LOGREADER="LANG=C ${config.systemd.package}/bin/journalctl ${args}"
++      '';
+ 
+     systemd.services.sshguard = {
+       description = "SSHGuard brute-force attacks protection system";
+@@ -121,7 +118,7 @@ in
+       after = [ "network.target" ];
+       partOf = lib.optional config.networking.firewall.enable "firewall.service";
+ 
+-      restartTriggers = [ configFile ];
++      restartTriggers = [ config.environment.etc."sshguard.conf".source ];
+ 
+       path =
+         with pkgs;
