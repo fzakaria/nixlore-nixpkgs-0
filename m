@@ -1,54 +1,15 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyprobeplus: 1.0.1 -> 1.1.1
-Date: Sat, 18 Oct 2025 06:13:28 +0000
-Message-ID: <453141.patch.1baf79d8faeb@nixpkgs.nixlore.dev>
-In-Reply-To: <453141@nixpkgs.nixlore.dev>
-References: <453141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratpoints: 2.1.3.p4 -> 2.2.2
+Date: Sat, 18 Oct 2025 06:15:59 +0000
+Message-ID: <453125.merged.1760768159@nixpkgs.nixlore.dev>
+In-Reply-To: <453125@nixpkgs.nixlore.dev>
+References: <453125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453141/commits/1baf79d8faeb15c4b3afdd5849d0ad7a414d73a3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453125
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pantherale0/pyprobeplus/releases/tag/1.1.1
----
- pkgs/development/python-modules/pyprobeplus/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyprobeplus/default.nix b/pkgs/development/python-modules/pyprobeplus/default.nix
-index 2f1be9b8f442..8e101a11d796 100644
---- a/pkgs/development/python-modules/pyprobeplus/default.nix
-+++ b/pkgs/development/python-modules/pyprobeplus/default.nix
-@@ -1,5 +1,6 @@
- {
-   bleak,
-+  bleak-retry-connector,
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-@@ -8,20 +9,21 @@
- 
- buildPythonPackage rec {
-   pname = "pyprobeplus";
--  version = "1.0.1";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pantherale0";
-     repo = "pyprobeplus";
-     tag = version;
--    hash = "sha256-ixrkwnvqjHwqnKG3Xo4qJP/FcP7fuAOPKpar13e8U1w=";
-+    hash = "sha256-pD8o+Wb9X1yTMPh1eY1PwOc5KR2W5KoxDDQ/otHz6zI=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     bleak
-+    bleak-retry-connector
-   ];
- 
-   pythonImportsCheck = [ "pyprobeplus" ];
+Merged into master as 76f6e3c188de0cf50fb7a1e25302f7ebcca7345e.
