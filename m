@@ -1,42 +1,54 @@
 From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: 1.8.1 -> 1.9.1
-Date: Sat, 18 Oct 2025 13:44:19 +0000
-Message-ID: <453228.c3418444692@nixpkgs.nixlore.dev>
-In-Reply-To: <453228@nixpkgs.nixlore.dev>
-References: <453228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi-meet-electron: 2025.2.0 -> 2025.10.0
+Date: Sat, 18 Oct 2025 13:49:15 +0000
+Message-ID: <453230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453228#issuecomment-3418444692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453230
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 453228`
-Commit: [`61fa3bfe5d0721e98bbdafed2b623cd826be406d`](https://github.com/NixOS/nixpkgs/commit/61fa3bfe5d0721e98bbdafed2b623cd826be406d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61fa3bfe5d0721e98bbdafed2b623cd826be406d..pull/453228/head))
-Merge: [`94b234a8cc37cb010b3ae4885ac3029e717c2ac8`](https://github.com/NixOS/nixpkgs/commit/94b234a8cc37cb010b3ae4885ac3029e717c2ac8)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18616368506
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- vinegar
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/453230
+base-commit: c2e743ab26108aaef0cc59a5a00b06d0646bbf36
