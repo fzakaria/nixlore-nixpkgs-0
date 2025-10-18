@@ -1,17 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: 1.2.8 -> 1.2.11
-Date: Sat, 18 Oct 2025 13:08:20 +0000
-Message-ID: <452769.r3353582434@nixpkgs.nixlore.dev>
-In-Reply-To: <452769@nixpkgs.nixlore.dev>
-References: <452769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mrtg: gcc14 broke detection of print format specifiers
+Date: Sat, 18 Oct 2025 13:29:03 +0000
+Message-ID: <453032.rc2442424400@nixpkgs.nixlore.dev>
+In-Reply-To: <453032.rc2442154607@nixpkgs.nixlore.dev>
+References: <453032@nixpkgs.nixlore.dev> <453032.rc2442154607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452769#pullrequestreview-3353582434
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453032#discussion_r2442424400
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mr/mrtg/package.nix b/pkgs/by-name/mr/mrtg/package.nix
+> @@ -32,6 +32,14 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  patches = [
+> +    # gcc14 broke detection of printf format specifiers
+> +    # building from master seems to be fixed upstream, so next release can (likely) drop the patch
+> +    # just keep the CFLAGS below
+> +    ./configure-long-long-format-gcc14.patch
+> +  ];
+> +  CFLAGS = "-Werror=format";
 
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+Thanks for suggestions, will do in the evening.
