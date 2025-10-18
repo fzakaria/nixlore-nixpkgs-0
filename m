@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubihsm-shell: fix compile
-Date: Fri, 17 Oct 2025 22:25:24 +0000
-Message-ID: <452514.merged.1760739924@nixpkgs.nixlore.dev>
-In-Reply-To: <452514@nixpkgs.nixlore.dev>
-References: <452514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] freetube: 0.23.11 -> 0.23.12
+Date: Sat, 18 Oct 2025 02:57:24 +0000
+Message-ID: <452551.r3352494916@nixpkgs.nixlore.dev>
+In-Reply-To: <452551@nixpkgs.nixlore.dev>
+References: <452551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452514
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452551#pullrequestreview-3352494916
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b30cb2ac0bb4098dfaed912a272ab37e98b1e5b.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
