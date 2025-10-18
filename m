@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adaptivecpp: unpin rocmPackages_6
-Date: Sat, 18 Oct 2025 05:04:55 +0000
-Message-ID: <448712.merged.1760763895@nixpkgs.nixlore.dev>
-In-Reply-To: <448712@nixpkgs.nixlore.dev>
-References: <448712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vnstat: allow overriding package
+Date: Sat, 18 Oct 2025 05:16:15 +0000
+Message-ID: <448922.r3352554520@nixpkgs.nixlore.dev>
+In-Reply-To: <448922@nixpkgs.nixlore.dev>
+References: <448922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448712
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448922#pullrequestreview-3352554520
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc323ec1d3c3b1334336e0a40b53ce4adce64024.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
