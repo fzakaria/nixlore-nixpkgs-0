@@ -1,101 +1,84 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashcards: init at 0-unstable-2025-10-11
-Date: Sat, 18 Oct 2025 00:14:17 +0000
-Message-ID: <453073.c3417552374@nixpkgs.nixlore.dev>
-In-Reply-To: <453073@nixpkgs.nixlore.dev>
-References: <453073@nixpkgs.nixlore.dev>
+Subject: nixos/fwupd: cannot disable firmware reports
+Date: Sat, 18 Oct 2025 00:17:47 +0000
+Message-ID: <453080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453073#issuecomment-3417552374
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453080
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 453073`
-Commit: [`b4b0a65f0d09603c07cb40b6eb9f1f0f6bfe055f`](https://github.com/NixOS/nixpkgs/commit/b4b0a65f0d09603c07cb40b6eb9f1f0f6bfe055f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4b0a65f0d09603c07cb40b6eb9f1f0f6bfe055f..pull/453073/head))
-Merge: [`4aed0d824688ac6c63ebaf303ca2fbd8c5f4f8a0`](https://github.com/NixOS/nixpkgs/commit/4aed0d824688ac6c63ebaf303ca2fbd8c5f4f8a0)
+### Describe the bug
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18607542296
+fwupd has a feature where users can report firmware updates to "[help] hardware vendors to quickly identify failing and successful updates on real devices". This is opt-in, but fwupd will nag the user about it when running `fwupdmgr get-updates`, unless the feature is disabled. However, disabling this feature entails editing files in `/etc/fwupd/remotes.d/`, which are overwritten by NixOS when the system is activated, therefore re-enabling the feature. It also appears to be impossible to modify this from a NixOS configuration, as this configuration is remote-specific (`ReportURI`), but the NixOS module appears to only permit modification of the general config.
 
----
-### `x86_64-linux`
+I feel like this is a recent issue, as I believe I have updated my firmware with fwupdmgr before on this install, but I don't recall running into this problem.
 
-  :white_check_mark: 1 package built:
+### Steps to reproduce
 
-- hashcards
+1. Update firmware with fwupd;
+2. Run `fwupdmgr get-updates`;
+3. Reject request to upload, and disable the feature;
+4. Run `fwupdmgr get-updates` again, and notice that disabling did work;
+5. Reboot the system;
+6. Run `fwupdmgr get-updates` once more, and notice that it got re-enabled.
 
----
-### `aarch64-linux`
+### Expected behaviour
 
-  :white_check_mark: 1 package built:
+It should remain disabled in step 6.
 
-- hashcards
+### Screenshots
 
----
-### `x86_64-darwin` (sandbox = true)
+_No response_
 
-  :x: 1 package failed to build:
+### Relevant log output
 
-- hashcards
+```console
 
----
+```
 
-Error logs: `x86_64-darwin`
+### Additional context
 
-hashcards
-<pre>
----- cmd::drill::tests::test_undo_initial stdout ----
+_No response_
 
-thread &#x27;cmd::drill::tests::test_undo_initial&#x27; panicked at src/cmd/drill/mod.rs:201:39:
-called `Option::unwrap()` on a `None` value
+### System metadata
 
-failures:
-    cmd::drill::tests::test_answer_without_reveal
-    cmd::drill::tests::test_e2e
-    cmd::drill::tests::test_end
-    cmd::drill::tests::test_start_server_on_non_existent_directory
-    cmd::drill::tests::test_start_server_with_no_cards_due
-    cmd::drill::tests::test_undo
-    cmd::drill::tests::test_undo_forgetting
-    cmd::drill::tests::test_undo_initial
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.1, NixOS, 25.11 (Xantusia), 25.11.20251015.544961d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.0`
+ - nixpkgs: `/nix/store/rcsmdj802sk3w9l8m0b0bvdy0jiw2wgr-source`
 
-test result: FAILED. 86 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 
-error: test failed, to rerun pass `--bin hashcards`</pre>
 
----
-### `aarch64-darwin` (sandbox = true)
+### Notify maintainers
 
-  :x: 1 package failed to build:
-
-- hashcards
+@R-VdP @JohnAZoidberg
 
 ---
 
-Error logs: `aarch64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-hashcards
-<pre>
----- cmd::drill::tests::test_undo_initial stdout ----
 
-thread &#x27;cmd::drill::tests::test_undo_initial&#x27; panicked at src/cmd/drill/mod.rs:201:39:
-called `Option::unwrap()` on a `None` value
+### I assert that this issue is relevant for Nixpkgs
 
-failures:
-    cmd::drill::tests::test_answer_without_reveal
-    cmd::drill::tests::test_e2e
-    cmd::drill::tests::test_end
-    cmd::drill::tests::test_start_server_on_non_existent_directory
-    cmd::drill::tests::test_start_server_with_no_cards_due
-    cmd::drill::tests::test_undo
-    cmd::drill::tests::test_undo_forgetting
-    cmd::drill::tests::test_undo_initial
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-test result: FAILED. 86 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+### Is this issue important to you?
 
-error: test failed, to rerun pass `--bin hashcards`</pre>
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/453080
