@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gruvbox-gtk-theme: 0-unstable-2025-09-09 -> 0-unstable-2025-10-14
-Date: Sat, 18 Oct 2025 19:26:39 +0000
-Message-ID: <453300.patch.f2d09bdad135@nixpkgs.nixlore.dev>
-In-Reply-To: <453300@nixpkgs.nixlore.dev>
-References: <453300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stderred: fix cmake-4 build
+Date: Sat, 18 Oct 2025 19:28:05 +0000
+Message-ID: <453225.r3353732881@nixpkgs.nixlore.dev>
+In-Reply-To: <453225@nixpkgs.nixlore.dev>
+References: <453225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453300/commits/f2d09bdad135f9c5cf8410b20aa9c6bc5dd3bf01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453225#pullrequestreview-3353732881
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gruvbox-gtk-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
-index 512b1623cc88..20aacc85f170 100644
---- a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
-+++ b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
-@@ -68,13 +68,13 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2025-09-09";
-+    version = "0-unstable-2025-10-14";
- 
-     src = fetchFromGitHub {
-       owner = "Fausto-Korpsvart";
-       repo = "Gruvbox-GTK-Theme";
--      rev = "4a8a67574ef227efa9c129ce57d510c2634d53e5";
--      hash = "sha256-cass0sAc6/FzNF/R8HjjGU6mFigD6hjZR/R1Nj+tk38=";
-+      rev = "99c0a8e13b6d9f9f72fa2541a1eb872b4aed27c5";
-+      hash = "sha256-bxW1lJn8HuWttiQStLz1+7YCUKlvVYiJ8ra6NCf9gdY=";
-     };
- 
-     propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
