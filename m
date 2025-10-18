@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.betterproto: 2.0.0b6 -> 2.0.0b7
-Date: Sat, 18 Oct 2025 20:07:46 +0000
-Message-ID: <453121.r3353750261@nixpkgs.nixlore.dev>
-In-Reply-To: <453121@nixpkgs.nixlore.dev>
-References: <453121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdevelop: 5.5.242 -> 5.5.243
+Date: Sat, 18 Oct 2025 20:08:04 +0000
+Message-ID: <453153.merged.1760818084@nixpkgs.nixlore.dev>
+In-Reply-To: <453153@nixpkgs.nixlore.dev>
+References: <453153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453121#pullrequestreview-3353750261
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453153
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as 06d4d25c3b5fc250e4feb8b089f0d2cc991259c9.
