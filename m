@@ -1,41 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] home-assistant.frontend: 20251001.2 -> 20251001.4
-Date: Sat, 18 Oct 2025 03:11:55 +0000
-Message-ID: <453107.patch.3b6f4eb31e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] home-assistant: 2025.10.2 -> 2025.10.3
+Date: Sat, 18 Oct 2025 03:11:56 +0000
+Message-ID: <453107.patch.95fd765db95c@nixpkgs.nixlore.dev>
 In-Reply-To: <453107@nixpkgs.nixlore.dev>
 References: <453107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107/commits/3b6f4eb31e9dd97f0caf918e3c2d2bd89d3bc046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107/commits/95fd765db95cb2fd959173b79d514c2210b385d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant/frontend/releases/tag/20251001.4
----
- pkgs/servers/home-assistant/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/home-assistant/core/compare/2025.10.2...2025.10.3
 
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index e7e6ff98d0d3..f125e084d147 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -8,7 +8,7 @@ buildPythonPackage rec {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20251001.2";
-+  version = "20251001.4";
-   format = "wheel";
+Changelog: https://github.com/home-assistant/core/releases/tag/2025.10.3
+---
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index aa0f36aeb8c9..b3e71a10d3bb 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-   src = fetchPypi {
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-VDfj1dshILdTD/r6tuiImzYFMO3suytMQoFQzJfIeBQ=";
-+    hash = "sha256-yrGIgx8VgCi4G+xWFjy37lI4i1ohPV1bttJfejnkkXA=";
+ {
+-  version = "2025.10.2";
++  version = "2025.10.3";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 876bd80e051a..2c683a7cbda1 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -330,7 +330,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
+ 
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2025.10.2";
++  hassVersion = "2025.10.3";
+ 
+ in
+ python.pkgs.buildPythonApplication rec {
+@@ -351,13 +351,13 @@ python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-Y9StuiDaICKgqRrYc8d0i/Ey6R78J/5tvk/0qGVeZPQ=";
++    hash = "sha256-b4yNS1uNoZSnTpYr3bVvSru/2KUe2d/xfe1tiAWibCg=";
    };
  
-   # there is nothing to strip in this package
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-tIUImUHGh8nrf0IuSOjSuV718B0SIS/oL6yLnyu8gOE=";
++    hash = "sha256-BjPva2mxlArG9yDnk9PpjpdLiL2MA4Eeb8AP1nkoqKk=";
+   };
+ 
+   build-system = with python.pkgs; [
