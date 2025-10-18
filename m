@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Sat, 18 Oct 2025 21:15:55 +0000
-Message-ID: <453330.patch.8843fe49587a@nixpkgs.nixlore.dev>
-In-Reply-To: <453330@nixpkgs.nixlore.dev>
-References: <453330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snowflake-proxy: add extraFlags option
+Date: Sat, 18 Oct 2025 21:18:46 +0000
+Message-ID: <453315.c3418825266@nixpkgs.nixlore.dev>
+In-Reply-To: <453315@nixpkgs.nixlore.dev>
+References: <453315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453330/commits/8843fe49587a63316879e987a1457062fca292de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453315#issuecomment-3418825266
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tmdbsimple/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The reviewer action doesn't seem to have pinged the maintainer of this module? Maybe I messed up somewhere? Regardless, I guess I'll ping @yayayayaka
 
-diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
-index d629e66ac1ce..62bc15089725 100644
---- a/pkgs/development/python-modules/tmdbsimple/default.nix
-+++ b/pkgs/development/python-modules/tmdbsimple/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "tmdbsimple";
--  version = "2.9.2-unstable-2025-01-07";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+(no rush or anything like that, just unfamiliar with how this is supposed to work)
