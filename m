@@ -1,23 +1,53 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydrus: 631 -> 643, add maintainer KunyaKud
-Date: Sat, 18 Oct 2025 23:09:53 +0000
-Message-ID: <453324.c3419050042@nixpkgs.nixlore.dev>
-In-Reply-To: <453324@nixpkgs.nixlore.dev>
-References: <453324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger: 1.43.2 -> 1.50.2
+Date: Sat, 18 Oct 2025 23:12:39 +0000
+Message-ID: <453350.c3419052319@nixpkgs.nixlore.dev>
+In-Reply-To: <453350@nixpkgs.nixlore.dev>
+References: <453350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453324#issuecomment-3419050042
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453350#issuecomment-3419052319
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need some help from @NixOS/darwin-maintainers please, anyone familiar why this is failing on aarch64-darwin?
+## `nixpkgs-review` result
 
-```
-python3.13-imageio> =========================== short test summary info ============================
-python3.13-imageio> FAILED tests/test_ffmpeg.py::test_webcam_process_termination - psutil.NoSuchProcess: process no longer exists (pid=8304, name='ps')
-python3.13-imageio> = 1 failed, 279 passed, 5 skipped, 17 deselected, 5 xfailed, 312 warnings in 111.26s (0:01:51) =
-error: Cannot build '/nix/store/whmhgzabdbvv2znl28k4m2rwmdnfq7p0-python3.13-imageio-2.37.0.drv'.
-       Reason: builder failed with exit code 1.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453350`
+Commit: `7f9b26ccba98c874d1ea2603f2aab6af4d5a4291`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- haskell.package-list
+- haskellPackages.hledger
+- haskellPackages.hledger-iadd
+- haskellPackages.hledger-iadd.doc
+- haskellPackages.hledger-interest
+- haskellPackages.hledger-interest.doc
+- haskellPackages.hledger-lib
+- haskellPackages.hledger-lib.doc
+- haskellPackages.hledger-stockquotes
+- haskellPackages.hledger-stockquotes.doc
+- haskellPackages.hledger-ui
+- haskellPackages.hledger-ui.doc
+- haskellPackages.hledger-web
+- haskellPackages.hledger-web.doc
+- haskellPackages.hledger.doc
+- hledger
+- hledger-check-fancyassertions
+- hledger-iadd
+- hledger-interest
+- hledger-ui
+- hledger-utils (python313Packages.hledger-utils)
+- hledger-utils.dist (python313Packages.hledger-utils.dist)
+- hledger-web
+- ledger-autosync
+- ledger-autosync.dist
+- python312Packages.hledger-utils
+- python312Packages.hledger-utils.dist
