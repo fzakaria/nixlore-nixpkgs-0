@@ -1,19 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freifunk-meshviewer: init at 12.6.0
-Date: Fri, 17 Oct 2025 23:20:22 +0000
-Message-ID: <451741.c3417498194@nixpkgs.nixlore.dev>
-In-Reply-To: <451741@nixpkgs.nixlore.dev>
-References: <451741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gonic: 0.18.0 -> 0.19.0
+Date: Sat, 18 Oct 2025 00:03:08 +0000
+Message-ID: <451920.rc2441463723@nixpkgs.nixlore.dev>
+In-Reply-To: <451920.patch.8c0f2d94254f@nixpkgs.nixlore.dev>
+References: <451920@nixpkgs.nixlore.dev> <451920.patch.8c0f2d94254f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451741#issuecomment-3417498194
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451920#discussion_r2441463723
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We still need to figure out the best way for linking in the config file. We could do that by symlinking to like `/etc/configfile`, which is created by the module, or we link the meshviewer files and the config to like `/run/meshviewer/files/` and so everything is at one place. What do you think?
+> diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
+> @@ -10,6 +10,12 @@ let
+> [...]
+>      listsAsDuplicateKeys = true;
+>    };
+> +  throwIfUnset =
+> +    key:
+> +    if cfg.settings ? ${key} then
+> +      cfg.settings.${key}
+> +    else
+> +      throw "Please set services.gonic.settings.${key}. See https://github.com/sentriz/gonic#configuration-options for supported values.";
 
-Since the config file does not necessarily need to be linked by the package, I think we should just go with linking everything to one place (e.g. `/run/meshviewer/files`) using the module, which can be used as the web root then. That also gives us more flexibility.
-
-I think this is good to go.
+This should be a config.assertion, not a throw.
