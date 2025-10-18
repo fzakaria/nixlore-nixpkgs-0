@@ -1,30 +1,52 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keymap-drawer: init tests
-Date: Sat, 18 Oct 2025 21:46:47 +0000
-Message-ID: <452948.rc2442613329@nixpkgs.nixlore.dev>
-In-Reply-To: <452948.rc2442591883@nixpkgs.nixlore.dev>
-References: <452948@nixpkgs.nixlore.dev> <452948.rc2442591883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avidemux: fix build failure with cmake 4
+Date: Sat, 18 Oct 2025 21:48:33 +0000
+Message-ID: <452779.c3418856219@nixpkgs.nixlore.dev>
+In-Reply-To: <452779@nixpkgs.nixlore.dev>
+References: <452779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452948#discussion_r2442613329
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452779#issuecomment-3418856219
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
-> @@ -18,18 +18,18 @@
->    versionCheckHook,
->  }:
->  let
-> -  version = "0.22.1";
-> +  buildPythonPackage' = fn: lib.fix (self: buildPythonPackage (fn self));
+## `nixpkgs-review` result
 
-Currently I'm imagining that `buildPythonPackage` will need to provide access to multiple "final" attrsets:
-1. `pythonAttrs` the final attrs passed to `buildPythonPackage` or `overridePythonAttrs`
-2. `finalAttrs` the final attrs passed to the underlying `mkDerivation` call or `overrideAttrs`
-3. `finalPackage` the final package produced by `mkDerivation` or `overrideAttrs`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Internally, we could get the last two from `mkDerivation`. We'll have to create our own `pythonAttrs` fixpoint, I'm guessing this will need to be done in `makeOverridablePythonPackage` or a wrapper of it.
+Command: `nixpkgs-review pr 452779`
+Commit: [`f36da456a03cbec738dfbfb5f77c8bad894b6678`](https://github.com/NixOS/nixpkgs/commit/f36da456a03cbec738dfbfb5f77c8bad894b6678) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f36da456a03cbec738dfbfb5f77c8bad894b6678..pull/452779/head))
+Merge: [`20262299d160773f390ea2fa80cbeefabaeab5c5`](https://github.com/NixOS/nixpkgs/commit/20262299d160773f390ea2fa80cbeefabaeab5c5)
 
-EDIT: ideally we'd use `lib.extendMkDerivation`, but IDK if that can support the above
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/18621261704
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- avidemux
+- tests.pkgs-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
