@@ -1,78 +1,74 @@
-From: "Emily" <vcs@emily.moe>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] darwin.mkAppleDerivation: use conventional argument names
-Date: Sat, 18 Oct 2025 01:13:47 +0000
-Message-ID: <453094.patch.a7f89aca060a@nixpkgs.nixlore.dev>
-In-Reply-To: <453094@nixpkgs.nixlore.dev>
-References: <453094@nixpkgs.nixlore.dev>
+Subject: Equibop: Corrupt desktop icon on Plasma Desktop
+Date: Sat, 18 Oct 2025 01:15:01 +0000
+Message-ID: <453095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453094/commits/a7f89aca060a6f96359be62f9fa7b44ae85e4e9f
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453095
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkAppleDerivation.nix                     | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
-index 35131914f120..9feabef5265d 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
-@@ -17,22 +17,22 @@ in
- lib.extendMkDerivation {
-   constructDrv = bootstrapStdenv.mkDerivation;
-   extendDrvArgs =
--    self: super:
--    assert super ? releaseName;
-+    finalAttrs: args:
-+    assert args ? releaseName;
-     let
--      inherit (super) releaseName;
-+      inherit (args) releaseName;
-       info = versions.${releaseName};
-       files = lib.filesystem.listFilesRecursive (lib.path.append ./. releaseName);
-       mesonFiles = lib.filter (hasBasenamePrefix "meson") files;
-     in
-     # You have to have at least `meson.build.in` when using xcodeHash to trigger the Meson
-     # build support in `mkAppleDerivation`.
--    assert super ? xcodeHash -> lib.length mesonFiles > 0;
-+    assert args ? xcodeHash -> lib.length mesonFiles > 0;
-     {
--      pname = super.pname or releaseName;
-+      pname = args.pname or releaseName;
-       inherit (info) version;
- 
--      src = super.src or fetchFromGitHub {
-+      src = args.src or fetchFromGitHub {
-         owner = "apple-oss-distributions";
-         repo = releaseName;
-         rev = info.rev or "${releaseName}-${info.version}";
-@@ -48,11 +48,11 @@ lib.extendMkDerivation {
-         teams = [ lib.teams.darwin ];
-         platforms = lib.platforms.darwin;
-       }
--      // super.meta or { };
-+      // args.meta or { };
-     }
--    // lib.optionalAttrs (super ? xcodeHash) {
-+    // lib.optionalAttrs (args ? xcodeHash) {
-       postUnpack =
--        super.postUnpack or ""
-+        args.postUnpack or ""
-         + lib.concatMapStrings (
-           file:
-           if baseNameOf file == "meson.build.in" then
-@@ -61,9 +61,9 @@ lib.extendMkDerivation {
-             "cp ${lib.escapeShellArg "${file}"} \"$sourceRoot/\"${lib.escapeShellArg (baseNameOf file)}\n"
-         ) mesonFiles;
- 
--      xcodeProject = super.xcodeProject or "${releaseName}.xcodeproj";
-+      xcodeProject = args.xcodeProject or "${releaseName}.xcodeproj";
- 
--      nativeBuildInputs = super.nativeBuildInputs or [ ] ++ [
-+      nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
-         meson
-         ninja
-         xcodeProjectCheckHook
+- Unstable (25.11)
+
+### Describe the bug
+
+With the Equibop package, at least on Plasma Desktop, the icon is broken. That is the most that I can really currently say about this issue.
+
+### Steps to reproduce
+
+I simply installed the equibop package, I however did not do a system restart, which usually isn't necessary after installing system packages.
+
+### Expected behaviour
+
+The icon shouldn't look corrupted.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/7afe9b6c-61bb-4bd4-bb8f-0d2e93649405
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.2, NixOS, 25.11 (Xantusia), 25.11.20251015.544961d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/rcsmdj802sk3w9l8m0b0bvdy0jiw2wgr-source`
+
+### Notify maintainers
+
+@NotAShelf
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/453095
