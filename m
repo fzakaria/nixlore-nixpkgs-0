@@ -1,15 +1,35 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.full: drop
-Date: Sat, 18 Oct 2025 10:28:51 +0000
-Message-ID: <452708.c3418187415@nixpkgs.nixlore.dev>
-In-Reply-To: <452708@nixpkgs.nixlore.dev>
-References: <452708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nushell: 0.107.0 -> 0.108.0
+Date: Sat, 18 Oct 2025 10:33:26 +0000
+Message-ID: <452687.c3418193046@nixpkgs.nixlore.dev>
+In-Reply-To: <452687@nixpkgs.nixlore.dev>
+References: <452687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452708#issuecomment-3418187415
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687#issuecomment-3418193046
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you have that uses that alias? We should really delete it tbh.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452687`
+Commit: `904611e9ce8f67f8a79d6e69438ea1e28bec5610`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- nushell
+- nushellPlugins.desktop_notifications
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.skim
+- tests.pkgs-lib
+- tests.writers.simple.nu
