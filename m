@@ -1,15 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] positron-bin: 2025.10.0-199 -> 2025.10.1-4
-Date: Sat, 18 Oct 2025 17:19:47 +0000
-Message-ID: <453220.c3418675303@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 17:19:56 +0000
+Message-ID: <453220.c3418675404@nixpkgs.nixlore.dev>
 In-Reply-To: <453220@nixpkgs.nixlore.dev>
 References: <453220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453220#issuecomment-3418675303
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453220#issuecomment-3418675404
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
