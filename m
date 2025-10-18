@@ -1,16 +1,15 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/steam: Steam fails to launch
-Date: Sat, 18 Oct 2025 10:27:13 +0000
-Message-ID: <428938.c3418185575@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 10:28:12 +0000
+Message-ID: <428938.c3418186879@nixpkgs.nixlore.dev>
 In-Reply-To: <428938@nixpkgs.nixlore.dev>
 References: <428938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428938#issuecomment-3418185575
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428938#issuecomment-3418186879
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, according to search on nix packages, there is a version diff between 25.05 and unstable. 
-https://search.nixos.org/packages?channel=25.05&query=steam-unwrapped
+It's only the bootstrap script that changes, the client itself is always fetched from Valve directly and kept auto-updated.
