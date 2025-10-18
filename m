@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "krankenwaerter" <krankenwaerter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython-sql: modernize, fix build
-Date: Fri, 17 Oct 2025 23:59:36 +0000
-Message-ID: <434944.merged.1760745576@nixpkgs.nixlore.dev>
-In-Reply-To: <434944@nixpkgs.nixlore.dev>
-References: <434944@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sddm: Unable to use other themes than breeze
+Date: Sat, 18 Oct 2025 09:11:40 +0000
+Message-ID: <434963.c3418078471@nixpkgs.nixlore.dev>
+In-Reply-To: <434963@nixpkgs.nixlore.dev>
+References: <434963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434944
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434963#issuecomment-3418078471
+X-GitHub-Login: krankenwaerter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12f85dcdec3fb540613bf30220f7639d80ae11e.
+> Try [#418223](https://github.com/NixOS/nixpkgs/pull/418223)
+
+Seems unrelated. I have `theme = "${pkgs.sddm-sugar-dark}/share/sddm/themes/sugar-dark";` in my config, but since last week I get greeted with the fallback theme.
