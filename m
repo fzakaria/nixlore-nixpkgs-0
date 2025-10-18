@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-heart: 0.44.5 -> 0.44.6
-Date: Sat, 18 Oct 2025 18:10:25 +0000
-Message-ID: <453065.closed.1760811025@nixpkgs.nixlore.dev>
-In-Reply-To: <453065@nixpkgs.nixlore.dev>
-References: <453065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 2025.10.2 -> 2025.10.3
+Date: Sat, 18 Oct 2025 18:20:35 +0000
+Message-ID: <453107.c3418721204@nixpkgs.nixlore.dev>
+In-Reply-To: <453107@nixpkgs.nixlore.dev>
+References: <453107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453065
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107#issuecomment-3418721204
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It sucks that Home Assistant never seems get the tests for stable releases past .0 right.
