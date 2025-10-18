@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: python3Packages.pynacl 1.5.0 -> 1.6.0
-Date: Sat, 18 Oct 2025 02:52:19 +0000
-Message-ID: <446500.closed.1760755939@nixpkgs.nixlore.dev>
-In-Reply-To: <446500@nixpkgs.nixlore.dev>
-References: <446500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: init at 0.0.156
+Date: Sat, 18 Oct 2025 03:25:10 +0000
+Message-ID: <446292.c3417757639@nixpkgs.nixlore.dev>
+In-Reply-To: <446292@nixpkgs.nixlore.dev>
+References: <446292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446500
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446292#issuecomment-3417757639
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for the checks and merging! :joy:
