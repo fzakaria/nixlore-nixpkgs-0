@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.73.0 -> 1.74.0
-Date: Sat, 18 Oct 2025 05:56:49 +0000
-Message-ID: <452877.merged.1760767009@nixpkgs.nixlore.dev>
-In-Reply-To: <452877@nixpkgs.nixlore.dev>
-References: <452877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {libubox,ustream-ssl,ubus,uci,uclient,ucode,uqmi,udebug}: upgrade, fix build with cmake 4
+Date: Sat, 18 Oct 2025 05:59:40 +0000
+Message-ID: <452993.c3417841993@nixpkgs.nixlore.dev>
+In-Reply-To: <452993@nixpkgs.nixlore.dev>
+References: <452993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452877
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452993#issuecomment-3417841993
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ec512f9f73b0f5f113751da7598025875dcb2e6.
+See  #449515 for cmake
+
+You can open another pr for netifd
