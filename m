@@ -1,163 +1,130 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/29] noson: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:50 +0000
-Message-ID: <453254.patch.279844bb6eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/29] lpd8editor: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:51 +0000
+Message-ID: <453254.patch.2bcd5978306b@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/279844bb6eda14e1a295b329b1e53ba295f861ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/2bcd5978306bb1e6eab88d890622e2cf8cfc07e0
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/noson/default.nix | 60 -----------------------
- pkgs/by-name/no/noson/package.nix         | 56 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 -
- 3 files changed, 56 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/applications/audio/noson/default.nix
- create mode 100644 pkgs/by-name/no/noson/package.nix
+ .../applications/audio/lpd8editor/default.nix | 42 -------------------
+ pkgs/by-name/lp/lpd8editor/package.nix        | 41 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 41 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/applications/audio/lpd8editor/default.nix
+ create mode 100644 pkgs/by-name/lp/lpd8editor/package.nix
 
-diff --git a/pkgs/applications/audio/noson/default.nix b/pkgs/applications/audio/noson/default.nix
+diff --git a/pkgs/applications/audio/lpd8editor/default.nix b/pkgs/applications/audio/lpd8editor/default.nix
 deleted file mode 100644
-index 5524638023c3..000000000000
---- a/pkgs/applications/audio/noson/default.nix
+index b5071a2c5a41..000000000000
+--- a/pkgs/applications/audio/lpd8editor/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  qt5,
+-  stdenv,
+-  gitMinimal,
 -  fetchFromGitHub,
 -  cmake,
--  flac,
--  libpulseaudio,
--  qtbase,
--  qtgraphicaleffects,
--  qtquickcontrols2,
--  qtwayland,
--  wrapQtAppsHook,
--  makeWrapper,
+-  alsa-lib,
+-  qttools,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "noson";
--  version = "5.6.13";
+-stdenv.mkDerivation rec {
+-  pname = "lpd8editor";
+-  version = "0.0.16";
 -
 -  src = fetchFromGitHub {
--    owner = "janbar";
--    repo = "noson-app";
--    rev = finalAttrs.version;
--    hash = "sha256-XJBkPhyDPeyVrcY5Q5W9LtESuVxcbcQ8JoyOzKg+0NU=";
+-    owner = "charlesfleche";
+-    repo = "lpd8editor";
+-    rev = "v${version}";
+-    hash = "sha256-lRp2RhNiIf1VrryfKqYFSbKG3pktw3M7B49fXVoj+C8=";
 -  };
+-
+-  buildInputs = [
+-    qttools
+-    alsa-lib
+-  ];
 -
 -  nativeBuildInputs = [
 -    cmake
--    wrapQtAppsHook
--    makeWrapper
+-    gitMinimal
+-    qt5.wrapQtAppsHook
 -  ];
--
--  buildInputs = [
--    flac
--    libpulseaudio
--    qtbase
--    qtgraphicaleffects
--    qtquickcontrols2
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    qtwayland
--  ];
--
--  # wrapQtAppsHook doesn't automatically find noson-gui
--  dontWrapQtApps = true;
--
--  preFixup = ''
--    wrapProgram "$out/bin/noson-app" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
--    wrapQtApp "$out/lib/noson/noson-gui"
--  '';
 -
 -  meta = with lib; {
--    description = "SONOS controller for Linux (and macOS)";
--    homepage = "https://janbar.github.io/noson-app/";
--    mainProgram = "noson-app";
--    platforms = platforms.linux ++ platforms.darwin;
--    license = [ licenses.gpl3Only ];
--    maintainers = with maintainers; [ callahad ];
+-    description = "Linux editor for the Akai LPD8";
+-    homepage = "https://github.com/charlesfleche/lpd8editor";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ pinpox ];
+-    mainProgram = "lpd8editor";
+-    platforms = platforms.all;
 -  };
--})
-diff --git a/pkgs/by-name/no/noson/package.nix b/pkgs/by-name/no/noson/package.nix
+-}
+diff --git a/pkgs/by-name/lp/lpd8editor/package.nix b/pkgs/by-name/lp/lpd8editor/package.nix
 new file mode 100644
-index 000000000000..40f0228dfd96
+index 000000000000..34a8c5a0b7f1
 --- /dev/null
-+++ b/pkgs/by-name/no/noson/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/lp/lpd8editor/package.nix
+@@ -0,0 +1,41 @@
 +{
-+  stdenv,
 +  lib,
++  qt5,
++  stdenv,
++  gitMinimal,
 +  fetchFromGitHub,
 +  cmake,
-+  flac,
-+  libpulseaudio,
-+  libsForQt5,
-+  makeWrapper,
++  alsa-lib,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "noson";
-+  version = "5.6.13";
++  pname = "lpd8editor";
++  version = "0.0.16";
 +
 +  src = fetchFromGitHub {
-+    owner = "janbar";
-+    repo = "noson-app";
-+    tag = finalAttrs.version;
-+    hash = "sha256-XJBkPhyDPeyVrcY5Q5W9LtESuVxcbcQ8JoyOzKg+0NU=";
++    owner = "charlesfleche";
++    repo = "lpd8editor";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-lRp2RhNiIf1VrryfKqYFSbKG3pktw3M7B49fXVoj+C8=";
 +  };
++
++  buildInputs = [
++    qt5.qttools
++    alsa-lib
++  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    libsForQt5.wrapQtAppsHook
-+    makeWrapper
++    gitMinimal
++    qt5.wrapQtAppsHook
 +  ];
-+
-+  buildInputs = [
-+    flac
-+    libpulseaudio
-+    libsForQt5.qtbase
-+    libsForQt5.qtgraphicaleffects
-+    libsForQt5.qtquickcontrols2
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libsForQt5.qtwayland
-+  ];
-+
-+  # wrapQtAppsHook doesn't automatically find noson-gui
-+  dontWrapQtApps = true;
-+
-+  preFixup = ''
-+    wrapProgram "$out/bin/noson-app" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
-+    wrapQtApp "$out/lib/noson/noson-gui"
-+  '';
 +
 +  meta = {
-+    description = "SONOS controller for Linux (and macOS)";
-+    homepage = "https://janbar.github.io/noson-app/";
-+    mainProgram = "noson-app";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ callahad ];
++    description = "Linux editor for the Akai LPD8";
++    homepage = "https://github.com/charlesfleche/lpd8editor";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pinpox ];
++    mainProgram = "lpd8editor";
++    platforms = lib.platforms.all;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b1789e640bd5..c5e06085ea7e 100644
+index c5e06085ea7e..51a91071871a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11403,8 +11403,6 @@ with pkgs;
+@@ -2778,8 +2778,6 @@ with pkgs;
  
-   mt32emu-qt = libsForQt5.callPackage ../applications/audio/munt/mt32emu-qt.nix { };
+   gemstash = callPackage ../development/tools/gemstash { };
  
--  noson = libsForQt5.callPackage ../applications/audio/noson { };
+-  lpd8editor = libsForQt5.callPackage ../applications/audio/lpd8editor { };
 -
-   pass2csv = python3Packages.callPackage ../tools/security/pass2csv { };
- 
-   pinboard = with python3Packages; toPythonApplication pinboard;
+   lp_solve = callPackage ../applications/science/math/lp_solve {
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
