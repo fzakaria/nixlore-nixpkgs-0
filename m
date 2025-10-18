@@ -1,232 +1,191 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/29] csound-qt: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:58 +0000
-Message-ID: <453254.patch.851a3d65acb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/29] samplebrain: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:59 +0000
+Message-ID: <453254.patch.c11d586ace0c@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/851a3d65acb7ff91aea96279e9969ff6a1ee26c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/c11d586ace0c69b36f1468b39861a655df7e93de
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/csound/csound-qt/default.nix        | 69 -------------------
- .../audio/csound/csound-qt/rtmidipath.patch   | 17 -----
- pkgs/by-name/cs/csound-qt/package.nix         | 66 ++++++++++++++++++
- pkgs/by-name/cs/csound-qt/rtmidipath.patch    | 17 +++++
+ .../audio/samplebrain/default.nix             | 73 -------------------
+ pkgs/by-name/sa/samplebrain/package.nix       | 71 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 83 insertions(+), 88 deletions(-)
- delete mode 100644 pkgs/applications/audio/csound/csound-qt/default.nix
- delete mode 100644 pkgs/applications/audio/csound/csound-qt/rtmidipath.patch
- create mode 100644 pkgs/by-name/cs/csound-qt/package.nix
- create mode 100644 pkgs/by-name/cs/csound-qt/rtmidipath.patch
+ 3 files changed, 71 insertions(+), 75 deletions(-)
+ delete mode 100644 pkgs/applications/audio/samplebrain/default.nix
+ create mode 100644 pkgs/by-name/sa/samplebrain/package.nix
 
-diff --git a/pkgs/applications/audio/csound/csound-qt/default.nix b/pkgs/applications/audio/csound/csound-qt/default.nix
+diff --git a/pkgs/applications/audio/samplebrain/default.nix b/pkgs/applications/audio/samplebrain/default.nix
 deleted file mode 100644
-index 9ff6bb2de902..000000000000
---- a/pkgs/applications/audio/csound/csound-qt/default.nix
+index 33c46aca0f85..000000000000
+--- a/pkgs/applications/audio/samplebrain/default.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  csound,
--  desktop-file-utils,
--  fetchFromGitHub,
--  python3,
--  python-qt,
+-  fetchFromGitLab,
+-  fetchpatch,
+-  fftw,
+-  liblo,
+-  libsndfile,
+-  makeDesktopItem,
+-  portaudio,
 -  qmake,
--  qtwebengine,
--  qtxmlpatterns,
--  rtmidi,
+-  qtbase,
 -  wrapQtAppsHook,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "csound-qt";
--  version = "1.1.3";
+-  pname = "samplebrain";
+-  version = "0.18.5";
 -
--  src = fetchFromGitHub {
--    owner = "CsoundQt";
--    repo = "CsoundQt";
--    rev = "v${version}";
--    hash = "sha256-ZdQwWRAr6AKLmZ/L0lSxIlvWRLoZIKinn7BAQiR+luk=";
+-  src = fetchFromGitLab {
+-    owner = "then-try-this";
+-    repo = "samplebrain";
+-    rev = "v${version}_release";
+-    hash = "sha256-/pMHmwly5Dar7w/ZawvR3cWQHw385GQv/Wsl1E2w5p4=";
 -  };
 -
 -  patches = [
--    ./rtmidipath.patch
+-    # Fixes build with recent liblo, see https://gitlab.com/then-try-this/samplebrain/-/merge_requests/16
+-    (fetchpatch {
+-      url = "https://gitlab.com/then-try-this/samplebrain/-/commit/032fd7c03931d1ca2d5c3d5e29901569aa2b2a86.patch";
+-      hash = "sha256-aaZJh/vx8fOqrJTuFzQ9+1mXvDQQXLy1k/2SwkMkVk4=";
+-    })
 -  ];
 -
 -  nativeBuildInputs = [
 -    qmake
--    qtwebengine
--    qtxmlpatterns
 -    wrapQtAppsHook
 -  ];
 -
 -  buildInputs = [
--    csound
--    desktop-file-utils
--    rtmidi
+-    fftw
+-    liblo
+-    libsndfile
+-    portaudio
+-    qtbase
 -  ];
 -
--  qmakeFlags = [
--    "qcs.pro"
--    "CONFIG+=rtmidi"
--    "CONFIG+=pythonqt"
--    "CONFIG+=record_support"
--    "CONFIG+=html_webengine"
--    "CSOUND_INCLUDE_DIR=${csound}/include/csound"
--    "CSOUND_LIBRARY_DIR=${csound}/lib"
--    "RTMIDI_DIR=${rtmidi.src}"
--    "PYTHONQT_SRC_DIR=${python-qt.src}"
--    "PYTHONQT_LIB_DIR=${python-qt}/lib"
--    "LIBS+=-L${python-qt}/lib"
--    "INSTALL_DIR=${placeholder "out"}"
--    "SHARE_DIR=${placeholder "out"}/share"
--    "PYTHON_DIR=${python3}"
--    "PYTHON_VERSION=3.${python3.sourceVersion.minor}"
--  ];
+-  desktopItem = makeDesktopItem {
+-    type = "Application";
+-    desktopName = pname;
+-    name = pname;
+-    comment = "A sample masher designed by Aphex Twin";
+-    exec = pname;
+-    icon = pname;
+-    categories = [ "Audio" ];
+-  };
 -
--  meta = with lib; {
--    description = "CsoundQt is a frontend for Csound with editor, integrated help, widgets and other features";
--    homepage = "https://csoundqt.github.io/";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ hlolli ];
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp samplebrain $out/bin
+-    install -m 444 -D desktop/samplebrain.svg $out/share/icons/hicolor/scalable/apps/samplebrain.svg
+-  '';
+-
+-  meta = {
+-    description = "Custom sample mashing app";
+-    mainProgram = "samplebrain";
+-    homepage = "https://thentrythis.org/projects/samplebrain";
+-    changelog = "https://gitlab.com/then-try-this/samplebrain/-/releases/v${version}_release";
+-    maintainers = with lib.maintainers; [ mitchmindtree ];
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/audio/csound/csound-qt/rtmidipath.patch b/pkgs/applications/audio/csound/csound-qt/rtmidipath.patch
-deleted file mode 100644
-index 4e22295d43ff..000000000000
---- a/pkgs/applications/audio/csound/csound-qt/rtmidipath.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/src/src.pri b/src/src.pri
--index e5e0c896..9a9fa513 100644
----- a/src/src.pri
--+++ b/src/src.pri
--@@ -155,9 +155,9 @@ pythonqt {
--         "src/pyqcsobject.cpp"
-- }
-- rtmidi {
---    HEADERS += "src/../$${RTMIDI_DIR}/RtMidi.h"
---    SOURCES += "src/../$${RTMIDI_DIR}/RtMidi.cpp"
---    INCLUDEPATH += src/../$${RTMIDI_DIR}
--+    HEADERS += "$${RTMIDI_DIR}/RtMidi.h"
--+    SOURCES += "$${RTMIDI_DIR}/RtMidi.cpp"
--+    INCLUDEPATH += $${RTMIDI_DIR}
-- }
-- 
-- perfThread_build {
-diff --git a/pkgs/by-name/cs/csound-qt/package.nix b/pkgs/by-name/cs/csound-qt/package.nix
+diff --git a/pkgs/by-name/sa/samplebrain/package.nix b/pkgs/by-name/sa/samplebrain/package.nix
 new file mode 100644
-index 000000000000..1ef8907eaf19
+index 000000000000..33a1313bb545
 --- /dev/null
-+++ b/pkgs/by-name/cs/csound-qt/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/sa/samplebrain/package.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
 +  stdenv,
-+  csound,
-+  desktop-file-utils,
-+  fetchFromGitHub,
-+  python3,
-+  python-qt,
-+  rtmidi,
++  fetchFromGitLab,
++  fetchpatch,
++  fftw,
++  liblo,
++  libsndfile,
++  makeDesktopItem,
++  portaudio,
 +  libsForQt5,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "csound-qt";
-+  version = "1.1.3";
++  pname = "samplebrain";
++  version = "0.18.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "CsoundQt";
-+    repo = "CsoundQt";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZdQwWRAr6AKLmZ/L0lSxIlvWRLoZIKinn7BAQiR+luk=";
++  src = fetchFromGitLab {
++    owner = "then-try-this";
++    repo = "samplebrain";
++    tag = "v${finalAttrs.version}_release";
++    hash = "sha256-/pMHmwly5Dar7w/ZawvR3cWQHw385GQv/Wsl1E2w5p4=";
 +  };
 +
 +  patches = [
-+    ./rtmidipath.patch
++    # Fixes build with recent liblo, see https://gitlab.com/then-try-this/samplebrain/-/merge_requests/16
++    (fetchpatch {
++      url = "https://gitlab.com/then-try-this/samplebrain/-/commit/032fd7c03931d1ca2d5c3d5e29901569aa2b2a86.patch";
++      hash = "sha256-aaZJh/vx8fOqrJTuFzQ9+1mXvDQQXLy1k/2SwkMkVk4=";
++    })
 +  ];
 +
 +  nativeBuildInputs = with libsForQt5; [
 +    qmake
-+    qtwebengine
-+    qtxmlpatterns
 +    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    csound
-+    desktop-file-utils
-+    rtmidi
++    fftw
++    liblo
++    libsndfile
++    portaudio
++    libsForQt5.qtbase
 +  ];
 +
-+  qmakeFlags = [
-+    "qcs.pro"
-+    "CONFIG+=rtmidi"
-+    "CONFIG+=pythonqt"
-+    "CONFIG+=record_support"
-+    "CONFIG+=html_webengine"
-+    "CSOUND_INCLUDE_DIR=${csound}/include/csound"
-+    "CSOUND_LIBRARY_DIR=${csound}/lib"
-+    "RTMIDI_DIR=${rtmidi.src}"
-+    "PYTHONQT_SRC_DIR=${python-qt.src}"
-+    "PYTHONQT_LIB_DIR=${python-qt}/lib"
-+    "LIBS+=-L${python-qt}/lib"
-+    "INSTALL_DIR=${placeholder "out"}"
-+    "SHARE_DIR=${placeholder "out"}/share"
-+    "PYTHON_DIR=${python3}"
-+    "PYTHON_VERSION=3.${python3.sourceVersion.minor}"
-+  ];
++  desktopItem = makeDesktopItem {
++    type = "Application";
++    desktopName = "samplebrain";
++    name = "samplebrain";
++    comment = "A sample masher designed by Aphex Twin";
++    exec = "samplebrain";
++    icon = "samplebrain";
++    categories = [ "Audio" ];
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp samplebrain $out/bin
++    install -m 444 -D desktop/samplebrain.svg $out/share/icons/hicolor/scalable/apps/samplebrain.svg
++  '';
 +
 +  meta = {
-+    description = "CsoundQt is a frontend for Csound with editor, integrated help, widgets and other features";
-+    homepage = "https://csoundqt.github.io/";
++    description = "Custom sample mashing app";
++    mainProgram = "samplebrain";
++    homepage = "https://thentrythis.org/projects/samplebrain";
++    changelog = "https://gitlab.com/then-try-this/samplebrain/-/releases/v${finalAttrs.version}_release";
++    maintainers = with lib.maintainers; [ mitchmindtree ];
 +    license = lib.licenses.gpl2;
 +    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ hlolli ];
 +  };
 +})
-diff --git a/pkgs/by-name/cs/csound-qt/rtmidipath.patch b/pkgs/by-name/cs/csound-qt/rtmidipath.patch
-new file mode 100644
-index 000000000000..4e22295d43ff
---- /dev/null
-+++ b/pkgs/by-name/cs/csound-qt/rtmidipath.patch
-@@ -0,0 +1,17 @@
-+diff --git a/src/src.pri b/src/src.pri
-+index e5e0c896..9a9fa513 100644
-+--- a/src/src.pri
-++++ b/src/src.pri
-+@@ -155,9 +155,9 @@ pythonqt {
-+         "src/pyqcsobject.cpp"
-+ }
-+ rtmidi {
-+-    HEADERS += "src/../$${RTMIDI_DIR}/RtMidi.h"
-+-    SOURCES += "src/../$${RTMIDI_DIR}/RtMidi.cpp"
-+-    INCLUDEPATH += src/../$${RTMIDI_DIR}
-++    HEADERS += "$${RTMIDI_DIR}/RtMidi.h"
-++    SOURCES += "$${RTMIDI_DIR}/RtMidi.cpp"
-++    INCLUDEPATH += $${RTMIDI_DIR}
-+ }
-+ 
-+ perfThread_build {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0fcde01139ea..e17dbe4f5c9e 100644
+index e17dbe4f5c9e..42f24d365aa0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10893,8 +10893,6 @@ with pkgs;
+@@ -6034,8 +6034,6 @@ with pkgs;
+   rubyPackages_3_4 = recurseIntoAttrs ruby_3_4.gems;
+   rubyPackages_3_5 = recurseIntoAttrs ruby_3_5.gems;
  
-   copyq = qt6Packages.callPackage ../applications/misc/copyq { };
- 
--  csound-qt = libsForQt5.callPackage ../applications/audio/csound/csound-qt { };
+-  samplebrain = libsForQt5.callPackage ../applications/audio/samplebrain { };
 -
-   codeblocksFull = codeblocks.override { contribPlugins = true; };
- 
-   cudatext-qt = callPackage ../applications/editors/cudatext { widgetset = "qt5"; };
+   inherit (callPackages ../applications/networking/cluster/spark { })
+     spark_3_5
+     spark_3_4
