@@ -1,18 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: fix venv creation
-Date: Sat, 18 Oct 2025 17:07:49 +0000
-Message-ID: <442540.c3418667521@nixpkgs.nixlore.dev>
-In-Reply-To: <442540@nixpkgs.nixlore.dev>
-References: <442540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tapview: 1.1 -> 1.15
+Date: Sat, 18 Oct 2025 22:06:46 +0000
+Message-ID: <442507.r3353813871@nixpkgs.nixlore.dev>
+In-Reply-To: <442507@nixpkgs.nixlore.dev>
+References: <442507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442540#issuecomment-3418667521
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442507#pullrequestreview-3353813871
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this PR relate in any way to the `pyproject-nix` framework by @adisbladis?
+Approved.
 
-No, i think pyproject-nix focus on providing developing environment in one's pyproject.
-This pr aim to provide mixed python-venv of python packages from both system and pypi.
+Reviewed-by: smancill <smancill@users.noreply.github.com>
