@@ -1,58 +1,61 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] alacritty{-graphics}: 0.15.1 -> 0.16.0
-Date: Sat, 18 Oct 2025 07:00:15 +0000
-Message-ID: <453142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] alacritty{-graphics}: make it possible to use different versions when the fork lags behind
+Date: Sat, 18 Oct 2025 07:00:16 +0000
+Message-ID: <453142.patch.8ef63df9e88f@nixpkgs.nixlore.dev>
+In-Reply-To: <453142@nixpkgs.nixlore.dev>
+References: <453142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453142/commits/8ef63df9e88fada173ea90694822e06418a47837
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/alacritty/alacritty/releases/tag/v0.16.0
-Diff: https://github.com/alacritty/alacritty/compare/v0.15.1...v0.16.0
-
-Changelog: https://github.com/ayosec/alacritty/releases/tag/v0.16.0-graphics
-Diff: https://github.com/ayosec/alacritty/compare/v0.15.1-graphics...v0.16.0-graphics
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/al/alacritty/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453142
-base-commit: c2ff1ea497e2c1104759b9c98a516810d95ec214
+diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
+index 7ff0058a9bf3..8e73175d216b 100644
+--- a/pkgs/by-name/al/alacritty/package.nix
++++ b/pkgs/by-name/al/alacritty/package.nix
+@@ -42,9 +42,9 @@ let
+     wayland
+   ];
+ in
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "alacritty";
+-  version = "0.15.1" + lib.optionalString withGraphics "-graphics";
++  version = if !withGraphics then "0.15.1" else "0.15.0-graphics";
+ 
+   src =
+     # by default we want the official package
+@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage rec {
+       fetchFromGitHub {
+         owner = "alacritty";
+         repo = "alacritty";
+-        tag = "v${version}";
++        tag = "v${finalAttrs.version}";
+         hash = "sha256-/yERMNfCFLPb1S17Y9OacVH8UobDIIZDhM2qPzf5Vds=";
+       }
+     # optionally we want to build the sixels feature fork
+@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage rec {
+       fetchFromGitHub {
+         owner = "ayosec";
+         repo = "alacritty";
+-        tag = "v${version}";
++        tag = "v${finalAttrs.version}";
+         hash = "sha256-n8vO6Q4bzWLaOqg8YhZ+aLOtBBTQ9plKIEJHXq+hhnM=";
+       };
+ 
+@@ -152,6 +152,6 @@ rustPlatform.buildRustPackage rec {
+       rvdp
+     ];
+     platforms = lib.platforms.unix;
+-    changelog = "https://github.com/alacritty/alacritty/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/alacritty/alacritty/blob/v${finalAttrs.version}/CHANGELOG.md";
+   };
+-}
++})
