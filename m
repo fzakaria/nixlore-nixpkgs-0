@@ -1,17 +1,17 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdrpp: fix darwin build & server mode, add options, simplify
-Date: Sat, 18 Oct 2025 16:13:32 +0000
-Message-ID: <452963.r3353643624@nixpkgs.nixlore.dev>
-In-Reply-To: <452963@nixpkgs.nixlore.dev>
-References: <452963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-17 -> GE-Proton10-19
+Date: Sat, 18 Oct 2025 16:41:37 +0000
+Message-ID: <453012.r3353651252@nixpkgs.nixlore.dev>
+In-Reply-To: <453012@nixpkgs.nixlore.dev>
+References: <453012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963#pullrequestreview-3353643624
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453012#pullrequestreview-3353651252
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rafaelrc7 <rafaelrc7@users.noreply.github.com>
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
