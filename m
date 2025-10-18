@@ -1,24 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-10-07
-Date: Sat, 18 Oct 2025 16:44:19 +0000
-Message-ID: <449539.c3418643568@nixpkgs.nixlore.dev>
-In-Reply-To: <449539@nixpkgs.nixlore.dev>
-References: <449539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsboat: fix build on darwin, use mkDerivation/cargoSetupHook
+Date: Sat, 18 Oct 2025 22:17:28 +0000
+Message-ID: <449525.c3418876441@nixpkgs.nixlore.dev>
+In-Reply-To: <449525@nixpkgs.nixlore.dev>
+References: <449525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539#issuecomment-3418643568
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449525#issuecomment-3418876441
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--small channel (would-be-) blockers:
-- [x] `nixosTests.latestKernel.login`
-  https://hydra.nixos.org/build/310245394/nixlog/12/tail
-  on both linux platforms; I let Hydra retry and also tried locally
-  https://github.com/NixOS/nixpkgs/pull/453603
-- [x] `opensshTest`
-  (beware: it's something else than `nixosTests.openssh`)
-  https://hydra.nixos.org/build/310245424/nixlog/2/tail
-  doesn't happen on x86_64 for me, but reproducible on aarch64 on Hydra
-  Opened separately as https://github.com/NixOS/nixpkgs/issues/453782
+Thanks for taking the time to provide helpful context, @nekowinston, much appreciated.
+
+Personally I see benefit in the clean-up changes, but I'd like to defer to the package manager to decide whether that is headed into the right direction :)
