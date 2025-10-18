@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "amerinor01" <amerinor01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-lts: 25.8.8.26-lts -> 25.8.10.7-lts
-Date: Sat, 18 Oct 2025 13:46:37 +0000
-Message-ID: <451463.merged.1760795197@nixpkgs.nixlore.dev>
-In-Reply-To: <451463@nixpkgs.nixlore.dev>
-References: <451463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 11.9.0 -> 11.11.1
+Date: Sat, 18 Oct 2025 16:59:39 +0000
+Message-ID: <451218.r3353661089@nixpkgs.nixlore.dev>
+In-Reply-To: <451218@nixpkgs.nixlore.dev>
+References: <451218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451463
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451218#pullrequestreview-3353661089
+X-GitHub-Login: amerinor01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2e743ab26108aaef0cc59a5a00b06d0646bbf36.
+Approved.
+
+Reviewed-by: amerinor01 <amerinor01@users.noreply.github.com>
