@@ -1,19 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] previewqt: fix build
-Date: Sat, 18 Oct 2025 19:08:48 +0000
-Message-ID: <453206.c3418747939@nixpkgs.nixlore.dev>
-In-Reply-To: <453206@nixpkgs.nixlore.dev>
-References: <453206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: pURL implementation - fix checkMeta
+Date: Sat, 18 Oct 2025 19:09:34 +0000
+Message-ID: <453291.rc2442559796@nixpkgs.nixlore.dev>
+In-Reply-To: <453291.patch.7f814e1a4436@nixpkgs.nixlore.dev>
+References: <453291@nixpkgs.nixlore.dev> <453291.patch.7f814e1a4436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453206#issuecomment-3418747939
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453291#discussion_r2442559796
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -713,6 +713,7 @@ let
+>                  }
+>                ) possibleCPEPartsFuns;
+>  
+> +          evaluateSrc = ! isMarkedBroken attrs && ! hasUnsupportedPlatform attrs;
+
+```suggestion
+          evaluateSrc = validity.valid != "no";
 ```
-2025-10-18 21:08:20.545 [W] ::::0: QQmlApplicationEngine failed to load component
-2025-10-18 21:08:20.545 [W] PQMainWindow.qml::::4294967295: qrc:/src/qml/PQMainWindow.qml: module "kvantum" is not installed
-```
-:thinking:
+
+would this make more sense here? it covers all possible scenarios - or are these scenarios too much?
+
+https://github.com/h0nIg/nixpkgs/blob/65be3b7abcd56fc5b11b0052f63a611d884b3005/pkgs/stdenv/generic/check-meta.nix#L505-L567
