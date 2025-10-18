@@ -1,93 +1,245 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "Andrew Zah" <zah@andrewzah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssl: add enableFIPS feature
-Date: Sat, 18 Oct 2025 16:56:11 +0000
-Message-ID: <453273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl: add FIPS features, add openssl 3.1.2 drv
+Date: Sat, 18 Oct 2025 16:56:12 +0000
+Message-ID: <453273.patch.dd29e76309e2@nixpkgs.nixlore.dev>
+In-Reply-To: <453273@nixpkgs.nixlore.dev>
+References: <453273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273/commits/dd29e76309e257dd6e6289e043ba8b3487156164
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSSL provides a [validated](https://openssl-library.org/post/2025-03-11-fips-140-3/) FIPS cryptographic module for 3.x, supporting both [FIPS 140-2](https://csrc.nist.gov/pubs/fips/140-2/upd2/final) and [FIPS 140-3](https://csrc.nist.gov/pubs/fips/140-3/final) - (Federal Information Processing Standards). These are essentially cryptographic requirements for U.S. Federal departments and agencies.
-
-This commit adds the `enableFIPS` parameter to `openssl` - set to `false` by default, which runs the [openssl-fipsinstall program](https://docs.openssl.org/master/man1/openssl-fipsinstall/) to generate the fipsmodule.cnf config file, and modifies openssl.cnf to add the FIPS provider.
-
-I'd like to discuss supporting this feature, and get feedback on the modifications I made.
-
-Further Information:
-- https://en.wikipedia.org/wiki/FIPS_140
-- https://docs.openssl.org/master/man7/fips_module/
-
-~~This would close #324013.~~
-
+* add enableFIPS
+* add a build of 3.1.2, which is the latest validated version for
+  FIPS 140-3
+* add a check for the openssl version that warns if FIPS is enabled for
+  a non-validated version
+* add a check if enableFIPS is enabled to make sure that:
+  1. the FIPS provider is listed in `openssl list -providers`
+  2. disallowed algorithms like MD5 fail, e.g. `echo '1' | openssl md5`
+  3. openssl works normally, e.g. `echo '1' | openssl sha256`
+* add a use-etc-ssl-certs patch for openssl 3.1.x
 ---
+ .../openssl/3.1/use-etc-ssl-certs.patch       |  12 ++
+ .../development/libraries/openssl/default.nix | 107 ++++++++++++++----
+ 2 files changed, 96 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
 
-```
-$ echo 'abcd' | ./result-bin/bin/openssl md5
-
-Error setting digest
-40678A3ACE7F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:375:Global default library context, Algorithm (MD5 : 100), Properties ()
-40678A3ACE7F0000:error:03000086:digital envelope routines:evp_md_init_internal:initialization error:crypto/evp/digest.c:271:
-
-$ echo 'abcd' | ./result-bin/bin/openssl sha256
-SHA2-256(stdin)= fc4b5fd6816f75a7c81fc8eaa9499d6a299bd803397166e8c4cf9280b801d62c
-```
-```
-$ ./result-bin/bin/openssl list -providers
-
-Providers:
-  base
-    name: OpenSSL Base Provider
-    version: 3.5.2
-    status: active
-  fips
-    name: OpenSSL FIPS Provider
-    version: 3.5.2
-    status: active
-```
-
----
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453273
-base-commit: 4d86f2810e101742193bb1af12b706a4ac207a88
+diff --git a/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
+new file mode 100644
+index 000000000000..f8fb493adee8
+--- /dev/null
++++ b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
+@@ -0,0 +1,12 @@
++diff --git a/include/internal/cryptlib.h b/include/internal/cryptlib.h
++--- a/include/internal/cryptlib.h
+++++ b/include/internal/cryptlib.h
++@@ -68,7 +68,7 @@ DEFINE_LHASH_OF_EX(MEM);
++ # ifndef OPENSSL_SYS_VMS
++ #  define X509_CERT_AREA          OPENSSLDIR
++ #  define X509_CERT_DIR           OPENSSLDIR "/certs"
++-#  define X509_CERT_FILE          OPENSSLDIR "/cert.pem"
+++#  define X509_CERT_FILE          "/etc/ssl/certs/ca-certificates.crt"
++ #  define X509_PRIVATE_DIR        OPENSSLDIR "/private"
++ #  define CTLOG_FILE              OPENSSLDIR "/ct_log_list.cnf"
++ # else
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 89b6496971c1..2d9a85fd7ad4 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -11,6 +11,7 @@
+   cryptodev,
+   withZlib ? false,
+   zlib,
++  enableFIPS ? false,
+   enableSSL2 ? false,
+   enableSSL3 ? false,
+   enableMD2 ? false,
+@@ -29,17 +30,20 @@
+   autoloadProviders ? false,
+   extraINIConfig ? null, # Extra INI config in the format { section_name = { key = "value"}; }
+ }:
+-
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
+-
+ # check from time to time, if this range is still correct
+ assert (securityLevel == null) || (securityLevel >= 0 && securityLevel <= 5);
+-
+ let
+   useBinaryWrapper = !(stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin);
++  fipsValidatedVersions = [
++    "3.1.2"
++    "3.0.9"
++    "3.0.8"
++    "3.0.0"
++  ];
+ 
+   common =
+     {
+@@ -51,7 +55,10 @@ let
+     }:
+     stdenv.mkDerivation (finalAttrs: {
+       pname = "openssl";
+-      inherit version;
++      version =
++        lib.warnIf (enableFIPS && !builtins.elem version fipsValidatedVersions)
++          "openssl ${version} with enableFIPS=true: this version is not FIPS 140 validated. Validated versions: ${lib.concatStringsSep ", " fipsValidatedVersions}"
++          version;
+ 
+       src = fetchurl {
+         url =
+@@ -112,6 +119,8 @@ let
+           --replace-fail '"-connect",' '"-4", "-connect",'
+       '';
+ 
++      installTargets = "install" + lib.optionalString enableFIPS " install_fips";
++
+       outputs = [
+         "bin"
+         "dev"
+@@ -219,6 +228,7 @@ let
+       ++ lib.optional stdenv.hostPlatform.isx86_64 "enable-ec_nistp_64_gcc_128"
+       # useful to set e.g. 256 bit security level with setting this to 5
+       ++ lib.optional (securityLevel != null) "-DOPENSSL_TLS_SECURITY_LEVEL=${toString securityLevel}"
++      ++ lib.optional enableFIPS "enable-fips"
+       ++ lib.optional enableMD2 "enable-md2"
+       ++ lib.optional enableSSL2 "enable-ssl2"
+       ++ lib.optional enableSSL3 "enable-ssl3"
+@@ -277,6 +287,29 @@ let
+         patchShebangs util
+       '';
+ 
++      doInstallCheck = enableFIPS;
++      installCheckPhase = lib.optionalString enableFIPS ''
++        runHook preInstallCheck
++
++        export OPENSSL_CONF=$etc/etc/ssl/openssl.cnf
++        export OPENSSL_MODULES=$out/lib/ossl-modules
++
++        # the fips provider should be present if installed correctly
++        $bin/bin/openssl list -providers \
++         | grep -qi 'fips' \
++         || { echo "FIPS provider did not load" >&2; exit 1; }
++
++        echo 'openssl-fips-smoke-test' | $bin/bin/openssl sha256 > /dev/null
++
++        # algorithms like MD5 should be rejected under FIPS mode
++        if echo 'md5-smoke-test' | $bin/bin/openssl md5 2>/dev/null; then
++          echo "FIPS provider should have rejected MD5" >&2
++          exit 1
++        fi
++
++        runHook postInstallCheck
++      '';
++
+       __darwinAllowLocalNetworking = true;
+ 
+       postInstall =
+@@ -327,7 +360,13 @@ let
+         + lib.optionalString (conf != null) ''
+           cat ${conf} > $etc/etc/ssl/openssl.cnf
+         ''
+-
++        + lib.optionalString enableFIPS ''
++          sed -E \
++               -e "s|^# \.include fipsmodule\.cnf|.include $etc/etc/ssl/fipsmodule.cnf|" \
++               -e "s|^# fips =|fips =|" \
++               -e "/^fips =/a base = base_sec\n[base_sec]\nactivate = 1\n" \
++               < $etc/etc/ssl/openssl.cnf.dist > $etc/etc/ssl/openssl.cnf
++        ''
+         # Replace the config's default provider section with the providers we wish
+         # to automatically load
+         + lib.optionalString autoloadProviders ''
+@@ -343,24 +382,20 @@ let
+           # Activate the default provider
+           sed -i '/^[[:space:]]*#/!s/\[default_sect\]/[default_sect]\nactivate = 1/g' $etc/etc/ssl/openssl.cnf
+         ''
+-
+         + lib.concatStringsSep "\n" (
+-          map
+-            (provider: ''
+-              cp ${provider.package}/lib/ossl-modules/* "$out/lib/ossl-modules"
+-
+-              ${lib.optionalString autoloadProviders ''
+-                echo '${
+-                  lib.generators.toINI { } {
+-                    "${provider.name}_sect" = {
+-                      activate = 1;
+-                    };
+-                  }
+-                }' >> $etc/etc/ssl/openssl.cnf
+-              ''}
+-            '')
+-
+-            providers
++          map (provider: ''
++            cp ${provider.package}/lib/ossl-modules/* "$out/lib/ossl-modules"
++
++            ${lib.optionalString autoloadProviders ''
++              echo '${
++                lib.generators.toINI { } {
++                  "${provider.name}_sect" = {
++                    activate = 1;
++                  };
++                }
++              }' >> $etc/etc/ssl/openssl.cnf
++            ''}
++          '') providers
+         )
+         + lib.optionalString (extraINIConfig != null) ''
+           echo '${lib.generators.toINI { } extraINIConfig}' >> $etc/etc/ssl/openssl.cnf
+@@ -381,6 +416,11 @@ let
+           # cleanup cmake helpers for now (for OpenSSL >= 3.3), only rely on pkg-config.
+           # pkg-config gets its paths fixed correctly
+           rm -rf $dev/lib/cmake
++        ''
++        + lib.optionalString enableFIPS ''
++          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
++            -out $etc/etc/ssl/fipsmodule.cnf \
++            -module $out/lib/ossl-modules/fips.so
+         '';
+ 
+       passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+@@ -407,7 +447,6 @@ let
+       }
+       // extraMeta;
+     });
+-
+ in
+ {
+   # intended version "policy":
+@@ -474,6 +513,28 @@ in
+     };
+   };
+ 
++  openssl_3_1_2 = common {
++    version = "3.1.2";
++    hash = "sha256-oM5puLl+pqNblodSNapFO5Zro8uory3iNlfYtnZ9ZTk=";
++
++    patches = [
++      ./3.0/nix-ssl-cert-file.patch
++      ./3.0/openssl-disable-kernel-detection.patch
++      (
++        if stdenv.hostPlatform.isDarwin then
++          ./use-etc-ssl-certs-darwin.patch
++        else
++          ./3.1/use-etc-ssl-certs.patch
++      )
++    ];
++
++    withDocs = true;
++
++    extraMeta = {
++      license = lib.licenses.asl20;
++    };
++  };
++
+   openssl_3_5 = common {
+     version = "3.5.7";
+     hash = "sha256-qMDSilKcpID582z1eS4s0hmEVSo8jkqhGiSqMa6smOg=";
