@@ -1,42 +1,42 @@
-From: "jasonxue" <jason@xuechunxi.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comodoro: 0.0.10 -> 0.1.2
-Date: Sat, 18 Oct 2025 13:39:40 +0000
-Message-ID: <453229.patch.5f2fc634434c@nixpkgs.nixlore.dev>
-In-Reply-To: <453229@nixpkgs.nixlore.dev>
-References: <453229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: 1.8.1 -> 1.9.1
+Date: Sat, 18 Oct 2025 13:44:19 +0000
+Message-ID: <453228.c3418444692@nixpkgs.nixlore.dev>
+In-Reply-To: <453228@nixpkgs.nixlore.dev>
+References: <453228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453229/commits/5f2fc634434c34aa0503e2a1cee79aa32649391b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453228#issuecomment-3418444692
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comodoro/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/comodoro/package.nix b/pkgs/by-name/co/comodoro/package.nix
-index 55b24003958f..982d8fe23342 100644
---- a/pkgs/by-name/co/comodoro/package.nix
-+++ b/pkgs/by-name/co/comodoro/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "comodoro";
--  version = "0.0.10";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "soywod";
-     repo = "comodoro";
-     rev = "v${version}";
--    hash = "sha256-Y9SuxqI8wvoF0+X6CLNDlSFCwlSU8R73NYF/LjACP18=";
-+    hash = "sha256-FnNNJ6WHR8KCsW+1hPIYddxQlUvpPc+SRbaxAcdVEUk=";
-   };
- 
--  cargoHash = "sha256-HzutYDphJdhNJ/jwyA5KVYr6fIutf73rYzKxrzVki9k=";
-+  cargoHash = "sha256-2Drty/dj9HCG86rPt4RgexU83vKMnGFETbOT11Puy/0=";
- 
-   nativeBuildInputs = lib.optional (installManPages || installShellCompletions) installShellFiles;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453228`
+Commit: [`61fa3bfe5d0721e98bbdafed2b623cd826be406d`](https://github.com/NixOS/nixpkgs/commit/61fa3bfe5d0721e98bbdafed2b623cd826be406d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61fa3bfe5d0721e98bbdafed2b623cd826be406d..pull/453228/head))
+Merge: [`94b234a8cc37cb010b3ae4885ac3029e717c2ac8`](https://github.com/NixOS/nixpkgs/commit/94b234a8cc37cb010b3ae4885ac3029e717c2ac8)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18616368506
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vinegar
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
