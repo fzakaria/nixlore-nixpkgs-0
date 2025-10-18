@@ -1,37 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] simplex-chat-desktop: 6.4.3.1 -> 6.4.4
-Date: Sat, 18 Oct 2025 11:15:44 +0000
-Message-ID: <453195.patch.8cc059f3da6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] simplex-chat-desktop: 6.4.4 -> 6.4.5
+Date: Sat, 18 Oct 2025 11:15:45 +0000
+Message-ID: <453195.patch.74570b510dae@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/8cc059f3da6fb122c7f542dcad28a441f5452e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/74570b510daeab870a0797d3ea7bff2111ff4f2f
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24212ab73ea725eae604cdec8f10bede24cb5ccd)
+(cherry picked from commit 88c5e8e63d334a703b8867179088c9be8d8baa32)
 ---
  pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 02eaa33e498d..d3a1126e3f6e 100644
+index d3a1126e3f6e..4e7a11947569 100644
 --- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
 +++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
 @@ -7,11 +7,11 @@
  
  let
    pname = "simplex-chat-desktop";
--  version = "6.4.3.1";
-+  version = "6.4.4";
+-  version = "6.4.4";
++  version = "6.4.5";
  
    src = fetchurl {
      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--    hash = "sha256-rFNatd7mC96WrX6imDOdEMNkSokiSeYq0oFRh/HTEC8=";
-+    hash = "sha256-yL/WNdq3egTzalwheYDreMgxUJXqUEe45c9k0eXX7Wg=";
+-    hash = "sha256-yL/WNdq3egTzalwheYDreMgxUJXqUEe45c9k0eXX7Wg=";
++    hash = "sha256-oaLdBJrywznVX6tUBpuZPgV8r4lAb9xRNE3JS2MTMxM=";
    };
  
    appimageContents = appimageTools.extract {
