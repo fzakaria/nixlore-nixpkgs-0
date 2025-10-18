@@ -1,52 +1,45 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: playbar2: upstream gone
-Date: Sat, 18 Oct 2025 23:55:16 +0000
-Message-ID: <453365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plotinus: fix build with cmake4
+Date: Sat, 18 Oct 2025 23:55:36 +0000
+Message-ID: <453363.c3419071540@nixpkgs.nixlore.dev>
+In-Reply-To: <453363@nixpkgs.nixlore.dev>
+References: <453363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453363#issuecomment-3419071540
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-unstable
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 453363`
+Commit: [`604f19efd7a7cad5a6a7471d8d108ee75bc72105`](https://github.com/NixOS/nixpkgs/commit/604f19efd7a7cad5a6a7471d8d108ee75bc72105) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/604f19efd7a7cad5a6a7471d8d108ee75bc72105..pull/453363/head))
+Merge: [`77cca071d3c2f9762018ac82ba3130629ce77e34`](https://github.com/NixOS/nixpkgs/commit/77cca071d3c2f9762018ac82ba3130629ce77e34)
 
-While looking through https://github.com/NixOS/nixpkgs/issues/445447, i come over this packages where upstream seems to have been removed by a malicious actor. This probably should be investigated by the package maintainer to find a adequate solution.
-
-### Steps to reproduce
-
-visit: https://github.com/audoban/PlayBar2
-
-### Expected behaviour
-
-Either replace with a up-to-date upstream or drop the package
-
-### Notify maintainers
-
-@pjones 
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18622563593
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- plotinus
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/453365
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plotinus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
