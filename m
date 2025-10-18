@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyquerylist: 0-unstable-2025-03-03 -> 0.4
-Date: Sat, 18 Oct 2025 08:58:55 +0000
-Message-ID: <453167.patch.26a54122d83a@nixpkgs.nixlore.dev>
-In-Reply-To: <453167@nixpkgs.nixlore.dev>
-References: <453167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/kdeconnect: nullable package"
+Date: Sat, 18 Oct 2025 08:59:53 +0000
+Message-ID: <453168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453167/commits/26a54122d83acd9684f0d539cebbd3081b88618a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453168
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyquerylist/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Reverts NixOS/nixpkgs#434272
 
-diff --git a/pkgs/development/python-modules/pyquerylist/default.nix b/pkgs/development/python-modules/pyquerylist/default.nix
-index af03588470e7..d092ef727d2e 100644
---- a/pkgs/development/python-modules/pyquerylist/default.nix
-+++ b/pkgs/development/python-modules/pyquerylist/default.nix
-@@ -13,7 +13,7 @@
- }:
- buildPythonPackage {
-   pname = "pyquerylist";
--  version = "0-unstable-2025-03-03";
-+  version = "0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Breaks eval.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453168
+base-commit: ea4f36e630850c5946eb4ff1a50d9a734b6c2392
