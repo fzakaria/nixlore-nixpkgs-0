@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/44] python312Packages.mypy-boto3-amp: 1.40.29 -> 1.40.55
-Date: Sat, 18 Oct 2025 08:58:40 +0000
-Message-ID: <453166.patch.09bc9e3737aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/44] python312Packages.mypy-boto3-amplifybackend: 1.40.19 -> 1.40.55
+Date: Sat, 18 Oct 2025 08:58:41 +0000
+Message-ID: <453166.patch.f3751ea63153@nixpkgs.nixlore.dev>
 In-Reply-To: <453166@nixpkgs.nixlore.dev>
 References: <453166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453166/commits/09bc9e3737aac4e78a6eeb39a3830e13a0058a97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453166/commits/f3751ea6315325e68183d47a8189796a8ab1fd51
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index b6b32d3f0a3b..ee95925d09dd 100644
+index ee95925d09dd..d3a04d2e879f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -62,8 +62,8 @@ in
-       "sha256-MqxsI64KEyipR0iiaifc42HQLHsVIFMmtvN2/Vx1EJU=";
+@@ -70,8 +70,8 @@ in
+       "sha256-8nNBUlGXVoracAltiBNWohK7yG8z6Q0KGupyOS9/Tpc=";
  
-   mypy-boto3-amp =
--    buildMypyBoto3Package "amp" "1.40.29"
--      "sha256-LHVI54tJakPFTh0l+YZMJQV9X6+smUNJBee0u8WO5ro=";
-+    buildMypyBoto3Package "amp" "1.40.55"
-+      "sha256-21GPpp3jvggAtA6U8dKuaSIc9UBObYSDhEzp3KWiK5c=";
+   mypy-boto3-amplifybackend =
+-    buildMypyBoto3Package "amplifybackend" "1.40.19"
+-      "sha256-XxeDxB9uvOSFDPrnuSGHYhuAY9m9WrGX+j0I2IQ2Cnw=";
++    buildMypyBoto3Package "amplifybackend" "1.40.55"
++      "sha256-m4XafAYt1vUe1nesd5lX2Lrt/6aeXWHTR3DUX0YkvdM=";
  
-   mypy-boto3-amplify =
-     buildMypyBoto3Package "amplify" "1.40.54"
+   mypy-boto3-amplifyuibuilder =
+     buildMypyBoto3Package "amplifyuibuilder" "1.40.0"
