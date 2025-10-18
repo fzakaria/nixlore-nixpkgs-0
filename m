@@ -1,38 +1,55 @@
-From: "BoneWalk3r" <thecrimsonknight1230@proton.me>
+From: "KunyaKud" <KunyaKud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootdev-cli: 1.20.4 -> 1.20.5
-Date: Sat, 18 Oct 2025 20:47:02 +0000
-Message-ID: <453323.patch.94691b75fa71@nixpkgs.nixlore.dev>
-In-Reply-To: <453323@nixpkgs.nixlore.dev>
-References: <453323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hydrus: 631 -> 643, add maintainer KunyaKud
+Date: Sat, 18 Oct 2025 20:50:18 +0000
+Message-ID: <453324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453323/commits/94691b75fa7162738c27c9f834cd0ed388046488
-X-GitHub-Login: BoneWalk3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453324
+X-GitHub-Login: KunyaKud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootdev-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds me as a maintainer and closes #445000
 
-diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
-index b52025961641..b479570937af 100644
---- a/pkgs/by-name/bo/bootdev-cli/package.nix
-+++ b/pkgs/by-name/bo/bootdev-cli/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "bootdev-cli";
--  version = "1.20.4";
-+  version = "1.20.5";
- 
-   src = fetchFromGitHub {
-     owner = "bootdotdev";
-     repo = "bootdev";
-     tag = "v${version}";
--    hash = "sha256-ayjHhnnP6YWKMItsAw+nnScf1/eEHN2f7cOIkskE3mM=";
-+    hash = "sha256-iVL2nRQb4A7UfhiQSBBbaxM1Yqc2pESvRfQ3xSjGq10=";
-   };
- 
-   vendorHash = "sha256-jhRoPXgfntDauInD+F7koCaJlX4XDj+jQSe/uEEYIMM=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453324
+base-commit: ce3af8d67a68b1a2e33281eda79f689b84246d95
