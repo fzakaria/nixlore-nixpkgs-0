@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_34: init at 1.34.1+k3s1
-Date: Sat, 18 Oct 2025 12:20:38 +0000
-Message-ID: <451748.c3418385515@nixpkgs.nixlore.dev>
-In-Reply-To: <451748@nixpkgs.nixlore.dev>
-References: <451748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.9.2.1-stable -> 25.8.10.7-lts
+Date: Sat, 18 Oct 2025 12:29:38 +0000
+Message-ID: <451966.closed.1760790578@nixpkgs.nixlore.dev>
+In-Reply-To: <451966@nixpkgs.nixlore.dev>
+References: <451966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451748#issuecomment-3418385515
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451966
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ulrikstrid .
+Closed without merging.
