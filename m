@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-heart: Disable automatic updates
-Date: Sat, 18 Oct 2025 17:55:24 +0000
-Message-ID: <453281.c3418702156@nixpkgs.nixlore.dev>
-In-Reply-To: <453281@nixpkgs.nixlore.dev>
-References: <453281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: add enableFIPS feature
+Date: Sat, 18 Oct 2025 17:59:26 +0000
+Message-ID: <453273.c3418704499@nixpkgs.nixlore.dev>
+In-Reply-To: <453273@nixpkgs.nixlore.dev>
+References: <453273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453281#issuecomment-3418702156
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#issuecomment-3418704499
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind, this will not work. This will disable our ability to update the package entirely.
+Thanks for the efforts; one thing to consider though is that while all versions come with the FIPS provider, only a selected sample of OpenSSL versions are actually FIPS certified, with the latest being version 3.1.2. The latest entry about that is at https://openssl-library.org/post/2025-03-11-fips-140-3/, if you look at https://openssl-library.org/source/ there is a dedicated section for FIPS certified versions. So if you're building with just enableFIPS, you're not actually compliant. While I don't think this option should ensure all that automatically, I think a warning during evaluation would help in case the version isn't actually certified.
