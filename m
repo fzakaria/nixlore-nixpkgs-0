@@ -1,17 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-singbox: 1.9.9 -> 1.13.0
-Date: Sat, 18 Oct 2025 02:39:57 +0000
-Message-ID: <447681.c3417730388@nixpkgs.nixlore.dev>
-In-Reply-To: <447681@nixpkgs.nixlore.dev>
-References: <447681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: Shut down gracefully, and prevent automatic restart on deliberate stop
+Date: Sat, 18 Oct 2025 05:47:07 +0000
+Message-ID: <448023.r3352571917@nixpkgs.nixlore.dev>
+In-Reply-To: <448023@nixpkgs.nixlore.dev>
+References: <448023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447681#issuecomment-3417730388
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448023#pullrequestreview-3352571917
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+This looks good
 
-![截图 2025-10-18 10-35-51](https://github.com/user-attachments/assets/e38769bd-700b-45ea-aeca-a9235ea8b438)
+Could you prefix the commit message with `nixos/` instead of `modules/`?
