@@ -1,60 +1,62 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "Pui Yong Qing" <puiyongqing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbctl: 0.17 -> 0.18
-Date: Sat, 18 Oct 2025 16:02:03 +0000
-Message-ID: <453260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbctl: 0.17 -> 0.18 release note: https://github.com/Foxboron/sbctl/releases/tag/0.18
+Date: Sat, 18 Oct 2025 16:02:04 +0000
+Message-ID: <453260.patch.b9e30a0bb6d4@nixpkgs.nixlore.dev>
+In-Reply-To: <453260@nixpkgs.nixlore.dev>
+References: <453260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453260/commits/b9e30a0bb6d4ed9b3cc78ba9a4fdec26d6fb1807
 X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #453241
-
-Release note: https://github.com/Foxboron/sbctl/releases/tag/0.18
-
-Fixed build failure mentioned in release note:
+fixed build failure mentioned in release note:
 > Binary builds are broken in the CI because of the new pcsclite dependency with cgo. Work in progress to fix.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sb/sbctl/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453260
-base-commit: daa0321bc1fe30236471810b99e57cff71f23dfa
+diff --git a/pkgs/by-name/sb/sbctl/package.nix b/pkgs/by-name/sb/sbctl/package.nix
+index 878aba99e4cd..bb18c7c79fb4 100644
+--- a/pkgs/by-name/sb/sbctl/package.nix
++++ b/pkgs/by-name/sb/sbctl/package.nix
+@@ -7,20 +7,22 @@
+   asciidoc,
+   databasePath ? "/etc/secureboot",
+   nix-update-script,
++  pkg-config,
++  pcsclite,
+ }:
+ 
+ buildGoModule rec {
+   pname = "sbctl";
+-  version = "0.17";
++  version = "0.18";
+ 
+   src = fetchFromGitHub {
+     owner = "Foxboron";
+     repo = "sbctl";
+     tag = version;
+-    hash = "sha256-7dCaWemkus2GHxILBEx5YvzdAmv89JfcPbqZZ6QwriI";
++    hash = "sha256-Q8uQ74XvteMRcnUPu1PjLAPWt3jeI7aF4m3QMjiZJis=";
+   };
+ 
+-  vendorHash = "sha256-gpHEJIbLnB0OiYB00rHK6OwrnHTHCj/tTVlUzuFjFKY=";
++  vendorHash = "sha256-PwLdWoC8tjdKoUAg2xvopggpgZ9WKaUslO3ZBtBah2k=";
+ 
+   ldflags = [
+     "-s"
+@@ -32,8 +34,11 @@ buildGoModule rec {
+   nativeBuildInputs = [
+     installShellFiles
+     asciidoc
++    pkg-config
+   ];
+ 
++  buildInputs = [ pcsclite ];
++
+   postBuild = ''
+     make docs/sbctl.conf.5 docs/sbctl.8
+   '';
