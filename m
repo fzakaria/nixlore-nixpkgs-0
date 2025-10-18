@@ -1,433 +1,309 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] easyaudiosync: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:42 +0000
-Message-ID: <453254.patch.5a87b6ae4bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] in-formant: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:43 +0000
+Message-ID: <453254.patch.3b3498f9c972@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/5a87b6ae4bc71a14901de052cacd6b2fcead5cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/3b3498f9c9721609a1d29ed0bd7fbe86c17ea796
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../easyaudiosync/0001-fix-project-name.patch |  13 ---
- .../easyaudiosync/0003-fix-darwin-app.patch   |  35 ------
- .../audio/easyaudiosync/0004-force-qt6.patch  |  21 ----
- .../audio/easyaudiosync/default.nix           | 101 ------------------
- .../easyaudiosync/0001-fix-project-name.patch |  13 +++
- .../easyaudiosync/0003-fix-darwin-app.patch   |  35 ++++++
- .../ea/easyaudiosync/0004-force-qt6.patch     |  21 ++++
- pkgs/by-name/ea/easyaudiosync/package.nix     |  99 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 9 files changed, 168 insertions(+), 172 deletions(-)
- delete mode 100644 pkgs/applications/audio/easyaudiosync/0001-fix-project-name.patch
- delete mode 100644 pkgs/applications/audio/easyaudiosync/0003-fix-darwin-app.patch
- delete mode 100644 pkgs/applications/audio/easyaudiosync/0004-force-qt6.patch
- delete mode 100644 pkgs/applications/audio/easyaudiosync/default.nix
- create mode 100644 pkgs/by-name/ea/easyaudiosync/0001-fix-project-name.patch
- create mode 100644 pkgs/by-name/ea/easyaudiosync/0003-fix-darwin-app.patch
- create mode 100644 pkgs/by-name/ea/easyaudiosync/0004-force-qt6.patch
- create mode 100644 pkgs/by-name/ea/easyaudiosync/package.nix
+ ...ored-dependencies-we-have-in-nixpkgs.patch | 47 -----------
+ .../applications/audio/in-formant/default.nix | 77 -------------------
+ ...ored-dependencies-we-have-in-nixpkgs.patch | 47 +++++++++++
+ pkgs/by-name/in/in-formant/package.nix        | 75 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 122 insertions(+), 126 deletions(-)
+ delete mode 100644 pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
+ delete mode 100644 pkgs/applications/audio/in-formant/default.nix
+ create mode 100644 pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
+ create mode 100644 pkgs/by-name/in/in-formant/package.nix
 
-diff --git a/pkgs/applications/audio/easyaudiosync/0001-fix-project-name.patch b/pkgs/applications/audio/easyaudiosync/0001-fix-project-name.patch
+diff --git a/pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch b/pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
 deleted file mode 100644
-index ebd13112e796..000000000000
---- a/pkgs/applications/audio/easyaudiosync/0001-fix-project-name.patch
+index b45b3218f358..000000000000
+--- a/pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
 +++ /dev/null
-@@ -1,13 +0,0 @@
+@@ -1,47 +0,0 @@
+-From 42eda1afc1cfb0506b02baae894fb32f7e21755d Mon Sep 17 00:00:00 2001
+-From: ckie <git-525ff67@ckie.dev>
+-Date: Fri, 10 Mar 2023 04:39:38 +0200
+-Subject: [PATCH] Avoid using vendored dependencies we have in nixpkgs
+-
+----
+- CMakeLists.txt | 12 ++++--------
+- 1 file changed, 4 insertions(+), 8 deletions(-)
+-
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 34f3094..b161ba8 100644
+-index 136e7b0..5416da1 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
--@@ -4,7 +4,7 @@ if (VCPKG)
--   include("${CMAKE_SOURCE_DIR}/cmake/vcpkg.cmake")
-- endif ()
+-@@ -246,8 +246,6 @@ qt6_add_resources(RESOURCES_OBJ resources/qml.qrc)
+- qt6_add_big_resources(RESOURCES_OBJ resources/other.qrc)
+- set_property(SOURCE "${RESOURCES_OBJ}" PROPERTY SKIP_AUTOMOC ON)
 - 
---project("Easy Audio Sync"
--+project("easyaudiosync"
--   VERSION 1.1.2
--   DESCRIPTION "Audio library syncing and conversion utility"
--   HOMEPAGE_URL "https://github.com/complexlogic/EasyAudioSync"
-diff --git a/pkgs/applications/audio/easyaudiosync/0003-fix-darwin-app.patch b/pkgs/applications/audio/easyaudiosync/0003-fix-darwin-app.patch
-deleted file mode 100644
-index f547a20446f3..000000000000
---- a/pkgs/applications/audio/easyaudiosync/0003-fix-darwin-app.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index e7befae..e7dc255 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -86,7 +86,6 @@ if (UNIX)
--     )
--   endif ()
--   if (APPLE)
---    if (DMG)
--       set_target_properties(${EXECUTABLE_NAME} PROPERTIES 
--                             MACOSX_BUNDLE ON
--                             MACOSX_BUNDLE_EXECUTABLE_NAME "${EXECUTABLE_NAME}"
--@@ -94,21 +93,12 @@ if (UNIX)
--                             MACOSX_BUNDLE_ICON_FILE "${EXECUTABLE_NAME}.icns"
--                             MACOSX_BUNDLE_GUI_IDENTIFIER "${RDNS_NAME}"
--                             MACOSX_BUNDLE_LONG_VERSION_STRING "${PROJECT_VERSION}"
---                            MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
--+                            MACOSX_BUNDLE_BUNDLE_NAME "Easy Audio Sync"
--                             MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
--                             MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
--                             MACOSX_BUNDLE_COPYRIGHT "Public Domain"
+--set(ARMADILLO_INCLUDE_DIR external/armadillo/include)
+--set(TOMLPP_INCLUDE_DIR external/tomlplusplus/include)
 - 
--       )
---      install(CODE "include(BundleUtilities)\nfixup_bundle(\"${PROJECT_BINARY_DIR}/${EXECUTABLE_NAME}.app\" \"\" \"\")")
---      add_custom_target(my_install COMMAND ${CMAKE_COMMAND} --build . --target install WORKING_DIRECTORY "${PROJECT_BINARY_DIR}")
---      add_custom_target(dmg
---        COMMAND mv "${EXECUTABLE_NAME}.app" "${PROJECT_NAME}.app" # fixup_bundle won't accept app names with spaces so need to manually rename
---        COMMAND "${MACDEPLOYQT}" "${PROJECT_NAME}.app" -dmg
---        COMMAND mv "${PROJECT_NAME}.dmg" "${EXECUTABLE_NAME}-${PROJECT_VERSION}-${CMAKE_OSX_ARCHITECTURES}.dmg"
---        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}")
---      add_dependencies(dmg my_install)
---    endif ()
--   else ()
--     install(TARGETS ${EXECUTABLE_NAME} DESTINATION "${CMAKE_INSTALL_PREFIX}/bin")
--     set (DATA_DIR "${CMAKE_INSTALL_PREFIX}/share")
-diff --git a/pkgs/applications/audio/easyaudiosync/0004-force-qt6.patch b/pkgs/applications/audio/easyaudiosync/0004-force-qt6.patch
-deleted file mode 100644
-index 267f6094039f..000000000000
---- a/pkgs/applications/audio/easyaudiosync/0004-force-qt6.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 7065538..1946574 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -19,14 +19,8 @@ set(EXECUTABLE_OUTPUT_PATH "${PROJECT_BINARY_DIR}")
-- set(VS_STARTUP_PROJECT ${EXECUTABLE_NAME})
+- ### SEARCH AUDIO MODULES 
 - 
-- # Configure options
---if (WIN32 OR APPLE)
---  set(QT_VERSION "6")
---else ()
---  set(QT_VERSION "5" CACHE STRING "Qt major version to use (5 or 6).")
---  if (NOT (QT_VERSION STREQUAL "5" OR QT_VERSION STREQUAL "6"))
---    message(FATAL_ERROR "Unsupported Qt version '${QT_VERSION}'. Only 5 and 6 are supported")
---  endif ()
---endif ()
--+set(QT_VERSION "6")
+-@@ -334,17 +332,15 @@ target_include_directories(in-formant SYSTEM PRIVATE ${ARMADILLO_INCLUDE_DIR} ${
+- target_link_libraries(in-formant PRIVATE Eigen3::Eigen ${FFTW_LIBRARIES} Qt6::Charts Qt6::Quick Qt6::QuickControls2 Qt6::QuickTemplates2 Qt6::Qml Qt6::Widgets Qt6::OpenGL Qt6::Gui Qt6::Core)
+- target_link_directories(in-formant PRIVATE ${FFTW_LIBRARY_DIRS})
+- 
+--set(BUILD_SHARED_LIBS TRUE)
+--add_subdirectory(external/freetype EXCLUDE_FROM_ALL)
+-+find_package(Freetype)
+- target_link_libraries(in-formant PRIVATE freetype)
+--set(BUILD_SHARED_LIBS)
+- 
+- add_subdirectory(external/rpmalloc EXCLUDE_FROM_ALL)
+- target_link_libraries(in-formant PRIVATE rpcxx_only)
+- 
+--add_subdirectory(external/libsamplerate)
+--target_link_libraries(in-formant PRIVATE lsr)
+--target_include_directories(in-formant PRIVATE external/libsamplerate/src)
 -+
-- if (APPLE)
--   option(DMG "Make deployable DMG" OFF)
-- endif ()
-diff --git a/pkgs/applications/audio/easyaudiosync/default.nix b/pkgs/applications/audio/easyaudiosync/default.nix
+-+find_library(LIBSAMPLERATE_LIBRARY NAMES samplerate libsamplerate-0 samplerate-0)
+-+target_link_libraries(in-formant PRIVATE ${LIBSAMPLERATE_LIBRARY})
+- 
+- target_compile_definitions(in-formant PRIVATE
+-     -DINFORMANT_VERSION=${CUR_VERSION} -DARMA_DONT_USE_WRAPPER
+--- 
+-2.39.0
+-
+diff --git a/pkgs/applications/audio/in-formant/default.nix b/pkgs/applications/audio/in-formant/default.nix
 deleted file mode 100644
-index a6f744db1b65..000000000000
---- a/pkgs/applications/audio/easyaudiosync/default.nix
+index e6eabd58225a..000000000000
+--- a/pkgs/applications/audio/in-formant/default.nix
 +++ /dev/null
-@@ -1,101 +0,0 @@
+@@ -1,77 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
--  pkg-config,
 -  cmake,
--  qtbase,
--  qttools,
--  spdlog,
--  ffmpeg,
--  taglib,
+-  lib,
+-  fetchFromGitHub,
 -  wrapQtAppsHook,
--  makeDesktopItem,
--  copyDesktopItems,
+-  qtbase,
+-  qtcharts,
+-  fftw,
+-  libtorch-bin,
+-  portaudio,
+-  eigen,
+-  xorg,
+-  pkg-config,
+-  autoPatchelfHook,
+-  soxr,
+-  libsamplerate,
+-  armadillo,
+-  tomlplusplus,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "easyaudiosync";
--  version = "1.1.2";
+-stdenv.mkDerivation {
+-  pname = "in-formant";
+-  version = "unstable-2022-09-15";
 -
 -  src = fetchFromGitHub {
--    owner = "complexlogic";
--    repo = "EasyAudioSync";
--    rev = "v${version}";
--    hash = "sha256-UCOL4DzynKjNDvS0HZ4/K+Wn5lOqHZ0bNop0zqJl5kc=";
+-    owner = "in-formant";
+-    repo = "in-formant";
+-    rev = "e0606feecff70f0fd4226ff8f116e46817dd7462";
+-    hash = "sha256-/4eKny9M2e8Lb9LOiKBj9QLE00CAaD+2ZAwn48lnvKQ=";
+-    fetchSubmodules = true;
 -  };
 -
 -  patches = [
--    ./0001-fix-project-name.patch
--    ./0003-fix-darwin-app.patch
--    ./0004-force-qt6.patch
+-    # Ignore the freetype sources bundled as a submodule:
+-    # /nix/store/…-harfbuzz-7.0.0/lib/libharfbuzz.so.0: undefined reference to `FT_Get_Transform'
+-    ./0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
 -  ];
 -
 -  nativeBuildInputs = [
 -    cmake
 -    pkg-config
 -    wrapQtAppsHook
--  ]
--  ++ lib.optional stdenv.hostPlatform.isLinux copyDesktopItems;
+-    autoPatchelfHook
+-  ];
 -
 -  buildInputs = [
 -    qtbase
--    qttools
--    ffmpeg
--    spdlog
--    taglib
+-    qtcharts
+-    fftw
+-    libtorch-bin
+-    portaudio
+-    eigen
+-    xorg.libxcb
+-    soxr
+-    libsamplerate
+-    armadillo
+-    tomlplusplus
 -  ];
 -
 -  installPhase = ''
--    runHook preInstall
--  ''
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p $out/Applications
--    mv "easyaudiosync.app" "Easy Audio Sync.app"
--    cp -r "Easy Audio Sync.app" $out/Applications
--  ''
--  + lib.optionalString stdenv.hostPlatform.isLinux ''
--    install -Dm755 easyaudiosync $out/bin/easyaudiosync
--
--    for RES in 48 64 128 256; do
--      install -Dm755 "$src/assets/icons/easyaudiosync''${RES}.png" "$out/share/icons/hicolor/''${RES}x''${RES}/apps/easyaudiosync.png"
--    done
--
--    install -Dm755 "$src/assets/icons/easyaudiosync.svg" "$out/share/icons/hicolor/scalable/apps/easyaudiosync.svg"
--  ''
--  + ''
--    runHook postInstall
+-    mkdir -p $out/bin
+-    cp in-formant $out/bin
+-    install -Dm444 $src/dist-res/in-formant.desktop -t $out/share/applications
+-    install -Dm444 $src/dist-res/in-formant.png -t $out/share/icons/hicolor/512x512/apps
 -  '';
 -
--  desktopItems = [
--    (makeDesktopItem {
--      name = "easyaudiosync";
--      exec = "easyaudiosync";
--      icon = "easyaudiosync";
--      desktopName = "Easy Audio Sync";
--      categories = [
--        "Qt"
--        "Audio"
--        "AudioVideo"
--      ];
--      comment = "Audio library syncing and conversion utility";
--    })
--  ];
--
 -  meta = with lib; {
--    description = "Audio library syncing and conversion utility";
--    longDescription = ''
--      Easy Audio Sync is an audio library syncing and conversion utility.
--      The intended use is syncing an audio library with many lossless files to a mobile device
--      with limited storage.
--
--      The program's design is inspired by the rsync utility. It supports folder-based
--      source to destination syncing, with added audio transcoding capability, and is
--      GUI-based instead of CLI-based.
--    '';
--    homepage = "https://github.com/complexlogic/EasyAudioSync";
--    license = licenses.unlicense;
--    maintainers = with maintainers; [ matteopacini ];
--    platforms = platforms.linux ++ platforms.darwin;
+-    description = "Real-time pitch and formant tracking software";
+-    mainProgram = "in-formant";
+-    homepage = "https://github.com/in-formant/in-formant";
+-    license = licenses.asl20;
+-    # currently broken on i686-linux and aarch64-linux due to other nixpkgs dependencies
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = [ ];
 -  };
 -}
-diff --git a/pkgs/by-name/ea/easyaudiosync/0001-fix-project-name.patch b/pkgs/by-name/ea/easyaudiosync/0001-fix-project-name.patch
+diff --git a/pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch b/pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
 new file mode 100644
-index 000000000000..ebd13112e796
+index 000000000000..b45b3218f358
 --- /dev/null
-+++ b/pkgs/by-name/ea/easyaudiosync/0001-fix-project-name.patch
-@@ -0,0 +1,13 @@
++++ b/pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
+@@ -0,0 +1,47 @@
++From 42eda1afc1cfb0506b02baae894fb32f7e21755d Mon Sep 17 00:00:00 2001
++From: ckie <git-525ff67@ckie.dev>
++Date: Fri, 10 Mar 2023 04:39:38 +0200
++Subject: [PATCH] Avoid using vendored dependencies we have in nixpkgs
++
++---
++ CMakeLists.txt | 12 ++++--------
++ 1 file changed, 4 insertions(+), 8 deletions(-)
++
 +diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 34f3094..b161ba8 100644
++index 136e7b0..5416da1 100644
 +--- a/CMakeLists.txt
 ++++ b/CMakeLists.txt
-+@@ -4,7 +4,7 @@ if (VCPKG)
-+   include("${CMAKE_SOURCE_DIR}/cmake/vcpkg.cmake")
-+ endif ()
++@@ -246,8 +246,6 @@ qt6_add_resources(RESOURCES_OBJ resources/qml.qrc)
++ qt6_add_big_resources(RESOURCES_OBJ resources/other.qrc)
++ set_property(SOURCE "${RESOURCES_OBJ}" PROPERTY SKIP_AUTOMOC ON)
 + 
-+-project("Easy Audio Sync"
-++project("easyaudiosync"
-+   VERSION 1.1.2
-+   DESCRIPTION "Audio library syncing and conversion utility"
-+   HOMEPAGE_URL "https://github.com/complexlogic/EasyAudioSync"
-diff --git a/pkgs/by-name/ea/easyaudiosync/0003-fix-darwin-app.patch b/pkgs/by-name/ea/easyaudiosync/0003-fix-darwin-app.patch
-new file mode 100644
-index 000000000000..f547a20446f3
---- /dev/null
-+++ b/pkgs/by-name/ea/easyaudiosync/0003-fix-darwin-app.patch
-@@ -0,0 +1,35 @@
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index e7befae..e7dc255 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -86,7 +86,6 @@ if (UNIX)
-+     )
-+   endif ()
-+   if (APPLE)
-+-    if (DMG)
-+       set_target_properties(${EXECUTABLE_NAME} PROPERTIES 
-+                             MACOSX_BUNDLE ON
-+                             MACOSX_BUNDLE_EXECUTABLE_NAME "${EXECUTABLE_NAME}"
-+@@ -94,21 +93,12 @@ if (UNIX)
-+                             MACOSX_BUNDLE_ICON_FILE "${EXECUTABLE_NAME}.icns"
-+                             MACOSX_BUNDLE_GUI_IDENTIFIER "${RDNS_NAME}"
-+                             MACOSX_BUNDLE_LONG_VERSION_STRING "${PROJECT_VERSION}"
-+-                            MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
-++                            MACOSX_BUNDLE_BUNDLE_NAME "Easy Audio Sync"
-+                             MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
-+                             MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
-+                             MACOSX_BUNDLE_COPYRIGHT "Public Domain"
++-set(ARMADILLO_INCLUDE_DIR external/armadillo/include)
++-set(TOMLPP_INCLUDE_DIR external/tomlplusplus/include)
 + 
-+       )
-+-      install(CODE "include(BundleUtilities)\nfixup_bundle(\"${PROJECT_BINARY_DIR}/${EXECUTABLE_NAME}.app\" \"\" \"\")")
-+-      add_custom_target(my_install COMMAND ${CMAKE_COMMAND} --build . --target install WORKING_DIRECTORY "${PROJECT_BINARY_DIR}")
-+-      add_custom_target(dmg
-+-        COMMAND mv "${EXECUTABLE_NAME}.app" "${PROJECT_NAME}.app" # fixup_bundle won't accept app names with spaces so need to manually rename
-+-        COMMAND "${MACDEPLOYQT}" "${PROJECT_NAME}.app" -dmg
-+-        COMMAND mv "${PROJECT_NAME}.dmg" "${EXECUTABLE_NAME}-${PROJECT_VERSION}-${CMAKE_OSX_ARCHITECTURES}.dmg"
-+-        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}")
-+-      add_dependencies(dmg my_install)
-+-    endif ()
-+   else ()
-+     install(TARGETS ${EXECUTABLE_NAME} DESTINATION "${CMAKE_INSTALL_PREFIX}/bin")
-+     set (DATA_DIR "${CMAKE_INSTALL_PREFIX}/share")
-diff --git a/pkgs/by-name/ea/easyaudiosync/0004-force-qt6.patch b/pkgs/by-name/ea/easyaudiosync/0004-force-qt6.patch
-new file mode 100644
-index 000000000000..267f6094039f
---- /dev/null
-+++ b/pkgs/by-name/ea/easyaudiosync/0004-force-qt6.patch
-@@ -0,0 +1,21 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 7065538..1946574 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -19,14 +19,8 @@ set(EXECUTABLE_OUTPUT_PATH "${PROJECT_BINARY_DIR}")
-+ set(VS_STARTUP_PROJECT ${EXECUTABLE_NAME})
++ ### SEARCH AUDIO MODULES 
 + 
-+ # Configure options
-+-if (WIN32 OR APPLE)
-+-  set(QT_VERSION "6")
-+-else ()
-+-  set(QT_VERSION "5" CACHE STRING "Qt major version to use (5 or 6).")
-+-  if (NOT (QT_VERSION STREQUAL "5" OR QT_VERSION STREQUAL "6"))
-+-    message(FATAL_ERROR "Unsupported Qt version '${QT_VERSION}'. Only 5 and 6 are supported")
-+-  endif ()
-+-endif ()
-++set(QT_VERSION "6")
++@@ -334,17 +332,15 @@ target_include_directories(in-formant SYSTEM PRIVATE ${ARMADILLO_INCLUDE_DIR} ${
++ target_link_libraries(in-formant PRIVATE Eigen3::Eigen ${FFTW_LIBRARIES} Qt6::Charts Qt6::Quick Qt6::QuickControls2 Qt6::QuickTemplates2 Qt6::Qml Qt6::Widgets Qt6::OpenGL Qt6::Gui Qt6::Core)
++ target_link_directories(in-formant PRIVATE ${FFTW_LIBRARY_DIRS})
++ 
++-set(BUILD_SHARED_LIBS TRUE)
++-add_subdirectory(external/freetype EXCLUDE_FROM_ALL)
+++find_package(Freetype)
++ target_link_libraries(in-formant PRIVATE freetype)
++-set(BUILD_SHARED_LIBS)
++ 
++ add_subdirectory(external/rpmalloc EXCLUDE_FROM_ALL)
++ target_link_libraries(in-formant PRIVATE rpcxx_only)
++ 
++-add_subdirectory(external/libsamplerate)
++-target_link_libraries(in-formant PRIVATE lsr)
++-target_include_directories(in-formant PRIVATE external/libsamplerate/src)
 ++
-+ if (APPLE)
-+   option(DMG "Make deployable DMG" OFF)
-+ endif ()
-diff --git a/pkgs/by-name/ea/easyaudiosync/package.nix b/pkgs/by-name/ea/easyaudiosync/package.nix
+++find_library(LIBSAMPLERATE_LIBRARY NAMES samplerate libsamplerate-0 samplerate-0)
+++target_link_libraries(in-formant PRIVATE ${LIBSAMPLERATE_LIBRARY})
++ 
++ target_compile_definitions(in-formant PRIVATE
++     -DINFORMANT_VERSION=${CUR_VERSION} -DARMA_DONT_USE_WRAPPER
++-- 
++2.39.0
++
+diff --git a/pkgs/by-name/in/in-formant/package.nix b/pkgs/by-name/in/in-formant/package.nix
 new file mode 100644
-index 000000000000..d57c432005e4
+index 000000000000..df102858fa98
 --- /dev/null
-+++ b/pkgs/by-name/ea/easyaudiosync/package.nix
-@@ -0,0 +1,99 @@
++++ b/pkgs/by-name/in/in-formant/package.nix
+@@ -0,0 +1,75 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
 +  cmake,
-+  spdlog,
-+  ffmpeg,
-+  taglib,
++  lib,
++  fetchFromGitHub,
++  fftw,
++  libtorch-bin,
++  portaudio,
++  eigen,
++  pkg-config,
++  autoPatchelfHook,
++  soxr,
++  libsamplerate,
++  armadillo,
++  tomlplusplus,
++  libxcb,
 +  kdePackages,
-+  makeDesktopItem,
-+  copyDesktopItems,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "easyaudiosync";
-+  version = "1.1.2";
++stdenv.mkDerivation {
++  pname = "in-formant";
++  version = "unstable-2022-09-15";
 +
 +  src = fetchFromGitHub {
-+    owner = "complexlogic";
-+    repo = "EasyAudioSync";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UCOL4DzynKjNDvS0HZ4/K+Wn5lOqHZ0bNop0zqJl5kc=";
++    owner = "in-formant";
++    repo = "in-formant";
++    rev = "e0606feecff70f0fd4226ff8f116e46817dd7462";
++    hash = "sha256-/4eKny9M2e8Lb9LOiKBj9QLE00CAaD+2ZAwn48lnvKQ=";
++    fetchSubmodules = true;
 +  };
 +
 +  patches = [
-+    ./0001-fix-project-name.patch
-+    ./0003-fix-darwin-app.patch
-+    ./0004-force-qt6.patch
++    # Ignore the freetype sources bundled as a submodule:
++    # /nix/store/…-harfbuzz-7.0.0/lib/libharfbuzz.so.0: undefined reference to `FT_Get_Transform'
++    ./0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
 +  ];
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
 +    kdePackages.wrapQtAppsHook
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isLinux copyDesktopItems;
++    autoPatchelfHook
++  ];
 +
 +  buildInputs = [
 +    kdePackages.qtbase
-+    kdePackages.qttools
-+    ffmpeg
-+    spdlog
-+    taglib
++    kdePackages.qtcharts
++    fftw
++    libtorch-bin
++    portaudio
++    eigen
++    libxcb
++    soxr
++    libsamplerate
++    armadillo
++    tomlplusplus
 +  ];
 +
 +  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv "easyaudiosync.app" "Easy Audio Sync.app"
-+    cp -r "Easy Audio Sync.app" $out/Applications
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm755 easyaudiosync $out/bin/easyaudiosync
-+
-+    for RES in 48 64 128 256; do
-+      install -Dm755 "$src/assets/icons/easyaudiosync''${RES}.png" "$out/share/icons/hicolor/''${RES}x''${RES}/apps/easyaudiosync.png"
-+    done
-+
-+    install -Dm755 "$src/assets/icons/easyaudiosync.svg" "$out/share/icons/hicolor/scalable/apps/easyaudiosync.svg"
-+  ''
-+  + ''
-+    runHook postInstall
++    mkdir -p $out/bin
++    cp in-formant $out/bin
++    install -Dm444 $src/dist-res/in-formant.desktop -t $out/share/applications
++    install -Dm444 $src/dist-res/in-formant.png -t $out/share/icons/hicolor/512x512/apps
 +  '';
 +
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "easyaudiosync";
-+      exec = "easyaudiosync";
-+      icon = "easyaudiosync";
-+      desktopName = "Easy Audio Sync";
-+      categories = [
-+        "Qt"
-+        "Audio"
-+        "AudioVideo"
-+      ];
-+      comment = "Audio library syncing and conversion utility";
-+    })
-+  ];
-+
 +  meta = {
-+    description = "Audio library syncing and conversion utility";
-+    longDescription = ''
-+      Easy Audio Sync is an audio library syncing and conversion utility.
-+      The intended use is syncing an audio library with many lossless files to a mobile device
-+      with limited storage.
-+
-+      The program's design is inspired by the rsync utility. It supports folder-based
-+      source to destination syncing, with added audio transcoding capability, and is
-+      GUI-based instead of CLI-based.
-+    '';
-+    homepage = "https://github.com/complexlogic/EasyAudioSync";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ matteopacini ];
-+    platforms = with lib.platforms; linux ++ darwin;
++    description = "Real-time pitch and formant tracking software";
++    mainProgram = "in-formant";
++    homepage = "https://github.com/in-formant/in-formant";
++    license = lib.licenses.asl20;
++    # currently broken on i686-linux and aarch64-linux due to other nixpkgs dependencies
++    platforms = [ "x86_64-linux" ];
++    maintainers = [ ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ffcece520160..024aa65180de 100644
+index 024aa65180de..90c530ac7a5d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1952,8 +1952,6 @@ with pkgs;
-     enableSSH = true;
+@@ -3103,8 +3103,6 @@ with pkgs;
+     inherit (darwin) autoSignDarwinBinariesHook;
    };
  
--  easyaudiosync = qt6Packages.callPackage ../applications/audio/easyaudiosync { };
+-  in-formant = qt6Packages.callPackage ../applications/audio/in-formant { };
 -
-   easycrypt = callPackage ../applications/science/logic/easycrypt {
-     why3 = pkgs.why3.override {
-       ideSupport = false;
+   incus-lts = callPackage ../by-name/in/incus/lts.nix { };
+ 
+   indexed-bzip2 = with python3Packages; toPythonApplication indexed-bzip2;
