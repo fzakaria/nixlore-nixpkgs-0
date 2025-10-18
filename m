@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/eval: disable GC warning
-Date: Sat, 18 Oct 2025 17:52:52 +0000
-Message-ID: <453280.merged.1760809972@nixpkgs.nixlore.dev>
-In-Reply-To: <453280@nixpkgs.nixlore.dev>
-References: <453280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-heart: Disable automatic updates
+Date: Sat, 18 Oct 2025 17:54:46 +0000
+Message-ID: <453281.closed.1760810086@nixpkgs.nixlore.dev>
+In-Reply-To: <453281@nixpkgs.nixlore.dev>
+References: <453281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453280
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453281
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as fe0c0f7046088c3da6028cb5bea50f87b305c521.
+Closed without merging.
