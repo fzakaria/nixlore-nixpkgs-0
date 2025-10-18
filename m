@@ -1,99 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-sws-extension: 2.14.0.3 -> 2.14.0.7
-Date: Sat, 18 Oct 2025 00:21:43 +0000
-Message-ID: <452817.c3417559402@nixpkgs.nixlore.dev>
-In-Reply-To: <452817@nixpkgs.nixlore.dev>
-References: <452817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdrpp: fix darwin build & server mode, add options, simplify
+Date: Sat, 18 Oct 2025 00:22:55 +0000
+Message-ID: <452963.rc2441474889@nixpkgs.nixlore.dev>
+In-Reply-To: <452963.patch.fc62fcb838e4@nixpkgs.nixlore.dev>
+References: <452963@nixpkgs.nixlore.dev> <452963.patch.fc62fcb838e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452817#issuecomment-3417559402
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963#discussion_r2441474889
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
+> @@ -15,82 +15,88 @@
+> [...]
+> -    substituteInPlace CMakeLists.txt \
+> -      --replace "/usr/share" "share" \
+> -      --replace "set(CMAKE_INSTALL_PREFIX" "#set(CMAKE_INSTALL_PREFIX"
+>      substituteInPlace decoder_modules/m17_decoder/src/m17dsp.h \
+> -      --replace "codec2.h" "codec2/codec2.h"
+> -    # Since the __TIME_ and __DATE__ is canonicalized in the build,
+> -    # use our qualified version shown in the programs window title.
+> -    substituteInPlace core/src/version.h --replace "1.1.0" "$version"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 452817`
-Commit: [`349594b6f08268265cd5782098b3a0228aef102d`](https://github.com/NixOS/nixpkgs/commit/349594b6f08268265cd5782098b3a0228aef102d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/349594b6f08268265cd5782098b3a0228aef102d..pull/452817/head))
-Merge: [`35502df5bca25d6cc4aec8e42692ad1cb22f9ba3`](https://github.com/NixOS/nixpkgs/commit/35502df5bca25d6cc4aec8e42692ad1cb22f9ba3)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18607787637
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- reaper-sws-extension
-- tests.pkgs-lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- reaper-sws-extension
-- tests.pkgs-lib
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- reaper-sws-extension
-
-  :white_check_mark: 1 package built:
-
-- tests.pkgs-lib
-
----
-
-Error logs: `x86_64-darwin`
-
-reaper-sws-extension
-<pre>Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-install: missing file operand
-Try &#x27;install --help&#x27; for more information.</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- reaper-sws-extension
-
-  :white_check_mark: 1 package built:
-
-- tests.pkgs-lib
-
----
-
-Error logs: `aarch64-darwin`
-
-reaper-sws-extension
-<pre>Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-install: missing file operand
-Try &#x27;install --help&#x27; for more information.</pre>
+Why remove this line? This sets the version to match the nixpkgs one. Still, it should be upgraded to `--replace-fail` and probably moving the version number to a variable would be best, as it would be used here and in the `version` string.
