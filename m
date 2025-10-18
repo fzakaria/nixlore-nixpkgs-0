@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warsow, warsow-engine: drop
-Date: Sat, 18 Oct 2025 18:41:56 +0000
-Message-ID: <450281.merged.1760812916@nixpkgs.nixlore.dev>
-In-Reply-To: <450281@nixpkgs.nixlore.dev>
-References: <450281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toml11: only build tests when they're enabled & use system `doctest`/`nlohmann_json`
+Date: Sat, 18 Oct 2025 20:12:35 +0000
+Message-ID: <450200.r3353757494@nixpkgs.nixlore.dev>
+In-Reply-To: <450200@nixpkgs.nixlore.dev>
+References: <450200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450281
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450200#pullrequestreview-3353757494
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5033f94f05a3539d4d7eabd96b0af5026cde5b0b.
+Approved.
+
+I think we can afford to merge this into master. Rebuilds are <200 and only nixosTest.simple is touched
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
