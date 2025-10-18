@@ -1,40 +1,57 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: patch trigger paths
-Date: Sat, 18 Oct 2025 05:57:57 +0000
-Message-ID: <453115.rc2441594161@nixpkgs.nixlore.dev>
-In-Reply-To: <453115@nixpkgs.nixlore.dev>
-References: <453115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reposurgeon: 4.26 -> 5.3
+Date: Sat, 18 Oct 2025 06:00:03 +0000
+Message-ID: <453133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453115#discussion_r2441594161
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453133
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flatpak/fix-trigger-paths.patch b/pkgs/by-name/fl/flatpak/fix-trigger-paths.patch
-> @@ -0,0 +1,39 @@
-> [...]
-> ++++ b/triggers/gtk-icon-cache.trigger	2025-10-18 11:48:35.308576967 +0900
-> +@@ -1,10 +1,10 @@
-> + #!/bin/sh
-> + 
-> +-if command -v gtk-update-icon-cache >/dev/null && test -d "$1/exports/share/icons/hicolor"; then
-> +-    cp /usr/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
-> ++if test -d "$1/exports/share/icons/hicolor"; then
-> ++    @coreutils@/bin/cp @hicolorIconTheme@/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
+https://gitlab.com/esr/reposurgeon/-/tags/5.3
+https://gitlab.com/esr/reposurgeon/-/compare/4.26...5.3
+https://gitlab.com/esr/reposurgeon/-/blob/5.3/NEWS.adoc
 
-With this `hicolor-icon-theme` substitution being the exception
+## Things done
 
-But it could still be done slightly better via
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```nix
-{
-  postPatch = ''
-    substituteInPlace triggers/gtk-icon-cache.trigger \
-      --replace-fail '/usr/share/icons/hicolor/index.theme' '${pkgs.hicolor-icon-theme}/share/icons/hicolor/icon.theme}'
-  '';
-}
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-And bonus points: it may be worth considering changing this path to `/run/current-system/sw/share` instead, as the `hicolor-icon-theme` used in the package may differ from that of the systems - which is a bit weird in this context as triggers are meant to affect the state of the current system
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453133
+base-commit: 3ec512f9f73b0f5f113751da7598025875dcb2e6
