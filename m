@@ -1,51 +1,58 @@
 From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-redis: fix build with cmake 4
-Date: Sat, 18 Oct 2025 23:34:24 +0000
-Message-ID: <453353.c3419063321@nixpkgs.nixlore.dev>
-In-Reply-To: <453353@nixpkgs.nixlore.dev>
-References: <453353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpp-netlib: fix build failure with cmake 4
+Date: Sat, 18 Oct 2025 23:35:23 +0000
+Message-ID: <453360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453353#issuecomment-3419063321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453360
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix `cpp-netlib` build failure on newer cmake 4.
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+CMake 4 is no longer retro compatible with versions < 3.5
 
-Command: `nixpkgs-review pr 453353`
-Commit: [`9b7a288947451982c405279f0a78474cc5cc85ce`](https://github.com/NixOS/nixpkgs/commit/9b7a288947451982c405279f0a78474cc5cc85ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b7a288947451982c405279f0a78474cc5cc85ce..pull/453353/head))
-Merge: [`974409f9c8c97f15c77036ca81a75d32a667004e`](https://github.com/NixOS/nixpkgs/commit/974409f9c8c97f15c77036ca81a75d32a667004e)
+## Things done
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/18622295143
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cpp-redis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cpp-redis
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cpp-redis
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cpp-redis
+GitHub: https://github.com/NixOS/nixpkgs/pull/453360
+base-commit: 5735d1c8f48dad9a67aa06e8bbe7d779424472f0
