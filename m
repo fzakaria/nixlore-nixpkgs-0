@@ -1,191 +1,161 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] polyphone: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:45 +0000
-Message-ID: <453254.patch.2d3cc35cf139@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] spotify-qt: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:46 +0000
+Message-ID: <453254.patch.a892cc7cd366@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/2d3cc35cf1398e8030105cad6a8e80bc1d554062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/a892cc7cd3663785fe35229b43c4f9129f51f7e2
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/polyphone/default.nix | 74 -------------------
- pkgs/by-name/po/polyphone/package.nix         | 70 ++++++++++++++++++
+ .../applications/audio/spotify-qt/default.nix | 58 -------------------
+ pkgs/by-name/sp/spotify-qt/package.nix        | 56 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 70 insertions(+), 76 deletions(-)
- delete mode 100644 pkgs/applications/audio/polyphone/default.nix
- create mode 100644 pkgs/by-name/po/polyphone/package.nix
+ 3 files changed, 56 insertions(+), 60 deletions(-)
+ delete mode 100644 pkgs/applications/audio/spotify-qt/default.nix
+ create mode 100644 pkgs/by-name/sp/spotify-qt/package.nix
 
-diff --git a/pkgs/applications/audio/polyphone/default.nix b/pkgs/applications/audio/polyphone/default.nix
+diff --git a/pkgs/applications/audio/spotify-qt/default.nix b/pkgs/applications/audio/spotify-qt/default.nix
 deleted file mode 100644
-index 436a690ffd62..000000000000
---- a/pkgs/applications/audio/polyphone/default.nix
+index 5d81c51ddbd7..000000000000
+--- a/pkgs/applications/audio/spotify-qt/default.nix
 +++ /dev/null
-@@ -1,74 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
 -  stdenv,
--  lib,
 -  fetchFromGitHub,
--  pkg-config,
--  qmake,
--  qttools,
--  wrapQtAppsHook,
--  alsa-lib,
--  flac,
--  libjack2,
--  libogg,
--  libvorbis,
+-  lib,
+-  cmake,
+-  libxcb,
+-  qtbase,
 -  qtsvg,
--  qtwayland,
--  rtmidi,
+-  wrapQtAppsHook,
+-  procps,
 -}:
 -
--stdenv.mkDerivation rec {
--  version = "2.4.1";
--  pname = "polyphone";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "spotify-qt";
+-  version = "4.0.1";
 -
 -  src = fetchFromGitHub {
--    owner = "davy7125";
--    repo = "polyphone";
--    rev = version;
--    hash = "sha256-43EswCgNJv11Ov+4vmj2vS/yJ2atyzkRmk/SoCKYD/0=";
+-    owner = "kraxarn";
+-    repo = "spotify-qt";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-R6ucuQdntc1OxDCV8jDAlyjAo/393HN7fjRJH70OdNs=";
 -  };
 -
+-  postPatch = ''
+-    substituteInPlace src/spotifyclient/helper.cpp \
+-      --replace-fail /usr/bin/ps ${lib.getExe' procps "ps"}
+-  '';
+-
+-  buildInputs = [
+-    libxcb
+-    qtbase
+-    qtsvg
+-  ];
+-
 -  nativeBuildInputs = [
--    pkg-config
--    qmake
--    qttools
+-    cmake
 -    wrapQtAppsHook
 -  ];
 -
--  buildInputs = [
--    alsa-lib
--    flac
--    libjack2
--    libogg
--    libvorbis
--    qtsvg
--    qtwayland
--    rtmidi
--  ];
+-  cmakeFlags = [ (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "") ];
 -
--  preConfigure = ''
--    cd ./sources/
+-  installFlags = [ "DESTDIR=$(out)" ];
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    mv $out/bin/spotify-qt.app $out/Applications
+-    ln $out/Applications/spotify-qt.app/Contents/MacOS/spotify-qt $out/bin/spotify-qt
 -  '';
--
--  postConfigure = ''
--    # Work around https://github.com/NixOS/nixpkgs/issues/214765
--    substituteInPlace Makefile \
--      --replace-fail "$(dirname $QMAKE)/lrelease" "${lib.getBin qttools}/bin/lrelease"
--  '';
--
--  qmakeFlags = [
--    "DEFINES+=USE_LOCAL_STK"
--  ];
 -
 -  meta = with lib; {
--    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
--    description = "Soundfont editor for creating musical instruments";
--    mainProgram = "polyphone";
--    homepage = "https://www.polyphone-soundfonts.com/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [
--      maxdamantus
--      orivej
--    ];
--    platforms = platforms.linux;
+-    description = "Lightweight unofficial Spotify client using Qt";
+-    mainProgram = "spotify-qt";
+-    homepage = "https://github.com/kraxarn/spotify-qt";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ iivusly ];
+-    platforms = platforms.unix;
 -  };
--}
-diff --git a/pkgs/by-name/po/polyphone/package.nix b/pkgs/by-name/po/polyphone/package.nix
+-})
+diff --git a/pkgs/by-name/sp/spotify-qt/package.nix b/pkgs/by-name/sp/spotify-qt/package.nix
 new file mode 100644
-index 000000000000..e416259aab08
+index 000000000000..95829d972ec2
 --- /dev/null
-+++ b/pkgs/by-name/po/polyphone/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/sp/spotify-qt/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  stdenv,
-+  lib,
 +  fetchFromGitHub,
-+  pkg-config,
-+  alsa-lib,
-+  flac,
-+  libjack2,
-+  libogg,
-+  libvorbis,
-+  rtmidi,
++  lib,
++  cmake,
++  libxcb,
++  procps,
 +  kdePackages,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  version = "2.4.1";
-+  pname = "polyphone";
++  pname = "spotify-qt";
++  version = "4.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "davy7125";
-+    repo = "polyphone";
-+    tag = finalAttrs.version;
-+    hash = "sha256-43EswCgNJv11Ov+4vmj2vS/yJ2atyzkRmk/SoCKYD/0=";
++    owner = "kraxarn";
++    repo = "spotify-qt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-R6ucuQdntc1OxDCV8jDAlyjAo/393HN7fjRJH70OdNs=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace src/spotifyclient/helper.cpp \
++      --replace-fail /usr/bin/ps ${lib.getExe' procps "ps"}
++  '';
++
++  buildInputs = [
++    libxcb
++    kdePackages.qtbase
++    kdePackages.qtsvg
++  ];
++
 +  nativeBuildInputs = [
-+    pkg-config
-+    kdePackages.qmake
-+    kdePackages.qttools
++    cmake
 +    kdePackages.wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    alsa-lib
-+    flac
-+    libjack2
-+    libogg
-+    libvorbis
-+    kdePackages.qtsvg
-+    kdePackages.qtwayland
-+    rtmidi
-+  ];
++  cmakeFlags = [ (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "") ];
 +
-+  preConfigure = ''
-+    cd ./sources/
++  installFlags = [ "DESTDIR=$(out)" ];
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    mv $out/bin/spotify-qt.app $out/Applications
++    ln $out/Applications/spotify-qt.app/Contents/MacOS/spotify-qt $out/bin/spotify-qt
 +  '';
-+
-+  postConfigure = ''
-+    # Work around https://github.com/NixOS/nixpkgs/issues/214765
-+    substituteInPlace Makefile \
-+      --replace-fail "$(dirname $QMAKE)/lrelease" "${lib.getBin kdePackages.qttools}/bin/lrelease"
-+  '';
-+
-+  qmakeFlags = [
-+    "DEFINES+=USE_LOCAL_STK"
-+  ];
 +
 +  meta = {
-+    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
-+    description = "Soundfont editor for creating musical instruments";
-+    mainProgram = "polyphone";
-+    homepage = "https://www.polyphone-soundfonts.com/";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [
-+      maxdamantus
-+      orivej
-+    ];
-+    platforms = lib.platforms.linux;
++    description = "Lightweight unofficial Spotify client using Qt";
++    mainProgram = "spotify-qt";
++    homepage = "https://github.com/kraxarn/spotify-qt";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ iivusly ];
++    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba55e026a1b1..a6845572ed24 100644
+index a6845572ed24..0e794aad93dc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12010,8 +12010,6 @@ with pkgs;
-     i3Support = true;
-   };
+@@ -12403,8 +12403,6 @@ with pkgs;
  
--  polyphone = qt6.callPackage ../applications/audio/polyphone { };
+   sfxr-qt = libsForQt5.callPackage ../applications/audio/sfxr-qt { };
+ 
+-  spotify-qt = qt6Packages.callPackage ../applications/audio/spotify-qt { };
 -
-   scx = recurseIntoAttrs (callPackage ../os-specific/linux/scx { });
- 
-   shogun = callPackage ../applications/science/machine-learning/shogun {
+   stag = callPackage ../applications/misc/stag {
+     curses = ncurses;
+   };
