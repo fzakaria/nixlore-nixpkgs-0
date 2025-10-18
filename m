@@ -1,57 +1,115 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.{ditto,sudo}: drop
-Date: Sat, 18 Oct 2025 03:03:36 +0000
-Message-ID: <453106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.{ditto,sudo}: drop
+Date: Sat, 18 Oct 2025 03:03:37 +0000
+Message-ID: <453106.patch.88e1756bc9ef@nixpkgs.nixlore.dev>
+In-Reply-To: <453106@nixpkgs.nixlore.dev>
+References: <453106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453106/commits/88e1756bc9ef9faa4a495f92012c6375d52cde61
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were added in <https://github.com/NixOS/nixpkgs/pull/109626> in 2021, and used to provide the definition of `sudo`. That was reverted shortly after, in <https://github.com/NixOS/nixpkgs/pull/112006>.
+These were added in <https://github.com/NixOS/nixpkgs/pull/109626> in
+2021, and used to provide the definition of `sudo`. That was reverted
+shortly after, in <https://github.com/NixOS/nixpkgs/pull/112006>.
 
-While embedding these paths in the output of a derivation is potentially legitimate, using them as build inputs to other derivations is not so much; they won’t work in the sandbox, and using `sudo(8)` in a build especially doesn’t seem like a great idea. Using `/usr/bin/ditto` directly along with `sandboxProfile` or `__impureHostDeps` is a better mechanism than a wrapper package if a build really needs `ditto(1)`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+While embedding these paths in the output of a derivation is
+potentially legitimate, using them as build inputs to other
+derivations is not so much; they won’t work in the sandbox, and
+using `sudo(8)` in a build especially doesn’t seem like a great
+idea. Using `/usr/bin/ditto` directly along with `sandboxProfile` or
+`__impureHostDeps` is a better mechanism than a wrapper package if
+a build really needs `ditto(1)`.
 ---
+ .../darwin/impure-cmds/default.nix            | 38 -------------------
+ pkgs/top-level/darwin-aliases.nix             |  2 +
+ pkgs/top-level/darwin-packages.nix            |  6 +--
+ 3 files changed, 3 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/impure-cmds/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453106
-base-commit: ee2ff5a5417d8ea001b64e08bb644f18db87c035
+diff --git a/pkgs/os-specific/darwin/impure-cmds/default.nix b/pkgs/os-specific/darwin/impure-cmds/default.nix
+deleted file mode 100644
+index eac4f6b97fd2..000000000000
+--- a/pkgs/os-specific/darwin/impure-cmds/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, runCommandLocal }:
+-
+-# On darwin, there are some commands neither opensource nor able to build in nixpkgs.
+-# We have no choice but to use those system-shipped impure ones.
+-
+-let
+-  commands = {
+-    ditto = "/usr/bin/ditto"; # ditto is not opensource
+-    sudo = "/usr/bin/sudo"; # sudo must be owned by uid 0 and have the setuid bit set
+-  };
+-
+-  mkImpureDrv =
+-    name: path:
+-    runCommandLocal "${name}-impure-darwin"
+-      {
+-        __impureHostDeps = [ path ];
+-
+-        meta = {
+-          platforms = lib.platforms.darwin;
+-        };
+-      }
+-      ''
+-        if ! [ -x ${path} ]; then
+-          echo Cannot find command ${path}
+-          exit 1
+-        fi
+-
+-        mkdir -p $out/bin
+-        ln -s ${path} $out/bin
+-
+-        manpage="/usr/share/man/man1/${name}.1"
+-        if [ -f $manpage ]; then
+-          mkdir -p $out/share/man/man1
+-          ln -s $manpage $out/share/man/man1
+-        fi
+-      '';
+-in
+-lib.mapAttrs mkImpureDrv commands
+diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
+index 717f2f58763a..cb0f6d7c6d47 100644
+--- a/pkgs/top-level/darwin-aliases.nix
++++ b/pkgs/top-level/darwin-aliases.nix
+@@ -116,6 +116,7 @@ stubs
+   ### D ###
+ 
+   discrete-scroll = pkgs.discrete-scroll; # added 2024-11-27
++  ditto = throw "'darwin.ditto' has been removed, because it was impure and unused"; # added 2025-10-18
+ 
+   ### I ###
+ 
+@@ -150,5 +151,6 @@ stubs
+ 
+   stdenvNoCF = throw "darwin.stdenvNoCF has been removed; use `stdenv` or `stdenvNoCC`"; # converted to throw 2025-07-29
+   stubs = throw "'darwin.stubs.*' have been removed as they were unused"; # added 2025-04-20
++  sudo = throw "'darwin.sudo' has been removed, because it was impure and unused"; # added 2025-10-18
+   swift-corelibs-foundation = throw "'darwin.swift-corelibs-foundation' has been removed, as it was broken and is no longer used"; # added 2025-04-20
+ }
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 9adaebefedc5..d107ba471187 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -39,14 +39,10 @@ makeScopeWithSplicing' {
+         callPackage = self.callPackage;
+         directory = ../os-specific/darwin/apple-source-releases;
+       };
+-
+-      # Must use pkgs.callPackage to avoid infinite recursion.
+-      impure-cmds = pkgs.callPackage ../os-specific/darwin/impure-cmds { };
+     in
+ 
+     lib.recurseIntoAttrs (
+-      impure-cmds
+-      // apple-source-packages
++      apple-source-packages
+       // {
+ 
+         inherit (self.adv_cmds) ps;
