@@ -1,53 +1,50 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lora: 3.006 -> 3.021, install otf and variable files
-Date: Sat, 18 Oct 2025 22:53:44 +0000
-Message-ID: <453354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lora: 3.006 -> 3.021, install otf and variable files
+Date: Sat, 18 Oct 2025 22:53:45 +0000
+Message-ID: <453354.patch.183078a900d3@nixpkgs.nixlore.dev>
+In-Reply-To: <453354@nixpkgs.nixlore.dev>
+References: <453354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453354/commits/183078a900d31c3d42548eb2735b9f9caa0c57c2
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/lo/lora/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453354
-base-commit: aa214d5596e1ef58807b5762f3f90a4da752f664
+diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
+index 83222c9ae75d..d8666f5b6a28 100644
+--- a/pkgs/by-name/lo/lora/package.nix
++++ b/pkgs/by-name/lo/lora/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "lora";
+-  version = "3.006";
++  version = "3.021";
+ 
+   src = fetchFromGitHub {
+     owner = "cyrealtype";
+     repo = "lora";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nNl2IC/KqYO6uS6ah0qWgesqm2cG8cIix/MhxbkOeAM=";
++    hash = "sha256-v9wE9caI9HTCfO01Yf+s6KajF7WpnL12nu+IuOV7T+w=";
+   };
+ 
+   dontConfigure = true;
+@@ -24,8 +24,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/fonts/truetype
+-    cp -R $src/fonts/ttf/*.ttf $out/share/fonts/truetype
++    install -Dm444 -t $out/share/fonts/truetype $src/fonts/ttf/*.ttf
++    install -Dm444 -t $out/share/fonts/opentype $src/fonts/otf/*.otf
++    install -Dm444 -t $out/share/fonts/variable $src/fonts/variable/*.ttf
+ 
+     runHook postInstall
+   '';
