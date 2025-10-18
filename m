@@ -1,118 +1,53 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 15.2.2 -> 16.2.1
-Date: Sat, 18 Oct 2025 05:08:19 +0000
-Message-ID: <453079.c3417815006@nixpkgs.nixlore.dev>
-In-Reply-To: <453079@nixpkgs.nixlore.dev>
-References: <453079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swiftformat: modernize, bump
+Date: Sat, 18 Oct 2025 05:12:16 +0000
+Message-ID: <453117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453079#issuecomment-3417815006
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453117
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 453079`
-Commit: [`d898cb2379316e2ab3499a62ee9052e8d0a4d0d6`](https://github.com/NixOS/nixpkgs/commit/d898cb2379316e2ab3499a62ee9052e8d0a4d0d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d898cb2379316e2ab3499a62ee9052e8d0a4d0d6..pull/453079/head))
-Merge: [`576a04114c7df20d14591bf2d53d81110a84977d`](https://github.com/NixOS/nixpkgs/commit/576a04114c7df20d14591bf2d53d81110a84977d)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/18610560417
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-453079-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  ' \
-  /nix/store/833jx10cqcvj47wkgxnfbijdzr40wa2h-super-productivity-16.0.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-453079-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  ' \
-  /nix/store/0pk0l8zrl80aivffnmyq09fb81xw97q2-super-productivity-16.0.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-453079-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  ' \
-  /nix/store/b0kfx4l5lik5rjq1piz7wfz8l03bjddm-super-productivity-16.0.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-453079-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  '
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- super-productivity
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-super-productivity
-<pre>
-&gt; superProductivity@16.0.0 electron:build
-&gt; tsc -p electron/tsconfig.electron.json
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  • electron-builder  version=26.1.0 os=24.6.0
-  • artifacts will be published if draft release exists  reason=CI detected
-  • loaded configuration  file=/nix/build/nix-4707-4025115326/source/electron-builder.yaml
-  • writing effective config  file=.tmp/app-builds/builder-effective-config.yaml
-  • executing @electron/rebuild  electronVersion=38.2.2 arch=arm64 buildFromSource=false appDir=./
-  • installing native dependencies  arch=arm64
-  • completed installing native dependencies
-  • packaging       platform=darwin arch=arm64 electron=38.2.2 appOutDir=.tmp/app-builds/mac-arm64
-  • using custom unpacked Electron distribution  electronDist=electron-dist
-  • copying unpacked Electron  source=/nix/build/nix-4707-4025115326/source/electron-dist/Electron.app destination=/nix/build/nix-4707-4025115326/source/.tmp/app-builds/mac-arm64/Electron.app
-  • falling back to ad-hoc signature for macOS application code signing
-  • signing         file=.tmp/app-builds/mac-arm64/Super Productivity.app platform=darwin type=distribution identityName=- identityHash=none provisioningProfile=embedded.provisionprofile
-  ⨯ spawn security ENOENT  failedTask=build stackTrace=Error: spawn security ENOENT
-    at Process.ChildProcess._handle.onexit (node:internal/child_process:285:19)
-    at onErrorNT (node:internal/child_process:483:16)
-    at processTicksAndRejections (node:internal/process/task_queues:90:21)</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453117
+base-commit: 56781882606b06711a6dde2971c96c2a1e343ab6
