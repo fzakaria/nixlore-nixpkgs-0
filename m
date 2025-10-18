@@ -1,34 +1,51 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: k3s_1_33 -> k3s_1_34
-Date: Sat, 18 Oct 2025 13:10:06 +0000
-Message-ID: <453222.patch.7851a6a1fc8e@nixpkgs.nixlore.dev>
-In-Reply-To: <453222@nixpkgs.nixlore.dev>
-References: <453222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mermaid-cli: 11.6.0 -> 11.12.0
+Date: Sat, 18 Oct 2025 13:13:59 +0000
+Message-ID: <453200.c3418422677@nixpkgs.nixlore.dev>
+In-Reply-To: <453200@nixpkgs.nixlore.dev>
+References: <453200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453222/commits/7851a6a1fc8ea8a97d15822b1a368b04b46c6279
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453200#issuecomment-3418422677
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.34.md
+## `nixpkgs-review` result
 
-https://github.com/k3s-io/k3s/releases/tag/v1.34.1%2Bk3s1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453200`
+Commit: [`45024cb1c160ef5b5b8e4df2c9b73ddef1b311dd`](https://github.com/NixOS/nixpkgs/commit/45024cb1c160ef5b5b8e4df2c9b73ddef1b311dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45024cb1c160ef5b5b8e4df2c9b73ddef1b311dd..pull/453200/head))
+Merge: [`dc7485b19dfc11ae3ffb9032c13602524682ce96`](https://github.com/NixOS/nixpkgs/commit/dc7485b19dfc11ae3ffb9032c13602524682ce96)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18615997642
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9266d2b415ba..227b1b693499 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11642,7 +11642,7 @@ with pkgs;
-     k3s_1_33
-     k3s_1_34
-     ;
--  k3s = k3s_1_33;
-+  k3s = k3s_1_34;
- 
-   kapow = libsForQt5.callPackage ../applications/misc/kapow { };
- 
+  :white_check_mark: 1 package built:
+
+- mermaid-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mermaid-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mermaid-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mermaid-cli
