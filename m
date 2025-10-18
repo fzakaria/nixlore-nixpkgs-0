@@ -1,51 +1,58 @@
 From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uri: fix build failure with cmake 4
-Date: Sat, 18 Oct 2025 23:47:03 +0000
-Message-ID: <453361.c3419068388@nixpkgs.nixlore.dev>
-In-Reply-To: <453361@nixpkgs.nixlore.dev>
-References: <453361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bio-gappa: fix build failure with cmake 4
+Date: Sat, 18 Oct 2025 23:51:50 +0000
+Message-ID: <453364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453361#issuecomment-3419068388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453364
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix `bio-gappa` build failure on newer cmake 4.
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+CMake 4 is no longer retro compatible with versions < 3.5
 
-Command: `nixpkgs-review pr 453361`
-Commit: [`8c20972bbdcb001b37d34d21c7c68fc00a33adb6`](https://github.com/NixOS/nixpkgs/commit/8c20972bbdcb001b37d34d21c7c68fc00a33adb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c20972bbdcb001b37d34d21c7c68fc00a33adb6..pull/453361/head))
-Merge: [`0d213b51c9a1c1b5380f2fc5094520c7119fb7d8`](https://github.com/NixOS/nixpkgs/commit/0d213b51c9a1c1b5380f2fc5094520c7119fb7d8)
+## Things done
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/18622458049
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- uri
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uri
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- uri
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- uri
+GitHub: https://github.com/NixOS/nixpkgs/pull/453364
+base-commit: 852841c072353c343ba2fdc70d02469da3be886e
