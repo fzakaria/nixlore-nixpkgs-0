@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.3 -> 0.11.4
-Date: Fri, 17 Oct 2025 15:26:54 +0000
-Message-ID: <439114.c3416046933@nixpkgs.nixlore.dev>
-In-Reply-To: <439114@nixpkgs.nixlore.dev>
-References: <439114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tremc: 0.9.3 -> 0.9.5
+Date: Sat, 18 Oct 2025 06:38:18 +0000
+Message-ID: <439386.r3352667991@nixpkgs.nixlore.dev>
+In-Reply-To: <439386@nixpkgs.nixlore.dev>
+References: <439386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439114#issuecomment-3416046933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439386#pullrequestreview-3352667991
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #452960
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
