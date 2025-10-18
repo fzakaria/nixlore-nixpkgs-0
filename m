@@ -1,86 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: 2.50.0 -> 2.50.1
-Date: Sat, 18 Oct 2025 20:08:24 +0000
-Message-ID: <453301.c3418783213@nixpkgs.nixlore.dev>
-In-Reply-To: <453301@nixpkgs.nixlore.dev>
-References: <453301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-19 -> GE-Proton10-20
+Date: Sat, 18 Oct 2025 20:12:56 +0000
+Message-ID: <453311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453301#issuecomment-3418783213
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #452634.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453301`
-Commit: `9bf515f8c007e718e2f0bb08faa854a649383307`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.syne-tune
-- python312Packages.syne-tune.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.ray
-- python313Packages.ray.dist
-- python313Packages.syne-tune
-- python313Packages.syne-tune.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.syne-tune
-- python312Packages.syne-tune.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.ray
-- python313Packages.ray.dist
-- python313Packages.syne-tune
-- python313Packages.syne-tune.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.syne-tune
-- python312Packages.syne-tune.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.ray
-- python313Packages.ray.dist
-- python313Packages.syne-tune
-- python313Packages.syne-tune.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/453311
+base-commit: 83da73403cf66b66bcc6d71e5efe76bda0aba5c2
