@@ -1,17 +1,45 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add rfeltis
-Date: Sat, 18 Oct 2025 23:23:28 +0000
-Message-ID: <453318.c3419058470@nixpkgs.nixlore.dev>
-In-Reply-To: <453318@nixpkgs.nixlore.dev>
-References: <453318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] performous: fix build with cmake 4
+Date: Sat, 18 Oct 2025 23:27:08 +0000
+Message-ID: <453189.c3419060253@nixpkgs.nixlore.dev>
+In-Reply-To: <453189@nixpkgs.nixlore.dev>
+References: <453189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453318#issuecomment-3419058470
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453189#issuecomment-3419060253
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the help! I'll reopen as requested.
+## `nixpkgs-review` result
 
-No need to open another PR, you can rebase this one. But feel free to open another one if you prefer.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453189`
+Commit: [`9246d9ba335811d233241e90defd01c988e414b8`](https://github.com/NixOS/nixpkgs/commit/9246d9ba335811d233241e90defd01c988e414b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9246d9ba335811d233241e90defd01c988e414b8..pull/453189/head))
+Merge: [`a7dfd6e3bae0fa70cc3924e1530f121414301ea2`](https://github.com/NixOS/nixpkgs/commit/a7dfd6e3bae0fa70cc3924e1530f121414301ea2)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18622284164
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- performous
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- performous
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
