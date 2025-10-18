@@ -1,66 +1,57 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vangers: modernize
-Date: Sat, 18 Oct 2025 05:28:17 +0000
-Message-ID: <453122.patch.9b4585dea5e5@nixpkgs.nixlore.dev>
-In-Reply-To: <453122@nixpkgs.nixlore.dev>
-References: <453122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raffi: 0.8.2 -> 0.9.0
+Date: Sat, 18 Oct 2025 05:31:34 +0000
+Message-ID: <453123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453122/commits/9b4585dea5e5d96fb818bb3f3caec24033e9c0db
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453123
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/va/vangers/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+Diff: https://github.com/chmouel/raffi/compare/v0.8.2...v0.9.0
 
-diff --git a/pkgs/by-name/va/vangers/package.nix b/pkgs/by-name/va/vangers/package.nix
-index eb17bb7618c9..b4a06d427bca 100644
---- a/pkgs/by-name/va/vangers/package.nix
-+++ b/pkgs/by-name/va/vangers/package.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   stdenv,
-   cmake,
-+  installShellFiles,
-   SDL2,
-   SDL2_net,
-   libogg,
-@@ -32,6 +33,8 @@ stdenv.mkDerivation {
-       "CMAKE_MINIMUM_REQUIRED(VERSION 4.0)"
-   '';
- 
-+  strictDeps = true;
-+
-   buildInputs = [
-     SDL2
-     SDL2_net
-@@ -41,13 +44,20 @@ stdenv.mkDerivation {
-     clunk
-     zlib
-   ];
--  nativeBuildInputs = [ cmake ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    installShellFiles
-+  ];
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    install -T -m755 server/vangers_server $out/bin/vangers_server
--    install -T -m755 src/vangers $out/bin/vangers
--    install -T -m755 surmap/surmap $out/bin/surmap
-+    runHook preInstall
-+
-+    installBin server/vangers_server
-+    installBin src/vangers
-+    installBin surmap/surmap
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
+Changelog: https://github.com/chmouel/raffi/releases/tag/v0.9.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453123
+base-commit: 2b960c563e802545dcb2628da0643b640ee4526e
