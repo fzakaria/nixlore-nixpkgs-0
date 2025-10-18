@@ -1,15 +1,17 @@
-From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waybar-lyric: 0.11.0 -> 0.12.0
-Date: Sat, 18 Oct 2025 19:47:20 +0000
-Message-ID: <440841.c3418767631@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 19:47:27 +0000
+Message-ID: <440841.c3418767692@nixpkgs.nixlore.dev>
 In-Reply-To: <440841@nixpkgs.nixlore.dev>
 References: <440841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440841#issuecomment-3418767631
-X-GitHub-Login: Vanadium5000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440841#issuecomment-3418767692
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Vanadium5000 merge not permitted (#305350): 
+R-Ryantm Maintainer merge: pr author is not r-ryantm
+CommitterPR: pr author is not committer
