@@ -1,17 +1,27 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OpenVPN: tidy systemd restart-after-sleep unit
-Date: Sat, 18 Oct 2025 14:42:05 +0000
-Message-ID: <450653.c3418476697@nixpkgs.nixlore.dev>
-In-Reply-To: <450653@nixpkgs.nixlore.dev>
-References: <450653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davix: 0.8.7 -> 0.8.10
+Date: Sat, 18 Oct 2025 15:47:57 +0000
+Message-ID: <450957.rc2442472320@nixpkgs.nixlore.dev>
+In-Reply-To: <450957.rc2433757507@nixpkgs.nixlore.dev>
+References: <450957@nixpkgs.nixlore.dev> <450957.rc2433757507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450653#issuecomment-3418476697
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450957#discussion_r2442472320
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The diff looks good, could you prefix the commit message with `nixos/`?
+> diff --git a/pkgs/by-name/gf/gfal2/package.nix b/pkgs/by-name/gf/gfal2/package.nix
+> @@ -109,6 +109,36 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        "src/plugins/srm/CMakeLists.txt"
+> +        "src/plugins/xrootd/CMakeLists.txt"
+> +        "src/utils/CMakeLists.txt"
+> +        "src/version/CMakeLists.txt"
+> +      ];
+> +    in
+> +    ''
+> +      for f in ${toString cmakeFiles}; do
 
-Done!
+Thanks. I have updated the PR with this change.
