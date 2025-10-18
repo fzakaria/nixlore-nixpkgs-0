@@ -1,55 +1,48 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vectorcode: 0.7.15 -> 0.7.18
-Date: Sat, 18 Oct 2025 18:47:41 +0000
-Message-ID: <453294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vectorcode: 0.7.15 -> 0.7.18
+Date: Sat, 18 Oct 2025 18:47:42 +0000
+Message-ID: <453294.patch.211dc936dde5@nixpkgs.nixlore.dev>
+In-Reply-To: <453294@nixpkgs.nixlore.dev>
+References: <453294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453294/commits/211dc936dde50c100027cc4e1f8cc2f46f58826f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Davidyz/VectorCode/compare/0.7.15...0.7.18
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ve/vectorcode/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453294
-base-commit: 5033f94f05a3539d4d7eabd96b0af5026cde5b0b
+diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
+index 33c580bf5c76..12b02e55615a 100644
+--- a/pkgs/by-name/ve/vectorcode/package.nix
++++ b/pkgs/by-name/ve/vectorcode/package.nix
+@@ -93,14 +93,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "vectorcode";
+-  version = "0.7.15";
++  version = "0.7.18";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Davidyz";
+     repo = "VectorCode";
+     tag = version;
+-    hash = "sha256-YRvJVdNZLmNongYEy06QPsmJkPvmg7cucjLJY05yD54=";
++    hash = "sha256-xtFSERuXivdqY5XT/JJ4lZ1HgGTAE+DGV7pxH1163ZQ=";
+   };
+ 
+   build-system = with python.pkgs; [
+@@ -184,6 +184,7 @@ python.pkgs.buildPythonApplication rec {
+ 
+   disabledTests = [
+     # Require internet access
++    "test_build_query_results_chunk_mode_success"
+     "test_chunked_add"
+     "test_chunked_add_empty_file"
+     "test_chunked_add_truncated"
