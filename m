@@ -1,12 +1,12 @@
 From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tidalapi: 0.8.6 -> 0.8.8
-Date: Sat, 18 Oct 2025 22:37:59 +0000
-Message-ID: <452881.c3418927068@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 22:53:22 +0000
+Message-ID: <452881.c3419025596@nixpkgs.nixlore.dev>
 In-Reply-To: <452881@nixpkgs.nixlore.dev>
 References: <452881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452881#issuecomment-3418927068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452881#issuecomment-3419025596
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -66,6 +66,77 @@ tests/test_playlist.py:345: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_playlist.py::test_playlist_sync_downtime - AssertionError: assert [Ref(name=&#x27;Pl...laylist:101&#x27;)] == [Ref(name=&#x27;Pl...la...
 ======= 1 failed, 177 passed, 10 xfailed, 8 xpassed, 1 warning in 2.17s ========</pre>
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- high-tide
+- mopidy-tidal
+- mopidy-tidal.dist
+- python312Packages.tidalapi
+- python312Packages.tidalapi.dist
+- python313Packages.tidalapi
+- python313Packages.tidalapi.dist
+- tauon
+- tauon.dist
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- mopidy-tidal
+- mopidy-tidal.dist
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.tidalapi
+- python312Packages.tidalapi.dist
+- python313Packages.tidalapi
+- python313Packages.tidalapi.dist
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- mopidy-tidal
+- mopidy-tidal.dist
+- python312Packages.tidalapi
+- python312Packages.tidalapi.dist
+- python313Packages.tidalapi
+- python313Packages.tidalapi.dist
+- tests.pkgs-lib
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452881`
+Commit: [`b061d5ca060b215358963c4490f6c53ca5bf2f4e`](https://github.com/NixOS/nixpkgs/commit/b061d5ca060b215358963c4490f6c53ca5bf2f4e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b061d5ca060b215358963c4490f6c53ca5bf2f4e..pull/452881/head))
+Merge: [`7baba6e05b278f67470e75e367546ea1d87872fb`](https://github.com/NixOS/nixpkgs/commit/7baba6e05b278f67470e75e367546ea1d87872fb)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/18621807128
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- high-tide
+- mopidy-tidal
+- mopidy-tidal.dist
+- python312Packages.tidalapi
+- python312Packages.tidalapi.dist
+- python313Packages.tidalapi
+- python313Packages.tidalapi.dist
+- tauon
+- tauon.dist
+- tests.pkgs-lib
 
 ---
 ### `aarch64-linux`
