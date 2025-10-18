@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pingus
-Date: Sat, 18 Oct 2025 06:33:47 +0000
-Message-ID: <450945.closed.1760769227@nixpkgs.nixlore.dev>
-In-Reply-To: <450945@nixpkgs.nixlore.dev>
-References: <450945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libglycin: Move paths patch from glycin-loaders
+Date: Sat, 18 Oct 2025 09:07:30 +0000
+Message-ID: <451025.merged.1760778450@nixpkgs.nixlore.dev>
+In-Reply-To: <451025@nixpkgs.nixlore.dev>
+References: <451025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450945
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451025
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cbce7e40266cc11d86cc1d7cdf5de406c243a489.
