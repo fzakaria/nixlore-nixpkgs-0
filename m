@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.whirlpool-sixth-sense: 0.21.3 -> 1.0.2
-Date: Sat, 18 Oct 2025 14:44:26 +0000
-Message-ID: <453242.patch.22639c1d1260@nixpkgs.nixlore.dev>
-In-Reply-To: <453242@nixpkgs.nixlore.dev>
-References: <453242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth-devel: init at 1.19.16.1
+Date: Sat, 18 Oct 2025 14:44:42 +0000
+Message-ID: <453173.rc2442449715@nixpkgs.nixlore.dev>
+In-Reply-To: <453173.rc2442441132@nixpkgs.nixlore.dev>
+References: <453173@nixpkgs.nixlore.dev> <453173.rc2442441132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453242/commits/22639c1d1260dd3328d9c28ee1bd0850b1731062
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453173#discussion_r2442449715
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/whirlpool-sixth-sense/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
+> @@ -73,10 +79,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      --replace-fail "<name>Battle for Wesnoth</name>" "<name>Battle for Wesnoth Devel</name>" \
+> +      --replace-fail "org.wesnoth.Wesnoth" "org.wesnoth.Wesnoth-devel" \
+> +      --replace-fail "<binary>wesnoth</binary>" "<binary>wesnoth-devel</binary>" \
+> +      --replace-fail "<binary>wesnothd</binary>" "<binary>wesnothd-devel</binary>"
+> +
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail "org.wesnoth.Wesnoth.desktop" "org.wesnoth.Wesnoth-devel.desktop" \
+> +      --replace-fail "org.wesnoth.Wesnoth.appdata.xml" "org.wesnoth.Wesnoth-devel.appdata.xml"
 
-diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index 08630cb90c67..41501959d4fa 100644
---- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-+++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "whirlpool-sixth-sense";
--  version = "0.21.3";
-+  version = "1.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "abmantis";
-     repo = "whirlpool-sixth-sense";
-     tag = version;
--    hash = "sha256-ZZrLqHn/O+Z2XtiCIco5PMEprbi9XeJOBXcEdjTDPDc=";
-+    hash = "sha256-Xgz9SqH++pWZb7r1qxOrEEfC7I80qhrqcI0Zlduxlq4=";
-   };
- 
-   build-system = [ setuptools ];
+I see, considering the previous changes it does makes sense to use that, good catch! Done! I built it one more time and checked all modified files are as expected, seems to be all good.
