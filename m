@@ -1,70 +1,44 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vhost-device-vsock: init at 0.3.0
-Date: Sat, 18 Oct 2025 19:47:01 +0000
-Message-ID: <453305.patch.1087cdd48b9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/testing: allow setting test-wide warnings and assertions
+Date: Sat, 18 Oct 2025 19:47:02 +0000
+Message-ID: <453305.patch.28a450372a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <453305@nixpkgs.nixlore.dev>
 References: <453305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453305/commits/1087cdd48b9db8c26e875c1bd9488a5f78aa649e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453305/commits/28a450372a2a3fc2804bbda326734caf3623c3db
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows us to e.g. use `mkRemovedOptionModule` which will come in
+handy in the upcoming commits.
 ---
- .../by-name/vh/vhost-device-vsock/package.nix | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/vh/vhost-device-vsock/package.nix
+ nixos/lib/testing/run.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vh/vhost-device-vsock/package.nix b/pkgs/by-name/vh/vhost-device-vsock/package.nix
-new file mode 100644
-index 000000000000..ef717a777d26
---- /dev/null
-+++ b/pkgs/by-name/vh/vhost-device-vsock/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  installShellFiles,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "vhost-device-vsock";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rust-vmm";
-+    repo = "vhost-device";
-+    tag = "vhost-device-vsock-v${finalAttrs.version}";
-+    hash = "sha256-g+u6WBJtizIgQwC0kkWdAcTiYCM1zMI4YBLVRU4MOrs=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  outputs = [
-+    "out"
-+    "man"
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index 646832f71e62..fcdd81412123 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -80,6 +80,10 @@ in
+     };
+   };
+ 
++  imports = [
++    ../../modules/misc/assertions.nix
 +  ];
 +
-+  cargoBuildFlags = "-p vhost-device-vsock";
-+  cargoTestFlags = "-p vhost-device-vsock";
-+  cargoHash = "sha256-mtORRCY/TNeIEgRCQ1ZbjpsykteRm2FHRveKaQxD/Pw=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage vhost-device-vsock/*.1
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/rust-vmm/vhost-device/blob/main/vhost-device-vsock/README.md";
-+    maintainers = with lib.maintainers; [ ma27 ];
-+    license = with lib.licenses; [
-+      asl20
-+      bsd3
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+   config = {
+     rawTestDerivation = hostPkgs.stdenv.mkDerivation config.rawTestDerivationArg;
+     rawTestDerivationArg =
+@@ -131,7 +135,7 @@ in
+       };
+     test = lib.lazyDerivation {
+       # lazyDerivation improves performance when only passthru items and/or meta are used.
+-      derivation = config.rawTestDerivation;
++      derivation = lib.asserts.checkAssertWarn config.assertions config.warnings config.rawTestDerivation;
+       inherit (config) passthru meta;
+     };
+ 
