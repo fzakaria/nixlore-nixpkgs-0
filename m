@@ -1,28 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pro-office-calculator: move to by-name, modernize, add maintainer
-Date: Sat, 18 Oct 2025 20:39:27 +0000
-Message-ID: <453003.rc2442593243@nixpkgs.nixlore.dev>
-In-Reply-To: <453003.rc2442579159@nixpkgs.nixlore.dev>
-References: <453003@nixpkgs.nixlore.dev> <453003.rc2442579159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keymap-drawer: init tests
+Date: Sat, 18 Oct 2025 20:45:32 +0000
+Message-ID: <452948.rc2442595144@nixpkgs.nixlore.dev>
+In-Reply-To: <452948.patch.549d1e89252b@nixpkgs.nixlore.dev>
+References: <452948@nixpkgs.nixlore.dev> <452948.patch.549d1e89252b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453003#discussion_r2442593243
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452948#discussion_r2442595144
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/pro-office-calculator/package.nix b/pkgs/by-name/pr/pro-office-calculator/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/keymap-drawer/tests/default.nix b/pkgs/development/python-modules/keymap-drawer/tests/default.nix
+> @@ -0,0 +1,90 @@
 > [...]
+> +  };
+> +in
+> +{
+> +  dump-config = runKeymapDrawer "dump-config" ''
+> +    keymap dump-config --output "$out"
 > +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    qt5.wrapQtAppsHook
-> +  ];
-> +
-> +  meta = {
-> +    description = "Completely normal office calculator";
+> +    if [ ! -s "$out" ]; then
+> +      >&2 echo 'Expected `dump-config` to have content.'
 
-@Sigmanificient Not my choice, but it is what it is ahahaha
-That is the official description though, any suggestions? I do wonder if people have downloaded it without knowing it is a game... Pure evil.
+The redirection-before-command syntax (>&2 echo) is valid but uncommon.
+For readability and consistency, consider moving the redirection to the end.
