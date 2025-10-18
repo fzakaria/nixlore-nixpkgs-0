@@ -1,52 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "timasoft" <timasoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e1s: 1.0.50 -> 1.0.51
-Date: Sat, 18 Oct 2025 18:44:43 +0000
-Message-ID: <453238.r3353720533@nixpkgs.nixlore.dev>
-In-Reply-To: <453238@nixpkgs.nixlore.dev>
-References: <453238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprviz: 0.7.0 -> 0.7.1
+Date: Sat, 18 Oct 2025 18:45:02 +0000
+Message-ID: <453266.c3418735046@nixpkgs.nixlore.dev>
+In-Reply-To: <453266@nixpkgs.nixlore.dev>
+References: <453266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453238#pullrequestreview-3353720533
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453266#issuecomment-3418735046
+X-GitHub-Login: timasoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453238`
-Commit: `6e22efdd95d53f0ba6942a68af9e2994d9e71da8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- e1s
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- e1s
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- e1s
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- e1s
-
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
