@@ -1,56 +1,35 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ci/parse: only show first error
-Date: Sat, 18 Oct 2025 12:36:04 +0000
-Message-ID: <453214.patch.7a8622a0afac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ci/parse: fix potential race condition
+Date: Sat, 18 Oct 2025 12:36:05 +0000
+Message-ID: <453214.patch.a2def7f91422@nixpkgs.nixlore.dev>
 In-Reply-To: <453214@nixpkgs.nixlore.dev>
 References: <453214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453214/commits/7a8622a0afacd6ec4fd28cc5b89800312e73276d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453214/commits/a2def7f914228fd55a6a0dfa0b40577f0edfb7e3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no point in running the much slower `parse-each` part for each
-interpreter/version. The CI job is not meant as a development tool that
-should report all parse errors at once, but as a confirmation that no
-parse errors are present on *different interpreter versions*.
+The parse check runs multiple `nix-instantiate` processes in parallel -
+and they can error out with "SQLite database '...' is busy" while
+setting up the state directories. This was observed once locally.
 
-Once this test fails, Eval, nixpkgs-vet and treefmt will most likely
-fail as well - with more information for multiple parse errors.
+Initialising the store should fix this.
 ---
- ci/parse.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ ci/parse.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/ci/parse.nix b/ci/parse.nix
-index 26ac0f785fd4..9625ad376de3 100644
+index 9625ad376de3..14fd1e719547 100644
 --- a/ci/parse.nix
 +++ b/ci/parse.nix
-@@ -23,21 +23,11 @@ runCommand "nix-parse-${nix.name}"
+@@ -20,6 +20,7 @@ runCommand "nix-parse-${nix.name}"
+   ''
+     export NIX_STORE_DIR=$TMPDIR/store
+     export NIX_STATE_DIR=$TMPDIR/state
++    nix-store --init
  
      cd "${nixpkgs}"
  
--    # Passes all files to nix-instantiate at once.
--    # Much faster, but will only show first error.
--    parse-all() {
--      find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null 2>/dev/null
--    }
--
--    # Passes each file separately to nix-instantiate with -n1.
--    # Much slower, but will show all errors.
--    parse-each() {
--      find . -type f -iname '*.nix' | xargs -n1 -P $(nproc) nix-instantiate --parse >/dev/null
--    }
--
--    if ! parse-all; then
--      parse-each
--    fi
-+    # This will only show the first parse error, not all of them. That's fine, because
-+    # the other CI jobs will report in more detail. This job is about checking parsing
-+    # across different implementations / versions, not about providing the best DX.
-+    # Returning all parse errors requires significantly more resources.
-+    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null
- 
-     touch $out
-   ''
