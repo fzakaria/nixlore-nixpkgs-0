@@ -1,18 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uhashring: init at 2.4
-Date: Sat, 18 Oct 2025 02:17:37 +0000
-Message-ID: <453091.r3352482196@nixpkgs.nixlore.dev>
-In-Reply-To: <453091@nixpkgs.nixlore.dev>
-References: <453091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.meta-memcache: init at 2.0.2
+Date: Sat, 18 Oct 2025 02:18:12 +0000
+Message-ID: <453090.rc2441527711@nixpkgs.nixlore.dev>
+In-Reply-To: <453090.patch.a23b29fe9787@nixpkgs.nixlore.dev>
+References: <453090@nixpkgs.nixlore.dev> <453090.patch.a23b29fe9787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453091#pullrequestreview-3352482196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453090#discussion_r2441527711
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/meta-memcache-socket/default.nix b/pkgs/development/python-modules/meta-memcache-socket/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "meta-memcache-socket";
+> +  version = "0.1.5";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "RevenueCat";
+> +    repo = "meta-memcache-socket-py";
+> +    rev = version;
 
-`meta.changelog` missing
-Please add `pytestCheckHook` to `nativeCheckInputs`.
+```suggestion
+    tag = version;
+```
