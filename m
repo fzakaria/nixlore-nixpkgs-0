@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.9.87 -> 0.9.88
-Date: Sat, 18 Oct 2025 12:03:27 +0000
-Message-ID: <453148.c3418354229@nixpkgs.nixlore.dev>
-In-Reply-To: <453148@nixpkgs.nixlore.dev>
-References: <453148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0.2.2 -> 0.2.12
+Date: Sat, 18 Oct 2025 12:09:12 +0000
+Message-ID: <453139.merged.1760789352@nixpkgs.nixlore.dev>
+In-Reply-To: <453139@nixpkgs.nixlore.dev>
+References: <453139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453148#issuecomment-3418354229
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453139
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't wanna make fetchers platform dependent, cuz we'd have to have different hashes for each platform, which is painful for everyone.
+Merged into master as b1049d4b26e5a10a70233b40d11eac0a31586ca1.
