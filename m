@@ -1,58 +1,68 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsar-engine: init at 0.2.42
-Date: Sat, 18 Oct 2025 21:28:37 +0000
-Message-ID: <453332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsar-engine: init at 0.2.42
+Date: Sat, 18 Oct 2025 21:28:38 +0000
+Message-ID: <453332.patch.a941a9de44ce@nixpkgs.nixlore.dev>
+In-Reply-To: <453332@nixpkgs.nixlore.dev>
+References: <453332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453332/commits/a941a9de44cecf9afac51ddc0a525fc5ac795b83
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/Far-Beyond-Pulsar/Pulsar-Native
-UPDATE: I have notified the breakage on linux to the maintainer via discord, for now this is not ready for merge.
-
-Blocked by https://github.com/NixOS/nixpkgs/pull/387337 (needs to merge to master first and then this pr can rebase).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds https://github.com/Far-Beyond-Pulsar/Pulsar-Native.
 ---
+ pkgs/by-name/pu/pulsar-engine/package.nix | 42 +++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/pu/pulsar-engine/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453332
-base-commit: a535cd9d1dc0a709a05dfe981f6afb35fd1bcaaf
+diff --git a/pkgs/by-name/pu/pulsar-engine/package.nix b/pkgs/by-name/pu/pulsar-engine/package.nix
+new file mode 100644
+index 000000000000..e78b21423a76
+--- /dev/null
++++ b/pkgs/by-name/pu/pulsar-engine/package.nix
+@@ -0,0 +1,42 @@
++{
++  rustPlatform,
++  lib,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  protobuf,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "pulsar-engine";
++  version = "0.2.42";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Far-Beyond-Pulsar";
++    repo = "Pulsar-Native";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-choWvca4SPPL+c2rhKCgnJRSqWDrI/mUZDES+NrBmQE=";
++    fetchSubmodules = true;
++  };
++
++  cargoHash = "sha256-3uS5LpKb8ibg9/JMx8NFOgjj7mvsUastTkHrpXJwDGs=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++    protobuf
++  ];
++
++  meta = {
++    description = "Next-generation game engine built with GPUI";
++    homepage = "https://github.com/Far-Beyond-Pulsar/Pulsar-Native";
++    changelog = "https://github.com/Far-Beyond-Pulsar/Pulsar-Native/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.apsl20;
++    maintainers = with lib.maintainers; [ eveeifyeve ];
++  };
++})
