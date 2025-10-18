@@ -1,53 +1,68 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] regrippy: 2.0.1 -> 2.0.2
-Date: Sat, 18 Oct 2025 05:53:47 +0000
-Message-ID: <453131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] regrippy: 2.0.1 -> 2.0.2
+Date: Sat, 18 Oct 2025 05:53:48 +0000
+Message-ID: <453131.patch.4b3ad141eb5f@nixpkgs.nixlore.dev>
+In-Reply-To: <453131@nixpkgs.nixlore.dev>
+References: <453131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453131/commits/4b3ad141eb5ffd8959ce140f3810bd4b693d7f2a
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/regrippy/package.nix | 29 ++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453131
-base-commit: 2b960c563e802545dcb2628da0643b640ee4526e
+diff --git a/pkgs/by-name/re/regrippy/package.nix b/pkgs/by-name/re/regrippy/package.nix
+index b19223c37059..dcb932a1a39f 100644
+--- a/pkgs/by-name/re/regrippy/package.nix
++++ b/pkgs/by-name/re/regrippy/package.nix
+@@ -1,30 +1,31 @@
+ {
+   lib,
+-  python3,
+-  fetchFromGitHub,
++  python3Packages,
++  fetchPypi,
+ }:
+ 
+-python3.pkgs.buildPythonApplication {
+-  pname = "regippy";
+-  version = "2.0.1";
++let
++  pname = "regrippy";
++  version = "2.0.2";
++in
++python3Packages.buildPythonApplication {
++  inherit pname version;
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "airbus-cert";
+-    repo = "regrippy";
+-    rev = "05c9db999853c47af1d15f92f1a34aa2441e8882";
+-    hash = "sha256-gS7qVPlXwn6UXRXPN5ahPmQL3JpwmESUEi0KKAzOo+8=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-43Wh5iQE1ihD8aGxDmmwKDkPeMfySP0mdk0XhrVefyc=";
+   };
+ 
+   postInstall = ''
+     mv $out/bin/regrip.py $out/bin/regrippy
+   '';
+ 
+-  build-system = [ python3.pkgs.setuptools ];
++  build-system = [ python3Packages.setuptools ];
+ 
+-  dependencies = [
+-    python3.pkgs.importlib-resources
+-    python3.pkgs.python-registry
++  dependencies = with python3Packages; [
++    importlib-resources
++    python-registry
+   ];
+ 
+   meta = {
