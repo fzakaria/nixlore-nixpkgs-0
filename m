@@ -1,39 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.depyf: 0.19.0 -> 0.20.0
-Date: Sat, 18 Oct 2025 09:29:27 +0000
-Message-ID: <453171.patch.a7ed13eaddc2@nixpkgs.nixlore.dev>
-In-Reply-To: <453171@nixpkgs.nixlore.dev>
-References: <453171@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: gst_all_1.gst-plugins-rs
+Date: Sat, 18 Oct 2025 09:33:32 +0000
+Message-ID: <453172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453171/commits/a7ed13eaddc2e232799f5b17f0ac302d8108c09f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453172
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/depyf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs Revision
 
-diff --git a/pkgs/development/python-modules/depyf/default.nix b/pkgs/development/python-modules/depyf/default.nix
-index a59dec3ac9ff..dc29c21c2840 100644
---- a/pkgs/development/python-modules/depyf/default.nix
-+++ b/pkgs/development/python-modules/depyf/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "depyf";
--  version = "0.19.0";
-+  version = "0.20.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "thuml";
-     repo = "depyf";
-     tag = "v${version}";
--    hash = "sha256-AGM5Pm0hhqOX9CY7dFijZLqhWmY7xnmKWakh4MUtOMs=";
-+    hash = "sha256-GFNlJeD7Nyxr7Ya3aSA6+0AZJSaeDyqXYPEsvhPN1wg=";
-   };
- 
-   # don't try to read git commit
+cf3f5c4def3c
+
+### Introduction
+
+Building **gst_all_1.gst-plugins-rs** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A gst_all_1.gst-plugins-rs && nix-build '<nixpkgs>' -A gst_all_1.gst-plugins-rs --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#gst_all_1.gst-plugins-rs && nix build nixpkgs#gst_all_1.gst-plugins-rs --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A PACKAGENAME)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#PACKAGENAME)
+```
+### Diffoscope log
+
+https://reproducible.nixos.org/diffoscope/gst-plugins-rs-cf3f5c4def3c/
+
+### Notify maintainers
+
+This package does not list any maintainers. It is used in Gnome, so perhaps @NixOS/gnome could have a look?
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/453172
