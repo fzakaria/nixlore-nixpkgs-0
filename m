@@ -1,15 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libosmo[core|abis]: update
-Date: Sat, 18 Oct 2025 08:37:17 +0000
-Message-ID: <452046.merged.1760776637@nixpkgs.nixlore.dev>
-In-Reply-To: <452046@nixpkgs.nixlore.dev>
-References: <452046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.9.4 -> 2025.9.5
+Date: Sat, 18 Oct 2025 09:30:38 +0000
+Message-ID: <451821.c3418109784@nixpkgs.nixlore.dev>
+In-Reply-To: <451821@nixpkgs.nixlore.dev>
+References: <451821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452046
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451821#issuecomment-3418109784
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ad6e266fb1f165a0c4f2a51268f8affade2d22f.
+The diff for the temporary merge commit eb717c19fb7a3f7370cdcdab58fb17a028d3b1db is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
