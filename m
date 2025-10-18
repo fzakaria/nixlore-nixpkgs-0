@@ -1,27 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: update build scrpit to sync format with yarn-berry.fetchYarnBerryDeps
-Date: Fri, 17 Oct 2025 02:54:44 +0000
-Message-ID: <438960.rc2438094295@nixpkgs.nixlore.dev>
-In-Reply-To: <438960.rc2437465684@nixpkgs.nixlore.dev>
-References: <438960@nixpkgs.nixlore.dev> <438960.rc2437465684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] viber: 23.2.0.3 -> 24.9.0.3
+Date: Sat, 18 Oct 2025 08:34:37 +0000
+Message-ID: <438633.merged.1760776477@nixpkgs.nixlore.dev>
+In-Reply-To: <438633@nixpkgs.nixlore.dev>
+References: <438633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438960#discussion_r2438094295
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438633
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-> @@ -33,6 +33,16 @@ let
-> [...]
-> +    version = electron.version;
-> +    src = electron.dist;
-> +    nativeBuildInputs = [ zip ];
-> +    buildPhase = ''
-> +      zip --recurse-paths - . > $out
-> +    '';
-> +    dontInstall = true;
-> +  };
-
-In order to reuse the zip cache when calling multiple times.
+Merged into master as 2d6a35026505c28427c5e11a7e87be5622398145.
