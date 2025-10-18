@@ -1,107 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.asyncpraw: 7.8.1 -> 7.8.1-unstable-2025-10-08
-Date: Sat, 18 Oct 2025 06:13:03 +0000
-Message-ID: <453140.patch.99b552542d92@nixpkgs.nixlore.dev>
-In-Reply-To: <453140@nixpkgs.nixlore.dev>
-References: <453140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pyprobeplus: 1.0.1 -> 1.1.1
+Date: Sat, 18 Oct 2025 06:13:27 +0000
+Message-ID: <453141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453140/commits/99b552542d927552c2dbfc144bd85b09ad7b34e2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453141
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praw-dev/asyncpraw/compare/v7.8.1...9221cbef5d94fce9ecc92376cbab084f0082502d
+Changelog: https://github.com/pantherale0/pyprobeplus/releases/tag/1.1.1
 
-Changelog: https://github.com/praw-dev/asyncpraw/blob/9221cbef5d94fce9ecc92376cbab084f0082502d/CHANGES.rst
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/asyncpraw/default.nix      | 37 ++++++++-----------
- 1 file changed, 16 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncpraw/default.nix b/pkgs/development/python-modules/asyncpraw/default.nix
-index 0126f99cc91e..299b4a384752 100644
---- a/pkgs/development/python-modules/asyncpraw/default.nix
-+++ b/pkgs/development/python-modules/asyncpraw/default.nix
-@@ -2,57 +2,52 @@
-   lib,
-   aiofiles,
-   aiohttp,
--  aiosqlite,
-   asyncprawcore,
-   buildPythonPackage,
-+  coverage,
-+  defusedxml,
-   fetchFromGitHub,
--  flit-core,
--  mock,
-+  hatchling,
-   pytestCheckHook,
--  pytest-asyncio_0,
-+  pytest-asyncio,
-   pytest-vcr,
--  pythonOlder,
--  requests-toolbelt,
-   update-checker,
-   vcrpy,
- }:
- 
- buildPythonPackage rec {
-   pname = "asyncpraw";
--  version = "7.8.1";
-+  version = "7.8.1-unstable-2025-10-08";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "praw-dev";
-     repo = "asyncpraw";
--    tag = "v${version}";
--    hash = "sha256-glWAQoUjMFbjU3C4+MGuRGSGJS9mun15+6udMPCf9nU=";
-+    rev = "9221cbef5d94fce9ecc92376cbab084f0082502d";
-+    hash = "sha256-/7x7XYw1JDVaoc2+wKWW3iUkyfI6MVtBNP9G1AEUp4Y=";
-   };
- 
--  pythonRelaxDeps = [ "aiosqlite" ];
--
--  # 'aiosqlite' is also checked when building the wheel
--  pypaBuildFlags = [ "--skip-dependency-check" ];
-+  pythonRelaxDeps = [
-+    "coverage"
-+    "defusedxml"
-+  ];
- 
--  build-system = [ flit-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiofiles
-     aiohttp
--    aiosqlite
-     asyncprawcore
--    mock
-+    coverage
-+    defusedxml
-     update-checker
-   ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    pytest-asyncio_0
-+    pytest-asyncio
-     pytest-vcr
-     vcrpy
--    requests-toolbelt
-   ];
- 
-   disabledTestPaths = [
-@@ -70,7 +65,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous Python Reddit API Wrapper";
-     homepage = "https://asyncpraw.readthedocs.io/";
--    changelog = "https://github.com/praw-dev/asyncpraw/blob/v${version}/CHANGES.rst";
-+    changelog = "https://github.com/praw-dev/asyncpraw/blob/${src.rev}/CHANGES.rst";
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.amadejkastelic ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453141
+base-commit: 3ec512f9f73b0f5f113751da7598025875dcb2e6
