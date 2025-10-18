@@ -1,55 +1,80 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "Alexis Williams" <alexis@typedr.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uhashring: init at 2.4
-Date: Sat, 18 Oct 2025 00:56:24 +0000
-Message-ID: <453091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uhashring: init at 2.4
+Date: Sat, 18 Oct 2025 00:56:25 +0000
+Message-ID: <453091.patch.65e83db1d8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <453091@nixpkgs.nixlore.dev>
+References: <453091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453091/commits/65e83db1d8cdad1b711805e89790d6475432d780
 X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a Python library used by the dragonflydb test suite. I'm moving this to a separate PR because I'm removing the attempt to get the test suite working from #452792, but I don't want to just let this hit the bitbucket.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/uhashring/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uhashring/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453091
-base-commit: 295df891a94e2f5278c0da73d1d0bf286e9e39c0
+diff --git a/pkgs/development/python-modules/uhashring/default.nix b/pkgs/development/python-modules/uhashring/default.nix
+new file mode 100644
+index 000000000000..513dd2ddab72
+--- /dev/null
++++ b/pkgs/development/python-modules/uhashring/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  pytestCheckHook,
++  fetchFromGitHub,
++  hatchling,
++  python-memcached,
++}:
++buildPythonPackage rec {
++  pname = "uhashring";
++  version = "2.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ultrabug";
++    repo = "uhashring";
++    tag = version;
++    hash = "sha256-6zNPExbcwTUne0lT8V6xp2Gf6J1VgG7Q93qizVOAc+k=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  pythonImportsCheck = [
++    "uhashring"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    python-memcached
++  ];
++
++  meta = {
++    description = "Full featured consistent hashing python library compatible with ketama";
++    homepage = "https://github.com/ultrabug/uhashring";
++    changelog = "https://github.com/ultrabug/uhashring/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ typedrat ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cd9c7b53118..e19611edb570 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19454,6 +19454,8 @@ self: super: with self; {
+ 
+   uharfbuzz = callPackage ../development/python-modules/uharfbuzz { };
+ 
++  uhashring = callPackage ../development/python-modules/uhashring { };
++
+   uhi = callPackage ../development/python-modules/uhi { };
+ 
+   uiprotect = callPackage ../development/python-modules/uiprotect { };
