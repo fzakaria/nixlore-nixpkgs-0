@@ -1,32 +1,37 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] simplex-chat-desktop: update binary hash
-Date: Sat, 18 Oct 2025 11:15:41 +0000
-Message-ID: <453195.patch.b423c63b0e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] simplex-chat-desktop: 6.4.0 -> 6.4.2
+Date: Sat, 18 Oct 2025 11:15:42 +0000
+Message-ID: <453195.patch.72173580a734@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/b423c63b0e32bb898f83770c5e5b6288d960ee94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/72173580a734445ad84c69e5f48ced08c9d405cd
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8085a5ad4b789be9839c7e85a488906015102418)
+(cherry picked from commit d4db692989c7c638d33ef79a94ab68513c30887f)
 ---
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 2383d8972a53..4486e9b06d6e 100644
+index 4486e9b06d6e..6d89d7ed2e08 100644
 --- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
 +++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -11,7 +11,7 @@ let
+@@ -7,11 +7,11 @@
+ 
+ let
+   pname = "simplex-chat-desktop";
+-  version = "6.4.0";
++  version = "6.4.2";
  
    src = fetchurl {
      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--    hash = "sha256-QTq2hBuFfuCvQ9EDcSW5M7bpkBvhYjYXCkKaRqLyblg=";
-+    hash = "sha256-DxOq0pimXxvXDi65Hryp7Fv++M6a+V1qYyDSSEgttQs=";
+-    hash = "sha256-DxOq0pimXxvXDi65Hryp7Fv++M6a+V1qYyDSSEgttQs=";
++    hash = "sha256-g3WsqLEOBcmeUEqNtC0ixJwDbGTvfSUi80pKPvAu6tM=";
    };
  
    appimageContents = appimageTools.extract {
