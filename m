@@ -1,17 +1,25 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcphost: 0.19.2 -> 0.31.1
-Date: Sat, 18 Oct 2025 07:21:16 +0000
-Message-ID: <451965.r3352708734@nixpkgs.nixlore.dev>
-In-Reply-To: <451965@nixpkgs.nixlore.dev>
-References: <451965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl.pkgs.Test2Harness: doCheck = false when building native musl/llvm
+Date: Sat, 18 Oct 2025 07:23:46 +0000
+Message-ID: <451665.rc2441735240@nixpkgs.nixlore.dev>
+In-Reply-To: <451665.patch.91e5fadb16be@nixpkgs.nixlore.dev>
+References: <451665@nixpkgs.nixlore.dev> <451665.patch.91e5fadb16be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451965#pullrequestreview-3352708734
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451665#discussion_r2441735240
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -33309,7 +33309,9 @@ with self;
+>  
+>      # The t/integration/preload.t test is broken on riscv64
+>      # https://github.com/Test-More/Test2-Harness/issues/290
+> -    doCheck = !stdenv.hostPlatform.isRiscV;
+> +    # checks on native musl/llvm also fail
+> +    doCheck =
+> +      !stdenv.hostPlatform.isRiscV && (stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isGnu);
 
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+Aren't you missing a negation before the `(`?
