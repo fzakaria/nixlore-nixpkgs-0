@@ -1,27 +1,19 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc{948,967,984,9102,9103,9121,9122}: backport patches for LLVM support
-Date: Sat, 18 Oct 2025 21:08:10 +0000
-Message-ID: <440774.rc2442602274@nixpkgs.nixlore.dev>
-In-Reply-To: <440774.patch.b6be8a03a76d@nixpkgs.nixlore.dev>
-References: <440774@nixpkgs.nixlore.dev> <440774.patch.b6be8a03a76d@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 21:13:24 +0000
+Message-ID: <440774.r3353777544@nixpkgs.nixlore.dev>
+In-Reply-To: <440774@nixpkgs.nixlore.dev>
+References: <440774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774#discussion_r2442602274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774#pullrequestreview-3353777544
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-llvm-patches.nix b/pkgs/development/compilers/ghc/common-llvm-patches.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +  ./ghc-9.4-llvm-fix-version-detection.patch
-> +]
-> +
-> +++ lib.optionals (lib.versionOlder version "9.8") [
-> +  (
-> +    # The upstream backport of !13763 in 9.6.7 removed an unused import
-> +    # that is required by the next series.
-> +    if lib.versionOlder version "9.6" then null else ./ghc-9.6-llvm-restore-import.patch
+Approved.
 
-This versionOlder could be floated in the condition above like it used to be?!
+This appears to be in order. Assuming I did review this properly before, I diffed this PR's diff with https://github.com/nixOS/nixpkgs/compare/24abdecbbd675504823e01b6a44f145be30d6336...5c5a469cdf400c167ce9b079d3597acb26b46ed2 which I reviewed before (I don't think GitHub (nor git?) offers better tooling for this, really.)
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
