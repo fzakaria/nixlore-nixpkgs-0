@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: 2025.10.0-199 -> 2025.10.1-4
-Date: Sat, 18 Oct 2025 17:19:56 +0000
-Message-ID: <453220.c3418675404@nixpkgs.nixlore.dev>
-In-Reply-To: <453220@nixpkgs.nixlore.dev>
-References: <453220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: disable GC warning
+Date: Sat, 18 Oct 2025 17:23:17 +0000
+Message-ID: <453205.r3353667977@nixpkgs.nixlore.dev>
+In-Reply-To: <453205@nixpkgs.nixlore.dev>
+References: <453205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453220#issuecomment-3418675404
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453205#pullrequestreview-3353667977
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
