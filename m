@@ -1,164 +1,279 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] qpwgraph: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:48 +0000
-Message-ID: <453254.patch.69538d72e51f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] sonic-lineup: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:49 +0000
+Message-ID: <453254.patch.df6943d363b3@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/69538d72e51f1f17bb95b3227bb2d27548dcb96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/df6943d363b3306bec609a2116ddca0576769707
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/qpwgraph/default.nix | 60 --------------------
- pkgs/by-name/qp/qpwgraph/package.nix         | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 57 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/applications/audio/qpwgraph/default.nix
- create mode 100644 pkgs/by-name/qp/qpwgraph/package.nix
+ .../audio/sonic-lineup/default.nix            | 97 -------------------
+ .../audio/sonic-lineup/match-vamp.patch       | 11 ---
+ pkgs/by-name/so/sonic-lineup/match-vamp.patch | 11 +++
+ pkgs/by-name/so/sonic-lineup/package.nix      | 97 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 108 insertions(+), 110 deletions(-)
+ delete mode 100644 pkgs/applications/audio/sonic-lineup/default.nix
+ delete mode 100644 pkgs/applications/audio/sonic-lineup/match-vamp.patch
+ create mode 100644 pkgs/by-name/so/sonic-lineup/match-vamp.patch
+ create mode 100644 pkgs/by-name/so/sonic-lineup/package.nix
 
-diff --git a/pkgs/applications/audio/qpwgraph/default.nix b/pkgs/applications/audio/qpwgraph/default.nix
+diff --git a/pkgs/applications/audio/sonic-lineup/default.nix b/pkgs/applications/audio/sonic-lineup/default.nix
 deleted file mode 100644
-index 361db3c008ad..000000000000
---- a/pkgs/applications/audio/qpwgraph/default.nix
+index 6d41c1cb7abb..000000000000
+--- a/pkgs/applications/audio/sonic-lineup/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,97 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitLab,
--  cmake,
--  pkg-config,
--  wrapQtAppsHook,
--  qtbase,
--  qtsvg,
--  qtwayland,
+-  fetchurl,
+-  fetchpatch2,
 -  alsa-lib,
--  pipewire,
+-  boost,
+-  bzip2,
+-  fftw,
+-  fftwFloat,
+-  libfishsound,
+-  libid3tag,
+-  liblo,
+-  libmad,
+-  liboggz,
+-  libpulseaudio,
+-  libsamplerate,
+-  libsndfile,
+-  lrdf,
+-  opusfile,
+-  portaudio,
+-  rubberband,
+-  serd,
+-  sord,
+-  capnproto,
+-  wrapQtAppsHook,
+-  pkg-config,
+-  libjack2,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "qpwgraph";
--  version = "0.9.6";
+-stdenv.mkDerivation rec {
+-  pname = "sonic-lineup";
+-  version = "1.1";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.freedesktop.org";
--    owner = "rncbc";
--    repo = "qpwgraph";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-zhp6Mkb8iQF8tGXkYu+lgbMUNN/fk/gWBhzeDS4myJ0=";
+-  src = fetchurl {
+-    url = "https://code.soundsoftware.ac.uk/attachments/download/2765/${pname}-${version}.tar.gz";
+-    sha256 = "0k45k9fawcm4s5yy05x00pgww7j8m7k2cxcc7g0fn9vqy7vcbq9h";
 -  };
 -
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/sonic-visualiser/svcore/commit/5a7b517e43b7f0b3f03b7fc3145102cf4e5b0ffc.patch";
+-      stripLen = 1;
+-      extraPrefix = "svcore/";
+-      sha256 = "sha256-DOCdQqCihkR0g/6m90DbJxw00QTpyVmFzCxagrVWKiI=";
+-    })
+-    ./match-vamp.patch
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    boost
+-    bzip2
+-    fftw
+-    fftwFloat
+-    libfishsound
+-    libid3tag
+-    liblo
+-    libmad
+-    liboggz
+-    libpulseaudio
+-    libsamplerate
+-    libsndfile
+-    lrdf
+-    opusfile
+-    portaudio
+-    rubberband
+-    serd
+-    sord
+-    capnproto
+-    libjack2
+-  ];
+-
 -  nativeBuildInputs = [
--    cmake
+-    capnproto # capnp
 -    pkg-config
 -    wrapQtAppsHook
 -  ];
 -
--  buildInputs = [
--    qtbase
--    qtsvg
--    qtwayland
--    alsa-lib
--    pipewire
--  ];
+-  strictDeps = true;
 -
--  cmakeFlags = [ "-DCONFIG_WAYLAND=ON" ];
+-  enableParallelBuilding = true;
+-
+-  # comment out the tests
+-  preConfigure = ''
+-    sed -i 's/sub_test_svcore_/#sub_test_svcore_/' sonic-lineup.pro
+-  '';
 -
 -  meta = with lib; {
--    description = "Qt graph manager for PipeWire, similar to QjackCtl";
--    longDescription = ''
--      qpwgraph is a graph manager dedicated for PipeWire,
--      using the Qt C++ framework, based and pretty much like
--      the same of QjackCtl.
--    '';
--    homepage = "https://gitlab.freedesktop.org/rncbc/qpwgraph";
+-    description = "Comparative visualisation of related audio recordings";
+-    mainProgram = "sonic-lineup";
+-    homepage = "https://www.sonicvisualiser.org/sonic-lineup/";
 -    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.vandenoever ];
 -    platforms = platforms.linux;
--    maintainers = with maintainers; [
--      kanashimia
--      exi
--      Scrumplex
--    ];
--    mainProgram = "qpwgraph";
 -  };
--})
-diff --git a/pkgs/by-name/qp/qpwgraph/package.nix b/pkgs/by-name/qp/qpwgraph/package.nix
+-}
+diff --git a/pkgs/applications/audio/sonic-lineup/match-vamp.patch b/pkgs/applications/audio/sonic-lineup/match-vamp.patch
+deleted file mode 100644
+index 03e9b54acd94..000000000000
+--- a/pkgs/applications/audio/sonic-lineup/match-vamp.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/match/src/FullDTW.h
+-+++ b/match/src/FullDTW.h
+-@@ -83,7 +83,7 @@
+-      * against the best-matching subsequence of s1; otherwise it is
+-      * against the whole of s1.
+-      */
+--    std::vector<size_t> align(const featureseq_t &s1,
+-+    std::vector<std::size_t> align(const featureseq_t &s1,
+-                               const featureseq_t &s2);
+- 
+- private:
+diff --git a/pkgs/by-name/so/sonic-lineup/match-vamp.patch b/pkgs/by-name/so/sonic-lineup/match-vamp.patch
 new file mode 100644
-index 000000000000..9bb5f30d00ff
+index 000000000000..03e9b54acd94
 --- /dev/null
-+++ b/pkgs/by-name/qp/qpwgraph/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/so/sonic-lineup/match-vamp.patch
+@@ -0,0 +1,11 @@
++--- a/match/src/FullDTW.h
+++++ b/match/src/FullDTW.h
++@@ -83,7 +83,7 @@
++      * against the best-matching subsequence of s1; otherwise it is
++      * against the whole of s1.
++      */
++-    std::vector<size_t> align(const featureseq_t &s1,
+++    std::vector<std::size_t> align(const featureseq_t &s1,
++                               const featureseq_t &s2);
++ 
++ private:
+diff --git a/pkgs/by-name/so/sonic-lineup/package.nix b/pkgs/by-name/so/sonic-lineup/package.nix
+new file mode 100644
+index 000000000000..4a95a4a89b96
+--- /dev/null
++++ b/pkgs/by-name/so/sonic-lineup/package.nix
+@@ -0,0 +1,97 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
-+  cmake,
-+  pkg-config,
++  fetchurl,
++  fetchpatch2,
 +  alsa-lib,
-+  pipewire,
-+  kdePackages,
++  boost,
++  bzip2,
++  fftw,
++  fftwFloat,
++  libfishsound,
++  libid3tag,
++  liblo,
++  libmad,
++  liboggz,
++  libpulseaudio,
++  libsamplerate,
++  libsndfile,
++  lrdf,
++  opusfile,
++  portaudio,
++  rubberband,
++  serd,
++  sord,
++  capnproto,
++  pkg-config,
++  libjack2,
++  libsForQt5,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "qpwgraph";
-+  version = "0.9.6";
++  pname = "sonic-lineup";
++  version = "1.1";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "rncbc";
-+    repo = "qpwgraph";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-zhp6Mkb8iQF8tGXkYu+lgbMUNN/fk/gWBhzeDS4myJ0=";
++  src = fetchurl {
++    url = "https://code.soundsoftware.ac.uk/attachments/download/2765/sonic-lineup-${finalAttrs.version}.tar.gz";
++    sha256 = "0k45k9fawcm4s5yy05x00pgww7j8m7k2cxcc7g0fn9vqy7vcbq9h";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    kdePackages.wrapQtAppsHook
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/sonic-visualiser/svcore/commit/5a7b517e43b7f0b3f03b7fc3145102cf4e5b0ffc.patch";
++      stripLen = 1;
++      extraPrefix = "svcore/";
++      sha256 = "sha256-DOCdQqCihkR0g/6m90DbJxw00QTpyVmFzCxagrVWKiI=";
++    })
++    ./match-vamp.patch
 +  ];
 +
 +  buildInputs = [
-+    kdePackages.qtbase
-+    kdePackages.qtsvg
-+    kdePackages.qtwayland
 +    alsa-lib
-+    pipewire
++    boost
++    bzip2
++    fftw
++    fftwFloat
++    libfishsound
++    libid3tag
++    liblo
++    libmad
++    liboggz
++    libpulseaudio
++    libsamplerate
++    libsndfile
++    lrdf
++    opusfile
++    portaudio
++    rubberband
++    serd
++    sord
++    capnproto
++    libjack2
 +  ];
 +
-+  cmakeFlags = [ "-DCONFIG_WAYLAND=ON" ];
++  nativeBuildInputs = [
++    capnproto # capnp
++    pkg-config
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
++  # comment out the tests
++  preConfigure = ''
++    sed -i 's/sub_test_svcore_/#sub_test_svcore_/' sonic-lineup.pro
++  '';
 +
 +  meta = {
-+    description = "Qt graph manager for PipeWire, similar to QjackCtl";
-+    longDescription = ''
-+      qpwgraph is a graph manager dedicated for PipeWire,
-+      using the Qt C++ framework, based and pretty much like
-+      the same of QjackCtl.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/rncbc/qpwgraph";
++    description = "Comparative visualisation of related audio recordings";
++    mainProgram = "sonic-lineup";
++    homepage = "https://www.sonicvisualiser.org/sonic-lineup/";
 +    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ vandenoever ];
 +    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      kanashimia
-+      exi
-+      Scrumplex
-+    ];
-+    mainProgram = "qpwgraph";
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99ac71eaeac3..7ede4d86314a 100644
+index 7ede4d86314a..b1789e640bd5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12255,8 +12255,6 @@ with pkgs;
+@@ -12467,8 +12467,6 @@ with pkgs;
  
-   qnotero = libsForQt5.callPackage ../applications/office/qnotero { };
+   socialscan = with python3.pkgs; toPythonApplication socialscan;
  
--  qpwgraph = qt6Packages.callPackage ../applications/audio/qpwgraph { };
+-  sonic-lineup = libsForQt5.callPackage ../applications/audio/sonic-lineup { };
 -
-   qsampler = libsForQt5.callPackage ../applications/audio/qsampler { };
+   sonic-visualiser = libsForQt5.callPackage ../applications/audio/sonic-visualiser { };
  
-   qsstv = qt5.callPackage ../applications/radio/qsstv { };
+   squeezelite-pulse = callPackage ../by-name/sq/squeezelite/package.nix {
