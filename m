@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: Shut down gracefully, and prevent automatic restart on deliberate stop
-Date: Sat, 18 Oct 2025 05:47:07 +0000
-Message-ID: <448023.r3352571917@nixpkgs.nixlore.dev>
-In-Reply-To: <448023@nixpkgs.nixlore.dev>
-References: <448023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.50.1 -> 0.51.1
+Date: Sat, 18 Oct 2025 20:04:57 +0000
+Message-ID: <448008.c3418781110@nixpkgs.nixlore.dev>
+In-Reply-To: <448008@nixpkgs.nixlore.dev>
+References: <448008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448023#pullrequestreview-3352571917
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448008#issuecomment-3418781110
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good
-
-Could you prefix the commit message with `nixos/` instead of `modules/`?
+ping @aacebedo
