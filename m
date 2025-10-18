@@ -1,24 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update wgnord
-Date: Sat, 18 Oct 2025 11:14:41 +0000
-Message-ID: <453195.r3353316581@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] gallery-dl: 1.29.7 -> 1.30.0
+Date: Sat, 18 Oct 2025 11:14:42 +0000
+Message-ID: <453195.patch.ad0903e50101@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195#pullrequestreview-3353316581
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/ad0903e50101ad597f2bfebd25659b40fcaa3b41
+X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(cherry picked from commit 991ac9a4c2034d5f074cd7dea761c981518b7778)
+---
+ pkgs/by-name/ga/gallery-dl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The PR's base branch is set to `master`, but 9809 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
-  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 98ff3f9af2684f6136c24beef08f5e2033fc5389
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/ga/gallery-dl/package.nix b/pkgs/by-name/ga/gallery-dl/package.nix
+index acc5f57b012f..a960d5a9ce18 100644
+--- a/pkgs/by-name/ga/gallery-dl/package.nix
++++ b/pkgs/by-name/ga/gallery-dl/package.nix
+@@ -8,7 +8,7 @@
+ 
+ let
+   pname = "gallery-dl";
+-  version = "1.29.7";
++  version = "1.30.0";
+ in
+ python3Packages.buildPythonApplication {
+   inherit pname version;
+@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication {
+     owner = "mikf";
+     repo = "gallery-dl";
+     tag = "v${version}";
+-    hash = "sha256-OngtJ6E7Gvr+/5Vjv1vepPVVksNDRlXZkU9yMYRvh2k=";
++    hash = "sha256-puxkxrAkYu8oBmMltr1IfjNIAuoOu7yv6UZo6VqC6L8=";
+   };
+ 
+   build-system = [ python3Packages.setuptools ];
