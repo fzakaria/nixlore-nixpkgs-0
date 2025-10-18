@@ -1,17 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: add cobalt to maintainers
-Date: Sat, 18 Oct 2025 23:11:45 +0000
-Message-ID: <449401.r3353887851@nixpkgs.nixlore.dev>
-In-Reply-To: <449401@nixpkgs.nixlore.dev>
-References: <449401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harsh: 0.10.22 -> 0.11.3
+Date: Sat, 18 Oct 2025 23:12:55 +0000
+Message-ID: <449138.c3419052470@nixpkgs.nixlore.dev>
+In-Reply-To: <449138@nixpkgs.nixlore.dev>
+References: <449138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449401#pullrequestreview-3353887851
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449138#issuecomment-3419052470
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 449138`
+Commit: `a11569b8b81bbe742ad94595f958ca43238e07f0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- harsh
