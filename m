@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/nixpkgs-vet: try to fix race
-Date: Sat, 18 Oct 2025 17:25:53 +0000
-Message-ID: <453191.c3418679902@nixpkgs.nixlore.dev>
-In-Reply-To: <453191@nixpkgs.nixlore.dev>
-References: <453191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/parse: only show first error
+Date: Sat, 18 Oct 2025 17:26:04 +0000
+Message-ID: <453214.rc2442515778@nixpkgs.nixlore.dev>
+In-Reply-To: <453214.patch.a2def7f91422@nixpkgs.nixlore.dev>
+References: <453214@nixpkgs.nixlore.dev> <453214.patch.a2def7f91422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453191#issuecomment-3418679902
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453214#discussion_r2442515778
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You'll see the error on almost all buildbot-nix eval logs (which uses nix-eval-jobs), e.g. https://buildbot.nix-community.org/#/builders/26/builds/7182/steps/2/logs/stdio
+> diff --git a/ci/parse.nix b/ci/parse.nix
+> @@ -20,24 +20,11 @@ runCommand "nix-parse-${nix.name}"
+> [...]
+>      export NIX_STORE_DIR=$TMPDIR/store
+>      export NIX_STATE_DIR=$TMPDIR/state
+> +    nix-store --init
+>  
+>      cd "${nixpkgs}"
+>  
+> -    # Passes all files to nix-instantiate at once.
+> -    # Much faster, but will only show first error.
 
-Well, this example is a *warning*, though - not an error. That's the odd case here. Normally Nix wants to retry on these errors, IIUC, so they appear as warnings or "error (ignored)" or so. But none of that in the nixpkgs-vet case. Thus, I think, these are actually different.
+Should we retain some kinda explanation or justification comment?
+
+In particular is it worth explicitly mentioning that this won't show all errors, but that this isn't important in CI? Or at least, not important enough to justify the cost.
