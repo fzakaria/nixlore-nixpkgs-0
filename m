@@ -1,227 +1,241 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] csound: move to by-name/
-Date: Sat, 18 Oct 2025 15:24:34 +0000
-Message-ID: <453254.patch.e782bbc1768c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] goattracker: move to by-name/
+Date: Sat, 18 Oct 2025 15:24:35 +0000
+Message-ID: <453254.patch.6a2510770b87@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/e782bbc1768c7342ade0c27e30607e1bdda0d3a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/6a2510770b87f585589b48df4a5ccbb364d7b78c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/csound/default.nix | 90 ----------------------
- pkgs/by-name/cs/csound/package.nix         | 90 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 90 insertions(+), 92 deletions(-)
- delete mode 100644 pkgs/applications/audio/csound/default.nix
- create mode 100644 pkgs/by-name/cs/csound/package.nix
+ .../audio/goattracker/default.nix             | 96 -------------------
+ pkgs/by-name/go/goattracker/package.nix       | 96 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 97 insertions(+), 99 deletions(-)
+ delete mode 100644 pkgs/applications/audio/goattracker/default.nix
+ create mode 100644 pkgs/by-name/go/goattracker/package.nix
 
-diff --git a/pkgs/applications/audio/csound/default.nix b/pkgs/applications/audio/csound/default.nix
+diff --git a/pkgs/applications/audio/goattracker/default.nix b/pkgs/applications/audio/goattracker/default.nix
 deleted file mode 100644
-index 965ff2310bad..000000000000
---- a/pkgs/applications/audio/csound/default.nix
+index 492f1e8fafd5..000000000000
+--- a/pkgs/applications/audio/goattracker/default.nix
 +++ /dev/null
-@@ -1,90 +0,0 @@
+@@ -1,96 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  cmake,
--  libsndfile,
--  libsamplerate,
--  flex,
--  bison,
--  boost,
--  gettext,
--  portaudio,
--  alsa-lib ? null,
--  libpulseaudio ? null,
--  libjack2 ? null,
--  liblo ? null,
--  ladspa-sdk ? null,
--  fluidsynth ? null,
--  # , gmm ? null  # opcodes don't build with gmm 5.1
--  eigen ? null,
--  curl ? null,
--  tcltk ? null,
--  fltk ? null,
+-  fetchurl,
+-  unzip,
+-  copyDesktopItems,
+-  makeDesktopItem,
+-  imagemagick,
+-  SDL,
+-  isStereo ? false,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "csound";
--  version = "6.18.1-unstable-2024-07-02";
--
--  hardeningDisable = [ "format" ];
--
--  src = fetchFromGitHub {
--    owner = "csound";
--    repo = "csound";
--    rev = "2536da284dd70ec7272040cb0763f70ae57123c4";
--    sha256 = "sha256-NDYltwmjBsX1DWCjy8/4cXMSl3/mK+HaQHSKUmRR9TI=";
+-let
+-  pname = "goattracker" + lib.optionalString isStereo "-stereo";
+-  desktopItem = makeDesktopItem {
+-    name = pname;
+-    desktopName = "GoatTracker 2" + lib.optionalString isStereo " Stereo";
+-    genericName = "Music Tracker";
+-    exec = if isStereo then "gt2stereo" else "goattrk2";
+-    icon = "goattracker";
+-    categories = [
+-      "AudioVideo"
+-      "AudioVideoEditing"
+-    ];
+-    keywords = [
+-      "tracker"
+-      "music"
+-    ];
 -  };
 -
--  cmakeFlags = [
--    "-DBUILD_CSOUND_AC=0"
--  ] # fails to find Score.hpp
--  ++ lib.optional stdenv.hostPlatform.isDarwin "-DCS_FRAMEWORK_DEST=${placeholder "out"}/lib"
--  # Ignore gettext in CMAKE_PREFIX_PATH on cross to prevent find_program picking up the wrong gettext
--  ++ lib.optional (
--    stdenv.hostPlatform != stdenv.buildPlatform
--  ) "-DCMAKE_IGNORE_PATH=${lib.getBin gettext}/bin";
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  inherit pname;
+-  version =
+-    if isStereo then
+-      "2.77" # stereo
+-    else
+-      "2.77"; # normal
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/goattracker2/GoatTracker_${finalAttrs.version}${lib.optionalString isStereo "_Stereo"}.zip";
+-    sha256 =
+-      if isStereo then
+-        "1hiig2d152sv9kazwz33i56x1c54h5sh21ipkqnp6qlnwj8x1ksy" # stereo
+-      else
+-        "sha256-lsK9amqzrKL1uxixx2SsbqaawkXK4UACpyzYfFVFYe8="; # normal
+-  };
+-  sourceRoot = "src";
 -
 -  nativeBuildInputs = [
--    cmake
--    flex
--    bison
--    gettext
+-    copyDesktopItems
+-    unzip
+-    imagemagick
 -  ];
--  buildInputs = [
--    libsndfile
--    libsamplerate
--    boost
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    portaudio
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux (
--    builtins.filter (optional: optional != null) [
--      alsa-lib
--      libpulseaudio
--      libjack2
--      liblo
--      ladspa-sdk
--      fluidsynth
--      eigen
--      curl
--      tcltk
--      fltk
--    ]
--  );
+-  buildInputs = [ SDL ];
 -
--  postInstall = lib.optional stdenv.hostPlatform.isDarwin ''
--    mkdir -p $out/Library/Frameworks
--    ln -s $out/lib/CsoundLib64.framework $out/Library/Frameworks
+-  # PREFIX gets treated as BINDIR.
+-  makeFlags = [ "PREFIX=$(out)/bin/" ];
+-
+-  # The zip contains some build artifacts.
+-  prePatch = ''
+-    make clean
 -  '';
 -
--  meta = with lib; {
--    description = "Sound design, audio synthesis, and signal processing system, providing facilities for music composition and performance on all major operating systems and platforms";
--    homepage = "https://csound.com/";
--    license = licenses.lgpl21Plus;
--    maintainers = [ maintainers.marcweber ];
--    platforms = platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
+-  # The destination does not get created automatically.
+-  preBuild = ''
+-    mkdir -p $out/bin
+-  '';
+-
+-  # Other files get installed during the build phase.
+-  installPhase = ''
+-    runHook preInstall
+-
+-    convert goattrk2.bmp goattracker.png
+-    install -Dm644 goattracker.png $out/share/icons/hicolor/32x32/apps/goattracker.png
+-    ${lib.optionalString (
+-      !isStereo
+-    ) "install -Dm644 ../linux/goattracker.1 $out/share/man/man1/goattracker.1"}
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItems = [ desktopItem ];
+-
+-  meta = {
+-    description =
+-      "Crossplatform music editor for creating Commodore 64 music. Uses reSID library by Dag Lem and supports alternatively HardSID & CatWeasel devices"
+-      + lib.optionalString isStereo " - Stereo version";
+-    homepage = "https://cadaver.github.io/tools.html";
+-    downloadPage = "https://sourceforge.net/projects/goattracker2/";
+-    license = lib.licenses.gpl2Plus;
+-    mainProgram = if isStereo then "gt2stereo" else "goattrk2";
+-    maintainers = with lib.maintainers; [ fgaz ];
+-    platforms = lib.platforms.all;
 -  };
--}
-diff --git a/pkgs/by-name/cs/csound/package.nix b/pkgs/by-name/cs/csound/package.nix
+-})
+diff --git a/pkgs/by-name/go/goattracker/package.nix b/pkgs/by-name/go/goattracker/package.nix
 new file mode 100644
-index 000000000000..155fddc1ca92
+index 000000000000..492f1e8fafd5
 --- /dev/null
-+++ b/pkgs/by-name/cs/csound/package.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/by-name/go/goattracker/package.nix
+@@ -0,0 +1,96 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  libsndfile,
-+  libsamplerate,
-+  flex,
-+  bison,
-+  boost,
-+  gettext,
-+  portaudio,
-+  alsa-lib ? null,
-+  libpulseaudio ? null,
-+  libjack2 ? null,
-+  liblo ? null,
-+  ladspa-sdk ? null,
-+  fluidsynth ? null,
-+  # , gmm ? null  # opcodes don't build with gmm 5.1
-+  eigen ? null,
-+  curl ? null,
-+  tcltk ? null,
-+  fltk ? null,
++  fetchurl,
++  unzip,
++  copyDesktopItems,
++  makeDesktopItem,
++  imagemagick,
++  SDL,
++  isStereo ? false,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "csound";
-+  version = "6.18.1-unstable-2024-07-02";
-+
-+  hardeningDisable = [ "format" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "csound";
-+    repo = "csound";
-+    rev = "2536da284dd70ec7272040cb0763f70ae57123c4";
-+    sha256 = "sha256-NDYltwmjBsX1DWCjy8/4cXMSl3/mK+HaQHSKUmRR9TI=";
++let
++  pname = "goattracker" + lib.optionalString isStereo "-stereo";
++  desktopItem = makeDesktopItem {
++    name = pname;
++    desktopName = "GoatTracker 2" + lib.optionalString isStereo " Stereo";
++    genericName = "Music Tracker";
++    exec = if isStereo then "gt2stereo" else "goattrk2";
++    icon = "goattracker";
++    categories = [
++      "AudioVideo"
++      "AudioVideoEditing"
++    ];
++    keywords = [
++      "tracker"
++      "music"
++    ];
 +  };
 +
-+  cmakeFlags = [
-+    "-DBUILD_CSOUND_AC=0"
-+  ] # fails to find Score.hpp
-+  ++ lib.optional stdenv.hostPlatform.isDarwin "-DCS_FRAMEWORK_DEST=${placeholder "out"}/lib"
-+  # Ignore gettext in CMAKE_PREFIX_PATH on cross to prevent find_program picking up the wrong gettext
-+  ++ lib.optional (
-+    stdenv.hostPlatform != stdenv.buildPlatform
-+  ) "-DCMAKE_IGNORE_PATH=${lib.getBin gettext}/bin";
++in
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname;
++  version =
++    if isStereo then
++      "2.77" # stereo
++    else
++      "2.77"; # normal
++
++  src = fetchurl {
++    url = "mirror://sourceforge/goattracker2/GoatTracker_${finalAttrs.version}${lib.optionalString isStereo "_Stereo"}.zip";
++    sha256 =
++      if isStereo then
++        "1hiig2d152sv9kazwz33i56x1c54h5sh21ipkqnp6qlnwj8x1ksy" # stereo
++      else
++        "sha256-lsK9amqzrKL1uxixx2SsbqaawkXK4UACpyzYfFVFYe8="; # normal
++  };
++  sourceRoot = "src";
 +
 +  nativeBuildInputs = [
-+    cmake
-+    flex
-+    bison
-+    gettext
++    copyDesktopItems
++    unzip
++    imagemagick
 +  ];
-+  buildInputs = [
-+    libsndfile
-+    libsamplerate
-+    boost
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    portaudio
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux (
-+    builtins.filter (optional: optional != null) [
-+      alsa-lib
-+      libpulseaudio
-+      libjack2
-+      liblo
-+      ladspa-sdk
-+      fluidsynth
-+      eigen
-+      curl
-+      tcltk
-+      fltk
-+    ]
-+  );
++  buildInputs = [ SDL ];
 +
-+  postInstall = lib.optional stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Library/Frameworks
-+    ln -s $out/lib/CsoundLib64.framework $out/Library/Frameworks
++  # PREFIX gets treated as BINDIR.
++  makeFlags = [ "PREFIX=$(out)/bin/" ];
++
++  # The zip contains some build artifacts.
++  prePatch = ''
++    make clean
 +  '';
 +
++  # The destination does not get created automatically.
++  preBuild = ''
++    mkdir -p $out/bin
++  '';
++
++  # Other files get installed during the build phase.
++  installPhase = ''
++    runHook preInstall
++
++    convert goattrk2.bmp goattracker.png
++    install -Dm644 goattracker.png $out/share/icons/hicolor/32x32/apps/goattracker.png
++    ${lib.optionalString (
++      !isStereo
++    ) "install -Dm644 ../linux/goattracker.1 $out/share/man/man1/goattracker.1"}
++
++    runHook postInstall
++  '';
++
++  desktopItems = [ desktopItem ];
++
 +  meta = {
-+    description = "Sound design, audio synthesis, and signal processing system, providing facilities for music composition and performance on all major operating systems and platforms";
-+    homepage = "https://csound.com/";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ marcweber ];
-+    platforms = lib.platforms.unix;
-+    broken = stdenv.hostPlatform.isDarwin;
++    description =
++      "Crossplatform music editor for creating Commodore 64 music. Uses reSID library by Dag Lem and supports alternatively HardSID & CatWeasel devices"
++      + lib.optionalString isStereo " - Stereo version";
++    homepage = "https://cadaver.github.io/tools.html";
++    downloadPage = "https://sourceforge.net/projects/goattracker2/";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = if isStereo then "gt2stereo" else "goattrk2";
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.all;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9b36909ca43..aeee7b5efd37 100644
+index aeee7b5efd37..e6a480fe9479 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10910,8 +10910,6 @@ with pkgs;
+@@ -2927,9 +2927,7 @@ with pkgs;
+     godot-export-templates-bin
+     ;
  
-   copyq = qt6Packages.callPackage ../applications/misc/copyq { };
- 
--  csound = callPackage ../applications/audio/csound { };
+-  goattracker = callPackage ../applications/audio/goattracker { };
 -
-   csound-qt = libsForQt5.callPackage ../applications/audio/csound/csound-qt { };
+-  goattracker-stereo = callPackage ../applications/audio/goattracker {
++  goattracker-stereo = callPackage ../by-name/go/goattracker/package.nix {
+     isStereo = true;
+   };
  
-   codeblocksFull = codeblocks.override { contribPlugins = true; };
