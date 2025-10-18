@@ -1,25 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keymap-drawer: init tests
-Date: Sat, 18 Oct 2025 20:37:37 +0000
-Message-ID: <452948.rc2442592749@nixpkgs.nixlore.dev>
-In-Reply-To: <452948.patch.237b3cb5ce61@nixpkgs.nixlore.dev>
-References: <452948@nixpkgs.nixlore.dev> <452948.patch.237b3cb5ce61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pro-office-calculator: move to by-name, modernize, add maintainer
+Date: Sat, 18 Oct 2025 20:39:27 +0000
+Message-ID: <453003.rc2442593243@nixpkgs.nixlore.dev>
+In-Reply-To: <453003.rc2442579159@nixpkgs.nixlore.dev>
+References: <453003@nixpkgs.nixlore.dev> <453003.rc2442579159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452948#discussion_r2442592749
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453003#discussion_r2442593243
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -421,6 +421,11 @@ Check that two paths have the same contents.
->  
->  : A message that is printed last if the file system object contents at the two paths don't match exactly.
->  
-> +`checkMetadata` (boolean)
+> diff --git a/pkgs/by-name/pr/pro-office-calculator/package.nix b/pkgs/by-name/pr/pro-office-calculator/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
 > +
-> +: Whether to fail on metadata differences, such as permissions or ownership.
-> +  Defaults to `true`.
+> +  nativeBuildInputs = [
+> +    cmake
+> +    qt5.wrapQtAppsHook
+> +  ];
+> +
+> +  meta = {
+> +    description = "Completely normal office calculator";
 
-Maybe this should default to `stdenv.hostPlatform.isLinux`? Based on your constant usage of it and the justified reasoning in the commit message.
+@Sigmanificient Not my choice, but it is what it is ahahaha
+That is the official description though, any suggestions? I do wonder if people have downloaded it without knowing it is a game... Pure evil.
