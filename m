@@ -1,12 +1,12 @@
 From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl.pkgs.Test2Harness: doCheck = false when building native musl/llvm
-Date: Sat, 18 Oct 2025 13:03:35 +0000
-Message-ID: <451665.rc2442415387@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 13:10:52 +0000
+Message-ID: <451665.rc2442417509@nixpkgs.nixlore.dev>
 In-Reply-To: <451665.rc2441735240@nixpkgs.nixlore.dev>
 References: <451665@nixpkgs.nixlore.dev> <451665.rc2441735240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451665#discussion_r2442415387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451665#discussion_r2442417509
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    doCheck =
 > +      !stdenv.hostPlatform.isRiscV && (stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isGnu);
 
-I can't make it fail with tests on this branch now.. hmm
+It would appear this isn't necessary anymore, it somehow got silently fixed in staging-next :D
