@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] tutanota-desktop: 309.250918.1 -> 310.251008.0
-Date: Sat, 18 Oct 2025 11:15:20 +0000
-Message-ID: <453195.patch.643c96dda1d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] victoriametrics: 1.119.0 -> 1.120.0
+Date: Sat, 18 Oct 2025 11:15:21 +0000
+Message-ID: <453195.patch.81d74e1200d7@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/643c96dda1d1707042f2536e1f9f2cc312a54645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/81d74e1200d71814526ed28fbfe59e51e31e424d
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d3b4b9e3e73486146269a70f933477643a38ca0)
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.120.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.119.0...v1.120.0
+
+(cherry picked from commit 7891319ca81736c66ebd56d1d95a6941f74c5096)
 ---
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 6fd57f44cd3a..868761c34c7d 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index 5d9cd54783a6..ce2dbc4b2cc1 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -14,13 +14,13 @@
  
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "309.250918.1";
-+  version = "310.251008.0";
+ buildGoModule (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.119.0";
++  version = "1.120.0";
  
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-cL9Q2d7U31nhrhR6oHLwlb/HJB/GfJDeH0G6JN+fIjY=";
-+    hash = "sha256-HMwfSMEEP3+CWSiThiEGbCkLiKndmLyt4KIZ4fPHCxM=";
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Gc3B3JmTbINdPJ8PIhcuQhFD+FoxNOskoBEcDoMAUUk=";
++    hash = "sha256-tU3rRdYpP0uO0SeIuYarHwJu80m/iRVbYtlbON1WeSQ=";
    };
  
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+   vendorHash = null;
