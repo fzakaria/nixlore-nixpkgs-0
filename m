@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylacus: 1.18.0 -> 1.19.0
-Date: Sat, 18 Oct 2025 06:25:50 +0000
-Message-ID: <453026.merged.1760768750@nixpkgs.nixlore.dev>
-In-Reply-To: <453026@nixpkgs.nixlore.dev>
-References: <453026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Love darwin fix updated
+Date: Sat, 18 Oct 2025 06:32:33 +0000
+Message-ID: <452982.c3417889818@nixpkgs.nixlore.dev>
+In-Reply-To: <452982@nixpkgs.nixlore.dev>
+References: <452982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452982#issuecomment-3417889818
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5228fdafb5d4052336660bdfb0480264375539c4.
+Does this switch from LuaJIT to Lua 5.1 on Linux?
