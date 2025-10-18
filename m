@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ilaumjd" <ilaumjd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.policy-sentry: 0.14.0 -> 0.14.1
-Date: Sat, 18 Oct 2025 09:03:14 +0000
-Message-ID: <452588.c3418062567@nixpkgs.nixlore.dev>
-In-Reply-To: <452588@nixpkgs.nixlore.dev>
-References: <452588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openstep-parser: 2.0.1 -> 2.0.3
+Date: Sat, 18 Oct 2025 09:26:04 +0000
+Message-ID: <452702.c3418104932@nixpkgs.nixlore.dev>
+In-Reply-To: <452702@nixpkgs.nixlore.dev>
+References: <452702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452588#issuecomment-3418062567
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452702#issuecomment-3418104932
+X-GitHub-Login: ilaumjd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Relicensed to MIT?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452588`
-Commit: `f85f52f9f4798a9928959454b07546398247e805`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- checkov
-- checkov.dist
-- python312Packages.cloudsplaining
-- python312Packages.cloudsplaining.dist
-- python312Packages.policy-sentry
-- python312Packages.policy-sentry.dist
-- python313Packages.cloudsplaining
-- python313Packages.cloudsplaining.dist
-- python313Packages.policy-sentry
-- python313Packages.policy-sentry.dist
+It is BSD-2 right?
