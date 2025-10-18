@@ -1,17 +1,15 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: 4.39.12 -> 4.39.16
-Date: Sat, 18 Oct 2025 07:30:43 +0000
-Message-ID: <452392.r3352717413@nixpkgs.nixlore.dev>
-In-Reply-To: <452392@nixpkgs.nixlore.dev>
-References: <452392@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: audit-i686-unknown-linux-gnu-4.1.2-unstable
+Date: Sat, 18 Oct 2025 07:36:24 +0000
+Message-ID: <452179.c3417943451@nixpkgs.nixlore.dev>
+In-Reply-To: <452179@nixpkgs.nixlore.dev>
+References: <452179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452392#pullrequestreview-3352717413
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452179#issuecomment-3417943451
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicomem <nicomem@users.noreply.github.com>
+Builds after updating to new nixpkgs version.
