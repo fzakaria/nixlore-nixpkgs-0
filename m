@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 2.12.0 -> 2.13.2
-Date: Sat, 18 Oct 2025 15:08:18 +0000
-Message-ID: <453178.r3353624995@nixpkgs.nixlore.dev>
-In-Reply-To: <453178@nixpkgs.nixlore.dev>
-References: <453178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helix-health: init at 1.0.3
+Date: Sat, 18 Oct 2025 15:09:29 +0000
+Message-ID: <453245.c3418554548@nixpkgs.nixlore.dev>
+In-Reply-To: <453245@nixpkgs.nixlore.dev>
+References: <453245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453178#pullrequestreview-3353624995
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453245#issuecomment-3418554548
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Change your PR title: `helix-health: init at 1.0.2`
