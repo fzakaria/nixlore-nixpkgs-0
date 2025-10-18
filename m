@@ -1,83 +1,55 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grayjay: 10 -> 12
-Date: Sat, 18 Oct 2025 05:45:28 +0000
-Message-ID: <453129.c3417835218@nixpkgs.nixlore.dev>
-In-Reply-To: <453129@nixpkgs.nixlore.dev>
-References: <453129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytest-asyncio_0_21: drop
+Date: Sat, 18 Oct 2025 05:53:20 +0000
+Message-ID: <453130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453129#issuecomment-3417835218
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453130
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't get this to build. Assumedly I've missed something somewhere in the upgrade process @samfundev 
+depends on #453119 and #453121
 
-```
-error: Cannot build '/nix/store/nwc9nqirbqdh3m46qhi81w1m14xxpjmw-grayjay-11.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/9rg6f0ldbv96zlcg4dz768zc3lmd01b0-grayjay-11
-       Last 24 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/dw9m4083q9k8ipdhlrig8iwygm79mcfy-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: configureNuget
-       > The template "NuGet Config" was created successfully.
-       >
-       > Processing post-creation actions...
-       >
-       >
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Executing dotnetConfigureHook
-       >   Determining projects to restore...
-       >   Skipping project "/build/source/Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj" because it was not found.
-       >   Skipping project "/build/source/FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj" because it was not found.
-       >   Skipping project "/build/source/SyncServer/SyncClient/SyncClient.csproj" because it was not found.
-       >   Skipping project "/build/source/SyncServer/SyncShared/SyncShared.csproj" because it was not found.
-       >   Skipping project "/build/source/Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj" because it was not found.
-       >   Skipping project "/build/source/FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj" because it was not found.
-       >   Skipping project "/build/source/SyncServer/SyncClient/SyncClient.csproj" because it was not found.
-       >   Skipping project "/build/source/SyncServer/SyncShared/SyncShared.csproj" because it was not found.
-       > /build/source/Grayjay.ClientServer/Grayjay.ClientServer.csproj : error NU1101: Unable to find package FCastSenderSDKDotnet. No packages exist with this id in source(s): _nix
-       >   Failed to restore /build/source/Grayjay.ClientServer/Grayjay.ClientServer.csproj (in 113 ms).
-       For full logs, run:
-         nix log /nix/store/nwc9nqirbqdh3m46qhi81w1m14xxpjmw-grayjay-11.drv
-```
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Attempting to generate and run fetch-deps also fails.
-`./result`
-```
-Running phase: unpackPhase
-unpacking source archive /nix/store/dw9m4083q9k8ipdhlrig8iwygm79mcfy-source
-source root is source
-Running phase: patchPhase
-Running phase: configureNuget
-The template "NuGet Config" was created successfully.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Processing post-creation actions...
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
+---
 
+Add a :+1: [reaction] to [pull requests you find important].
 
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-Executing dotnetConfigureHook
-  Determining projects to restore...
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/SyncServer/SyncClient/SyncClient.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/SyncServer/SyncShared/SyncShared.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/SyncServer/SyncClient/SyncClient.csproj" because it was not found.
-  Skipping project "/tmp/fetch-deps-grayjay-11.s0EQTu/source/SyncServer/SyncShared/SyncShared.csproj" because it was not found.
-  Restored /tmp/fetch-deps-grayjay-11.s0EQTu/source/Grayjay.ClientServer/Grayjay.ClientServer.csproj (in 641 ms).
-MSBUILD : error MSB1009: Project file does not exist.
-Switch: Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-and running `nix-update -u grayjay` just hangs indefinitely
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453130
+base-commit: ffef919861bf00e40a1a61a479e8f21c27e011b3
