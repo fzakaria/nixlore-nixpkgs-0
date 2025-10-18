@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {catala,catala-lsp,catala-format}: Init at 1.0.0
-Date: Sat, 18 Oct 2025 01:31:46 +0000
-Message-ID: <451934.rc2441510435@nixpkgs.nixlore.dev>
-In-Reply-To: <451934.patch.eb9af1c1c674@nixpkgs.nixlore.dev>
-References: <451934@nixpkgs.nixlore.dev> <451934.patch.eb9af1c1c674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unearth: 0.17.5 -> 0.18.0
+Date: Sat, 18 Oct 2025 01:50:22 +0000
+Message-ID: <451731.c3417693449@nixpkgs.nixlore.dev>
+In-Reply-To: <451731@nixpkgs.nixlore.dev>
+References: <451731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451934#discussion_r2441510435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451731#issuecomment-3417693449
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catala/package.nix b/pkgs/by-name/ca/catala/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    nodejs
-> +    python3
-> +    pandoc
-> +    z3
-> +    ninja
-> +  ];
-> +
-> +  buildInputs = [
-
-We should probably use a strategic with here
+https://github.com/frostming/unearth/releases/tag/0.18.1 released
