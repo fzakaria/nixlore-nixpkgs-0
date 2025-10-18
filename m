@@ -1,279 +1,163 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] sonic-lineup: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:49 +0000
-Message-ID: <453254.patch.df6943d363b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] noson: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:50 +0000
+Message-ID: <453254.patch.279844bb6eda@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/df6943d363b3306bec609a2116ddca0576769707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/279844bb6eda14e1a295b329b1e53ba295f861ce
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/sonic-lineup/default.nix            | 97 -------------------
- .../audio/sonic-lineup/match-vamp.patch       | 11 ---
- pkgs/by-name/so/sonic-lineup/match-vamp.patch | 11 +++
- pkgs/by-name/so/sonic-lineup/package.nix      | 97 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 108 insertions(+), 110 deletions(-)
- delete mode 100644 pkgs/applications/audio/sonic-lineup/default.nix
- delete mode 100644 pkgs/applications/audio/sonic-lineup/match-vamp.patch
- create mode 100644 pkgs/by-name/so/sonic-lineup/match-vamp.patch
- create mode 100644 pkgs/by-name/so/sonic-lineup/package.nix
+ pkgs/applications/audio/noson/default.nix | 60 -----------------------
+ pkgs/by-name/no/noson/package.nix         | 56 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 56 insertions(+), 62 deletions(-)
+ delete mode 100644 pkgs/applications/audio/noson/default.nix
+ create mode 100644 pkgs/by-name/no/noson/package.nix
 
-diff --git a/pkgs/applications/audio/sonic-lineup/default.nix b/pkgs/applications/audio/sonic-lineup/default.nix
+diff --git a/pkgs/applications/audio/noson/default.nix b/pkgs/applications/audio/noson/default.nix
 deleted file mode 100644
-index 6d41c1cb7abb..000000000000
---- a/pkgs/applications/audio/sonic-lineup/default.nix
+index 5524638023c3..000000000000
+--- a/pkgs/applications/audio/noson/default.nix
 +++ /dev/null
-@@ -1,97 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
--  fetchpatch2,
--  alsa-lib,
--  boost,
--  bzip2,
--  fftw,
--  fftwFloat,
--  libfishsound,
--  libid3tag,
--  liblo,
--  libmad,
--  liboggz,
+-  lib,
+-  fetchFromGitHub,
+-  cmake,
+-  flac,
 -  libpulseaudio,
--  libsamplerate,
--  libsndfile,
--  lrdf,
--  opusfile,
--  portaudio,
--  rubberband,
--  serd,
--  sord,
--  capnproto,
+-  qtbase,
+-  qtgraphicaleffects,
+-  qtquickcontrols2,
+-  qtwayland,
 -  wrapQtAppsHook,
--  pkg-config,
--  libjack2,
+-  makeWrapper,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "sonic-lineup";
--  version = "1.1";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "noson";
+-  version = "5.6.13";
 -
--  src = fetchurl {
--    url = "https://code.soundsoftware.ac.uk/attachments/download/2765/${pname}-${version}.tar.gz";
--    sha256 = "0k45k9fawcm4s5yy05x00pgww7j8m7k2cxcc7g0fn9vqy7vcbq9h";
+-  src = fetchFromGitHub {
+-    owner = "janbar";
+-    repo = "noson-app";
+-    rev = finalAttrs.version;
+-    hash = "sha256-XJBkPhyDPeyVrcY5Q5W9LtESuVxcbcQ8JoyOzKg+0NU=";
 -  };
 -
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/sonic-visualiser/svcore/commit/5a7b517e43b7f0b3f03b7fc3145102cf4e5b0ffc.patch";
--      stripLen = 1;
--      extraPrefix = "svcore/";
--      sha256 = "sha256-DOCdQqCihkR0g/6m90DbJxw00QTpyVmFzCxagrVWKiI=";
--    })
--    ./match-vamp.patch
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-    makeWrapper
 -  ];
 -
 -  buildInputs = [
--    alsa-lib
--    boost
--    bzip2
--    fftw
--    fftwFloat
--    libfishsound
--    libid3tag
--    liblo
--    libmad
--    liboggz
+-    flac
 -    libpulseaudio
--    libsamplerate
--    libsndfile
--    lrdf
--    opusfile
--    portaudio
--    rubberband
--    serd
--    sord
--    capnproto
--    libjack2
+-    qtbase
+-    qtgraphicaleffects
+-    qtquickcontrols2
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    qtwayland
 -  ];
 -
--  nativeBuildInputs = [
--    capnproto # capnp
--    pkg-config
--    wrapQtAppsHook
--  ];
+-  # wrapQtAppsHook doesn't automatically find noson-gui
+-  dontWrapQtApps = true;
 -
--  strictDeps = true;
--
--  enableParallelBuilding = true;
--
--  # comment out the tests
--  preConfigure = ''
--    sed -i 's/sub_test_svcore_/#sub_test_svcore_/' sonic-lineup.pro
+-  preFixup = ''
+-    wrapProgram "$out/bin/noson-app" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
+-    wrapQtApp "$out/lib/noson/noson-gui"
 -  '';
 -
 -  meta = with lib; {
--    description = "Comparative visualisation of related audio recordings";
--    mainProgram = "sonic-lineup";
--    homepage = "https://www.sonicvisualiser.org/sonic-lineup/";
--    license = licenses.gpl2Plus;
--    maintainers = [ maintainers.vandenoever ];
--    platforms = platforms.linux;
+-    description = "SONOS controller for Linux (and macOS)";
+-    homepage = "https://janbar.github.io/noson-app/";
+-    mainProgram = "noson-app";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = [ licenses.gpl3Only ];
+-    maintainers = with maintainers; [ callahad ];
 -  };
--}
-diff --git a/pkgs/applications/audio/sonic-lineup/match-vamp.patch b/pkgs/applications/audio/sonic-lineup/match-vamp.patch
-deleted file mode 100644
-index 03e9b54acd94..000000000000
---- a/pkgs/applications/audio/sonic-lineup/match-vamp.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/match/src/FullDTW.h
--+++ b/match/src/FullDTW.h
--@@ -83,7 +83,7 @@
--      * against the best-matching subsequence of s1; otherwise it is
--      * against the whole of s1.
--      */
---    std::vector<size_t> align(const featureseq_t &s1,
--+    std::vector<std::size_t> align(const featureseq_t &s1,
--                               const featureseq_t &s2);
-- 
-- private:
-diff --git a/pkgs/by-name/so/sonic-lineup/match-vamp.patch b/pkgs/by-name/so/sonic-lineup/match-vamp.patch
+-})
+diff --git a/pkgs/by-name/no/noson/package.nix b/pkgs/by-name/no/noson/package.nix
 new file mode 100644
-index 000000000000..03e9b54acd94
+index 000000000000..40f0228dfd96
 --- /dev/null
-+++ b/pkgs/by-name/so/sonic-lineup/match-vamp.patch
-@@ -0,0 +1,11 @@
-+--- a/match/src/FullDTW.h
-++++ b/match/src/FullDTW.h
-+@@ -83,7 +83,7 @@
-+      * against the best-matching subsequence of s1; otherwise it is
-+      * against the whole of s1.
-+      */
-+-    std::vector<size_t> align(const featureseq_t &s1,
-++    std::vector<std::size_t> align(const featureseq_t &s1,
-+                               const featureseq_t &s2);
-+ 
-+ private:
-diff --git a/pkgs/by-name/so/sonic-lineup/package.nix b/pkgs/by-name/so/sonic-lineup/package.nix
-new file mode 100644
-index 000000000000..4a95a4a89b96
---- /dev/null
-+++ b/pkgs/by-name/so/sonic-lineup/package.nix
-@@ -0,0 +1,97 @@
++++ b/pkgs/by-name/no/noson/package.nix
+@@ -0,0 +1,56 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
-+  fetchpatch2,
-+  alsa-lib,
-+  boost,
-+  bzip2,
-+  fftw,
-+  fftwFloat,
-+  libfishsound,
-+  libid3tag,
-+  liblo,
-+  libmad,
-+  liboggz,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  flac,
 +  libpulseaudio,
-+  libsamplerate,
-+  libsndfile,
-+  lrdf,
-+  opusfile,
-+  portaudio,
-+  rubberband,
-+  serd,
-+  sord,
-+  capnproto,
-+  pkg-config,
-+  libjack2,
 +  libsForQt5,
++  makeWrapper,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "sonic-lineup";
-+  version = "1.1";
++  pname = "noson";
++  version = "5.6.13";
 +
-+  src = fetchurl {
-+    url = "https://code.soundsoftware.ac.uk/attachments/download/2765/sonic-lineup-${finalAttrs.version}.tar.gz";
-+    sha256 = "0k45k9fawcm4s5yy05x00pgww7j8m7k2cxcc7g0fn9vqy7vcbq9h";
++  src = fetchFromGitHub {
++    owner = "janbar";
++    repo = "noson-app";
++    tag = finalAttrs.version;
++    hash = "sha256-XJBkPhyDPeyVrcY5Q5W9LtESuVxcbcQ8JoyOzKg+0NU=";
 +  };
 +
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/sonic-visualiser/svcore/commit/5a7b517e43b7f0b3f03b7fc3145102cf4e5b0ffc.patch";
-+      stripLen = 1;
-+      extraPrefix = "svcore/";
-+      sha256 = "sha256-DOCdQqCihkR0g/6m90DbJxw00QTpyVmFzCxagrVWKiI=";
-+    })
-+    ./match-vamp.patch
++  nativeBuildInputs = [
++    cmake
++    libsForQt5.wrapQtAppsHook
++    makeWrapper
 +  ];
 +
 +  buildInputs = [
-+    alsa-lib
-+    boost
-+    bzip2
-+    fftw
-+    fftwFloat
-+    libfishsound
-+    libid3tag
-+    liblo
-+    libmad
-+    liboggz
++    flac
 +    libpulseaudio
-+    libsamplerate
-+    libsndfile
-+    lrdf
-+    opusfile
-+    portaudio
-+    rubberband
-+    serd
-+    sord
-+    capnproto
-+    libjack2
++    libsForQt5.qtbase
++    libsForQt5.qtgraphicaleffects
++    libsForQt5.qtquickcontrols2
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libsForQt5.qtwayland
 +  ];
 +
-+  nativeBuildInputs = [
-+    capnproto # capnp
-+    pkg-config
-+    libsForQt5.wrapQtAppsHook
-+  ];
++  # wrapQtAppsHook doesn't automatically find noson-gui
++  dontWrapQtApps = true;
 +
-+  strictDeps = true;
-+
-+  enableParallelBuilding = true;
-+
-+  # comment out the tests
-+  preConfigure = ''
-+    sed -i 's/sub_test_svcore_/#sub_test_svcore_/' sonic-lineup.pro
++  preFixup = ''
++    wrapProgram "$out/bin/noson-app" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
++    wrapQtApp "$out/lib/noson/noson-gui"
 +  '';
 +
 +  meta = {
-+    description = "Comparative visualisation of related audio recordings";
-+    mainProgram = "sonic-lineup";
-+    homepage = "https://www.sonicvisualiser.org/sonic-lineup/";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ vandenoever ];
-+    platforms = lib.platforms.linux;
++    description = "SONOS controller for Linux (and macOS)";
++    homepage = "https://janbar.github.io/noson-app/";
++    mainProgram = "noson-app";
++    platforms = with lib.platforms; linux ++ darwin;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ callahad ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ede4d86314a..b1789e640bd5 100644
+index b1789e640bd5..c5e06085ea7e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12467,8 +12467,6 @@ with pkgs;
+@@ -11403,8 +11403,6 @@ with pkgs;
  
-   socialscan = with python3.pkgs; toPythonApplication socialscan;
+   mt32emu-qt = libsForQt5.callPackage ../applications/audio/munt/mt32emu-qt.nix { };
  
--  sonic-lineup = libsForQt5.callPackage ../applications/audio/sonic-lineup { };
+-  noson = libsForQt5.callPackage ../applications/audio/noson { };
 -
-   sonic-visualiser = libsForQt5.callPackage ../applications/audio/sonic-visualiser { };
+   pass2csv = python3Packages.callPackage ../tools/security/pass2csv { };
  
-   squeezelite-pulse = callPackage ../by-name/sq/squeezelite/package.nix {
+   pinboard = with python3Packages; toPythonApplication pinboard;
