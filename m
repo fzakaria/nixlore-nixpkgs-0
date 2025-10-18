@@ -1,17 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: split out dev and man outputs
-Date: Sat, 18 Oct 2025 20:14:27 +0000
-Message-ID: <450868.r3353761606@nixpkgs.nixlore.dev>
-In-Reply-To: <450868@nixpkgs.nixlore.dev>
-References: <450868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legendary-gl: move to by-name, modernize
+Date: Sat, 18 Oct 2025 22:57:40 +0000
+Message-ID: <451006.rc2442672499@nixpkgs.nixlore.dev>
+In-Reply-To: <451006.patch.ac0da8e80f9e@nixpkgs.nixlore.dev>
+References: <451006@nixpkgs.nixlore.dev> <451006.patch.ac0da8e80f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450868#pullrequestreview-3353761606
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451006#discussion_r2442672499
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/le/legendary-gl/package.nix b/pkgs/by-name/le/legendary-gl/package.nix
+> @@ -2,13 +2,10 @@
+> [...]
+> +  python3Packages,
+>  }:
+>  
+> -buildPythonApplication {
+> +python3Packages.buildPythonApplication {
+>    pname = "legendary-gl"; # Name in pypi
+>    version = "0.20.34";
+>    format = "setuptools";
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+```suggestion
+  pyproject = true;
+```
+
+and add `build-system = [ setuptools ];`
