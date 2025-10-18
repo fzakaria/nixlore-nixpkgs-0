@@ -1,19 +1,27 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 5.1.1 -> 5.1.2
-Date: Sat, 18 Oct 2025 14:31:09 +0000
-Message-ID: <453213.r3353608620@nixpkgs.nixlore.dev>
-In-Reply-To: <453213@nixpkgs.nixlore.dev>
-References: <453213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/utils: Add support for LoadCredential= with genJqSecretsReplacementSnippet
+Date: Sat, 18 Oct 2025 14:32:57 +0000
+Message-ID: <453185.rc2442446032@nixpkgs.nixlore.dev>
+In-Reply-To: <453185.rc2442349401@nixpkgs.nixlore.dev>
+References: <453185@nixpkgs.nixlore.dev> <453185.rc2442349401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453213#pullrequestreview-3353608620
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453185#discussion_r2442446032
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -330,12 +352,12 @@ let
+> [...]
+> -    genJqSecretsReplacementSnippet' =
+> -      attr: set: output:
+> +    genJqSecretsReplacementSnippet =
+> +      {
+> +        attr ? "_secret",
+> +        loadCredential ? false,
+> +      }:
+> +      set: output:
 
-Tested with my 80HE
-
-Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
+I think having only the configuration in an attrset is a common pattern. This is good as is.
