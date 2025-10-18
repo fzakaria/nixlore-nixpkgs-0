@@ -1,15 +1,15 @@
 From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-code: 2.0.17 -> 2.0.21
-Date: Sat, 18 Oct 2025 09:16:33 +0000
-Message-ID: <452941.c3418088574@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 09:16:41 +0000
+Message-ID: <452941.closed.1760779001@nixpkgs.nixlore.dev>
 In-Reply-To: <452941@nixpkgs.nixlore.dev>
 References: <452941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452941#issuecomment-3418088574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452941
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #453170
+Closed without merging.
