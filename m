@@ -1,139 +1,148 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] libmt32emu: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:38 +0000
-Message-ID: <453254.patch.6697b0592656@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] mt32emu-smf2wav: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:39 +0000
+Message-ID: <453254.patch.a816199c3faf@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/6697b05926566fc88ae8365549c5354e7128c07c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/a816199c3faf36ce00548ed305077124f0d4783a
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/munt/libmt32emu.nix | 46 ---------------------
- pkgs/by-name/li/libmt32emu/package.nix      | 46 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 46 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/applications/audio/munt/libmt32emu.nix
- create mode 100644 pkgs/by-name/li/libmt32emu/package.nix
+ .../audio/munt/mt32emu-smf2wav.nix            | 52 -------------------
+ pkgs/by-name/mt/mt32emu-smf2wav/package.nix   | 49 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 49 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/applications/audio/munt/mt32emu-smf2wav.nix
+ create mode 100644 pkgs/by-name/mt/mt32emu-smf2wav/package.nix
 
-diff --git a/pkgs/applications/audio/munt/libmt32emu.nix b/pkgs/applications/audio/munt/libmt32emu.nix
+diff --git a/pkgs/applications/audio/munt/mt32emu-smf2wav.nix b/pkgs/applications/audio/munt/mt32emu-smf2wav.nix
 deleted file mode 100644
-index 6d42712f4c8c..000000000000
---- a/pkgs/applications/audio/munt/libmt32emu.nix
+index a32c76f77ba2..000000000000
+--- a/pkgs/applications/audio/munt/mt32emu-smf2wav.nix
 +++ /dev/null
-@@ -1,46 +0,0 @@
+@@ -1,52 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  cmake,
+-  glib,
+-  libmt32emu,
+-  pkg-config,
 -}:
 -
+-let
+-  char2underscore = char: str: lib.replaceStrings [ char ] [ "_" ] str;
+-in
 -stdenv.mkDerivation rec {
--  pname = "libmt32emu";
--  version = "2.7.2";
+-  pname = "mt32emu-smf2wav";
+-  version = "1.9.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "munt";
 -    repo = "munt";
--    rev = "${pname}_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-wXIvdGoup/AOQggkeXvtbi3pXhyKUKWmyt/ZbGzufds=";
+-    rev = "${char2underscore "-" pname}_${char2underscore "." version}";
+-    sha256 = "sha256-XGds9lDfSiY0D8RhYG4TGyjYEVvVYuAfNSv9+VxiJEs=";
 -  };
 -
--  outputs = [
--    "out"
--    "dev"
--  ];
+-  postPatch = ''
+-    sed -i -e '/add_subdirectory(mt32emu)/d' CMakeLists.txt
+-  '';
 -
 -  nativeBuildInputs = [
 -    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    libmt32emu
+-    glib
 -  ];
 -
 -  cmakeFlags = [
--    "-Dmunt_WITH_MT32EMU_SMF2WAV=OFF"
 -    "-Dmunt_WITH_MT32EMU_QT=OFF"
+-    "-Dmunt_WITH_MT32EMU_SMF2WAV=ON"
 -  ];
--
--  postFixup = ''
--    substituteInPlace "$dev"/lib/pkgconfig/mt32emu.pc \
--      --replace '=''${exec_prefix}//' '=/' \
--      --replace "$dev/$dev/" "$dev/"
--  '';
 -
 -  meta = with lib; {
 -    homepage = "https://munt.sourceforge.net/";
--    description = "Library to emulate Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
--    license = with licenses; [ lgpl21Plus ];
+-    description = "Produces a WAVE file from a Standard MIDI file (SMF)";
+-    mainProgram = "mt32emu-smf2wav";
+-    license = with licenses; [ gpl3Plus ];
 -    maintainers = with maintainers; [ OPNA2608 ];
--    platforms = platforms.unix; # Not tested on ReactOS yet :)
+-    platforms = platforms.all;
 -  };
 -}
-diff --git a/pkgs/by-name/li/libmt32emu/package.nix b/pkgs/by-name/li/libmt32emu/package.nix
+diff --git a/pkgs/by-name/mt/mt32emu-smf2wav/package.nix b/pkgs/by-name/mt/mt32emu-smf2wav/package.nix
 new file mode 100644
-index 000000000000..e01401581474
+index 000000000000..ea3bd25ef941
 --- /dev/null
-+++ b/pkgs/by-name/li/libmt32emu/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/mt/mt32emu-smf2wav/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
++  glib,
++  libmt32emu,
++  pkg-config,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libmt32emu";
-+  version = "2.7.2";
++  pname = "mt32emu-smf2wav";
++  version = "1.9.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "munt";
 +    repo = "munt";
-+    tag = "libmt32emu_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-+    hash = "sha256-wXIvdGoup/AOQggkeXvtbi3pXhyKUKWmyt/ZbGzufds=";
++    rev = "mt32emu_smf2wav_${lib.replaceString "." "_" finalAttrs.version}";
++    sha256 = "sha256-XGds9lDfSiY0D8RhYG4TGyjYEVvVYuAfNSv9+VxiJEs=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
++  postPatch = ''
++    sed -i -e '/add_subdirectory(mt32emu)/d' CMakeLists.txt
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libmt32emu
++    glib
 +  ];
 +
 +  cmakeFlags = [
-+    "-Dmunt_WITH_MT32EMU_SMF2WAV=OFF"
 +    "-Dmunt_WITH_MT32EMU_QT=OFF"
++    "-Dmunt_WITH_MT32EMU_SMF2WAV=ON"
 +  ];
-+
-+  postFixup = ''
-+    substituteInPlace "$dev"/lib/pkgconfig/mt32emu.pc \
-+      --replace '=''${exec_prefix}//' '=/' \
-+      --replace "$dev/$dev/" "$dev/"
-+  '';
 +
 +  meta = {
 +    homepage = "https://munt.sourceforge.net/";
-+    description = "Library to emulate Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
-+    license = with lib.licenses; [ lgpl21Plus ];
++    description = "Produces a WAVE file from a Standard MIDI file (SMF)";
++    mainProgram = "mt32emu-smf2wav";
++    license = with lib.licenses; [ gpl3Plus ];
 +    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    platforms = lib.platforms.unix; # Not tested on ReactOS yet :)
++    platforms = lib.platforms.all;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb44eb97812c..8abee87bb687 100644
+index 8abee87bb687..f0401cffebfb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11407,8 +11407,6 @@ with pkgs;
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-   };
+@@ -11409,8 +11409,6 @@ with pkgs;
  
--  libmt32emu = callPackage ../applications/audio/munt/libmt32emu.nix { };
--
    mt32emu-qt = libsForQt5.callPackage ../applications/audio/munt/mt32emu-qt.nix { };
  
-   mt32emu-smf2wav = callPackage ../applications/audio/munt/mt32emu-smf2wav.nix { };
+-  mt32emu-smf2wav = callPackage ../applications/audio/munt/mt32emu-smf2wav.nix { };
+-
+   noson = libsForQt5.callPackage ../applications/audio/noson { };
+ 
+   pass2csv = python3Packages.callPackage ../tools/security/pass2csv { };
