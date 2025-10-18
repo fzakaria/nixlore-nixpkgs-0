@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510171 -> 0.1.202510181
-Date: Sat, 18 Oct 2025 09:02:08 +0000
-Message-ID: <453164.c3418060059@nixpkgs.nixlore.dev>
-In-Reply-To: <453164@nixpkgs.nixlore.dev>
-References: <453164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: Trim trailing newline from secretSettings file contents
+Date: Sat, 18 Oct 2025 09:15:38 +0000
+Message-ID: <453162.c3418086498@nixpkgs.nixlore.dev>
+In-Reply-To: <453162@nixpkgs.nixlore.dev>
+References: <453162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453164#issuecomment-3418060059
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453162#issuecomment-3418086498
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'd vote to pivot to `utils.genJqSecretsReplacementSnippet` which I mentioned in the linked PR. This already has the correct behavior and before 25.11 releases we still have the option to switch without causing major breakage.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453164`
-Commit: `d3d93c122dfa6ef4a6ccfb0a98ed7284b3b75b61`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+Unfortunately I haven't had the time to create a sibling script to generate the LoadCredentials stuff yet
