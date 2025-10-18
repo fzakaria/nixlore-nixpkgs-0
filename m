@@ -1,15 +1,17 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hydrus: 631 -> 643, add maintainer KunyaKud
-Date: Sat, 18 Oct 2025 22:42:43 +0000
-Message-ID: <453324.r3353838706@nixpkgs.nixlore.dev>
-In-Reply-To: <453324@nixpkgs.nixlore.dev>
-References: <453324@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 22:43:45 +0000
+Message-ID: <453324.rc2442651133@nixpkgs.nixlore.dev>
+In-Reply-To: <453324.rc2442625812@nixpkgs.nixlore.dev>
+References: <453324@nixpkgs.nixlore.dev> <453324.rc2442625812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453324#pullrequestreview-3353838706
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453324#discussion_r2442651133
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your warm welcome! I have gone ahead and bumped `hydrus` to latest.
+> diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
+
+Oh, perfect!
