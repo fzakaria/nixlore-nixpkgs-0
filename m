@@ -1,69 +1,199 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raffi: 0.8.2 -> 0.9.0
-Date: Sat, 18 Oct 2025 05:31:35 +0000
-Message-ID: <453123.patch.4acf339a5d00@nixpkgs.nixlore.dev>
-In-Reply-To: <453123@nixpkgs.nixlore.dev>
-References: <453123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: patch trigger paths
+Date: Sat, 18 Oct 2025 05:31:37 +0000
+Message-ID: <453115.c3417826613@nixpkgs.nixlore.dev>
+In-Reply-To: <453115@nixpkgs.nixlore.dev>
+References: <453115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453123/commits/4acf339a5d00d020c058528b9f2b4911878a44ab
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453115#issuecomment-3417826613
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chmouel/raffi/compare/v0.8.2...v0.9.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/chmouel/raffi/releases/tag/v0.9.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453115`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18611058372
+
 ---
- pkgs/by-name/ra/raffi/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
-index 815440dd5145..edebe08a30fe 100644
---- a/pkgs/by-name/ra/raffi/package.nix
-+++ b/pkgs/by-name/ra/raffi/package.nix
-@@ -7,23 +7,25 @@
-   additionalPrograms ? [ ],
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "raffi";
--  version = "0.8.2";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "chmouel";
-     repo = "raffi";
--    rev = "v${version}";
--    hash = "sha256-97gZZp2taX800Izhya4mYzS4PtCNCBbRnrn6cm1w8zY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k0NJEv76f33yd+mtCJ7bxzaT3UAn0TOaLC/HlzEXUyo=";
-   };
- 
--  cargoHash = "sha256-1n0JQdeExszuGFbpkBRT44eMov/x3BrIeofObdPNNdU=";
-+  cargoHash = "sha256-udXVIV6qDmpLR2QNF+/h69WNGbe7QRDD5YWQ3Sl5Ol0=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
-   ];
- 
-+  checkFlags = [ "--skip=tests::test_read_config_from_reader" ];
-+
-   postFixup = ''
-     wrapProgram $out/bin/raffi \
-       --prefix PATH : ${lib.makeBinPath ([ fuzzel ] ++ additionalPrograms)}
-@@ -32,10 +34,10 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Fuzzel launcher based on yaml configuration";
-     homepage = "https://github.com/chmouel/raffi";
--    changelog = "https://github.com/chmouel/raffi/releases/tag/v${version}";
-+    changelog = "https://github.com/chmouel/raffi/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [ asl20 ];
-     maintainers = with lib.maintainers; [ aos ];
-     mainProgram = "raffi";
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+  :x: 12 packages failed to build:
+
+- eloquent
+- fractal
+- streamcontroller
+- wemeet
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-luminous
+- xdg-desktop-portal-shana
+- xdg-desktop-portal-termfilechooser
+- xdg-desktop-portal-xapp
+- xdg-desktop-portal.installedTests
+
+  :white_check_mark: 38 packages built:
+
+- autenticacao-gov-pt-bin
+- cosmic-store
+- flatpak
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- flatpak.debug
+- flatpak.dev
+- flatpak.devdoc
+- flatpak.doc
+- flatpak.man
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- kdePackages.flatpak-kcm
+- kdePackages.flatpak-kcm.debug
+- kdePackages.flatpak-kcm.dev
+- kdePackages.flatpak-kcm.devtools
+- malcontent-ui
+- malcontent-ui.dev
+- malcontent-ui.lib
+- pantheon.appcenter
+- pantheon.elementary-greeter
+- pantheon.elementary-monitor
+- pantheon.elementary-onboarding
+- pantheon.sideload
+- pantheon.switchboard-plug-applications
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- vala-language-server
+- vscode-extensions.prince781.vala
+- warehouse
+
+---
+
+Error logs: `x86_64-linux`
+
+xdg-desktop-portal
+<pre>[26-27/27] 🌘 xdg-desktop-portal:integration / integration/usb                             24s
+[26-27/27] 🌑 xdg-desktop-portal:integration / integration/settings                        36s
+[26-27/27] 🌒 xdg-desktop-portal:integration / integration/usb                             26s
+[26-27/27] 🌓 xdg-desktop-portal:integration / integration/settings                        38s
+[26-27/27] 🌔 xdg-desktop-portal:integration / integration/usb                             28s
+26/27 xdg-desktop-portal:integration / integration/settings                 OK             40.16s
+[27/27] 🌕 xdg-desktop-portal:integration / integration/usb                                29s
+[27/27] 🌖 xdg-desktop-portal:integration / integration/usb                                29s
+27/27 xdg-desktop-portal:integration / integration/usb                      OK             30.47s
+
+Summary of Failures:
+
+10/27 xdg-desktop-portal:integration / integration/dynamiclauncher  FAIL            5.98s   exit status 1
+19/27 xdg-desktop-portal:integration / integration/notification     FAIL           32.76s   exit status 1
+
+Ok:                23
+Fail:              2
+Skipped:           2
+
+Full log written to /build/source/build/meson-logs/testlog.txt</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 12 packages failed to build:
+
+- eloquent
+- fractal
+- streamcontroller
+- wemeet
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-luminous
+- xdg-desktop-portal-shana
+- xdg-desktop-portal-termfilechooser
+- xdg-desktop-portal-xapp
+- xdg-desktop-portal.installedTests
+
+  :white_check_mark: 38 packages built:
+
+- autenticacao-gov-pt-bin
+- cosmic-store
+- flatpak
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- flatpak.debug
+- flatpak.dev
+- flatpak.devdoc
+- flatpak.doc
+- flatpak.man
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- kdePackages.flatpak-kcm
+- kdePackages.flatpak-kcm.debug
+- kdePackages.flatpak-kcm.dev
+- kdePackages.flatpak-kcm.devtools
+- malcontent-ui
+- malcontent-ui.dev
+- malcontent-ui.lib
+- pantheon.appcenter
+- pantheon.elementary-greeter
+- pantheon.elementary-monitor
+- pantheon.elementary-onboarding
+- pantheon.sideload
+- pantheon.switchboard-plug-applications
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- vala-language-server
+- vscode-extensions.prince781.vala
+- warehouse
+
+---
+
+Error logs: `aarch64-linux`
+
+xdg-desktop-portal
+<pre>[26-27/27] 🌑 xdg-desktop-portal:integration / integration/usb                             14s
+[26-27/27] 🌒 xdg-desktop-portal:integration / integration/settings                        24s
+[26-27/27] 🌓 xdg-desktop-portal:integration / integration/usb                             16s
+[26-27/27] 🌔 xdg-desktop-portal:integration / integration/settings                        26s
+26/27 xdg-desktop-portal:integration / integration/settings                 OK             26.50s
+[27/27] 🌕 xdg-desktop-portal:integration / integration/usb                                17s
+[27/27] 🌖 xdg-desktop-portal:integration / integration/usb                                18s
+[27/27] 🌗 xdg-desktop-portal:integration / integration/usb                                19s
+27/27 xdg-desktop-portal:integration / integration/usb                      OK             20.52s
+
+Summary of Failures:
+
+10/27 xdg-desktop-portal:integration / integration/dynamiclauncher  FAIL            2.84s   exit status 1
+19/27 xdg-desktop-portal:integration / integration/notification     FAIL           21.76s   exit status 1
+
+Ok:                23
+Fail:              2
+Skipped:           2
+
+Full log written to /build/source/build/meson-logs/testlog.txt</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
