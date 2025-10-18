@@ -1,38 +1,22 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dislocker: 0.7.3 -> 0.7.3-unstable-2025-09-07
-Date: Sat, 18 Oct 2025 17:10:40 +0000
-Message-ID: <451778.r3353664142@nixpkgs.nixlore.dev>
-In-Reply-To: <451778@nixpkgs.nixlore.dev>
-References: <451778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba-wsdd: Add to Samba slice
+Date: Sat, 18 Oct 2025 18:19:54 +0000
+Message-ID: <451943.rc2442542987@nixpkgs.nixlore.dev>
+In-Reply-To: <451943.patch.62d418974321@nixpkgs.nixlore.dev>
+References: <451943@nixpkgs.nixlore.dev> <451943.patch.62d418974321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451778#pullrequestreview-3353664142
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451943#discussion_r2442542987
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/network-filesystems/samba-wsdd.nix b/nixos/modules/services/network-filesystems/samba-wsdd.nix
+> @@ -101,6 +101,7 @@ in
+>                                  ${lib.optionalString cfg.discovery "--discovery --listen '${cfg.listen}'"} \
+>                                  ${lib.escapeShellArgs cfg.extraOptions}
+>          '';
+> +        Slice = "system-samba.slice";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 451778`
-Commit: `ca4788621e326697de2f0bad02224022f854282f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dislocker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dislocker
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+Should this be hidden behind a conditional, so that it's not set when `system-samba.slice` doesn't exist?
