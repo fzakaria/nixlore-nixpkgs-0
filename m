@@ -1,48 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.thunar: 4.20.5 -> 4.20.6
-Date: Sat, 18 Oct 2025 04:24:29 +0000
-Message-ID: <453113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.thunar: 4.20.5 -> 4.20.6
+Date: Sat, 18 Oct 2025 04:24:30 +0000
+Message-ID: <453113.patch.23cee17542d4@nixpkgs.nixlore.dev>
+In-Reply-To: <453113@nixpkgs.nixlore.dev>
+References: <453113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453113/commits/23cee17542d45203b11044c5b926bc66b91f0d2d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.xfce.org/xfce/thunar/-/compare/thunar-4.20.5...thunar-4.20.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/453113
-base-commit: 3ff8577924c04705d19ab788a33cf3550b16002b
+ pkgs/desktops/xfce/core/thunar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
+index 583506b325df..1433a9e18a11 100644
+--- a/pkgs/desktops/xfce/core/thunar/default.nix
++++ b/pkgs/desktops/xfce/core/thunar/default.nix
+@@ -23,9 +23,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "thunar";
+-  version = "4.20.5";
++  version = "4.20.6";
+ 
+-  sha256 = "sha256-Q8gzXRR2ZO98rbHhxnf472d8rGOLqEv7WP6LDONRgS0=";
++  sha256 = "sha256-Ll1mJEkkxYGASWQ2z7GRiubNjggqeHXzgGSXQK+10qs=";
+ 
+   nativeBuildInputs = [
+     docbook_xsl
