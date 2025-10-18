@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.0 -> 2.32.1
-Date: Sat, 18 Oct 2025 14:21:55 +0000
-Message-ID: <452753.merged.1760797315@nixpkgs.nixlore.dev>
-In-Reply-To: <452753@nixpkgs.nixlore.dev>
-References: <452753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.full: drop
+Date: Sat, 18 Oct 2025 14:59:21 +0000
+Message-ID: <452708.c3418533543@nixpkgs.nixlore.dev>
+In-Reply-To: <452708@nixpkgs.nixlore.dev>
+References: <452708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452753
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452708#issuecomment-3418533543
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd7d699037d42d320e573d45022769c4d82539b7.
+I use that in devShells to build things that need Qt, when I'm not sure which Qt parts do I need or not.
+In other words, I've just been lazy. Let's drop it instead.
