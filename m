@@ -1,51 +1,47 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] alacritty-graphics: 0.15.0-graphics -> 0.16.0-graphics
-Date: Sat, 18 Oct 2025 07:00:18 +0000
-Message-ID: <453142.patch.70ce85815a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] alacritty: make sure to put the right values for the homepage and changelog
+Date: Sat, 18 Oct 2025 07:00:19 +0000
+Message-ID: <453142.patch.7a220f81fe72@nixpkgs.nixlore.dev>
 In-Reply-To: <453142@nixpkgs.nixlore.dev>
 References: <453142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453142/commits/70ce85815a0e962ceb7ec2bc92e2d7474a472ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453142/commits/7a220f81fe72a071d0312d23f14b4a54ef6ffe25
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ayosec/alacritty/compare/v0.15.0-graphics...v0.16.0-graphics
-
-Changelog: https://github.com/alacritty/alacritty/blob/v0.16.0-graphics/CHANGELOG.md
 ---
- pkgs/by-name/al/alacritty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/alacritty/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
-index e69ca9e4a765..f4d900bed9cd 100644
+index f4d900bed9cd..78fc353cda62 100644
 --- a/pkgs/by-name/al/alacritty/package.nix
 +++ b/pkgs/by-name/al/alacritty/package.nix
-@@ -44,7 +44,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alacritty";
--  version = if !withGraphics then "0.16.1" else "0.15.0-graphics";
-+  version = if !withGraphics then "0.16.1" else "0.16.0-graphics";
+@@ -144,7 +144,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src =
-     # by default we want the official package
-@@ -61,14 +61,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         owner = "ayosec";
-         repo = "alacritty";
-         tag = "v${finalAttrs.version}";
--        hash = "sha256-n8vO6Q4bzWLaOqg8YhZ+aLOtBBTQ9plKIEJHXq+hhnM=";
-+        hash = "sha256-JbsHozYMh7hFMAsu823IcVZTzvMEGQP+oKpUnlmM7Nk=";
-       };
- 
-   cargoHash =
-     if !withGraphics then
-       "sha256-OBhrd4q44LCUGnjDEedhrOuoSC2UFR90IKSQfEPY/Q4="
-     else
--      "sha256-UtxZFqU974N+YcHoEHifBjNSyaVuMvuc1clTDgUPuoQ=";
-+      "sha256-fsTs37w4CvYvFN8ZgWxMA2hmgW0hJcIvhLiuhYxs4+Y=";
- 
-   nativeBuildInputs = [
-     cmake
+   meta = {
+     description = "Cross-platform, GPU-accelerated terminal emulator";
+-    homepage = "https://github.com/alacritty/alacritty";
++    homepage =
++      if !withGraphics then
++        "https://github.com/alacritty/alacritty"
++      else
++        "https://github.com/ayosec/alacritty";
+     license = lib.licenses.asl20;
+     mainProgram = "alacritty";
+     maintainers = with lib.maintainers; [
+@@ -152,6 +156,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       rvdp
+     ];
+     platforms = lib.platforms.unix;
+-    changelog = "https://github.com/alacritty/alacritty/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog =
++      if !withGraphics then
++        "https://github.com/alacritty/alacritty/blob/v${finalAttrs.version}/CHANGELOG.md"
++      else
++        "https://github.com/ayosec/alacritty/blob/v${finalAttrs.version}/CHANGELOG.md";
+   };
+ })
