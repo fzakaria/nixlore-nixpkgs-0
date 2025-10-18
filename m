@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ceph: fix CMake 4.0 builds
-Date: Sat, 18 Oct 2025 07:02:04 +0000
-Message-ID: <451118.closed.1760770924@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 07:02:06 +0000
+Message-ID: <451118.reopened.1760770926@nixpkgs.nixlore.dev>
 In-Reply-To: <451118@nixpkgs.nixlore.dev>
 References: <451118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
