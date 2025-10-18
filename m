@@ -1,35 +1,17 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nushell: 0.107.0 -> 0.108.0
-Date: Sat, 18 Oct 2025 15:13:56 +0000
-Message-ID: <452687.c3418562891@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 15:23:28 +0000
+Message-ID: <452687.r3353629274@nixpkgs.nixlore.dev>
 In-Reply-To: <452687@nixpkgs.nixlore.dev>
 References: <452687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687#issuecomment-3418562891
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452687#pullrequestreview-3353629274
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 452687`
-Commit: `c5dc09908f842d8f5e6a8a67491e4cd2725b4a39`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.hcl
-- nushellPlugins.highlight
-- nushellPlugins.polars
-- nushellPlugins.query
-- nushellPlugins.skim
-- tests.writers.simple.nu
+Reviewed-by: Yethal <Yethal@users.noreply.github.com>
