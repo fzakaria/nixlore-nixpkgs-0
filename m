@@ -1,31 +1,208 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kdeconnect: fix eval
-Date: Sat, 18 Oct 2025 09:01:44 +0000
-Message-ID: <453169.patch.9b44e205b38b@nixpkgs.nixlore.dev>
-In-Reply-To: <453169@nixpkgs.nixlore.dev>
-References: <453169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] python312Packages.mypy-boto3-*: updates
+Date: Sat, 18 Oct 2025 09:03:55 +0000
+Message-ID: <453166.c3418063143@nixpkgs.nixlore.dev>
+In-Reply-To: <453166@nixpkgs.nixlore.dev>
+References: <453166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453169/commits/9b44e205b38bef50098bd97ea73a6b745d7eac52
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453166#issuecomment-3418063143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/kdeconnect.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-index 2024c831821a..c1029c46b4ce 100644
---- a/nixos/modules/programs/kdeconnect.nix
-+++ b/nixos/modules/programs/kdeconnect.nix
-@@ -25,7 +25,7 @@
-       cfg = config.programs.kdeconnect;
-     in
-     lib.mkIf cfg.enable {
--      environment.systemPackages = lib.optional (cfg.package != null) [
-+      environment.systemPackages = lib.optionals (cfg.package != null) [
-         cfg.package
-       ];
-       networking.firewall = rec {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453166`
+Commit: `2c378fc56396d995b409696c3fb3ce8df14b6a5f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 182 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-amp
+- python312Packages.mypy-boto3-amp.dist
+- python312Packages.mypy-boto3-amplifybackend
+- python312Packages.mypy-boto3-amplifybackend.dist
+- python312Packages.mypy-boto3-appconfigdata
+- python312Packages.mypy-boto3-appconfigdata.dist
+- python312Packages.mypy-boto3-appintegrations
+- python312Packages.mypy-boto3-appintegrations.dist
+- python312Packages.mypy-boto3-application-insights
+- python312Packages.mypy-boto3-application-insights.dist
+- python312Packages.mypy-boto3-arc-zonal-shift
+- python312Packages.mypy-boto3-arc-zonal-shift.dist
+- python312Packages.mypy-boto3-chime-sdk-meetings
+- python312Packages.mypy-boto3-chime-sdk-meetings.dist
+- python312Packages.mypy-boto3-cloudfront
+- python312Packages.mypy-boto3-cloudfront.dist
+- python312Packages.mypy-boto3-codestar-notifications
+- python312Packages.mypy-boto3-codestar-notifications.dist
+- python312Packages.mypy-boto3-datasync
+- python312Packages.mypy-boto3-datasync.dist
+- python312Packages.mypy-boto3-ds
+- python312Packages.mypy-boto3-ds.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-es
+- python312Packages.mypy-boto3-es.dist
+- python312Packages.mypy-boto3-events
+- python312Packages.mypy-boto3-events.dist
+- python312Packages.mypy-boto3-evidently
+- python312Packages.mypy-boto3-evidently.dist
+- python312Packages.mypy-boto3-finspace
+- python312Packages.mypy-boto3-finspace-data
+- python312Packages.mypy-boto3-finspace-data.dist
+- python312Packages.mypy-boto3-finspace.dist
+- python312Packages.mypy-boto3-imagebuilder
+- python312Packages.mypy-boto3-imagebuilder.dist
+- python312Packages.mypy-boto3-iot-data
+- python312Packages.mypy-boto3-iot-data.dist
+- python312Packages.mypy-boto3-iotdeviceadvisor
+- python312Packages.mypy-boto3-iotdeviceadvisor.dist
+- python312Packages.mypy-boto3-iotthingsgraph
+- python312Packages.mypy-boto3-iotthingsgraph.dist
+- python312Packages.mypy-boto3-iottwinmaker
+- python312Packages.mypy-boto3-iottwinmaker.dist
+- python312Packages.mypy-boto3-kendra-ranking
+- python312Packages.mypy-boto3-kendra-ranking.dist
+- python312Packages.mypy-boto3-kinesis-video-media
+- python312Packages.mypy-boto3-kinesis-video-media.dist
+- python312Packages.mypy-boto3-lakeformation
+- python312Packages.mypy-boto3-lakeformation.dist
+- python312Packages.mypy-boto3-license-manager
+- python312Packages.mypy-boto3-license-manager-user-subscriptions
+- python312Packages.mypy-boto3-license-manager-user-subscriptions.dist
+- python312Packages.mypy-boto3-license-manager.dist
+- python312Packages.mypy-boto3-marketplace-catalog
+- python312Packages.mypy-boto3-marketplace-catalog.dist
+- python312Packages.mypy-boto3-mediaconnect
+- python312Packages.mypy-boto3-mediaconnect.dist
+- python312Packages.mypy-boto3-migration-hub-refactor-spaces
+- python312Packages.mypy-boto3-migration-hub-refactor-spaces.dist
+- python312Packages.mypy-boto3-network-firewall
+- python312Packages.mypy-boto3-network-firewall.dist
+- python312Packages.mypy-boto3-networkmanager
+- python312Packages.mypy-boto3-networkmanager.dist
+- python312Packages.mypy-boto3-organizations
+- python312Packages.mypy-boto3-organizations.dist
+- python312Packages.mypy-boto3-pi
+- python312Packages.mypy-boto3-pi.dist
+- python312Packages.mypy-boto3-rolesanywhere
+- python312Packages.mypy-boto3-rolesanywhere.dist
+- python312Packages.mypy-boto3-route53-recovery-readiness
+- python312Packages.mypy-boto3-route53-recovery-readiness.dist
+- python312Packages.mypy-boto3-sagemaker-geospatial
+- python312Packages.mypy-boto3-sagemaker-geospatial.dist
+- python312Packages.mypy-boto3-signer
+- python312Packages.mypy-boto3-signer.dist
+- python312Packages.mypy-boto3-swf
+- python312Packages.mypy-boto3-swf.dist
+- python312Packages.mypy-boto3-timestream-write
+- python312Packages.mypy-boto3-timestream-write.dist
+- python312Packages.mypy-boto3-tnb
+- python312Packages.mypy-boto3-tnb.dist
+- python312Packages.mypy-boto3-wellarchitected
+- python312Packages.mypy-boto3-wellarchitected.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-amp
+- python313Packages.mypy-boto3-amp.dist
+- python313Packages.mypy-boto3-amplifybackend
+- python313Packages.mypy-boto3-amplifybackend.dist
+- python313Packages.mypy-boto3-appconfigdata
+- python313Packages.mypy-boto3-appconfigdata.dist
+- python313Packages.mypy-boto3-appintegrations
+- python313Packages.mypy-boto3-appintegrations.dist
+- python313Packages.mypy-boto3-application-insights
+- python313Packages.mypy-boto3-application-insights.dist
+- python313Packages.mypy-boto3-arc-zonal-shift
+- python313Packages.mypy-boto3-arc-zonal-shift.dist
+- python313Packages.mypy-boto3-chime-sdk-meetings
+- python313Packages.mypy-boto3-chime-sdk-meetings.dist
+- python313Packages.mypy-boto3-cloudfront
+- python313Packages.mypy-boto3-cloudfront.dist
+- python313Packages.mypy-boto3-codestar-notifications
+- python313Packages.mypy-boto3-codestar-notifications.dist
+- python313Packages.mypy-boto3-datasync
+- python313Packages.mypy-boto3-datasync.dist
+- python313Packages.mypy-boto3-ds
+- python313Packages.mypy-boto3-ds.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-es
+- python313Packages.mypy-boto3-es.dist
+- python313Packages.mypy-boto3-events
+- python313Packages.mypy-boto3-events.dist
+- python313Packages.mypy-boto3-evidently
+- python313Packages.mypy-boto3-evidently.dist
+- python313Packages.mypy-boto3-finspace
+- python313Packages.mypy-boto3-finspace-data
+- python313Packages.mypy-boto3-finspace-data.dist
+- python313Packages.mypy-boto3-finspace.dist
+- python313Packages.mypy-boto3-imagebuilder
+- python313Packages.mypy-boto3-imagebuilder.dist
+- python313Packages.mypy-boto3-iot-data
+- python313Packages.mypy-boto3-iot-data.dist
+- python313Packages.mypy-boto3-iotdeviceadvisor
+- python313Packages.mypy-boto3-iotdeviceadvisor.dist
+- python313Packages.mypy-boto3-iotthingsgraph
+- python313Packages.mypy-boto3-iotthingsgraph.dist
+- python313Packages.mypy-boto3-iottwinmaker
+- python313Packages.mypy-boto3-iottwinmaker.dist
+- python313Packages.mypy-boto3-kendra-ranking
+- python313Packages.mypy-boto3-kendra-ranking.dist
+- python313Packages.mypy-boto3-kinesis-video-media
+- python313Packages.mypy-boto3-kinesis-video-media.dist
+- python313Packages.mypy-boto3-lakeformation
+- python313Packages.mypy-boto3-lakeformation.dist
+- python313Packages.mypy-boto3-license-manager
+- python313Packages.mypy-boto3-license-manager-user-subscriptions
+- python313Packages.mypy-boto3-license-manager-user-subscriptions.dist
+- python313Packages.mypy-boto3-license-manager.dist
+- python313Packages.mypy-boto3-marketplace-catalog
+- python313Packages.mypy-boto3-marketplace-catalog.dist
+- python313Packages.mypy-boto3-mediaconnect
+- python313Packages.mypy-boto3-mediaconnect.dist
+- python313Packages.mypy-boto3-migration-hub-refactor-spaces
+- python313Packages.mypy-boto3-migration-hub-refactor-spaces.dist
+- python313Packages.mypy-boto3-network-firewall
+- python313Packages.mypy-boto3-network-firewall.dist
+- python313Packages.mypy-boto3-networkmanager
+- python313Packages.mypy-boto3-networkmanager.dist
+- python313Packages.mypy-boto3-organizations
+- python313Packages.mypy-boto3-organizations.dist
+- python313Packages.mypy-boto3-pi
+- python313Packages.mypy-boto3-pi.dist
+- python313Packages.mypy-boto3-rolesanywhere
+- python313Packages.mypy-boto3-rolesanywhere.dist
+- python313Packages.mypy-boto3-route53-recovery-readiness
+- python313Packages.mypy-boto3-route53-recovery-readiness.dist
+- python313Packages.mypy-boto3-sagemaker-geospatial
+- python313Packages.mypy-boto3-sagemaker-geospatial.dist
+- python313Packages.mypy-boto3-signer
+- python313Packages.mypy-boto3-signer.dist
+- python313Packages.mypy-boto3-swf
+- python313Packages.mypy-boto3-swf.dist
+- python313Packages.mypy-boto3-timestream-write
+- python313Packages.mypy-boto3-timestream-write.dist
+- python313Packages.mypy-boto3-tnb
+- python313Packages.mypy-boto3-tnb.dist
+- python313Packages.mypy-boto3-wellarchitected
+- python313Packages.mypy-boto3-wellarchitected.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
