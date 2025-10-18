@@ -1,15 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vnstat: allow overriding package
-Date: Sat, 18 Oct 2025 05:20:38 +0000
-Message-ID: <448922.merged.1760764838@nixpkgs.nixlore.dev>
-In-Reply-To: <448922@nixpkgs.nixlore.dev>
-References: <448922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.9.0 -> 0.10.0, add logger as maintainer
+Date: Sat, 18 Oct 2025 11:01:05 +0000
+Message-ID: <448674.rc2442164043@nixpkgs.nixlore.dev>
+In-Reply-To: <448674.rc2437964025@nixpkgs.nixlore.dev>
+References: <448674@nixpkgs.nixlore.dev> <448674.rc2437964025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448922
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448674#discussion_r2442164043
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d08a1a860d4f295e363c81e37b0cd2aa6f94b7.
+> diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
+> @@ -43,5 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = lib.licenses.bsd3;
+>      platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+>      teams = [ lib.teams.hyprland ];
+> +    maintainers = with lib.maintainers; [ logger ];
+
+It seems @i-am-logger might be temporarily away from GitHub, we may want to consider proceeding with the merge to land this release (which includes important bug fix) in a timely manner
