@@ -1,15 +1,15 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: crash when login to bambu lab cloud
-Date: Sat, 18 Oct 2025 02:44:38 +0000
-Message-ID: <440951.c3417733176@nixpkgs.nixlore.dev>
-In-Reply-To: <440951@nixpkgs.nixlore.dev>
-References: <440951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar-lyric: 0.11.0 -> 0.12.0
+Date: Sat, 18 Oct 2025 19:47:20 +0000
+Message-ID: <440841.c3418767631@nixpkgs.nixlore.dev>
+In-Reply-To: <440841@nixpkgs.nixlore.dev>
+References: <440841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3417733176
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440841#issuecomment-3418767631
+X-GitHub-Login: Vanadium5000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overlay also solved the issues for me as well. Wondering if that should be the new package definition.
+@NixOS/nixpkgs-merge-bot merge
