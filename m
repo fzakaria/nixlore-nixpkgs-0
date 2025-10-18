@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dracula-theme: 4.0.0-unstable-2025-10-06 -> 4.0.0-unstable-2025-10-15
-Date: Sat, 18 Oct 2025 15:51:20 +0000
-Message-ID: <453258.patch.a2dd8e2c5a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <453258@nixpkgs.nixlore.dev>
-References: <453258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-colorized: init at 0-unstable-2019-12-05
+Date: Sat, 18 Oct 2025 15:52:35 +0000
+Message-ID: <453219.c3418605381@nixpkgs.nixlore.dev>
+In-Reply-To: <453219@nixpkgs.nixlore.dev>
+References: <453219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453258/commits/a2dd8e2c5a9ebd1231febb3a1d8026c0c7e1d846
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453219#issuecomment-3418605381
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/dracula-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/dracula-theme/package.nix b/pkgs/by-name/dr/dracula-theme/package.nix
-index 833e9c38a234..5974293c8ed6 100644
---- a/pkgs/by-name/dr/dracula-theme/package.nix
-+++ b/pkgs/by-name/dr/dracula-theme/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   themeName = "Dracula";
--  version = "4.0.0-unstable-2025-10-06";
-+  version = "4.0.0-unstable-2025-10-15";
- in
- stdenvNoCC.mkDerivation {
-   pname = "dracula-theme";
-@@ -17,8 +17,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "dracula";
-     repo = "gtk";
--    rev = "7fda0087e2f0781e6aa340b15851830fddcb708d";
--    hash = "sha256-1/gSV5hdWouW3yMgbtR2tDRA/bdPiYibMFtFhNyz8KQ=";
-+    rev = "cd80d5ab1ab1904a367f34e33d7f672e44513bf8";
-+    hash = "sha256-kAJicio2wONKVIK/whtoPe8uMErkbfbEoWWA85KMaBU=";
-   };
- 
-   propagatedUserEnvPkgs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453219`
+Commit: [`ce9d8608fd22e701bb64f7384c6e663ac692aa22`](https://github.com/NixOS/nixpkgs/commit/ce9d8608fd22e701bb64f7384c6e663ac692aa22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce9d8608fd22e701bb64f7384c6e663ac692aa22..pull/453219/head))
+Merge: [`f9dc2d0eb79b5a7659bfbe502a2c8aa6421035a8`](https://github.com/NixOS/nixpkgs/commit/f9dc2d0eb79b5a7659bfbe502a2c8aa6421035a8)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18617681330
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- guile-colorized
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- guile-colorized
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- guile-colorized
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- guile-colorized
