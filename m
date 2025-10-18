@@ -1,27 +1,55 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simplesamlphp: remove
-Date: Sat, 18 Oct 2025 07:00:26 +0000
-Message-ID: <452965.rc2441722314@nixpkgs.nixlore.dev>
-In-Reply-To: <452965.patch.a1c24d0868d5@nixpkgs.nixlore.dev>
-References: <452965@nixpkgs.nixlore.dev> <452965.patch.a1c24d0868d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocheat: init at 0.1.1
+Date: Sat, 18 Oct 2025 07:10:58 +0000
+Message-ID: <452884.c3417926820@nixpkgs.nixlore.dev>
+In-Reply-To: <452884@nixpkgs.nixlore.dev>
+References: <452884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452965#discussion_r2441722314
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452884#issuecomment-3417926820
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-> @@ -824,12 +824,6 @@
-> [...]
->      "index.html#module-services-glance-quickstart"
->    ],
-> -  "module-services-filesender": [
-> -    "index.html#module-services-filesender"
-> -  ],
-> -  "module-services-filesender-quickstart": [
-> -    "index.html#module-services-filesender-quickstart"
-> -  ],
+## `nixpkgs-review` result
 
-We shouldn't be removing anchors here outright. These should point to some release notes explaining why it was removed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 452884`
+Commit: [`9db770b448880aef731adfe9d42b337eaa39fc72`](https://github.com/NixOS/nixpkgs/commit/9db770b448880aef731adfe9d42b337eaa39fc72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9db770b448880aef731adfe9d42b337eaa39fc72..pull/452884/head))
+Merge: [`3bbf1a2e3faf789d0486eafce5cab4d332b2db6d`](https://github.com/NixOS/nixpkgs/commit/3bbf1a2e3faf789d0486eafce5cab4d332b2db6d)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18612353827
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gocheat
+- tests.pkgs-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gocheat
+- tests.pkgs-lib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gocheat
+- tests.pkgs-lib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gocheat
+- tests.pkgs-lib
