@@ -1,31 +1,39 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktls-utils: fix meta.mainProgram
-Date: Sat, 18 Oct 2025 12:05:20 +0000
-Message-ID: <453204.patch.2b714d231a7c@nixpkgs.nixlore.dev>
-In-Reply-To: <453204@nixpkgs.nixlore.dev>
-References: <453204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/eval: disable GC warning
+Date: Sat, 18 Oct 2025 12:06:44 +0000
+Message-ID: <453205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453204/commits/2b714d231a7cdeffdb07984b8851e2215cd0aafc
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453205
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kt/ktls-utils/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This came up more often recently, and breaks Eval because it prints on stderr.
 
-diff --git a/pkgs/by-name/kt/ktls-utils/package.nix b/pkgs/by-name/kt/ktls-utils/package.nix
-index acdc19dca812..3fb20ea47a93 100644
---- a/pkgs/by-name/kt/ktls-utils/package.nix
-+++ b/pkgs/by-name/kt/ktls-utils/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/oracle/ktls-utils/blob/${src.rev}/NEWS";
-     license = licenses.gpl2Only;
-     maintainers = [ ];
--    mainProgram = "ktls-utils";
-+    mainProgram = "tlshd";
-     platforms = platforms.linux;
-   };
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453205
+base-commit: 07ffd4bf9f94bd4c553c81f13450cb2bed841177
