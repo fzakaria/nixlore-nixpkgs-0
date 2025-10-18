@@ -1,42 +1,57 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.opower: 0.15.6 -> 0.15.7
-Date: Sat, 18 Oct 2025 03:11:52 +0000
-Message-ID: <453107.patch.a0c5ba17adb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.pyprobeplus: 1.0.1 -> 1.1.1
+Date: Sat, 18 Oct 2025 03:11:53 +0000
+Message-ID: <453107.patch.268a04b8fa2c@nixpkgs.nixlore.dev>
 In-Reply-To: <453107@nixpkgs.nixlore.dev>
 References: <453107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107/commits/a0c5ba17adb988b3586369e019cc4b31c01f2111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107/commits/268a04b8fa2c71f6abc148887a4e5ba93cb8c450
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/v0.15.6...v0.15.7
+Diff: https://github.com/pantherale0/pyprobeplus/compare/1.0.1...1.1.1
 
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.15.7
+Changelog: https://github.com/pantherale0/pyprobeplus/releases/tag/1.1.0
+           https://github.com/pantherale0/pyprobeplus/releases/tag/1.1.1
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyprobeplus/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 49d1f59f78e0..cd4514db013c 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pyprobeplus/default.nix b/pkgs/development/python-modules/pyprobeplus/default.nix
+index 2f1be9b8f442..8e101a11d796 100644
+--- a/pkgs/development/python-modules/pyprobeplus/default.nix
++++ b/pkgs/development/python-modules/pyprobeplus/default.nix
+@@ -1,5 +1,6 @@
+ {
+   bleak,
++  bleak-retry-connector,
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
+@@ -8,20 +9,21 @@
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.15.6";
-+  version = "0.15.7";
+   pname = "pyprobeplus";
+-  version = "1.0.1";
++  version = "1.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "opower";
-     tag = "v${version}";
--    hash = "sha256-jSokUs3aJJmcsTPkt2OEkCATLekuOVDGBufi8Fb2rtg=";
-+    hash = "sha256-NB3Hoieykkcf+EHjW77aOUdbJj5fSUTmJ5EPGlp4LXw=";
+     owner = "pantherale0";
+     repo = "pyprobeplus";
+     tag = version;
+-    hash = "sha256-ixrkwnvqjHwqnKG3Xo4qJP/FcP7fuAOPKpar13e8U1w=";
++    hash = "sha256-pD8o+Wb9X1yTMPh1eY1PwOc5KR2W5KoxDDQ/otHz6zI=";
    };
  
    build-system = [ setuptools ];
+ 
+   dependencies = [
+     bleak
++    bleak-retry-connector
+   ];
+ 
+   pythonImportsCheck = [ "pyprobeplus" ];
