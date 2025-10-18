@@ -1,15 +1,15 @@
 From: "jprudent" <jprudent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] [Backport release-25.05] tomcat10: 10.1.46 -> 10.1.47 (#450421)
-Date: Sat, 18 Oct 2025 11:14:32 +0000
-Message-ID: <453195.patch.b4f8926a3152@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] [Backport release-25.05] tomcat9: 9.0.109 -> 9.0.110 (#450424)
+Date: Sat, 18 Oct 2025 11:14:33 +0000
+Message-ID: <453195.patch.1a9654791833@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/b4f8926a315204a1ae03db4cf15b157170dd3a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/1a96547918332650f49326d15dce9d8dbdad88e8
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b4f8926a315204a1ae03db4cf15b157170dd3a9a is a merge and has no patch of its own.]
+[nixlore: commit 1a96547918332650f49326d15dce9d8dbdad88e8 is a merge and has no patch of its own.]
