@@ -1,63 +1,45 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nexusmods-app: switch back to `fetchFromGitHub`
-Date: Sat, 18 Oct 2025 11:14:21 +0000
-Message-ID: <453195.patch.af0ec80551d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nexusmods-app: drop dead avalonia code
+Date: Sat, 18 Oct 2025 11:14:22 +0000
+Message-ID: <453195.patch.d31007b29a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/af0ec80551d140b5e316b6b0e7270648b2f1d3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/d31007b29a4cfe34fd45dfac3324c3f73723d2b3
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We switched to `fetchgit` because we needed to fetch git-LFS contend for
-some tests to build. Since then upstream has stopped using git-LFS and
-we have stopped fetching with it enabled, so we can switch back to
-`fetchFromGitHub`.
+We briefly depended on the avalonia nixpkgs package instead of fetching
+it from nuget, however since disabling it we have never re-enabled it.
 
-I assume that when we disabled git-LFS, I wasn't aware `fetchFromGitHub`
-supported `fetchSubmodules`.
-
-(cherry picked from commit 9594f70d747d642d761542156d5638c9dae9c1ce)
+(cherry picked from commit 9c85f55e721a2018155b758d34fd7102f10c1f26)
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/ne/nexusmods-app/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index fdaacf378941..c0248eabfd71 100644
+index c0248eabfd71..26616d5892e4 100644
 --- a/pkgs/by-name/ne/nexusmods-app/package.nix
 +++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -5,7 +5,7 @@
+@@ -1,6 +1,5 @@
+ {
+   _7zz,
+-  avalonia,
+   buildDotnetModule,
    callPackage,
    desktop-file-utils,
-   dotnetCorePackages,
--  fetchgit,
-+  fetchFromGitHub,
-   imagemagick,
-   lib,
-   xdg-utils,
-@@ -25,9 +25,10 @@ buildDotnetModule (finalAttrs: {
-   inherit pname;
-   version = "0.17.2";
+@@ -45,11 +44,6 @@ buildDotnetModule (finalAttrs: {
+   projectFile = "src/NexusMods.App/NexusMods.App.csproj";
+   testProjectFile = "NexusMods.App.sln";
  
--  src = fetchgit {
--    url = "https://github.com/Nexus-Mods/NexusMods.App.git";
--    rev = "refs/tags/v${finalAttrs.version}";
-+  src = fetchFromGitHub {
-+    owner = "Nexus-Mods";
-+    repo = "NexusMods.App";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-2B5n1yN42birMJ1YaUU/KjzhHIJTv8nwrupc0ULc8Hc=";
-     fetchSubmodules = true;
-   };
-@@ -196,7 +197,7 @@ buildDotnetModule (finalAttrs: {
-   meta = {
-     mainProgram = "NexusMods.App";
-     homepage = "https://github.com/Nexus-Mods/NexusMods.App";
--    changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/${finalAttrs.src.tag}";
-     license = [ lib.licenses.gpl3Plus ];
-     maintainers = with lib.maintainers; [
-       l0b0
+-  buildInputs = [
+-    # TODO: bump avalonia to 11.1.3
+-    # avalonia
+-  ];
+-
+   nativeCheckInputs = [ _7zz ];
+ 
+   nativeBuildInputs = [
