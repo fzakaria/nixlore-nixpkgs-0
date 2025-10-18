@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sbcl: 2.5.7 -> 2.5.9
-Date: Sat, 18 Oct 2025 02:09:22 +0000
-Message-ID: <453099.closed.1760753362@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 02:09:23 +0000
+Message-ID: <453099.reopened.1760753363@nixpkgs.nixlore.dev>
 In-Reply-To: <453099@nixpkgs.nixlore.dev>
 References: <453099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
