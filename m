@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spyder-kernels: 3.1.0 -> 3.1.1
-Date: Sat, 18 Oct 2025 23:42:21 +0000
-Message-ID: <453362.patch.24093c9f0945@nixpkgs.nixlore.dev>
-In-Reply-To: <453362@nixpkgs.nixlore.dev>
-References: <453362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-netlib: fix build failure with cmake 4
+Date: Sat, 18 Oct 2025 23:44:53 +0000
+Message-ID: <453360.c3419067533@nixpkgs.nixlore.dev>
+In-Reply-To: <453360@nixpkgs.nixlore.dev>
+References: <453360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453362/commits/24093c9f0945287be697a3f8e64cfbe21f0fe4d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453360#issuecomment-3419067533
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 1a38657d5a1d..61afb9b050c1 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "3.1.0";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "spyder-ide";
-     repo = "spyder-kernels";
-     tag = "v${version}";
--    hash = "sha256-FH4n1FsVN3D9WdDvxsrD6FBJiZl+ec/CJFOhs9IjUwI=";
-+    hash = "sha256-XN0K0c0S8buoyFhh+/AIaWyhuGLQsstvTTqjTl0Mbxo=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453360`
+Commit: [`1b7a46c24ed506533e29c20ac579bb57892e2bff`](https://github.com/NixOS/nixpkgs/commit/1b7a46c24ed506533e29c20ac579bb57892e2bff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b7a46c24ed506533e29c20ac579bb57892e2bff..pull/453360/head))
+Merge: [`d4335cf569ede4669a2993fe76082dc1edfaad7a`](https://github.com/NixOS/nixpkgs/commit/d4335cf569ede4669a2993fe76082dc1edfaad7a)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/18622456331
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cpp-netlib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cpp-netlib
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cpp-netlib
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cpp-netlib
