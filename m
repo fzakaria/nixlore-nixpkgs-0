@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.9.4 -> 2025.9.5
-Date: Sat, 18 Oct 2025 09:30:39 +0000
-Message-ID: <451821.closed.1760779839@nixpkgs.nixlore.dev>
-In-Reply-To: <451821@nixpkgs.nixlore.dev>
-References: <451821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sedlex:_3.6_=E2=86=92_3.7?=
+Date: Sat, 18 Oct 2025 09:53:03 +0000
+Message-ID: <451562.r3353013762@nixpkgs.nixlore.dev>
+In-Reply-To: <451562@nixpkgs.nixlore.dev>
+References: <451562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451821
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451562#pullrequestreview-3353013762
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
