@@ -1,147 +1,145 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] padthv1: move to by-name/
-Date: Sat, 18 Oct 2025 15:24:53 +0000
-Message-ID: <453254.patch.a8c5d2b93d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] pipecontrol: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:54 +0000
+Message-ID: <453254.patch.52fff94153e4@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/a8c5d2b93d0912a12e533d7bff780a307ad696e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/52fff94153e4ed5154a214ec02260fffca7b32a8
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/padthv1/default.nix | 50 ---------------------
- pkgs/by-name/pa/padthv1/package.nix         | 50 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 50 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/applications/audio/padthv1/default.nix
- create mode 100644 pkgs/by-name/pa/padthv1/package.nix
+ .../audio/pipecontrol/default.nix             | 51 -------------------
+ pkgs/by-name/pi/pipecontrol/package.nix       | 47 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 47 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/audio/pipecontrol/default.nix
+ create mode 100644 pkgs/by-name/pi/pipecontrol/package.nix
 
-diff --git a/pkgs/applications/audio/padthv1/default.nix b/pkgs/applications/audio/padthv1/default.nix
+diff --git a/pkgs/applications/audio/pipecontrol/default.nix b/pkgs/applications/audio/pipecontrol/default.nix
 deleted file mode 100644
-index 754bb91b39ec..000000000000
---- a/pkgs/applications/audio/padthv1/default.nix
+index 2c29dd4b2ccb..000000000000
+--- a/pkgs/applications/audio/pipecontrol/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
+-  fetchFromGitHub,
+-  pipewire,
 -  cmake,
--  pkg-config,
--  libjack2,
--  alsa-lib,
--  libsndfile,
--  liblo,
--  lv2,
--  qt5,
--  fftwFloat,
+-  extra-cmake-modules,
+-  wrapQtAppsHook,
+-  qtbase,
+-  qttools,
+-  kirigami2,
+-  kcoreaddons,
+-  ki18n,
+-  qtquickcontrols2,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "padthv1";
--  version = "1.3.2";
+-stdenv.mkDerivation rec {
+-  pname = "pipecontrol";
+-  version = "0.2.12";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/padthv1/padthv1-${finalAttrs.version}.tar.gz";
--    hash = "sha256-sXpJjD79+rLrWHwpAxACjR+8KVGbQss8qKGMTN7nb9M=";
+-  src = fetchFromGitHub {
+-    owner = "portaloffreedom";
+-    repo = "pipecontrol";
+-    rev = "v${version}";
+-    sha256 = "sha256-WvQFmoEaxnkI61wPldSnMAoPAxNtI399hdHb/9bkPqc=";
 -  };
 -
 -  nativeBuildInputs = [
--    pkg-config
 -    cmake
--    qt5.wrapQtAppsHook
+-    extra-cmake-modules
+-    wrapQtAppsHook
+-    qttools
 -  ];
 -
 -  buildInputs = [
--    libjack2
--    alsa-lib
--    libsndfile
--    liblo
--    lv2
--    qt5.qtbase
--    qt5.qttools
--    fftwFloat
+-    pipewire
+-    qtbase
+-    kirigami2
+-    kcoreaddons
+-    ki18n
+-    qtquickcontrols2
 -  ];
 -
--  meta = {
--    description = "Polyphonic additive synthesizer";
--    mainProgram = "padthv1_jack";
--    homepage = "http://padthv1.sourceforge.net/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.magnetophon ];
+-  meta = with lib; {
+-    description = "Pipewire control GUI program in Qt (Kirigami2)";
+-    mainProgram = "pipecontrol";
+-    homepage = "https://github.com/portaloffreedom/pipecontrol";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ tilcreator ];
 -  };
--})
-diff --git a/pkgs/by-name/pa/padthv1/package.nix b/pkgs/by-name/pa/padthv1/package.nix
+-}
+diff --git a/pkgs/by-name/pi/pipecontrol/package.nix b/pkgs/by-name/pi/pipecontrol/package.nix
 new file mode 100644
-index 000000000000..754bb91b39ec
+index 000000000000..7dbdf94f9fd3
 --- /dev/null
-+++ b/pkgs/by-name/pa/padthv1/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/pi/pipecontrol/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
++  fetchFromGitHub,
++  pipewire,
 +  cmake,
-+  pkg-config,
-+  libjack2,
-+  alsa-lib,
-+  libsndfile,
-+  liblo,
-+  lv2,
-+  qt5,
-+  fftwFloat,
++  extra-cmake-modules,
++  libsForQt5,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "padthv1";
-+  version = "1.3.2";
++  pname = "pipecontrol";
++  version = "0.2.12";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/padthv1/padthv1-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-sXpJjD79+rLrWHwpAxACjR+8KVGbQss8qKGMTN7nb9M=";
++  src = fetchFromGitHub {
++    owner = "portaloffreedom";
++    repo = "pipecontrol";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WvQFmoEaxnkI61wPldSnMAoPAxNtI399hdHb/9bkPqc=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pkg-config
 +    cmake
-+    qt5.wrapQtAppsHook
++    extra-cmake-modules
++    libsForQt5.wrapQtAppsHook
++    libsForQt5.qttools
 +  ];
 +
 +  buildInputs = [
-+    libjack2
-+    alsa-lib
-+    libsndfile
-+    liblo
-+    lv2
-+    qt5.qtbase
-+    qt5.qttools
-+    fftwFloat
-+  ];
++    pipewire
++  ]
++  ++ (with libsForQt5; [
++    qtbase
++    kirigami2
++    kcoreaddons
++    ki18n
++    qtquickcontrols2
++  ]);
 +
 +  meta = {
-+    description = "Polyphonic additive synthesizer";
-+    mainProgram = "padthv1_jack";
-+    homepage = "http://padthv1.sourceforge.net/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.magnetophon ];
++    description = "Pipewire control GUI program in Qt (Kirigami2)";
++    mainProgram = "pipecontrol";
++    homepage = "https://github.com/portaloffreedom/pipecontrol";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ tilcreator ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 48139b2bf2de..58e1df9f9952 100644
+index 58e1df9f9952..8e6fe706bbc1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3718,8 +3718,6 @@ with pkgs;
+@@ -3741,8 +3741,6 @@ with pkgs;
+     percona-xtrabackup
+     ;
  
-   packagekit = callPackage ../tools/package-management/packagekit { };
- 
--  padthv1 = libsForQt5.callPackage ../applications/audio/padthv1 { };
+-  pipecontrol = libsForQt5.callPackage ../applications/audio/pipecontrol { };
 -
-   pagefind = libsForQt5.callPackage ../applications/misc/pagefind { };
+   pulumiPackages = recurseIntoAttrs pulumi.pkgs;
  
-   pakcs = callPackage ../development/compilers/pakcs { };
+   pulumi-bin = callPackage ../tools/admin/pulumi-bin { };
