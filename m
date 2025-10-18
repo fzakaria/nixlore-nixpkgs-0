@@ -1,42 +1,42 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] victoriametrics: 1.119.0 -> 1.120.0
-Date: Sat, 18 Oct 2025 11:15:21 +0000
-Message-ID: <453195.patch.81d74e1200d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] victoriametrics: 1.120.0 -> 1.121.0
+Date: Sat, 18 Oct 2025 11:15:22 +0000
+Message-ID: <453195.patch.3008012afc5a@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/81d74e1200d71814526ed28fbfe59e51e31e424d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/3008012afc5ac51bfc40b80bc114a62ab20fc686
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.120.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.119.0...v1.120.0
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.121.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.120.0...v1.121.0
 
-(cherry picked from commit 7891319ca81736c66ebd56d1d95a6941f74c5096)
+(cherry picked from commit 0a336af7a25f7b0518cff30ab8da516719d48a5a)
 ---
  pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 5d9cd54783a6..ce2dbc4b2cc1 100644
+index ce2dbc4b2cc1..ad52b77849fa 100644
 --- a/pkgs/by-name/vi/victoriametrics/package.nix
 +++ b/pkgs/by-name/vi/victoriametrics/package.nix
 @@ -14,13 +14,13 @@
  
  buildGoModule (finalAttrs: {
    pname = "VictoriaMetrics";
--  version = "1.119.0";
-+  version = "1.120.0";
+-  version = "1.120.0";
++  version = "1.121.0";
  
    src = fetchFromGitHub {
      owner = "VictoriaMetrics";
      repo = "VictoriaMetrics";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Gc3B3JmTbINdPJ8PIhcuQhFD+FoxNOskoBEcDoMAUUk=";
-+    hash = "sha256-tU3rRdYpP0uO0SeIuYarHwJu80m/iRVbYtlbON1WeSQ=";
+-    hash = "sha256-tU3rRdYpP0uO0SeIuYarHwJu80m/iRVbYtlbON1WeSQ=";
++    hash = "sha256-hCZU6O3synVayg253Cbsonzad3ZBMx1B/yJwBJzU+X0=";
    };
  
    vendorHash = null;
