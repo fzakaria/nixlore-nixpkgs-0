@@ -1,37 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python310: 3.10.18 -> 3.10.19
+Subject: Re: [PATCH 000/100] Update wgnord
 Date: Sat, 18 Oct 2025 11:14:41 +0000
-Message-ID: <453195.patch.8eab84f0892d@nixpkgs.nixlore.dev>
+Message-ID: <453195.r3353316581@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/8eab84f0892d47377869e6ec1c62b5c29b1b21ae
-X-GitHub-Login: jprudent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195#pullrequestreview-3353316581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.10.19/whatsnew/changelog.html
-(cherry picked from commit db94f71cf608d74d1746a81a982de24862943e06)
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 9cf42b62f5dc..718404ee2e24 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -48,10 +48,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "10";
--        patch = "18";
-+        patch = "19";
-         suffix = "";
-       };
--      hash = "sha256-rmZbxnir2atqbhVz0kgWJaU3GbxRfppjTtK5/vrjgX8=";
-+      hash = "sha256-yPSlllciAdgd19+R9w4XfhmnDx1ImWi1S1+78pqXwHY=";
-       inherit passthruFun;
-     };
- 
+The PR's base branch is set to `master`, but 9809 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 98ff3f9af2684f6136c24beef08f5e2033fc5389
+  git push --force-with-lease
+  ```
