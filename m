@@ -1,89 +1,68 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: gst_all_1.gst-plugins-rs
-Date: Sat, 18 Oct 2025 09:33:32 +0000
-Message-ID: <453172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wesnoth-devel: init at 1.19.16.1
+Date: Sat, 18 Oct 2025 09:38:44 +0000
+Message-ID: <453173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453172
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453173
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+https://github.com/wesnoth/wesnoth
+https://www.wesnoth.org/
 
-cf3f5c4def3c
+Given the high degree of similarity between the stable and unstable versions, I decided to adopt this approach for the package definition. This structure is flexible and can be easily separated in the future if the versions diverge significantly.
 
-### Introduction
+I have verified the package on two architectures:
 
-Building **gst_all_1.gst-plugins-rs** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+    x86_64-linux
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
+    aarch64-darwin
 
-### Steps to reproduce
+Both `wesnoth` and `wesnoth-devel` are building and running as expected on these platforms.
 
-### 1. Build the package
+The associated update script is also working correctly; I successfully tested it with deprecated version numbers, and it updated the package to the latest version as intended.
 
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
+## Things done
 
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A gst_all_1.gst-plugins-rs && nix-build '<nixpkgs>' -A gst_all_1.gst-plugins-rs --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#gst_all_1.gst-plugins-rs && nix build nixpkgs#gst_all_1.gst-plugins-rs --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A PACKAGENAME)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#PACKAGENAME)
-```
-### Diffoscope log
-
-https://reproducible.nixos.org/diffoscope/gst-plugins-rs-cf3f5c4def3c/
-
-### Notify maintainers
-
-This package does not list any maintainers. It is used in Gnome, so perhaps @NixOS/gnome could have a look?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/453172
+GitHub: https://github.com/NixOS/nixpkgs/pull/453173
+base-commit: bd7d699037d42d320e573d45022769c4d82539b7
