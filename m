@@ -1,63 +1,40 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python313Packages.aioasuswrt: 1.4.0 -> 1.5.1
-Date: Sat, 18 Oct 2025 03:11:49 +0000
-Message-ID: <453107.patch.cf72e7ef7af7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.aioasuswrt: use default pytest-asyncio
+Date: Sat, 18 Oct 2025 03:11:50 +0000
+Message-ID: <453107.patch.9b038fafe192@nixpkgs.nixlore.dev>
 In-Reply-To: <453107@nixpkgs.nixlore.dev>
 References: <453107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107/commits/cf72e7ef7af79fb30f6e4970b61ce76a0bff6b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453107/commits/9b038fafe192387189a35bebd8eeb9604a1cb262
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kennedyshead/aioasuswrt/compare/v1.4.0...v1.5.1
-
-Changelog: https://github.com/kennedyshead/aioasuswrt/releases/tag/v1.5.0
-           https://github.com/kennedyshead/aioasuswrt/releases/tag/v1.5.1
 ---
- .../python-modules/aioasuswrt/default.nix           | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/aioasuswrt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aioasuswrt/default.nix b/pkgs/development/python-modules/aioasuswrt/default.nix
-index 2544f86902ee..305627fdbd29 100644
+index 305627fdbd29..3ef2f563bd71 100644
 --- a/pkgs/development/python-modules/aioasuswrt/default.nix
 +++ b/pkgs/development/python-modules/aioasuswrt/default.nix
-@@ -7,22 +7,19 @@
-   pytest-asyncio_0,
+@@ -4,7 +4,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytest-cov-stub,
+-  pytest-asyncio_0,
++  pytest-asyncio,
    pytest-mock,
    pytestCheckHook,
--  pythonOlder,
    setuptools,
- }:
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   dependencies = [ asyncssh ];
  
- buildPythonPackage rec {
-   pname = "aioasuswrt";
--  version = "1.4.0";
-+  version = "1.5.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "kennedyshead";
-     repo = "aioasuswrt";
--    tag = "V${version}";
--    hash = "sha256-RQxIgAU9KsTbcTKc/Zl+aP77lbDSeiYzR48MtIVwacc=";
-+    tag = "v${version}";
-+    hash = "sha256-4bVDho1JtNoWW3ueDgfu+GfRtrxWP6XxIK5R3BXgqfQ=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -41,8 +38,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module for Asuswrt";
-     homepage = "https://github.com/kennedyshead/aioasuswrt";
--    changelog = "https://github.com/kennedyshead/aioasuswrt/releases/tag/V${version}";
--    license = with licenses; [ mit ];
-+    changelog = "https://github.com/kennedyshead/aioasuswrt/releases/tag/${src.tag}";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+   nativeCheckInputs = [
+-    pytest-asyncio_0
++    pytest-asyncio
+     pytest-cov-stub
+     pytest-mock
+     pytestCheckHook
