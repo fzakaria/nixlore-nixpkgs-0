@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mrtg: gcc14 broke detection of print format specifiers
-Date: Sat, 18 Oct 2025 00:09:01 +0000
-Message-ID: <453032.c3417547121@nixpkgs.nixlore.dev>
-In-Reply-To: <453032@nixpkgs.nixlore.dev>
-References: <453032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flyctl: 0.3.172 -> 0.3.209
+Date: Sat, 18 Oct 2025 00:10:00 +0000
+Message-ID: <453033.c3417548188@nixpkgs.nixlore.dev>
+In-Reply-To: <453033@nixpkgs.nixlore.dev>
+References: <453033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453032#issuecomment-3417547121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453033#issuecomment-3417548188
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453032`
-Commit: [`5d48f57e388e5a2e819108d40947bd7a105c52d5`](https://github.com/NixOS/nixpkgs/commit/5d48f57e388e5a2e819108d40947bd7a105c52d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d48f57e388e5a2e819108d40947bd7a105c52d5..pull/453032/head))
-Merge: [`20d5b472b0f0dcc601958e1d67be1d2771379bc0`](https://github.com/NixOS/nixpkgs/commit/20d5b472b0f0dcc601958e1d67be1d2771379bc0)
+Command: `nixpkgs-review pr 453033`
+Commit: [`3e194c72d5c38454ebb4f649a024d3d24f88654d`](https://github.com/NixOS/nixpkgs/commit/3e194c72d5c38454ebb4f649a024d3d24f88654d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e194c72d5c38454ebb4f649a024d3d24f88654d..pull/453033/head))
+Merge: [`c6f962f4d34411fa03bfc69771ecda508f77fbc3`](https://github.com/NixOS/nixpkgs/commit/c6f962f4d34411fa03bfc69771ecda508f77fbc3)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18607543855
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18607544544
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- mrtg
+- flyctl
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- mrtg
+- flyctl
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- mrtg
+- flyctl
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- mrtg
+- flyctl
