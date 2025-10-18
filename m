@@ -1,42 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/parse: only show first error
-Date: Sat, 18 Oct 2025 12:36:03 +0000
-Message-ID: <453214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/parse: only show first error
+Date: Sat, 18 Oct 2025 12:36:04 +0000
+Message-ID: <453214.patch.7a8622a0afac@nixpkgs.nixlore.dev>
+In-Reply-To: <453214@nixpkgs.nixlore.dev>
+References: <453214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453214/commits/7a8622a0afacd6ec4fd28cc5b89800312e73276d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no point in running the much slower `parse-each` part for each interpreter/version. The CI job is not meant as a development tool that should report all parse errors at once, but as a confirmation that no parse errors are present on *different interpreter versions*.
+There is no point in running the much slower `parse-each` part for each
+interpreter/version. The CI job is not meant as a development tool that
+should report all parse errors at once, but as a confirmation that no
+parse errors are present on *different interpreter versions*.
 
-Once this test fails, Eval, nixpkgs-vet and treefmt will most likely fail as well - with more information for multiple parse errors.
-
-## Things done
-
-- [x] Tested locally
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Once this test fails, Eval, nixpkgs-vet and treefmt will most likely
+fail as well - with more information for multiple parse errors.
 ---
+ ci/parse.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453214
-base-commit: a2975bcaf36af01a1279b84ab575fbc12d472b6a
+diff --git a/ci/parse.nix b/ci/parse.nix
+index 26ac0f785fd4..9625ad376de3 100644
+--- a/ci/parse.nix
++++ b/ci/parse.nix
+@@ -23,21 +23,11 @@ runCommand "nix-parse-${nix.name}"
+ 
+     cd "${nixpkgs}"
+ 
+-    # Passes all files to nix-instantiate at once.
+-    # Much faster, but will only show first error.
+-    parse-all() {
+-      find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null 2>/dev/null
+-    }
+-
+-    # Passes each file separately to nix-instantiate with -n1.
+-    # Much slower, but will show all errors.
+-    parse-each() {
+-      find . -type f -iname '*.nix' | xargs -n1 -P $(nproc) nix-instantiate --parse >/dev/null
+-    }
+-
+-    if ! parse-all; then
+-      parse-each
+-    fi
++    # This will only show the first parse error, not all of them. That's fine, because
++    # the other CI jobs will report in more detail. This job is about checking parsing
++    # across different implementations / versions, not about providing the best DX.
++    # Returning all parse errors requires significantly more resources.
++    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null
+ 
+     touch $out
+   ''
