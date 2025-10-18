@@ -1,56 +1,42 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "jasonxue" <jason@xuechunxi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vinegar: 1.8.1 -> 1.9.1
-Date: Sat, 18 Oct 2025 13:36:16 +0000
-Message-ID: <453228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vinegar: 1.8.1 -> 1.9.1
+Date: Sat, 18 Oct 2025 13:36:17 +0000
+Message-ID: <453228.patch.61fa3bfe5d07@nixpkgs.nixlore.dev>
+In-Reply-To: <453228@nixpkgs.nixlore.dev>
+References: <453228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453228/commits/61fa3bfe5d0721e98bbdafed2b623cd826be406d
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved #453186
-- **vinegar: 1.8.1 -> 1.9.1**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/vinegar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453228
-base-commit: 5eebacc0670bea802014acea9775cbd6a58ea84a
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 286e054be3c9..c088c85d18e8 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -59,16 +59,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "vinegar";
+-  version = "1.8.1";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7rc6LKZx0OOZDedtTpHIQT4grx1FejRiVnJnVDUddy4=";
++    hash = "sha256-QM5/nZEkGDm7Jp6X9YksiALCTSSBXbPSuny8HPRAQkw=";
+   };
+ 
+-  vendorHash = "sha256-TZhdwHom4DTgLs4z/eADeoKakMtyFrvVljDg4JJp7dc=";
++  vendorHash = "sha256-o1pXB8liOaOd8Nkl5jJ4wP0Q9LDACv/KH8O4iLMsUIQ=";
+ 
+   nativeBuildInputs = [
+     glib
