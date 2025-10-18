@@ -1,25 +1,27 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar-lyric: 0.11.0 -> 0.12.0
-Date: Sat, 18 Oct 2025 19:56:21 +0000
-Message-ID: <440841.c3418772544@nixpkgs.nixlore.dev>
-In-Reply-To: <440841@nixpkgs.nixlore.dev>
-References: <440841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc{948,967,984,9102,9103,9121,9122}: backport patches for LLVM support
+Date: Sat, 18 Oct 2025 21:08:10 +0000
+Message-ID: <440774.rc2442602274@nixpkgs.nixlore.dev>
+In-Reply-To: <440774.patch.b6be8a03a76d@nixpkgs.nixlore.dev>
+References: <440774@nixpkgs.nixlore.dev> <440774.patch.b6be8a03a76d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440841#issuecomment-3418772544
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774#discussion_r2442602274
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm kind of confused. I made this PR because the new version of the waybar-lyric adds completion supports via cobra. That's why I added,
-```nix
-  nativeBuildInputs = [ installShellFiles ];
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd waybar-lyric \
-            --bash <($out/bin/waybar-lyric _carapace bash) \
-            --fish <($out/bin/waybar-lyric _carapace fish) \
-            --zsh <($out/bin/waybar-lyric _carapace zsh)
-  '';
-```
-But this PR hasn't been merged. On the other hand, the @r-ryantm bot has created pr (#450295) for newer version without adding the completion files.
+> diff --git a/pkgs/development/compilers/ghc/common-llvm-patches.nix b/pkgs/development/compilers/ghc/common-llvm-patches.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +  ./ghc-9.4-llvm-fix-version-detection.patch
+> +]
+> +
+> +++ lib.optionals (lib.versionOlder version "9.8") [
+> +  (
+> +    # The upstream backport of !13763 in 9.6.7 removed an unused import
+> +    # that is required by the next series.
+> +    if lib.versionOlder version "9.6" then null else ./ghc-9.6-llvm-restore-import.patch
+
+This versionOlder could be floated in the condition above like it used to be?!
