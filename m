@@ -1,33 +1,72 @@
-From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype-heart: Disable automatic updates
-Date: Sat, 18 Oct 2025 18:06:49 +0000
-Message-ID: <453286.patch.4d1ea335e935@nixpkgs.nixlore.dev>
-In-Reply-To: <453286@nixpkgs.nixlore.dev>
-References: <453286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.39.0 -> 0.39.1
+Date: Sat, 18 Oct 2025 18:08:24 +0000
+Message-ID: <453202.c3418710682@nixpkgs.nixlore.dev>
+In-Reply-To: <453202@nixpkgs.nixlore.dev>
+References: <453202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453286/commits/4d1ea335e935fad80cd3a3a598f8c7da49319707
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453202#issuecomment-3418710682
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anytype-heart should be updated only together with the anytype package,
- and only to the specific version required by the anytype package.
----
- pkgs/by-name/an/anytype-heart/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
-index 63224ae3fe9f..298e7313c18e 100644
---- a/pkgs/by-name/an/anytype-heart/package.nix
-+++ b/pkgs/by-name/an/anytype-heart/package.nix
-@@ -28,6 +28,8 @@ buildGoModule (finalAttrs: {
-   #  https://github.com/anyproto/anytype-ts/blob/v<anytype-ts-version>/middleware.version
-   version = "0.44.5";
- 
-+  # Update only together with 'anytype' package.
-+  # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-heart";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453202`
+Commit: `e071c6bea9a8026e53a4d1c2ee0acc74531522b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
