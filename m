@@ -1,23 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.9.87 -> 0.9.88
-Date: Sat, 18 Oct 2025 09:54:39 +0000
-Message-ID: <453148.c3418142399@nixpkgs.nixlore.dev>
-In-Reply-To: <453148@nixpkgs.nixlore.dev>
-References: <453148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-tailscale-exporter: init at 0.2.5
+Date: Sat, 18 Oct 2025 09:57:18 +0000
+Message-ID: <453075.rc2441973210@nixpkgs.nixlore.dev>
+In-Reply-To: <453075.rc2441530504@nixpkgs.nixlore.dev>
+References: <453075@nixpkgs.nixlore.dev> <453075.rc2441530504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453148#issuecomment-3418142399
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453075#discussion_r2441973210
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we somehow filter pnpm deps that are to be fetched?
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/tailscale.nix b/nixos/modules/services/monitoring/prometheus/exporters/tailscale.nix
 
-Do you mean Rust crates? because I don't see any pnpm windows deps, whereas I do see some [Rust crates for windows](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18575236731/job/52958840870#step:6:1695).
-
-> I noticed windows deps are fetched during build, skipping those would save time and energy.
-
-My uneducated guess tells me that this would be too much work for so little return (else it would have been done by now), but feel free to open a separate issue for that if you think otherwise.
-
-This said, perhaps @TomaSajt has some insight on this since he's worked with the cargo fetcher, before.
+confirmed with the rest of the prometheus exporter services: you can't do this
