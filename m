@@ -1,31 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdb-pt-dump: 0-unstable-2024-04-01 -> test_binary_images_v1
-Date: Sat, 18 Oct 2025 18:03:57 +0000
-Message-ID: <453285.patch.793d1948f06c@nixpkgs.nixlore.dev>
-In-Reply-To: <453285@nixpkgs.nixlore.dev>
-References: <453285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anytype-heart: Disable automatic updates
+Date: Sat, 18 Oct 2025 18:06:48 +0000
+Message-ID: <453286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453285/commits/793d1948f06cd416f1be17421df04b0c23ed9506
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453286
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdb-pt-dump/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This PR disables (hopefully) the automatic updates of anytype-heart, independent of anytype itself. anytype-heart should be updated only together with the anytype package, and only to the specific version required by the anytype package.
 
-diff --git a/pkgs/development/python-modules/gdb-pt-dump/default.nix b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-index 26bcc50a1c9f..04a6a4bf60f6 100644
---- a/pkgs/development/python-modules/gdb-pt-dump/default.nix
-+++ b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage {
-   pname = "gdb-pt-dump";
--  version = "0-unstable-2024-04-01";
-+  version = "test_binary_images_v1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Follows the [nixpkgs-update FAQ](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/#nixpkgs-maintainer-faq), section `Disabling package updates`.
+
+Prevents spurious updates such as #453065.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453286
+base-commit: bd193ba607abbc7aa2ee467c962cc7807ecfdfe4
