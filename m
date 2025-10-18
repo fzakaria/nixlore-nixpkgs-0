@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipePackages.steampipe-plugin-github: 1.6.0 -> 1.7.0
-Date: Sat, 18 Oct 2025 02:29:07 +0000
-Message-ID: <453102.patch.2541f31e491a@nixpkgs.nixlore.dev>
-In-Reply-To: <453102@nixpkgs.nixlore.dev>
-References: <453102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hashcards: init at 0-unstable-2025-10-11
+Date: Sat, 18 Oct 2025 02:30:48 +0000
+Message-ID: <453073.rc2441531999@nixpkgs.nixlore.dev>
+In-Reply-To: <453073.patch.eff54c0ad5a4@nixpkgs.nixlore.dev>
+References: <453073@nixpkgs.nixlore.dev> <453073.patch.eff54c0ad5a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453102/commits/2541f31e491ad3dc81ef9ae9804e8c7193f828b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453073#discussion_r2441531999
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../steampipe-packages/steampipe-plugin-github/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ha/hashcards/package.nix b/pkgs/by-name/ha/hashcards/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    pkg-config
+> +  ];
+> +
+> +  # For some reason, the pkg-config hook does not work for openssl
+> +  PKG_CONFIG_PATH = "${openssl.dev}/lib/pkgconfig";
+> +
+> +  meta = {
+> +    description = "A plain text-based spaced repetition system";
 
-diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-index 94f474597ba1..c61c89f0bed9 100644
---- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-+++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "steampipe-plugin-github";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe-plugin-github";
-     tag = "v${version}";
--    hash = "sha256-A9dmn6a6K86EMxEUUyMj5OH3bhvaOFaX+xMMtwQuilo=";
-+    hash = "sha256-S0MJONrJnsLj9MikwcO/GAL3m2xTwiEFSNPVJhhqzTI=";
-   };
- 
--  vendorHash = "sha256-wBzD/D4FDtfOTmbgbrbu54aDrKFE0bbmMehTB0cF0tE=";
-+  vendorHash = "sha256-atrctIm5m0OzeiIjs7ypYKflSgO+t0iWclwOM+oZGzM=";
- 
-   ldflags = [
-     "-s"
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
