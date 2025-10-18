@@ -1,98 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.betterproto: 2.0.0b6 -> 2.0.0b7
-Date: Sat, 18 Oct 2025 05:28:04 +0000
-Message-ID: <453121.patch.d61350a2d10f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sigstore-protobuf-specs: 0.3.2 -> 0.5.0
+Date: Sat, 18 Oct 2025 05:28:05 +0000
+Message-ID: <453121.patch.d9397fe5af28@nixpkgs.nixlore.dev>
 In-Reply-To: <453121@nixpkgs.nixlore.dev>
 References: <453121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453121/commits/d61350a2d10fbe8fb298dab19bd830db0f963758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453121/commits/d9397fe5af28e91c1e98c9b5f6a42198cc98c793
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielgtaylor/python-betterproto/compare/v.2.0.0b6...v.2.0.0b7
-
-Changelog: https://github.com/danielgtaylor/python-betterproto/blob/v.2.0.0b7/CHANGELOG.md
 ---
- .../python-modules/betterproto/default.nix    | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ .../sigstore-protobuf-specs/default.nix           | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
-index bf759e8f1f58..ef4839a39ec3 100644
---- a/pkgs/development/python-modules/betterproto/default.nix
-+++ b/pkgs/development/python-modules/betterproto/default.nix
-@@ -2,7 +2,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+index 9e65def1d162..f7f99b05e8bc 100644
+--- a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
++++ b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+@@ -1,6 +1,5 @@
+ {
    lib,
 -  pythonOlder,
-   poetry-core,
-   grpclib,
-   python-dateutil,
-@@ -10,9 +9,10 @@
-   jinja2,
-   isort,
-   python,
-+  cachelib,
-   pydantic,
--  pytest7CheckHook,
--  pytest-asyncio_0_21,
-+  pytestCheckHook,
-+  pytest-asyncio,
-   pytest-mock,
-   typing-extensions,
-   tomlkit,
-@@ -21,16 +21,14 @@
+   flit-core,
+   fetchPypi,
+   buildPythonPackage,
+@@ -10,15 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "betterproto";
--  version = "2.0.0b6";
-+  version = "2.0.0b7";
+   pname = "sigstore-protobuf-specs";
+-  version = "0.3.2";
++  version = "0.5.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.8";
 -
-   src = fetchFromGitHub {
-     owner = "danielgtaylor";
-     repo = "python-betterproto";
-     tag = "v.${version}";
--    hash = "sha256-ZuVq4WERXsRFUPNNTNp/eisWX1MyI7UtwqEI8X93wYI=";
-+    hash = "sha256-T7QSPH8MFa1hxJOhXc3ZMM62/FxHWjCJJ59IpeM41rI=";
+   src = fetchPypi {
+     pname = "sigstore_protobuf_specs";
+     inherit version;
+-    hash = "sha256-yuBBtAUCYAuKYz9DwldpXQIiqU76HlEQp+x62njDnZk=";
++    hash = "sha256-zvnrMrLGwlHeNuIoWkCq8glIJ+rhifXngE10jMw9W4E=";
    };
  
-   postPatch = ''
-@@ -53,11 +51,12 @@ buildPythonPackage rec {
-   ];
+   nativeBuildInputs = [ flit-core ];
+@@ -35,10 +32,10 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [
-+    cachelib
-     grpcio-tools
-     pydantic
--    pytest-asyncio_0_21
-+    pytest-asyncio
-     pytest-mock
--    pytest7CheckHook
-+    pytestCheckHook
-     tomlkit
-   ]
-   ++ lib.flatten (builtins.attrValues optional-dependencies);
-@@ -73,13 +72,11 @@ buildPythonPackage rec {
-     ${python.interpreter} -m tests.generate
-   '';
+   passthru.skipBulkUpdate = true;
  
--  disabledTestPaths = [
--    # https://github.com/danielgtaylor/python-betterproto/issues/530
--    "tests/inputs/oneof/test_oneof.py"
--  ];
--
-   disabledTests = [
--    "test_pydantic_no_value"
-+    # incompatible with pytest 8:
-+    #     TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
-+    "test_message_with_deprecated_field_not_set"
-+    "test_service_with_deprecated_method"
-     # Test is flaky
-     "test_binary_compatibility"
-   ];
+-  meta = with lib; {
++  meta = {
+     description = "Library for serializing and deserializing Sigstore messages";
+-    homepage = "https://pypi.org/project/sigstore-protobuf-specs/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    homepage = "https://github.com/sigstore/protobuf-specs/tree/main/gen/pb-python";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }
