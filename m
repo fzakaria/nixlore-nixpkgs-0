@@ -1,27 +1,17 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoldat: unstable-2022-07-02 -> unstable-2024-04-21
-Date: Sat, 18 Oct 2025 09:53:03 +0000
-Message-ID: <452334.rc2441964071@nixpkgs.nixlore.dev>
-In-Reply-To: <452334.rc2440314812@nixpkgs.nixlore.dev>
-References: <452334@nixpkgs.nixlore.dev> <452334.rc2440314812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] docker_28: 28.4.0 -> 28.5.1
+Date: Sat, 18 Oct 2025 12:32:15 +0000
+Message-ID: <452416.r3353558372@nixpkgs.nixlore.dev>
+In-Reply-To: <452416@nixpkgs.nixlore.dev>
+References: <452416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452334#discussion_r2441964071
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452416#pullrequestreview-3353558372
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensoldat/package.nix b/pkgs/by-name/op/opensoldat/package.nix
-> @@ -84,20 +94,35 @@ stdenv.mkDerivation rec {
-> [...]
->    # let them write their state and configuration files
->    # to $XDG_CONFIG_HOME/soldat/soldat{,server} unless
->    # the user specifies otherwise.
->    # TODO(@sternenseemann): rename config dir to opensoldat
->    postInstall = ''
-> -    for p in $out/bin/soldatserver $out/bin/soldat; do
-> +    for p in $out/bin/opensoldatserver $out/bin/opensoldat; do
->        configDir="\''${XDG_CONFIG_HOME:-\$HOME/.config}/soldat/$(basename "$p")"
+Approved.
 
-I've updated the wrapper, what do you think ?
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
