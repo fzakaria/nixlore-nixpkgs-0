@@ -1,51 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mmkaram" <mmkaram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: prefix path
-Date: Sat, 18 Oct 2025 22:51:37 +0000
-Message-ID: <453314.c3419017321@nixpkgs.nixlore.dev>
-In-Reply-To: <453314@nixpkgs.nixlore.dev>
-References: <453314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dedoc: init at 0.2.8
+Date: Sat, 18 Oct 2025 22:51:52 +0000
+Message-ID: <453352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453314#issuecomment-3419017321
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453352
+X-GitHub-Login: mmkaram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Added a useful terminal based documentation viewer based on the FreeCodeCamp DevDovs platform. [Here](https://crates.io/crates/dedoc) is the crates.io page for it.
 
-Command: `nixpkgs-review pr 453314`
-Commit: [`d21cad5e6291f86ac458fdd75534feee0c2d725e`](https://github.com/NixOS/nixpkgs/commit/d21cad5e6291f86ac458fdd75534feee0c2d725e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d21cad5e6291f86ac458fdd75534feee0c2d725e..pull/453314/head))
-Merge: [`495c19c3034b9b1c7a8e6b4a8dee04bcbda29442`](https://github.com/NixOS/nixpkgs/commit/495c19c3034b9b1c7a8e6b4a8dee04bcbda29442)
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18621916252
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- homepage-dashboard
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- homepage-dashboard
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- homepage-dashboard
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- homepage-dashboard
+GitHub: https://github.com/NixOS/nixpkgs/pull/453352
+base-commit: 6ee182fb2f33734b12465312edf795e75dadc901
