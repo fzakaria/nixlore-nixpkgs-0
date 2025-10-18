@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy-bin: 1.36.0 -> 1.36.2
+Subject: Re: [PATCH 0/1] photoprism: 250426-27ec7a128 -> 250707-d28b3101e
 Date: Sat, 18 Oct 2025 19:03:12 +0000
-Message-ID: <453199.c3418744747@nixpkgs.nixlore.dev>
-In-Reply-To: <453199@nixpkgs.nixlore.dev>
-References: <453199@nixpkgs.nixlore.dev>
+Message-ID: <453277.c3418744742@nixpkgs.nixlore.dev>
+In-Reply-To: <453277@nixpkgs.nixlore.dev>
+References: <453277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453199#issuecomment-3418744747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453277#issuecomment-3418744742
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453199`
-Commit: [`ef3d6442d4cfc40c6ca4b1711b652906c98d54de`](https://github.com/NixOS/nixpkgs/commit/ef3d6442d4cfc40c6ca4b1711b652906c98d54de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef3d6442d4cfc40c6ca4b1711b652906c98d54de..pull/453199/head))
-Merge: [`ca5900e4c06efda66acd27fcb0e25e7a1378ceee`](https://github.com/NixOS/nixpkgs/commit/ca5900e4c06efda66acd27fcb0e25e7a1378ceee)
+Command: `nixpkgs-review pr 453277`
+Commit: [`28f63f4facc56871e3cf70257d55c1fd59833e6b`](https://github.com/NixOS/nixpkgs/commit/28f63f4facc56871e3cf70257d55c1fd59833e6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28f63f4facc56871e3cf70257d55c1fd59833e6b..pull/453277/head))
+Merge: [`98f0681dc02bf4f7e893e78f6cd4340299bb8579`](https://github.com/NixOS/nixpkgs/commit/98f0681dc02bf4f7e893e78f6cd4340299bb8579)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18619616281
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18619613488
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- envoy-bin
+- photoprism
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- envoy-bin
+- photoprism
