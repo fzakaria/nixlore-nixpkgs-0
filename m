@@ -1,19 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: Remove usage of rec and with
-Date: Sat, 18 Oct 2025 20:03:13 +0000
-Message-ID: <453248.r3353748795@nixpkgs.nixlore.dev>
-In-Reply-To: <453248@nixpkgs.nixlore.dev>
-References: <453248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpod: Remove maxbrunet as maintainer
+Date: Sat, 18 Oct 2025 20:04:38 +0000
+Message-ID: <453234.merged.1760817878@nixpkgs.nixlore.dev>
+In-Reply-To: <453234@nixpkgs.nixlore.dev>
+References: <453234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453248#pullrequestreview-3353748795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453234
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think this could benefit from further cleanup, notably by removing that `bins` variables :)
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as b08e80287d61830203594ce450a6bbdb16e6ad0f.
