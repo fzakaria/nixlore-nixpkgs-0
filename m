@@ -1,17 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fna3d: fix CMake 4.0 incompatibility by upgrading to 25.10
-Date: Sat, 18 Oct 2025 02:59:45 +0000
-Message-ID: <452952.c3417741881@nixpkgs.nixlore.dev>
-In-Reply-To: <452952@nixpkgs.nixlore.dev>
-References: <452952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nakama: 3.32.0 -> 3.32.1
+Date: Sat, 18 Oct 2025 03:01:39 +0000
+Message-ID: <453022.r3352496112@nixpkgs.nixlore.dev>
+In-Reply-To: <453022@nixpkgs.nixlore.dev>
+References: <453022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452952#issuecomment-3417741881
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453022#pullrequestreview-3352496112
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrtnvgr merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+Approved.
+
+nixpkgs-review results that the package is built.
+
+Reviewed-by: qxrein <qxrein@users.noreply.github.com>
