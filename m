@@ -1,27 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pro-office-calculator: move to by-name, modernize, add maintainer
-Date: Sat, 18 Oct 2025 21:42:05 +0000
-Message-ID: <453003.rc2442612090@nixpkgs.nixlore.dev>
-In-Reply-To: <453003.rc2442579159@nixpkgs.nixlore.dev>
-References: <453003@nixpkgs.nixlore.dev> <453003.rc2442579159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keymap-drawer: init tests
+Date: Sat, 18 Oct 2025 21:46:47 +0000
+Message-ID: <452948.rc2442613329@nixpkgs.nixlore.dev>
+In-Reply-To: <452948.rc2442591883@nixpkgs.nixlore.dev>
+References: <452948@nixpkgs.nixlore.dev> <452948.rc2442591883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453003#discussion_r2442612090
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452948#discussion_r2442613329
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/pro-office-calculator/package.nix b/pkgs/by-name/pr/pro-office-calculator/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    qt5.wrapQtAppsHook
-> +  ];
-> +
-> +  meta = {
-> +    description = "Completely normal office calculator";
+> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
+> @@ -18,18 +18,18 @@
+>    versionCheckHook,
+>  }:
+>  let
+> -  version = "0.22.1";
+> +  buildPythonPackage' = fn: lib.fix (self: buildPythonPackage (fn self));
 
-And now i finding myself looking at the world record speeding entry of this, what has happened to me
+Currently I'm imagining that `buildPythonPackage` will need to provide access to multiple "final" attrsets:
+1. `pythonAttrs` the final attrs passed to `buildPythonPackage` or `overridePythonAttrs`
+2. `finalAttrs` the final attrs passed to the underlying `mkDerivation` call or `overrideAttrs`
+3. `finalPackage` the final package produced by `mkDerivation` or `overrideAttrs`
+
+Internally, we could get the last two from `mkDerivation`. We'll have to create our own `pythonAttrs` fixpoint, I'm guessing this will need to be done in `makeOverridablePythonPackage` or a wrapper of it.
+
+EDIT: ideally we'd use `lib.extendMkDerivation`, but IDK if that can support the above
