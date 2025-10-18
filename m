@@ -1,55 +1,42 @@
-From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
+From: "Markus Zoppelt" <markus@zoppelt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portfolio_rs: 0.6.0 -> 0.6.1
-Date: Sat, 18 Oct 2025 15:04:53 +0000
-Message-ID: <453247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portfolio_rs: 0.6.0 -> 0.6.1
+Date: Sat, 18 Oct 2025 15:04:54 +0000
+Message-ID: <453247.patch.67b35c4275cb@nixpkgs.nixlore.dev>
+In-Reply-To: <453247@nixpkgs.nixlore.dev>
+References: <453247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453247/commits/67b35c4275cb3c91964b9886a9d00cca081cd336
 X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update `portfolio_rs` pkg
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/po/portfolio_rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453247
-base-commit: b6e43a660927d79d38fe72355298a04d1a4f0eb2
+diff --git a/pkgs/by-name/po/portfolio_rs/package.nix b/pkgs/by-name/po/portfolio_rs/package.nix
+index c322f0d49b21..40dcef68800c 100644
+--- a/pkgs/by-name/po/portfolio_rs/package.nix
++++ b/pkgs/by-name/po/portfolio_rs/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "portfolio_rs";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "MarkusZoppelt";
+     repo = "portfolio_rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WCz41eJciYwvljiyg5MESiz4eUXBpot7+j81PPyG+fY=";
++    hash = "sha256-9EMhDbco+NmYRPuPFox05FO2JIVNFdWjwix0/gBusNA=";
+   };
+ 
+-  cargoHash = "sha256-s+/IaajmdKu49nQ49RdjudgKW9KdAix0Ryj+N+wnuZU=";
++  cargoHash = "sha256-sfq1wiysNCkUVCMus4J/hekiv31MzbYQRUom2YOH+1Y=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
