@@ -1,130 +1,247 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/29] lpd8editor: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:51 +0000
-Message-ID: <453254.patch.2bcd5978306b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/29] airwave: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:52 +0000
+Message-ID: <453254.patch.e80781d34ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/2bcd5978306bb1e6eab88d890622e2cf8cfc07e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/e80781d34ca9537f8b4ce85333f161ae49d6e306
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/lpd8editor/default.nix | 42 -------------------
- pkgs/by-name/lp/lpd8editor/package.nix        | 41 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 41 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/audio/lpd8editor/default.nix
- create mode 100644 pkgs/by-name/lp/lpd8editor/package.nix
+ pkgs/applications/audio/airwave/default.nix | 102 --------------------
+ pkgs/by-name/ai/airwave/package.nix         |  98 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |   2 -
+ 3 files changed, 98 insertions(+), 104 deletions(-)
+ delete mode 100644 pkgs/applications/audio/airwave/default.nix
+ create mode 100644 pkgs/by-name/ai/airwave/package.nix
 
-diff --git a/pkgs/applications/audio/lpd8editor/default.nix b/pkgs/applications/audio/lpd8editor/default.nix
+diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
 deleted file mode 100644
-index b5071a2c5a41..000000000000
---- a/pkgs/applications/audio/lpd8editor/default.nix
+index 9789485488be..000000000000
+--- a/pkgs/applications/audio/airwave/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,102 +0,0 @@
 -{
 -  lib,
--  qt5,
 -  stdenv,
--  gitMinimal,
+-  multiStdenv,
 -  fetchFromGitHub,
+-  requireFile,
+-  unzip,
+-  wine,
 -  cmake,
--  alsa-lib,
--  qttools,
+-  makeWrapper,
+-  wrapQtAppsHook,
+-  file,
+-  libX11,
+-  qt5,
+-  vst2-sdk,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "lpd8editor";
--  version = "0.0.16";
+-let
+-  version = "1.3.3";
 -
--  src = fetchFromGitHub {
--    owner = "charlesfleche";
--    repo = "lpd8editor";
--    rev = "v${version}";
--    hash = "sha256-lRp2RhNiIf1VrryfKqYFSbKG3pktw3M7B49fXVoj+C8=";
+-  airwave-src = fetchFromGitHub {
+-    owner = "phantom-code";
+-    repo = "airwave";
+-    rev = version;
+-    sha256 = "1ban59skw422mak3cp57lj27hgq5d3a4f6y79ysjnamf8rpz9x4s";
 -  };
 -
--  buildInputs = [
--    qttools
--    alsa-lib
--  ];
+-  wine-wow64 = wine.override {
+-    wineRelease = "stable";
+-    wineBuild = "wineWow";
+-  };
+-
+-  wine-xembed = wine-wow64.overrideDerivation (oldAttrs: {
+-    patchFlags = [ "-p2" ];
+-    patches = [ "${airwave-src}/fix-xembed-wine-windows.patch" ];
+-  });
+-
+-in
+-
+-multiStdenv.mkDerivation {
+-  pname = "airwave";
+-  inherit version;
+-
+-  src = airwave-src;
 -
 -  nativeBuildInputs = [
 -    cmake
--    gitMinimal
--    qt5.wrapQtAppsHook
+-    makeWrapper
+-    wrapQtAppsHook
 -  ];
 -
--  meta = with lib; {
--    description = "Linux editor for the Akai LPD8";
--    homepage = "https://github.com/charlesfleche/lpd8editor";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pinpox ];
--    mainProgram = "lpd8editor";
--    platforms = platforms.all;
+-  buildInputs = [
+-    file
+-    libX11
+-    qt5.qtbase
+-    wine-xembed
+-  ];
+-
+-  postPatch = ''
+-    # Binaries not used directly should land in libexec/.
+-    substituteInPlace src/common/storage.cpp --replace '"/bin"' '"/libexec"'
+-
+-    # For airwave-host-32.exe.so, point wineg++ to 32-bit versions of
+-    # these libraries, as $NIX_LDFLAGS contains only 64-bit ones.
+-    substituteInPlace src/host/CMakeLists.txt --replace '-m32' \
+-      '-m32 -L${wine-xembed}/lib -L${wine-xembed}/lib/wine -L${multiStdenv.cc.libc.out}/lib/32'
+-  '';
+-
+-  # libstdc++.so link gets lost in 64-bit executables during
+-  # shrinking.
+-  dontPatchELF = true;
+-
+-  # Cf. https://github.com/phantom-code/airwave/issues/57
+-  hardeningDisable = [ "format" ];
+-
+-  cmakeFlags = [ "-DVSTSDK_PATH=${vst2-sdk}" ];
+-
+-  postInstall = ''
+-    mv $out/bin $out/libexec
+-    mkdir $out/bin
+-    mv $out/libexec/airwave-manager $out/bin
+-    wrapProgram $out/libexec/airwave-host-32.exe --set WINELOADER ${wine-xembed}/bin/wine
+-    wrapProgram $out/libexec/airwave-host-64.exe --set WINELOADER ${wine-xembed}/bin/wine64
+-  '';
+-
+-  meta = {
+-    description = "WINE-based VST bridge for Linux VST hosts";
+-    longDescription = ''
+-      Airwave is a wine based VST bridge, that allows for the use of
+-      Windows 32- and 64-bit VST 2.4 audio plugins with Linux VST
+-      hosts. Due to the use of shared memory, only one extra copying
+-      is made for each data transfer. Airwave also uses the XEMBED
+-      protocol to correctly embed the plugin editor into the host
+-      window.
+-    '';
+-    homepage = "https://github.com/phantom-code/airwave";
+-    license = lib.licenses.mit;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with lib.maintainers; [ michalrus ];
+-    hydraPlatforms = [ ];
 -  };
 -}
-diff --git a/pkgs/by-name/lp/lpd8editor/package.nix b/pkgs/by-name/lp/lpd8editor/package.nix
+diff --git a/pkgs/by-name/ai/airwave/package.nix b/pkgs/by-name/ai/airwave/package.nix
 new file mode 100644
-index 000000000000..34a8c5a0b7f1
+index 000000000000..688088085810
 --- /dev/null
-+++ b/pkgs/by-name/lp/lpd8editor/package.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/ai/airwave/package.nix
+@@ -0,0 +1,98 @@
 +{
 +  lib,
-+  qt5,
-+  stdenv,
-+  gitMinimal,
++  multiStdenv,
 +  fetchFromGitHub,
++  wine,
 +  cmake,
-+  alsa-lib,
++  makeWrapper,
++  file,
++  libX11,
++  qt5,
++  vst2-sdk,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lpd8editor";
-+  version = "0.0.16";
++let
++  version = "1.3.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "charlesfleche";
-+    repo = "lpd8editor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lRp2RhNiIf1VrryfKqYFSbKG3pktw3M7B49fXVoj+C8=";
++  airwave-src = fetchFromGitHub {
++    owner = "phantom-code";
++    repo = "airwave";
++    rev = version;
++    sha256 = "1ban59skw422mak3cp57lj27hgq5d3a4f6y79ysjnamf8rpz9x4s";
 +  };
 +
-+  buildInputs = [
-+    qt5.qttools
-+    alsa-lib
-+  ];
++  wine-wow64 = wine.override {
++    wineRelease = "stable";
++    wineBuild = "wineWow";
++  };
++
++  wine-xembed = wine-wow64.overrideDerivation (oldAttrs: {
++    patchFlags = [ "-p2" ];
++    patches = [ "${airwave-src}/fix-xembed-wine-windows.patch" ];
++  });
++
++in
++
++multiStdenv.mkDerivation {
++  pname = "airwave";
++  inherit version;
++
++  src = airwave-src;
 +
 +  nativeBuildInputs = [
 +    cmake
-+    gitMinimal
++    makeWrapper
 +    qt5.wrapQtAppsHook
 +  ];
 +
++  buildInputs = [
++    file
++    libX11
++    qt5.qtbase
++    wine-xembed
++  ];
++
++  postPatch = ''
++    # Binaries not used directly should land in libexec/.
++    substituteInPlace src/common/storage.cpp --replace '"/bin"' '"/libexec"'
++
++    # For airwave-host-32.exe.so, point wineg++ to 32-bit versions of
++    # these libraries, as $NIX_LDFLAGS contains only 64-bit ones.
++    substituteInPlace src/host/CMakeLists.txt --replace '-m32' \
++      '-m32 -L${wine-xembed}/lib -L${wine-xembed}/lib/wine -L${multiStdenv.cc.libc.out}/lib/32'
++  '';
++
++  # libstdc++.so link gets lost in 64-bit executables during
++  # shrinking.
++  dontPatchELF = true;
++
++  # Cf. https://github.com/phantom-code/airwave/issues/57
++  hardeningDisable = [ "format" ];
++
++  cmakeFlags = [ "-DVSTSDK_PATH=${vst2-sdk}" ];
++
++  postInstall = ''
++    mv $out/bin $out/libexec
++    mkdir $out/bin
++    mv $out/libexec/airwave-manager $out/bin
++    wrapProgram $out/libexec/airwave-host-32.exe --set WINELOADER ${wine-xembed}/bin/wine
++    wrapProgram $out/libexec/airwave-host-64.exe --set WINELOADER ${wine-xembed}/bin/wine64
++  '';
++
 +  meta = {
-+    description = "Linux editor for the Akai LPD8";
-+    homepage = "https://github.com/charlesfleche/lpd8editor";
++    description = "WINE-based VST bridge for Linux VST hosts";
++    longDescription = ''
++      Airwave is a wine based VST bridge, that allows for the use of
++      Windows 32- and 64-bit VST 2.4 audio plugins with Linux VST
++      hosts. Due to the use of shared memory, only one extra copying
++      is made for each data transfer. Airwave also uses the XEMBED
++      protocol to correctly embed the plugin editor into the host
++      window.
++    '';
++    homepage = "https://github.com/phantom-code/airwave";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pinpox ];
-+    mainProgram = "lpd8editor";
-+    platforms = lib.platforms.all;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ michalrus ];
++    hydraPlatforms = [ ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5e06085ea7e..51a91071871a 100644
+index 51a91071871a..48139b2bf2de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2778,8 +2778,6 @@ with pkgs;
+@@ -10764,8 +10764,6 @@ with pkgs;
+     pdfstudioviewer
+     ;
  
-   gemstash = callPackage ../development/tools/gemstash { };
- 
--  lpd8editor = libsForQt5.callPackage ../applications/audio/lpd8editor { };
+-  airwave = libsForQt5.callPackage ../applications/audio/airwave { };
 -
-   lp_solve = callPackage ../applications/science/math/lp_solve {
-     inherit (darwin) autoSignDarwinBinariesHook;
-   };
+   androidStudioPackages = recurseIntoAttrs (callPackage ../applications/editors/android-studio { });
+   android-studio = androidStudioPackages.stable;
+   android-studio-full = android-studio.full;
