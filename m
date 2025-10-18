@@ -1,37 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] simplex-chat-desktop: 6.4.2 -> 6.4.3.1
-Date: Sat, 18 Oct 2025 11:15:43 +0000
-Message-ID: <453195.patch.a37860136b9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] simplex-chat-desktop: 6.4.3.1 -> 6.4.4
+Date: Sat, 18 Oct 2025 11:15:44 +0000
+Message-ID: <453195.patch.8cc059f3da6f@nixpkgs.nixlore.dev>
 In-Reply-To: <453195@nixpkgs.nixlore.dev>
 References: <453195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/a37860136b9f0ac77d13649a4011b6549ab63696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453195/commits/8cc059f3da6fb122c7f542dcad28a441f5452e30
 X-GitHub-Login: jprudent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ece099c7216a3d6b77296c81e61f25573df7c069)
+(cherry picked from commit 24212ab73ea725eae604cdec8f10bede24cb5ccd)
 ---
  pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 6d89d7ed2e08..02eaa33e498d 100644
+index 02eaa33e498d..d3a1126e3f6e 100644
 --- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
 +++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
 @@ -7,11 +7,11 @@
  
  let
    pname = "simplex-chat-desktop";
--  version = "6.4.2";
-+  version = "6.4.3.1";
+-  version = "6.4.3.1";
++  version = "6.4.4";
  
    src = fetchurl {
      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--    hash = "sha256-g3WsqLEOBcmeUEqNtC0ixJwDbGTvfSUi80pKPvAu6tM=";
-+    hash = "sha256-rFNatd7mC96WrX6imDOdEMNkSokiSeYq0oFRh/HTEC8=";
+-    hash = "sha256-rFNatd7mC96WrX6imDOdEMNkSokiSeYq0oFRh/HTEC8=";
++    hash = "sha256-yL/WNdq3egTzalwheYDreMgxUJXqUEe45c9k0eXX7Wg=";
    };
  
    appimageContents = appimageTools.extract {
