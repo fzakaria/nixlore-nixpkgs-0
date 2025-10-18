@@ -1,309 +1,177 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] in-formant: modernize, move to by-name/
-Date: Sat, 18 Oct 2025 15:24:43 +0000
-Message-ID: <453254.patch.3b3498f9c972@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] miniaudicle: modernize, move to by-name/
+Date: Sat, 18 Oct 2025 15:24:44 +0000
+Message-ID: <453254.patch.87c1b32e1fe6@nixpkgs.nixlore.dev>
 In-Reply-To: <453254@nixpkgs.nixlore.dev>
 References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/3b3498f9c9721609a1d29ed0bd7fbe86c17ea796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254/commits/87c1b32e1fe6d4f319fc117466e3a65bf1b0a287
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...ored-dependencies-we-have-in-nixpkgs.patch | 47 -----------
- .../applications/audio/in-formant/default.nix | 77 -------------------
- ...ored-dependencies-we-have-in-nixpkgs.patch | 47 +++++++++++
- pkgs/by-name/in/in-formant/package.nix        | 75 ++++++++++++++++++
+ .../audio/miniaudicle/default.nix             | 66 -------------------
+ pkgs/by-name/mi/miniaudicle/package.nix       | 64 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 122 insertions(+), 126 deletions(-)
- delete mode 100644 pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
- delete mode 100644 pkgs/applications/audio/in-formant/default.nix
- create mode 100644 pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
- create mode 100644 pkgs/by-name/in/in-formant/package.nix
+ 3 files changed, 64 insertions(+), 68 deletions(-)
+ delete mode 100644 pkgs/applications/audio/miniaudicle/default.nix
+ create mode 100644 pkgs/by-name/mi/miniaudicle/package.nix
 
-diff --git a/pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch b/pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
+diff --git a/pkgs/applications/audio/miniaudicle/default.nix b/pkgs/applications/audio/miniaudicle/default.nix
 deleted file mode 100644
-index b45b3218f358..000000000000
---- a/pkgs/applications/audio/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
+index b7bdd19a4fcb..000000000000
+--- a/pkgs/applications/audio/miniaudicle/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
--From 42eda1afc1cfb0506b02baae894fb32f7e21755d Mon Sep 17 00:00:00 2001
--From: ckie <git-525ff67@ckie.dev>
--Date: Fri, 10 Mar 2023 04:39:38 +0200
--Subject: [PATCH] Avoid using vendored dependencies we have in nixpkgs
--
-----
-- CMakeLists.txt | 12 ++++--------
-- 1 file changed, 4 insertions(+), 8 deletions(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 136e7b0..5416da1 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -246,8 +246,6 @@ qt6_add_resources(RESOURCES_OBJ resources/qml.qrc)
-- qt6_add_big_resources(RESOURCES_OBJ resources/other.qrc)
-- set_property(SOURCE "${RESOURCES_OBJ}" PROPERTY SKIP_AUTOMOC ON)
-- 
---set(ARMADILLO_INCLUDE_DIR external/armadillo/include)
---set(TOMLPP_INCLUDE_DIR external/tomlplusplus/include)
-- 
-- ### SEARCH AUDIO MODULES 
-- 
--@@ -334,17 +332,15 @@ target_include_directories(in-formant SYSTEM PRIVATE ${ARMADILLO_INCLUDE_DIR} ${
-- target_link_libraries(in-formant PRIVATE Eigen3::Eigen ${FFTW_LIBRARIES} Qt6::Charts Qt6::Quick Qt6::QuickControls2 Qt6::QuickTemplates2 Qt6::Qml Qt6::Widgets Qt6::OpenGL Qt6::Gui Qt6::Core)
-- target_link_directories(in-formant PRIVATE ${FFTW_LIBRARY_DIRS})
-- 
---set(BUILD_SHARED_LIBS TRUE)
---add_subdirectory(external/freetype EXCLUDE_FROM_ALL)
--+find_package(Freetype)
-- target_link_libraries(in-formant PRIVATE freetype)
---set(BUILD_SHARED_LIBS)
-- 
-- add_subdirectory(external/rpmalloc EXCLUDE_FROM_ALL)
-- target_link_libraries(in-formant PRIVATE rpcxx_only)
-- 
---add_subdirectory(external/libsamplerate)
---target_link_libraries(in-formant PRIVATE lsr)
---target_include_directories(in-formant PRIVATE external/libsamplerate/src)
--+
--+find_library(LIBSAMPLERATE_LIBRARY NAMES samplerate libsamplerate-0 samplerate-0)
--+target_link_libraries(in-formant PRIVATE ${LIBSAMPLERATE_LIBRARY})
-- 
-- target_compile_definitions(in-formant PRIVATE
--     -DINFORMANT_VERSION=${CUR_VERSION} -DARMA_DONT_USE_WRAPPER
---- 
--2.39.0
--
-diff --git a/pkgs/applications/audio/in-formant/default.nix b/pkgs/applications/audio/in-formant/default.nix
-deleted file mode 100644
-index e6eabd58225a..000000000000
---- a/pkgs/applications/audio/in-formant/default.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
+@@ -1,66 +0,0 @@
 -{
--  stdenv,
--  cmake,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
+-  qmake,
 -  wrapQtAppsHook,
--  qtbase,
--  qtcharts,
--  fftw,
--  libtorch-bin,
--  portaudio,
--  eigen,
--  xorg,
--  pkg-config,
--  autoPatchelfHook,
--  soxr,
--  libsamplerate,
--  armadillo,
--  tomlplusplus,
+-  qt6Packages,
+-  bison,
+-  flex,
+-  which,
+-  alsa-lib,
+-  libsndfile,
+-  libpulseaudio,
+-  libjack2,
+-  audioBackend ? "pulse", # "pulse", "alsa", or "jack"
 -}:
 -
--stdenv.mkDerivation {
--  pname = "in-formant";
--  version = "unstable-2022-09-15";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "miniaudicle";
+-  version = "1.5.4.2";
 -
 -  src = fetchFromGitHub {
--    owner = "in-formant";
--    repo = "in-formant";
--    rev = "e0606feecff70f0fd4226ff8f116e46817dd7462";
--    hash = "sha256-/4eKny9M2e8Lb9LOiKBj9QLE00CAaD+2ZAwn48lnvKQ=";
+-    owner = "ccrma";
+-    repo = "miniAudicle";
+-    rev = "chuck-${finalAttrs.version}";
+-    hash = "sha256-LYr9Fc4Siqk0BFKHVXfIV2XskJYAN+/0P+nb6FJLsLE=";
 -    fetchSubmodules = true;
 -  };
 -
--  patches = [
--    # Ignore the freetype sources bundled as a submodule:
--    # /nix/store/…-harfbuzz-7.0.0/lib/libharfbuzz.so.0: undefined reference to `FT_Get_Transform'
--    ./0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
--  ];
+-  sourceRoot = "${finalAttrs.src.name}/src";
+-
+-  postPatch = ''
+-    echo '#define GIT_REVISION "${finalAttrs.version}-NixOS"' > git-rev.h
+-    substituteInPlace miniAudicle.pro \
+-      --replace-fail "/usr/local" $out
+-  '';
 -
 -  nativeBuildInputs = [
--    cmake
--    pkg-config
+-    bison
+-    flex
+-    which
+-    qmake
 -    wrapQtAppsHook
--    autoPatchelfHook
 -  ];
 -
 -  buildInputs = [
--    qtbase
--    qtcharts
--    fftw
--    libtorch-bin
--    portaudio
--    eigen
--    xorg.libxcb
--    soxr
--    libsamplerate
--    armadillo
--    tomlplusplus
--  ];
+-    alsa-lib
+-    libsndfile
+-    qt6Packages.qscintilla
+-  ]
+-  ++ lib.optional (audioBackend == "pulse") libpulseaudio
+-  ++ lib.optional (audioBackend == "jack") libjack2;
 -
--  installPhase = ''
--    mkdir -p $out/bin
--    cp in-formant $out/bin
--    install -Dm444 $src/dist-res/in-formant.desktop -t $out/share/applications
--    install -Dm444 $src/dist-res/in-formant.png -t $out/share/icons/hicolor/512x512/apps
--  '';
+-  buildFlags = [ "linux-${audioBackend}" ];
 -
 -  meta = with lib; {
--    description = "Real-time pitch and formant tracking software";
--    mainProgram = "in-formant";
--    homepage = "https://github.com/in-formant/in-formant";
--    license = licenses.asl20;
--    # currently broken on i686-linux and aarch64-linux due to other nixpkgs dependencies
--    platforms = [ "x86_64-linux" ];
--    maintainers = [ ];
+-    description = "Light-weight integrated development environment for the ChucK digital audio programming language";
+-    mainProgram = "miniAudicle";
+-    homepage = "https://audicle.cs.princeton.edu/mini/";
+-    downloadPage = "https://audicle.cs.princeton.edu/mini/linux/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ fgaz ];
+-    platforms = platforms.all;
+-    broken = stdenv.hostPlatform.isDarwin; # not attempted
 -  };
--}
-diff --git a/pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch b/pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
+-})
+diff --git a/pkgs/by-name/mi/miniaudicle/package.nix b/pkgs/by-name/mi/miniaudicle/package.nix
 new file mode 100644
-index 000000000000..b45b3218f358
+index 000000000000..66a9035daee5
 --- /dev/null
-+++ b/pkgs/by-name/in/in-formant/0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
-@@ -0,0 +1,47 @@
-+From 42eda1afc1cfb0506b02baae894fb32f7e21755d Mon Sep 17 00:00:00 2001
-+From: ckie <git-525ff67@ckie.dev>
-+Date: Fri, 10 Mar 2023 04:39:38 +0200
-+Subject: [PATCH] Avoid using vendored dependencies we have in nixpkgs
-+
-+---
-+ CMakeLists.txt | 12 ++++--------
-+ 1 file changed, 4 insertions(+), 8 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 136e7b0..5416da1 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -246,8 +246,6 @@ qt6_add_resources(RESOURCES_OBJ resources/qml.qrc)
-+ qt6_add_big_resources(RESOURCES_OBJ resources/other.qrc)
-+ set_property(SOURCE "${RESOURCES_OBJ}" PROPERTY SKIP_AUTOMOC ON)
-+ 
-+-set(ARMADILLO_INCLUDE_DIR external/armadillo/include)
-+-set(TOMLPP_INCLUDE_DIR external/tomlplusplus/include)
-+ 
-+ ### SEARCH AUDIO MODULES 
-+ 
-+@@ -334,17 +332,15 @@ target_include_directories(in-formant SYSTEM PRIVATE ${ARMADILLO_INCLUDE_DIR} ${
-+ target_link_libraries(in-formant PRIVATE Eigen3::Eigen ${FFTW_LIBRARIES} Qt6::Charts Qt6::Quick Qt6::QuickControls2 Qt6::QuickTemplates2 Qt6::Qml Qt6::Widgets Qt6::OpenGL Qt6::Gui Qt6::Core)
-+ target_link_directories(in-formant PRIVATE ${FFTW_LIBRARY_DIRS})
-+ 
-+-set(BUILD_SHARED_LIBS TRUE)
-+-add_subdirectory(external/freetype EXCLUDE_FROM_ALL)
-++find_package(Freetype)
-+ target_link_libraries(in-formant PRIVATE freetype)
-+-set(BUILD_SHARED_LIBS)
-+ 
-+ add_subdirectory(external/rpmalloc EXCLUDE_FROM_ALL)
-+ target_link_libraries(in-formant PRIVATE rpcxx_only)
-+ 
-+-add_subdirectory(external/libsamplerate)
-+-target_link_libraries(in-formant PRIVATE lsr)
-+-target_include_directories(in-formant PRIVATE external/libsamplerate/src)
-++
-++find_library(LIBSAMPLERATE_LIBRARY NAMES samplerate libsamplerate-0 samplerate-0)
-++target_link_libraries(in-formant PRIVATE ${LIBSAMPLERATE_LIBRARY})
-+ 
-+ target_compile_definitions(in-formant PRIVATE
-+     -DINFORMANT_VERSION=${CUR_VERSION} -DARMA_DONT_USE_WRAPPER
-+-- 
-+2.39.0
-+
-diff --git a/pkgs/by-name/in/in-formant/package.nix b/pkgs/by-name/in/in-formant/package.nix
-new file mode 100644
-index 000000000000..df102858fa98
---- /dev/null
-+++ b/pkgs/by-name/in/in-formant/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/mi/miniaudicle/package.nix
+@@ -0,0 +1,64 @@
 +{
-+  stdenv,
-+  cmake,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  fftw,
-+  libtorch-bin,
-+  portaudio,
-+  eigen,
-+  pkg-config,
-+  autoPatchelfHook,
-+  soxr,
-+  libsamplerate,
-+  armadillo,
-+  tomlplusplus,
-+  libxcb,
++  bison,
++  flex,
++  which,
++  alsa-lib,
++  libsndfile,
++  libpulseaudio,
++  libjack2,
 +  kdePackages,
++  audioBackend ? "pulse", # "pulse", "alsa", or "jack"
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "in-formant";
-+  version = "unstable-2022-09-15";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "miniaudicle";
++  version = "1.5.4.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "in-formant";
-+    repo = "in-formant";
-+    rev = "e0606feecff70f0fd4226ff8f116e46817dd7462";
-+    hash = "sha256-/4eKny9M2e8Lb9LOiKBj9QLE00CAaD+2ZAwn48lnvKQ=";
++    owner = "ccrma";
++    repo = "miniAudicle";
++    tag = "chuck-${finalAttrs.version}";
++    hash = "sha256-LYr9Fc4Siqk0BFKHVXfIV2XskJYAN+/0P+nb6FJLsLE=";
 +    fetchSubmodules = true;
 +  };
 +
-+  patches = [
-+    # Ignore the freetype sources bundled as a submodule:
-+    # /nix/store/…-harfbuzz-7.0.0/lib/libharfbuzz.so.0: undefined reference to `FT_Get_Transform'
-+    ./0001-Avoid-using-vendored-dependencies-we-have-in-nixpkgs.patch
-+  ];
++  sourceRoot = "${finalAttrs.src.name}/src";
++
++  postPatch = ''
++    echo '#define GIT_REVISION "${finalAttrs.version}-NixOS"' > git-rev.h
++    substituteInPlace miniAudicle.pro \
++      --replace-fail "/usr/local" $out
++  '';
 +
 +  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++    bison
++    flex
++    which
++    kdePackages.qmake
 +    kdePackages.wrapQtAppsHook
-+    autoPatchelfHook
 +  ];
 +
 +  buildInputs = [
-+    kdePackages.qtbase
-+    kdePackages.qtcharts
-+    fftw
-+    libtorch-bin
-+    portaudio
-+    eigen
-+    libxcb
-+    soxr
-+    libsamplerate
-+    armadillo
-+    tomlplusplus
-+  ];
++    alsa-lib
++    libsndfile
++    kdePackages.qscintilla
++  ]
++  ++ lib.optional (audioBackend == "pulse") libpulseaudio
++  ++ lib.optional (audioBackend == "jack") libjack2;
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp in-formant $out/bin
-+    install -Dm444 $src/dist-res/in-formant.desktop -t $out/share/applications
-+    install -Dm444 $src/dist-res/in-formant.png -t $out/share/icons/hicolor/512x512/apps
-+  '';
++  buildFlags = [ "linux-${audioBackend}" ];
 +
 +  meta = {
-+    description = "Real-time pitch and formant tracking software";
-+    mainProgram = "in-formant";
-+    homepage = "https://github.com/in-formant/in-formant";
-+    license = lib.licenses.asl20;
-+    # currently broken on i686-linux and aarch64-linux due to other nixpkgs dependencies
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ ];
++    description = "Light-weight integrated development environment for the ChucK digital audio programming language";
++    mainProgram = "miniAudicle";
++    homepage = "https://audicle.cs.princeton.edu/mini/";
++    downloadPage = "https://audicle.cs.princeton.edu/mini/linux/";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.all;
++    broken = stdenv.hostPlatform.isDarwin; # not attempted
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 024aa65180de..90c530ac7a5d 100644
+index 90c530ac7a5d..ba55e026a1b1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3103,8 +3103,6 @@ with pkgs;
-     inherit (darwin) autoSignDarwinBinariesHook;
-   };
+@@ -11836,8 +11836,6 @@ with pkgs;
  
--  in-formant = qt6Packages.callPackage ../applications/audio/in-formant { };
+   michabo = libsForQt5.callPackage ../applications/misc/michabo { };
+ 
+-  miniaudicle = qt6Packages.callPackage ../applications/audio/miniaudicle { };
 -
-   incus-lts = callPackage ../by-name/in/incus/lts.nix { };
+   minitube = libsForQt5.callPackage ../applications/video/minitube { };
  
-   indexed-bzip2 = with python3Packages; toPythonApplication indexed-bzip2;
+   mixxx = qt6Packages.callPackage ../applications/audio/mixxx { };
