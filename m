@@ -1,85 +1,107 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asyncprawcore: 2.4.0 -> 3.0.2
-Date: Sat, 18 Oct 2025 06:13:02 +0000
-Message-ID: <453140.patch.a599fde7a9a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.asyncpraw: 7.8.1 -> 7.8.1-unstable-2025-10-08
+Date: Sat, 18 Oct 2025 06:13:03 +0000
+Message-ID: <453140.patch.99b552542d92@nixpkgs.nixlore.dev>
 In-Reply-To: <453140@nixpkgs.nixlore.dev>
 References: <453140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453140/commits/a599fde7a9a3c08cf77281163c55b3dffbe58afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453140/commits/99b552542d927552c2dbfc144bd85b09ad7b34e2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praw-dev/asyncprawcore/compare/v2.4.0...v3.0.2
+Diff: https://github.com/praw-dev/asyncpraw/compare/v7.8.1...9221cbef5d94fce9ecc92376cbab084f0082502d
 
-Changelog: https://github.com/praw-dev/asyncprawcore/blob/v3.0.2/CHANGES.rst
+Changelog: https://github.com/praw-dev/asyncpraw/blob/9221cbef5d94fce9ecc92376cbab084f0082502d/CHANGES.rst
 ---
- .../python-modules/asyncprawcore/default.nix  | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ .../python-modules/asyncpraw/default.nix      | 37 ++++++++-----------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncprawcore/default.nix b/pkgs/development/python-modules/asyncprawcore/default.nix
-index bc8c34f86a01..b6a34a6a2b9a 100644
---- a/pkgs/development/python-modules/asyncprawcore/default.nix
-+++ b/pkgs/development/python-modules/asyncprawcore/default.nix
-@@ -4,43 +4,35 @@
+diff --git a/pkgs/development/python-modules/asyncpraw/default.nix b/pkgs/development/python-modules/asyncpraw/default.nix
+index 0126f99cc91e..299b4a384752 100644
+--- a/pkgs/development/python-modules/asyncpraw/default.nix
++++ b/pkgs/development/python-modules/asyncpraw/default.nix
+@@ -2,57 +2,52 @@
+   lib,
+   aiofiles,
+   aiohttp,
+-  aiosqlite,
+   asyncprawcore,
    buildPythonPackage,
++  coverage,
++  defusedxml,
    fetchFromGitHub,
-   flit-core,
+-  flit-core,
 -  mock,
++  hatchling,
    pytestCheckHook,
 -  pytest-asyncio_0,
 +  pytest-asyncio,
    pytest-vcr,
--  requests,
+-  pythonOlder,
 -  requests-toolbelt,
--  testfixtures,
+   update-checker,
    vcrpy,
-   yarl,
  }:
  
  buildPythonPackage rec {
-   pname = "asyncprawcore";
--  version = "2.4.0";
-+  version = "3.0.2";
+   pname = "asyncpraw";
+-  version = "7.8.1";
++  version = "7.8.1-unstable-2025-10-08";
    pyproject = true;
  
+-  disabled = pythonOlder "3.8";
+-
    src = fetchFromGitHub {
      owner = "praw-dev";
-     repo = "asyncprawcore";
-     tag = "v${version}";
--    hash = "sha256-FDQdtnNjsbiEp9BUYdQFMC/hkyJDhCh2WHhQWSQwrFY=";
-+    hash = "sha256-0FOMY/0LXGcHwDe4t+NMAovMhX83/mMv8sWvIf5gxok=";
+     repo = "asyncpraw";
+-    tag = "v${version}";
+-    hash = "sha256-glWAQoUjMFbjU3C4+MGuRGSGJS9mun15+6udMPCf9nU=";
++    rev = "9221cbef5d94fce9ecc92376cbab084f0082502d";
++    hash = "sha256-/7x7XYw1JDVaoc2+wKWW3iUkyfI6MVtBNP9G1AEUp4Y=";
    };
  
-   build-system = [ flit-core ];
+-  pythonRelaxDeps = [ "aiosqlite" ];
+-
+-  # 'aiosqlite' is also checked when building the wheel
+-  pypaBuildFlags = [ "--skip-dependency-check" ];
++  pythonRelaxDeps = [
++    "coverage"
++    "defusedxml"
++  ];
+ 
+-  build-system = [ flit-core ];
++  build-system = [ hatchling ];
  
    dependencies = [
--    requests
+     aiofiles
      aiohttp
-     yarl
+-    aiosqlite
+     asyncprawcore
+-    mock
++    coverage
++    defusedxml
+     update-checker
    ];
  
    nativeCheckInputs = [
--    testfixtures
--    mock
--    requests-toolbelt
      pytestCheckHook
 -    pytest-asyncio_0
 +    pytest-asyncio
      pytest-vcr
      vcrpy
-   ];
-@@ -51,6 +43,11 @@ buildPythonPackage rec {
-     "tests/integration/test_sessions.py"
+-    requests-toolbelt
    ];
  
-+  disabledTests = [
-+    # Test requires network access
-+    "test_initialize"
-+  ];
-+
-   pythonImportsCheck = [ "asyncprawcore" ];
- 
+   disabledTestPaths = [
+@@ -70,7 +65,7 @@ buildPythonPackage rec {
    meta = {
+     description = "Asynchronous Python Reddit API Wrapper";
+     homepage = "https://asyncpraw.readthedocs.io/";
+-    changelog = "https://github.com/praw-dev/asyncpraw/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/praw-dev/asyncpraw/blob/${src.rev}/CHANGES.rst";
+     license = lib.licenses.bsd2;
+     maintainers = [ lib.maintainers.amadejkastelic ];
+   };
