@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: init at 0.0.156
-Date: Fri, 17 Oct 2025 20:37:30 +0000
-Message-ID: <446292.merged.1760733450@nixpkgs.nixlore.dev>
-In-Reply-To: <446292@nixpkgs.nixlore.dev>
-References: <446292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynacl: 1.5.0 -> 1.6.0; adopt
+Date: Sat, 18 Oct 2025 02:51:08 +0000
+Message-ID: <446510.merged.1760755868@nixpkgs.nixlore.dev>
+In-Reply-To: <446510@nixpkgs.nixlore.dev>
+References: <446510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446292
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446510
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a04c3d3239d2aa0e113e7285fab76b25f286c2.
+Merged into staging as b4191b81e9619c44f6796860b976c21f0653f175.
