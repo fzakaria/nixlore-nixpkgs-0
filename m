@@ -1,15 +1,23 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-critic: 0.13.0 -> 0.14.0
-Date: Sat, 18 Oct 2025 09:53:55 +0000
-Message-ID: <453143.merged.1760781235@nixpkgs.nixlore.dev>
-In-Reply-To: <453143@nixpkgs.nixlore.dev>
-References: <453143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.87 -> 0.9.88
+Date: Sat, 18 Oct 2025 09:54:39 +0000
+Message-ID: <453148.c3418142399@nixpkgs.nixlore.dev>
+In-Reply-To: <453148@nixpkgs.nixlore.dev>
+References: <453148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453143
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453148#issuecomment-3418142399
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb7f4b5bc188e28938baf5592e9df0d10b4de3a0.
+> Can we somehow filter pnpm deps that are to be fetched?
+
+Do you mean Rust crates? because I don't see any pnpm windows deps, whereas I do see some [Rust crates for windows](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/18575236731/job/52958840870#step:6:1695).
+
+> I noticed windows deps are fetched during build, skipping those would save time and energy.
+
+My uneducated guess tells me that this would be too much work for so little return (else it would have been done by now), but feel free to open a separate issue for that if you think otherwise.
+
+This said, perhaps @TomaSajt has some insight on this since he's worked with the cargo fetcher, before.
