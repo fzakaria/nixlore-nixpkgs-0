@@ -1,13 +1,13 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thumbor: init at 7.7.7
-Date: Sat, 18 Oct 2025 14:25:20 +0000
-Message-ID: <442841.rc2442443700@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 17:50:07 +0000
+Message-ID: <442841.rc2442530693@nixpkgs.nixlore.dev>
 In-Reply-To: <442841.rc2415484767@nixpkgs.nixlore.dev>
 References: <442841@nixpkgs.nixlore.dev> <442841.rc2415484767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442841#discussion_r2442443700
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442841#discussion_r2442530693
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = [ lib.maintainers.sephi ];
 
-Could you be more specific? I’m actually using the package on Darwin and it works fine. It’s especially useful since I’m using it in a dev environment which is also used by collaborators on Darwin.
+I didn't find any statement about what was actually supported, but from the docs I read I only saw references to `apt`, `/var/thumbor` and how to run it in docker. If it's working on darwin as well (maybe even `unix`?), feel free to mark it as so.
