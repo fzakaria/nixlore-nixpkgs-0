@@ -1,57 +1,35 @@
-From: "ConcurAc" <ConcurAc@users.noreply.github.com>
+From: "Connor Davis" <concurac@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam_mount: prepend security.wrapperDir to path
-Date: Sun, 19 Oct 2025 11:24:51 +0000
-Message-ID: <453507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam_mount: prepend security.wrapperDir to path (NixOS#201368)
+Date: Sun, 19 Oct 2025 11:24:52 +0000
+Message-ID: <453507.patch.79adad6d9548@nixpkgs.nixlore.dev>
+In-Reply-To: <453507@nixpkgs.nixlore.dev>
+References: <453507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453507/commits/79adad6d95480d75f59bde35b3b6eb7187761597
 X-GitHub-Login: ConcurAc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If security.enableWrappers is true, pam mount should use the wrapper variants, namely fusermount, over the nix store variants. The wrapper binary path is defined by security.wrapperDir.
-
-Resolves #201368.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+If security.enableWrappers is true, pam mount should use the wrapper
+variants, namely fusermount, over the nix store variants.
 ---
+ nixos/modules/security/pam_mount.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453507
-base-commit: 63bdb5d90fa2fa11c42f9716ad1e23565613b07c
+diff --git a/nixos/modules/security/pam_mount.nix b/nixos/modules/security/pam_mount.nix
+index fbc5fe1ed2b3..1535ca9d430c 100644
+--- a/nixos/modules/security/pam_mount.nix
++++ b/nixos/modules/security/pam_mount.nix
+@@ -173,7 +173,9 @@ in
+             if cfg.logoutTerm then "yes" else "no"
+           }" kill="${if cfg.logoutKill then "yes" else "no"}" />
+           <!-- set PATH variable for pam_mount module -->
+-          <path>${lib.makeBinPath ([ pkgs.util-linux ] ++ cfg.additionalSearchPaths)}</path>
++          <path>${lib.optionalString config.security.enableWrappers (config.security.wrapperDir + ":")}${
++            lib.makeBinPath ([ pkgs.util-linux ] ++ cfg.additionalSearchPaths)
++          }</path>
+           <!-- create mount point if not present -->
+           <mkmountpoint enable="${if cfg.createMountPoints then "1" else "0"}" remove="${
+             if cfg.removeCreatedMountPoints then "true" else "false"
