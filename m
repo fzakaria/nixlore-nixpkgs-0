@@ -1,34 +1,55 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: pURL implementation - fix checkMeta
-Date: Sun, 19 Oct 2025 09:13:05 +0000
-Message-ID: <453291.c3419486645@nixpkgs.nixlore.dev>
-In-Reply-To: <453291@nixpkgs.nixlore.dev>
-References: <453291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] galario: fix build issue related to cmake 4.
+Date: Sun, 19 Oct 2025 09:13:08 +0000
+Message-ID: <453473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453291#issuecomment-3419486645
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453473
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not fix all cases that broke due to the change, it still breaks on `cplex` for example.
+As noted in https://github.com/NixOS/nixpkgs/issues/445447.
 
-```
-error:
-       … while evaluating an expression to select 'drvPath' on it
-         at «internal»:1:552:
-       … while evaluating strict
-         at «internal»:1:552:
-       (stack trace truncated; use '--show-trace' to show the full trace)
+## Things done
 
-       error: This nix expression requires that the cplex installer is already
-       downloaded to your machine. Get it from IBM:
-       https://www.ibm.com/support/pages/downloading-ibm-ilog-cplex-optimization-studio-2211
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       Set `cplex.releasePath = /path/to/download;` in your
-       ~/.config/nixpkgs/config.nix for `nix-*` commands, or
-       `config.cplex.releasePath = /path/to/download;` in your
-       `configuration.nix` for NixOS.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453473
+base-commit: e0a29ac16a82925db4cddb7355cacab752cf83c5
