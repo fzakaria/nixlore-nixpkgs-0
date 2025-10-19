@@ -1,62 +1,44 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] etcd_3_5: 3.5.22 -> 3.5.24
-Date: Sun, 19 Oct 2025 13:25:29 +0000
-Message-ID: <453537.patch.f0f5e04eca69@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] etcd_3_4: 3.4.37 -> 3.4.38
+Date: Sun, 19 Oct 2025 13:25:30 +0000
+Message-ID: <453537.patch.763fbb0bc27b@nixpkgs.nixlore.dev>
 In-Reply-To: <453537@nixpkgs.nixlore.dev>
 References: <453537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453537/commits/f0f5e04eca69f0830cae243ec8c5de316c36ac25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453537/commits/763fbb0bc27b225accfce79fbfcdfea72d6d37e5
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/etcd-io/etcd/releases/tag/v3.5.24
+Release: https://github.com/etcd-io/etcd/releases/tag/v3.4.38
 ---
- pkgs/by-name/et/etcd_3_5/package.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ pkgs/by-name/et/etcd_3_4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
-index 120c9aa6426d..385373d170a2 100644
---- a/pkgs/by-name/et/etcd_3_5/package.nix
-+++ b/pkgs/by-name/et/etcd_3_5/package.nix
-@@ -2,7 +2,6 @@
-   applyPatches,
-   buildGoModule,
-   fetchFromGitHub,
--  fetchpatch,
-   k3s,
-   lib,
-   nixosTests,
-@@ -10,11 +9,11 @@
- }:
+diff --git a/pkgs/by-name/et/etcd_3_4/package.nix b/pkgs/by-name/et/etcd_3_4/package.nix
+index 50397a79c6f3..a624c6985186 100644
+--- a/pkgs/by-name/et/etcd_3_4/package.nix
++++ b/pkgs/by-name/et/etcd_3_4/package.nix
+@@ -7,17 +7,17 @@
  
- let
--  version = "3.5.22";
--  etcdSrcHash = "sha256-tS1IFMxfb8Vk9HJTAK+BGPZiVE3ls4Q2DQSerALOQCc=";
--  etcdServerVendorHash = "sha256-ul3R0c6RoCqLvlD2dfso1KwfHjsHfzQiUVJZJmz28ks=";
--  etcdUtlVendorHash = "sha256-S2pje2fTDaZwf6jnyE2YXWcs/fgqF51nxCVfEwg0Gsw=";
--  etcdCtlVendorHash = "sha256-lZ6o0oWUsc3WiCa87ynm7UAG6VxTf81a301QMSPOvW0=";
-+  version = "3.5.24";
-+  etcdSrcHash = "sha256-8qzgMiA/ATSFR5XTzWQhK1SmykHkT/FqBNG0RO93H9w=";
-+  etcdServerVendorHash = "sha256-yCazbIcCOuabYDu7Tl0UTx47UiF/Rhg5O6r2kb+w4SY=";
-+  etcdUtlVendorHash = "sha256-v8JQmyvHhvz7l8i8kwXVX9sAylElVSUnxKD5oUwQDUw=";
-+  etcdCtlVendorHash = "sha256-UNdomi/3Q92CEsUYkt49vFF1Dp1QIFGK7wF/08U3dio=";
+ buildGoModule rec {
+   pname = "etcd";
+-  version = "3.4.37";
++  version = "3.4.38";
  
-   src = applyPatches {
-     src = fetchFromGitHub {
-@@ -23,13 +22,6 @@ let
-       tag = "v${version}";
-       hash = etcdSrcHash;
-     };
--
--    patches = [
--      (fetchpatch {
--        url = "https://github.com/etcd-io/etcd/commit/31650ab0c8df43af05fc4c13b48ffee59271eec7.patch";
--        hash = "sha256-Q94HOLFx2fnb61wMQsAUT4sIBXfxXqW9YEayukQXX18=";
--      })
--    ];
+   src = fetchFromGitHub {
+     owner = "etcd-io";
+     repo = "etcd";
+     rev = "v${version}";
+-    hash = "sha256-PZ+8hlxSwayR1yvjHmStMDur9e1uc2s+YB8qdz+42mA=";
++    hash = "sha256-+fRmz52ZqQTL8JJmSsufoVJP/FGHez9LliEwGsoCE7s=";
    };
-   env = {
-     CGO_ENABLED = 0;
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-VeB0A+freNwgETQMIokiOPWovGq1FANUexnzxVg2aRA=";
++  vendorHash = "sha256-CqeSRyWDw1nCKlAI46iJXT5XjI3elxufx87QIlHwp1w=";
+ 
+   preBuild = ''
+     go mod tidy
