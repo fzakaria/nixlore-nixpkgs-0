@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.7.0 -> 0.7.1
-Date: Sun, 19 Oct 2025 03:39:20 +0000
-Message-ID: <453263.merged.1760845160@nixpkgs.nixlore.dev>
-In-Reply-To: <453263@nixpkgs.nixlore.dev>
-References: <453263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmail: 6.5.6 -> 6.5.7
+Date: Sun, 19 Oct 2025 03:40:12 +0000
+Message-ID: <453383.merged.1760845212@nixpkgs.nixlore.dev>
+In-Reply-To: <453383@nixpkgs.nixlore.dev>
+References: <453383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453263
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453383
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f94f7f61bfe0fec4b40190997d1ed63ad8e6f83.
+Merged into master as 1b75f7a45b2fd3c3f22c5e4aded7e8f7edf60d59.
