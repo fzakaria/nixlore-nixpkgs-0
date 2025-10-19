@@ -1,22 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksh: set mainProgram
-Date: Sun, 19 Oct 2025 03:28:20 +0000
-Message-ID: <453409.r3353934183@nixpkgs.nixlore.dev>
-In-Reply-To: <453409@nixpkgs.nixlore.dev>
-References: <453409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.castepxbin: 0.3.0 -> 0.3.1
+Date: Sun, 19 Oct 2025 03:28:38 +0000
+Message-ID: <453375.merged.1760844518@nixpkgs.nixlore.dev>
+In-Reply-To: <453375@nixpkgs.nixlore.dev>
+References: <453375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453409#pullrequestreview-3353934183
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453375
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 11 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 275782673cefcdad61a446c3ab94312213b52562 5e8994b90083cb243437e63d16bcc94bfedc2c8d
-  git push --force-with-lease
-  ```
+Merged into master as 36b4f0e1473d7a3abb6ba6919fa0384a84a5d774.
