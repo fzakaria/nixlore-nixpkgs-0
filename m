@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 2.20.0 -> 2.22.0
-Date: Sun, 19 Oct 2025 02:48:28 +0000
-Message-ID: <453329.c3419161152@nixpkgs.nixlore.dev>
-In-Reply-To: <453329@nixpkgs.nixlore.dev>
-References: <453329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canokey-usbip: fix build failure with cmake 4
+Date: Sun, 19 Oct 2025 02:48:35 +0000
+Message-ID: <453371.c3419161195@nixpkgs.nixlore.dev>
+In-Reply-To: <453371@nixpkgs.nixlore.dev>
+References: <453371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453329#issuecomment-3419161152
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453371#issuecomment-3419161195
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453329`
-Commit: [`a94805f5eb94c15dfe92ac816ab9b63b0943bbec`](https://github.com/NixOS/nixpkgs/commit/a94805f5eb94c15dfe92ac816ab9b63b0943bbec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a94805f5eb94c15dfe92ac816ab9b63b0943bbec..pull/453329/head))
-Merge: [`3ce09a6567d99cb6458e880eebddaf0fccbdcc7b`](https://github.com/NixOS/nixpkgs/commit/3ce09a6567d99cb6458e880eebddaf0fccbdcc7b)
+Command: `nixpkgs-review pr 453371`
+Commit: [`486d3ca6768575eb7c42b91936bd143356dea658`](https://github.com/NixOS/nixpkgs/commit/486d3ca6768575eb7c42b91936bd143356dea658) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/486d3ca6768575eb7c42b91936bd143356dea658..pull/453371/head))
+Merge: [`c60654d848c5100fc692831cd82fbe041f1437c6`](https://github.com/NixOS/nixpkgs/commit/c60654d848c5100fc692831cd82fbe041f1437c6)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18624289422
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/18624257635
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- deltachat-desktop
+- canokey-usbip
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- deltachat-desktop
+- canokey-usbip
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- canokey-usbip
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- canokey-usbip
