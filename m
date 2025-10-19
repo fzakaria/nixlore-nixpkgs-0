@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 0-unstable-2025-10-12 -> 0-unstable-2025-10-18
-Date: Sun, 19 Oct 2025 10:11:31 +0000
-Message-ID: <453495.patch.aabb72d53623@nixpkgs.nixlore.dev>
-In-Reply-To: <453495@nixpkgs.nixlore.dev>
-References: <453495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-09-09 -> 0-unstable-2025-10-17
+Date: Sun, 19 Oct 2025 10:12:37 +0000
+Message-ID: <453493.merged.1760868757@nixpkgs.nixlore.dev>
+In-Reply-To: <453493@nixpkgs.nixlore.dev>
+References: <453493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453495/commits/aabb72d536239a3aff90cccbc8884756fb261551
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453493
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index cd9fa500ef1b..9c018c365756 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2025-10-12";
-+  version = "0-unstable-2025-10-18";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "e121f3773fa596ecaba5b22e518936a632d72a90";
--    hash = "sha256-U9SkK45314urw9P7MmjhEgiQwwD/BTj+T3HTuz1JU1Q=";
-+    rev = "870883ba11ba1c84f756c0c1f9fa74cdb2a16c1e";
-+    hash = "sha256-OxGcFcQdfOK8veZkPdQuqXIotFYiy4sBQB58dMNLeHY=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 598459a306569ed73f31bf2364c59af2f9f94e85.
