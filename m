@@ -1,38 +1,15 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grype: add missing test input
-Date: Sun, 19 Oct 2025 10:24:19 +0000
-Message-ID: <453498.patch.7fb2167a0f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <453498@nixpkgs.nixlore.dev>
-References: <453498@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linux-config-6.18-rc1
+Date: Sun, 19 Oct 2025 10:26:20 +0000
+Message-ID: <453251.c3419556404@nixpkgs.nixlore.dev>
+In-Reply-To: <453251@nixpkgs.nixlore.dev>
+References: <453251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453498/commits/7fb2167a0f2c21ac7e0debbce1090f0dbf34f1dd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453251#issuecomment-3419556404
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grype/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 3828a083b174..7511cfb7626f 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -6,6 +6,7 @@
-   git,
-   installShellFiles,
-   openssl,
-+  net-tools,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -38,6 +39,7 @@ buildGoModule (finalAttrs: {
-   nativeCheckInputs = [
-     git
-     openssl
-+    net-tools
-   ];
- 
-   subPackages = [ "cmd/grype" ];
+Later today, probably.
