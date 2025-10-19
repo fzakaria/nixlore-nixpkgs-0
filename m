@@ -1,59 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss_3_115: drop
-Date: Sun, 19 Oct 2025 18:28:31 +0000
-Message-ID: <453582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss_3_115: drop
+Date: Sun, 19 Oct 2025 18:28:32 +0000
+Message-ID: <453582.patch.80afcb35c2e2@nixpkgs.nixlore.dev>
+In-Reply-To: <453582@nixpkgs.nixlore.dev>
+References: <453582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453582/commits/80afcb35c2e21fe9f9b98dc3893d1b7bb0c06cda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 All consumers have migrated to newer nss versions.
-
-Waiting for
-
-- #453592
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/build-mozilla-mach/default.nix | 10 +---------
+ pkgs/development/libraries/nss/3_115.nix          |  6 ------
+ pkgs/top-level/all-packages.nix                   |  1 -
+ 3 files changed, 1 insertion(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/libraries/nss/3_115.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453582
-base-commit: 534c3dd42c5541e1c539566b22d1559c065453ba
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index b578050bf8c9..e484f6b0bde2 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -89,7 +89,6 @@ in
+   nasm,
+   nspr,
+   nss_esr,
+-  nss_3_115,
+   nss_latest,
+   onnxruntime,
+   pango,
+@@ -572,14 +571,7 @@ buildStdenv.mkDerivation {
+       xorg.pixman
+       xorg.xorgproto
+       zlib
+-      (
+-        if (lib.versionAtLeast version "144") then
+-          nss_latest
+-        else if (lib.versionAtLeast version "143") then
+-          nss_3_115
+-        else
+-          nss_esr
+-      )
++      (if (lib.versionAtLeast version "144") then nss_latest else nss_esr)
+     ]
+     ++ lib.optional alsaSupport alsa-lib
+     ++ lib.optional jackSupport libjack2
+diff --git a/pkgs/development/libraries/nss/3_115.nix b/pkgs/development/libraries/nss/3_115.nix
+deleted file mode 100644
+index 7436aee6c513..000000000000
+--- a/pkgs/development/libraries/nss/3_115.nix
++++ /dev/null
+@@ -1,6 +0,0 @@
+-import ./generic.nix {
+-  version = "3.115.1";
+-  hash = "sha256-SuXNqRW0lBPioYxmoGa3ZbfxC7ud6TW3xVpakVwtm14=";
+-  filename = "3_115.nix";
+-  versionRegex = "NSS_(3)_(115)(?:_(\\d+))?_RTM";
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 486b519307ce..faeb0c86d7f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8227,7 +8227,6 @@ with pkgs;
+   };
+ 
+   nss_latest = callPackage ../development/libraries/nss/latest.nix { };
+-  nss_3_115 = callPackage ../development/libraries/nss/3_115.nix { };
+   nss_esr = callPackage ../development/libraries/nss/esr.nix { };
+   nss = nss_esr;
+   nssTools = nss.tools;
