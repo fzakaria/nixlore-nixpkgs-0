@@ -1,46 +1,33 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pykdl: 1.5.1 -> 1.5.3
-Date: Sun, 19 Oct 2025 00:57:45 +0000
-Message-ID: <453384.patch.27f8b5633310@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] orocos-kdl: nit, move a comment to a better place
+Date: Sun, 19 Oct 2025 00:57:46 +0000
+Message-ID: <453384.patch.b8ba0d99b69e@nixpkgs.nixlore.dev>
 In-Reply-To: <453384@nixpkgs.nixlore.dev>
 References: <453384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453384/commits/27f8b56333101ef98ebcde4a27d0d7c2e01cc28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453384/commits/b8ba0d99b69e49eab921507b1023de6cc0dc3f9d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pykdl/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/by-name/or/orocos-kdl/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pykdl/default.nix b/pkgs/development/python-modules/pykdl/default.nix
-index 6670f6d145d0..49409e6bb131 100644
---- a/pkgs/development/python-modules/pykdl/default.nix
-+++ b/pkgs/development/python-modules/pykdl/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   toPythonModule,
--  fetchpatch,
-   cmake,
-   pybind11,
-   orocos-kdl,
-@@ -17,15 +16,6 @@ toPythonModule (
+diff --git a/pkgs/by-name/or/orocos-kdl/package.nix b/pkgs/by-name/or/orocos-kdl/package.nix
+index 1353be09928f..0e3d40810d9e 100644
+--- a/pkgs/by-name/or/orocos-kdl/package.nix
++++ b/pkgs/by-name/or/orocos-kdl/package.nix
+@@ -14,9 +14,8 @@ stdenv.mkDerivation rec {
+     owner = "orocos";
+     repo = "orocos_kinematics_dynamics";
+     tag = "${version}";
+-    # Needed to build Python bindings
+     hash = "sha256-4pPU+6uMMYLGq2V46wmg6lHFVhwFXrEg7PfnWGAI2is=";
+-    fetchSubmodules = true;
++    fetchSubmodules = true; # Needed to build Python bindings
+   };
  
-     sourceRoot = "${orocos-kdl.src.name}/python_orocos_kdl";
- 
--    patches = [
--      # Support system pybind11; the vendored copy doesn't support Python 3.11
--      (fetchpatch {
--        url = "https://github.com/orocos/orocos_kinematics_dynamics/commit/e25a13fc5820dbca6b23d10506407bca9bcdd25f.patch";
--        hash = "sha256-NGMVGEYsa7hVX+SgRZgeSm93BqxFR1uiyFvzyF5H0Y4=";
--        stripLen = 1;
--      })
--    ];
--
-     # Fix hardcoded installation path
-     postPatch = ''
-       substituteInPlace CMakeLists.txt \
+   sourceRoot = "${src.name}/orocos_kdl";
