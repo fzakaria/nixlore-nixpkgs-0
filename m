@@ -1,15 +1,19 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-bin-unwrapped: 143.0.1 -> 144.0
-Date: Sun, 19 Oct 2025 03:44:19 +0000
-Message-ID: <452908.merged.1760845459@nixpkgs.nixlore.dev>
-In-Reply-To: <452908@nixpkgs.nixlore.dev>
-References: <452908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages: don't set `preBuild` or `patches` to null
+Date: Sun, 19 Oct 2025 03:44:54 +0000
+Message-ID: <452898.rc2442742985@nixpkgs.nixlore.dev>
+In-Reply-To: <452898.rc2441786862@nixpkgs.nixlore.dev>
+References: <452898@nixpkgs.nixlore.dev> <452898.rc2441786862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452908
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452898#discussion_r2442742985
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 778c8a5501231176d10f041b2967a0accc273e0f.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+
+> I don't know nixpkgs preferences around squashing, please let me know if I'm squashing too much or not enough
+
+Your separation is fine, I think.  However, I would use just two commits: one for fixing typo of `bpr` and one for everything else.  I think your first and third commits are doing the same thing, i.e., fixing the `or null` pattern. The similar commit messages of these two commits also indicates this.
