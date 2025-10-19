@@ -1,84 +1,157 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixDependencies: disable updateScripts for overridden dependencies
-Date: Sun, 19 Oct 2025 09:57:40 +0000
-Message-ID: <453491.patch.50e818303907@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lixPackageSets: disable updateScripts for overridden dependencies
+Date: Sun, 19 Oct 2025 09:57:41 +0000
+Message-ID: <453491.patch.501750b403c2@nixpkgs.nixlore.dev>
 In-Reply-To: <453491@nixpkgs.nixlore.dev>
 References: <453491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453491/commits/50e8183039079cecd27bbf0de0fe3cf00c7b41ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453491/commits/501750b403c227145d99d18cf399e74c127ddc6b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/nix/dependencies.nix   | 51 +++++++++++--------
- 1 file changed, 29 insertions(+), 22 deletions(-)
+ pkgs/tools/package-management/lix/default.nix | 90 +++++++++++--------
+ 1 file changed, 55 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
-index ed5a63ce3ecf..bc7e4400d647 100644
---- a/pkgs/tools/package-management/nix/dependencies.nix
-+++ b/pkgs/tools/package-management/nix/dependencies.nix
-@@ -7,32 +7,39 @@ regular@{
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index c3cc1f9afc2d..633b280985ca 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -29,6 +29,9 @@
+   confDir ? "/etc",
  }:
- 
- {
+ let
 +  # Remove updateScript from a package to prevent redundant updates.
 +  removeUpdateScript = pkg: lib.removeAttrs pkg [ "updateScript" ];
 +
-   scopeFunction = scope: {
--    boehmgc = regular.boehmgc.override {
--      enableLargeConfig = true;
-+    boehmgc = removeUpdateScript (
-+      regular.boehmgc.override {
-+        enableLargeConfig = true;
+   makeLixScope =
+     {
+       attrName,
+@@ -57,10 +60,12 @@ let
+           boehmgc =
+             # TODO: Why is this called `boehmgc-nix_2_3`?
+             let
+-              boehmgc-nix_2_3 = boehmgc.override {
+-                enableLargeConfig = true;
+-                initialMarkStackSize = 1048576;
+-              };
++              boehmgc-nix_2_3 = removeUpdateScript (
++                boehmgc.override {
++                  enableLargeConfig = true;
++                  initialMarkStackSize = 1048576;
++                }
++              );
+             in
+             # Since Lix 2.91 does not use boost coroutines, it does not need boehmgc patches either.
+             if lib.versionOlder lix-args.version "2.91" then
+@@ -73,7 +78,7 @@ let
+             else
+               boehmgc-nix_2_3;
  
--      # Increase the initial mark stack size to avoid stack overflows, since these inhibit parallel
--      # marking (see `GC_mark_some()` in `mark.c`).
--      #
--      # Run Nix with `GC_PRINT_STATS=1` set to see if the mark stack is too small.
--      # Look for messages such as `Mark stack overflow`, `No room to copy back mark stack`, and
--      # `Grew mark stack to ... frames`.
--      initialMarkStackSize = 1048576;
--    };
-+        # Increase the initial mark stack size to avoid stack overflows, since these inhibit parallel
-+        # marking (see `GC_mark_some()` in `mark.c`).
-+        #
-+        # Run Nix with `GC_PRINT_STATS=1` set to see if the mark stack is too small.
-+        # Look for messages such as `Mark stack overflow`, `No room to copy back mark stack`, and
-+        # `Grew mark stack to ... frames`.
-+        initialMarkStackSize = 1048576;
-+      }
-+    );
+-          aws-sdk-cpp =
++          aws-sdk-cpp = removeUpdateScript (
+             (aws-sdk-cpp.override {
+               apis = [
+                 "s3"
+@@ -84,12 +89,15 @@ let
+               {
+                 # only a stripped down version is build which takes a lot less resources to build
+                 requiredSystemFeatures = [ ];
+-              };
++              }
++          );
  
--    aws-sdk-cpp = regular.aws-sdk-cpp.override {
--      # Nix only needs these AWS APIs.
--      apis = [
--        "identity-management"
--        "s3"
--        "transfer"
--      ];
-+    aws-sdk-cpp = removeUpdateScript (
-+      regular.aws-sdk-cpp.override {
-+        # Nix only needs these AWS APIs.
-+        apis = [
-+          "identity-management"
-+          "s3"
-+          "transfer"
-+        ];
+-          editline = editline.override {
+-            inherit ncurses;
+-            enableTermcap = true;
+-          };
++          editline = removeUpdateScript (
++            editline.override {
++              inherit ncurses;
++              enableTermcap = true;
++            }
++          );
  
--      # Don't use AWS' custom memory management.
--      customMemoryManagement = false;
-+        # Don't use AWS' custom memory management.
-+        customMemoryManagement = false;
+           # NOTE: The `common-*.nix` helpers contain a top-level function which
+           # takes the Lix source to build and version information. We use the
+@@ -102,40 +110,52 @@ let
+             stdenv = lixStdenv;
+           };
  
--      # only a stripped down version is built which takes a lot less resources to build
--      requiredSystemFeatures = [ ];
--    };
-+        # only a stripped down version is built which takes a lot less resources to build
-+        requiredSystemFeatures = [ ];
-+      }
-+    );
-   };
- }
+-          nixpkgs-review = nixpkgs-review.override {
+-            nix = self.lix;
+-          };
++          nixpkgs-review = removeUpdateScript (
++            nixpkgs-review.override {
++              nix = self.lix;
++            }
++          );
+ 
+-          nix-direnv = nix-direnv.override {
+-            nix = self.lix;
+-          };
++          nix-direnv = removeUpdateScript (
++            nix-direnv.override {
++              nix = self.lix;
++            }
++          );
+ 
+           nix-eval-jobs = self.callPackage (callPackage ./common-nix-eval-jobs.nix nix-eval-jobs-args) {
+             stdenv = lixStdenv;
+           };
+ 
+-          nix-fast-build = nix-fast-build.override {
+-            inherit (self) nix-eval-jobs;
+-          };
++          nix-fast-build = removeUpdateScript (
++            nix-fast-build.override {
++              inherit (self) nix-eval-jobs;
++            }
++          );
+ 
+-          nix-serve-ng = lib.pipe (nix-serve-ng.override { nix = self.lix; }) [
+-            (haskell.lib.compose.enableCabalFlag "lix")
+-            (haskell.lib.compose.overrideCabal (drv: {
+-              # https://github.com/aristanetworks/nix-serve-ng/issues/46
+-              # Resetting (previous) broken flag since it may be related to C++ Nix
+-              broken = lib.versionAtLeast self.lix.version "2.93";
+-            }))
+-          ];
++          nix-serve-ng = removeUpdateScript (
++            lib.pipe (nix-serve-ng.override { nix = self.lix; }) [
++              (haskell.lib.compose.enableCabalFlag "lix")
++              (haskell.lib.compose.overrideCabal (drv: {
++                # https://github.com/aristanetworks/nix-serve-ng/issues/46
++                # Resetting (previous) broken flag since it may be related to C++ Nix
++                broken = lib.versionAtLeast self.lix.version "2.93";
++              }))
++            ]
++          );
+ 
+-          colmena = colmena.override {
+-            nix = self.lix;
+-            inherit (self) nix-eval-jobs;
+-          };
++          colmena = removeUpdateScript (
++            colmena.override {
++              nix = self.lix;
++              inherit (self) nix-eval-jobs;
++            }
++          );
+ 
+-          nix-update = nix-update.override {
+-            nix = self.lix;
+-            inherit (self) nixpkgs-review;
+-          };
++          nix-update = removeUpdateScript (
++            nix-update.override {
++              nix = self.lix;
++              inherit (self) nixpkgs-review;
++            }
++          );
+         };
+     };
+ 
