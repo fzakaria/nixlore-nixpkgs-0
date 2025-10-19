@@ -1,19 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobilizon: 5.1.5 -> 5.2.0
-Date: Sun, 19 Oct 2025 10:30:38 +0000
-Message-ID: <453487.r3354466220@nixpkgs.nixlore.dev>
-In-Reply-To: <453487@nixpkgs.nixlore.dev>
-References: <453487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix build
+Date: Sun, 19 Oct 2025 10:30:42 +0000
+Message-ID: <453483.merged.1760869842@nixpkgs.nixlore.dev>
+In-Reply-To: <453483@nixpkgs.nixlore.dev>
+References: <453483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453487#pullrequestreview-3354466220
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453483
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Deployed to and tested on rheinneckar.events
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Merged into staging-next as abd845f1d3e2db10648ccd33b80e03ce2a40d327.
