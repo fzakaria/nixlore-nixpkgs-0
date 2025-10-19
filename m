@@ -1,17 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Allsimon" <Allsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forge-mtg: 2.0.05 -> 2.0.06
-Date: Sun, 19 Oct 2025 14:07:51 +0000
-Message-ID: <446912.r3354541980@nixpkgs.nixlore.dev>
-In-Reply-To: <446912@nixpkgs.nixlore.dev>
-References: <446912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
+Date: Sun, 19 Oct 2025 15:33:13 +0000
+Message-ID: <446904.c3419752273@nixpkgs.nixlore.dev>
+In-Reply-To: <446904@nixpkgs.nixlore.dev>
+References: <446904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446912#pullrequestreview-3354541980
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#issuecomment-3419752273
+X-GitHub-Login: Allsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+@qzylinra is there anything I can do to get this merged ? :)
