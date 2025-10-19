@@ -1,15 +1,77 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.dupes: init at 0-unstable-2025-10-16
-Date: Sun, 19 Oct 2025 17:53:30 +0000
-Message-ID: <452876.c3419840592@nixpkgs.nixlore.dev>
-In-Reply-To: <452876@nixpkgs.nixlore.dev>
-References: <452876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miro: init at 0.6.2
+Date: Sun, 19 Oct 2025 19:33:28 +0000
+Message-ID: <452790.c3419901511@nixpkgs.nixlore.dev>
+In-Reply-To: <452790@nixpkgs.nixlore.dev>
+References: <452790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452876#issuecomment-3419840592
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452790#issuecomment-3419901511
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, i'm not a Yazi user, so i have no idea how to test it. Can you test it with empty PATH?
+Here's a patch that successfully built the package for me:
+```patch
+diff --git a/pkgs/by-name/mi/miro/package.nix b/pkgs/by-name/mi/miro/package.nix
+index 2a4aeda671e5..e20927b0c636 100644
+--- a/pkgs/by-name/mi/miro/package.nix
++++ b/pkgs/by-name/mi/miro/package.nix
+@@ -4,8 +4,11 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
+-  pkg-config,
+   fontconfig,
++  libglvnd,
++  libxkbcommon,
++  pkg-config,
++  wayland,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -21,12 +24,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-VP2RUKTQM2AkXY/KgN0tjWXF7SQ24geAvxEQJitH23I=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ fontconfig ];
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    fontconfig
++    libglvnd
++    libxkbcommon
++    wayland
++  ];
++
++  RUSTFLAGS = map (a: "-C link-arg=${a}") [
++    "-Wl,--push-state,--no-as-needed"
++    "-lEGL"
++    "-lwayland-client"
++    "-lxkbcommon"
++    "-Wl,--pop-state"
++  ];
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-V";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+@@ -35,6 +55,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/vincent-uden/miro";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ yiyu ];
+-    mainProgram = "miro";
++    mainProgram = "miro-pdf";
+   };
+ })
+```
+
+I learned about the necessary `RUSTFLAGS` from other iced-rs/cosmic packages in nixpkgs.
