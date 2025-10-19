@@ -1,51 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lora: 3.006 -> 3.021, install otf and variable files
-Date: Sun, 19 Oct 2025 02:59:48 +0000
-Message-ID: <453354.c3419165845@nixpkgs.nixlore.dev>
-In-Reply-To: <453354@nixpkgs.nixlore.dev>
-References: <453354@nixpkgs.nixlore.dev>
+Subject: Re: playbar2: upstream gone
+Date: Sun, 19 Oct 2025 03:00:44 +0000
+Message-ID: <453365.c3419166242@nixpkgs.nixlore.dev>
+In-Reply-To: <453365@nixpkgs.nixlore.dev>
+References: <453365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453354#issuecomment-3419165845
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453365#issuecomment-3419166242
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 453354`
-Commit: [`f0bec765e4768a2f95b015e276a66e379cc5ce49`](https://github.com/NixOS/nixpkgs/commit/f0bec765e4768a2f95b015e276a66e379cc5ce49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0bec765e4768a2f95b015e276a66e379cc5ce49..pull/453354/head))
-Merge: [`6ecc875a94915633e648eb220c42ef9b737bc68c`](https://github.com/NixOS/nixpkgs/commit/6ecc875a94915633e648eb220c42ef9b737bc68c)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18624285550
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lora
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lora
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lora
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lora
+Looks like the real source code got saved by the Software Heritage Archive, if that helps. Have to go into 'Visits' and select [the 2021-01-17 visit](https://archive.softwareheritage.org/browse/origin/directory/?branch=refs/tags/v2.5&origin_url=https://github.com/audoban/PlayBar2&timestamp=2021-01-17T15:06:21Z) ([permalink](https://archive.softwareheritage.org/swh:1:dir:af894caaa7a0a71f2d27e58da7359393222535d9;origin=https://github.com/audoban/PlayBar2;visit=swh:1:snp:fe48aef5f1e72101294bbe4d09aaf0b7f73a0028;anchor=swh:1:rev:a4fefb558beb28463b0b99fab4fe7032b9db0d3f)).
