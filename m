@@ -1,69 +1,65 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/pam: introduce enableLegacySettings option
-Date: Sun, 19 Oct 2025 16:31:46 +0000
-Message-ID: <453557.patch.ad462fc106b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libeconf: init at 0.8.3
+Date: Sun, 19 Oct 2025 16:31:47 +0000
+Message-ID: <453557.patch.9a2f22270ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <453557@nixpkgs.nixlore.dev>
 References: <453557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557/commits/ad462fc106b0f1003c349d044453e6dfc46019f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557/commits/9a2f22270ca659dc6e168289c34fc1f734b32adf
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/pam.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libeconf/package.nix | 40 ++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/li/libeconf/package.nix
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 9786d5737a87..7d924bff8ca1 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -1221,7 +1221,7 @@ let
-                       settings = {
-                         nullok = cfg.allowNullPassword;
-                         inherit (cfg) nodelay;
--                        likeauth = true;
-+                        likeauth = lib.mkIf config.security.pam.enableLegacySettings true;
-                       };
-                     }
-                     {
-@@ -1319,7 +1319,7 @@ let
-                   settings = {
-                     nullok = cfg.allowNullPassword;
-                     inherit (cfg) nodelay;
--                    likeauth = true;
-+                    likeauth = lib.mkIf config.security.pam.enableLegacySettings true;
-                     try_first_pass = true;
-                   };
-                 }
-@@ -1407,7 +1407,7 @@ let
-                 modulePath = config.security.pam.pam_unixModulePath;
-                 settings = {
-                   nullok = true;
--                  yescrypt = true;
-+                  yescrypt = lib.mkIf config.security.pam.enableLegacySettings true;
-                 };
-               }
-               {
-@@ -1912,6 +1912,19 @@ in
-       '';
-     };
- 
-+    security.pam.enableLegacySettings = lib.mkOption {
-+      default = true;
-+      type = lib.types.bool;
-+      description = ''
-+        Alternative implementations of pam_unix may not support all legacy arguments.
-+        This option will disable all known legacy settings.
-+        ::: {.note}
-+        Setting this option to false will omit arguments, such as `yescrypt`.
-+        Doing so is only safe if the defaults used by pam_unix are sensible.
-+        :::
-+      '';
-+    };
+diff --git a/pkgs/by-name/li/libeconf/package.nix b/pkgs/by-name/li/libeconf/package.nix
+new file mode 100644
+index 000000000000..4c0b848c0ae9
+--- /dev/null
++++ b/pkgs/by-name/li/libeconf/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  nix-update-script,
++}:
 +
-     security.pam.makeHomeDir.skelDirectory = lib.mkOption {
-       type = lib.types.str;
-       default = "/var/empty";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libeconf";
++  version = "0.8.3";
++
++  src = fetchFromGitHub {
++    owner = "openSUSE";
++    repo = "libeconf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZXZcXQdG3hXAMwwftrIWL5GbVdPXk+AyqdhGTnaKL1I=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Enhanced config file parser, which merges config files placed in several locations into one";
++    homepage = "https://github.com/openSUSE/libeconf";
++    changelog = "https://github.com/openSUSE/libeconf/blob/${finalAttrs.src.tag}/NEWS";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ grimmauld ];
++    mainProgram = "econftool";
++    platforms = lib.platforms.all;
++  };
++})
