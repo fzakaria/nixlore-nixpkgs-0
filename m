@@ -1,22 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.psycopg2: 2.9.10 -> 2.9.11
-Date: Sun, 19 Oct 2025 14:10:29 +0000
-Message-ID: <453494.c3419698237@nixpkgs.nixlore.dev>
-In-Reply-To: <453494@nixpkgs.nixlore.dev>
-References: <453494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: pURL implementation - fix checkMeta
+Date: Sun, 19 Oct 2025 14:11:54 +0000
+Message-ID: <453291.c3419699243@nixpkgs.nixlore.dev>
+In-Reply-To: <453291@nixpkgs.nixlore.dev>
+References: <453291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453494#issuecomment-3419698237
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453291#issuecomment-3419699243
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > duplicate of #453489   #453489 的重复项
-> > 
-> > 
-> > That pr has a incorrect branch. Staging should be used if it causes big rebuilds for hydra.该 pr 的分支不正确。如果它导致 Hydra 进行大规模重建，则应使用暂存。
+> > Tested again and can confirm that this now works with everything that is currently listed on `search.nixos.org`
 > 
-> Thanks! I'm confused though - the bot labeled this PR with **501+ rebuilds** for both Linux and Darwin and said it "should normally target the staging branches." Should I follow the bot's recommendation or is master still appropriate? Want to make sure I understand the policy correctly.
+> @jopejoe1 can you elaborate how you tested this? this would create more confidence
 
-Did you try running a build to see how many rebuilds?
+I build the release tarball with #451424 so that it checks all meta attrs of all packages included in the packages.json file and not silently ignores errors making it possible to check those.
