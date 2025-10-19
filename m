@@ -1,15 +1,15 @@
-From: "minegameYTB" <minegameYTB@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deezer-enhanced: 1.3.0 -> 1.4.0
-Date: Sun, 19 Oct 2025 10:59:00 +0000
-Message-ID: <453447.c3419573149@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 10:59:09 +0000
+Message-ID: <453447.c3419573271@nixpkgs.nixlore.dev>
 In-Reply-To: <453447@nixpkgs.nixlore.dev>
 References: <453447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453447#issuecomment-3419573149
-X-GitHub-Login: minegameYTB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453447#issuecomment-3419573271
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
