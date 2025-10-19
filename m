@@ -1,10 +1,12 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glauth: 2.3.2 -> 2.4.0
-Date: Sun, 19 Oct 2025 04:21:55 +0000
-Message-ID: <453419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glauth: 2.3.2 -> 2.4.0
+Date: Sun, 19 Oct 2025 04:21:56 +0000
+Message-ID: <453419.patch.81e87b9bd8a8@nixpkgs.nixlore.dev>
+In-Reply-To: <453419@nixpkgs.nixlore.dev>
+References: <453419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453419/commits/81e87b9bd8a822a3ab9164831d8f176b4cd4ca3b
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/glauth/glauth/releases/tag/v2.4.0
 
-Also added versionCheckHook and switch to more commonly used `finalAttrs` structure.
+Also added versionCheckHook and switch to more commonly used finalAttrs structure.
 
-Using the `go work vendor` workaround from `mattermost` package, since building without go workspace fail with some mysterious errors.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and others READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Using the go work vendor workaround from mattermost package, since building without go workspace fail with some mysterious errors.
 ---
+ pkgs/by-name/gl/glauth/package.nix | 43 ++++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453419
-base-commit: 47294044b7de308558bb02cbabebcf50314a5b6e
+diff --git a/pkgs/by-name/gl/glauth/package.nix b/pkgs/by-name/gl/glauth/package.nix
+index 845080180656..5f07e0f79d90 100644
+--- a/pkgs/by-name/gl/glauth/package.nix
++++ b/pkgs/by-name/gl/glauth/package.nix
+@@ -2,53 +2,56 @@
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
+-  oath-toolkit,
+-  openldap,
++  versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "glauth";
+-  version = "2.3.2";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "glauth";
+     repo = "glauth";
+-    rev = "v${version}";
+-    hash = "sha256-FOhtL8nIm5kuKRxFtkrDyUU2z1K22ZdHaes3GY0KmfQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UUTL+ZnHRSYuD/TUYpsuo+Nu90kpA8ZL4XaGz6in3ME=";
+   };
+ 
+-  vendorHash = "sha256-MfauZRufl3kxr1fqatxTmiIvLJ+5JhbpSnbTHiujME8=";
++  vendorHash = "sha256-Lijy0LFy0PgWogdzYRNPFOkLym6Gf9qG4R+Bm91eYJg=";
+ 
+-  nativeCheckInputs = [
+-    oath-toolkit
+-    openldap
+-  ];
+-
+-  modRoot = "v2";
++  postPatch = ''
++    substituteInPlace v2/internal/version/const.go \
++      --replace-fail '"v2.3.1"' '"v${finalAttrs.version}"'
++  '';
+ 
+-  # Disable go workspaces to fix build.
+-  env.GOWORK = "off";
++  # Builds without go workspace fail with mysterious errors
++  overrideModAttrs = _: {
++    buildPhase = ''
++      go work vendor -e -v
++    '';
++  };
+ 
+-  # Based on ldflags in <glauth>/Makefile.
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.GitClean=1"
+-    "-X main.LastGitTag=v${version}"
+-    "-X main.GitTagIsCommit=1"
+   ];
+ 
+   # Tests fail in the sandbox.
+   doCheck = false;
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "--version";
++
+   meta = with lib; {
+     description = "Lightweight LDAP server for development, home use, or CI";
+     homepage = "https://github.com/glauth/glauth";
++    changelog = "https://github.com/glauth/glauth/releases/tag/v${finalAttrs.version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [
+       bjornfor
+       christoph-heiss
++      xddxdd
+     ];
+     mainProgram = "glauth";
+   };
+-}
++})
