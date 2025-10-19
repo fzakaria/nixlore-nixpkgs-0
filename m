@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Sander-Mirck" <Sander-Mirck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavelog: 2.1.1 -> 2.1.2
-Date: Sun, 19 Oct 2025 15:04:24 +0000
-Message-ID: <453426.merged.1760886264@nixpkgs.nixlore.dev>
-In-Reply-To: <453426@nixpkgs.nixlore.dev>
-References: <453426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comodoro: 0.0.10 -> 0.1.2
+Date: Sun, 19 Oct 2025 15:05:06 +0000
+Message-ID: <453548.c3419734514@nixpkgs.nixlore.dev>
+In-Reply-To: <453548@nixpkgs.nixlore.dev>
+References: <453548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453426
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453548#issuecomment-3419734514
+X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab48615bf47e4ca2cbe9624069b9d086688261b2.
+> In darwin, there is no problem in 0.0.10:
+
+Starting with 0.1.x the project depends on ```mac-notification-sys```, and in the Nix sandbox this fails to compile on Darwin due to clang’s module cache path (/homeless-shelter/.cache/clang/ModuleCache/...). I’ve restricted the package to platforms.linux for now.
