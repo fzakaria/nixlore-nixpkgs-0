@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] toml11: only build tests when they're enabled & use system `doctest`/`nlohmann_json`
-Date: Sun, 19 Oct 2025 04:09:01 +0000
-Message-ID: <450200.closed.1760846941@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 04:09:02 +0000
+Message-ID: <450200.reopened.1760846942@nixpkgs.nixlore.dev>
 In-Reply-To: <450200@nixpkgs.nixlore.dev>
 References: <450200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
