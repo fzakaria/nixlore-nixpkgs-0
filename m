@@ -1,17 +1,22 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.2.3 -> 3.2.9
-Date: Sun, 19 Oct 2025 14:12:04 +0000
-Message-ID: <451277.c3419699339@nixpkgs.nixlore.dev>
-In-Reply-To: <451277@nixpkgs.nixlore.dev>
-References: <451277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freecad: dependencies cleanup
+Date: Sun, 19 Oct 2025 14:16:33 +0000
+Message-ID: <451074.rc2443333956@nixpkgs.nixlore.dev>
+In-Reply-To: <451074.rc2426607348@nixpkgs.nixlore.dev>
+References: <451074@nixpkgs.nixlore.dev> <451074.rc2426607348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451277#issuecomment-3419699339
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451074#discussion_r2443333956
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be nice to have :)
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -50,9 +47,11 @@ let
+>      pyyaml # (at least for) PyrateWorkbench
+>      scipy
+>      shiboken6
+> +    netgen-mesher
 
-The current one doesn't work for me.
+please actually vendor the patch if the PR is not actually merged yet.
