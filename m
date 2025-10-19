@@ -1,33 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_5_15: 5.15.194 -> 5.15.195
-Date: Sun, 19 Oct 2025 23:23:31 +0000
-Message-ID: <453646.patch.69b2cadc6398@nixpkgs.nixlore.dev>
-In-Reply-To: <453646@nixpkgs.nixlore.dev>
-References: <453646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python3Packages.mdformat-footnote: 0.1.1 -> 0.1.2"
+Date: Sun, 19 Oct 2025 23:35:14 +0000
+Message-ID: <453647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453646/commits/69b2cadc63982e98183300570262bcb40315b998
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453647
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#453462 because the hash changed.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 54c8d50e7f76..f085cbe780d2 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
-         "lts": true
-     },
-     "5.15": {
--        "version": "5.15.194",
--        "hash": "sha256:0zi6ihvjmaf940arnc7jjvdqrjf3cvkc9mqc8n24dz85vam6z39l",
-+        "version": "5.15.195",
-+        "hash": "sha256:0hd4p76qv29zlr0iik4j9y9qynyqisk6bgfiqcwkk7gr6bf81l13",
-         "lts": true
-     },
-     "5.10": {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453647
+base-commit: ffef919861bf00e40a1a61a479e8f21c27e011b3
