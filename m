@@ -1,96 +1,63 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elixir: simplifiy generic builder and overriding
-Date: Sun, 19 Oct 2025 22:40:53 +0000
-Message-ID: <453635.patch.b044ad6e5e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] erlang: drop extra lib
+Date: Sun, 19 Oct 2025 22:40:54 +0000
+Message-ID: <453635.patch.a6139c3df927@nixpkgs.nixlore.dev>
 In-Reply-To: <453635@nixpkgs.nixlore.dev>
 References: <453635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453635/commits/b044ad6e5e92e70d7a7723864b0ab7a6c25bafda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453635/commits/a6139c3df927ae8c7c31892c1c0067f0aef7c804
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/default.nix     | 10 ++--
- pkgs/development/beam-modules/lib.nix         | 44 ---------------
- pkgs/development/interpreters/elixir/1.15.nix |  6 +--
- pkgs/development/interpreters/elixir/1.16.nix |  6 +--
- pkgs/development/interpreters/elixir/1.17.nix |  6 +--
- pkgs/development/interpreters/elixir/1.18.nix |  6 +--
- pkgs/development/interpreters/elixir/1.19.nix |  6 +--
- .../interpreters/elixir/generic-builder.nix   | 53 +++++++++----------
- 8 files changed, 39 insertions(+), 98 deletions(-)
+ pkgs/development/beam-modules/default.nix |  2 --
+ pkgs/development/beam-modules/lib.nix     | 41 -----------------------
+ pkgs/top-level/beam-packages.nix          | 17 +++++++---
+ 3 files changed, 12 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/development/beam-modules/lib.nix
 
 diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 34a18b07231e..f5185bc61786 100644
+index f5185bc61786..15ddc31e9347 100644
 --- a/pkgs/development/beam-modules/default.nix
 +++ b/pkgs/development/beam-modules/default.nix
-@@ -51,27 +51,27 @@ let
-       # BEAM-based languages.
-       elixir = elixir_1_18;
+@@ -8,8 +8,6 @@ let
+   pkgs = __splicedPackages;
+   inherit (lib) makeExtensible;
  
--      elixir_1_19 = lib'.callElixir ../interpreters/elixir/1.19.nix {
-+      elixir_1_19 = callPackage ../interpreters/elixir/1.19.nix {
-         inherit erlang;
-         debugInfo = true;
-       };
- 
--      elixir_1_18 = lib'.callElixir ../interpreters/elixir/1.18.nix {
-+      elixir_1_18 = callPackage ../interpreters/elixir/1.18.nix {
-         inherit erlang;
-         debugInfo = true;
-       };
- 
--      elixir_1_17 = lib'.callElixir ../interpreters/elixir/1.17.nix {
-+      elixir_1_17 = callPackage ../interpreters/elixir/1.17.nix {
-         inherit erlang;
-         debugInfo = true;
-       };
- 
--      elixir_1_16 = lib'.callElixir ../interpreters/elixir/1.16.nix {
-+      elixir_1_16 = callPackage ../interpreters/elixir/1.16.nix {
-         inherit erlang;
-         debugInfo = true;
-       };
- 
--      elixir_1_15 = lib'.callElixir ../interpreters/elixir/1.15.nix {
-+      elixir_1_15 = callPackage ../interpreters/elixir/1.15.nix {
-         inherit erlang;
-         debugInfo = true;
-       };
+-  lib' = pkgs.callPackage ./lib.nix { };
+-
+   # FIXME: add support for overrideScope
+   callPackageWithScope =
+     scope: drv: args:
 diff --git a/pkgs/development/beam-modules/lib.nix b/pkgs/development/beam-modules/lib.nix
-index 368e6163daa9..be16654c2d1f 100644
+deleted file mode 100644
+index be16654c2d1f..000000000000
 --- a/pkgs/development/beam-modules/lib.nix
-+++ b/pkgs/development/beam-modules/lib.nix
-@@ -38,48 +38,4 @@ rec {
-         versionArgs: import ../../development/interpreters/erlang/generic-builder.nix (versionArgs // args);
-     in
-     pkgs.callPackage (import drv genericBuilder) { };
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ __splicedPackages, lib }:
 -
--  /*
--    Uses generic-builder to evaluate provided drv containing Elixir version
--    specific data.
+-let
+-  pkgs = __splicedPackages;
+-in
+-rec {
 -
--    drv: file containing version-specific args;
--    genericBuilder: generic builder for all Erlang versions;
--    args: arguments merged into version-specific args, used mostly to customize
--          high level options;
--
--    Arguments passed to the generic-builder are overridable.
--  */
--  callElixir =
--    drv: args:
+-  # Similar to callPackageWith/callPackage, but without makeOverridable
+-  callPackageWith =
+-    autoArgs: fn: args:
 -    let
--      builder = callPackage ../interpreters/elixir/generic-builder.nix args;
+-      f = if pkgs.lib.isFunction fn then fn else import fn;
+-      auto = builtins.intersectAttrs (lib.functionArgs f) autoArgs;
 -    in
--    callPackage drv {
--      mkDerivation = pkgs.makeOverridable builder;
--    };
+-    f (auto // args);
+-
+-  callPackage = callPackageWith pkgs;
 -
 -  /*
--    Uses generic-builder to evaluate provided drv containing Elixir version
+-    Uses generic-builder to evaluate provided drv containing OTP-version
 -    specific data.
 -
 -    drv: package containing version-specific args;
@@ -98,185 +65,66 @@ index 368e6163daa9..be16654c2d1f 100644
 -    args: arguments merged into version-specific args, used mostly to customize
 -          dependencies;
 -
--    Arguments passed to the generic-builder are overridable.
+-    Arguments passed to the generic-builder are overridable, used to
+-    enable/disable high-level OTP features, like ODBC or WX support;
 -
--    Please note that "mkDerivation" defined here is the one called from 1.2.nix
+-    Please note that "mkDerivation" defined here is the one called from R16.nix
 -    and similar files.
 -  */
--  callLFE =
+-  callErlang =
 -    drv: args:
 -    let
--      builder = callPackage ../interpreters/lfe/generic-builder.nix args;
+-      genericBuilder =
+-        versionArgs: import ../../development/interpreters/erlang/generic-builder.nix (versionArgs // args);
 -    in
--    callPackage drv {
--      mkDerivation = pkgs.makeOverridable builder;
--    };
--
- }
-diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
-index 4ed8e67bb8e4..ca38b3b9a2a4 100644
---- a/pkgs/development/interpreters/elixir/1.15.nix
-+++ b/pkgs/development/interpreters/elixir/1.15.nix
-@@ -1,9 +1,7 @@
--{ mkDerivation }:
--mkDerivation {
-+import ./generic-builder.nix {
-   version = "1.15.7";
--  sha256 = "sha256-6GfZycylh+sHIuiQk/GQr1pRQRY1uBycSQdsVJ0J13k=";
-+  hash = "sha256-6GfZycylh+sHIuiQk/GQr1pRQRY1uBycSQdsVJ0J13k=";
-   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   maximumOTPVersion = "26";
--  escriptPath = "lib/elixir/scripts/generate_app.escript";
- }
-diff --git a/pkgs/development/interpreters/elixir/1.16.nix b/pkgs/development/interpreters/elixir/1.16.nix
-index 1fdb4094494e..5845ff8bbb52 100644
---- a/pkgs/development/interpreters/elixir/1.16.nix
-+++ b/pkgs/development/interpreters/elixir/1.16.nix
-@@ -1,9 +1,7 @@
--{ mkDerivation }:
--mkDerivation {
-+import ./generic-builder.nix {
-   version = "1.16.3";
--  sha256 = "sha256-WUBqoz3aQvBlSG3pTxGBpWySY7I0NUcDajQBgq5xYTU=";
-+  hash = "sha256-WUBqoz3aQvBlSG3pTxGBpWySY7I0NUcDajQBgq5xYTU=";
-   # https://hexdocs.pm/elixir/1.16.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   maximumOTPVersion = "26";
--  escriptPath = "lib/elixir/scripts/generate_app.escript";
- }
-diff --git a/pkgs/development/interpreters/elixir/1.17.nix b/pkgs/development/interpreters/elixir/1.17.nix
-index 32d6654e11d5..1f0e05b6f016 100644
---- a/pkgs/development/interpreters/elixir/1.17.nix
-+++ b/pkgs/development/interpreters/elixir/1.17.nix
-@@ -1,9 +1,7 @@
--{ mkDerivation }:
--mkDerivation {
-+import ./generic-builder.nix {
-   version = "1.17.3";
--  sha256 = "sha256-7Qo6y0KAQ9lwD4oH+7wQ4W5i6INHIBDN9IQAAsYzNJw=";
-+  hash = "sha256-7Qo6y0KAQ9lwD4oH+7wQ4W5i6INHIBDN9IQAAsYzNJw=";
-   # https://hexdocs.pm/elixir/1.17.3/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "25";
-   maximumOTPVersion = "27";
--  escriptPath = "lib/elixir/scripts/generate_app.escript";
- }
-diff --git a/pkgs/development/interpreters/elixir/1.18.nix b/pkgs/development/interpreters/elixir/1.18.nix
-index 8e4269c4d7a1..20779a12fcdd 100644
---- a/pkgs/development/interpreters/elixir/1.18.nix
-+++ b/pkgs/development/interpreters/elixir/1.18.nix
-@@ -1,8 +1,6 @@
--{ mkDerivation }:
--mkDerivation {
-+import ./generic-builder.nix {
-   version = "1.18.4";
--  sha256 = "sha256-PwogI+HfRXy5M7Xn/KyDjm5vUquTBoGxliSV0A2AwSA=";
-+  hash = "sha256-PwogI+HfRXy5M7Xn/KyDjm5vUquTBoGxliSV0A2AwSA=";
-   # https://hexdocs.pm/elixir/1.18.0/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
-   minimumOTPVersion = "25";
--  escriptPath = "lib/elixir/scripts/generate_app.escript";
- }
-diff --git a/pkgs/development/interpreters/elixir/1.19.nix b/pkgs/development/interpreters/elixir/1.19.nix
-index 20676fe8be79..125028eef3a4 100644
---- a/pkgs/development/interpreters/elixir/1.19.nix
-+++ b/pkgs/development/interpreters/elixir/1.19.nix
-@@ -1,9 +1,7 @@
--{ mkDerivation }:
--mkDerivation {
-+import ./generic-builder.nix {
-   version = "1.19.1";
--  sha256 = "sha256-0rJx1BoJGDS0FsXyngBfQL3LhhNZvwh+TLQZjqOPFQw=";
-+  hash = "sha256-0rJx1BoJGDS0FsXyngBfQL3LhhNZvwh+TLQZjqOPFQw=";
-   # https://hexdocs.pm/elixir/1.19.0-rc.1/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
-   minimumOTPVersion = "26";
-   maximumOTPVersion = "28";
--  escriptPath = "lib/elixir/scripts/generate_app.escript";
- }
-diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-index 82a53c2509e8..5b7da9856fe1 100644
---- a/pkgs/development/interpreters/elixir/generic-builder.nix
-+++ b/pkgs/development/interpreters/elixir/generic-builder.nix
-@@ -1,32 +1,22 @@
- {
-+  version,
-+  hash,
-+  minimumOTPVersion,
-+  maximumOTPVersion ? null,
-+}:
-+{
-+  bash,
-   config,
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  erlang,
--  makeWrapper,
--  nix-update-script,
-   coreutils,
-   curl,
--  bash,
-   debugInfo ? false,
--}@inputs:
--
--{
--  baseName ? "elixir",
--  version,
--  erlang ? inputs.erlang,
--  minimumOTPVersion,
--  maximumOTPVersion ? null,
--  sha256 ? null,
--  rev ? "v${version}",
--  src ? fetchFromGitHub {
--    inherit rev sha256;
--    owner = "elixir-lang";
--    repo = "elixir";
--  },
--  escriptPath ? "lib/elixir/generate_app.escript",
--}@args:
-+  erlang,
-+  fetchFromGitHub,
-+  lib,
-+  makeWrapper,
-+  nix-update-script,
-+  stdenv,
-+}:
+-    pkgs.callPackage (import drv genericBuilder) { };
+-}
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index c46d12eca8eb..fecf5d78208b 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -6,16 +6,23 @@
+   wxSupport ? true,
+   systemd,
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  __splicedPackages,
+ }:
  
  let
-   inherit (lib)
-@@ -79,9 +69,16 @@ if !config.allowAliases && !bothAssert then
- else
-   assert assertMsg bothAssert compatibilityMsg;
-   stdenv.mkDerivation {
--    pname = "${baseName}";
-+    pname = "elixir";
+   self = beam;
  
--    inherit src version debugInfo;
-+    src = fetchFromGitHub {
-+      owner = "elixir-lang";
-+      repo = "elixir";
-+      rev = "v${version}";
-+      inherit hash;
-+    };
-+
-+    inherit version debugInfo;
++  pkgs = __splicedPackages;
++  callErlang =
++    drv: args:
++    let
++      genericBuilder =
++        versionArgs: import ../development/interpreters/erlang/generic-builder.nix (versionArgs // args);
++    in
++    pkgs.callPackage (import drv genericBuilder) { };
+ in
  
-     nativeBuildInputs = [ makeWrapper ];
-     buildInputs = [ erlang ];
-@@ -95,7 +92,7 @@ else
-     };
- 
-     preBuild = ''
--      patchShebangs ${escriptPath} || true
-+      patchShebangs lib/elixir/scripts/generate_app.escript || true
-     '';
- 
-     # copy stdlib source files for LSP access
-@@ -136,8 +133,6 @@ else
-       ];
-     };
- 
--    pos = builtins.unsafeGetAttrPos "sha256" args;
+ {
+-  beamLib = callPackage ../development/beam-modules/lib.nix { };
 -
-     meta = {
-       homepage = "https://elixir-lang.org/";
-       description = "Functional, meta-programming aware language built on top of the Erlang VM";
+   latestVersion = "erlang_28";
+ 
+   # Each
+@@ -27,15 +34,15 @@ in
+     #
+     # Three versions are supported according to https://github.com/erlang/otp/security
+ 
+-    erlang_28 = self.beamLib.callErlang ../development/interpreters/erlang/28.nix {
++    erlang_28 = callErlang ../development/interpreters/erlang/28.nix {
+       inherit wxSupport systemdSupport;
+     };
+ 
+-    erlang_27 = self.beamLib.callErlang ../development/interpreters/erlang/27.nix {
++    erlang_27 = callErlang ../development/interpreters/erlang/27.nix {
+       inherit wxSupport systemdSupport;
+     };
+ 
+-    erlang_26 = self.beamLib.callErlang ../development/interpreters/erlang/26.nix {
++    erlang_26 = callErlang ../development/interpreters/erlang/26.nix {
+       inherit wxSupport systemdSupport;
+     };
+ 
