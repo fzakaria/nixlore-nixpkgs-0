@@ -1,22 +1,36 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdrpp: fix darwin build & server mode, add options, simplify
-Date: Sun, 19 Oct 2025 08:28:29 +0000
-Message-ID: <452963.c3419385633@nixpkgs.nixlore.dev>
-In-Reply-To: <452963@nixpkgs.nixlore.dev>
-References: <452963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.precis-i18n: 1.1.1 -> 1.1.2
+Date: Sun, 19 Oct 2025 08:43:51 +0000
+Message-ID: <452946.c3419420818@nixpkgs.nixlore.dev>
+In-Reply-To: <452946@nixpkgs.nixlore.dev>
+References: <452946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963#issuecomment-3419385633
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452946#issuecomment-3419420818
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rafaelrc7, while I was at it, I decided to change the patch a bit: https://github.com/AlexandreRouma/SDRPlusPlus/compare/master...zaninime:SDRPlusPlus:adapt-nix?expand=1
+## `nixpkgs-review` result
 
-The differences are:
-1. `@prefix@` is replaced only when present, so the configurability of the paths is not lost.
-2. `@prefix@` is also put back in the configuration saved on the disk. This was not necessary before, as the path was unconditionally replaced during config load, however I found it confusing to see an invalid path written in the config file.
-3. The prefix can be overridden by setting the env var `SDRPP_PREFIX`. This helps with building a custom sdrpp derivation with extra modules.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Do you think it's worth adding to this PR?
+Command: `nixpkgs-review pr 452946`
+Commit: `47c69b8549e12f0e24f9714a547d03bbcdfe99d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- gajim
+- gajim.dist
+- python312Packages.nbxmpp
+- python312Packages.nbxmpp.dist
+- python312Packages.precis-i18n
+- python312Packages.precis-i18n.dist
+- python313Packages.nbxmpp
+- python313Packages.nbxmpp.dist
+- python313Packages.precis-i18n
+- python313Packages.precis-i18n.dist
