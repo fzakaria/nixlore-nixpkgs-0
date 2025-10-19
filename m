@@ -1,29 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] helix-health: init at 1.0.3
-Date: Sun, 19 Oct 2025 08:05:22 +0000
-Message-ID: <453245.rc2442896855@nixpkgs.nixlore.dev>
-In-Reply-To: <453245.patch.073b8f189edd@nixpkgs.nixlore.dev>
-References: <453245@nixpkgs.nixlore.dev> <453245.patch.073b8f189edd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.24 -> 3.16.26
+Date: Sun, 19 Oct 2025 08:05:42 +0000
+Message-ID: <453459.r3354085440@nixpkgs.nixlore.dev>
+In-Reply-To: <453459@nixpkgs.nixlore.dev>
+References: <453459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453245#discussion_r2442896855
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453459#pullrequestreview-3354085440
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix-health/package.nix b/pkgs/by-name/he/helix-health/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  lib,
-> +  buildGo125Module,
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  helix,
-> +}:
-> +
-> +buildGo125Module (finalAttrs: {
+Approved.
 
-```suggestion
-buildGoModule (finalAttrs: {
-```
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
