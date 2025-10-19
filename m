@@ -1,58 +1,88 @@
-From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
+From: "Ilya Savitsky" <ipsavitsky234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpp: init at 0.6.0
-Date: Sun, 19 Oct 2025 23:55:25 +0000
-Message-ID: <453653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpp: init at 0.6.0
+Date: Sun, 19 Oct 2025 23:55:26 +0000
+Message-ID: <453653.patch.2d401b8df7f1@nixpkgs.nixlore.dev>
+In-Reply-To: <453653@nixpkgs.nixlore.dev>
+References: <453653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453653/commits/2d401b8df7f1f00d9196e1de01fd2db311e525f0
 X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds a converter from c++ to dlang code called dpp
-
-> [!warning]
-> dpp name is taken, and, as far as I know, I can't put pluses in package names, so this package is called dplusplus
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dp/dplusplus/dub-lock.json | 16 ++++++++++
+ pkgs/by-name/dp/dplusplus/package.nix   | 39 +++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/dp/dplusplus/dub-lock.json
+ create mode 100644 pkgs/by-name/dp/dplusplus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453653
-base-commit: 231cae33e7f7d667d9455b026cbb5fd8b9307763
+diff --git a/pkgs/by-name/dp/dplusplus/dub-lock.json b/pkgs/by-name/dp/dplusplus/dub-lock.json
+new file mode 100644
+index 000000000000..0af3b0d52760
+--- /dev/null
++++ b/pkgs/by-name/dp/dplusplus/dub-lock.json
+@@ -0,0 +1,16 @@
++{
++  "dependencies": {
++    "libclang": {
++      "version": "0.3.3",
++      "sha256": "0abmwx294zrnmpzdqbwnw74i07wmvsvycsbh5j0yy1kcz411n6r8"
++    },
++    "sumtype": {
++      "version": "1.2.8",
++      "sha256": "0zvl0nncmrqvj2x96qjry2ws67fi3mykz1zr11pnpvwp9xdkw9zx"
++    },
++    "unit-threaded": {
++      "version": "2.1.9",
++      "sha256": "0x3d8jv65v4sh4nk4fkah202vbqnkhbzdc7k40yjqbjlgx76h1hy"
++    }
++  }
++}
+diff --git a/pkgs/by-name/dp/dplusplus/package.nix b/pkgs/by-name/dp/dplusplus/package.nix
+new file mode 100644
+index 000000000000..4be1545f57f3
+--- /dev/null
++++ b/pkgs/by-name/dp/dplusplus/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  dtools,
++  libclang,
++  buildDubPackage,
++  fetchFromGitHub,
++}:
++
++buildDubPackage (finalAttrs: {
++  pname = "dpp";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "atilaneves";
++    repo = "dpp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8zcjZ8EV5jdZrRCHkzxu9NeehY2/5AfOSdzreFC9z3c=";
++  };
++
++  nativeBuildInputs = [ dtools ];
++  buildInputs = [ libclang ];
++
++  dubLock = ./dub-lock.json;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bin/d++ -t $out/d++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Directly include C headers in D source code";
++    changelog = "https://github.com/atilaneves/dpp/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/atilaneves/dpp";
++    mainProgram = "d++";
++    maintainers = with lib.maintainers; [ ipsavitsky ];
++    license = lib.licenses.boost;
++  };
++})
