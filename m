@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.azure-keyvault-keys: 4.10.0 -> 4.11.0
-Date: Sun, 19 Oct 2025 04:14:32 +0000
-Message-ID: <433318.closed.1760847272@nixpkgs.nixlore.dev>
-In-Reply-To: <433318@nixpkgs.nixlore.dev>
-References: <433318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/zcfan: init
+Date: Sun, 19 Oct 2025 14:25:28 +0000
+Message-ID: <433230.rc2443338072@nixpkgs.nixlore.dev>
+In-Reply-To: <433230.patch.cf8e9997377a@nixpkgs.nixlore.dev>
+References: <433230@nixpkgs.nixlore.dev> <433230.patch.cf8e9997377a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433230#discussion_r2443338072
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/hardware/zcfan.nix b/nixos/modules/services/hardware/zcfan.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    ];
+> +
+> +    environment.systemPackages = [ pkgs.zcfan ];
+> +    systemd.packages = [ pkgs.zcfan ];
+> +
+> +    environment.etc."zcfan.conf".text = cfg.settings;
+> +
+> +    systemd.services = {
+
+This seems like it's incomplete, there are two more (unreleased?) services upstream that are not part of the package `zcfan-resume` and `zcfan-sleep`. Their usage seems to be detailed in the readme.
+
+https://github.com/cdown/zcfan
+
+Should the package be bumped to an unstable version?
