@@ -1,27 +1,27 @@
 From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qtcreator: added function to compose package with plugins
-Date: Sun, 19 Oct 2025 16:36:48 +0000
-Message-ID: <438322.rc2443389521@nixpkgs.nixlore.dev>
-In-Reply-To: <438322.rc2443296550@nixpkgs.nixlore.dev>
-References: <438322@nixpkgs.nixlore.dev> <438322.rc2443296550@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 16:37:19 +0000
+Message-ID: <438322.rc2443389701@nixpkgs.nixlore.dev>
+In-Reply-To: <438322.rc2443296352@nixpkgs.nixlore.dev>
+References: <438322@nixpkgs.nixlore.dev> <438322.rc2443296352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322#discussion_r2443389521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322#discussion_r2443389701
 X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/qtcreator.nix b/nixos/tests/qtcreator.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/nixos/tests/qodeassist-plugin.nix b/nixos/tests/qodeassist-plugin.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +          start_all()
+> +      ];
+> +    };
 > +
-> +          machine.wait_for_unit('graphical.target')
-> +
-> +          qtcreator_running.wait() # type: ignore[union-attr]
-> +          with qtcreator_running: # type: ignore[union-attr]
-> +              machine.wait_for_text('(Projects|Examples|Tutorials|Courses)')
-> +              machine.screenshot('start_screen')
+> +  testScript = ''
+> +    # Package is installed as a system package
+> +    machine.succeed("which qtcreator")
+> +    # QodeAssist plug-in has been loaded
+> +    machine.succeed("qtcreator --version | grep 'qodeassist ${pkgs.qt6Packages.qodeassist-plugin.version}'")
 
-Remove QtC test completely.
+Reimplement as runCommand tests.
