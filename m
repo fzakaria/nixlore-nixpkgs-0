@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.10.0 -> 4.8.11.0
-Date: Sun, 19 Oct 2025 06:48:38 +0000
-Message-ID: <451674.merged.1760856518@nixpkgs.nixlore.dev>
-In-Reply-To: <451674@nixpkgs.nixlore.dev>
-References: <451674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: allow spaces in pathsToLink
+Date: Sun, 19 Oct 2025 07:07:44 +0000
+Message-ID: <451871.merged.1760857664@nixpkgs.nixlore.dev>
+In-Reply-To: <451871@nixpkgs.nixlore.dev>
+References: <451871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451674
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451871
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9275c353477273cc27a701a1a52b7fa2e657c78a.
+Merged into staging as addd85b5d06ea90d5a7923956a65baf96bcd1e9f.
