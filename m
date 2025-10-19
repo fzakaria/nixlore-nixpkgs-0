@@ -1,17 +1,15 @@
-From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-config-6.18-rc1
-Date: Sun, 19 Oct 2025 12:10:03 +0000
-Message-ID: <453251.c3419617218@nixpkgs.nixlore.dev>
-In-Reply-To: <453251@nixpkgs.nixlore.dev>
-References: <453251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scx: support temporarily overriding scheduler
+Date: Sun, 19 Oct 2025 12:14:35 +0000
+Message-ID: <453196.merged.1760876075@nixpkgs.nixlore.dev>
+In-Reply-To: <453196@nixpkgs.nixlore.dev>
+References: <453196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453251#issuecomment-3419617218
-X-GitHub-Login: mhkarimi1383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453196
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Later today, probably.
-
-Thanks
+Merged into master as 5ec10ce58f8014fb3d44fc679486f5193bfc782c.
