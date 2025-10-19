@@ -1,38 +1,55 @@
-From: "Pamplemousse" <git@xaviermaso.com>
+From: "Sakooooo" <Sakooooo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selfoss: Fix module
-Date: Sun, 19 Oct 2025 19:34:17 +0000
-Message-ID: <453595.patch.37e986ab273d@nixpkgs.nixlore.dev>
-In-Reply-To: <453595@nixpkgs.nixlore.dev>
-References: <453595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unnamed-sdvx-clone: fix build failure with cmake 4
+Date: Sun, 19 Oct 2025 19:38:42 +0000
+Message-ID: <453596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453595/commits/37e986ab273da2e3d7e4e9ce0830b70b9e764260
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453596
+X-GitHub-Login: Sakooooo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Documented way of running with `nginx` require the `.nginx.conf` to be
-present.
-_c.f._ https://github.com/fossar/selfoss/issues/1535
----
- nixos/modules/services/web-apps/selfoss.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Add `-DCMAKE_POLICY_VERSION_MINIMUM=3.5` to `cmakeFlags` to fix build failure.
 
-diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
-index c3dceb859fea..f4aa61a4c910 100644
---- a/nixos/modules/services/web-apps/selfoss.nix
-+++ b/nixos/modules/services/web-apps/selfoss.nix
-@@ -148,7 +148,11 @@ in
-         ls | grep -v data | while read line; do rm -rf $line; done || true
- 
-         # Create the files
--        cp -r "${pkgs.selfoss}/"* "${dataDir}"
-+        cp -r \
-+          "${pkgs.selfoss}/.htaccess" \
-+          "${pkgs.selfoss}/.nginx.conf" \
-+          "${pkgs.selfoss}/"* \
-+          "${dataDir}"
-         ln -sf "${selfoss-config}" "${dataDir}/config.ini"
-         chown -R "${cfg.user}" "${dataDir}"
-         chmod -R 755 "${dataDir}"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453596
+base-commit: ee7eb2610211d869911db323ae5f7ce182329d20
