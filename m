@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: init at 0-unstable-2025-10-18
+Subject: Re: [PATCH 0/1] python313Packages.sphinx: disable another racy test
 Date: Sun, 19 Oct 2025 14:14:00 +0000
-Message-ID: <453501.rc2443333013@nixpkgs.nixlore.dev>
-In-Reply-To: <453501.rc2443328452@nixpkgs.nixlore.dev>
-References: <453501@nixpkgs.nixlore.dev> <453501.rc2443328452@nixpkgs.nixlore.dev>
+Message-ID: <453517.merged.1760883240@nixpkgs.nixlore.dev>
+In-Reply-To: <453517@nixpkgs.nixlore.dev>
+References: <453517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453501#discussion_r2443333013
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453517
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +        --replace-fail "#![feature(avx512_target_feature)]" ""
-> +    '';
-> +
-> +    cargoHash = "sha256-ZZt4BlMgRik4LH92F5cgS84WI1Jeuw68jP+y1+QXfDE=";
-> +
-> +    nativeBuildInputs = [
-> +      pkg-config
-> +      pkgs.perl
-
-Done.
+Merged into staging as 03e30f66d963110c94030c3e99b8e1b6048be5af.
