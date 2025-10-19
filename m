@@ -1,15 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyexploitdb: 0.2.102 -> 0.2.103
-Date: Sun, 19 Oct 2025 09:32:29 +0000
-Message-ID: <453477.merged.1760866349@nixpkgs.nixlore.dev>
-In-Reply-To: <453477@nixpkgs.nixlore.dev>
-References: <453477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plotinus: fix build with cmake4
+Date: Sun, 19 Oct 2025 09:33:35 +0000
+Message-ID: <453363.c3419519191@nixpkgs.nixlore.dev>
+In-Reply-To: <453363@nixpkgs.nixlore.dev>
+References: <453363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453477
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453363#issuecomment-3419519191
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87d4951c4cff8bfd0f3b0f10147608eaddd3dd55.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453363`
+Commit: [`604f19efd7a7cad5a6a7471d8d108ee75bc72105`](https://github.com/NixOS/nixpkgs/commit/604f19efd7a7cad5a6a7471d8d108ee75bc72105) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/604f19efd7a7cad5a6a7471d8d108ee75bc72105..pull/453363/head))
+Merge: [`038702992f789c710bfbebb2d7e1b6ee60f3d641`](https://github.com/NixOS/nixpkgs/commit/038702992f789c710bfbebb2d7e1b6ee60f3d641)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18628390594
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plotinus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plotinus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
