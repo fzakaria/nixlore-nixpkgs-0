@@ -1,47 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kraft: 0.11.6 -> 0.12.5
-Date: Sun, 19 Oct 2025 07:00:52 +0000
-Message-ID: <453449.patch.a52bb44cb7c0@nixpkgs.nixlore.dev>
-In-Reply-To: <453449@nixpkgs.nixlore.dev>
-References: <453449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sforzando: init at 1.982~beta3
+Date: Sun, 19 Oct 2025 07:08:31 +0000
+Message-ID: <453450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453449/commits/a52bb44cb7c0d0639369c00d679ca023d6665a39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453450
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kraft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR adds sforzando to the nixpkgs repo.
 
-diff --git a/pkgs/by-name/kr/kraft/package.nix b/pkgs/by-name/kr/kraft/package.nix
-index da51742bc073..c7880f500a8a 100644
---- a/pkgs/by-name/kr/kraft/package.nix
-+++ b/pkgs/by-name/kr/kraft/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "kraftkit";
--  version = "0.11.6";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "unikraft";
-     repo = "kraftkit";
-     rev = "v${version}";
--    hash = "sha256-a6c7g2cxrawE7BRpcrsefCQ7xQ56wVOGjFexdkOKnv0=";
-+    hash = "sha256-/ReHXxvn/6dDJVxk5BOvxSZrlkDkZEfr+qM5raf2a3A=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,7 +31,7 @@ buildGoModule rec {
-     btrfs-progs
-   ];
- 
--  vendorHash = "sha256-lwgxedKLcuV6RucbU26sDO+9j+8uWkignJDomFHaSXU=";
-+  vendorHash = "sha256-1rdpyOJVeyzYT0WHJbeqO3aH15FN1/9iQ9bEsjWwn4c=";
- 
-   ldflags = [
-     "-s"
+TODO:
+- [ ] [Patch "/opt" and some binaries](https://www.plogue.com/plgfrms/viewtopic.php?p=52719#p52719)
+- [ ] _???_
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453450
+base-commit: 68f48a6295d7c9e1086b6122f255194874bd0c83
