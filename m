@@ -1,42 +1,55 @@
-From: "Andrew Zah" <zah@andrewzah.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish-irssi: unstable-2021-04-16 -> unstable-2023-08-05
-Date: Sun, 19 Oct 2025 17:46:15 +0000
-Message-ID: <453573.patch.51f26c975c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <453573@nixpkgs.nixlore.dev>
-References: <453573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulip-term: 0.7.0 -> 0.7.0-unstable-2025-05-19
+Date: Sun, 19 Oct 2025 17:49:40 +0000
+Message-ID: <453570.c3419838624@nixpkgs.nixlore.dev>
+In-Reply-To: <453570@nixpkgs.nixlore.dev>
+References: <453570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453573/commits/51f26c975c1f889bda51edfc6359775e3deae944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453570#issuecomment-3419838624
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fish-irssi/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/fish-irssi/package.nix b/pkgs/by-name/fi/fish-irssi/package.nix
-index bac04b17db67..d22321d75aaa 100644
---- a/pkgs/by-name/fi/fish-irssi/package.nix
-+++ b/pkgs/by-name/fi/fish-irssi/package.nix
-@@ -8,16 +8,15 @@
-   openssl,
-   irssi,
- }:
--
- stdenv.mkDerivation {
-   pname = "fish-irssi";
--  version = "unstable-2021-04-16";
-+  version = "unstable-2023-08-05";
- 
-   src = fetchFromGitHub {
-     owner = "falsovsky";
-     repo = "FiSH-irssi";
--    rev = "fcc484f09ce6941ba2e499605270593ddd13b81a";
--    hash = "sha256-KIPnz17a0CFfoPO2dZz90j+wG/dR4pv5d0iZMRf7Vkc=";
-+    rev = "75f754fbcc3c68a078d23ae3e2baab71acc8ed9b";
-+    hash = "sha256-fFu0E9uLQXPYrbBjEneXSEKm2uipwRE4A3D54XYLczE=";
-   };
- 
-   patches = [ ./irssi-include-dir.patch ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453570`
+Commit: [`c2a05aa7988fb01cd8da353ad62980a4c7befbcc`](https://github.com/NixOS/nixpkgs/commit/c2a05aa7988fb01cd8da353ad62980a4c7befbcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2a05aa7988fb01cd8da353ad62980a4c7befbcc..pull/453570/head))
+Merge: [`81c270ce2c69adc2b8f586b0786a81eb9df1dad3`](https://github.com/NixOS/nixpkgs/commit/81c270ce2c69adc2b8f586b0786a81eb9df1dad3)
+
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18633874394
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zulip-term
+- zulip-term.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zulip-term
+- zulip-term.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- zulip-term
+- zulip-term.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- zulip-term
+- zulip-term.dist
