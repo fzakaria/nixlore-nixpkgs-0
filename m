@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedx-python: 7.1.0 -> 7.2.0
-Date: Sun, 19 Oct 2025 09:22:18 +0000
-Message-ID: <453464.r3354368827@nixpkgs.nixlore.dev>
-In-Reply-To: <453464@nixpkgs.nixlore.dev>
-References: <453464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glauth: 2.3.2 -> 2.4.0
+Date: Sun, 19 Oct 2025 09:23:12 +0000
+Message-ID: <453419.c3419506883@nixpkgs.nixlore.dev>
+In-Reply-To: <453419@nixpkgs.nixlore.dev>
+References: <453419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453464#pullrequestreview-3354368827
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453419#issuecomment-3419506883
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Changelog: https://github.com/glauth/glauth/releases/tag/v2.4.0
+>
+> Also added versionCheckHook and switch to more commonly used finalAttrs structure.
+>
+> Using the go work vendor workaround from mattermost package, since building without go workspace fail with some mysterious errors.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Can you add this to the commit message please? (Tip: If you start with the commit message, github will copy that text to the PR cover template.)
