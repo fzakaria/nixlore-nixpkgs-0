@@ -1,27 +1,44 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lens-desktop: 2024.11.261604 -> 2026.3.251250, add update script
-Date: Sun, 19 Oct 2025 09:30:32 +0000
-Message-ID: <453474.c3419516841@nixpkgs.nixlore.dev>
-In-Reply-To: <453474@nixpkgs.nixlore.dev>
-References: <453474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script/labels: prevent closing purposely-empty PRs
+Date: Sun, 19 Oct 2025 09:31:02 +0000
+Message-ID: <453479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453474#issuecomment-3419516841
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453479
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Some PRs are empty on purpose, for example the [yearly notification about the election for voters](https://github.com/NixOS/nixpkgs/pull/444914). We should not close these because the merge commit is empty - only if there was a change intended, but the merge commit *becomes* empty, we should act.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This currently causes the labels workflow to fail: https://github.com/NixOS/nixpkgs/actions/runs/18626537685/job/53105351255
 
-Command: `nixpkgs-review pr 453474`
-Commit: `8a6a861a6bf259b833725033643319260e0f0087`
+The failure only happens because the PR is also locked - which "saved" us from closing this specific PR accidentally. I did not try to work around such a failure to post a comment here on purpose - I'd say a locked PR needing this treatment should be rare enough to be able to look into manually.
+
+## Things done
+
+- [x] Tested locally.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- lens
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453479
+base-commit: ac80080af00ccd6cdf24a6dc464c541957667a2a
