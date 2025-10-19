@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.resend: 2.16.0 -> 2.17.0
-Date: Sun, 19 Oct 2025 08:50:47 +0000
-Message-ID: <453346.r3354244179@nixpkgs.nixlore.dev>
-In-Reply-To: <453346@nixpkgs.nixlore.dev>
-References: <453346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.svg-py: 1.9.1 -> 1.9.2
+Date: Sun, 19 Oct 2025 08:51:07 +0000
+Message-ID: <453457.r3354245274@nixpkgs.nixlore.dev>
+In-Reply-To: <453457@nixpkgs.nixlore.dev>
+References: <453457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453346#pullrequestreview-3354244179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453457#pullrequestreview-3354245274
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
