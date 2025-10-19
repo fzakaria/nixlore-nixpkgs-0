@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.sun2: 3.4.1 -> 3.4.2b0
-Date: Sun, 19 Oct 2025 14:13:59 +0000
-Message-ID: <453351.merged.1760883239@nixpkgs.nixlore.dev>
-In-Reply-To: <453351@nixpkgs.nixlore.dev>
-References: <453351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: init at 0-unstable-2025-10-18
+Date: Sun, 19 Oct 2025 14:14:00 +0000
+Message-ID: <453501.rc2443333013@nixpkgs.nixlore.dev>
+In-Reply-To: <453501.rc2443328452@nixpkgs.nixlore.dev>
+References: <453501@nixpkgs.nixlore.dev> <453501.rc2443328452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453351
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453501#discussion_r2443333013
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75264e60c3dde9d2c7adaae78b4910079aa6d4df.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +        --replace-fail "#![feature(avx512_target_feature)]" ""
+> +    '';
+> +
+> +    cargoHash = "sha256-ZZt4BlMgRik4LH92F5cgS84WI1Jeuw68jP+y1+QXfDE=";
+> +
+> +    nativeBuildInputs = [
+> +      pkg-config
+> +      pkgs.perl
+
+Done.
