@@ -1,212 +1,61 @@
-From: "Aliaksandr" <41731334+qweered@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix.optimise: cleanups
-Date: Sun, 19 Oct 2025 22:50:03 +0000
-Message-ID: <453638.patch.74fda0c5a8f0@nixpkgs.nixlore.dev>
-In-Reply-To: <453638@nixpkgs.nixlore.dev>
-References: <453638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: update-sources.py: use Sequoia instead of GnuPG
+Date: Sun, 19 Oct 2025 22:51:41 +0000
+Message-ID: <453639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453638/commits/74fda0c5a8f03258c5e3287e6db12970954bff2a
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453639
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nix-optimise.nix | 164 ++++++++++++-------
- 1 file changed, 102 insertions(+), 62 deletions(-)
+r-ryantm update environment fails to go through GnuPG backed PGP signature verification due to various intricacies of GnuPG's IPC requirements to do rather basic things.
 
-diff --git a/nixos/modules/services/misc/nix-optimise.nix b/nixos/modules/services/misc/nix-optimise.nix
-index 2af1727b75e3..fd23771bdbf5 100644
---- a/nixos/modules/services/misc/nix-optimise.nix
-+++ b/nixos/modules/services/misc/nix-optimise.nix
-@@ -1,69 +1,109 @@
- { config, lib, ... }:
--
- let
-   cfg = config.nix.optimise;
-+  inherit (lib)
-+    mkEnableOption
-+    mkRenamedOptionModule
-+    mkOption
-+    mkDefault
-+    mkMerge
-+    mkIf
-+    types
-+    ;
- in
--
- {
--  options = {
--    nix.optimise = {
--      automatic = lib.mkOption {
--        default = false;
--        type = lib.types.bool;
--        description = "Automatically run the nix store optimiser at a specific time.";
--      };
-+  imports = [
-+    (mkRenamedOptionModule [ "nix" "optimise" "automatic" ] [ "nix" "optimise" "enable" ])
-+  ];
- 
--      dates = lib.mkOption {
--        default = [ "03:45" ];
--        apply = lib.toList;
--        type = with lib.types; either singleLineStr (listOf str);
--        description = ''
--          Specification (in the format described by
--          {manpage}`systemd.time(7)`) of the time at
--          which the optimiser will run.
--        '';
--      };
-+  options.nix.optimise = {
-+    enable = mkEnableOption "" // {
-+      description = "Whether to enable the nix store optimiser.";
-+    };
- 
--      randomizedDelaySec = lib.mkOption {
--        default = "1800";
--        type = lib.types.singleLineStr;
--        example = "45min";
--        description = ''
--          Add a randomized delay before the optimizer will run.
--          The delay will be chosen between zero and this value.
--          This value must be a time span in the format specified by
--          {manpage}`systemd.time(7)`
--        '';
--      };
-+    mode = mkOption {
-+      type = types.nullOr (
-+        types.enum [
-+          "async"
-+          "sync"
-+        ]
-+      );
-+      default = null;
-+      example = "async";
-+      description = ''
-+        The mode of operation for the nix store optimiser.
-+        `async` will run the optimiser at the specified time, and `sync` will run the optimiser after every rebuild.
-+        Important: `sync` mode sinificantly slows down rebuilds, so it is not recommended for most use cases.
-+        If `null`, the optimiser will not run automatically.
-+      '';
-+    };
- 
--      persistent = lib.mkOption {
--        default = true;
--        type = lib.types.bool;
--        example = false;
--        description = ''
--          Takes a boolean argument. If true, the time when the service
--          unit was last triggered is stored on disk. When the timer is
--          activated, the service unit is triggered immediately if it
--          would have been triggered at least once during the time when
--          the timer was inactive. Such triggering is nonetheless
--          subject to the delay imposed by RandomizedDelaySec=. This is
--          useful to catch up on missed runs of the service when the
--          system was powered down.
--        '';
--      };
-+    dates = mkOption {
-+      default = [ "03:45" ];
-+      apply = lib.toList;
-+      type = with types; either singleLineStr (listOf str);
-+      description = ''
-+        This is only available in `async` mode.
-+
-+        Specification (in the format described by
-+        {manpage}`systemd.time(7)`) of the time at
-+        which the optimiser will run.
-+      '';
-+    };
-+
-+    randomizedDelaySec = mkOption {
-+      default = "1800";
-+      type = types.singleLineStr;
-+      example = "45min";
-+      description = ''
-+        This is only available in `async` mode.
-+
-+        Add a randomized delay before the optimizer will run.
-+        The delay will be chosen between zero and this value.
-+        This value must be a time span in the format specified by
-+        {manpage}`systemd.time(7)`
-+      '';
-+    };
-+
-+    persistent = mkOption {
-+      default = true;
-+      type = types.bool;
-+      example = false;
-+      description = ''
-+        This is only available in `async` mode.
-+
-+        Takes a boolean argument. If true, the time when the service
-+        unit was last triggered is stored on disk. When the timer is
-+        activated, the service unit is triggered immediately if it
-+        would have been triggered at least once during the time when
-+        the timer was inactive. Such triggering is nonetheless
-+        subject to the delay imposed by RandomizedDelaySec=. This is
-+        useful to catch up on missed runs of the service when the
-+        system was powered down.
-+      '';
-     };
-   };
- 
--  config = {
--    assertions = [
--      {
--        assertion = cfg.automatic -> config.nix.enable;
--        message = ''nix.optimise.automatic requires nix.enable'';
--      }
--    ];
-+  config = mkIf cfg.enable (mkMerge [
-+    {
-+      assertions = [
-+        {
-+          assertion = cfg.enable -> config.nix.enable;
-+          message = ''`nix.optimise.enable` requires `nix.enable = true`'';
-+        }
-+        {
-+          assertion = cfg.mode == null;
-+          message = ''Please choose `nix.optimise.mode` to be either `sync` or `async`'';
-+        }
-+      ];
-+    }
-+    (mkIf (cfg.mode == "sync") {
-+      nix.settings.auto-optimise-store = mkDefault true;
-+    })
-+    (mkIf (cfg.mode == "async") {
-+      nix.settings.auto-optimise-store = mkDefault false;
- 
--    systemd = lib.mkIf config.nix.enable {
--      services.nix-optimise = {
-+      systemd.services.nix-optimise = {
-         description = "Nix Store Optimiser";
-         unitConfig = {
-           ConditionACPower = true;
-@@ -76,17 +116,17 @@ in
-           CPUSchedulingPolicy = "idle";
-           IOSchedulingClass = "idle";
-         };
--        startAt = lib.optionals cfg.automatic cfg.dates;
-+        startAt = cfg.dates;
-         # do not start and delay when switching
-         restartIfChanged = false;
-       };
- 
--      timers.nix-optimise = lib.mkIf cfg.automatic {
--        timerConfig = {
--          RandomizedDelaySec = cfg.randomizedDelaySec;
--          Persistent = cfg.persistent;
--        };
-+      systemd.timers.nix-optimise = {
-+        RandomizedDelaySec = cfg.randomizedDelaySec;
-+        Persistent = cfg.persistent;
-       };
--    };
--  };
-+    })
-+  ]);
-+
-+  meta.maintainers = with lib.maintainers; [ qweered ];
- }
+See: https://nixpkgs-update-logs.nix-community.org/_1password-gui-beta/2025-08-20.log
+
+Switch from GnuPG to Sequoia, and use `sq` CLI tool for a more minimalistic signature verification.
+
+This change also simplifies trust anchor key acquisition to downloading directly from 1Password's HTTPS service, instead of fetching by key id from a PGP Key Server.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453639
+base-commit: d08251c5835c82e0e1c4c49f1692293fe8ab13bc
