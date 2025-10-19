@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.docker.docker: 0.17.0 -> 0.18.0
-Date: Sun, 19 Oct 2025 16:59:30 +0000
-Message-ID: <453010.merged.1760893170@nixpkgs.nixlore.dev>
-In-Reply-To: <453010@nixpkgs.nixlore.dev>
-References: <453010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.dupes: init at 0-unstable-2025-10-16
+Date: Sun, 19 Oct 2025 17:24:22 +0000
+Message-ID: <452876.rc2443407456@nixpkgs.nixlore.dev>
+In-Reply-To: <452876.patch.66595d469ee9@nixpkgs.nixlore.dev>
+References: <452876@nixpkgs.nixlore.dev> <452876.patch.66595d469ee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453010
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452876#discussion_r2443407456
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e0428720b47ab71cccfc98d2461d2c9f27e1ec6.
+> diff --git a/pkgs/by-name/ya/yazi/plugins/dupes/default.nix b/pkgs/by-name/ya/yazi/plugins/dupes/default.nix
+
+ah, forgot one thing: you must initiate this plugin in `yazi/plugins/default.nix`
