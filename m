@@ -1,57 +1,77 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rngd: remove file, move warning to `rename.nix`
-Date: Sun, 19 Oct 2025 12:25:11 +0000
-Message-ID: <453520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rngd: remove file, move warning to `rename.nix`
+Date: Sun, 19 Oct 2025 12:25:12 +0000
+Message-ID: <453520.patch.5252726226bc@nixpkgs.nixlore.dev>
+In-Reply-To: <453520@nixpkgs.nixlore.dev>
+References: <453520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453520/commits/5252726226bc6762f983cbb2a12812bbba579256
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module was removed in `21.05`, #113850.
-
-This PR removes the module file entirely, and moves the removal warning to `rename.nix`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/module-list.nix   |  1 -
+ nixos/modules/rename.nix        |  6 ++++++
+ nixos/modules/security/rngd.nix | 21 ---------------------
+ 3 files changed, 6 insertions(+), 22 deletions(-)
+ delete mode 100644 nixos/modules/security/rngd.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453520
-base-commit: 15680431763029d4f4e4c2f28760986769edd326
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 457d7923fd63..3b925039ebc7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -397,7 +397,6 @@
+   ./security/pam_mount.nix
+   ./security/please.nix
+   ./security/polkit.nix
+-  ./security/rngd.nix
+   ./security/rtkit.nix
+   ./security/soteria.nix
+   ./security/sudo-rs.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index aede85d7eee8..ec42bfbeb022 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -411,6 +411,12 @@ in
+     (mkRemovedOptionModule [ "services" "simplesamlphp" ] ''
+       services.simplesamlphp has been vulnerable and unmaintained in nixpkgs.
+     '')
++    (mkRemovedOptionModule [ "security" "rngd" ] ''
++      rngd is not necessary for any device that the kernel recognises
++      as an hardware RNG, as it will automatically run the krngd task
++      to periodically collect random data from the device and mix it
++      into the kernel's RNG.
++    '')
+     # Do NOT add any option renames here, see top of the file
+   ];
+ }
+diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
+deleted file mode 100644
+index 63636da4b290..000000000000
+--- a/nixos/modules/security/rngd.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, ... }:
+-let
+-  removed =
+-    k:
+-    lib.mkRemovedOptionModule [
+-      "security"
+-      "rngd"
+-      k
+-    ];
+-in
+-{
+-  imports = [
+-    (removed "enable" ''
+-      rngd is not necessary for any device that the kernel recognises
+-      as an hardware RNG, as it will automatically run the krngd task
+-      to periodically collect random data from the device and mix it
+-      into the kernel's RNG.
+-    '')
+-    (removed "debug" "The rngd module was removed, so its debug option does nothing.")
+-  ];
+-}
