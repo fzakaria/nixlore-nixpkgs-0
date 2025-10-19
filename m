@@ -1,25 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba-wsdd: Add to Samba slice
-Date: Sun, 19 Oct 2025 19:19:52 +0000
-Message-ID: <451943.rc2443451840@nixpkgs.nixlore.dev>
-In-Reply-To: <451943.rc2442542987@nixpkgs.nixlore.dev>
-References: <451943@nixpkgs.nixlore.dev> <451943.rc2442542987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.correctionlib: reduce churn on compiler updates
+Date: Sun, 19 Oct 2025 19:42:30 +0000
+Message-ID: <451855.c3419906492@nixpkgs.nixlore.dev>
+In-Reply-To: <451855@nixpkgs.nixlore.dev>
+References: <451855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451943#discussion_r2443451840
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451855#issuecomment-3419906492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/samba-wsdd.nix b/nixos/modules/services/network-filesystems/samba-wsdd.nix
-> @@ -101,6 +101,7 @@ in
->                                  ${lib.optionalString cfg.discovery "--discovery --listen '${cfg.listen}'"} \
->                                  ${lib.escapeShellArgs cfg.extraOptions}
->          '';
-> +        Slice = "system-samba.slice";
+We should drop Werror to reduce churn on compiler updates https://github.com/search?q=repo%3Acms-nanoAOD%2Fcorrectionlib%20werror&type=code
 
-This is somewhat due to the fact that samba-wsdd is split off from samba itself, as in they're defined in different files and can be enabled independently. I'm not sure if there ever is a reason to enable samba-wsdd without enabling samba itself to be honest, but it seems to be a configuration we allow.
-
-The slice is defined in the Samba module here: https://github.com/h7x4/nixpkgs/blob/1d341245939489cd90345ba333e07d24e4fe10ef/nixos/modules/services/network-filesystems/samba.nix#L225-L227
-However, the slice definition is only required for the description. In theory, we could just duplicate the slice definition here in samba-wsdd, but I'm not sure whether that's helpful overall.
+Also the wall wextra and wpedenatic should be removed as they probably spam the log with warnings.
