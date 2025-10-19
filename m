@@ -1,64 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bglebrun" <bglebrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lixPackageSets.latest.boehmgc: 8.2.8 -> 8.2.10
-Date: Sun, 19 Oct 2025 01:33:52 +0000
-Message-ID: <453397.patch.991325106f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <453397@nixpkgs.nixlore.dev>
-References: <453397@nixpkgs.nixlore.dev>
+Subject: Backport to Stable: linuxKernel.packages.new-lg4ff: 0-unstable-2024-11-25 -> 0.5.0
+Date: Sun, 19 Oct 2025 01:34:03 +0000
+Message-ID: <453398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453397/commits/991325106f4dc8cfb8a6a303fea34be794650f2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453398
+X-GitHub-Login: bglebrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boehmgc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-index d4616fbd002b..26d608c52d71 100644
---- a/pkgs/by-name/bo/boehmgc/package.nix
-+++ b/pkgs/by-name/bo/boehmgc/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   autoreconfHook,
--  # doc: https://github.com/bdwgc/bdwgc/blob/v8.2.8/doc/README.macros (LARGE_CONFIG)
-+  # doc: https://github.com/bdwgc/bdwgc/blob/v8.2.10/doc/README.macros (LARGE_CONFIG)
-   enableLargeConfig ? false,
-   enableMmap ? true,
-   enableStatic ? false,
-@@ -14,20 +14,20 @@
-   # Look for messages such as `Mark stack overflow`, `No room to copy back mark stack`, and
-   # `Grew mark stack to ... frames`.
-   #
--  # If this parameter is set to `null`, the default from upstream is used, which is 4096 as of 8.2.8
-+  # If this parameter is set to `null`, the default from upstream is used, which is 4096 as of 8.2.10
-   initialMarkStackSize ? null,
-   nixVersions,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "boehm-gc";
--  version = "8.2.8";
-+  version = "8.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "bdwgc";
-     repo = "bdwgc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UQSLK/05uPal6/m+HMz0QwXVII1leonlmtSZsXjJ+/c=";
-+    hash = "sha256-w9LhJvQHjsgvafYSQdyvE3ZNPlnrqEPP0MZ+gzbsTMM=";
-   };
- 
-   outputs = [
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # not fix the problem the test failure will be a reminder to
-       # extend the set of versions requiring the workaround).
-       noSoftVDB =
--        lib.optional (stdenv.hostPlatform.isPower64 && finalAttrs.version == "8.2.8")
-+        lib.optional (stdenv.hostPlatform.isPower64 && finalAttrs.version == "8.2.10")
-           # do not use /proc primitives to track dirty bits; see:
-           # https://github.com/bdwgc/bdwgc/issues/479#issuecomment-1279687537
-           # https://github.com/bdwgc/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
+new-lg4ff
+
+### Version in unstable
+
+0.5.0
+
+### Version in stable
+
+0-unstable-2024-11-25
+
+### Reasoning for backport
+
+Fixes issues with Kernel >6.15
+
+### Notify maintainers
+
+@MatthiasBenaets 
+@amadejkastelic 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/453398
