@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpd: Fix cross compilation
-Date: Sun, 19 Oct 2025 19:37:01 +0000
-Message-ID: <451531.rc2443458430@nixpkgs.nixlore.dev>
-In-Reply-To: <451531.patch.36114230deea@nixpkgs.nixlore.dev>
-References: <451531@nixpkgs.nixlore.dev> <451531.patch.36114230deea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freecad: dependencies cleanup
+Date: Sun, 19 Oct 2025 19:40:14 +0000
+Message-ID: <451074.rc2443459742@nixpkgs.nixlore.dev>
+In-Reply-To: <451074.rc2426607348@nixpkgs.nixlore.dev>
+References: <451074@nixpkgs.nixlore.dev> <451074.rc2426607348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451531#discussion_r2443458430
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451074#discussion_r2443459742
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/miniupnpd/default.nix b/pkgs/tools/networking/miniupnpd/default.nix
-> @@ -80,6 +83,9 @@ stdenv.mkDerivation rec {
->      "--vendorcfg"
->      # hardening
->      "--portinuse"
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -50,9 +47,11 @@ let
+>      pyyaml # (at least for) PyrateWorkbench
+>      scipy
+>      shiboken6
+> +    netgen-mesher
 
-```suggestion
-    "--portinuse" # hardening
-```
-the rest is not part of hardening
+Which do you prefer: 
+1. add a patch prefixed with 0004- 
+2. insert a commit that remove those prefixed number from vendored patches
+
+Note: we will be likely to drop most existing patches in next v1.10 release
