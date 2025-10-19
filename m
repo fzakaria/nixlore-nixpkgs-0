@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-alertmanager-receiver: 2025.9.3 -> 2025.9.10
-Date: Sun, 19 Oct 2025 13:48:53 +0000
-Message-ID: <453539.r3354534505@nixpkgs.nixlore.dev>
-In-Reply-To: <453539@nixpkgs.nixlore.dev>
-References: <453539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psycopg2: 2.9.10 -> 2.9.11
+Date: Sun, 19 Oct 2025 13:50:02 +0000
+Message-ID: <453489.c3419682989@nixpkgs.nixlore.dev>
+In-Reply-To: <453489@nixpkgs.nixlore.dev>
+References: <453489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453539#pullrequestreview-3354534505
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453489#issuecomment-3419682989
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please remove `pythonOlder "3.6"` and migrate from `format = "..."` to `pyproject = true`.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+done it
