@@ -1,13 +1,13 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nadim147c" <Nadim147c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
-Date: Sun, 19 Oct 2025 05:34:19 +0000
-Message-ID: <440883.closed.1760852059@nixpkgs.nixlore.dev>
-In-Reply-To: <440883@nixpkgs.nixlore.dev>
-References: <440883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar-lyric: 0.11.0 -> 0.12.0
+Date: Sun, 19 Oct 2025 16:41:07 +0000
+Message-ID: <440841.closed.1760892067@nixpkgs.nixlore.dev>
+In-Reply-To: <440841@nixpkgs.nixlore.dev>
+References: <440841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440841
+X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
