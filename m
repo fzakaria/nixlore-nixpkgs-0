@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendary-gl: move to by-name, modernize
-Date: Sun, 19 Oct 2025 12:35:42 +0000
-Message-ID: <451006.c3419633622@nixpkgs.nixlore.dev>
-In-Reply-To: <451006@nixpkgs.nixlore.dev>
-References: <451006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenVPN: tidy systemd restart-after-sleep unit
+Date: Sun, 19 Oct 2025 14:16:53 +0000
+Message-ID: <450653.c3419702781@nixpkgs.nixlore.dev>
+In-Reply-To: <450653@nixpkgs.nixlore.dev>
+References: <450653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451006#issuecomment-3419633622
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450653#issuecomment-3419702781
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh i didn't know that existed, i literally made a small python program to send an API call 😄
+Sorry to reiterate, but could you lowercase everything before `:`?
+
+I believe the intention is to make it easy find back to commits that touch a module or package avoiding treewides without having to deal with so many differing patterns. In an ideal world `git log --grep nixos/openvpn` would give all relevant commits.
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
