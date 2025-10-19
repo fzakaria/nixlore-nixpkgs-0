@@ -1,61 +1,71 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Gabe Venberg" <gabevenberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] yosys: 0.55 -> 0.58
-Date: Sun, 19 Oct 2025 17:08:36 +0000
-Message-ID: <453562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] kicad: add option to disable STEP compression.
+Date: Sun, 19 Oct 2025 17:08:37 +0000
+Message-ID: <453562.patch.50735f5e5369@nixpkgs.nixlore.dev>
+In-Reply-To: <453562@nixpkgs.nixlore.dev>
+References: <453562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453562/commits/50735f5e5369ef0055492c930689d2db55647ec5
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes updates ~and fixes for builds that started failing after the cmake 4 update (https://github.com/NixOS/nixpkgs/issues/445447)~
+step file compression into stpZ breaks compatibility with non-nixos
+Kicad installations
+https://github.com/NixOS/nixpkgs/issues/450219#issuecomment-3456394475.
 
-* yosys: 0.55 -> 0.58
-* ~sby: 0.57 -> 0.58~ already merged
-* silice: 0-unstable-2025-07-03 -> 0-unstable-2025-10-02
-* ~nextpnr: patch for cmake 4 for included googletest dependency~ - already taken care of in https://github.com/NixOS/nixpkgs/pull/452270
-* ~boolector: 3.2.3 -> 3.2.4 and patch for cmake 4 (upstream has archived it, but I think it should be kept around until sby drops it's optional usage)~ - already taken care of in https://github.com/NixOS/nixpkgs/pull/457033
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+While disabling it altogether would break caching, adding a package
+option to disable it at least gives users the ability to manually build
+a more compatible version of Kicad.
 ---
+ pkgs/by-name/ki/kicad/libraries.nix | 5 +++--
+ pkgs/by-name/ki/kicad/package.nix   | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453562
-base-commit: 75e6f6698eb6b72e4bacd230f5c9c3750d81abcd
+diff --git a/pkgs/by-name/ki/kicad/libraries.nix b/pkgs/by-name/ki/kicad/libraries.nix
+index c0026d382dc8..5a4504e1120d 100644
+--- a/pkgs/by-name/ki/kicad/libraries.nix
++++ b/pkgs/by-name/ki/kicad/libraries.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   cmake,
+   libSrc,
++  compressStep,
+   stepreduce,
+   parallel,
+   zip,
+@@ -27,9 +28,9 @@ let
+ 
+       postInstall =
+         lib.optionalString (name == "packages3d") ''
+-          find $out -type f -name '*.step' | parallel 'stepreduce {} {} && zip -9 {.}.stpZ {} && rm {}'
++          find $out -type f -name '*.step' | parallel 'stepreduce {} {} ${lib.optionalString compressStep "&& zip -9 {.}.stpZ {} && rm {}"}'
+         ''
+-        + lib.optionalString (name == "footprints") ''
++        + lib.optionalString ((name == "footprints") && compressStep) ''
+           grep -rl '\.step' $out | xargs sed -i 's/\.step/.stpZ/g'
+         '';
+ 
+diff --git a/pkgs/by-name/ki/kicad/package.nix b/pkgs/by-name/ki/kicad/package.nix
+index 284c39c69cb4..80b1acb7b60e 100644
+--- a/pkgs/by-name/ki/kicad/package.nix
++++ b/pkgs/by-name/ki/kicad/package.nix
+@@ -23,6 +23,7 @@
+ 
+   pname ? "kicad",
+   stable ? true,
++  compressStep ? true,
+   testing ? false,
+   withNgspice ? !stdenv.hostPlatform.isDarwin,
+   libngspice,
+@@ -177,7 +178,7 @@ in
+ stdenv.mkDerivation rec {
+ 
+   # Common libraries, referenced during runtime, via the wrapper.
+-  passthru.libraries = callPackages ./libraries.nix { inherit libSrc; };
++  passthru.libraries = callPackages ./libraries.nix { inherit libSrc compressStep; };
+   passthru.callPackage = newScope { inherit addonPath python3; };
+   base = callPackage ./base.nix {
+     inherit stable testing;
