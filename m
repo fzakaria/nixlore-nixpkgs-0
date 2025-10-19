@@ -1,51 +1,43 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mathmul" <mathmul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: fix build with cmake4
-Date: Sun, 19 Oct 2025 09:46:51 +0000
-Message-ID: <453403.c3419530026@nixpkgs.nixlore.dev>
-In-Reply-To: <453403@nixpkgs.nixlore.dev>
-References: <453403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.3 -> 0.9.4
+Date: Sun, 19 Oct 2025 09:48:43 +0000
+Message-ID: <453412.c3419531606@nixpkgs.nixlore.dev>
+In-Reply-To: <453412@nixpkgs.nixlore.dev>
+References: <453412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453403#issuecomment-3419530026
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453412#issuecomment-3419531606
+X-GitHub-Login: mathmul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I wanted to contribute for the first time, so I learned how and calculated the hashes, only to find out this PR already exists, but is just not yet merged to master. Under "Thing done" I see it was only built on classic Linux. How can I help to check another checkbox? Is it enough to tell you that I have built it on Apple Silicon (Macbook Pro M4pro) successfully? Or is the final few lines of the console output enough?
+```bash
+...
+   Compiling uv v0.9.4 (/private/tmp/nix-build-uv-0.9.4.drv-0/source/crates/uv)
+    Finished `release` profile [optimized] target(s) in 5m 43s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 5 minutes 44 seconds
+Running phase: installPhase
+Executing cargoInstallHook
+Finished cargoInstallHook
+Running phase: fixupPhase
+checking for references to /private/tmp/nix-build-uv-0.9.4.drv-0/ in /nix/store/nsbak5r3v86xs44synzks2i6iknadbc6-uv-0.9.4...
+patching script interpreter paths in /nix/store/nsbak5r3v86xs44synzks2i6iknadbc6-uv-0.9.4
+stripping (with command strip and flags -S) in  /nix/store/nsbak5r3v86xs44synzks2i6iknadbc6-uv-0.9.4/bin
+Running phase: installCheckPhase
+Executing versionCheckPhase
+Successfully managed to find version 0.9.4 in the output of the command /nix/store/nsbak5r3v86xs44synzks2i6iknadbc6-uv-0.9.4/bin/uv --version
+uv 0.9.4
+Finished versionCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+/nix/store/nsbak5r3v86xs44synzks2i6iknadbc6-uv-0.9.4
+➜  ./result/bin/uv --version
+uv 0.9.4
+```
+Or do you need entire output? Or I cannot do anything to help?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 453403`
-Commit: [`cabad41370df43dcabf61fa6d2e8afd09de0695a`](https://github.com/NixOS/nixpkgs/commit/cabad41370df43dcabf61fa6d2e8afd09de0695a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cabad41370df43dcabf61fa6d2e8afd09de0695a..pull/453403/head))
-Merge: [`9181e1e44501135b85da9cf9665697c62c8c7fe5`](https://github.com/NixOS/nixpkgs/commit/9181e1e44501135b85da9cf9665697c62c8c7fe5)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18628416436
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nxpmicro-mfgtools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nxpmicro-mfgtools
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nxpmicro-mfgtools
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nxpmicro-mfgtools
+The hashes I calculated are the same as in this PR.
