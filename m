@@ -1,41 +1,67 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dragonflydb: 0.1.0 -> 1.34.2
-Date: Sun, 19 Oct 2025 01:31:46 +0000
-Message-ID: <452792.rc2442713572@nixpkgs.nixlore.dev>
-In-Reply-To: <452792.patch.c3f511b9e678@nixpkgs.nixlore.dev>
-References: <452792@nixpkgs.nixlore.dev> <452792.patch.c3f511b9e678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0; parmmg: 1.4.0-unstable-2024-04-22 -> 1.5.0
+Date: Sun, 19 Oct 2025 03:40:38 +0000
+Message-ID: <453036.c3419184772@nixpkgs.nixlore.dev>
+In-Reply-To: <453036@nixpkgs.nixlore.dev>
+References: <453036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452792#discussion_r2442713572
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036#issuecomment-3419184772
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragonflydb/package.nix b/pkgs/by-name/dr/dragonflydb/package.nix
-> @@ -1,109 +1,252 @@
-> [...]
-> +    "-DENABLE_GIT_VERSION=OFF"
-> +    "-DWITH_ASAN=${if withAsan then "ON" else "OFF"}"
-> +    "-DWITH_AWS=${if withAws then "ON" else "OFF"}"
-> +    "-DWITH_GCP=${if withGcp then "ON" else "OFF"}"
-> +    "-DWITH_GPERF=${if withGperf then "ON" else "OFF"}"
-> +    "-DWITH_SEARCH=${if withSearch then "ON" else "OFF"}"
-> +    "-DWITH_USAN=${if withUsan then "ON" else "OFF"}"
->    ];
+## `nixpkgs-review` result
 
-One nit I didn't notice earlier, take it or leave it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-  cmakeFlags = [
-    (lib.cmakeFeature "CMAKE_AR" "${gcc-unwrapped}/bin/gcc-ar")
-    (lib.cmakeFeature "CMAKE_RANLIB" "${gcc-unwrapped}/bin/gcc-ranlib")
-    (lib.cmakeBool "ENABLE_GIT_VERSION" false)
-    (lib.cmakeBool "WITH_ASAN" withAsan)
-    (lib.cmakeBool "WITH_AWS" withAws)
-    (lib.cmakeBool "WITH_GCP" withGcp)
-    (lib.cmakeBool "WITH_GPERF" withGperf)
-    (lib.cmakeBool "WITH_SEARCH" withSearch)
-    (lib.cmakeBool "WITH_USAN" withUsan)
-  ];
-```
+Command: `nixpkgs-review pr 453036`
+Commit: [`7c75b858fba0c2f5e1947da87affe0d10e1678e3`](https://github.com/NixOS/nixpkgs/commit/7c75b858fba0c2f5e1947da87affe0d10e1678e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c75b858fba0c2f5e1947da87affe0d10e1678e3..pull/453036/head))
+Merge: [`6bca035aefbb9f1f3a0cf9d2eb5f6dbfa82c36b7`](https://github.com/NixOS/nixpkgs/commit/6bca035aefbb9f1f3a0cf9d2eb5f6dbfa82c36b7)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18624724052
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- mmg
+- mmg.dev
+- mmg.man
+- parmmg
+- parmmg.dev
