@@ -1,38 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/labels: prevent closing purposely-empty PRs
-Date: Sun, 19 Oct 2025 09:31:03 +0000
-Message-ID: <453479.patch.a705a34a22e7@nixpkgs.nixlore.dev>
-In-Reply-To: <453479@nixpkgs.nixlore.dev>
-References: <453479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuked-md: fix build with cmake4
+Date: Sun, 19 Oct 2025 09:31:09 +0000
+Message-ID: <453435.r3354393111@nixpkgs.nixlore.dev>
+In-Reply-To: <453435@nixpkgs.nixlore.dev>
+References: <453435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453479/commits/a705a34a22e7b528c47f0b1486066c8398680e95
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453435#pullrequestreview-3354393111
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some PRs are empty on purpose, for example the yearly notification about
-the election for voters. We should not close these because the merge
-commit is empty - only if there was a change intended, but the merge
-commit *becomes* empty, we should act.
----
- ci/github-script/labels.js | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
-index c57a9bb60a56..2d7bafb6c5ae 100644
---- a/ci/github-script/labels.js
-+++ b/ci/github-script/labels.js
-@@ -26,7 +26,10 @@ module.exports = async ({ github, context, core, dry }) => {
-     // be detected, no maintainers pinged.
-     // We can just check the temporary merge commit, and if it's empty the PR can safely be
-     // closed - there are no further changes.
--    if (pull_request.merge_commit_sha) {
-+    // We only do this for PRs, which are non-empty to start with. This avoids closing PRs
-+    // which have been created with an empty commit for notification purposes, for example
-+    // the yearly election notification for voters.
-+    if (pull_request.merge_commit_sha && pull_request.changed_files > 0) {
-       const commit = (
-         await github.rest.repos.getCommit({
-           ...context.repo,
+Reviewed-by: iedame <iedame@users.noreply.github.com>
