@@ -1,53 +1,131 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages: _ prefix attribute names that would need quoting
-Date: Sun, 19 Oct 2025 00:07:28 +0000
-Message-ID: <453366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.cabal2nix-unstable: 2025-11-11 -> 2025-11-20
+Date: Sun, 19 Oct 2025 00:07:29 +0000
+Message-ID: <453366.patch.5a86e3d6ba68@nixpkgs.nixlore.dev>
+In-Reply-To: <453366@nixpkgs.nixlore.dev>
+References: <453366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453366/commits/5a86e3d6ba68a05c8b8365933006c3cf07cb5704
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also run Nix based test cases of the language-nix test suite.
 ---
+ .../haskell-modules/cabal2nix-unstable/cabal2nix.nix |  6 +++---
+ .../cabal2nix-unstable/distribution-nixpkgs.nix      |  6 +++---
+ .../cabal2nix-unstable/hackage-db.nix                |  6 +++---
+ .../cabal2nix-unstable/language-nix.nix              |  8 +++++---
+ .../haskell-modules/configuration-nix.nix            | 12 ++++++++++++
+ 5 files changed, 26 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453366
-base-commit: 69543514c07da77e8de88d88009254ea206452cc
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
+index dc82033beeef..79a33626af3f 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
+@@ -35,10 +35,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "2.20.1-unstable-2025-11-11";
++  version = "2.20.1-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
+   isLibrary = true;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
+index 00afd0bb28c4..aab109281ebf 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
+@@ -18,10 +18,10 @@
+ }:
+ mkDerivation {
+   pname = "distribution-nixpkgs";
+-  version = "1.7.1.1-unstable-2025-11-11";
++  version = "1.7.1.1-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/distribution-nixpkgs; echo source root reset to $sourceRoot";
+   enableSeparateDataOutput = true;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
+index 2ad97d7259df..f99b95e475c4 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
+@@ -17,10 +17,10 @@
+ }:
+ mkDerivation {
+   pname = "hackage-db";
+-  version = "2.1.3-unstable-2025-11-11";
++  version = "2.1.3-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/hackage-db; echo source root reset to $sourceRoot";
+   isLibrary = true;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
+index d0e04dc856ab..2c863d4df1b7 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
+@@ -9,14 +9,15 @@
+   lib,
+   parsec-class,
+   pretty,
++  process,
+   QuickCheck,
+ }:
+ mkDerivation {
+   pname = "language-nix";
+-  version = "2.3.0-unstable-2025-11-11";
++  version = "2.3.0-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/language-nix; echo source root reset to $sourceRoot";
+   libraryHaskellDepends = [
+@@ -33,6 +34,7 @@ mkDerivation {
+     lens
+     parsec-class
+     pretty
++    process
+     QuickCheck
+   ];
+   homepage = "https://github.com/NixOS/cabal2nix/tree/master/language-nix#readme";
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 526a96d59fc3..b9fde329d049 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1531,6 +1531,18 @@ builtins.intersectAttrs super {
+     };
+   }) (enableSeparateBinOutput super.cabal2nix-unstable);
+ 
++  # Cabal doesn't allow us to properly specify the test dependency
++  # on nix-instantiate(1). Even though we're just evaluating pure code,
++  # it absolutely wants to write to disk.
++  language-nix-unstable = overrideCabal (drv: {
++    testDepends = drv.testDepends or [ ] ++ [ pkgs.nix ];
++    preCheck = ''
++      export TMP_NIX_DIR="$(mktemp -d)"
++      export NIX_STORE_DIR="$TMP_NIX_DIR/store"
++      export NIX_STATE_DIR="$TMP_NIX_DIR/state"
++    '';
++  }) super.language-nix-unstable;
++
+   # test suite needs local redis daemon
+   nri-redis = dontCheck super.nri-redis;
+ 
