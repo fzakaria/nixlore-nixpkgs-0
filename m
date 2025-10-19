@@ -1,55 +1,46 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "dansbandit" <4530687+dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cerca: 0-unstable-2025-05-21 -> 0.3.3
-Date: Sun, 19 Oct 2025 01:07:58 +0000
-Message-ID: <453387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cerca: 0-unstable-2025-05-21 -> 0.3.3
+Date: Sun, 19 Oct 2025 01:07:59 +0000
+Message-ID: <453387.patch.3f1bdf0771e0@nixpkgs.nixlore.dev>
+In-Reply-To: <453387@nixpkgs.nixlore.dev>
+References: <453387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453387/commits/3f1bdf0771e005e321e517f405b05171730053ac
 X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/cblgh/cerca/compare/722c38d96160ccf69dd7a8122b62660102b64a59...v0.3.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ce/cerca/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453387
-base-commit: d8be5ca860353c215e5fbb862b9de3b088557364
+diff --git a/pkgs/by-name/ce/cerca/package.nix b/pkgs/by-name/ce/cerca/package.nix
+index 32a2c23da6ad..fc138db3f33d 100644
+--- a/pkgs/by-name/ce/cerca/package.nix
++++ b/pkgs/by-name/ce/cerca/package.nix
+@@ -4,18 +4,18 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule {
++buildGoModule rec {
+   pname = "cerca";
+-  version = "0-unstable-2025-05-21";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cblgh";
+     repo = "cerca";
+-    rev = "722c38d96160ccf69dd7a8122b62660102b64a59";
+-    hash = "sha256-M5INnik/TIzH0Afi8/6/PnhwsAhd+kFaDHejfsmuhn0=";
++    tag = "v${version}";
++    hash = "sha256-y+TVjtu/5rugY74mIFznHjEUxUmhrmQhdMpSomqLEWw=";
+   };
+ 
+-  vendorHash = "sha256-yfsI0nKfzyzmtbS9bSHRaD2pEgxN6gOKAA/FRDxJx40=";
++  vendorHash = "sha256-iIZMYIwIgnFvraowh2k8MUTl7L4zhgcm+UojlimpCTk=";
+ 
+   ldflags = [
+     "-s"
