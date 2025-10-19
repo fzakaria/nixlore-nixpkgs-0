@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: pURL implementation - fix checkMeta
-Date: Sun, 19 Oct 2025 16:17:50 +0000
-Message-ID: <453291.c3419779258@nixpkgs.nixlore.dev>
-In-Reply-To: <453291@nixpkgs.nixlore.dev>
-References: <453291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.7.3 -> 0.7.6
+Date: Sun, 19 Oct 2025 16:18:49 +0000
+Message-ID: <453499.r3354583764@nixpkgs.nixlore.dev>
+In-Reply-To: <453499@nixpkgs.nixlore.dev>
+References: <453499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453291#issuecomment-3419779258
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453499#pullrequestreview-3354583764
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * This pURL thing has introduced a dependency of meta on src, which is not desirable. The use cases broken are _symptoms_ of this issue.
+Approved.
 
-Very much agree here.
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
