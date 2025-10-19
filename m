@@ -1,13 +1,13 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qtcreator: added function to compose package with plugins
-Date: Sun, 19 Oct 2025 17:38:24 +0000
-Message-ID: <438322.rc2443412474@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 18:02:34 +0000
+Message-ID: <438322.rc2443421747@nixpkgs.nixlore.dev>
 In-Reply-To: <438322.rc2443408951@nixpkgs.nixlore.dev>
 References: <438322@nixpkgs.nixlore.dev> <438322.rc2443408951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322#discussion_r2443412474
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322#discussion_r2443421747
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.getExe (qtcreator.withPackages [ finalAttrs.finalPackage ])
 > +      } --version > $out
 
-"runCommand" requiring to produce non-empty $out. 
-P.S: I've written this test similar to [alp](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/al/alp/package.nix#L43) or [angular](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/an/angular-language-server/package.nix#L53)
+That's a weird idiom, but OK, whatever.
