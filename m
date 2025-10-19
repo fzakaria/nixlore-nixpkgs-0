@@ -1,17 +1,15 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fb-re2: drop
-Date: Sun, 19 Oct 2025 14:51:17 +0000
-Message-ID: <453259.r3354557251@nixpkgs.nixlore.dev>
-In-Reply-To: <453259@nixpkgs.nixlore.dev>
-References: <453259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mdutils: 1.8.0 -> 1.8.1
+Date: Sun, 19 Oct 2025 14:51:40 +0000
+Message-ID: <453307.merged.1760885500@nixpkgs.nixlore.dev>
+In-Reply-To: <453307@nixpkgs.nixlore.dev>
+References: <453307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453259#pullrequestreview-3354557251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453307
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Merged into master as 4ddeceab5fcae02c96054beb39d7107988b5bb84.
