@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/labels: prevent closing purposely-empty PRs
-Date: Sun, 19 Oct 2025 09:41:28 +0000
-Message-ID: <453479.merged.1760866888@nixpkgs.nixlore.dev>
-In-Reply-To: <453479@nixpkgs.nixlore.dev>
-References: <453479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci/github-script/labels: prevent closing purposely-empty PRs
+Date: Sun, 19 Oct 2025 09:42:17 +0000
+Message-ID: <453484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453479
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec7f0f43ef7821717700f9924d8df17da2d1fa6c.
+Bot-based backport to `release-25.05`, triggered by a label in #453479.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453484
+base-commit: 33c6dca0c0cb31d6addcd34e90a63ad61826b28c
