@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoldat: fix build with cmake4
-Date: Sun, 19 Oct 2025 10:56:48 +0000
-Message-ID: <453388.c3419572042@nixpkgs.nixlore.dev>
-In-Reply-To: <453388@nixpkgs.nixlore.dev>
-References: <453388@nixpkgs.nixlore.dev>
+Subject: Re: ksh has been archived
+Date: Sun, 19 Oct 2025 10:56:49 +0000
+Message-ID: <453415.c3419572049@nixpkgs.nixlore.dev>
+In-Reply-To: <453415@nixpkgs.nixlore.dev>
+References: <453415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453388#issuecomment-3419572042
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453415#issuecomment-3419572049
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of https://github.com/NixOS/nixpkgs/pull/452334
+I'd like to experiment if it would work by replacing ksh with some other Korn Shell implementations.
