@@ -1,15 +1,28 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnats-c: 3.10.1 -> 3.11.0
-Date: Sat, 18 Oct 2025 23:09:49 +0000
-Message-ID: <446437.merged.1760828989@nixpkgs.nixlore.dev>
-In-Reply-To: <446437@nixpkgs.nixlore.dev>
-References: <446437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ly: use iniFmt.lib.types.atom in settings
+Date: Sun, 19 Oct 2025 04:41:46 +0000
+Message-ID: <446119.c3419209835@nixpkgs.nixlore.dev>
+In-Reply-To: <446119@nixpkgs.nixlore.dev>
+References: <446119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446437
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446119#issuecomment-3419209835
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30117d8551aed4b1e837fb721c4a18160bc713d3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446119`
+Commit: `60ba321180b07a92b9fc65cdd5ccf00ab18976ce`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
