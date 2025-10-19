@@ -1,15 +1,16 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: libxml2: 2.14.5 -> 2.15.0
-Date: Sun, 19 Oct 2025 03:11:07 +0000
-Message-ID: <444172.closed.1760843467@nixpkgs.nixlore.dev>
-In-Reply-To: <444172@nixpkgs.nixlore.dev>
-References: <444172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.skim: 0.17.0 -> 0.19.0
+Date: Sun, 19 Oct 2025 06:13:45 +0000
+Message-ID: <444076.c3419249476@nixpkgs.nixlore.dev>
+In-Reply-To: <444076@nixpkgs.nixlore.dev>
+References: <444076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444172
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444076#issuecomment-3419249476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The diff for the temporary merge commit e16e94229a6b289116d66dea5a6a2792dd105441 is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
