@@ -1,82 +1,69 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/pam: allow changing pam_unix module path
-Date: Sun, 19 Oct 2025 16:31:45 +0000
-Message-ID: <453557.patch.9af57289b3a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/pam: introduce enableLegacySettings option
+Date: Sun, 19 Oct 2025 16:31:46 +0000
+Message-ID: <453557.patch.ad462fc106b0@nixpkgs.nixlore.dev>
 In-Reply-To: <453557@nixpkgs.nixlore.dev>
 References: <453557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557/commits/9af57289b3a2887c8dac91efe914149878c09b81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557/commits/ad462fc106b0f1003c349d044453e6dfc46019f0
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/pam.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ nixos/modules/security/pam.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 586ae6fd9ede..9786d5737a87 100644
+index 9786d5737a87..7d924bff8ca1 100644
 --- a/nixos/modules/security/pam.nix
 +++ b/nixos/modules/security/pam.nix
-@@ -1008,7 +1008,7 @@ let
-               {
-                 name = "unix";
-                 control = "required";
--                modulePath = "${package}/lib/security/pam_unix.so";
-+                modulePath = config.security.pam.pam_unixModulePath;
-               }
-               # pam_slurm_adopt must be the last module in the account stack.
-               {
-@@ -1217,7 +1217,7 @@ let
-                       name = "unix-early";
-                       enable = cfg.unixAuth;
-                       control = "optional";
--                      modulePath = "${package}/lib/security/pam_unix.so";
-+                      modulePath = config.security.pam.pam_unixModulePath;
+@@ -1221,7 +1221,7 @@ let
                        settings = {
                          nullok = cfg.allowNullPassword;
                          inherit (cfg) nodelay;
-@@ -1315,7 +1315,7 @@ let
-                   name = "unix";
-                   enable = cfg.unixAuth;
-                   control = "sufficient";
--                  modulePath = "${package}/lib/security/pam_unix.so";
-+                  modulePath = config.security.pam.pam_unixModulePath;
+-                        likeauth = true;
++                        likeauth = lib.mkIf config.security.pam.enableLegacySettings true;
+                       };
+                     }
+                     {
+@@ -1319,7 +1319,7 @@ let
                    settings = {
                      nullok = cfg.allowNullPassword;
                      inherit (cfg) nodelay;
-@@ -1404,7 +1404,7 @@ let
-               {
-                 name = "unix";
-                 control = "sufficient";
--                modulePath = "${package}/lib/security/pam_unix.so";
-+                modulePath = config.security.pam.pam_unixModulePath;
+-                    likeauth = true;
++                    likeauth = lib.mkIf config.security.pam.enableLegacySettings true;
+                     try_first_pass = true;
+                   };
+                 }
+@@ -1407,7 +1407,7 @@ let
+                 modulePath = config.security.pam.pam_unixModulePath;
                  settings = {
                    nullok = true;
-                   yescrypt = true;
-@@ -1493,7 +1493,7 @@ let
-               {
-                 name = "unix";
-                 control = "required";
--                modulePath = "${package}/lib/security/pam_unix.so";
-+                modulePath = config.security.pam.pam_unixModulePath;
+-                  yescrypt = true;
++                  yescrypt = lib.mkIf config.security.pam.enableLegacySettings true;
+                 };
                }
                {
-                 name = "loginuid";
-@@ -1860,6 +1860,14 @@ in
+@@ -1912,6 +1912,19 @@ in
+       '';
+     };
  
-     security.pam.package = lib.mkPackageOption pkgs "pam" { };
- 
-+    security.pam.pam_unixModulePath = lib.mkOption {
-+      type = lib.types.pathInStore;
-+      default = "${package}/lib/security/pam_unix.so";
-+      defaultText = "\${config.security.pam.package}/lib/security/pam_unix.so";
-+      description = "The pam_unix module to use in all the default pam services.";
-+      internal = true;
++    security.pam.enableLegacySettings = lib.mkOption {
++      default = true;
++      type = lib.types.bool;
++      description = ''
++        Alternative implementations of pam_unix may not support all legacy arguments.
++        This option will disable all known legacy settings.
++        ::: {.note}
++        Setting this option to false will omit arguments, such as `yescrypt`.
++        Doing so is only safe if the defaults used by pam_unix are sensible.
++        :::
++      '';
 +    };
 +
-     security.pam.loginLimits = lib.mkOption {
-       default = [ ];
-       type = limitsType;
+     security.pam.makeHomeDir.skelDirectory = lib.mkOption {
+       type = lib.types.str;
+       default = "/var/empty";
