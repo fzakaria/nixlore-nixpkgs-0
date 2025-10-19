@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbootxyz-efi: Add aarch64 blob and updater script
-Date: Sat, 18 Oct 2025 20:57:12 +0000
-Message-ID: <449660.c3418814461@nixpkgs.nixlore.dev>
-In-Reply-To: <449660@nixpkgs.nixlore.dev>
-References: <449660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyporscheconnectapi: 0.2.4 -> 0.2.5
+Date: Sun, 19 Oct 2025 11:30:04 +0000
+Message-ID: <449886.c3419591955@nixpkgs.nixlore.dev>
+In-Reply-To: <449886@nixpkgs.nixlore.dev>
+References: <449886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449660#issuecomment-3418814461
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449886#issuecomment-3419591955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5962
+The diff for the temporary merge commit 07c1610e3414c9f822b61125a9ecc05cbaef7f25 is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
