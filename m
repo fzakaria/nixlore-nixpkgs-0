@@ -1,15 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
-Date: Sun, 19 Oct 2025 16:04:26 +0000
-Message-ID: <445311.closed.1760889866@nixpkgs.nixlore.dev>
-In-Reply-To: <445311@nixpkgs.nixlore.dev>
-References: <445311@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Build Failures with CMake 4
+Date: Sun, 19 Oct 2025 18:02:37 +0000
+Message-ID: <445447.c3419846107@nixpkgs.nixlore.dev>
+In-Reply-To: <445447@nixpkgs.nixlore.dev>
+References: <445447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445311
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3419846107
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems like there has been a spike in activity 👀
