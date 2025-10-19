@@ -1,50 +1,53 @@
-From: "Mario Hros" <966992+k3a@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openboardview: 9.95.0 -> 9.95.2
-Date: Sun, 19 Oct 2025 17:10:02 +0000
-Message-ID: <453563.patch.93016e9c40f9@nixpkgs.nixlore.dev>
-In-Reply-To: <453563@nixpkgs.nixlore.dev>
-References: <453563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkdeveloptool: fix build on darwin
+Date: Sun, 19 Oct 2025 17:10:07 +0000
+Message-ID: <453564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453563/commits/93016e9c40f96da7e43d7a87649df0d2dd54e8c2
-X-GitHub-Login: k3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453564
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openboardview/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/openboardview/package.nix b/pkgs/by-name/op/openboardview/package.nix
-index 87ddc96dac2f..30f228235487 100644
---- a/pkgs/by-name/op/openboardview/package.nix
-+++ b/pkgs/by-name/op/openboardview/package.nix
-@@ -14,22 +14,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openboardview";
--  version = "9.95.0";
-+  version = "9.95.2";
- 
-   src = fetchFromGitHub {
-     owner = "OpenBoardView";
-     repo = "OpenBoardView";
-     tag = version;
--    hash = "sha256-sKDDOPpCagk7rBRlMlZhx+RYYbtoLzJsrnL8qKZMKW8=";
-+    hash = "sha256-B5VnuycRt8h7Cz3FTIbhcGcXuA60zPCz0FMvFENTwws=";
-     fetchSubmodules = true;
-   };
- 
-   patches = [
--    # Fix gcc-13 build failure
-     (fetchpatch {
--      name = "gcc-13.patch";
--      url = "https://github.com/OpenBoardView/OpenBoardView/commit/b03d0f69ec1611f5eb93f81291b4ba8c58cd29eb.patch";
--      hash = "sha256-Hp7KgzulPC2bPtRsd6HJrTLu0oVoQEoBHl0p2DcOLQw=";
-+      name = "fix-darwin-build.patch";
-+      url = "https://github.com/OpenBoardView/OpenBoardView/commit/a1de2e5de908afd83eceed757260f6425314af2e.patch?full_index=1";
-+      hash = "sha256-DK+K4F0+QGqaoWCyc8AvuIsaiTCqhAG6AsTNg2hegh0=";
-     })
-   ];
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453564
+base-commit: 8e0428720b47ab71cccfc98d2461d2c9f27e1ec6
