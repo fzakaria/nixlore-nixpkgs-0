@@ -1,27 +1,16 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: init at 0-unstable-2025-10-18
-Date: Sun, 19 Oct 2025 15:27:03 +0000
-Message-ID: <453501.rc2443363206@nixpkgs.nixlore.dev>
-In-Reply-To: <453501.patch.07c4866d6d24@nixpkgs.nixlore.dev>
-References: <453501@nixpkgs.nixlore.dev> <453501.patch.07c4866d6d24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.15.2 -> 20.16.0
+Date: Sun, 19 Oct 2025 15:28:54 +0000
+Message-ID: <453192.c3419749704@nixpkgs.nixlore.dev>
+In-Reply-To: <453192@nixpkgs.nixlore.dev>
+References: <453192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453501#discussion_r2443363206
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453192#issuecomment-3419749704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  fff-nvim-lib = rustPlatform.buildRustPackage {
-> +    pname = "fff-nvim-lib";
-> +    inherit version src;
-> +
-> +    postPatch = ''
-> +      substituteInPlace $cargoDepsCopy/neo_frizbee*/src/lib.rs \
-> +        --replace-fail "#![feature(avx512_target_feature)]" ""
-> +    '';
-
-What is this? Everything builds fine without it
+Successfully created backport PR for `release-25.05`:
+- #453552
