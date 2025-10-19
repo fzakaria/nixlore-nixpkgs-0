@@ -1,24 +1,44 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx.cscheds: switch to make packaging
-Date: Sun, 19 Oct 2025 19:55:53 +0000
-Message-ID: <453541.r3354649649@nixpkgs.nixlore.dev>
-In-Reply-To: <453541@nixpkgs.nixlore.dev>
-References: <453541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] various: (partially) migrate pkgs/applications/audio to by-name/
+Date: Sun, 19 Oct 2025 20:00:25 +0000
+Message-ID: <453254.c3419916137@nixpkgs.nixlore.dev>
+In-Reply-To: <453254@nixpkgs.nixlore.dev>
+References: <453254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453541#pullrequestreview-3354649649
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254#issuecomment-3419916137
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for tackling this!
+Finally think this is ready to review! Of what's feasible to move, the following Qt5 packages are still left. Mostly these are because they pull in `mkDerivation` directly inside of the package, which I can't figure out how to migrate without rebuilds.
 
-We can drop `lib`, `jq` and `protobuf` in `scx_cscheds.nix`, since they are no longer used. Same thing about `finalAttrs`.
+- applications/audio/mellowplayer
+- applications/audio/iannix
+- applications/audio/playbar2
+- applications/audio/projectm_3
+- applications/audio/carla
+- applications/audio/dfasma
+- applications/audio/munt/mt32emu-qt.nix
+- applications/audio/jackmix
+- applications/audio/pragha
+- applications/audio/qjackctl
+- applications/audio/qmidinet
+- applications/audio/qsampler
+- applications/audio/sayonara
+- applications/audio/sfxr-qt
+- applications/audio/traverso
+- applications/audio/synthv1
+- applications/audio/jack-autoconnect
+- applications/audio/muse
 
-Both the rust and c scheds build fine, but `scx.full` fails to build. This should fix it:
-```diff
-# scx_full.nix
-- cp ${scx.rustscheds}/bin/* ${placeholder "bin"}/bin/
-+ cp ${scx.rustscheds}/bin/* $out/bin/
-```
+Found with `grep -P "(?<=libsForQt5.callPackage ../)applications/audio/.+(?= { })" pkgs/top-level/all-packages.nix --only-matching`
+
+plus
+- applications/audio/hqplayer-desktop
+- applications/audio/mixxx
+
+using the same grep with qt6Packages.callPackage instead. (there's a few others outside of these two groups, but are mostly in other package sets, or other ones I struggled with moving correctly)
+
+This is my first treewide, so hopefully I did this right!
