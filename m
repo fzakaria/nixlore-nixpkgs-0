@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.9.42 -> 1.9.44
-Date: Sun, 19 Oct 2025 08:16:06 +0000
-Message-ID: <453392.c3419364890@nixpkgs.nixlore.dev>
-In-Reply-To: <453392@nixpkgs.nixlore.dev>
-References: <453392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.columnize: 0.3.11 -> 3.11
+Date: Sun, 19 Oct 2025 08:18:35 +0000
+Message-ID: <453378.c3419368426@nixpkgs.nixlore.dev>
+In-Reply-To: <453378@nixpkgs.nixlore.dev>
+References: <453378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453392#issuecomment-3419364890
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453378#issuecomment-3419368426
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+The current version is `0.3.11`. `3.11` is just the misnamed tag for it.
