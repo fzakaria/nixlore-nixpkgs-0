@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_opensmt_2.7.0_=E2=86=92_2.9.2?=
-Date: Sun, 19 Oct 2025 15:57:45 +0000
-Message-ID: <453395.closed.1760889465@nixpkgs.nixlore.dev>
-In-Reply-To: <453395@nixpkgs.nixlore.dev>
-References: <453395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comodoro: 0.0.10 -> 0.1.2
+Date: Sun, 19 Oct 2025 15:58:05 +0000
+Message-ID: <453548.r3354577880@nixpkgs.nixlore.dev>
+In-Reply-To: <453548@nixpkgs.nixlore.dev>
+References: <453548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453395
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453548#pullrequestreview-3354577880
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Reviewed-by: jasonxue1 <jasonxue1@users.noreply.github.com>
