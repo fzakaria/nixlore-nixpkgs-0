@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer{7,8}: force xorg display mode
-Date: Sun, 19 Oct 2025 03:57:42 +0000
-Message-ID: <452755.c3419191365@nixpkgs.nixlore.dev>
-In-Reply-To: <452755@nixpkgs.nixlore.dev>
-References: <452755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] librewolf-unwrapped: 143.0.4-1 -> 144.0-1
+Date: Sun, 19 Oct 2025 08:34:40 +0000
+Message-ID: <452652.merged.1760862880@nixpkgs.nixlore.dev>
+In-Reply-To: <452652@nixpkgs.nixlore.dev>
+References: <452652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452755#issuecomment-3419191365
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452652
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only risky thing that comes to mind is the Cisco login stuff. That does at least some amount of network interaction.
+Merged into release-25.05 as 33c6dca0c0cb31d6addcd34e90a63ad61826b28c.
