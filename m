@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-140-unwrapped: 140.3.0esr -> 140.4.0esr
-Date: Sun, 19 Oct 2025 22:48:25 +0000
-Message-ID: <453615.merged.1760914105@nixpkgs.nixlore.dev>
-In-Reply-To: <453615@nixpkgs.nixlore.dev>
-References: <453615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
+Date: Sun, 19 Oct 2025 22:48:38 +0000
+Message-ID: <453557.rc2443532370@nixpkgs.nixlore.dev>
+In-Reply-To: <453557@nixpkgs.nixlore.dev>
+References: <453557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453615
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r2443532370
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdbaca806f7b79c5f24ec2a8c60177d10a0defd4.
+> diff --git a/nixos/modules/security/pwaccess.nix b/nixos/modules/security/pwaccess.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +    systemd.packages = [ cfg.package ];
+> +
+> +    systemd.sockets.pwaccessd.wantedBy = [ "sockets.target" ];
+> +    systemd.sockets.pwupdd.wantedBy = [ "sockets.target" ];
+> +
+> +    # use pwacces passwd
+> +    environment.systemPackages = [ cfg.package ];
+
+this currently breaks the test, i'll have to investigate why.
