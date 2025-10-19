@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.3.0 -> 6.3.1
-Date: Sat, 18 Oct 2025 23:33:18 +0000
-Message-ID: <452335.c3419062862@nixpkgs.nixlore.dev>
-In-Reply-To: <452335@nixpkgs.nixlore.dev>
-References: <452335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine, qjson, liblastfm: fix build failure with cmake 4
+Date: Sun, 19 Oct 2025 00:38:39 +0000
+Message-ID: <452435.c3419099119@nixpkgs.nixlore.dev>
+In-Reply-To: <452435@nixpkgs.nixlore.dev>
+References: <452435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452335#issuecomment-3419062862
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452435#issuecomment-3419099119
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2599
+Ok, I dont own a macOS machine, so I'll have to run nixpkgs-review a few times to debug this, so I'll mark this PR as draft while not ready.
