@@ -1,70 +1,101 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: kronometer
-Date: Sun, 19 Oct 2025 00:26:07 +0000
-Message-ID: <453373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfslicer: fix build with cmake4
+Date: Sun, 19 Oct 2025 00:26:16 +0000
+Message-ID: <453370.c3419091787@nixpkgs.nixlore.dev>
+In-Reply-To: <453370@nixpkgs.nixlore.dev>
+References: <453370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453373
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453370#issuecomment-3419091787
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Can Hydra reproduce this build failure?
+Command: `nixpkgs-review pr 453370`
+Commit: [`b48f60307545e6e888769827cd6b1381508ec1e2`](https://github.com/NixOS/nixpkgs/commit/b48f60307545e6e888769827cd6b1381508ec1e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b48f60307545e6e888769827cd6b1381508ec1e2..pull/453370/head))
+Merge: [`37e1ea69c95ba286803985e8268e2ad1531f9436`](https://github.com/NixOS/nixpkgs/commit/37e1ea69c95ba286803985e8268e2ad1531f9436)
 
-Yes, Hydra can reproduce this build failure.
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18622834945
 
-### Link to Hydra build job
+---
+### `x86_64-linux`
 
-https://hydra.nixos.org/build/309024754
+  :white_check_mark: 1 package built:
 
-### Relevant log output
-```console
--- Detecting CXX compile features - done
-CMake Error at CMakeLists.txt:3 (cmake_minimum_required):
-  Compatibility with CMake < 3.5 has been removed from CMake.
+- pdfslicer
 
-  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-  to tell CMake that the project requires at least <min> but has been updated
-  to work with policies introduced by <max> or earlier.
+---
+### `aarch64-linux`
 
-  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+  :white_check_mark: 1 package built:
 
+- pdfslicer
 
--- Configuring incomplete, errors occurred!
-```
-### Additional context
+---
+### `x86_64-darwin` (sandbox = true)
 
-_No response_
+  :x: 1 package failed to build:
 
-### System metadata
-
-x86_64-linux
-
-### Notify maintainers
-
-@peterhoeg
+- pdfslicer
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-darwin`
 
-### I assert that this issue is relevant for Nixpkgs
+pdfslicer
+<pre>-- Performing Test SUPPORTS_USER_DEFINED_LITERALS
+-- Performing Test SUPPORTS_USER_DEFINED_LITERALS - Success
+-- Performing Test HAS_NULLPTR_WARNING
+-- Performing Test HAS_NULLPTR_WARNING - Success
+-- Looking for open
+-- Looking for open - found
+-- Could NOT find Git (missing: GIT_EXECUTABLE)
+-- Checking for module &#x27;uuid&#x27;
+--   No package &#x27;uuid&#x27; found
+CMake Error at /nix/store/6cjky7lsm3n9fd1l1yfs084vawf8qs2c-cmake-4.1.1/share/cmake-4.1/Modules/FindPkgConfig.cmake:639 (message):
+  The following required packages were not found:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+   - uuid
 
-### Is this issue important to you?
+Call Stack (most recent call first):
+  /nix/store/6cjky7lsm3n9fd1l1yfs084vawf8qs2c-cmake-4.1.1/share/cmake-4.1/Modules/FindPkgConfig.cmake:867 (_pkg_check_modules_internal)
+  third-party/stduuid/CMakeLists.txt:7 (pkg_check_modules)
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+-- Configuring incomplete, errors occurred!</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/453373
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- pdfslicer
+
+---
+
+Error logs: `aarch64-darwin`
+
+pdfslicer
+<pre>-- Performing Test SUPPORTS_USER_DEFINED_LITERALS
+-- Performing Test SUPPORTS_USER_DEFINED_LITERALS - Success
+-- Performing Test HAS_NULLPTR_WARNING
+-- Performing Test HAS_NULLPTR_WARNING - Success
+-- Looking for open
+-- Looking for open - found
+-- Could NOT find Git (missing: GIT_EXECUTABLE)
+-- Checking for module &#x27;uuid&#x27;
+--   No package &#x27;uuid&#x27; found
+CMake Error at /nix/store/7f42ksnx9chv8clzni5k3ym0dp5sk3xq-cmake-4.1.1/share/cmake-4.1/Modules/FindPkgConfig.cmake:639 (message):
+  The following required packages were not found:
+
+   - uuid
+
+Call Stack (most recent call first):
+  /nix/store/7f42ksnx9chv8clzni5k3ym0dp5sk3xq-cmake-4.1.1/share/cmake-4.1/Modules/FindPkgConfig.cmake:867 (_pkg_check_modules_internal)
+  third-party/stduuid/CMakeLists.txt:7 (pkg_check_modules)
+
+-- Configuring incomplete, errors occurred!</pre>
