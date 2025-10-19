@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.83.17 -> 2.83.18
-Date: Sun, 19 Oct 2025 02:40:24 +0000
-Message-ID: <453405.patch.267ae98e4ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <453405@nixpkgs.nixlore.dev>
-References: <453405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resetti: init at 0.7.0
+Date: Sun, 19 Oct 2025 02:44:34 +0000
+Message-ID: <453390.c3419159418@nixpkgs.nixlore.dev>
+In-Reply-To: <453390@nixpkgs.nixlore.dev>
+References: <453390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453405/commits/267ae98e4ac3d4f96d867e56495a16363c66112b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453390#issuecomment-3419159418
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index c4fd225003d6..564f77dfc856 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.83.17";
-+  version = "2.83.18";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mJuafIfRfyhD8yMqAjM749qbLqX4n+Gq53YZKCibB7A=";
-+    hash = "sha256-8JaX/4W8olwLb1pU2qzqmqXFI1BgFPl+hsbEBqk5SF4=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453390`
+Commit: [`9ff7ffc7e6ed815bef11220c358f036a02913aae`](https://github.com/NixOS/nixpkgs/commit/9ff7ffc7e6ed815bef11220c358f036a02913aae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ff7ffc7e6ed815bef11220c358f036a02913aae..pull/453390/head))
+Merge: [`f29928712bb8d5a43b36f6b1cce80e841ea248f3`](https://github.com/NixOS/nixpkgs/commit/f29928712bb8d5a43b36f6b1cce80e841ea248f3)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18624278351
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resetti
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resetti
