@@ -1,57 +1,34 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "Jamal Habash" <git@jamal.haba.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add openziti's ziti and ziti-edge-tunnel programs
-Date: Sun, 19 Oct 2025 10:59:14 +0000
-Message-ID: <453502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add jamalhabash
+Date: Sun, 19 Oct 2025 10:59:15 +0000
+Message-ID: <453502.patch.4dc4b2e8452d@nixpkgs.nixlore.dev>
+In-Reply-To: <453502@nixpkgs.nixlore.dev>
+References: <453502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453502/commits/4dc4b2e8452dfc4c09e533f9479cb88e4ae39be4
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR bumps the `ziti` version in #425154 (thanks @jamalhabash!) and adds `ziti-edge-tunnel` (thanks @rochecompaan!). These tools go hand in hand.
-
-This closes #189696 and #425154.
-
-## Things done:
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453502
-base-commit: 6fd6a1d4519ac93209ef0306777d9797dc9c5f8c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0eee7a74bbfb..763f350f3b19 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12554,6 +12554,11 @@
+     githubId = 56727311;
+     keys = [ { fingerprint = "B1B2 2BA0 FC39 D4B4 2240  5F55 D86C D68E 8DB2 E368"; } ];
+   };
++  jamalhabash = {
++    name = "Jamal Habash";
++    github = "jamalhabash";
++    githubId = 19367263;
++  };
+   jamerrq = {
+     name = "Jamer José";
+     email = "jamerrq@gmail.com";
