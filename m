@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] viber: 23.2.0.3 -> 24.9.0.3
-Date: Sat, 18 Oct 2025 08:34:37 +0000
-Message-ID: <438633.merged.1760776477@nixpkgs.nixlore.dev>
-In-Reply-To: <438633@nixpkgs.nixlore.dev>
-References: <438633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.25.16.81 -> 2.25.22.79; fix download
+Date: Sun, 19 Oct 2025 05:12:31 +0000
+Message-ID: <438839.c3419223257@nixpkgs.nixlore.dev>
+In-Reply-To: <438839@nixpkgs.nixlore.dev>
+References: <438839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438633
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438839#issuecomment-3419223257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d6a35026505c28427c5e11a7e87be5622398145.
+The diff for the temporary merge commit 75738c007d848b8ce917f8d265a05065856e6b0f is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
