@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] various: (partially) migrate pkgs/applications/audio to by-name/
-Date: Sun, 19 Oct 2025 20:25:45 +0000
-Message-ID: <453254.r3354659708@nixpkgs.nixlore.dev>
-In-Reply-To: <453254@nixpkgs.nixlore.dev>
-References: <453254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fb-re2: drop
+Date: Sun, 19 Oct 2025 21:01:38 +0000
+Message-ID: <453259.c3419954412@nixpkgs.nixlore.dev>
+In-Reply-To: <453259@nixpkgs.nixlore.dev>
+References: <453259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453254#pullrequestreview-3354659708
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453259#issuecomment-3419954412
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`mercurial.tests` fails to build. Is this a regression?
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Update: It fails on the `master` branch already and is not a regression here.
