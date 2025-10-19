@@ -1,77 +1,19 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miro: init at 0.6.2
-Date: Sun, 19 Oct 2025 19:33:28 +0000
-Message-ID: <452790.c3419901511@nixpkgs.nixlore.dev>
-In-Reply-To: <452790@nixpkgs.nixlore.dev>
-References: <452790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fna3d: fix CMake 4.0 incompatibility by upgrading to 25.10
+Date: Sun, 19 Oct 2025 19:34:19 +0000
+Message-ID: <452952.c3419902023@nixpkgs.nixlore.dev>
+In-Reply-To: <452952@nixpkgs.nixlore.dev>
+References: <452952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452790#issuecomment-3419901511
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452952#issuecomment-3419902023
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a patch that successfully built the package for me:
-```patch
-diff --git a/pkgs/by-name/mi/miro/package.nix b/pkgs/by-name/mi/miro/package.nix
-index 2a4aeda671e5..e20927b0c636 100644
---- a/pkgs/by-name/mi/miro/package.nix
-+++ b/pkgs/by-name/mi/miro/package.nix
-@@ -4,8 +4,11 @@
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
--  pkg-config,
-   fontconfig,
-+  libglvnd,
-+  libxkbcommon,
-+  pkg-config,
-+  wayland,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -21,12 +24,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-VP2RUKTQM2AkXY/KgN0tjWXF7SQ24geAvxEQJitH23I=";
- 
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [ fontconfig ];
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    fontconfig
-+    libglvnd
-+    libxkbcommon
-+    wayland
-+  ];
-+
-+  RUSTFLAGS = map (a: "-C link-arg=${a}") [
-+    "-Wl,--push-state,--no-as-needed"
-+    "-lEGL"
-+    "-lwayland-client"
-+    "-lxkbcommon"
-+    "-Wl,--pop-state"
-+  ];
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-V";
- 
-   passthru.updateScript = nix-update-script { };
- 
-@@ -35,6 +55,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/vincent-uden/miro";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ yiyu ];
--    mainProgram = "miro";
-+    mainProgram = "miro-pdf";
-   };
- })
-```
+Hey @Sigmanificient, first of all thanks for your work and for taking care of my PR!
 
-I learned about the necessary `RUSTFLAGS` from other iced-rs/cosmic packages in nixpkgs.
+<del>I don't mind this too much for this PR, but I think you squashed away all commit messages that I wrote to explain the changes (since it wasn't just a simple version bump). Perhaps this is just a quirk of GitHub's merge queues though, not sure (I have no experience using them).
+For a small commit like this it's ok for me, but for larger changes, maintaining authorship metadata is probably also important to ensure legally sound licensing.</del>
+_edit: see below (I had only seen the merge commit, the message of which didn't trigger "this is a merge commit" for me; the parent commits are as they should be)_
