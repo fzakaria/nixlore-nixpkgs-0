@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scx: support temporarily overriding scheduler
-Date: Sun, 19 Oct 2025 06:53:43 +0000
-Message-ID: <453196.c3419267464@nixpkgs.nixlore.dev>
-In-Reply-To: <453196@nixpkgs.nixlore.dev>
-References: <453196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] linuxKernel.packages.new-lg4ff: 0-unstable-2024-11-25 -> 0.5.0
+Date: Sun, 19 Oct 2025 06:58:34 +0000
+Message-ID: <453448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453196#issuecomment-3419267464
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-25.05`, triggered by a label in #411809.
 
-https://discourse.nixos.org/t/does-the-nixos-scx-service-ignore-usual-scx-environment-variables/59304/2
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453448
+base-commit: 778c8a5501231176d10f041b2967a0accc273e0f
