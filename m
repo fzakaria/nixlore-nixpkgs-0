@@ -1,19 +1,19 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crates-lsp: 0.4.2 -> 0.4.3
-Date: Sun, 19 Oct 2025 14:53:37 +0000
-Message-ID: <453438.r3354558019@nixpkgs.nixlore.dev>
-In-Reply-To: <453438@nixpkgs.nixlore.dev>
-References: <453438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fb-re2: drop
+Date: Sun, 19 Oct 2025 14:55:51 +0000
+Message-ID: <453259.r3354558727@nixpkgs.nixlore.dev>
+In-Reply-To: <453259@nixpkgs.nixlore.dev>
+References: <453259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453438#pullrequestreview-3354558019
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453259#pullrequestreview-3354558727
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-tested within zed
+Thanks <3
 
-Reviewed-by: steveej <steveej@users.noreply.github.com>
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
