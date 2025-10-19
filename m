@@ -1,67 +1,55 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxModules.opentracing: drop
-Date: Sun, 19 Oct 2025 01:06:31 +0000
-Message-ID: <453386.patch.37f7e5635072@nixpkgs.nixlore.dev>
-In-Reply-To: <453386@nixpkgs.nixlore.dev>
-References: <453386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cerca: 0-unstable-2025-05-21 -> 0.3.3
+Date: Sun, 19 Oct 2025 01:07:58 +0000
+Message-ID: <453387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453386/commits/37f7e563507226c6875152de5eb06d96bab00b71
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453387
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 26 +-------------------------
- 1 file changed, 1 insertion(+), 25 deletions(-)
+diff: https://github.com/cblgh/cerca/compare/722c38d96160ccf69dd7a8122b62660102b64a59...v0.3.1
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 45e7740ad8de..ded98d770493 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -28,7 +28,6 @@
-   luajit_openresty,
-   msgpuck,
-   openssl,
--  opentracing-cpp,
-   pam,
-   psol,
-   which,
-@@ -559,30 +558,6 @@ let
-       };
-     };
- 
--    opentracing = {
--      name = "opentracing";
--      src =
--        let
--          src' = fetchFromGitHub {
--            name = "opentracing";
--            owner = "opentracing-contrib";
--            repo = "nginx-opentracing";
--            rev = "v0.10.0";
--            sha256 = "1q234s3p55xv820207dnh4fcxkqikjcq5rs02ai31ylpmfsf0kkb";
--          };
--        in
--        "${src'}/opentracing";
--
--      inputs = [ opentracing-cpp ];
--
--      meta = with lib; {
--        description = "Enable requests served by nginx for distributed tracing via The OpenTracing Project";
--        homepage = "https://github.com/opentracing-contrib/nginx-opentracing";
--        license = with licenses; [ asl20 ];
--        maintainers = [ ];
--      };
--    };
--
-     pagespeed = {
-       name = "pagespeed";
-       src =
-@@ -1115,4 +1090,5 @@ self
-   modsecurity-nginx = self.modsecurity;
-   fastcgi-cache-purge = throw "fastcgi-cache-purge was renamed to cache-purge";
-   ngx_aws_auth = throw "ngx_aws_auth was renamed to aws-auth";
-+  opentracing = throw "opentracing-cpp was removed because opentracing as been archived upstream"; # Added 2025-10-19
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453387
+base-commit: d8be5ca860353c215e5fbb862b9de3b088557364
