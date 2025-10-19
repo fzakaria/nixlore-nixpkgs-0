@@ -1,15 +1,19 @@
-From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-config-6.18-rc1
-Date: Sun, 19 Oct 2025 10:23:27 +0000
-Message-ID: <453251.c3419554981@nixpkgs.nixlore.dev>
-In-Reply-To: <453251@nixpkgs.nixlore.dev>
-References: <453251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reflex-hosting-cli: 0.1.56 -> 0.1.57
+Date: Sun, 19 Oct 2025 10:23:41 +0000
+Message-ID: <453469.r3354464149@nixpkgs.nixlore.dev>
+In-Reply-To: <453469@nixpkgs.nixlore.dev>
+References: <453469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453251#issuecomment-3419554981
-X-GitHub-Login: mhkarimi1383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453469#pullrequestreview-3354464149
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we will have `v6.18-rc2`?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
