@@ -1,55 +1,56 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] etcd_3_6: 3.6.4 -> 3.6.5
-Date: Sun, 19 Oct 2025 13:25:28 +0000
-Message-ID: <453537.patch.046956dfd40c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] etcd_3_5: 3.5.22 -> 3.5.24
+Date: Sun, 19 Oct 2025 13:25:29 +0000
+Message-ID: <453537.patch.f0f5e04eca69@nixpkgs.nixlore.dev>
 In-Reply-To: <453537@nixpkgs.nixlore.dev>
 References: <453537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453537/commits/046956dfd40cf2a98dd2497ff56b5be0f3dcb354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453537/commits/f0f5e04eca69f0830cae243ec8c5de316c36ac25
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/etcd-io/etcd/releases/tag/v3.6.5
+Release: https://github.com/etcd-io/etcd/releases/tag/v3.5.24
 ---
- pkgs/by-name/et/etcd_3_6/package.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/by-name/et/etcd_3_5/package.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
-index f4bfc90780bc..8d0fcc57e81e 100644
---- a/pkgs/by-name/et/etcd_3_6/package.nix
-+++ b/pkgs/by-name/et/etcd_3_6/package.nix
+diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
+index 120c9aa6426d..385373d170a2 100644
+--- a/pkgs/by-name/et/etcd_3_5/package.nix
++++ b/pkgs/by-name/et/etcd_3_5/package.nix
 @@ -2,7 +2,6 @@
    applyPatches,
    buildGoModule,
    fetchFromGitHub,
 -  fetchpatch,
-   installShellFiles,
    k3s,
    lib,
-@@ -12,11 +11,11 @@
+   nixosTests,
+@@ -10,11 +9,11 @@
  }:
  
  let
--  version = "3.6.4";
--  etcdSrcHash = "sha256-otz+06cOD2MVnMZWKId1GN+MeZfnDbdudiYfVCKdzuo=";
--  etcdCtlVendorHash = "sha256-kTH+s/SY+xwo6kt6iPJ7XDhin0jPk0FBr0eOe/717bE=";
--  etcdUtlVendorHash = "sha256-P0yx9YMMD9vT7N6LOlo26EAOi+Dj33p3ZjAYEoaL19A=";
--  etcdServerVendorHash = "sha256-kgbCT1JxI98W89veCItB7ZfW4d9D3/Ip3tOuFKEX9v4=";
-+  version = "3.6.5";
-+  etcdSrcHash = "sha256-d0Ujg9ynnnSW0PYYYrNEmPtLnYW2HcCl+zcVo8ACiS0=";
-+  etcdCtlVendorHash = "sha256-5r3Q+AfWp23tzbYQoD1hXEzRttJrUUKQSpcEV3GIlOE=";
-+  etcdUtlVendorHash = "sha256-funO7EEJs28w4sk4sHVA/KR1TiHumVKNs0Gn/xFl4ig=";
-+  etcdServerVendorHash = "sha256-OtWpX5A+kyQej2bueTqmNf62oKmXGQzjexzXlK/XJms=";
+-  version = "3.5.22";
+-  etcdSrcHash = "sha256-tS1IFMxfb8Vk9HJTAK+BGPZiVE3ls4Q2DQSerALOQCc=";
+-  etcdServerVendorHash = "sha256-ul3R0c6RoCqLvlD2dfso1KwfHjsHfzQiUVJZJmz28ks=";
+-  etcdUtlVendorHash = "sha256-S2pje2fTDaZwf6jnyE2YXWcs/fgqF51nxCVfEwg0Gsw=";
+-  etcdCtlVendorHash = "sha256-lZ6o0oWUsc3WiCa87ynm7UAG6VxTf81a301QMSPOvW0=";
++  version = "3.5.24";
++  etcdSrcHash = "sha256-8qzgMiA/ATSFR5XTzWQhK1SmykHkT/FqBNG0RO93H9w=";
++  etcdServerVendorHash = "sha256-yCazbIcCOuabYDu7Tl0UTx47UiF/Rhg5O6r2kb+w4SY=";
++  etcdUtlVendorHash = "sha256-v8JQmyvHhvz7l8i8kwXVX9sAylElVSUnxKD5oUwQDUw=";
++  etcdCtlVendorHash = "sha256-UNdomi/3Q92CEsUYkt49vFF1Dp1QIFGK7wF/08U3dio=";
  
    src = applyPatches {
      src = fetchFromGitHub {
-@@ -25,12 +24,6 @@ let
+@@ -23,13 +22,6 @@ let
        tag = "v${version}";
        hash = etcdSrcHash;
      };
+-
 -    patches = [
 -      (fetchpatch {
 -        url = "https://github.com/etcd-io/etcd/commit/31650ab0c8df43af05fc4c13b48ffee59271eec7.patch";
@@ -57,5 +58,5 @@ index f4bfc90780bc..8d0fcc57e81e 100644
 -      })
 -    ];
    };
- 
    env = {
+     CGO_ENABLED = 0;
