@@ -1,12 +1,12 @@
 From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qtcreator: added function to compose package with plugins
-Date: Sun, 19 Oct 2025 17:13:30 +0000
-Message-ID: <438322.rc2443403161@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 17:17:45 +0000
+Message-ID: <438322.rc2443404831@nixpkgs.nixlore.dev>
 In-Reply-To: <438322.rc2443398209@nixpkgs.nixlore.dev>
 References: <438322@nixpkgs.nixlore.dev> <438322.rc2443398209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322#discussion_r2443403161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322#discussion_r2443404831
 X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      maintainers = [ lib.maintainers.zatm8 ];
 > +      platforms = lib.platforms.linux;
 
-No, but currently all QtC package is Linux specific (and I don't know why).
+I could set it to platforms.all (IDE and plug-in), but it will require some testing.
