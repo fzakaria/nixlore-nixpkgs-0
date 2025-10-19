@@ -1,67 +1,66 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "ElXreno" <ElXreno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: pURL implementation - fix checkMeta
-Date: Sun, 19 Oct 2025 09:46:10 +0000
-Message-ID: <453291.c3419529437@nixpkgs.nixlore.dev>
-In-Reply-To: <453291@nixpkgs.nixlore.dev>
-References: <453291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod: Sync config with upstream
+Date: Sun, 19 Oct 2025 09:46:41 +0000
+Message-ID: <453485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453291#issuecomment-3419529437
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453485
+X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not fix all cases that broke due to the change, it still breaks on `cplex` for example.
-> 
-> ```
-> error:
->        … while evaluating an expression to select 'drvPath' on it
->          at «internal»:1:552:
->        … while evaluating strict
->          at «internal»:1:552:
->        (stack trace truncated; use '--show-trace' to show the full trace)
-> 
->        error: This nix expression requires that the cplex installer is already
->        downloaded to your machine. Get it from IBM:
->        https://www.ibm.com/support/pages/downloading-ibm-ilog-cplex-optimization-studio-2211
-> 
->        Set `cplex.releasePath = /path/to/download;` in your
->        ~/.config/nixpkgs/config.nix for `nix-*` commands, or
->        `config.cplex.releasePath = /path/to/download;` in your
->        `configuration.nix` for NixOS.
-> ```
+Upstream config (v6.17.3): https://gitlab.com/xanmod/linux/-/blob/6.17.3-xanmod1/CONFIGS/x86_64/config
+Upstream config (6.12.53): https://gitlab.com/xanmod/linux/-/blob/6.12.53-xanmod1/CONFIGS/xanmod/gcc/config_x86-64-v1
 
-fixed. even though it was advised in matrix that tryEval might not catch everything, it matches this exact case, so we should add it
+Generate diff:
+```sh
+# For linux_xanmod_latest
+curl https://gitlab.com/xanmod/linux/-/raw/6.17.3-xanmod1/CONFIGS/x86_64/config > /tmp/xanmod-6.17.3.config
+diff $(nix build .#linuxKernel.packages.linux_xanmod_latest.kernel.configfile --print-out-paths --no-link) /tmp/xanmod-6.17.3.config -u
 
+# For linux_xanmod
+curl https://gitlab.com/xanmod/linux/-/raw/6.12.53-xanmod1/CONFIGS/xanmod/gcc/config_x86-64-v1 > /tmp/xanmod-6.12.53.config
+diff $(nix build .#linuxKernel.packages.linux_xanmod.kernel.configfile --print-out-paths --no-link) /tmp/xanmod-6.12.53.config -u
 ```
-nix-repl> legacyPackages.x86_64-linux.cplex.meta.identifiers
-{
-  cpeParts = { ... };
-  possibleCPEs = [ ... ];
-  purlParts = { ... };
-  purls = [ ... ];
-  v1 = { ... };
-}
+## Things done
 
-nix-repl> legacyPackages.x86_64-linux.cplex.meta
-{
-  available = true;
-  broken = false;
-  description = "Optimization solver for mathematical programming";
-  homepage = "https://www.ibm.com/be-en/marketplace/ibm-ilog-cplex";
-  identifiers = { ... };
-  insecure = false;
-  license = { ... };
-  mainProgram = "cplex";
-  maintainers = [ ... ];
-  maintainersPosition = { ... };
-  name = "cplex-22.11";
-  outputsToInstall = [ ... ];
-  platforms = [ ... ];
-  position = "/nix/store/n5069qmzc6dfg8w1c6n0nzba60z3cai7-source/pkgs/applications/science/math/cplex/default.nix:175";
-  sourceProvenance = [ ... ];
-  unfree = true;
-  unsupported = false;
-}
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453485
+base-commit: 69351b804e52e2aacc6be078fcaea566cdb93a82
