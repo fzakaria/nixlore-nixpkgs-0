@@ -1,25 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcava: 0.10.4 -> 0.10.6
-Date: Sun, 19 Oct 2025 19:27:35 +0000
-Message-ID: <452468.r3354641508@nixpkgs.nixlore.dev>
-In-Reply-To: <452468@nixpkgs.nixlore.dev>
-References: <452468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vermin: 1.6.0 -> 1.7.0
+Date: Sun, 19 Oct 2025 20:03:18 +0000
+Message-ID: <452473.c3419917887@nixpkgs.nixlore.dev>
+In-Reply-To: <452473@nixpkgs.nixlore.dev>
+References: <452473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452468#pullrequestreview-3354641508
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452473#issuecomment-3419917887
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This PR and #453430 fix each other's build failures on astal and hyprpanel, so they should be merged at the same time
-
-Waybar does not seem to support the new version yet.
-https://gist.github.com/PerchunPak/23f1e83456e45210b2de1f98acc121fe
-
-EDIT: Seems like waybar already updated libcava version in master
-https://github.com/Alexays/Waybar/commit/84ec25bbebef8a9ce0720675214a078808e73c39
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
