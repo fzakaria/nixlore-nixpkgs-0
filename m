@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bato: 0.1.7 -> 0.2.1
-Date: Sun, 19 Oct 2025 16:59:30 +0000
-Message-ID: <450833.merged.1760893170@nixpkgs.nixlore.dev>
-In-Reply-To: <450833@nixpkgs.nixlore.dev>
-References: <450833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: unpin python
+Date: Sun, 19 Oct 2025 19:37:17 +0000
+Message-ID: <450634.r3354644097@nixpkgs.nixlore.dev>
+In-Reply-To: <450634@nixpkgs.nixlore.dev>
+References: <450634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450833
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450634#pullrequestreview-3354644097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f314100fb1b7e58c627763eff283ccb7fb75b91e.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
