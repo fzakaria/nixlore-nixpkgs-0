@@ -1,64 +1,67 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opentracing-cpp: drop
-Date: Sun, 19 Oct 2025 01:06:30 +0000
-Message-ID: <453386.patch.4b6da520f711@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nginxModules.opentracing: drop
+Date: Sun, 19 Oct 2025 01:06:31 +0000
+Message-ID: <453386.patch.37f7e5635072@nixpkgs.nixlore.dev>
 In-Reply-To: <453386@nixpkgs.nixlore.dev>
 References: <453386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453386/commits/4b6da520f711f9680536c3bd0b5a22738a25577e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453386/commits/37f7e563507226c6875152de5eb06d96bab00b71
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opentracing-cpp/package.nix | 26 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- 2 files changed, 1 insertion(+), 26 deletions(-)
- delete mode 100644 pkgs/by-name/op/opentracing-cpp/package.nix
+ pkgs/servers/http/nginx/modules.nix | 26 +-------------------------
+ 1 file changed, 1 insertion(+), 25 deletions(-)
 
-diff --git a/pkgs/by-name/op/opentracing-cpp/package.nix b/pkgs/by-name/op/opentracing-cpp/package.nix
-deleted file mode 100644
-index 8f125e2bcbf4..000000000000
---- a/pkgs/by-name/op/opentracing-cpp/package.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--}:
--stdenv.mkDerivation rec {
--  pname = "opentracing-cpp";
--  version = "1.6.0";
--  src = fetchFromGitHub {
--    owner = "opentracing";
--    repo = "opentracing-cpp";
--    rev = "v${version}";
--    sha256 = "09wdwbz8gbjgyqi764cyb6aw72wng6hwk44xpl432gl7whrrysvi";
--  };
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 45e7740ad8de..ded98d770493 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -28,7 +28,6 @@
+   luajit_openresty,
+   msgpuck,
+   openssl,
+-  opentracing-cpp,
+   pam,
+   psol,
+   which,
+@@ -559,30 +558,6 @@ let
+       };
+     };
+ 
+-    opentracing = {
+-      name = "opentracing";
+-      src =
+-        let
+-          src' = fetchFromGitHub {
+-            name = "opentracing";
+-            owner = "opentracing-contrib";
+-            repo = "nginx-opentracing";
+-            rev = "v0.10.0";
+-            sha256 = "1q234s3p55xv820207dnh4fcxkqikjcq5rs02ai31ylpmfsf0kkb";
+-          };
+-        in
+-        "${src'}/opentracing";
 -
--  nativeBuildInputs = [ cmake ];
+-      inputs = [ opentracing-cpp ];
 -
--  meta = {
--    description = "C++ implementation of the OpenTracing API";
--    homepage = "https://opentracing.io";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ rob ];
--  };
+-      meta = with lib; {
+-        description = "Enable requests served by nginx for distributed tracing via The OpenTracing Project";
+-        homepage = "https://github.com/opentracing-contrib/nginx-opentracing";
+-        license = with licenses; [ asl20 ];
+-        maintainers = [ ];
+-      };
+-    };
 -
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 909f5afde9a1..98a9577a799b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2004,6 +2004,7 @@ mapAliases {
-   opensyclWithRocm = lib.warnOnInstantiate "'opensyclWithRocm' has been renamed to 'adaptivecppWithRocm'" adaptivecppWithRocm; # Added 2024-12-04
-   open-timeline-io = lib.warnOnInstantiate "'open-timeline-io' has been renamed to 'opentimelineio'" opentimelineio; # Added 2025-08-10
-   opentofu-ls = lib.warnOnInstantiate "'opentofu-ls' has been renamed to 'tofu-ls'" tofu-ls; # Added 2025-06-10
-+  opentracing-cpp = throw "'opentracingc-cpp' has been removed as it was archived upstream in 2024"; # Added 2025-10-19
-   openvdb_11 = throw "'openvdb_11' has been removed in favor of the latest version'"; # Added 2025-05-03
-   opera = throw "'opera' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-05-19
-   orchis = throw "'orchis' has been renamed to/replaced by 'orchis-theme'"; # Converted to throw 2024-10-17
+     pagespeed = {
+       name = "pagespeed";
+       src =
+@@ -1115,4 +1090,5 @@ self
+   modsecurity-nginx = self.modsecurity;
+   fastcgi-cache-purge = throw "fastcgi-cache-purge was renamed to cache-purge";
+   ngx_aws_auth = throw "ngx_aws_auth was renamed to aws-auth";
++  opentracing = throw "opentracing-cpp was removed because opentracing as been archived upstream"; # Added 2025-10-19
+ }
