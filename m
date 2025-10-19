@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `nixDependencies`, `lixPackageSets`: prevent redundant updates
-Date: Sun, 19 Oct 2025 10:13:26 +0000
-Message-ID: <453491.closed.1760868806@nixpkgs.nixlore.dev>
-In-Reply-To: <453491@nixpkgs.nixlore.dev>
-References: <453491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: clarify active committer role for browsers
+Date: Sun, 19 Oct 2025 10:15:59 +0000
+Message-ID: <453490.r3354461670@nixpkgs.nixlore.dev>
+In-Reply-To: <453490@nixpkgs.nixlore.dev>
+References: <453490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453491
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453490#pullrequestreview-3354461670
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM. That clarifies the committer's role in these situations perfectly. Thank you!
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
