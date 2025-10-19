@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-grafana: 0.7.3 -> 0.7.6
-Date: Sun, 19 Oct 2025 10:29:32 +0000
-Message-ID: <453499.patch.f0b9e57345fd@nixpkgs.nixlore.dev>
-In-Reply-To: <453499@nixpkgs.nixlore.dev>
-References: <453499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobilizon: 5.1.5 -> 5.2.0
+Date: Sun, 19 Oct 2025 10:30:38 +0000
+Message-ID: <453487.r3354466220@nixpkgs.nixlore.dev>
+In-Reply-To: <453487@nixpkgs.nixlore.dev>
+References: <453487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453499/commits/f0b9e57345fdb9a1d125d701bf0bc8660018a6b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453487#pullrequestreview-3354466220
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-grafana/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
-index 28e84b0bc758..5e17fda1e8fb 100644
---- a/pkgs/by-name/mc/mcp-grafana/package.nix
-+++ b/pkgs/by-name/mc/mcp-grafana/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mcp-grafana";
--  version = "0.7.3";
-+  version = "0.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "mcp-grafana";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rRrBrSQ0/bOrRkcH5/SBIHVY9u/Ddm4GmxTJUTZM77o=";
-+    hash = "sha256-Ue/o2T9tLE7y4CCwOxEWd44LPwtI1szkyf5v9a9zdZ0=";
-   };
- 
--  vendorHash = "sha256-FDwVtI+RQuwNQE8pty+vJXW13ZSG4P9GZkm967LJct8=";
-+  vendorHash = "sha256-unoLSUasCUbFbml6q1lBCE0YBFENFkrpxXpXoZSo49s=";
- 
-   ldflags = [
-     "-s"
+Deployed to and tested on rheinneckar.events
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
