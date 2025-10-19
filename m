@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.svg-py: 1.9.1 -> 1.9.2
-Date: Sun, 19 Oct 2025 07:40:51 +0000
-Message-ID: <453457.patch.0400eba85c81@nixpkgs.nixlore.dev>
-In-Reply-To: <453457@nixpkgs.nixlore.dev>
-References: <453457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.46.0 -> 0.47.0
+Date: Sun, 19 Oct 2025 07:44:06 +0000
+Message-ID: <453432.c3419299917@nixpkgs.nixlore.dev>
+In-Reply-To: <453432@nixpkgs.nixlore.dev>
+References: <453432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453457/commits/0400eba85c812c23ebf8759e66fd98591a1ec33f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453432#issuecomment-3419299917
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/svg-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
-index f596899bdf75..cf0eb5e1d005 100644
---- a/pkgs/development/python-modules/svg-py/default.nix
-+++ b/pkgs/development/python-modules/svg-py/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "svg-py";
--  version = "1.9.1";
-+  version = "1.9.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "orsinium-labs";
-     repo = "svg.py";
-     tag = version;
--    hash = "sha256-ILnPviXUHJrdeT6VTUYAZog3zY0tVA+13ddf8yVRYqE=";
-+    hash = "sha256-m/ZiEMwoopQiiHeOT27pM9sx4BCVWSK0VV792YGjDlE=";
-   };
- 
-   build-system = [ flit-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453432`
+Commit: [`99938cd65a6380137677fd033773abf888102d21`](https://github.com/NixOS/nixpkgs/commit/99938cd65a6380137677fd033773abf888102d21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99938cd65a6380137677fd033773abf888102d21..pull/453432/head))
+Merge: [`d846407f5e90131d57bb3c639e710aca6332726a`](https://github.com/NixOS/nixpkgs/commit/d846407f5e90131d57bb3c639e710aca6332726a)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18626448603
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- codex
