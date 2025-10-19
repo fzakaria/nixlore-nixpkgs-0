@@ -1,57 +1,137 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kronometer: 2.3.0 -> 2.3.0-unstable-2025-10-18; modernise
-Date: Sun, 19 Oct 2025 00:44:32 +0000
-Message-ID: <453381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kronometer: 2.3.0 -> 2.3.0-unstable-2025-10-18; modernise
+Date: Sun, 19 Oct 2025 00:44:33 +0000
+Message-ID: <453381.patch.b30ffea3ad9b@nixpkgs.nixlore.dev>
+In-Reply-To: <453381@nixpkgs.nixlore.dev>
+References: <453381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453381/commits/b30ffea3ad9ba71e8507a87053fd5811b4f598ee
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #453373 and updates as they haven't had a release in 3 years
-
-closes https://github.com/NixOS/nixpkgs/pull/453376
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/kr/kronometer/package.nix | 53 ++++++++++++++++++++++++++
+ pkgs/tools/misc/kronometer/default.nix | 37 ------------------
+ pkgs/top-level/all-packages.nix        |  2 -
+ 3 files changed, 53 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/kr/kronometer/package.nix
+ delete mode 100644 pkgs/tools/misc/kronometer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453381
-base-commit: a2c92aa34735a04010671e3378e2aa2d109b2a72
+diff --git a/pkgs/by-name/kr/kronometer/package.nix b/pkgs/by-name/kr/kronometer/package.nix
+new file mode 100644
+index 000000000000..79c15a05d5f4
+--- /dev/null
++++ b/pkgs/by-name/kr/kronometer/package.nix
+@@ -0,0 +1,53 @@
++{
++  stdenv,
++  fetchFromGitLab,
++  lib,
++  nix-update-script,
++  kdePackages,
++  cmake,
++  gettext,
++}:
++
++stdenv.mkDerivation {
++  pname = "kronometer";
++  version = "2.3.0-unstable-2025-10-18";
++
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    repo = "kronometer";
++    owner = "utilities";
++    rev = "6b83344d65f4e039b947d15261c11ae80ed3900d";
++    hash = "sha256-0DDPjL4VDsz8h9c1WfGEoE/ISTGIPUQpjwvP+1Q6Tqk=";
++  };
++
++  strictDeps = true;
++
++  depsBuildBuild = [
++    cmake
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    gettext
++    kdePackages.extra-cmake-modules
++    kdePackages.kdoctools
++    kdePackages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    kdePackages.kconfig
++    kdePackages.kcrash
++    kdePackages.kxmlgui
++    kdePackages.qtbase
++  ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    homepage = "https://kde.org/applications/utilities/kronometer/";
++    description = "Stopwatch application";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ peterhoeg ];
++    mainProgram = "kronometer";
++  };
++}
+diff --git a/pkgs/tools/misc/kronometer/default.nix b/pkgs/tools/misc/kronometer/default.nix
+deleted file mode 100644
+index f8442ecd6c46..000000000000
+--- a/pkgs/tools/misc/kronometer/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-  mkDerivation,
+-  fetchurl,
+-  lib,
+-  extra-cmake-modules,
+-  kdoctools,
+-  kconfig,
+-  kcrash,
+-  kinit,
+-}:
+-
+-mkDerivation rec {
+-  pname = "kronometer";
+-  version = "2.3.0";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/kronometer/${version}/src/kronometer-${version}.tar.xz";
+-    sha256 = "sha256-dbnhom8PRo0Bay3DzS2P0xQSrJaMXD51UadQL3z6xHY=";
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://kde.org/applications/utilities/kronometer/";
+-    description = "Stopwatch application";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    mainProgram = "kronometer";
+-  };
+-  nativeBuildInputs = [
+-    extra-cmake-modules
+-    kdoctools
+-  ];
+-  propagatedBuildInputs = [
+-    kconfig
+-    kcrash
+-    kinit
+-  ];
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 486b519307ce..041313f9e58c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3211,8 +3211,6 @@ with pkgs;
+     inherit (darwin) sigtool;
+   };
+ 
+-  kronometer = libsForQt5.callPackage ../tools/misc/kronometer { };
+-
+   kwalletcli = libsForQt5.callPackage ../tools/security/kwalletcli { };
+ 
+   ksmoothdock = libsForQt5.callPackage ../applications/misc/ksmoothdock { };
