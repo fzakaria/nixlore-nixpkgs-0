@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keymap-drawer: init tests
-Date: Sun, 19 Oct 2025 00:30:33 +0000
-Message-ID: <452948.merged.1760833833@nixpkgs.nixlore.dev>
-In-Reply-To: <452948@nixpkgs.nixlore.dev>
-References: <452948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.2.8 -> 1.2.11
+Date: Sun, 19 Oct 2025 00:37:48 +0000
+Message-ID: <452769.c3419098695@nixpkgs.nixlore.dev>
+In-Reply-To: <452769@nixpkgs.nixlore.dev>
+References: <452769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452948
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452769#issuecomment-3419098695
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2c92aa34735a04010671e3378e2aa2d109b2a72.
+> Successfully ran `passthru.tests.ente`... I feel like i pulled the entire world into my nix-store :sweat_smile: 
+
+I know the feeling, I seriously need to upgrade my nvme drive... 🤣 Thank you!
