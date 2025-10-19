@@ -1,29 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect-sso: init at 0.8.1-unstable-2023-08-22
-Date: Sun, 19 Oct 2025 07:32:18 +0000
-Message-ID: <453374.rc2442804661@nixpkgs.nixlore.dev>
-In-Reply-To: <453374.patch.de4a0fb9c821@nixpkgs.nixlore.dev>
-References: <453374@nixpkgs.nixlore.dev> <453374.patch.de4a0fb9c821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.fsrs-helper: init at 24.06.3
+Date: Sun, 19 Oct 2025 07:33:54 +0000
+Message-ID: <453357.rc2442806437@nixpkgs.nixlore.dev>
+In-Reply-To: <453357@nixpkgs.nixlore.dev>
+References: <453357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453374#discussion_r2442804661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453357#discussion_r2442806437
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openconnect-sso/package.nix b/pkgs/by-name/op/openconnect-sso/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/games/anki/addons/fsrs-helper/default.nix b/pkgs/games/anki/addons/fsrs-helper/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +  pythonRelaxDeps = [
-> +    "keyring"
-> +  ];
-> +
-> +  propagatedBuildInputs = [ openconnect ];
-> +
+> +    owner = "open-spaced-repetition";
+> +    repo = "fsrs4anki-helper";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-QoCk+Ppao9oYCJvRleKPmBUivdx9O7oN+HfKbu79CBQ=";
+> +  };
+> +  passthru.updateScript = nix-update-script { };
 > +  meta = {
-> +    changelog = "https://github.com/vlaci/openconnect-sso/blob/master/CHANGELOG.md";
+> +    description = "An Anki add-on that supports Postpone & Advance & Load Balance & Easy Days & Disperse Siblings & Flatten";
 
 ```suggestion
-    changelog = "https://github.com/vlaci/openconnect-sso/blob/${src.rev}/CHANGELOG.md";
+    description = "Anki add-on that supports Postpone & Advance & Load Balance & Easy Days & Disperse Siblings & Flatten";
 ```
