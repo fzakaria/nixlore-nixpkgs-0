@@ -1,24 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcava: add myself to maintainers
-Date: Sun, 19 Oct 2025 21:56:20 +0000
-Message-ID: <453591.rc2443511973@nixpkgs.nixlore.dev>
-In-Reply-To: <453591.patch.c1069c242864@nixpkgs.nixlore.dev>
-References: <453591@nixpkgs.nixlore.dev> <453591.patch.c1069c242864@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 21:56:43 +0000
+Message-ID: <453591.r3354687522@nixpkgs.nixlore.dev>
+In-Reply-To: <453591@nixpkgs.nixlore.dev>
+References: <453591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453591#discussion_r2443511973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453591#pullrequestreview-3354687522
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcava/package.nix b/pkgs/by-name/li/libcava/package.nix
-> @@ -34,5 +35,6 @@ cava.overrideAttrs (old: rec {
->    meta = old.meta // {
->      homepage = "https://github.com/LukashonakV/cava";
->      description = "Fork of CAVA to build it as a shared library";
-> +    maintainers = old.meta.maintainers ++ [ lib.maintainers.perchun ];
+`overrideAttrs` is discouraged:
 
-```suggestion
-    maintainers = [ lib.maintainers.perchun ];
-```
+* https://github.com/NixOS/nixpkgs/pull/421201
