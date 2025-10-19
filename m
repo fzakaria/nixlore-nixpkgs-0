@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: remove dependency on ksh
-Date: Sun, 19 Oct 2025 12:06:57 +0000
-Message-ID: <453514.c3419613656@nixpkgs.nixlore.dev>
-In-Reply-To: <453514@nixpkgs.nixlore.dev>
-References: <453514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckx: fix build with cmake4
+Date: Sun, 19 Oct 2025 12:09:23 +0000
+Message-ID: <453510.c3419615760@nixpkgs.nixlore.dev>
+In-Reply-To: <453510@nixpkgs.nixlore.dev>
+References: <453510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453514#issuecomment-3419613656
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453510#issuecomment-3419615760
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks you @Prince213 for looking into it, it turned out way less critical that i was tought (good news!)
+Regarding gpt4all-cuda -> https://github.com/NixOS/nixpkgs/issues/409674 https://github.com/NixOS/nixpkgs/pull/434165
