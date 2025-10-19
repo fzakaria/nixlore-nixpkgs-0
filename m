@@ -1,21 +1,51 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glauth: 2.3.2 -> 2.4.0
-Date: Sun, 19 Oct 2025 09:23:12 +0000
-Message-ID: <453419.c3419506883@nixpkgs.nixlore.dev>
-In-Reply-To: <453419@nixpkgs.nixlore.dev>
-References: <453419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxotron: fix build issue due to cmake 4
+Date: Sun, 19 Oct 2025 09:23:16 +0000
+Message-ID: <453472.c3419506973@nixpkgs.nixlore.dev>
+In-Reply-To: <453472@nixpkgs.nixlore.dev>
+References: <453472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453419#issuecomment-3419506883
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453472#issuecomment-3419506973
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Changelog: https://github.com/glauth/glauth/releases/tag/v2.4.0
->
-> Also added versionCheckHook and switch to more commonly used finalAttrs structure.
->
-> Using the go work vendor workaround from mattermost package, since building without go workspace fail with some mysterious errors.
+## `nixpkgs-review` result
 
-Can you add this to the commit message please? (Tip: If you start with the commit message, github will copy that text to the PR cover template.)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453472`
+Commit: [`fc95bb3c638781aa062490b837f4cd14892892bf`](https://github.com/NixOS/nixpkgs/commit/fc95bb3c638781aa062490b837f4cd14892892bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc95bb3c638781aa062490b837f4cd14892892bf..pull/453472/head))
+Merge: [`3eaf8d529d635dafc61bb74b06c08e000cd74bba`](https://github.com/NixOS/nixpkgs/commit/3eaf8d529d635dafc61bb74b06c08e000cd74bba)
+
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18628220789
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foxotron
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foxotron
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- foxotron
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- foxotron
