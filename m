@@ -1,31 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mdformat-footnote: fix hash
-Date: Sun, 19 Oct 2025 23:39:11 +0000
-Message-ID: <453648.patch.6442a6f847d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mdformat-footnote: modernize
+Date: Sun, 19 Oct 2025 23:39:12 +0000
+Message-ID: <453648.patch.ab9afce16151@nixpkgs.nixlore.dev>
 In-Reply-To: <453648@nixpkgs.nixlore.dev>
 References: <453648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453648/commits/6442a6f847d63ecb55f094e30f9d541779c860df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453648/commits/ab9afce16151af9de8351cd71623c8e0d012171c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mdformat-footnote/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/mdformat-footnote/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mdformat-footnote/default.nix b/pkgs/development/python-modules/mdformat-footnote/default.nix
-index 2c153dc363d8..8a0c4be8d44c 100644
+index 8a0c4be8d44c..761d5575af85 100644
 --- a/pkgs/development/python-modules/mdformat-footnote/default.nix
 +++ b/pkgs/development/python-modules/mdformat-footnote/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "executablebooks";
-     repo = "mdformat-footnote";
-     tag = "v${version}";
--    hash = "sha256-JVxztVcp60LynacPw8tBrmSfe6Ool8zyK+aYwaKhyiA=";
-+    hash = "sha256-QiekcxKfJGWog8rfSL6VIDHdo7rpw8ftl/dDJpVpdUg=";
+@@ -19,20 +19,20 @@ buildPythonPackage rec {
+     hash = "sha256-QiekcxKfJGWog8rfSL6VIDHdo7rpw8ftl/dDJpVpdUg=";
    };
  
-   nativeBuildInputs = [ flit-core ];
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     mdformat
+     mdit-py-plugins
+   ];
+ 
+   pythonImportsCheck = [ "mdformat_footnote" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Footnote format addition for mdformat";
+     homepage = "https://github.com/executablebooks/mdformat-footnote";
+     changelog = "https://github.com/executablebooks/mdformat-footnote/releases/tag/${src.tag}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ aldoborrero ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aldoborrero ];
+   };
+ }
