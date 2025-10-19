@@ -1,30 +1,32 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ksh: set mainProgram
-Date: Sun, 19 Oct 2025 03:09:20 +0000
-Message-ID: <453409.patch.8a3224679d52@nixpkgs.nixlore.dev>
-In-Reply-To: <453409@nixpkgs.nixlore.dev>
-References: <453409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.castepxbin: 0.3.0 -> 0.3.1
+Date: Sun, 19 Oct 2025 03:11:24 +0000
+Message-ID: <453375.c3419171543@nixpkgs.nixlore.dev>
+In-Reply-To: <453375@nixpkgs.nixlore.dev>
+References: <453375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453409/commits/8a3224679d5286371a3e82a5d6f43aafbd44c642
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453375#issuecomment-3419171543
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ks/ksh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ks/ksh/package.nix b/pkgs/by-name/ks/ksh/package.nix
-index 86f06ae20266..b0780eebc8c1 100644
---- a/pkgs/by-name/ks/ksh/package.nix
-+++ b/pkgs/by-name/ks/ksh/package.nix
-@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/att/ast";
-     license = lib.licenses.cpl10;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-+    mainProgram = "ksh";
-     platforms = lib.platforms.all;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453375`
+Commit: `7e55fdeac9cc18ac5f406345c26563e3caf34548`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.castepxbin
+- python312Packages.castepxbin.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.castepxbin
+- python313Packages.castepxbin.dist
