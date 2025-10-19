@@ -1,15 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: julia
-Date: Sun, 19 Oct 2025 11:09:47 +0000
-Message-ID: <450297.c3419580163@nixpkgs.nixlore.dev>
-In-Reply-To: <450297@nixpkgs.nixlore.dev>
-References: <450297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: switch default to ffmpeg_8
+Date: Sun, 19 Oct 2025 11:22:11 +0000
+Message-ID: <450436.c3419587657@nixpkgs.nixlore.dev>
+In-Reply-To: <450436@nixpkgs.nixlore.dev>
+References: <450436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450297#issuecomment-3419580163
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450436#issuecomment-3419587657
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an open PR to add 1.12: https://github.com/NixOS/nixpkgs/pull/450240 which doesn't suffer from this issue, fyi
+Would like to get this in before the feature freeze. Any issues with this @emilazy and @Atemu, or do any of you think that the breakage would be too big?
