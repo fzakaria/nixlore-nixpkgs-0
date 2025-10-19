@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.uarray: 0.9.2 -> 0.9.3
-Date: Sun, 19 Oct 2025 03:17:36 +0000
-Message-ID: <453410.patch.386e175bbc0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.uarray: add changelog to meta
+Date: Sun, 19 Oct 2025 03:17:37 +0000
+Message-ID: <453410.patch.2f786041ca31@nixpkgs.nixlore.dev>
 In-Reply-To: <453410@nixpkgs.nixlore.dev>
 References: <453410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453410/commits/386e175bbc0cbde3ae14b6a2b14f7f7a488511c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453410/commits/2f786041ca310f7a592c78f3598e8eb054d601d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uarray/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
-index 1c222d6ddce5..b5e9d79c3fa4 100644
+index b5e9d79c3fa4..a9c408e13bac 100644
 --- a/pkgs/development/python-modules/uarray/default.nix
 +++ b/pkgs/development/python-modules/uarray/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "uarray";
--  version = "0.9.2";
-+  version = "0.9.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Quansight-Labs";
-     repo = "uarray";
-     tag = version;
--    hash = "sha256-eCrmmP+9TI+T8Km8MOz0EqseneFwPizlnZloK5yNLcM=";
-+    hash = "sha256-Nog7jvRG/EFf3n3W2DWC7UML5NyrlaaS0ECis5rtCSk=";
+@@ -67,6 +67,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Universal array library";
+     homepage = "https://github.com/Quansight-Labs/uarray";
++    changelog = "https://github.com/Quansight-Labs/uarray/releases/tag/${src.tag}";
+     license = licenses.bsd0;
+     maintainers = [ lib.maintainers.pbsds ];
    };
- 
-   build-system = [
