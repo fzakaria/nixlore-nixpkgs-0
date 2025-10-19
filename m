@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keymap-drawer: init tests
-Date: Sat, 18 Oct 2025 23:09:00 +0000
-Message-ID: <452948.r3353887319@nixpkgs.nixlore.dev>
-In-Reply-To: <452948@nixpkgs.nixlore.dev>
-References: <452948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.2.8 -> 1.2.11
+Date: Sun, 19 Oct 2025 00:05:46 +0000
+Message-ID: <452769.c3419077447@nixpkgs.nixlore.dev>
+In-Reply-To: <452769@nixpkgs.nixlore.dev>
+References: <452769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452948#pullrequestreview-3353887319
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452769#issuecomment-3419077447
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Successfully ran `passthru.tests.ente`... I feel like i pulled the entire world into my nix-store :sweat_smile:
