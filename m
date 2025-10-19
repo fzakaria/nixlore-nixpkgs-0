@@ -1,15 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.autosave: init at 0-unstable-2020-10-22
-Date: Sun, 19 Oct 2025 16:04:21 +0000
-Message-ID: <446778.closed.1760889861@nixpkgs.nixlore.dev>
-In-Reply-To: <446778@nixpkgs.nixlore.dev>
-References: <446778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apprun-cli: 0.3.2 -> 0.5.0
+Date: Sun, 19 Oct 2025 21:42:26 +0000
+Message-ID: <446818.r3354683164@nixpkgs.nixlore.dev>
+In-Reply-To: <446818@nixpkgs.nixlore.dev>
+References: <446818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446778
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446818#pullrequestreview-3354683164
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>
