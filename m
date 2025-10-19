@@ -1,28 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: init at 0-unstable-2025-10-18
-Date: Sun, 19 Oct 2025 20:06:51 +0000
-Message-ID: <453501.rc2443469840@nixpkgs.nixlore.dev>
-In-Reply-To: <453501.rc2443363206@nixpkgs.nixlore.dev>
-References: <453501@nixpkgs.nixlore.dev> <453501.rc2443363206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-open-capture: fix build with cmake4, modernize
+Date: Sun, 19 Oct 2025 20:24:07 +0000
+Message-ID: <453525.c3419932055@nixpkgs.nixlore.dev>
+In-Reply-To: <453525@nixpkgs.nixlore.dev>
+References: <453525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453501#discussion_r2443469840
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453525#issuecomment-3419932055
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  fff-nvim-lib = rustPlatform.buildRustPackage {
-> +    pname = "fff-nvim-lib";
-> +    inherit version src;
-> +
-> +    postPatch = ''
-> +      substituteInPlace $cargoDepsCopy/neo_frizbee*/src/lib.rs \
-> +        --replace-fail "#![feature(avx512_target_feature)]" ""
-> +    '';
+## `nixpkgs-review` result
 
-I had an error, but maybe adding `RUSTC_BOOTSTRAP = 1` solved it.
-Opened https://github.com/NixOS/nixpkgs/pull/453602.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453525`
+Commit: [`57d14289a605a0844aa4aebf61ec135f2979c123`](https://github.com/NixOS/nixpkgs/commit/57d14289a605a0844aa4aebf61ec135f2979c123) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57d14289a605a0844aa4aebf61ec135f2979c123..pull/453525/head))
+Merge: [`a1243fc4d25b216cb26d405f92de7e66f41aeb08`](https://github.com/NixOS/nixpkgs/commit/a1243fc4d25b216cb26d405f92de7e66f41aeb08)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18635126987
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rtabmap
+- zed-open-capture
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rtabmap
+- zed-open-capture
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
