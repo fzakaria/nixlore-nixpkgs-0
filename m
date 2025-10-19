@@ -1,231 +1,256 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] scx.cscheds: switch to make packaging
-Date: Sun, 19 Oct 2025 13:37:59 +0000
-Message-ID: <453541.patch.68f2d23b9a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] scx: remove need for custom update script
+Date: Sun, 19 Oct 2025 13:38:00 +0000
+Message-ID: <453541.patch.286aa47c0681@nixpkgs.nixlore.dev>
 In-Reply-To: <453541@nixpkgs.nixlore.dev>
 References: <453541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453541/commits/68f2d23b9a47ad03c7ded184e1cedf6353be1903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453541/commits/286aa47c0681592bcf7d1d7e66ffee1b2261d03a
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream deprecated meson builds.
+nix-shell maintainers/scripts/update.nix --argstr package scx.rustscheds
 
-This also switches libbpf and bpftool dependencies to nixpkgs provided ones.
-Please report if this causes any issues.
+Should be ran from now on
 ---
- pkgs/os-specific/linux/scx/scx_cscheds.nix    | 82 ++-----------------
- pkgs/os-specific/linux/scx/scx_full.nix       |  2 +-
- pkgs/os-specific/linux/scx/scx_rustscheds.nix |  1 -
- pkgs/os-specific/linux/scx/update.sh          | 20 +----
- pkgs/os-specific/linux/scx/version.json       |  8 --
- 5 files changed, 10 insertions(+), 103 deletions(-)
+ pkgs/os-specific/linux/scx/default.nix        | 39 ++-----------------
+ pkgs/os-specific/linux/scx/scx_cscheds.nix    | 10 +++--
+ pkgs/os-specific/linux/scx/scx_full.nix       |  7 ----
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 34 +++++++++++++---
+ pkgs/os-specific/linux/scx/update.sh          | 39 -------------------
+ pkgs/os-specific/linux/scx/version.json       |  7 ----
+ 6 files changed, 39 insertions(+), 97 deletions(-)
+ delete mode 100755 pkgs/os-specific/linux/scx/update.sh
+ delete mode 100644 pkgs/os-specific/linux/scx/version.json
 
+diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
+index f8d0dbf72f53..2383882a226e 100644
+--- a/pkgs/os-specific/linux/scx/default.nix
++++ b/pkgs/os-specific/linux/scx/default.nix
+@@ -1,41 +1,10 @@
+ {
+   lib,
+   callPackage,
+-  fetchFromGitHub,
+ }:
+-let
+-  scx-common = rec {
+-    versionInfo = lib.importJSON ./version.json;
+ 
+-    inherit (versionInfo.scx) version;
+-
+-    src = fetchFromGitHub {
+-      owner = "sched-ext";
+-      repo = "scx";
+-      tag = "v${versionInfo.scx.version}";
+-      inherit (versionInfo.scx) hash;
+-    };
+-
+-    meta = {
+-      homepage = "https://github.com/sched-ext/scx";
+-      changelog = "https://github.com/sched-ext/scx/releases/tag/v${versionInfo.scx.version}";
+-      license = lib.licenses.gpl2Only;
+-      platforms = lib.platforms.linux;
+-      badPlatforms = [ "aarch64-linux" ];
+-      maintainers = with lib.maintainers; [
+-        johnrtitor
+-        Gliczy
+-      ];
+-    };
+-  };
+-
+-  schedulers = lib.mergeAttrsList [
+-    { cscheds = import ./scx_cscheds.nix; }
+-    { rustscheds = import ./scx_rustscheds.nix; }
+-    { full = import ./scx_full.nix; }
+-  ];
+-in
+-(lib.mapAttrs (name: scheduler: callPackage scheduler { inherit scx-common; }) schedulers)
+-// {
+-  inherit scx-common;
++lib.mapAttrs (name: scheduler: callPackage scheduler { }) {
++  cscheds = import ./scx_cscheds.nix;
++  rustscheds = import ./scx_rustscheds.nix;
++  full = import ./scx_full.nix;
+ }
 diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
-index a487493bad5b..8b59bcb9aab5 100644
+index 8b59bcb9aab5..328710f4831e 100644
 --- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
 +++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
-@@ -1,19 +1,12 @@
- {
--  lib,
-   llvmPackages,
--  fetchFromGitHub,
--  writeShellScript,
--  bash,
--  meson,
--  ninja,
--  jq,
-+  libbpf,
-   pkg-config,
-   bpftools,
+@@ -6,13 +6,13 @@
    elfutils,
    zlib,
    zstd,
-   scx-common,
--  protobuf,
+-  scx-common,
++  scx,
    libseccomp,
  }:
  
-@@ -21,56 +14,17 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
    pname = "scx_cscheds";
-   inherit (scx-common) version src;
+-  inherit (scx-common) version src;
++  inherit (scx.rustscheds) version src;
  
--  # scx needs specific commits of bpftool and libbpf
--  # can be found in meson.build of scx src
--  # grep 'bpftool_commit =' ./meson.build
--  bpftools_src = fetchFromGitHub {
--    owner = "libbpf";
--    repo = "bpftool";
--    inherit (scx-common.versionInfo.bpftool) rev hash;
--    fetchSubmodules = true;
--  };
--  # grep 'libbpf_commit = ' ./meson.build
--  libbpf_src = fetchFromGitHub {
--    owner = "libbpf";
--    repo = "libbpf";
--    inherit (scx-common.versionInfo.libbpf) rev hash;
--    fetchSubmodules = true;
--  };
--
--  # this imitates the fetch_bpftool and fetch_libbpf script in src/meson-scripts
--  fetchBpftool = writeShellScript "fetch_bpftool" ''
--    [ "$2" == '${finalAttrs.bpftools_src.rev}' ] || exit 1
--    cd "$1"
--    cp --no-preserve=mode,owner -r "${finalAttrs.bpftools_src}/" ./bpftool
--  '';
--  fetchLibbpf = writeShellScript "fetch_libbpf" ''
--    [ "$2" == '${finalAttrs.libbpf_src.rev}' ] || exit 1
--    cd "$1"
--    cp --no-preserve=mode,owner -r "${finalAttrs.libbpf_src}/" ./libbpf
--    mkdir -p ./libbpf/src/usr/include
--  '';
--
    postPatch = ''
--    rm meson-scripts/fetch_bpftool meson-scripts/fetch_libbpf
--    patchShebangs ./meson-scripts
--    cp ${finalAttrs.fetchBpftool} meson-scripts/fetch_bpftool
--    cp ${finalAttrs.fetchLibbpf} meson-scripts/fetch_libbpf
--    substituteInPlace ./meson-scripts/build_bpftool \
--      --replace-fail '/bin/bash' '${lib.getExe bash}'
-+    substituteInPlace ./scheds/c/Makefile \
-+      --replace-fail '/usr/local' '${placeholder "out"}'
-   '';
+     substituteInPlace ./scheds/c/Makefile \
+@@ -42,7 +42,11 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [
--    meson
--    ninja
--    jq
-     pkg-config
-     zstd
--    protobuf
--    llvmPackages.libllvm
--  ]
--  ++ bpftools.buildInputs
--  ++ bpftools.nativeBuildInputs;
-+    bpftools
-+    libbpf
-+  ];
- 
-   buildInputs = [
-     elfutils
-@@ -78,34 +32,14 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     libseccomp
-   ];
- 
--  mesonFlags = [
--    (lib.mapAttrsToList lib.mesonEnable {
--      # systemd unit is implemented in the nixos module
--      # upstream systemd files are a hassle to patch
--      "systemd" = false;
--      # not for nix
--      "openrc" = false;
--    })
--    (lib.mapAttrsToList lib.mesonBool {
--      # needed libs are already fetched as FOD
--      "offline" = true;
--      # rust based schedulers are built separately
--      "enable_rust" = false;
--    })
--    # Clang to use when compiling .bpf.c
--    (lib.mesonOption "bpf_clang" (lib.getExe llvmPackages.clang))
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-   ];
- 
-   hardeningDisable = [
--    "stackprotector"
-     "zerocallusedregs"
-   ];
- 
--  outputs = [
--    "bin"
--    "out"
--  ];
--
    doCheck = true;
  
-   meta = scx-common.meta // {
+-  meta = scx-common.meta // {
++  passthru = {
++    inherit (scx.rustscheds.passthru) tests;
++  };
++
++  meta = scx.rustscheds.meta // {
+     description = "Sched-ext C userspace schedulers";
+     longDescription = ''
+       This includes C based schedulers such as scx_central, scx_flatcg,
 diff --git a/pkgs/os-specific/linux/scx/scx_full.nix b/pkgs/os-specific/linux/scx/scx_full.nix
-index f47e92e8b96e..c7a2a86e5329 100644
+index c7a2a86e5329..17797c6f3309 100644
 --- a/pkgs/os-specific/linux/scx/scx_full.nix
 +++ b/pkgs/os-specific/linux/scx/scx_full.nix
-@@ -8,7 +8,7 @@
+@@ -1,9 +1,6 @@
+ {
+   lib,
+-  stdenv,
+-  scx-common,
+   scx,
+-  nixosTests,
+ }:
  scx.cscheds.overrideAttrs (oldAttrs: {
    pname = "scx_full";
-   postInstall = (oldAttrs.postInstall or "") + ''
--    cp ${scx.rustscheds}/bin/* ${placeholder "bin"}/bin/
-+    cp ${lib.getBin scx.rustscheds}/bin/* ${placeholder "out"}/bin/
+@@ -11,10 +8,6 @@ scx.cscheds.overrideAttrs (oldAttrs: {
+     cp ${lib.getBin scx.rustscheds}/bin/* ${placeholder "out"}/bin/
    '';
  
-   passthru.tests.basic = nixosTests.scx;
+-  passthru.tests.basic = nixosTests.scx;
+-
+-  passthru.updateScript.command = ./update.sh;
+-
+   meta = oldAttrs.meta // {
+     description = "Sched-ext C and Rust userspace schedulers";
+     longDescription = ''
 diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index c43bfee59861..3aca28e3812f 100644
+index 3aca28e3812f..f39b001c3e34 100644
 --- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
 +++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -39,7 +39,6 @@ rustPlatform.buildRustPackage {
-   };
+@@ -6,15 +6,24 @@
+   elfutils,
+   zlib,
+   zstd,
+-  scx-common,
++  fetchFromGitHub,
+   protobuf,
+   libseccomp,
++  nix-update-script,
++  nixosTests,
+ }:
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "scx_rustscheds";
+-  inherit (scx-common) version src;
++  version = "1.0.17";
  
-   hardeningDisable = [
--    "stackprotector"
-     "zerocallusedregs"
+-  inherit (scx-common.versionInfo.scx) cargoHash;
++  src = fetchFromGitHub {
++    owner = "sched-ext";
++    repo = "scx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UhFHT8cSrdjhSqjj4qFzn5UvfPOLPwrBh1ytL2gFhzU=";
++  };
++
++  cargoHash = "sha256-yQM2zx1IzGjegwLK4epsluWl8m5RSP3jB00Lpd8+TLE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -52,7 +61,10 @@ rustPlatform.buildRustPackage {
+     "--skip=proc_data::tests::test_thread_operations"
    ];
  
+-  meta = scx-common.meta // {
++  passthru.tests.basic = nixosTests.scx;
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "Sched-ext Rust userspace schedulers";
+     longDescription = ''
+       This includes Rust based schedulers such as
+@@ -63,5 +75,15 @@ rustPlatform.buildRustPackage {
+       It is recommended to use the latest kernel for the best compatibility.
+       :::
+     '';
++
++    homepage = "https://github.com/sched-ext/scx";
++    changelog = "https://github.com/sched-ext/scx/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    badPlatforms = [ "aarch64-linux" ];
++    maintainers = with lib.maintainers; [
++      johnrtitor
++      Gliczy
++    ];
+   };
+-}
++})
 diff --git a/pkgs/os-specific/linux/scx/update.sh b/pkgs/os-specific/linux/scx/update.sh
-index dd516aebaefd..f76c4c4fa78f 100755
+deleted file mode 100755
+index f76c4c4fa78f..000000000000
 --- a/pkgs/os-specific/linux/scx/update.sh
-+++ b/pkgs/os-specific/linux/scx/update.sh
-@@ -18,32 +18,14 @@ fi
- 
- latestHash=$(nix-prefetch-git https://github.com/sched-ext/scx.git --rev refs/tags/v$latestVer --quiet | jq -r .hash)
- 
--tmp=$(mktemp -d)
--trap 'rm -rf -- "${tmp}"' EXIT
++++ /dev/null
+@@ -1,39 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p coreutils moreutils curl jq nix-prefetch-git cargo gnugrep gawk nix
+-# shellcheck shell=bash
 -
--git clone --depth 1 --branch "v$latestVer" https://github.com/sched-ext/scx.git "$tmp/scx"
+-# You must run it from the root directory of a nixpkgs repo checkout
 -
--pushd "$tmp/scx"
+-set -euo pipefail
 -
--bpftoolRev=$(grep 'bpftool_commit =' ./meson.build | awk -F"'" '{print $2}')
--bpftoolHash=$(nix-prefetch-git https://github.com/libbpf/bpftool.git --rev $bpftoolRev --fetch-submodules --quiet | jq -r .hash)
+-versionJson="$(realpath "./pkgs/os-specific/linux/scx/version.json")"
+-nixFolder="$(dirname "$versionJson")"
 -
--libbpfRev=$(grep 'libbpf_commit =' ./meson.build | awk -F"'" '{print $2}')
--libbpfHash=$(nix-prefetch-git https://github.com/libbpf/libbpf.git --rev $libbpfRev --fetch-submodules --quiet | jq -r .hash)
+-localVer=$(jq -r .scx.version <$versionJson)
+-latestVer=$(curl -s https://api.github.com/repos/sched-ext/scx/releases/latest | jq -r .tag_name | sed 's/v//g')
 -
- jq \
-   --arg latestVer "$latestVer" --arg latestHash "$latestHash" \
--  --arg bpftoolRev "$bpftoolRev" --arg bpftoolHash "$bpftoolHash" \
--  --arg libbpfRev "$libbpfRev" --arg libbpfHash "$libbpfHash" \
--  ".scx.version = \$latestVer | .scx.hash = \$latestHash |\
--  .bpftool.rev = \$bpftoolRev | .bpftool.hash = \$bpftoolHash |\
--  .libbpf.rev = \$libbpfRev | .libbpf.hash = \$libbpfHash" \
-+  ".scx.version = \$latestVer | .scx.hash = \$latestHash" \
-   "$versionJson" | sponge $versionJson
- 
- echo "scx: $localVer -> $latestVer"
- 
- echo "Updating cargoHash. This may take a while..."
--popd
- cargoHash=$((nix-build --attr scx.rustscheds 2>&1 || true) | awk '/got/{print $2}')
- 
- if [ -z "$cargoHash" ]; then
+-if [ "$localVer" == "$latestVer" ]; then
+-  exit 0
+-fi
+-
+-latestHash=$(nix-prefetch-git https://github.com/sched-ext/scx.git --rev refs/tags/v$latestVer --quiet | jq -r .hash)
+-
+-jq \
+-  --arg latestVer "$latestVer" --arg latestHash "$latestHash" \
+-  ".scx.version = \$latestVer | .scx.hash = \$latestHash" \
+-  "$versionJson" | sponge $versionJson
+-
+-echo "scx: $localVer -> $latestVer"
+-
+-echo "Updating cargoHash. This may take a while..."
+-cargoHash=$((nix-build --attr scx.rustscheds 2>&1 || true) | awk '/got/{print $2}')
+-
+-if [ -z "$cargoHash" ]; then
+-  echo "Failed to get cargoHash, please update it manually"
+-  exit 0
+-fi
+-
+-jq \
+-  --arg cargoHash "$cargoHash" \
+-  ".scx.cargoHash = \$cargoHash" \
+-  "$versionJson" | sponge $versionJson
 diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
-index f655beec2bb9..f9334629755c 100644
+deleted file mode 100644
+index f9334629755c..000000000000
 --- a/pkgs/os-specific/linux/scx/version.json
-+++ b/pkgs/os-specific/linux/scx/version.json
-@@ -3,13 +3,5 @@
-     "version": "1.0.17",
-     "hash": "sha256-UhFHT8cSrdjhSqjj4qFzn5UvfPOLPwrBh1ytL2gFhzU=",
-     "cargoHash": "sha256-yQM2zx1IzGjegwLK4epsluWl8m5RSP3jB00Lpd8+TLE="
--  },
--  "bpftool": {
--    "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",
--    "hash": "sha256-ZZly6csVWOmtLmld1fhSDUqyRgZx2gSMGXTaSASGv7c="
--  },
--  "libbpf": {
--    "rev": "b4fa3e39a77fd65574fb5f899486795fc3d89bd9",
--    "hash": "sha256-wlymVgcLlGCUOC92CkYU6QZZnqx8nidSfhr1pTiS8aM="
-   }
- }
++++ /dev/null
+@@ -1,7 +0,0 @@
+-{
+-  "scx": {
+-    "version": "1.0.17",
+-    "hash": "sha256-UhFHT8cSrdjhSqjj4qFzn5UvfPOLPwrBh1ytL2gFhzU=",
+-    "cargoHash": "sha256-yQM2zx1IzGjegwLK4epsluWl8m5RSP3jB00Lpd8+TLE="
+-  }
+-}
