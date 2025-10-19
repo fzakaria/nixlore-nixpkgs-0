@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-config-6.18-rc1
-Date: Sun, 19 Oct 2025 10:26:20 +0000
-Message-ID: <453251.c3419556404@nixpkgs.nixlore.dev>
-In-Reply-To: <453251@nixpkgs.nixlore.dev>
-References: <453251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reflex-hosting-cli: 0.1.56 -> 0.1.57
+Date: Sun, 19 Oct 2025 10:27:28 +0000
+Message-ID: <453469.merged.1760869648@nixpkgs.nixlore.dev>
+In-Reply-To: <453469@nixpkgs.nixlore.dev>
+References: <453469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453251#issuecomment-3419556404
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Later today, probably.
+Merged into master as b50127d73b10a10aa805222a892c83e65e8e0bb3.
