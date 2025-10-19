@@ -1,17 +1,19 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: allow spaces in pathsToLink
-Date: Sat, 18 Oct 2025 22:49:16 +0000
-Message-ID: <451871.c3419000698@nixpkgs.nixlore.dev>
-In-Reply-To: <451871@nixpkgs.nixlore.dev>
-References: <451871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] systemd: various improvements
+Date: Sun, 19 Oct 2025 00:04:45 +0000
+Message-ID: <451781.c3419076713@nixpkgs.nixlore.dev>
+In-Reply-To: <451781@nixpkgs.nixlore.dev>
+References: <451781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451871#issuecomment-3419000698
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451781#issuecomment-3419076713
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good to me. There’s a potential overriding pitfall if someone is monkey‐patching `pathsToLink`, but that doesn’t seem like a big deal. `finalAttrs` would fix it, but not sure if `runCommand` supports that.
+Fixed an issue where bcache-tools wouldn't build because the udevCheckHook failed. udevCheckHook depends on systemdMinimal and bcache-tools uses the kmod builtin from udev (which is only compiled into systemd when `withKmod = true`). Thus we currently cannot exclude kmod from systemdMinimal.
 
-you cant really patch pathsToLink as its kinda recursively defined and causes mass rebuilds no matter what u to do it
+We should probably change the udevCheckHook to use a full systemd and just exclude the check from bcache-tools (otherwise we have an infinite recursion).
+
+This is another classic instance where build-time checks make managing dependencies more difficult than it should be. One more reason to finally exclude the check phases from the "normal" derivation and build them as separate derivations.
