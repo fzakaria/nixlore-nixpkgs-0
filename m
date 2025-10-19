@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2025-09-22 -> 0-unstable-2025-10-01
-Date: Sun, 19 Oct 2025 22:09:11 +0000
-Message-ID: <453601.merged.1760911751@nixpkgs.nixlore.dev>
-In-Reply-To: <453601@nixpkgs.nixlore.dev>
-References: <453601@nixpkgs.nixlore.dev>
+Subject: Re: evcc: setting git commit breaks the link to release notes
+Date: Sun, 19 Oct 2025 22:09:53 +0000
+Message-ID: <453624.c3419999352@nixpkgs.nixlore.dev>
+In-Reply-To: <453624@nixpkgs.nixlore.dev>
+References: <453624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453601
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453624#issuecomment-3419999352
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c94b6a8e2f8cdecd35e8078c265504951eca029.
+What I'm suggesting is that we wouldn't specify the git reference at all, kind-of like what upstream release process does for their non-nightly versions.
+
+See diff between https://github.com/evcc-io/evcc/blob/master/.goreleaser-nightly.yml and https://github.com/evcc-io/evcc/blob/master/.goreleaser.yml.
+
+But I don't have resources to test this right now. I just skimmed the code and it seems like it should work (the UI prefers `GitCommit` over `Version` if its available.)
