@@ -1,22 +1,15 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] webkitgtk_4_0: drop
-Date: Sun, 19 Oct 2025 18:30:18 +0000
-Message-ID: <450065.rc2443433146@nixpkgs.nixlore.dev>
-In-Reply-To: <450065.rc2441798674@nixpkgs.nixlore.dev>
-References: <450065@nixpkgs.nixlore.dev> <450065.rc2441798674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
+Date: Sun, 19 Oct 2025 22:05:36 +0000
+Message-ID: <450240.c3419995626@nixpkgs.nixlore.dev>
+In-Reply-To: <450240@nixpkgs.nixlore.dev>
+References: <450240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450065#discussion_r2443433146
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3419995626
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/desktop-postflop/package.nix b/pkgs/by-name/de/desktop-postflop/package.nix
-> @@ -8,7 +8,6 @@
->    pkg-config,
->    gtk3,
->    libsoup_2_4,
-> -  webkitgtk_4_0,
-
-fwiw, this was just fixed in nixfmt. It should be fine on the next release
+Same regression on aarch64-darwin.
