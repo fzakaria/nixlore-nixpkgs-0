@@ -1,27 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] duckmarines: build from source, add love 11 support, move to by-name, fix license
-Date: Sun, 19 Oct 2025 17:29:02 +0000
-Message-ID: <447796.rc2443409125@nixpkgs.nixlore.dev>
-In-Reply-To: <447796.rc2443395511@nixpkgs.nixlore.dev>
-References: <447796@nixpkgs.nixlore.dev> <447796.rc2443395511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unified-memory-framework: init at 1.0.3
+Date: Sun, 19 Oct 2025 19:45:02 +0000
+Message-ID: <447643.rc2443461560@nixpkgs.nixlore.dev>
+In-Reply-To: <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
+References: <447643@nixpkgs.nixlore.dev> <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796#discussion_r2443409125
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643#discussion_r2443461560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duckmarines/love-11-support.patch b/pkgs/by-name/du/duckmarines/love-11-support.patch
-> @@ -0,0 +1,842 @@
+> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+> @@ -0,0 +1,165 @@
 > [...]
-> +Date: Sat, 1 Jun 2019 00:39:11 +0100
-> +Subject: [PATCH 1/4] updated setColor and getInfo
+> +    # Flaky
+> +    "test_provider_file_memory_ipc"
+> +  ];
 > +
-> +---
-> + conf.lua                           |   2 +-
-> + configuration.lua                  |   2 +-
-> + main.lua                           |   2 +-
-> + menu.lua                           |  10 +++++-----
+> +  meta = {
+> +    homepage = "https://github.com/oneapi-src/unified-memory-framework";
+> +    changelog = "https://github.com/oneapi-src/unified-memory-framework/releases/tag/v${finalAttrs.version}";
+> +    longDescription = ''
 
-It's not merged yet: https://github.com/SimonLarsen/duckmarines/pull/18
+description should always be set together with longDescription.
