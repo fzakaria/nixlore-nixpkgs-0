@@ -1,15 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbspy: 0.34.0 -> 0.38.0
-Date: Sun, 19 Oct 2025 09:54:04 +0000
-Message-ID: <453136.merged.1760867644@nixpkgs.nixlore.dev>
-In-Reply-To: <453136@nixpkgs.nixlore.dev>
-References: <453136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.asyncprawcore: 2.4.0 -> 3.0.2, python3Packages.asyncpraw: 7.8.1 -> 7.8.1-unstable-2025-10-08
+Date: Sun, 19 Oct 2025 10:17:14 +0000
+Message-ID: <453140.r3354462060@nixpkgs.nixlore.dev>
+In-Reply-To: <453140@nixpkgs.nixlore.dev>
+References: <453140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453136
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453140#pullrequestreview-3354462060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d0d6ae63834a7c382ef836bdfdfb60c722bfc04.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
