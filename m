@@ -1,68 +1,41 @@
-From: "Pui Yong Qing" <puiyongqing@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psycopg2: 2.9.10 -> 2.9.11 release note: https://github.com/psycopg/psycopg2/releases/tag/2.9.11
-Date: Sun, 19 Oct 2025 09:56:10 +0000
-Message-ID: <453489.patch.a6295b2ef04e@nixpkgs.nixlore.dev>
-In-Reply-To: <453489@nixpkgs.nixlore.dev>
-References: <453489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/README: clarify active committer role for browsers
+Date: Sun, 19 Oct 2025 09:56:41 +0000
+Message-ID: <453490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453489/commits/a6295b2ef04e79db51b338955784b76c36927860
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453490
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psycopg2/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+A small carification of what "active committer" actually means for security-critical, fast-moving packages.
 
-diff --git a/pkgs/development/python-modules/psycopg2/default.nix b/pkgs/development/python-modules/psycopg2/default.nix
-index cbc3923dd126..d04c9c410792 100644
---- a/pkgs/development/python-modules/psycopg2/default.nix
-+++ b/pkgs/development/python-modules/psycopg2/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-   isPyPy,
-   fetchPypi,
-   libpq,
-@@ -12,16 +11,17 @@
-   sphinxHook,
-   sphinx-better-theme,
-   buildPackages,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "psycopg2";
--  version = "2.9.10";
--  format = "setuptools";
-+  version = "2.9.11";
-+  pyproject = true;
- 
-   # Extension modules don't work well with PyPy. Use psycopg2cffi instead.
-   # c.f. https://github.com/NixOS/nixpkgs/pull/104151#issuecomment-729750892
--  disabled = pythonOlder "3.6" || isPyPy;
-+  disabled = isPyPy;
- 
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EuwLQLAnP5UpYjPodQRBM5KY5qVy9wOdpbJg48i2DhE=";
-+    hash = "sha256-lk0xyvco4hfGl/936mnCughl+kHsILsA8Jd+Yv3MUuM=";
-   };
- 
-   postPatch = ''
-@@ -44,6 +44,7 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     sphinxHook
-     sphinx-better-theme
-+    setuptools
-   ];
- 
-   buildInputs = [ libpq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ openssl ];
+Resolves https://github.com/NixOS/nixpkgs/issues/439236#issuecomment-3242933835.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453490
+base-commit: 6d0d6ae63834a7c382ef836bdfdfb60c722bfc04
