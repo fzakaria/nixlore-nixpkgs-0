@@ -1,99 +1,57 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't see this, I'll close soon. Only a test of nixpkgs-review
-Date: Sun, 19 Oct 2025 16:28:24 +0000
-Message-ID: <453556.c3419785435@nixpkgs.nixlore.dev>
-In-Reply-To: <453556@nixpkgs.nixlore.dev>
-References: <453556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
+Date: Sun, 19 Oct 2025 16:31:44 +0000
+Message-ID: <453557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453556#issuecomment-3419785435
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The idea is to have suid-less login. Does not currently build on musl, due to musl missing some thread-safe variants of functions for user database things.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Upstream repository: https://github.com/thkukuk/pwaccess
 
-Command: `nixpkgs-review pr 453556`
-Commit: [`78cc11c666b7c9aeab0b82320c3c3c815c920f03`](https://github.com/NixOS/nixpkgs/commit/78cc11c666b7c9aeab0b82320c3c3c815c920f03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78cc11c666b7c9aeab0b82320c3c3c815c920f03..pull/453556/head))
-Merge: [`b4f92ec8454e27bc8e4cc8dd4d53ee5abc0b956f`](https://github.com/NixOS/nixpkgs/commit/b4f92ec8454e27bc8e4cc8dd4d53ee5abc0b956f)
+## Things done
 
-Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18632987713
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- comodoro
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- comodoro
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- comodoro
-
----
-
-Error logs: `x86_64-darwin`
-
-comodoro
-<pre>
-  cargo:warning=      |  ~~~~~~~^
-
-  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2WD5QDAT5Q5GQ/CoreServices-3TG98OEH4AQQP.pcm&#x27;: &#x27;No such file or directory&#x27;
-
-  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2WD5QDAT5Q5GQ/Foundation-3PRTYFIXGB0J6.pcm&#x27;: &#x27;No such file or directory&#x27;
-
-  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/2WD5QDAT5Q5GQ/ObjectiveC-31BR488XSA0EB.pcm&#x27;: &#x27;No such file or directory&#x27;
-
-  cargo:warning=5 errors generated.
-
-  exit status: 1
-
-  --- stderr
-
-  error occurred: Command env -u IPHONEOS_DEPLOYMENT_TARGET &quot;/nix/store/lm587kamzj0dkk3118i5gncn2jwl4rab-clang-wrapper-21.1.1/bin/cc&quot; &quot;-O3&quot; &quot;-ffunction-sections&quot; &quot;-fdata-sections&quot; &quot;-fPIC&quot; &quot;-m64&quot; &quot;-arch&quot; &quot;x86_64&quot; &quot;-Wall&quot; &quot;-Wextra&quot; &quot;-fmodules&quot; &quot;-Wno-deprecated-declarations&quot; &quot;-mmacos-version-min=11.3&quot; &quot;-o&quot; &quot;/nix/build/nix-8926-3342452480/source/target/x86_64-apple-darwin/release/build/mac-notification-sys-a0a4783aeca74377/out/objc/notify.o&quot; &quot;-c&quot; &quot;objc/notify.m&quot; with args &quot;cc&quot; did not execute successfully (status code exit status: 1).
-
-warning: build failed, waiting for other jobs to finish...</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- comodoro
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-comodoro
-<pre>
-  cargo:warning=      |  ~~~~~~~^
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/DLRF112UHFZI/CoreServices-1AT71LDEM22P3.pcm&#x27;: &#x27;No such file or directory&#x27;
-
-  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/DLRF112UHFZI/Foundation-2XXH82F79KP4C.pcm&#x27;: &#x27;No such file or directory&#x27;
-
-  cargo:warning=error: unable to open output file &#x27;/homeless-shelter/.cache/clang/ModuleCache/DLRF112UHFZI/ObjectiveC-38UNNGHFIHXX6.pcm&#x27;: &#x27;No such file or directory&#x27;
-
-  cargo:warning=5 errors generated.
-
-  exit status: 1
-
-  --- stderr
-
-  error occurred: Command env -u IPHONEOS_DEPLOYMENT_TARGET &quot;/nix/store/l58v977vq4qy58m1bw60bzrpkywizz2b-clang-wrapper-21.1.1/bin/cc&quot; &quot;-O3&quot; &quot;-ffunction-sections&quot; &quot;-fdata-sections&quot; &quot;-fPIC&quot; &quot;-arch&quot; &quot;arm64&quot; &quot;-Wall&quot; &quot;-Wextra&quot; &quot;-fmodules&quot; &quot;-Wno-deprecated-declarations&quot; &quot;-mmacos-version-min=11.3&quot; &quot;-o&quot; &quot;/nix/build/nix-44737-553849068/source/target/aarch64-apple-darwin/release/build/mac-notification-sys-6d54f4d65c66a874/out/objc/notify.o&quot; &quot;-c&quot; &quot;objc/notify.m&quot; with args &quot;cc&quot; did not execute successfully (status code exit status: 1).
-
-warning: build failed, waiting for other jobs to finish...</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453557
+base-commit: 4a0f1216885f43e1107b4cff124aafb16c07e80e
