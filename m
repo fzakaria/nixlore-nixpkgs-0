@@ -1,15 +1,16 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: microsoft-edge: no active committer in meta.maintainers
-Date: Sat, 18 Oct 2025 21:37:41 +0000
-Message-ID: <439236.c3418839579@nixpkgs.nixlore.dev>
-In-Reply-To: <439236@nixpkgs.nixlore.dev>
-References: <439236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.domainslib: 0.5.1 -> 0.5.2
+Date: Sun, 19 Oct 2025 05:25:07 +0000
+Message-ID: <439445.c3419228273@nixpkgs.nixlore.dev>
+In-Reply-To: <439445@nixpkgs.nixlore.dev>
+References: <439445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439236#issuecomment-3418839579
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439445#issuecomment-3419228273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to @ulrikstrid for the great work reviewing and merging without delay now, I guess we can close this issue?
+The diff for the temporary merge commit a7b7465a74ebff1efcd6982c5238f6896e766864 is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
