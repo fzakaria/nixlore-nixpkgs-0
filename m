@@ -1,41 +1,101 @@
-From: "Andrew Zah" <zah@andrewzah.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galario: fix build issue related to cmake 4.
-Date: Sun, 19 Oct 2025 09:13:09 +0000
-Message-ID: <453473.patch.985946b91261@nixpkgs.nixlore.dev>
-In-Reply-To: <453473@nixpkgs.nixlore.dev>
-References: <453473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foma: 0.10.0alpha-unstable-2024-03-13 -> 0.10.0alpha-unstable-2025-09-10
+Date: Sun, 19 Oct 2025 09:15:10 +0000
+Message-ID: <453466.c3419490889@nixpkgs.nixlore.dev>
+In-Reply-To: <453466@nixpkgs.nixlore.dev>
+References: <453466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453473/commits/985946b91261a5acd0cbe1ab7fab963e9b611645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453466#issuecomment-3419490889
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* As noted in https://github.com/NixOS/nixpkgs/issues/445447.
----
- pkgs/by-name/ga/galario/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/galario/package.nix b/pkgs/by-name/ga/galario/package.nix
-index 7dcfafe08f3e..6b6a54c61d6f 100644
---- a/pkgs/by-name/ga/galario/package.nix
-+++ b/pkgs/by-name/ga/galario/package.nix
-@@ -10,7 +10,6 @@
-   pythonPackages ? null,
-   llvmPackages,
- }:
--
- let
-   # CMake recipes are needed to build galario
-   # Build process would usually download them
-@@ -50,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace python/utils.py \
-       --replace-fail "trapz" "trapezoid" \
-       --replace-fail "np.int" "int"
-+
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
-   nativeCheckInputs = lib.optionals enablePython [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453466`
+Commit: [`6a5410fd1cf18318a2261866eef3f25c64957ce2`](https://github.com/NixOS/nixpkgs/commit/6a5410fd1cf18318a2261866eef3f25c64957ce2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a5410fd1cf18318a2261866eef3f25c64957ce2..pull/453466/head))
+Merge: [`35ffebf5cf370832cd4be41bea542aed847ef9e8`](https://github.com/NixOS/nixpkgs/commit/35ffebf5cf370832cd4be41bea542aed847ef9e8)
+
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18628065843
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- foma
+- foma.dev
+- haskellPackages.foma
+- haskellPackages.foma.doc
+- hfst
+- omorfi
+- python312Packages.hfst
+- python312Packages.hfst.dist
+- python312Packages.omorfi
+- python312Packages.omorfi.dist
+- python313Packages.hfst
+- python313Packages.hfst.dist
+- python313Packages.omorfi
+- python313Packages.omorfi.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- foma
+- foma.dev
+- haskellPackages.foma
+- haskellPackages.foma.doc
+- hfst
+- omorfi
+- python312Packages.hfst
+- python312Packages.hfst.dist
+- python312Packages.omorfi
+- python312Packages.omorfi.dist
+- python313Packages.hfst
+- python313Packages.hfst.dist
+- python313Packages.omorfi
+- python313Packages.omorfi.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 13 packages built:
+
+- foma
+- foma.dev
+- haskellPackages.foma
+- haskellPackages.foma.doc
+- hfst
+- python312Packages.hfst
+- python312Packages.hfst.dist
+- python312Packages.omorfi
+- python312Packages.omorfi.dist
+- python313Packages.hfst
+- python313Packages.hfst.dist
+- python313Packages.omorfi
+- python313Packages.omorfi.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 13 packages built:
+
+- foma
+- foma.dev
+- haskellPackages.foma
+- haskellPackages.foma.doc
+- hfst
+- python312Packages.hfst
+- python312Packages.hfst.dist
+- python312Packages.omorfi
+- python312Packages.omorfi.dist
+- python313Packages.hfst
+- python313Packages.hfst.dist
+- python313Packages.omorfi
+- python313Packages.omorfi.dist
