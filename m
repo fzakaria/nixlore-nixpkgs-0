@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opkssh: init service
-Date: Thu, 16 Oct 2025 20:59:59 +0000
-Message-ID: <426493.merged.1760648399@nixpkgs.nixlore.dev>
-In-Reply-To: <426493@nixpkgs.nixlore.dev>
-References: <426493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitsi-meet: 1.0.8043 -> 1.0.8792, from GitHub
+Date: Sun, 19 Oct 2025 22:01:54 +0000
+Message-ID: <426541.c3419992301@nixpkgs.nixlore.dev>
+In-Reply-To: <426541@nixpkgs.nixlore.dev>
+References: <426541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426541#issuecomment-3419992301
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 169209844b8216de2ea73448c936ff2442ba686b.
+Jitsi-meet is stuck on some version from 2024-07.
+
+Can any maintainer please speak up, even just if to drop maintainership?
