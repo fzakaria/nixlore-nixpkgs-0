@@ -1,79 +1,55 @@
-From: "Andrew Zah" <zah@andrewzah.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulip-term: 0.7.0 -> 0.7.0-unstable-2025-05-19
-Date: Sun, 19 Oct 2025 17:38:54 +0000
-Message-ID: <453570.patch.ef69a993d6eb@nixpkgs.nixlore.dev>
-In-Reply-To: <453570@nixpkgs.nixlore.dev>
-References: <453570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chow-tape-model: fix build with cmake 4
+Date: Sun, 19 Oct 2025 17:42:58 +0000
+Message-ID: <453571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453570/commits/ef69a993d6eb393b3c9ff6540803d93fee0a8d36
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453571
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build and brings in updates, since 0.7.0 released in
-2022.
----
- pkgs/by-name/zu/zulip-term/package.nix | 27 +++++++++++++++++++++-----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+Tracking issue #445447
 
-diff --git a/pkgs/by-name/zu/zulip-term/package.nix b/pkgs/by-name/zu/zulip-term/package.nix
-index ee4103805ed4..91dd61297ad7 100644
---- a/pkgs/by-name/zu/zulip-term/package.nix
-+++ b/pkgs/by-name/zu/zulip-term/package.nix
-@@ -29,25 +29,35 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "zulip-term";
--  version = "0.7.0";
-+  version = "0.7.0-unstable-2025-05-19";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zulip";
-     repo = "zulip-terminal";
--    rev = "refs/tags/${version}";
--    hash = "sha256-ZouUU4p1FSGMxPuzDo5P971R+rDXpBdJn2MqvkJO+Fw=";
-+    rev = "8e5c0357c8746df64ac427d5db3d2cb0f002f975";
-+    hash = "sha256-DW3GZ1hY/wZ6P/djPUlAvNIFcBV994FLJ3aiPfDVUBM=";
-   };
- 
-   patches = [
-     ./pytest-executable-name.patch
-   ];
- 
--  nativeBuildInputs = with py.pkgs; [
-+  build-system = with py.pkgs; [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = with py.pkgs; [
-+  pythonRelaxDeps = [
-+    # zulip-term sets these versions for compat with python 3.6/3.7
-+    "lxml"
-+    "pygments"
-+    "typing_extensions"
-+    "tzlocal"
-+    "urwid_readline"
-+    "zulip"
-+  ];
-+
-+  dependencies = with py.pkgs; [
-     beautifulsoup4
-     lxml
-     pygments
-@@ -70,6 +80,13 @@ buildPythonApplication rec {
-     pytest-mock
-   ]);
- 
-+  disabledTests = [
-+    # these break the build but don't seem to affect
-+    # the application at all
-+    "test_soup2markup"
-+    "test_main_help"
-+  ];
-+
-   makeWrapperArgs = [
-     "--prefix"
-     "PATH"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453571
+base-commit: 773d463d37341ffc8bd05a704156e87b195173be
