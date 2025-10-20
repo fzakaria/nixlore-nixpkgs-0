@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nnd: 0.51 -> 0.53
-Date: Mon, 20 Oct 2025 18:14:49 +0000
-Message-ID: <453078.merged.1760984089@nixpkgs.nixlore.dev>
-In-Reply-To: <453078@nixpkgs.nixlore.dev>
-References: <453078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vangers: fix cmake 4 build, modernize
+Date: Mon, 20 Oct 2025 19:10:56 +0000
+Message-ID: <453122.r3357611561@nixpkgs.nixlore.dev>
+In-Reply-To: <453122@nixpkgs.nixlore.dev>
+References: <453122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453078
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453122#pullrequestreview-3357611561
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 032d5795345c8684a6fed8fa4c2b48e40340ffd3.
+Approved.
+
+Reviewed-by: 3JlOy-PYCCKUi <3JlOy-PYCCKUi@users.noreply.github.com>
