@@ -1,140 +1,174 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
-Date: Mon, 20 Oct 2025 19:23:46 +0000
-Message-ID: <453957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-22
+Date: Mon, 20 Oct 2025 19:23:47 +0000
+Message-ID: <453957.patch.9fc34132c439@nixpkgs.nixlore.dev>
+In-Reply-To: <453957@nixpkgs.nixlore.dev>
+References: <453957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957/commits/9fc34132c4393ca387816d8a38e747219063be0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempt to update and unbreak servo, but it currently fails to build `mozjs_sys`, because their `build.rs` calls `cargo metadata` which fails, because it requires the `libz-rs`, but servo has locked with `libz-sys` instead.
+https://github.com/servo/servo/compare/e6b604a276959c218591b463f5b3b2ec8c3bcaec...efc8c0f6647e542e35bac732585bc3aef6578028
 
-- `mozjs-sys`, a dependency of `mozjs`, gets locked with `libz-sys` in https://github.com/servo/servo/blob/e6b604a276959c218591b463f5b3b2ec8c3bcaec/Cargo.lock
-- The call to `cargo metadata` in https://github.com/servo/mozjs/blob/c37cfc3a84006ece60a191a0b8663b22f9b1d401/mozjs-sys/build.rs#L143 fails with
-```
-servo> warning: mozjs_sys@0.140.0-6: Failed to link pre-built archive by No such file or directory (os error 2). Building from source instead.
-servo> error: failed to run custom build command for `mozjs_sys v0.140.0-6 (https://github.com/servo/mozjs#bbbbf315)`
-servo> 
-servo> Caused by:
-servo>   process didn't exit successfully: `/build/source/target/release/build/mozjs_sys-e7bdff826a329509/build-script-build` (exit status: 101)
-servo>   --- stdout
-servo>   cargo:warning=Failed to link pre-built archive by No such file or directory (os error 2). Building from source instead.
-servo>   cargo:rerun-if-env-changed=AR_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=AR_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_AR
-servo>   cargo:rerun-if-env-changed=AR
-servo>   cargo:rerun-if-env-changed=AS_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=AS_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_AS
-servo>   cargo:rerun-if-env-changed=AS
-servo>   cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CC
-servo>   cargo:rerun-if-env-changed=CC
-servo>   cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CFLAGS
-servo>   cargo:rerun-if-env-changed=CFLAGS
-servo>   cargo:rerun-if-env-changed=CLANGFLAGS_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CLANGFLAGS_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CLANGFLAGS
-servo>   cargo:rerun-if-env-changed=CLANGFLAGS
-servo>   cargo:rerun-if-env-changed=CPP_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CPP_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CPP
-servo>   cargo:rerun-if-env-changed=CPP
-servo>   cargo:rerun-if-env-changed=CPPFLAGS_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CPPFLAGS_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CPPFLAGS
-servo>   cargo:rerun-if-env-changed=CPPFLAGS
-servo>   cargo:rerun-if-env-changed=CXX_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CXX_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CXX
-servo>   cargo:rerun-if-env-changed=CXX
-servo>   cargo:rerun-if-env-changed=CXXFLAGS_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CXXFLAGS_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CXXFLAGS
-servo>   cargo:rerun-if-env-changed=CXXFLAGS
-servo>   cargo:rerun-if-env-changed=READELF_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=READELF_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_READELF
-servo>   cargo:rerun-if-env-changed=READELF
-servo>   cargo:rerun-if-env-changed=OBJCOPY_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=OBJCOPY_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_OBJCOPY
-servo>   cargo:rerun-if-env-changed=OBJCOPY
-servo>   cargo:rerun-if-env-changed=WASI_SDK_PATH_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=WASI_SDK_PATH_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_WASI_SDK_PATH
-servo>   cargo:rerun-if-env-changed=WASI_SDK_PATH
-servo>   cargo:rerun-if-env-changed=CPPFLAGS_x86_64-unknown-linux-gnu
-servo>   cargo:rerun-if-env-changed=CPPFLAGS_x86_64_unknown_linux_gnu
-servo>   cargo:rerun-if-env-changed=TARGET_CPPFLAGS
-servo>   cargo:rerun-if-env-changed=CPPFLAGS
-servo> 
-servo>   --- stderr
-servo>   Trying to download prebuilt mozjs static library from Github Releases
-servo> 
-servo>   thread 'main' panicked at /build/servo-0.0.1-unstable-2025-10-20-vendor/mozjs_sys-0.140.0-6/build.rs:143:66:
-servo>   called `Result::unwrap()` on an `Err` value: CargoMetadata { stderr: "error: no matching package found\nsearched package name: `libz-rs-sys`\nperhaps you meant:      libdbus-sys or libz-sys\nlocation searched: directory source `/build/servo-0.0.1-unstable-2025-10-20-vendor` (which is replacing registry `crates-io`)\nrequired by package `mozjs_sys v0.140.0-6 (/build/servo-0.0.1-unstable-2025-10-20-vendor/mozjs_sys-0.140.0-6)`\n" }
-servo>   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-servo> warning: build failed, waiting for other jobs to finish...
-```
-or more concretely and expanded, unwrapping
-```
-called `Result::unwrap()` on an `Err` value: CargoMetadata { 
-  stderr: "error: no matching package found\nsearched package name: `libz-rs-sys`
-  perhaps you meant:      libdbus-sys or libz-sys
-  location searched: directory source `/build/servo-0.0.1-unstable-2025-10-20-vendor` (which is replacing registry `crates-io`)
-  required by package `mozjs_sys v0.140.0-6 (/build/servo-0.0.1-unstable-2025-10-20-vendor/mozjs_sys-0.140.0-6)`
-" }
-````
-exec() from cargo_metadata looks at the return code and returns an Error based on that:
-- https://docs.rs/cargo_metadata/0.20.0/src/cargo_metadata/lib.rs.html#1122-1138
-
-This is reproducible when calling `cargo metadata` in `${servo.cargoDeps}/mozjs_sys*`, but not when running it on `mozjs_sys` directory on the git clone.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Niklas Korz <niklas@niklaskorz.de>
 ---
+ pkgs/by-name/se/servo/package.nix | 38 +++++++++++++++++++++++--------
+ pkgs/by-name/se/servo/update.sh   | 28 -----------------------
+ 2 files changed, 29 insertions(+), 37 deletions(-)
+ delete mode 100755 pkgs/by-name/se/servo/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453957
-base-commit: d098ae97cbcbc379b7a3fb6b01c123f6ee1a5a5d
+diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+index c6b69dc98503..851ee7fe32d1 100644
+--- a/pkgs/by-name/se/servo/package.nix
++++ b/pkgs/by-name/se/servo/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  nix-update-script,
+ 
+   # build deps
+   cargo-deny,
+@@ -21,7 +22,6 @@
+   uv,
+   which,
+   yasm,
+-  zlib,
+ 
+   # runtime deps
+   apple-sdk_14,
+@@ -36,6 +36,7 @@
+   vulkan-loader,
+   wayland,
+   xorg,
++  zlib,
+ 
+   # tests
+   nixosTests,
+@@ -65,13 +66,13 @@ in
+ 
+ rustPlatform.buildRustPackage {
+   pname = "servo";
+-  version = "0-unstable-2025-07-30";
++  version = "0.0.1-unstable-2025-10-22";
+ 
+   src = fetchFromGitHub {
+     owner = "servo";
+     repo = "servo";
+-    rev = "0e180578632facc10f0e8fb29df9084369adc600";
+-    hash = "sha256-4EQ15jOZNYjGmhIOJivHT8R6BeT6moGj+AI9DBq58v4=";
++    rev = "efc8c0f6647e542e35bac732585bc3aef6578028";
++    hash = "sha256-mLXs0OaOLD12hFQ8w/3xnDV+4fhjRKToRjZZMPDJ9X8=";
+     # Breaks reproducibility depending on whether the picked commit
+     # has other ref-names or not, which may change over time, i.e. with
+     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
+@@ -81,7 +82,7 @@ rustPlatform.buildRustPackage {
+     '';
+   };
+ 
+-  cargoHash = "sha256-fqIlN+6SEY0LVrUk47U12TuVoRte0oCGJhO7DHovzBM=";
++  cargoHash = "sha256-POMWoM5NVeas/t1XivqBDrhZy7qRvIL3e01Wu3893L4=";
+ 
+   # set `HOME` to a temp dir for write access
+   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+@@ -108,11 +109,21 @@ rustPlatform.buildRustPackage {
+     uv
+     which
+     yasm
+-    zlib
+   ];
+ 
+   env.UV_PYTHON = customPython.interpreter;
+ 
++  postPatch = ''
++    # mozjs-sys attempts to find the header path of the icu_capi crate through cargo-metadata at build time.
++    # Unfortunately, cargo-metadata also attempts to fetch optional, disabled crates in the process.
++    # As these are not part of servo's Cargo.lock, they are not included in our cache and cargo-metadata fails.
++    # We work around this by finding the header path ourselves and substituting the invocation in mozjs-sys' build.rs.
++    icu_capi_dir=$(find $cargoDepsCopy -maxdepth 2 -type d -name icu_capi-\*)
++    icu_c_include_path="$icu_capi_dir/bindings/c"
++    substituteInPlace $cargoDepsCopy/mozjs_sys-*/build.rs \
++      --replace-fail "let icu_c_include_path = get_icu_capi_include_path();" "let icu_c_include_path = \"$icu_c_include_path\".to_string();"
++  '';
++
+   buildInputs = [
+     fontconfig
+     freetype
+@@ -124,6 +135,7 @@ rustPlatform.buildRustPackage {
+     harfbuzz
+     libunwind
+     libGL
++    zlib
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     wayland
+@@ -141,7 +153,16 @@ rustPlatform.buildRustPackage {
+     "servo_allocator/use-system-allocator"
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
++  env.NIX_CFLAGS_COMPILE = toString (
++    [
++      # mozjs-sys fails with:
++      #  cc1plus: error: '-Wformat-security' ignored without '-Wformat'
++      "-Wno-error=format-security"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
++    ]
++  );
+ 
+   # copy resources into `$out` to be used during runtime
+   # link runtime libraries
+@@ -154,12 +175,11 @@ rustPlatform.buildRustPackage {
+   '';
+ 
+   passthru = {
+-    updateScript = ./update.sh;
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+     tests = { inherit (nixosTests) servo; };
+   };
+ 
+   meta = {
+-    broken = true; # cargo fetcher leaves invalid Cargo.toml around, which breaks mozjs-sys build
+     description = "Embeddable, independent, memory-safe, modular, parallel web rendering engine";
+     homepage = "https://servo.org";
+     license = lib.licenses.mpl20;
+diff --git a/pkgs/by-name/se/servo/update.sh b/pkgs/by-name/se/servo/update.sh
+deleted file mode 100755
+index ffb4265b6c70..000000000000
+--- a/pkgs/by-name/se/servo/update.sh
++++ /dev/null
+@@ -1,28 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p coreutils common-updater-scripts curl jq nix-update
+-
+-# This update script exists, because nix-update is unable to ignore various
+-# bogus tags that exist on the upstream repo e.g.
+-#  - selectors-v0.18.0/v0.20.0/v0.21.0/v0.22.0
+-#  - homu-tmp
+-#
+-# Once https://github.com/Mic92/nix-update/issues/322 is resolved it can be
+-# removed.
+-
+-set -exuo pipefail
+-
+-# Determine latest commit id and date
+-TMP=$(mktemp)
+-curl -o "$TMP" https://api.github.com/repos/servo/servo/commits/main
+-COMMIT_ID=$(jq -r '.sha' "$TMP")
+-COMMIT_TIMESTAMP=$(jq -r '.commit.author.date' "$TMP")
+-COMMIT_DATE=$(date -d "$COMMIT_TIMESTAMP" +"%Y-%m-%d")
+-rm $TMP
+-
+-cd "$(git rev-parse --show-toplevel)"
+-
+-# Update version, src
+-update-source-version servo "0-unstable-${COMMIT_DATE}" --file=pkgs/by-name/se/servo/package.nix --rev="$COMMIT_ID"
+-
+-# Update cargoHash
+-nix-update --version=skip servo
