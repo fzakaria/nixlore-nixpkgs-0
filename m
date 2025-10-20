@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] expat: 2.7.1 -> 2.7.2
-Date: Mon, 20 Oct 2025 11:57:34 +0000
-Message-ID: <443769.c3421765821@nixpkgs.nixlore.dev>
-In-Reply-To: <443769@nixpkgs.nixlore.dev>
-References: <443769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] azure-cli-extensions: add acrcssc, aksarc, alias, aosm, arcappliance, arcdata, attestation, cloud-service, connectedk8s, and more
+Date: Mon, 20 Oct 2025 15:08:13 +0000
+Message-ID: <443796.c3422495077@nixpkgs.nixlore.dev>
+In-Reply-To: <443796@nixpkgs.nixlore.dev>
+References: <443796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443769#issuecomment-3421765821
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796#issuecomment-3422495077
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably.  Though I don't feel terribly confident around stability of expat's security fixes.
+> Yes, if you're willing to maintain them that would be nice!
+
+@katexochen yup, I've just put my hand up for them :)
