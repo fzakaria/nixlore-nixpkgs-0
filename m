@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textual-textarea: 0.15.0 -> 0.16.0, harlequin: 2.1.2 -> 2.2.1
-Date: Mon, 20 Oct 2025 21:48:11 +0000
-Message-ID: <454002.r3358043900@nixpkgs.nixlore.dev>
-In-Reply-To: <454002@nixpkgs.nixlore.dev>
-References: <454002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpwn: fix build with cmake4
+Date: Mon, 20 Oct 2025 21:48:28 +0000
+Message-ID: <453801.r3358046012@nixpkgs.nixlore.dev>
+In-Reply-To: <453801@nixpkgs.nixlore.dev>
+References: <453801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454002#pullrequestreview-3358043900
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453801#pullrequestreview-3358046012
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Diff and nixpkgs-review LGTM.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
