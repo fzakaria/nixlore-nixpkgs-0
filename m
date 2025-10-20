@@ -1,63 +1,57 @@
 From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.categorical-distance: init at 1.9-unstable-2020-03-31
-Date: Mon, 20 Oct 2025 09:02:58 +0000
-Message-ID: <453792.patch.0d1deaa35fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.dedupe-levenshtein-search: init at 1.4.5
+Date: Mon, 20 Oct 2025 09:02:59 +0000
+Message-ID: <453792.patch.d3edbad75fba@nixpkgs.nixlore.dev>
 In-Reply-To: <453792@nixpkgs.nixlore.dev>
 References: <453792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/0d1deaa35fdf15527790c1fc0b239b2c70933f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/d3edbad75fba40eb8e7dadc375ddcb8343de29c9
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../categorical-distance/default.nix          | 53 +++++++++++++++++++
+ .../dedupe-levenshtein-search/default.nix     | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/categorical-distance/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dedupe-levenshtein-search/default.nix
 
-diff --git a/pkgs/development/python-modules/categorical-distance/default.nix b/pkgs/development/python-modules/categorical-distance/default.nix
+diff --git a/pkgs/development/python-modules/dedupe-levenshtein-search/default.nix b/pkgs/development/python-modules/dedupe-levenshtein-search/default.nix
 new file mode 100644
-index 000000000000..451474d2f848
+index 000000000000..40527a894cd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/categorical-distance/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/dedupe-levenshtein-search/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  unstableGitUpdater,
 +
 +  # build-system
 +  setuptools,
-+
-+  # dependencies
-+  numpy,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
-+buildPythonPackage {
-+  pname = "categorical-distance";
-+  version = "1.9-unstable-2020-03-31";
++buildPythonPackage rec {
++  pname = "dedupe-levenshtein-search";
++  version = "1.4.5";
 +  pyproject = true;
 +
++  # NOTE: This is a fork of mattandahalfew/Levenshtein_search created for MIT licensing.
++  # TODO: Evaluate if upstream version could be used instead.
 +  src = fetchFromGitHub {
 +    owner = "dedupeio";
-+    repo = "categorical-distance";
-+    rev = "07d079fd412ccf06cdb200b3cd2cfa4b67f78722";
-+    hash = "sha256-zSjSrlFiRus/T2XZdakLQpF1u/LV0VNWwrc8lhss6kU=";
++    repo = "Levenshtein_search";
++    tag = "v${version}";
++    hash = "sha256-YhsZA28H4OUkQEBtJ+9OXJld4Z/PJbOPqAQQ9qaXSjk=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+  ];
-+
-+  dependencies = [
-+    numpy
 +  ];
 +
 +  nativeCheckInputs = [
@@ -65,28 +59,26 @@ index 000000000000..451474d2f848
 +  ];
 +
 +  pythonImportsCheck = [
-+    "categorical"
++    "Levenshtein_search"
 +  ];
 +
-+  passthru.updateScript = unstableGitUpdater { };
-+
 +  meta = {
-+    description = "Compare similarity of categorical variables using Jaccard index";
-+    homepage = "https://github.com/dedupeio/categorical-distance";
++    description = "Search through documents for approximately matching strings using Levenshtein distance";
++    homepage = "https://github.com/dedupeio/Levenshtein_search";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ daniel-fahey ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23224850d8a5..8f81677a7725 100644
+index 8f81677a7725..5c331334d060 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2397,6 +2397,8 @@ self: super: with self; {
-     };
-   };
+@@ -3536,6 +3536,8 @@ self: super: with self; {
  
-+  categorical-distance = callPackage ../development/python-modules/categorical-distance { };
+   decorator = callPackage ../development/python-modules/decorator { };
+ 
++  dedupe-levenshtein-search = callPackage ../development/python-modules/dedupe-levenshtein-search { };
 +
-   catkin-pkg = callPackage ../development/python-modules/catkin-pkg { };
+   deebot-client = callPackage ../development/python-modules/deebot-client { };
  
-   catppuccin = callPackage ../development/python-modules/catppuccin { };
+   deemix = callPackage ../development/python-modules/deemix { };
