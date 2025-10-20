@@ -1,73 +1,65 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-25.05] libarchive: 3.8.0 -> 3.8.2
-Date: Mon, 20 Oct 2025 13:46:18 +0000
-Message-ID: <453870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libarchive: 3.8.0 -> 3.8.1
+Date: Mon, 20 Oct 2025 13:46:19 +0000
+Message-ID: <453870.patch.c19b95a6c516@nixpkgs.nixlore.dev>
+In-Reply-To: <453870@nixpkgs.nixlore.dev>
+References: <453870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453870/commits/c19b95a6c516c667a272a191c820095adf1aa2b0
 X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - Changes: https://github.com/libarchive/libarchive/releases/tag/v3.8.1
- - Changes: https://github.com/libarchive/libarchive/releases/tag/v3.8.2
-
-This backports:
-
- - https://github.com/NixOS/nixpkgs/pull/452612
- - https://github.com/NixOS/nixpkgs/pull/413493
-
-And additionally:
-
- - https://github.com/NixOS/nixpkgs/pull/435487
-
-The latter backport done under the assumption that 25.05 could benefit from this, and we're already causing the mass rebuild this would cause. cc @trofi for any comment regarding this.
-
-cc @vcunat for [the backport question](https://github.com/NixOS/nixpkgs/pull/452612#issuecomment-3421808306). I believe it's better to ship the software as upstream intended. We're already using `3.8`, and both minor updates in the `3.8` series are bugfixes/security fixes (going from their release notes). I don't think it would be worth the headache to extricate the security fixes, and double-triple-check that it's still working as intended, even if trivial.
-
-**NOTE**: The branch is based off of `25.05`, and I verified that it can be re-targeted to `staging` as well as `staging-next`. So **feel free to move it into `staging-next` if appropriate here.** I don't know what the current status of the staging workflow is with `25.05`.
-
-## Things done
-
-I have built the package using `nix-build --attr libarchive`, and `libarchive.tests`.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changes: https://github.com/libarchive/libarchive/releases/tag/v3.8.1
+(cherry picked from commit a9ed7156a06a7a95a11d93be93bd8ec9dd4808b9)
 ---
+ pkgs/by-name/li/libarchive/package.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453870
-base-commit: 20c7d3510ed9be0e7cacb907085043fd8a0d1086
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index 03d04bb84be4..8ca5d1e49a5b 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   acl,
+   attr,
+   autoreconfHook,
+@@ -33,30 +32,15 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.8.0";
++  version = "3.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-nL2p2h+U25fhQQjbj16yhxhU8xEEuhNynIx7SNzl6Mo=";
++    hash = "sha256-KN5SvQ+/g/OOa+hntMX3D8p5IEWO0smke5WK+DwrOH0=";
+   };
+ 
+-  patches = [
+-    # Remove in next release
+-    #
+-    # Fixes macOS metadata file handling when reading certain tarballs
+-    # (e.g, bsdtar-produced tar containing a file with xattrs whose name is exactly 99 bytes long)
+-    # <https://github.com/libarchive/libarchive/pull/2636>
+-    #
+-    # This also fixes test_copy in the test suite.
+-    (fetchpatch {
+-      name = "reset-header-state-after-mac-metadata.patch";
+-      url = "https://github.com/libarchive/libarchive/commit/5bb36db5e19aecabccec8f351ec22f8c3a8695f0.patch";
+-      hash = "sha256-eNGSunYZ5b0TrkBUtOO7MYGXc+SEn1Sxm8MYyI+4JsQ=";
+-    })
+-  ];
+-
+   outputs = [
+     "out"
+     "lib"
