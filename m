@@ -1,84 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.blinkpy: 0.23.0 -> 0.24.1
-Date: Mon, 20 Oct 2025 04:19:45 +0000
-Message-ID: <453708.patch.9958106a8f7e@nixpkgs.nixlore.dev>
-In-Reply-To: <453708@nixpkgs.nixlore.dev>
-References: <453708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icesprog: init 1.1b
+Date: Mon, 20 Oct 2025 04:21:16 +0000
+Message-ID: <453669.rc2443783381@nixpkgs.nixlore.dev>
+In-Reply-To: <453669.rc2443773714@nixpkgs.nixlore.dev>
+References: <453669@nixpkgs.nixlore.dev> <453669.rc2443773714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453708/commits/9958106a8f7eb5da5efed3a19c4f93b21bef7648
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453669#discussion_r2443783381
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fronzbot/blinkpy/compare/v0.23.0...v0.24.1
+> diff --git a/pkgs/by-name/ic/icesprog/package.nix b/pkgs/by-name/ic/icesprog/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  installShellFiles,
+> +  gnumake,
+> +  pkg-config,
+> +  libusb1,
+> +  hidapi,
 
-Changelog: https://github.com/fronzbot/blinkpy/releases/tag/v0.24.0
-           https://github.com/fronzbot/blinkpy/releases/tag/v0.24.1
----
- .../python-modules/blinkpy/default.nix        | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
-index 6f42ae55fbf9..f45638c7492f 100644
---- a/pkgs/development/python-modules/blinkpy/default.nix
-+++ b/pkgs/development/python-modules/blinkpy/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   aiofiles,
-   aiohttp,
-   pytest-asyncio,
-@@ -17,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "blinkpy";
--  version = "0.23.0";
-+  version = "0.24.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,21 +25,13 @@ buildPythonPackage rec {
-     owner = "fronzbot";
-     repo = "blinkpy";
-     tag = "v${version}";
--    hash = "sha256-MWXOxE0nxBFhkAWjy7qFPhv4AO6VjGf+fAiyaWXeiX8=";
-+    hash = "sha256-UjkVpXqGOOwtpBslQB61osaQvkuvD4A+xeUrMpyWetg=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      # Fix tests with aiohttp 3.10+
--      url = "https://github.com/fronzbot/blinkpy/commit/e2c747b5ad295424b08ff4fb03204129155666fc.patch";
--      hash = "sha256-FapgAZcKBWqtAPjRl2uOFgnYPoWq6UU88XGLO7oCmDI=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace ', "wheel~=0.40.0"' "" \
--      --replace "setuptools~=68.0" "setuptools"
-+      --replace-fail "wheel~=0.40.0" wheel \
-+      --replace-fail "setuptools>=68,<81" setuptools
-   '';
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -69,11 +60,11 @@ buildPythonPackage rec {
-     "blinkpy.sync_module"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python library for the Blink Camera system";
-     homepage = "https://github.com/fronzbot/blinkpy";
--    changelog = "https://github.com/fronzbot/blinkpy/blob/${src.rev}/CHANGES.rst";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dotlambda ];
-+    changelog = "https://github.com/fronzbot/blinkpy/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-   };
- }
+Huh? Never heard of that being a convention.
