@@ -1,91 +1,55 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.smtml:_0.10.0_=E2=86=92_0.12.0?=
-Date: Mon, 20 Oct 2025 04:52:20 +0000
-Message-ID: <453714.patch.79fef7e3b56b@nixpkgs.nixlore.dev>
-In-Reply-To: <453714@nixpkgs.nixlore.dev>
-References: <453714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: 257.9 -> 257.10
+Date: Mon, 20 Oct 2025 05:01:52 +0000
+Message-ID: <453715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453714/commits/79fef7e3b56b4aa2946a46f0c3b1adc81e53cf56
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453715
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/smtml/default.nix           | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+https://github.com/systemd/systemd/compare/v257.9...v257.10
 
-diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
-index 2ec614fbb543..d8426a8fc52b 100644
---- a/pkgs/development/ocaml-modules/smtml/default.nix
-+++ b/pkgs/development/ocaml-modules/smtml/default.nix
-@@ -7,10 +7,12 @@
-   menhir,
-   bos,
-   cmdliner,
-+  dolmen_model,
-   dolmen_type,
-   fpath,
-   hc,
-   menhirLib,
-+  mtime,
-   # fix eval on legacy ocaml versions
-   ocaml_intrinsics ? null,
-   patricia-tree,
-@@ -23,15 +25,15 @@
-   ounit2,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "smtml";
--  version = "0.10.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "formalsec";
-     repo = "smtml";
--    tag = "v${version}";
--    hash = "sha256-WXGYk/zJnW6QzHKCHl0lkmYb/pG90/sAOK40wYzK35U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WETSvhy5OfztOTqJimym0OaZLo053nl8pcoQlyyP8I0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,10 +43,12 @@ buildDunePackage rec {
-   propagatedBuildInputs = [
-     bos
-     cmdliner
-+    dolmen_model
-     dolmen_type
-     fpath
-     hc
-     menhirLib
-+    mtime
-     ocaml_intrinsics
-     patricia-tree
-     prelude
-@@ -63,14 +67,19 @@ buildDunePackage rec {
-     mdx.bin
-   ];
- 
--  doCheck = !(lib.versions.majorMinor ocaml.version == "5.0" || stdenv.hostPlatform.isDarwin);
-+  doCheck =
-+    !(
-+      lib.versions.majorMinor ocaml.version == "5.0"
-+      || lib.versions.majorMinor ocaml.version == "5.4"
-+      || stdenv.hostPlatform.isDarwin
-+    );
- 
-   meta = {
-     description = "SMT solver frontend for OCaml";
-     homepage = "https://formalsec.github.io/smtml/smtml/";
-     downloadPage = "https://github.com/formalsec/smtml";
--    changelog = "https://github.com/formalsec/smtml/releases/tag/v${version}";
-+    changelog = "https://github.com/formalsec/smtml/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ethancedwards8 ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453715
+base-commit: 016ec6638e45d8881f33b3a1fb95d12b295d7602
