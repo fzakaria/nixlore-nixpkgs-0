@@ -1,61 +1,32 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "yuannan" <brandon@emergence.ltd>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nftables: added wiki link for no VM network access
-Date: Mon, 20 Oct 2025 15:44:32 +0000
-Message-ID: <453893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nftables: added wiki link for no VM network access
+Date: Mon, 20 Oct 2025 15:44:33 +0000
+Message-ID: <453893.patch.e078dbbddb7d@nixpkgs.nixlore.dev>
+In-Reply-To: <453893@nixpkgs.nixlore.dev>
+References: <453893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453893/commits/e078dbbddb7d9434a44072bb1286ddf32885388f
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-I had some troubles getting my VMs network access with my network configuration using nftables, a VPN, firewall, and few other security settings.
-
-https://github.com/NixOS/nixpkgs/issues/437920
-
-## Things done
-
-I changed the wiki to add the comment as suggested by @nbdd0121
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/networking/nftables.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453893
-base-commit: d441e3391af1b11ff7f4e716551dcfa9bf496bc0
+diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+index 7ee1b7caafed..7275d25ad5e1 100644
+--- a/nixos/modules/services/networking/nftables.nix
++++ b/nixos/modules/services/networking/nftables.nix
+@@ -67,6 +67,9 @@ in
+         There are other programs that use iptables internally too, such as
+         libvirt. For information on how the two firewalls interact, see
+         <https://wiki.nftables.org/wiki-nftables/index.php/Troubleshooting#Question_4._How_do_nftables_and_iptables_interact_when_used_on_the_same_system.3F>.
++
++        Some network configurations may prevent VMs from having network access, see
++        <https://wiki.nixos.org/wiki/Networking#Virtualization>.
+       '';
+     };
+ 
