@@ -1,15 +1,16 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers/team-list: remove cleeyv from jitsi
-Date: Mon, 20 Oct 2025 11:08:25 +0000
-Message-ID: <453703.merged.1760958505@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 11:09:29 +0000
+Message-ID: <453703.c3421621328@nixpkgs.nixlore.dev>
 In-Reply-To: <453703@nixpkgs.nixlore.dev>
 References: <453703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453703
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453703#issuecomment-3421621328
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2adcd7ceccf940af98f7d4117e5905386e00ac1.
+Successfully created backport PR for `release-25.05`:
+- #453824
