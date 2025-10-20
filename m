@@ -1,20 +1,15 @@
-From: "Salty4life" <Salty4life@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_r2modman_3.2.3_=E2=86=92_3.2.9?=
-Date: Mon, 20 Oct 2025 09:08:46 +0000
-Message-ID: <450412.c3421161030@nixpkgs.nixlore.dev>
-In-Reply-To: <450412@nixpkgs.nixlore.dev>
-References: <450412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
+Date: Mon, 20 Oct 2025 09:30:53 +0000
+Message-ID: <450240.c3421229350@nixpkgs.nixlore.dev>
+In-Reply-To: <450240@nixpkgs.nixlore.dev>
+References: <450240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450412#issuecomment-3421161030
-X-GitHub-Login: Salty4life
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3421229350
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release dropped 15h ago so now it's gotta be updated from `3.2.3` -> `3.2.9`
-
-https://github.com/ebkr/r2modmanPlus/releases/tag/v3.2.9
-
-and since I notified possibly inactive maintainers:
-@yzhou216 @RoGreat
+Can confirm this works on x86_64-linux now!
