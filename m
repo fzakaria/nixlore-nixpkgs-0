@@ -1,30 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual-dev: 1.7.0 -> 1.8.0
-Date: Mon, 20 Oct 2025 21:43:29 +0000
-Message-ID: <454004.c3423840390@nixpkgs.nixlore.dev>
-In-Reply-To: <454004@nixpkgs.nixlore.dev>
-References: <454004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.85 -> 141.0.3537.92
+Date: Mon, 20 Oct 2025 21:44:21 +0000
+Message-ID: <454003.r3358034425@nixpkgs.nixlore.dev>
+In-Reply-To: <454003@nixpkgs.nixlore.dev>
+References: <454003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454004#issuecomment-3423840390
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454003#pullrequestreview-3358034425
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff and nixpkgs-review LGTM.
 
-Command: `nixpkgs-review pr 454004`
-Commit: `a50c56b5416f4b11c5e0c7b5d46c1180a05295b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
