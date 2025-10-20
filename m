@@ -1,22 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.primp: drop, python3Packages.ddgs: replace primp with httpx
-Date: Mon, 20 Oct 2025 20:02:51 +0000
-Message-ID: <453960.rc2445988317@nixpkgs.nixlore.dev>
-In-Reply-To: <453960.rc2445980751@nixpkgs.nixlore.dev>
-References: <453960@nixpkgs.nixlore.dev> <453960.rc2445980751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.keyoxide: migrate from nodePackages
+Date: Mon, 20 Oct 2025 20:05:00 +0000
+Message-ID: <453924.rc2445992702@nixpkgs.nixlore.dev>
+In-Reply-To: <453924.rc2445728996@nixpkgs.nixlore.dev>
+References: <453924@nixpkgs.nixlore.dev> <453924.rc2445728996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453960#discussion_r2445988317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2445992702
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -238,6 +238,7 @@ mapAliases {
->    doctest-ignore-unicode = throw "doctest-ignore-unicode has been removed since it has been unmaintained for 11 years"; # added 2024-05-20
->    dogpile_cache = dogpile-cache; # added 2021-10-28
->    dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
-> +  duckduckgo-search = ddgs; # added 2025-10-20
+> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
 
-Never mind, sorry.
+> Also, I've checked and no other packages are affected by this change, so it's not an issue if I don't use it.
+
+How did you check that?
