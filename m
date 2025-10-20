@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] funkwhale: init dependencies
-Date: Mon, 20 Oct 2025 22:32:15 +0000
-Message-ID: <453976.rc2446276837@nixpkgs.nixlore.dev>
-In-Reply-To: <453976.patch.4fe56dbdfca4@nixpkgs.nixlore.dev>
-References: <453976@nixpkgs.nixlore.dev> <453976.patch.4fe56dbdfca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.textual-textarea: 0.15.0 -> 0.16.0, harlequin: 2.1.2 -> 2.2.1
+Date: Mon, 20 Oct 2025 22:32:32 +0000
+Message-ID: <454002.merged.1760999552@nixpkgs.nixlore.dev>
+In-Reply-To: <454002@nixpkgs.nixlore.dev>
+References: <454002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#discussion_r2446276837
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454002
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pluralizer/default.nix b/pkgs/development/python-modules/pluralizer/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  pythonImportsCheck = [ "pluralizer" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Singularize or pluralize a given word using a pre-defined list of rules";
-> +    homepage = "https://github.com/weixu365/pluralizer-py";
-> +    changelog = "https://github.com/weixu365/pluralizer-py/releases/tag/v${version}";
-
-```suggestion
-    changelog = "https://github.com/weixu365/pluralizer-py/releases/tag/${src.tag}";
-```
+Merged into master as e814523fb10a30538344c0ffa79b6b918ad56750.
