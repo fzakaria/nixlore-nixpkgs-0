@@ -1,27 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] duckmarines: build from source, add love 11 support, move to by-name, fix license
-Date: Mon, 20 Oct 2025 15:26:26 +0000
-Message-ID: <447796.rc2445351700@nixpkgs.nixlore.dev>
-In-Reply-To: <447796.rc2443395511@nixpkgs.nixlore.dev>
-References: <447796@nixpkgs.nixlore.dev> <447796.rc2443395511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harper: 0.65.0 -> 0.68.0
+Date: Mon, 20 Oct 2025 23:53:44 +0000
+Message-ID: <447791.c3424151291@nixpkgs.nixlore.dev>
+In-Reply-To: <447791@nixpkgs.nixlore.dev>
+References: <447791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796#discussion_r2445351700
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447791#issuecomment-3424151291
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duckmarines/love-11-support.patch b/pkgs/by-name/du/duckmarines/love-11-support.patch
-> @@ -0,0 +1,842 @@
-> [...]
-> +Date: Sat, 1 Jun 2019 00:39:11 +0100
-> +Subject: [PATCH 1/4] updated setColor and getInfo
-> +
-> +---
-> + conf.lua                           |   2 +-
-> + configuration.lua                  |   2 +-
-> + main.lua                           |   2 +-
-> + menu.lua                           |  10 +++++-----
+## `nixpkgs-review` result
 
-The GitHub PR patch definitely seems like it should be stable but I'm not sure if it's worth to create exception for it just to save 30 KB.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447791`
+Commit: `3671f9ddb7a87951b9d61a679d1b971ef0488494`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
