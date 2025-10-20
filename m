@@ -1,44 +1,40 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linuxKernel.kernels.linux_rt_{}: modify update script for sha256 -> hash
-Date: Mon, 20 Oct 2025 13:51:59 +0000
-Message-ID: <453871.patch.826567fc2347@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linuxKernel.kernels.linux_rt_6_6: sha256 -> hash
+Date: Mon, 20 Oct 2025 13:52:00 +0000
+Message-ID: <453871.patch.9c13cbe1b548@nixpkgs.nixlore.dev>
 In-Reply-To: <453871@nixpkgs.nixlore.dev>
 References: <453871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453871/commits/826567fc2347835a802670ad6bf20a8e4fd61ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453871/commits/9c13cbe1b5487107a5c1f2ace25ab38ae9305efa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/update-rt.sh | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/update-rt.sh b/pkgs/os-specific/linux/kernel/update-rt.sh
-index a9e0577fae92..38221e97716f 100755
---- a/pkgs/os-specific/linux/kernel/update-rt.sh
-+++ b/pkgs/os-specific/linux/kernel/update-rt.sh
-@@ -55,8 +55,8 @@ update-if-needed() {
-         echo "$nixattr: $cur (up-to-date)"
-         return
-     fi
--    khash=$(nix-prefetch-url "$mirror/v${major}.x/linux-${kversion}.tar.xz")
--    phash=$(nix-prefetch-url "$mirror/projects/rt/${branch}/older/patch-${new}.patch.xz")
-+    khash=$(nix-prefetch-url "$mirror/v${major}.x/linux-${kversion}.tar.xz" | nix-hash --type sha256 --to-sri)
-+    phash=$(nix-prefetch-url "$mirror/projects/rt/${branch}/older/patch-${new}.patch.xz" | nix-hash --type sha256 --to-sri)
-     if [ "$cur" ]; then
-         msg="$nixattr: $cur -> $new"
-     else
-@@ -69,8 +69,8 @@ update-if-needed() {
-     sed -i "$file" \
-         -e "s/$cur/$new/" \
-         -e "s|kernel/v[0-9]*|kernel/v$major|" \
--        -e "1,/.patch.xz/ s/sha256 = .*/sha256 = \"$khash\";/" \
--        -e "1,/.patch.xz/! s/sha256 = .*/sha256 = \"$phash\";/"
-+        -e "1,/.patch.xz/ s|hash = .*|hash = \"$khash\";|" \
-+        -e "1,/.patch.xz/! s|hash = .*|hash = \"$phash\";|"
-     if [ "${COMMIT:-}" ]; then
-         git add "$file"
-         git commit -m "$msg"
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
+index 5ce2e345bc97..d6783e3f3fe4 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
+@@ -29,7 +29,7 @@ buildLinux (
+ 
+     src = fetchurl {
+       url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
+-      sha256 = "08la2f8w5w2x0l9nmvzsmbwa951xyshhvdhwwhfyjmka66zr4zbc";
++      hash = "sha256-bH2SvzFqVukd5By2DaH2PZSk+Kr672oTBV3wwpETiiI=";
+     };
+ 
+     kernelPatches =
+@@ -38,7 +38,7 @@ buildLinux (
+           name = "rt";
+           patch = fetchurl {
+             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-            sha256 = "01z2dwl54hfqfyc8xmlz6kaw522s55jsdrdw31pjnzkn6rxf7zbf";
++            hash = "sha256-bv3jejZ2fitvGLzlpmUpWojC1TSf1o6Yd9hBUihv4gc=";
+           };
+         };
+       in
