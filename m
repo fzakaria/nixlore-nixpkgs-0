@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeno: 2.0.15 -> 2.0.17
-Date: Sun, 19 Oct 2025 23:45:28 +0000
-Message-ID: <453103.merged.1760917528@nixpkgs.nixlore.dev>
-In-Reply-To: <453103@nixpkgs.nixlore.dev>
-References: <453103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 10.6.1 -> 10.7.0
+Date: Mon, 20 Oct 2025 00:13:48 +0000
+Message-ID: <453156.c3420088908@nixpkgs.nixlore.dev>
+In-Reply-To: <453156@nixpkgs.nixlore.dev>
+References: <453156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453103
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453156#issuecomment-3420088908
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69c0e197f6e7ffccb5a32a59dd531b6844230dab.
+didn't see anything in the changelog prompting a change of packaging. the program works as always, tested opening .tar.gz .zip .tar.zst
