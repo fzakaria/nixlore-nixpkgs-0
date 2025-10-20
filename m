@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgo: move to by-name, unstable-2017-12-18 -> 2.1.1
-Date: Mon, 20 Oct 2025 08:48:07 +0000
-Message-ID: <450510.closed.1760950087@nixpkgs.nixlore.dev>
-In-Reply-To: <450510@nixpkgs.nixlore.dev>
-References: <450510@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: julia
+Date: Mon, 20 Oct 2025 09:00:07 +0000
+Message-ID: <450297.c3421135891@nixpkgs.nixlore.dev>
+In-Reply-To: <450297@nixpkgs.nixlore.dev>
+References: <450297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450510
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450297#issuecomment-3421135891
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you!!
