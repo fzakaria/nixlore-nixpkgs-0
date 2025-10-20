@@ -1,13 +1,13 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] OVMF/OVMF-cloud-hypervisor: Add cloud-hypervisor OVMF support for `aarch64`
-Date: Mon, 20 Oct 2025 11:38:20 +0000
-Message-ID: <450675.rc2444764408@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 11:39:21 +0000
+Message-ID: <450675.rc2444766373@nixpkgs.nixlore.dev>
 In-Reply-To: <450675.rc2436758756@nixpkgs.nixlore.dev>
 References: <450675@nixpkgs.nixlore.dev> <450675.rc2436758756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#discussion_r2444764408
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#discussion_r2444766373
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ''
 > +    + lib.optionalString (stdenv.hostPlatform.isAarch && (fwPrefix != "CLOUDHV")) ''
 
-I can do this. Are there any concerns from the OVMF maintainers regarding a separation of OVMF and OVMF-cloud hypervisor ?  @SigmaSquadron @adamcstephens
+No issues on my end.
