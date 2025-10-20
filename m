@@ -1,55 +1,65 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/6]_ocamlPackages.{=E2=80=A6}:_0.17.0_=E2=86=92_0.17.1?=
-Date: Mon, 20 Oct 2025 00:28:11 +0000
-Message-ID: <453656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_ocamlPackages.ppx=5Fderive=5Fat=5Fruntime:_0.17.0_?= =?utf-8?q?=E2=86=92_0.17.1?=
+Date: Mon, 20 Oct 2025 00:28:12 +0000
+Message-ID: <453656.patch.0708f349688a@nixpkgs.nixlore.dev>
+In-Reply-To: <453656@nixpkgs.nixlore.dev>
+References: <453656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453656/commits/0708f349688ab88d89897e7ce91efb20aec6202c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update (and fix) a few libraries that are currently broken.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/janestreet/0.17.nix         | 36 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453656
-base-commit: d08251c5835c82e0e1c4c49f1692293fe8ab13bc
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.17.nix b/pkgs/development/ocaml-modules/janestreet/0.17.nix
+index c7ec05e6b1bf..6e0f48a1d9d1 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.17.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.17.nix
+@@ -1217,18 +1217,30 @@ with self;
+     ];
+   };
+ 
+-  ppx_derive_at_runtime = janePackage {
+-    pname = "ppx_derive_at_runtime";
+-    hash = "sha256-Y/z4BKFRt3z1lUGdc7SznIv/ys//dZHoPSnsouj1GtI=";
+-    meta.description = "Define a new ppx deriver by naming a runtime module";
+-    propagatedBuildInputs = [
+-      base
+-      expect_test_helpers_core
+-      ppx_jane
+-      ppxlib
+-    ];
+-    meta.broken = lib.versionAtLeast ppxlib.version "0.36";
+-  };
++  ppx_derive_at_runtime = janePackage (
++    {
++      pname = "ppx_derive_at_runtime";
++      meta.description = "Define a new ppx deriver by naming a runtime module";
++      propagatedBuildInputs = [
++        base
++        expect_test_helpers_core
++        ppx_jane
++        ppxlib
++      ];
++    }
++    // (
++      if lib.versionAtLeast ppxlib.version "0.36" then
++        {
++          version = "0.17.1";
++          hash = "sha256-bbUV2t8MhqDCHDJp7fqJTnRrfZdYO8DLnygqQF0+ouY=";
++        }
++      else
++        {
++          version = "0.17.0";
++          hash = "sha256-Y/z4BKFRt3z1lUGdc7SznIv/ys//dZHoPSnsouj1GtI=";
++        }
++    )
++  );
+ 
+   ppx_diff = janePackage (
+     {
