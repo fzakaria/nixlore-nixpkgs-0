@@ -1,123 +1,85 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] hunspellDicts: mkDictFromXuxen to fixed-point helper
-Date: Mon, 20 Oct 2025 18:38:51 +0000
-Message-ID: <453947.patch.cc0434340346@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] hunspellDicts: unpack $src -> $curSrc
+Date: Mon, 20 Oct 2025 18:38:52 +0000
+Message-ID: <453947.patch.cb43d504bb65@nixpkgs.nixlore.dev>
 In-Reply-To: <453947@nixpkgs.nixlore.dev>
 References: <453947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453947/commits/cc0434340346b0b6c6ee86a74ca0c44a4ee0365d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453947/commits/cb43d504bb65e3ec72e280eeb43bc015ddbc3969
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hu/hunspell/dictionaries.nix | 83 +++++++++++++----------
- 1 file changed, 49 insertions(+), 34 deletions(-)
+ pkgs/by-name/hu/hunspell/dictionaries.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
-index a815681bac3d..0077860448e9 100644
+index 0077860448e9..358b1b336b64 100644
 --- a/pkgs/by-name/hu/hunspell/dictionaries.nix
 +++ b/pkgs/by-name/hu/hunspell/dictionaries.nix
-@@ -2,7 +2,6 @@
- 
- {
-   lib,
--  stdenv,
-   stdenvNoCC,
-   fetchurl,
-   fetchzip,
-@@ -255,43 +254,59 @@ let
+@@ -136,7 +136,7 @@ let
+       nativeBuildInputs = [ unzip ];
+       sourceRoot = ".";
+       unpackCmd = ''
+-        unzip $src dictionaries/${finalAttrs.dictFileName}.dic dictionaries/${finalAttrs.dictFileName}.aff $readmeFile
++        unzip $curSrc dictionaries/${finalAttrs.dictFileName}.dic dictionaries/${finalAttrs.dictFileName}.aff $readmeFile
+       '';
+       installPhase = ''
+         # hunspell dicts
+@@ -181,7 +181,7 @@ let
+       nativeBuildInputs = [ unzip ];
+       sourceRoot = ".";
+       unpackCmd = ''
+-        unzip $src ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile}
++        unzip $curSrc ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile}
+       '';
+       postInstall = lib.optionalString isDefault ''
+         for ext in aff dic; do
+@@ -215,7 +215,7 @@ let
+       nativeBuildInputs = [ unzip ];
+       sourceRoot = ".";
+       unpackCmd = ''
+-        unzip $src ${finalAttrs.srcFileName}.dic ${finalAttrs.srcFileName}.aff ${finalAttrs.srcReadmeFile}
++        unzip $curSrc ${finalAttrs.srcFileName}.dic ${finalAttrs.srcFileName}.aff ${finalAttrs.srcReadmeFile}
+       '';
+       postUnpack = ''
+         mv ${finalAttrs.srcFileName}.dic ${finalAttrs.dictFileName}.dic || true
+@@ -250,7 +250,7 @@ let
+         sed '/^\/$/d' -i ${finalAttrs.dictFileName}.dic
+       '';
+       unpackCmd = ''
+-        unzip $src ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile}
++        unzip $curSrc ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile}
        '';
      });
  
--  mkDictFromXuxen =
--    {
--      shortName,
--      srcs,
--      shortDescription,
--      longDescription,
--      dictFileName,
--    }:
--    stdenv.mkDerivation {
--      pname = "hunspell-dict-${shortName}-xuxen";
--      version = "5-2015.11.10";
-+  mkDictFromXuxen = lib.extendMkDerivation {
-+    constructDrv = stdenvNoCC.mkDerivation;
+@@ -852,7 +852,7 @@ rec {
+     readmeFile = "README_uk_UA.txt";
+     nativeBuildInputs = [ unzip ];
+     unpackCmd = ''
+-      unzip $src ${finalAttrs.dictFileName}/{${finalAttrs.dictFileName}.dic,${finalAttrs.dictFileName}.aff,${finalAttrs.readmeFile}}
++      unzip $curSrc ${finalAttrs.dictFileName}/{${finalAttrs.dictFileName}.dic,${finalAttrs.dictFileName}.aff,${finalAttrs.readmeFile}}
+     '';
  
--      inherit srcs;
-+    excludeDrvArgNames = [
-+      "shortName"
-+      "shortDescription"
-+      "longDescription"
-+    ];
+     meta = {
+@@ -948,7 +948,7 @@ rec {
+     readmeFile = "README_da_DK.txt";
+     nativeBuildInputs = [ unzip ];
+     unpackCmd = ''
+-      unzip $src ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile} -d ${finalAttrs.dictFileName}
++      unzip $curSrc ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile} -d ${finalAttrs.dictFileName}
+     '';
  
--      sourceRoot = ".";
--      # Copy files stripping until first dash (path and hash)
--      unpackCmd = "cp $curSrc \${curSrc##*-}";
--      installPhase = ''
--        # hunspell dicts
--        install -dm755 "$out/share/hunspell"
--        install -m644 ${dictFileName}.dic "$out/share/hunspell/"
--        install -m644 ${dictFileName}.aff "$out/share/hunspell/"
--        # myspell dicts symlinks
--        install -dm755 "$out/share/myspell/dicts"
--        ln -sv "$out/share/hunspell/${dictFileName}.dic" "$out/share/myspell/dicts/"
--        ln -sv "$out/share/hunspell/${dictFileName}.aff" "$out/share/myspell/dicts/"
--      '';
-+    extendDrvArgs =
-+      finalAttrs:
-+      {
-+        shortName,
-+        shortDescription,
-+        longDescription,
-+        ...
-+      }@args:
-+      {
-+        pname = "hunspell-dict-${shortName}-xuxen";
-+        version = "5-2015.11.10";
+     meta = {
+@@ -1204,7 +1204,7 @@ rec {
  
--      meta = {
--        homepage = "https://xuxen.eus/";
--        description = shortDescription;
--        longDescription = longDescription;
--        license = lib.licenses.gpl2;
--        maintainers = with lib.maintainers; [ zalakain ];
--        platforms = lib.platforms.all;
-+        strictDeps = true;
-+        sourceRoot = ".";
-+
-+        # Copy files stripping until first dash (path and hash)
-+        unpackCmd = "cp $curSrc \${curSrc##*-}";
-+
-+        installPhase = ''
-+          runHook preInstall
-+
-+          # hunspell dicts
-+          install -dm755 "$out/share/hunspell"
-+          install -m644 ${finalAttrs.dictFileName}.dic "$out/share/hunspell/"
-+          install -m644 ${finalAttrs.dictFileName}.aff "$out/share/hunspell/"
-+
-+          # myspell dicts symlinks
-+          install -dm755 "$out/share/myspell/dicts"
-+          ln -sv "$out/share/hunspell/${finalAttrs.dictFileName}.dic" "$out/share/myspell/dicts/"
-+          ln -sv "$out/share/hunspell/${finalAttrs.dictFileName}.aff" "$out/share/myspell/dicts/"
-+
-+          runHook postInstall
-+        '';
-+
-+        meta = {
-+          homepage = "https://xuxen.eus/";
-+          description = shortDescription;
-+          longDescription = longDescription;
-+          license = lib.licenses.gpl2;
-+          maintainers = with lib.maintainers; [ zalakain ];
-+          platforms = lib.platforms.all;
-+        };
-       };
--    };
-+  };
+     nativeBuildInputs = [ unzip ];
+     unpackCmd = ''
+-      unzip $src ${finalAttrs.dictFileName}.aff ${finalAttrs.dictFileName}.dic ${finalAttrs.readmeFile} -d ${finalAttrs.dictFileName}
++      unzip $curSrc ${finalAttrs.dictFileName}.aff ${finalAttrs.dictFileName}.dic ${finalAttrs.readmeFile} -d ${finalAttrs.dictFileName}
+     '';
  
-   mkDictFromJ3e = lib.extendMkDerivation {
-     constructDrv = stdenvNoCC.mkDerivation;
+     meta = {
