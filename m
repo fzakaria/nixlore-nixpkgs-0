@@ -1,56 +1,108 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lincity-ng: 2.13.1 -> 2.14.2
-Date: Mon, 20 Oct 2025 07:42:25 +0000
-Message-ID: <453770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lincity-ng: 2.13.1 -> 2.14.2
+Date: Mon, 20 Oct 2025 07:42:26 +0000
+Message-ID: <453770.patch.b1144748e95e@nixpkgs.nixlore.dev>
+In-Reply-To: <453770@nixpkgs.nixlore.dev>
+References: <453770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453770/commits/b1144748e95e3e8b1bf54cd3ba1e082a0a58d8e5
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lincity-ng/lincity-ng/releases/tag/lincity-ng-2.14.2
-Diff: https://github.com/lincity-ng/lincity-ng/compare/lincity-ng-2.13.1...lincity-ng-2.14.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/lincity-ng/package.nix | 23 ++++++++---------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453770
-base-commit: 0a9cb2ca68e139494e5be41ddbfde3364b24c1eb
+diff --git a/pkgs/by-name/li/lincity-ng/package.nix b/pkgs/by-name/li/lincity-ng/package.nix
+index 7232f1c1dcd4..734b8868105c 100644
+--- a/pkgs/by-name/li/lincity-ng/package.nix
++++ b/pkgs/by-name/li/lincity-ng/package.nix
+@@ -1,22 +1,19 @@
+ {
+   stdenv,
+   SDL2,
+-  SDL2_gfx,
+   SDL2_image,
+   SDL2_mixer,
+   SDL2_ttf,
+   cmake,
+   fetchFromGitHub,
++  fmt,
+   lib,
+-  libGL,
+-  libGLU,
+   libwebp,
+   libtiff,
+   libX11,
+   libxml2,
+   libxmlxx5,
+   libxslt,
+-  physfs_2,
+   pkg-config,
+   xorgproto,
+   zlib,
+@@ -24,47 +21,42 @@
+   include-what-you-use,
+ }:
+ 
+-let
+-  # https://github.com/lincity-ng/lincity-ng/issues/25
+-  physfs = physfs_2;
+-in
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lincity-ng";
+-  version = "2.13.1";
++  version = "2.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "lincity-ng";
+     repo = "lincity-ng";
+     tag = "lincity-ng-${finalAttrs.version}";
+-    hash = "sha256-ACJVhMq2IEJNrbAdmkgHxQV0uKSXpwR8a/5jcrQS+oI=";
++    hash = "sha256-HW+bB9xnrok8tWKIJJUt3Qgo5e9HmI6NZORG4PazmEM=";
+   };
+ 
+   hardeningDisable = [ "format" ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     gettext
+     include-what-you-use
+     libxml2
++    libxslt
+   ];
+ 
+   buildInputs = [
++    fmt
+     SDL2
+-    SDL2_gfx
+     SDL2_image
+     SDL2_mixer
+     SDL2_ttf
+-    libGL
+-    libGLU
+     libX11
+     libwebp
+     libtiff
+     libxmlxx5
+     libxml2
+     libxslt
+-    physfs
+     xorgproto
+     zlib
+   ];
+@@ -81,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ";
+ 
+   meta = {
++    homepage = "https://github.com/lincity-ng/lincity-ng";
+     description = "City building game";
+     mainProgram = "lincity-ng";
+     license = lib.licenses.gpl2Plus;
