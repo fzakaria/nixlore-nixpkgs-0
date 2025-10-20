@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.colorlog: 6.9.0 -> 6.10.1
-Date: Mon, 20 Oct 2025 03:58:25 +0000
-Message-ID: <453705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.colorlog: 6.9.0 -> 6.10.1
+Date: Mon, 20 Oct 2025 03:58:26 +0000
+Message-ID: <453705.patch.e916df2d972f@nixpkgs.nixlore.dev>
+In-Reply-To: <453705@nixpkgs.nixlore.dev>
+References: <453705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453705/commits/e916df2d972f270b27903245030653f59d617bde
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/borntyping/python-colorlog/compare/v6.9.0...v6.10.1
 
 Changelog: https://github.com/borntyping/python-colorlog/releases/tag/v6.10.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/colorlog/default.nix       | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453705
-base-commit: 6fd6c247df156146991e409602a2622577efa35c
+diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
+index ab09f5896b4a..83397f73215d 100644
+--- a/pkgs/development/python-modules/colorlog/default.nix
++++ b/pkgs/development/python-modules/colorlog/default.nix
+@@ -1,19 +1,21 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "colorlog";
+-  version = "6.9.0";
++  version = "6.10.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-v7pUobk7lPVOH0/kg5VyWj2S/SpK9wL2vXCUa9wMasI=";
++  src = fetchFromGitHub {
++    owner = "borntyping";
++    repo = "python-colorlog";
++    tag = "v${version}";
++    hash = "sha256-vb7OzIVcEIfnhJGpO0DgeEdhL6NCKlrynoNMxNp8Yg4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -22,10 +24,11 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/borntyping/python-colorlog/releases/tag/${src.tag}";
+     description = "Log formatting with colors";
+     homepage = "https://github.com/borntyping/python-colorlog";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }
