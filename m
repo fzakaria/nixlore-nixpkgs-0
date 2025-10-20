@@ -1,19 +1,36 @@
-From: "DisguisedPigeon" <DisguisedPigeon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Swap: Ensure directory existence before creating swapfile with dd
-Date: Mon, 20 Oct 2025 16:54:59 +0000
-Message-ID: <439965.c3422963214@nixpkgs.nixlore.dev>
-In-Reply-To: <439965@nixpkgs.nixlore.dev>
-References: <439965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmdstan: 2.36.0 -> 2.37.0
+Date: Mon, 20 Oct 2025 19:37:42 +0000
+Message-ID: <439670.c3423469292@nixpkgs.nixlore.dev>
+In-Reply-To: <439670@nixpkgs.nixlore.dev>
+References: <439670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439965#issuecomment-3422963214
-X-GitHub-Login: DisguisedPigeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670#issuecomment-3423469292
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, so a merge conflict appeared and it would be straight-forward to fix. From what I've seen about the alternate fix, `systemd-mkswap@.service`, which is called by the `x-systemd.mkswap` option, executes a general `mkfs` file that would make the btrfs optimization impossible.
+## `nixpkgs-review` result
 
-The fix on my config was just moving the swap to `/swapfile` instead of the wiki-proposed `/var/lib/swapfile`. Still, this looks like a preventable footgun that, if fixed, makes the option work more predictably.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If you think the contribution is unneeded I'd vouch for closing the PR and I'll propose a change on the wiki article instead.
+Command: `nixpkgs-review pr 439670`
+Commit: `48f009e15b0f93f6dcb39e11ce2ab02580f92f94`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- cmdstan
+- python312Packages.cmdstanpy
+- python312Packages.cmdstanpy.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.cmdstanpy
+- python313Packages.cmdstanpy.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist
+- stanc
