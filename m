@@ -1,47 +1,30 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] tuliprox: 3.1.7 -> 3.2.0
-Date: Mon, 20 Oct 2025 13:04:29 +0000
-Message-ID: <453861.patch.effa71d5385e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] tests/tuliprox: reduce verboseness
+Date: Mon, 20 Oct 2025 13:04:30 +0000
+Message-ID: <453861.patch.aaa5f8f85e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <453861@nixpkgs.nixlore.dev>
 References: <453861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453861/commits/effa71d5385e72e21ac1447494c9708c7c4a72a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453861/commits/aaa5f8f85e1ee13b61cea09df3adb61af3db0210
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tu/tuliprox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/tuliprox.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tu/tuliprox/package.nix b/pkgs/by-name/tu/tuliprox/package.nix
-index 2f24156ca3f8..5a1f1e47c853 100644
---- a/pkgs/by-name/tu/tuliprox/package.nix
-+++ b/pkgs/by-name/tu/tuliprox/package.nix
-@@ -17,13 +17,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tuliprox";
--  version = "3.1.7";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "euzu";
-     repo = "tuliprox";
-     tag = "v${version}";
--    hash = "sha256-uqPdXMc5ZlFtB6LclJe6jLTZ2ClXpXEz6r4TkfFuX0A=";
-+    hash = "sha256-G+bVKBAxviyJShq2BG4vjMiTzHhoYaiP6FXrSWeTvkU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
-     OPENSSL_DIR = "${lib.getDev openssl}";
-   };
- 
--  cargoHash = "sha256-bVnfSQ3dzT+Efic1+QVFFUc3iy+b7dS6xil1aE41fZQ=";
-+  cargoHash = "sha256-bDQ4pDDTINTgotTen1/SxOZBmkUmbmmwmR4/nSoSf/A=";
- 
-   cargoBuildFlags = "--package tuliprox";
- 
+diff --git a/nixos/tests/tuliprox.nix b/nixos/tests/tuliprox.nix
+index ba1ced958fd1..425b06e0fd83 100644
+--- a/nixos/tests/tuliprox.nix
++++ b/nixos/tests/tuliprox.nix
+@@ -14,6 +14,6 @@
+   testScript = ''
+     machine.wait_for_unit("multi-user.target")
+     machine.wait_for_open_port(8901)
+-    machine.succeed("curl -vvv -s http://127.0.0.1:8901/")
++    machine.succeed("curl -v -s http://127.0.0.1:8901/")
+   '';
+ }
