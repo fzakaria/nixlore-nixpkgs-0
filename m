@@ -1,32 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 6.18-rc1 -> 6.18-rc2
-Date: Mon, 20 Oct 2025 06:43:55 +0000
-Message-ID: <453742.patch.f1a1bda8d15c@nixpkgs.nixlore.dev>
-In-Reply-To: <453742@nixpkgs.nixlore.dev>
-References: <453742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltex-ls-plus: 18.6.0 -> 18.6.1
+Date: Mon, 20 Oct 2025 06:44:04 +0000
+Message-ID: <453632.r3355171885@nixpkgs.nixlore.dev>
+In-Reply-To: <453632@nixpkgs.nixlore.dev>
+References: <453632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453742/commits/f1a1bda8d15cca63e7ecfdbb30f9c661a5d71ef1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453632#pullrequestreview-3355171885
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f085cbe780d2..144d74916ee7 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.18-rc1",
--        "hash": "sha256:1warfcvr86as1rcls3g5f9i4az6xqabjwmf6jxlx9dk2l523sl1l",
-+        "version": "6.18-rc2",
-+        "hash": "sha256:1qnn47hz4q8z1613p4d641qmj71g631zwv7x7nglp9ixg2r4lxzv",
-         "lts": false
-     },
-     "6.1": {
+I've tested it on `neovim` and it work
+
+Reviewed-by: FirelightFlagboy <FirelightFlagboy@users.noreply.github.com>
