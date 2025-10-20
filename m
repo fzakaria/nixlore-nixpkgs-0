@@ -1,13 +1,13 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.psycopg2: 2.9.10 -> 2.9.11
-Date: Mon, 20 Oct 2025 02:37:41 +0000
-Message-ID: <453489.rc2443679632@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 02:43:40 +0000
+Message-ID: <453489.rc2443684898@nixpkgs.nixlore.dev>
 In-Reply-To: <453489.rc2443639411@nixpkgs.nixlore.dev>
 References: <453489@nixpkgs.nixlore.dev> <453489.rc2443639411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453489#discussion_r2443679632
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453489#discussion_r2443684898
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      sphinx-better-theme
 > +    setuptools
 
-seem like I can't forced push the branch on this pr as it is merged. should I open a new pr to fix it?
+Sure, that would be nice.
