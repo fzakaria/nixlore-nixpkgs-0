@@ -1,107 +1,109 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/45] fetchDenoDeps: add end user docs for fetchDenoDeps
-Date: Mon, 20 Oct 2025 16:53:03 +0000
-Message-ID: <453904.patch.c30a80aa9abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/45] fetchDenoDeps: added a few additional code comments
+Date: Mon, 20 Oct 2025 16:53:04 +0000
+Message-ID: <453904.patch.a3a08b23127a@nixpkgs.nixlore.dev>
 In-Reply-To: <453904@nixpkgs.nixlore.dev>
 References: <453904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/c30a80aa9abfb47b16c82c0c38f4b9be571f4020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/a3a08b23127a7c55e7d2b242d96caed1c1d0a444
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../javascript.section.md                     | 78 +++++++++++++++++++
- 1 file changed, 78 insertions(+)
+ .../fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts   | 2 +-
+ .../fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts     | 4 +++-
+ .../fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts     | 1 +
+ .../src/lockfile-transformer/lockfile-transformer.test.ts     | 2 +-
+ .../deno/src/lockfile-transformer/lockfile-transformer.ts     | 2 ++
+ 5 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index d19884154438..929b281bcb7f 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -909,6 +909,84 @@ stdenv.mkDerivation (finalAttrs: {
- })
- ```
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts
+index 2f995b59eb94..656b4c110206 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts
+@@ -18,7 +18,7 @@ export async function fetchAllHttps(
+     const fixedUrlPackageFiles = packageFiles.map((p) => {
+       // special case for esm.sh packages,
+       // to fetch the files, we need to use the modified url with the `?target=denonext` query param
+-      // however for deno do later resolve the packages properly, we need the original url
++      // however for deno to later resolve the packages properly, we need the original url
+       if (p?.meta?.original_url) {
+         p.url = p.meta.original_url;
+       }
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts
+index bc57825308e3..01b0bc609c71 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts
+@@ -43,7 +43,7 @@ async function fetchVersionMetaJson(
  
-+### fetchDenoDeps {#javascript-fetchDenoDeps}
-+
-+`fetchDenoDeps` allows you to create a derivation containing all dependencies needed to run a [Deno](https://deno.com/) package.
-+
-+### Usage
-+
-+1. Define the derivation for the dependencies like this:
-+
-+    ```nix
-+    { fetchDenoDeps }:
-+    {
-+      my-deps = fetchDenoDeps {
-+        name = "<name>";
-+        denoLock = ./path/to/lockfile;
-+        hash = "<hash>";
-+      };
-+    }
-+    ```
-+
-+
-+2. Use the deps build like this:
-+
-+    ```nix
-+    { stdenvNoCC, my-deps }:
-+    {
-+      my-deno-package = stdenvNoCC.mkDerivation {
-+        name = "<name>";
-+        src = ./path/to/project/src;
-+        buildPhase = ''
-+          # copy the deps to the required location
-+          cp -r --no-preserve=mode ${my-deps.denoDeps}/* ./
-+
-+          # Now you can run the project using deps
-+          # you need to activate [deno's vendor feature](https://docs.deno.com/runtime/fundamentals/modules/#vendoring-remote-modules)
-+          # you need to use the `$DENO_DIR` env var, to point deno to the correct local cache
-+          DENO_DIR=./.deno deno run --cached-only --frozen --vendor ./main.ts
-+        '';
-+        installPhase = ''
-+          cp -r ./path/to/build/result $out
-+        '';
-+      };
-+    }
-+    ```
-+
-+    Or like this:
-+
-+    ```sh
-+    nix-build ./default.nix -A my-deps.denoDeps
-+    cp -r --no-preserve=mode ./result/* ./
-+    DENO_DIR=./.deno deno run --cached-only --frozen --vendor ./main.ts
-+    ```
-+
-+#### Missing deno features {#javascript-fetchDenoDeps-missing-deno-features}
-+
-+There are a number of features that are supported by the Deno CLI, but not by this build helper, yet.
-+If a package uses one of those features, this build helper can't be used.
-+
-+- [`nodeModulesDir`](https://docs.deno.com/runtime/fundamentals/node/#node_modules) &
-+[`--allow-scripts`](https://docs.deno.com/runtime/reference/CLI/add/#options-allow-scripts)
-+- [private HTTPS repositories](https://docs.deno.com/runtime/fundamentals/modules/#private-repositories)
-+- [`.npmrc`](https://docs.npmjs.com/CLI/v8/configuring-npm/npmrc)
-+
-+##### Type files {#javascript-fetchDenoDeps-missing-deno-features-type-files}
-+
-+Additionally fetched type files are not fetched and don't end up in the derivation.
-+
-+This includes files imported with:
-+
-+- [@ts-types/@deno-types](https://docs.deno.com/runtime/reference/ts_config_migration/#providing-types-when-importing)
-+- [triple slash directive](https://docs.deno.com/runtime/reference/ts_config_migration/#triple-slash-directive)
-+- [deno.json's compilerOption.types](https://docs.deno.com/runtime/reference/ts_config_migration/#supplying-%22types%22-in-deno.json)
-+- [`X-Typescript-Types: <url>` response header](https://docs.deno.com/runtime/fundamentals/typescript/#providing-types-for-http-modules).
-+
-+You can still run `deno run` to run the project.
-+
-+But you will get an error when running `deno check` or `deno compile`.
-+In that case, you need to add the `--no-check` flag.
-+
- ## Outside Nixpkgs {#javascript-outside-nixpkgs}
+ function makeMetaJsonContent(packageSpecifier: PackageSpecifier): MetaJson {
+   if (!packageSpecifier.scope) {
+-    throw `jsr package has no scope ${JSON.stringify(packageSpecifier)}`;
++    throw `scope in jsr package required but not found in ${JSON.stringify(packageSpecifier)}`;
+   }
  
- There are some other tools available, which are written in the Nix language.
+   return {
+@@ -77,6 +77,7 @@ async function getFilesAndHashesUsingModuleGraph(
+     }`;
+   }
+ 
++  // see `readme.md`
+   const importers = Object.keys(moduleGraph);
+   const exported = Object.values(exports).map((v) => v.replace(/^\.\//, "/"));
+   const imported: Array<string> = [];
+@@ -288,6 +289,7 @@ export async function fetchAllJsr(
+ 
+   for (const metaJson of Object.values(metaJsons)) {
+     resultUnresolved.push(Promise.resolve([metaJson.packageFile]));
++    // the other files are written in fetchDefault, but we need to write the registryJsons, too
+     await writeMetaJson(outPathPrefix, metaJson);
+   }
+ 
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts
+index a707530ba1db..10f105836386 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts
+@@ -137,6 +137,7 @@ export async function fetchAllNpm(
+ 
+   for (const registryJson of Object.values(registryJsons)) {
+     resultUnresolved.push(Promise.resolve([registryJson.packageFile]));
++    // the other files are written in fetchDefault, but we need to write the registryJsons, too
+     await writeRegistryJson(outPathPrefix, registryJson);
+   }
+ 
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts
+index bd3021f29bb3..e0ba404a893e 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts
+@@ -20,7 +20,7 @@ export function assertEq(a: any, b: any, msg?: string) {
+   throwNow();
+ }
+ 
+-Deno.test("parsePackageSpecifier", () => {
++Deno.test("test parsePackageSpecifier", () => {
+   type TestCase = {
+     input: string;
+     expectedOutput: PackageSpecifier;
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts
+index df9550b8847f..ef02d402d988 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts
+@@ -52,6 +52,7 @@ function getConfig(): Config {
+ }
+ 
+ export function parsePackageSpecifier(fullString: string): PackageSpecifier {
++  // see `lockfile-transformer.test.ts` for the spec
+   const matches = fullString.match(
+     /^(([^:]+):)?(@([^\/]+)\/)?([^@]+)@([^_]+)(_.*)?$/,
+   );
+@@ -137,6 +138,7 @@ function getRegistry(url: UrlString): string {
+ 
+ function transformHttpsPackageFile(p: PackageFileIn): PackageFileIn {
+   const transformers: Record<string, (p: PackageFileIn) => PackageFileIn> = {
++    // special case for esm.sh, see readme.md
+     "esm.sh": function (p: PackageFileIn): PackageFileIn {
+       const result = structuredClone(p);
+       const url = new URL(result.url);
