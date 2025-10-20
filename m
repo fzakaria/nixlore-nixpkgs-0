@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-10-12_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 20 Oct 2025 17:01:02 +0000
-Message-ID: <453712.c3422983529@nixpkgs.nixlore.dev>
-In-Reply-To: <453712@nixpkgs.nixlore.dev>
-References: <453712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: update-sources.py: use Sequoia instead of GnuPG
+Date: Mon, 20 Oct 2025 17:03:01 +0000
+Message-ID: <453639.c3422989454@nixpkgs.nixlore.dev>
+In-Reply-To: <453639@nixpkgs.nixlore.dev>
+References: <453639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453712#issuecomment-3422983529
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453639#issuecomment-3422989454
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #453907
+> Does this affects #452203 in any way? Or just the bot updates?
+
+I'd rather not merge #452203 to allow a first positive run with @r-ryantm.
+Especially given 8.11.14 update isn't time sensitive, [bringing translation changes and a minor UI annoyance](https://releases.1password.com/linux/stable/8.11.14/).
+
+Mere version bumps to package that moves as often as 1Password shouldn't be a human maintainer task. I  hope you actually used the maintainer scripts to create the patch, rather than manually downloading the release files, checking PGP signatures, generating NAR hashes and  editing the JSON file.
