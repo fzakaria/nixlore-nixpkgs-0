@@ -1,47 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libarchive: unconditionally disable bsdcpio_test patrs on all linux targets
-Date: Mon, 20 Oct 2025 13:46:20 +0000
-Message-ID: <453870.patch.ccabfb6bc543@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libarchive: 3.8.1 -> 3.8.2
+Date: Mon, 20 Oct 2025 13:46:21 +0000
+Message-ID: <453870.patch.f1ca25ecddf9@nixpkgs.nixlore.dev>
 In-Reply-To: <453870@nixpkgs.nixlore.dev>
 References: <453870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453870/commits/ccabfb6bc5433705a596273ce8102a2d734107e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453870/commits/f1ca25ecddf986db3f200556b8c8a6f016375cae
 X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the tests started failing on filesystems with 64-bit
-inode values (like `btrfs` with long age which saw 4B file creations/reletions)
-as:
+The removed patches both have had their relevant changes merged by
+upstream.
 
-    cpio/test/test_basic.c:65: Contents don't match
-       Description: Expected: bsdcpio: file: large inode number truncated: Numerical result out of range
-    bsdcpio: linkfile: large inode number truncated: Numerical result out of range
-    bsdcpio: symlink: large inode number truncated: Numerical result out of range
-    bsdcpio: file2: large inode number truncated: Numerical result out of range
-    bsdcpio: dir: large inode number truncated: Numerical result out of range
-
-(cherry picked from commit 96c07856e25db8be0c68933c0660a26370554611)
+Changes: https://github.com/libarchive/libarchive/releases/tag/v3.8.2
+Signed-off-by: Samuel Dionne-Riel <samuel.dionne-riel@cyberus-technology.de>
+(cherry picked from commit 6d08a85d42263e0d0e69ce261de6dea659c7ad9c)
 ---
- pkgs/by-name/li/libarchive/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libarchive/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index 8ca5d1e49a5b..032391a2442a 100644
+index 032391a2442a..ef3e31b26e34 100644
 --- a/pkgs/by-name/li/libarchive/package.nix
 +++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -59,9 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
-         # access-time-related tests flakey on some systems
-         "cpio/test/test_option_a.c"
-         "cpio/test/test_option_t.c"
--      ]
--      ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
--        # only on some aarch64-linux systems?
-+        # fails tests on filesystems with 64-bit inode values:
-+        # FAIL: bsdcpio_test
-+        #   bsdcpio: linkfile: large inode number truncated: Numerical result out of range
-         "cpio/test/test_basic.c"
-         "cpio/test/test_format_newc.c"
-       ];
+@@ -32,13 +32,13 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.8.1";
++  version = "3.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-KN5SvQ+/g/OOa+hntMX3D8p5IEWO0smke5WK+DwrOH0=";
++    hash = "sha256-s7duwuNFyYq8obTS3qc6JewJ9f8LJhItlEx8wxnMgwk=";
+   };
+ 
+   outputs = [
