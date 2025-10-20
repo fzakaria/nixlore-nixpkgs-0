@@ -1,24 +1,19 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Refactor common writing code into writeImageStream
-Date: Mon, 20 Oct 2025 18:19:21 +0000
-Message-ID: <453923.rc2445769861@nixpkgs.nixlore.dev>
-In-Reply-To: <453923.patch.4eb3915c80a3@nixpkgs.nixlore.dev>
-References: <453923@nixpkgs.nixlore.dev> <453923.patch.4eb3915c80a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] openra: release-20231010 -> release-20250330, init bleed, add updateScript
+Date: Mon, 20 Oct 2025 18:19:33 +0000
+Message-ID: <453934.r3357475697@nixpkgs.nixlore.dev>
+In-Reply-To: <453934@nixpkgs.nixlore.dev>
+References: <453934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453923#discussion_r2445769861
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453934#pullrequestreview-3357475697
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -575,24 +575,18 @@ rec {
->        '';
->      };
->  
-> +  # Wrapper around `streamLayeredImage` to build an image from the result.
-> +  #
-> +  # Deprecated. Use `streamLayeredImage` and `writeImageStream` instead.
+Approved.
 
-Nit: Use `and` or `+` consistently in both deprecation notices (up to you which one. I used `+` in the original commits).
+Tested the build and the functionality of the program for the release build. Can confirm it works
+
+Reviewed-by: oskardotglobal <oskardotglobal@users.noreply.github.com>
