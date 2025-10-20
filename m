@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdnf: 0.74.0 -> 0.75.0
-Date: Mon, 20 Oct 2025 19:52:55 +0000
-Message-ID: <453974.patch.fb06ba194b26@nixpkgs.nixlore.dev>
-In-Reply-To: <453974@nixpkgs.nixlore.dev>
-References: <453974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.keyoxide: migrate from nodePackages
+Date: Mon, 20 Oct 2025 19:54:19 +0000
+Message-ID: <453924.rc2445970382@nixpkgs.nixlore.dev>
+In-Reply-To: <453924.rc2445726977@nixpkgs.nixlore.dev>
+References: <453924@nixpkgs.nixlore.dev> <453924.rc2445726977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453974/commits/fb06ba194b26c902e5b65e775ed08e1273f7e566
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2445970382
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdnf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -146,6 +146,7 @@ mapAliases {
+>    inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
+>    inherit (pkgs) kaput-cli; # added 2024-12-03
+>    karma = pkgs.karma-runner; # added 2023-07-29
+> +  keyoxide = pkgs.keyoxide-cli; # Added 2025-10-20
 
-diff --git a/pkgs/by-name/li/libdnf/package.nix b/pkgs/by-name/li/libdnf/package.nix
-index 8a19697e882a..ab7827cfa43f 100644
---- a/pkgs/by-name/li/libdnf/package.nix
-+++ b/pkgs/by-name/li/libdnf/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdnf";
--  version = "0.74.0";
-+  version = "0.75.0";
- 
-   outputs = [
-     "out"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     owner = "rpm-software-management";
-     repo = "libdnf";
-     tag = version;
--    hash = "sha256-NAnE8VPz2j7h/gB1A4FDwG/x7ki7QEmBjcfvOb6/+VY=";
-+    hash = "sha256-ujkJVeI6wgapTW1DBIhj4F/rXJFBb+KdREpc5jfU124=";
-   };
- 
-   nativeBuildInputs = [
+Yeah but why don't we call it keyoxide?
