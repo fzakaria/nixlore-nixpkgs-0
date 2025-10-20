@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.17.2 -> 6.17.5
-Date: Mon, 20 Oct 2025 14:37:05 +0000
-Message-ID: <453868.closed.1760971025@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 14:37:07 +0000
+Message-ID: <453868.reopened.1760971027@nixpkgs.nixlore.dev>
 In-Reply-To: <453868@nixpkgs.nixlore.dev>
 References: <453868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
