@@ -1,23 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop BarinovMaxim
-Date: Mon, 20 Oct 2025 21:32:11 +0000
-Message-ID: <451083.rc2446174855@nixpkgs.nixlore.dev>
-In-Reply-To: <451083.rc2446161633@nixpkgs.nixlore.dev>
-References: <451083@nixpkgs.nixlore.dev> <451083.rc2446161633@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 21:39:04 +0000
+Message-ID: <451083.r3358018061@nixpkgs.nixlore.dev>
+In-Reply-To: <451083@nixpkgs.nixlore.dev>
+References: <451083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451083#discussion_r2446174855
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451083#pullrequestreview-3358018061
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
-> @@ -6,10 +6,10 @@
->  }:
->  let
->    pname = "remnote";
-> -  version = "1.21.8";
-> +  version = "1.21.5";
+Approved.
 
-Daam you keep stopping all my stupid silly mistakes, i am ashamed :sweat_smile:
+Diff LGTM now.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
