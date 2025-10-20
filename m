@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fparser: 0-unstable-2015-09-25 -> 0-unstable-2025-06-23, csxcad, qcsxcad, openems, appcsxcad: fix for CMake v4
-Date: Mon, 20 Oct 2025 21:10:07 +0000
-Message-ID: <453953.c3423730869@nixpkgs.nixlore.dev>
-In-Reply-To: <453953@nixpkgs.nixlore.dev>
-References: <453953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-10-20
+Date: Mon, 20 Oct 2025 21:10:51 +0000
+Message-ID: <453954.c3423732905@nixpkgs.nixlore.dev>
+In-Reply-To: <453954@nixpkgs.nixlore.dev>
+References: <453954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453953#issuecomment-3423730869
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453954#issuecomment-3423732905
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While here, let's fix the packages that depend on fparser and are also failing because of CMake v4 😅
+Just bumping snacks-nvim again since I saw a feature just merged that I've been waiting for.
