@@ -1,21 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Build Failures with CMake 4
-Date: Mon, 20 Oct 2025 22:30:06 +0000
-Message-ID: <445447.c3423962272@nixpkgs.nixlore.dev>
-In-Reply-To: <445447@nixpkgs.nixlore.dev>
-References: <445447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] idris2: Move to by-name, clean-up, add `withPackages` helper, make unwrapped compiler
+Date: Mon, 20 Oct 2025 22:32:20 +0000
+Message-ID: <445120.c3423966842@nixpkgs.nixlore.dev>
+In-Reply-To: <445120@nixpkgs.nixlore.dev>
+References: <445120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3423962272
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120#issuecomment-3423966842
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, we have reached a point where there is more packages with a pr associated than not :D
-
-```json
-{ "in-list": 532, "has-associated-pr": 345, "merged": 240 }
-```
-
-Thanks everyone!
+I'll retest this stuff to be thorough since there was a refactor of the stdlib building but it looks ready to go pending that.
