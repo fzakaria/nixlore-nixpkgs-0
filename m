@@ -1,55 +1,17 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip-term: 0.7.0 -> 0.7.0-unstable-2025-05-19
-Date: Mon, 20 Oct 2025 08:38:45 +0000
-Message-ID: <453570.c3421076490@nixpkgs.nixlore.dev>
-In-Reply-To: <453570@nixpkgs.nixlore.dev>
-References: <453570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal-qt: fix build against Qt 6.9+
+Date: Mon, 20 Oct 2025 08:44:02 +0000
+Message-ID: <453621.c3421090916@nixpkgs.nixlore.dev>
+In-Reply-To: <453621@nixpkgs.nixlore.dev>
+References: <453621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453570#issuecomment-3421076490
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453621#issuecomment-3421090916
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Portals are also available on at least some Unices: https://wiki.freebsd.org/DanielPerez/WaylandScreenShare
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 453570`
-Commit: [`2c4664f025f34cc5d5ce4e17cf0f4e28d3673d9f`](https://github.com/NixOS/nixpkgs/commit/2c4664f025f34cc5d5ce4e17cf0f4e28d3673d9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c4664f025f34cc5d5ce4e17cf0f4e28d3673d9f..pull/453570/head))
-Merge: [`68bd8657c4590596d4d58556c7b96b332969dd61`](https://github.com/NixOS/nixpkgs/commit/68bd8657c4590596d4d58556c7b96b332969dd61)
-
-Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18646672512
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zulip-term
-- zulip-term.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zulip-term
-- zulip-term.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- zulip-term
-- zulip-term.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- zulip-term
-- zulip-term.dist
+Not sure how relevant it is right now, though.
