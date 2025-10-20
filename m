@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icesprog: init 1.1b
-Date: Mon, 20 Oct 2025 04:09:00 +0000
-Message-ID: <453669.rc2443773714@nixpkgs.nixlore.dev>
-In-Reply-To: <453669.patch.beceaec1c104@nixpkgs.nixlore.dev>
-References: <453669@nixpkgs.nixlore.dev> <453669.patch.beceaec1c104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal-qt: fix build against Qt 6.9+
+Date: Mon, 20 Oct 2025 04:09:14 +0000
+Message-ID: <453621.r3354976012@nixpkgs.nixlore.dev>
+In-Reply-To: <453621@nixpkgs.nixlore.dev>
+References: <453621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453669#discussion_r2443773714
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453621#pullrequestreview-3354976012
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icesprog/package.nix b/pkgs/by-name/ic/icesprog/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  installShellFiles,
-> +  gnumake,
-> +  pkg-config,
-> +  libusb1,
-> +  hidapi,
+Approved.
 
-sort these in order of apparition
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
