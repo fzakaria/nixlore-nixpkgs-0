@@ -1,15 +1,16 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin: fix cuda routines that require jit
-Date: Mon, 20 Oct 2025 19:48:21 +0000
-Message-ID: <449662.merged.1760989701@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 19:49:09 +0000
+Message-ID: <449662.c3423501184@nixpkgs.nixlore.dev>
 In-Reply-To: <449662@nixpkgs.nixlore.dev>
 References: <449662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449662
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449662#issuecomment-3423501184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce268ef06c9e9f7e1fc2246e2c4e677d42819918.
+Successfully created backport PR for `release-25.05`:
+- #453970
