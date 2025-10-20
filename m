@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/refind-install: install config file into /boot/EFI too if efiRemovable is selected
-Date: Mon, 20 Oct 2025 15:26:31 +0000
-Message-ID: <453874.r3356917146@nixpkgs.nixlore.dev>
-In-Reply-To: <453874@nixpkgs.nixlore.dev>
-References: <453874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: 1.5.0 -> 1.5.2
+Date: Mon, 20 Oct 2025 15:29:58 +0000
+Message-ID: <453767.c3422599449@nixpkgs.nixlore.dev>
+In-Reply-To: <453767@nixpkgs.nixlore.dev>
+References: <453767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453874#pullrequestreview-3356917146
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453767#issuecomment-3422599449
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to work.
-
-I will need to take a closer look later.
-
-CC @programmerlexi who created the original script.
+Can you confirm whether the aarch64-darwin was broken before?
