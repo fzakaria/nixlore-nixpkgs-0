@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers/team-list: remove cleeyv from jitsi
-Date: Mon, 20 Oct 2025 11:30:26 +0000
-Message-ID: <453824.merged.1760959826@nixpkgs.nixlore.dev>
-In-Reply-To: <453824@nixpkgs.nixlore.dev>
-References: <453824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightfox-gtk-theme: 0-unstable-2025-09-09 -> 0-unstable-2025-10-14
+Date: Mon, 20 Oct 2025 11:30:49 +0000
+Message-ID: <453827.r3356138648@nixpkgs.nixlore.dev>
+In-Reply-To: <453827@nixpkgs.nixlore.dev>
+References: <453827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453824
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453827#pullrequestreview-3356138648
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b43886b21b156e85dc0414501d7e6e00a5da5308.
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
