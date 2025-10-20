@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-exploretraces-app: 1.1.3 -> 1.2.0
-Date: Mon, 20 Oct 2025 00:41:32 +0000
-Message-ID: <444269.merged.1760920892@nixpkgs.nixlore.dev>
-In-Reply-To: <444269@nixpkgs.nixlore.dev>
-References: <444269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnav: 0.13.1 -> 0.13.2
+Date: Mon, 20 Oct 2025 14:23:27 +0000
+Message-ID: <444414.c3422305911@nixpkgs.nixlore.dev>
+In-Reply-To: <444414@nixpkgs.nixlore.dev>
+References: <444414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444269
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444414#issuecomment-3422305911
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92fd27b76b9172b2ceb646cce6b2d5ecf8f1429b.
+0.14 has now been separated from 0.13.2 so this is good as is
