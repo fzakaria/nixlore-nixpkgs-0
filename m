@@ -1,77 +1,91 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/45] fetchDenoDeps: remove shell.nix for development
-Date: Mon, 20 Oct 2025 16:53:36 +0000
-Message-ID: <453904.patch.043b4c2f25c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/45] fetchDenoDeps: make better use of src attr
+Date: Mon, 20 Oct 2025 16:53:37 +0000
+Message-ID: <453904.patch.7b854248edc1@nixpkgs.nixlore.dev>
 In-Reply-To: <453904@nixpkgs.nixlore.dev>
 References: <453904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/043b4c2f25c15eb516d537b1662bc3442be0c70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/7b854248edc1db4f24a7716033ef1a75e3c08b8e
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/deno/fetch-deno-deps/shell.nix  | 13 -------------
- .../fetchDenoDeps-integration-tests/shell.nix      | 14 --------------
- pkgs/test/build-deno-package/shell.nix             |  9 ---------
- 3 files changed, 36 deletions(-)
- delete mode 100644 pkgs/build-support/deno/fetch-deno-deps/shell.nix
- delete mode 100644 pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/shell.nix
- delete mode 100644 pkgs/test/build-deno-package/shell.nix
+ .../deno/fetch-deno-deps/default.nix          | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/build-support/deno/fetch-deno-deps/shell.nix b/pkgs/build-support/deno/fetch-deno-deps/shell.nix
-deleted file mode 100644
-index 9a8f2063ce57..000000000000
---- a/pkgs/build-support/deno/fetch-deno-deps/shell.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--let
--  inherit (import ../../../../default.nix { }) pkgs;
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/default.nix b/pkgs/build-support/deno/fetch-deno-deps/default.nix
+index aba689aba027..267dc9b544bb 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/default.nix
++++ b/pkgs/build-support/deno/fetch-deno-deps/default.nix
+@@ -26,13 +26,16 @@ let
+       }@args:
+       {
+         name = args.name or "denoDeps-transformedDenoLock-${finalAttrs.pname}-${finalAttrs.version}";
+-        src = args.src or null;
+-        dontUnpack = args.dontUnpack or true;
++        src = denoLock;
++        unpackCmd = ''
++          mkdir -p ./source
++          cat $curSrc > ./source/deno.lock
++        '';
+         buildPhase =
+           args.buildPhase or ''
+             mkdir -p $out
+             lockfile-transformer \
+-              --deno-lock-path ${denoLock} \
++              --deno-lock-path ./deno.lock \
+               --common-lock-jsr-path $out/jsr.json \
+               --common-lock-npm-path $out/npm.json \
+               --common-lock-https-path $out/https.json;
+@@ -85,14 +88,15 @@ let
+             fodNameGenerator argsForFodInvalidation finalAttrs.pname finalAttrs.version
+           else
+             args.name or defaultName;
+-        src = args.src or null;
+-        dontUnpack = args.dontUnpack or true;
++        src = transformedDenoLock;
+         buildPhase =
+           args.buildPhase or ''
++            ls -lsa .
++            ls -lsa ..
+             single-fod-fetcher \
+-              --common-lock-jsr-path ${transformedDenoLock}/jsr.json \
+-              --common-lock-npm-path ${transformedDenoLock}/npm.json \
+-              --common-lock-https-path ${transformedDenoLock}/https.json \
++              --common-lock-jsr-path ./jsr.json \
++              --common-lock-npm-path ./npm.json \
++              --common-lock-https-path ./https.json \
+               --out-path-prefix $out;
+             cp ${denoLock} $out/deno.lock
+           '';
+@@ -136,8 +140,7 @@ let
+       }@args:
+       {
+         name = args.name or "denoDeps-final-${finalAttrs.pname}-${finalAttrs.version}";
+-        src = args.src or null;
+-        dontUnpack = args.dontUnpack or true;
++        src = fetched;
+         nativeBuildInputs =
+           args.nativeBuildInputs or [
+             fetch-deno-deps-scripts
+@@ -151,14 +154,13 @@ let
+             mkdir -p $vendorDir;
+             file-structure-transformer-npm \
+               --deno-dir-path $DENO_DIR \
+-              --common-lock-npm-path "${fetched}/npm.json";
++              --common-lock-npm-path "./npm.json";
+             file-structure-transformer-vendor \
+               --deno-dir-path $DENO_DIR \
+               --vendor-dir-path $vendorDir \
+-              --common-lock-jsr-path "${fetched}/jsr.json" \
+-              --common-lock-https-path "${fetched}/https.json";
++              --common-lock-jsr-path "./jsr.json" \
++              --common-lock-https-path "./https.json";
+           '';
 -
--in
--pkgs.mkShell {
--  buildInputs = with pkgs; [
--    deno
--    rustup
--  ];
--
--  DENO_DIR = "./.deno";
--  shellHook = '''';
--}
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/shell.nix b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/shell.nix
-deleted file mode 100644
-index b651b0a73080..000000000000
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/shell.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--let
--  inherit (import ../../../../default.nix { }) pkgs;
--
--in
--pkgs.mkShell {
--  buildInputs = with pkgs; [
--    deno
--    diff-so-fancy
--    static-web-server
--  ];
--
--  DENO_DIR = "./.deno";
--  shellHook = '''';
--}
-diff --git a/pkgs/test/build-deno-package/shell.nix b/pkgs/test/build-deno-package/shell.nix
-deleted file mode 100644
-index 4f34fa2db640..000000000000
---- a/pkgs/test/build-deno-package/shell.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--let
--  pkgs = import ../../../default.nix { };
--in
--pkgs.mkShell {
--  buildInputs = [ pkgs.deno ];
--  DENO_DIR = "./.deno";
--
--  shellHook = '''';
--}
+         meta =
+           args.meta or {
+             maintainers = [ lib.maintainers.aMOPel ];
