@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.gridscale_gridscale: 2.2.2 -> 2.2.3
+Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 1.260.1 -> 1.261.0
 Date: Mon, 20 Oct 2025 07:50:01 +0000
-Message-ID: <453731.merged.1760946601@nixpkgs.nixlore.dev>
-In-Reply-To: <453731@nixpkgs.nixlore.dev>
-References: <453731@nixpkgs.nixlore.dev>
+Message-ID: <453732.merged.1760946601@nixpkgs.nixlore.dev>
+In-Reply-To: <453732@nixpkgs.nixlore.dev>
+References: <453732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453732
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d8246a98a5db97f52118ffc01b83a32d6da09c5.
+Merged into master as f4cef9dda1386f6932e7f2b291d00b3a74f614ea.
