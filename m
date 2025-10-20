@@ -1,63 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rocketchat-api: 1.35.2 -> 1.36.0
-Date: Mon, 20 Oct 2025 18:08:49 +0000
-Message-ID: <453699.c3423206304@nixpkgs.nixlore.dev>
-In-Reply-To: <453699@nixpkgs.nixlore.dev>
-References: <453699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.qcs-sdk-python: 0.21.19 -> 0.21.20
+Date: Mon, 20 Oct 2025 18:11:45 +0000
+Message-ID: <453704.c3423218331@nixpkgs.nixlore.dev>
+In-Reply-To: <453704@nixpkgs.nixlore.dev>
+References: <453704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453699#issuecomment-3423206304
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453704#issuecomment-3423218331
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 453699`
-Commit: [`411810f7d05de92f74aa97639f704ba7ebc56e03`](https://github.com/NixOS/nixpkgs/commit/411810f7d05de92f74aa97639f704ba7ebc56e03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/411810f7d05de92f74aa97639f704ba7ebc56e03..pull/453699/head))
-Merge: [`96ce054b547239a3f588bb020cb35d5b0ca0d3e4`](https://github.com/NixOS/nixpkgs/commit/96ce054b547239a3f588bb020cb35d5b0ca0d3e4)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18659885031
+Command: `nixpkgs-review pr 453704`
+Commit: `bbc30e83c71c101e58f8f49e359c731a0039ea2c`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.rocketchat-api
-- python312Packages.rocketchat-api.dist
-- python313Packages.rocketchat-api
-- python313Packages.rocketchat-api.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rocketchat-api
-- python312Packages.rocketchat-api.dist
-- python313Packages.rocketchat-api
-- python313Packages.rocketchat-api.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rocketchat-api
-- python312Packages.rocketchat-api.dist
-- python313Packages.rocketchat-api
-- python313Packages.rocketchat-api.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rocketchat-api
-- python312Packages.rocketchat-api.dist
-- python313Packages.rocketchat-api
-- python313Packages.rocketchat-api.dist
+- python312Packages.pyquil
+- python312Packages.pyquil.dist
+- python312Packages.qcs-sdk-python
+- python312Packages.qcs-sdk-python.dist
