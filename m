@@ -1,40 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.primp: drop, python3Packages.ddgs: replace primp with httpx
-Date: Mon, 20 Oct 2025 19:48:26 +0000
-Message-ID: <453960.c3423499114@nixpkgs.nixlore.dev>
-In-Reply-To: <453960@nixpkgs.nixlore.dev>
-References: <453960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.tensorflow-bin: fix cuda routines that require jit
+Date: Mon, 20 Oct 2025 19:49:08 +0000
+Message-ID: <453970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453960#issuecomment-3423499114
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453970
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #449662.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453960`
-Commit: `dcdd4792c2bd19dc18699fd3aaa2c01f5c4211db`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.ddgs
-- python312Packages.ddgs.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/453970
+base-commit: e755547441a0413942a37692f7bf7fc6315bb7f6
