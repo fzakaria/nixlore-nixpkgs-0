@@ -1,29 +1,29 @@
 From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.dedupe-pylbfgs: init at 0.2.0.16
-Date: Mon, 20 Oct 2025 09:03:01 +0000
-Message-ID: <453792.patch.a21f05cdb18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.doublemetaphone: init at 1.2i
+Date: Mon, 20 Oct 2025 09:03:02 +0000
+Message-ID: <453792.patch.1e34678aa1b3@nixpkgs.nixlore.dev>
 In-Reply-To: <453792@nixpkgs.nixlore.dev>
 References: <453792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/a21f05cdb18db9b048c8bcbefb3b8f784d884c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/1e34678aa1b3f8f9e58a8a42fb30b1c4bfdd27e6
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dedupe-pylbfgs/default.nix | 59 +++++++++++++++++++
+ .../doublemetaphone/default.nix               | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/dedupe-pylbfgs/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/doublemetaphone/default.nix
 
-diff --git a/pkgs/development/python-modules/dedupe-pylbfgs/default.nix b/pkgs/development/python-modules/dedupe-pylbfgs/default.nix
+diff --git a/pkgs/development/python-modules/doublemetaphone/default.nix b/pkgs/development/python-modules/doublemetaphone/default.nix
 new file mode 100644
-index 000000000000..83b031473cd9
+index 000000000000..a5fe45fea786
 --- /dev/null
-+++ b/pkgs/development/python-modules/dedupe-pylbfgs/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/doublemetaphone/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,68 +31,59 @@ index 000000000000..83b031473cd9
 +
 +  # build-system
 +  cython,
-+  numpy,
 +  setuptools,
 +
 +  # tests
-+  pytest-cov-stub,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dedupe-pylbfgs";
-+  version = "0.2.0.16";
++  pname = "doublemetaphone";
++  version = "1.2i";
 +  pyproject = true;
 +
-+  # NOTE: This is a fork of larsmans/pylbfgs maintained by dedupeio
 +  src = fetchFromGitHub {
 +    owner = "dedupeio";
-+    repo = "pylbfgs";
-+    tag = "${version}";
-+    hash = "sha256-H416dgZQxyqsnhmlK5keW8cJWY6gea4mebVuP0IEVOU=";
++    repo = "doublemetaphone";
++    tag = "v${version}";
++    hash = "sha256-VPJqHxQHLiLSko+aJYTIgISluHPARgQN5pYWYxP9QKQ=";
 +  };
 +
 +  build-system = [
 +    cython
-+    numpy
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    numpy
-+  ];
-+
 +  nativeCheckInputs = [
-+    pytest-cov-stub
 +    pytestCheckHook
 +  ];
 +
 +  # Prevent importing from source during test collection (only $out has compiled extensions)
 +  preCheck = ''
-+    rm -rf lbfgs
++    rm -rf doublemetaphone
 +  '';
 +
 +  pythonImportsCheck = [
-+    "lbfgs"
++    "doublemetaphone"
 +  ];
 +
 +  meta = {
-+    description = "Python wrapper for L-BFGS and OWL-QN optimization algorithms";
-+    homepage = "https://github.com/dedupeio/pylbfgs";
-+    license = lib.licenses.mit;
++    description = "Python wrapper for Double Metaphone phonetic encoding algorithm";
++    homepage = "https://github.com/dedupeio/doublemetaphone";
++    license = lib.licenses.artistic1;
 +    maintainers = with lib.maintainers; [ daniel-fahey ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f568dda5a799..b50cb59036bd 100644
+index b50cb59036bd..51b4db69a23e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3538,6 +3538,8 @@ self: super: with self; {
+@@ -4377,6 +4377,8 @@ self: super: with self; {
  
-   dedupe-levenshtein-search = callPackage ../development/python-modules/dedupe-levenshtein-search { };
+   dotwiz = callPackage ../development/python-modules/dotwiz { };
  
-+  dedupe-pylbfgs = callPackage ../development/python-modules/dedupe-pylbfgs { };
++  doublemetaphone = callPackage ../development/python-modules/doublemetaphone { };
 +
-   deebot-client = callPackage ../development/python-modules/deebot-client { };
+   doubleratchet = callPackage ../development/python-modules/doubleratchet { };
  
-   deemix = callPackage ../development/python-modules/deemix { };
+   doubles = callPackage ../development/python-modules/doubles { };
