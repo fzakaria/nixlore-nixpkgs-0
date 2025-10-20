@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textual-textarea: 0.15.0 -> 0.16.0, harlequin: 2.1.2 -> 2.2.1
-Date: Mon, 20 Oct 2025 22:32:32 +0000
-Message-ID: <454002.merged.1760999552@nixpkgs.nixlore.dev>
-In-Reply-To: <454002@nixpkgs.nixlore.dev>
-References: <454002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karing: init at 1.2.5.880
+Date: Mon, 20 Oct 2025 22:33:30 +0000
+Message-ID: <453818.rc2446278279@nixpkgs.nixlore.dev>
+In-Reply-To: <453818.rc2445104345@nixpkgs.nixlore.dev>
+References: <453818@nixpkgs.nixlore.dev> <453818.rc2445104345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454002
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453818#discussion_r2446278279
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e814523fb10a30538344c0ffa79b6b918ad56750.
+> diff --git a/pkgs/by-name/ka/karing/package.nix b/pkgs/by-name/ka/karing/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    homepage = "https://github.com/KaringX/karing";
+> +    license = with lib.licenses; [
+> +      gpl3Plus
+> +      unfree
+> +    ];
+> +    mainProgram = "karing";
+> +    maintainers = with lib.maintainers; [ qzylinra ];
+> +    platforms = [ "x86_64-linux" ];
+
+OK
