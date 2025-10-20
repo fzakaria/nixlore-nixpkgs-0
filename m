@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.blinkpy: 0.23.0 -> 0.24.1
-Date: Mon, 20 Oct 2025 04:19:44 +0000
-Message-ID: <453708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.blinkpy: 0.23.0 -> 0.24.1
+Date: Mon, 20 Oct 2025 04:19:45 +0000
+Message-ID: <453708.patch.9958106a8f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <453708@nixpkgs.nixlore.dev>
+References: <453708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453708/commits/9958106a8f7eb5da5efed3a19c4f93b21bef7648
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/fronzbot/blinkpy/compare/v0.23.0...v0.24.1
 
-Changelog: https://github.com/fronzbot/blinkpy/blob/v0.24.1/CHANGES.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/fronzbot/blinkpy/releases/tag/v0.24.0
+           https://github.com/fronzbot/blinkpy/releases/tag/v0.24.1
 ---
+ .../python-modules/blinkpy/default.nix        | 25 ++++++-------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453708
-base-commit: ba9f5d8784d908a7f571d4d961b03d4247625764
+diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
+index 6f42ae55fbf9..f45638c7492f 100644
+--- a/pkgs/development/python-modules/blinkpy/default.nix
++++ b/pkgs/development/python-modules/blinkpy/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   aiofiles,
+   aiohttp,
+   pytest-asyncio,
+@@ -17,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "blinkpy";
+-  version = "0.23.0";
++  version = "0.24.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -26,21 +25,13 @@ buildPythonPackage rec {
+     owner = "fronzbot";
+     repo = "blinkpy";
+     tag = "v${version}";
+-    hash = "sha256-MWXOxE0nxBFhkAWjy7qFPhv4AO6VjGf+fAiyaWXeiX8=";
++    hash = "sha256-UjkVpXqGOOwtpBslQB61osaQvkuvD4A+xeUrMpyWetg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # Fix tests with aiohttp 3.10+
+-      url = "https://github.com/fronzbot/blinkpy/commit/e2c747b5ad295424b08ff4fb03204129155666fc.patch";
+-      hash = "sha256-FapgAZcKBWqtAPjRl2uOFgnYPoWq6UU88XGLO7oCmDI=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace ', "wheel~=0.40.0"' "" \
+-      --replace "setuptools~=68.0" "setuptools"
++      --replace-fail "wheel~=0.40.0" wheel \
++      --replace-fail "setuptools>=68,<81" setuptools
+   '';
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -69,11 +60,11 @@ buildPythonPackage rec {
+     "blinkpy.sync_module"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library for the Blink Camera system";
+     homepage = "https://github.com/fronzbot/blinkpy";
+-    changelog = "https://github.com/fronzbot/blinkpy/blob/${src.rev}/CHANGES.rst";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
++    changelog = "https://github.com/fronzbot/blinkpy/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }
