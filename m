@@ -1,24 +1,27 @@
-From: "Mshnwq" <Mshnwq@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.dupes: init at 0-unstable-2025-10-16
-Date: Mon, 20 Oct 2025 12:30:00 +0000
-Message-ID: <452876.c3421865663@nixpkgs.nixlore.dev>
-In-Reply-To: <452876@nixpkgs.nixlore.dev>
-References: <452876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miro: init at 0.6.2
+Date: Mon, 20 Oct 2025 12:30:22 +0000
+Message-ID: <452790.c3421866814@nixpkgs.nixlore.dev>
+In-Reply-To: <452790@nixpkgs.nixlore.dev>
+References: <452790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452876#issuecomment-3421865663
-X-GitHub-Login: Mshnwq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452790#issuecomment-3421866814
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyway, i'm not a Yazi user, so i have no idea how to test it. Can you test it with empty PATH?
+## `nixpkgs-review` result
 
-Yes I've used my fork since then and the plugin works as describe in plugin repo alongside the other plugins no issues.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/user-attachments/assets/8156fe03-91ce-4a10-9fde-e2ab4be9099c
+Command: `nixpkgs-review pr 452790`
+Commit: `740d34712a8046387b0b0dc7bbb57b38d466b4b4`
 
-and the tools do get self contained within the plugin
-https://github.com/user-attachments/assets/69d9d640-ed29-42c2-853f-242f4da296b6
+---
+### `x86_64-linux`
 
-Thanks for saying to try out with empty path this lead me to find that spawingin a bash shell didnt work so i've also self-contained it and now works with empty path as well (I've been developing this plugin in a clean devenv shell which includes bash by default thats why I missed it) I am pretty confident now.
+  :white_check_mark: 1 package built:
+
+- miro
