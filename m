@@ -1,22 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodePackages.keyoxide: migrate from nodePackages
-Date: Mon, 20 Oct 2025 19:54:19 +0000
-Message-ID: <453924.rc2445970382@nixpkgs.nixlore.dev>
-In-Reply-To: <453924.rc2445726977@nixpkgs.nixlore.dev>
-References: <453924@nixpkgs.nixlore.dev> <453924.rc2445726977@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 19:55:26 +0000
+Message-ID: <453924.rc2445972496@nixpkgs.nixlore.dev>
+In-Reply-To: <453924.rc2445728996@nixpkgs.nixlore.dev>
+References: <453924@nixpkgs.nixlore.dev> <453924.rc2445728996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2445970382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2445972496
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-> @@ -146,6 +146,7 @@ mapAliases {
->    inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
->    inherit (pkgs) kaput-cli; # added 2024-12-03
->    karma = pkgs.karma-runner; # added 2023-07-29
-> +  keyoxide = pkgs.keyoxide-cli; # Added 2025-10-20
+> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
 
-Yeah but why don't we call it keyoxide?
+> I don't use the `remove-attr.py` script because it doesn't remove the unused dependencies, which I want to do.
+
+Please use it anyway. The unused dependencies will be removed upon running `generate.sh`.
