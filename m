@@ -1,45 +1,56 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tangerine: fix build with cmake4
-Date: Mon, 20 Oct 2025 19:28:51 +0000
-Message-ID: <453951.c3423443718@nixpkgs.nixlore.dev>
-In-Reply-To: <453951@nixpkgs.nixlore.dev>
-References: <453951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.chromadb: anonymized telemetry opt-in out -> opt-in
+Date: Mon, 20 Oct 2025 19:29:45 +0000
+Message-ID: <453959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453951#issuecomment-3423443718
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453959
+X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Disables telemetry by default in the ChromaDB Python package to respect privacy, flipping from opt-in out to opt-in. Mentioned in #386256
+- Modifies `postPatch` to set `anonymized_telemetry: bool = False` in `chromadb/config.py`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 453951`
-Commit: [`d6c47de4c65fd1d87817b9671f1643af2af2c293`](https://github.com/NixOS/nixpkgs/commit/d6c47de4c65fd1d87817b9671f1643af2af2c293) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6c47de4c65fd1d87817b9671f1643af2af2c293..pull/453951/head))
-Merge: [`0b96532d4eedba304d75e0171dea4e7f121a4f1a`](https://github.com/NixOS/nixpkgs/commit/0b96532d4eedba304d75e0171dea4e7f121a4f1a)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18662457414
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- tangerine
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tangerine
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/453959
+base-commit: 1a5b87fcd48fa4ed157a6975277b29746ae25e12
