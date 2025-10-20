@@ -1,53 +1,58 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.grpclib: replace async-timeout with asyncio.timeout
-Date: Mon, 20 Oct 2025 00:38:12 +0000
-Message-ID: <453660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.grpclib: replace async-timeout with asyncio.timeout
+Date: Mon, 20 Oct 2025 00:38:13 +0000
+Message-ID: <453660.patch.d0c13bcaa127@nixpkgs.nixlore.dev>
+In-Reply-To: <453660@nixpkgs.nixlore.dev>
+References: <453660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453660/commits/d0c13bcaa12722af2cf90046f09ab2fca2cda675
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/grpclib/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453660
-base-commit: 7bfcb95067ff016035be5b9b52f98c069f8ac201
+diff --git a/pkgs/development/python-modules/grpclib/default.nix b/pkgs/development/python-modules/grpclib/default.nix
+index e1c167319a32..e4964bee1541 100644
+--- a/pkgs/development/python-modules/grpclib/default.nix
++++ b/pkgs/development/python-modules/grpclib/default.nix
+@@ -1,10 +1,10 @@
+ {
+   lib,
+-  async-timeout,
+   buildPythonPackage,
+   certifi,
+   faker,
+   fetchFromGitHub,
++  fetchpatch,
+   googleapis-common-protos,
+   h2,
+   multidict,
+@@ -28,6 +28,15 @@ buildPythonPackage rec {
+     hash = "sha256-Z+DMwGMUxNTQ7ABd4q/FgMHEZ/NCOtst+6QfQJm3jVU=";
+   };
+ 
++  patches = [
++    # https://github.com/vmagamedov/grpclib/pull/209
++    (fetchpatch {
++      name = "replace-async-timeout-with-asyncio-timeout-patch";
++      url = "https://github.com/vmagamedov/grpclib/commit/36b23ce3ca3f1742e39b50f939d13cd08b4f28ac.patch";
++      hash = "sha256-3ztLBOFpTK8CFIp8a6suhWXY5kIBCBRWBX/oAyYU4yI=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -38,7 +47,6 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-asyncio_0
+-    async-timeout
+     faker
+     googleapis-common-protos
+     certifi
