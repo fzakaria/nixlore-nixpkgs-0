@@ -1,23 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-parse: mark as broken
-Date: Mon, 20 Oct 2025 21:41:41 +0000
-Message-ID: <453902.rc2446199215@nixpkgs.nixlore.dev>
-In-Reply-To: <453902.patch.af531ccbb892@nixpkgs.nixlore.dev>
-References: <453902@nixpkgs.nixlore.dev> <453902.patch.af531ccbb892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 141.0.3537.85 -> 141.0.3537.92
+Date: Mon, 20 Oct 2025 21:42:27 +0000
+Message-ID: <454003.c3423837340@nixpkgs.nixlore.dev>
+In-Reply-To: <454003@nixpkgs.nixlore.dev>
+References: <454003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453902#discussion_r2446199215
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454003#issuecomment-3423837340
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
-> @@ -102,5 +102,8 @@ buildPythonPackage rec {
->      homepage = "https://github.com/DS4SD/docling-parse";
->      license = lib.licenses.mit;
->      maintainers = [ ];
-> +    # error: no matching conversion for functional-style cast from 'bool' to 'nlohmann::basic_json<>'
-> +    # See https://github.com/docling-project/docling-parse/issues/172 for context
+## `nixpkgs-review` result
 
-Will this be fixed by an update to nlohmann_json?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454003`
+Commit: [`5c9aacf53dd2864b9d603dbd3dd1fc78a4900d2b`](https://github.com/NixOS/nixpkgs/commit/5c9aacf53dd2864b9d603dbd3dd1fc78a4900d2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c9aacf53dd2864b9d603dbd3dd1fc78a4900d2b..pull/454003/head))
+Merge: [`2bc846ea1f9ace52cf8c9215db5f29af120a361b`](https://github.com/NixOS/nixpkgs/commit/2bc846ea1f9ace52cf8c9215db5f29af120a361b)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18665586269
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
