@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] har-to-k6: 0.14.10 -> 0.14.11
-Date: Mon, 20 Oct 2025 11:41:11 +0000
-Message-ID: <453834.patch.48ed0315c482@nixpkgs.nixlore.dev>
-In-Reply-To: <453834@nixpkgs.nixlore.dev>
-References: <453834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202510191 -> 0.1.202510201
+Date: Mon, 20 Oct 2025 11:45:31 +0000
+Message-ID: <453833.c3421732044@nixpkgs.nixlore.dev>
+In-Reply-To: <453833@nixpkgs.nixlore.dev>
+References: <453833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453834/commits/48ed0315c4824b7580af7e2d6e8f38900637bee3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453833#issuecomment-3421732044
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/har-to-k6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/har-to-k6/package.nix b/pkgs/by-name/ha/har-to-k6/package.nix
-index a09cfb21d2b8..e7e1ff22ac46 100644
---- a/pkgs/by-name/ha/har-to-k6/package.nix
-+++ b/pkgs/by-name/ha/har-to-k6/package.nix
-@@ -8,13 +8,13 @@
- 
- buildNpmPackage rec {
-   pname = "har-to-k6";
--  version = "0.14.10";
-+  version = "0.14.11";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "har-to-k6";
-     tag = "v${version}";
--    hash = "sha256-eBy5rBZt9v8XFOSGQPhJWAGy2XuhyuG013A6ex2AxE4=";
-+    hash = "sha256-ACt9MNxcEyfg7lkeFBK/KnssbI4jkER0Ua/llQWLpxU=";
-   };
- 
-   dontNpmBuild = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453833`
+Commit: `3f97ef02c809c90ed58b0eb004fd9d04caff4cc5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
