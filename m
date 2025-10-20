@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc_cli: 1.75.1 -> 1.76.0
-Date: Mon, 20 Oct 2025 20:13:58 +0000
-Message-ID: <453986.patch.e279cee08e78@nixpkgs.nixlore.dev>
-In-Reply-To: <453986@nixpkgs.nixlore.dev>
-References: <453986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sony-headphones-client: fix build with cmake4
+Date: Mon, 20 Oct 2025 20:15:32 +0000
+Message-ID: <453972.c3423577080@nixpkgs.nixlore.dev>
+In-Reply-To: <453972@nixpkgs.nixlore.dev>
+References: <453972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453986/commits/e279cee08e78fc0fbc10137cd5412c1c41e736ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453972#issuecomment-3423577080
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc_cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grpc_cli/package.nix b/pkgs/by-name/gr/grpc_cli/package.nix
-index 47662a9c3f42..2056961e47c9 100644
---- a/pkgs/by-name/gr/grpc_cli/package.nix
-+++ b/pkgs/by-name/gr/grpc_cli/package.nix
-@@ -11,12 +11,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "grpc_cli";
--  version = "1.75.1";
-+  version = "1.76.0";
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-SnKK52VLO4MM/ftfmzRV/LeLfOucdIyHMyWk6EKRfvM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-f25ccZC0pJw00ETgxBtXU6+0OnlJsV7zXjK/ayiCIJY=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453972`
+Commit: [`bb12fcdd655d4325e5acf6367a4c3c833a2c35c5`](https://github.com/NixOS/nixpkgs/commit/bb12fcdd655d4325e5acf6367a4c3c833a2c35c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb12fcdd655d4325e5acf6367a4c3c833a2c35c5..pull/453972/head))
+Merge: [`faa9edd9ae6b8e59e79e129ddddc443a5b507c68`](https://github.com/NixOS/nixpkgs/commit/faa9edd9ae6b8e59e79e129ddddc443a5b507c68)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18663573556
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sony-headphones-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sony-headphones-client
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
