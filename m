@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.jellyfin: 1.1.0 -> 1.1.1
-Date: Mon, 20 Oct 2025 01:30:24 +0000
-Message-ID: <453676.patch.c0456b15d581@nixpkgs.nixlore.dev>
-In-Reply-To: <453676@nixpkgs.nixlore.dev>
-References: <453676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.19.4 -> 0.19.5
+Date: Mon, 20 Oct 2025 01:33:24 +0000
+Message-ID: <453587.c3420212208@nixpkgs.nixlore.dev>
+In-Reply-To: <453587@nixpkgs.nixlore.dev>
+References: <453587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453676/commits/c0456b15d58187c731d63c0c0262c4b242247aef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453587#issuecomment-3420212208
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/kodi/addons/jellyfin/default.nix b/pkgs/applications/video/kodi/addons/jellyfin/default.nix
-index 0c57f5e20ed1..7e2bb9a17a5f 100644
---- a/pkgs/applications/video/kodi/addons/jellyfin/default.nix
-+++ b/pkgs/applications/video/kodi/addons/jellyfin/default.nix
-@@ -17,13 +17,13 @@ in
- buildKodiAddon rec {
-   pname = "jellyfin";
-   namespace = "plugin.video.jellyfin";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-kodi";
-     rev = "v${version}";
--    sha256 = "sha256-5CJenvNmyNwrlNfF4jPap99oj21T96TeExbod8+KKTA=";
-+    sha256 = "sha256-Pi8q64VykEfyIm9VlNOkWFeEhEhl7D6KLnNLpVsY+iU=";
-   };
- 
-   nativeBuildInputs = [ python ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453587`
+Commit: [`9a39fa94b285212625a1e948ad47560f8534fe04`](https://github.com/NixOS/nixpkgs/commit/9a39fa94b285212625a1e948ad47560f8534fe04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a39fa94b285212625a1e948ad47560f8534fe04..pull/453587/head))
+Merge: [`af38559d9dd9a741c5f6797cedbb8976a4c6dc01`](https://github.com/NixOS/nixpkgs/commit/af38559d9dd9a741c5f6797cedbb8976a4c6dc01)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18638962558
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.victoriametrics-metrics-datasource
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.victoriametrics-metrics-datasource
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.victoriametrics-metrics-datasource
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.victoriametrics-metrics-datasource
