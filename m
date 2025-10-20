@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traccar: 6.9.1 -> 6.10.0
-Date: Sun, 19 Oct 2025 21:57:25 +0000
-Message-ID: <444836.merged.1760911045@nixpkgs.nixlore.dev>
-In-Reply-To: <444836@nixpkgs.nixlore.dev>
-References: <444836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.07.5 -> 25.09.2
+Date: Mon, 20 Oct 2025 07:10:44 +0000
+Message-ID: <444594.r3355244200@nixpkgs.nixlore.dev>
+In-Reply-To: <444594@nixpkgs.nixlore.dev>
+References: <444594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444836
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444594#pullrequestreview-3355244200
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa39035130426844fb718e5beaff0f929581def.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
