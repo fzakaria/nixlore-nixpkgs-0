@@ -1,199 +1,195 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/45] fetchDenoDeps: rename more cli args in integration tests
-Date: Mon, 20 Oct 2025 16:53:12 +0000
-Message-ID: <453904.patch.b69ee28ac999@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/45] fetchDenoDeps: fixes
+Date: Mon, 20 Oct 2025 16:53:13 +0000
+Message-ID: <453904.patch.3a9b0f3c2bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <453904@nixpkgs.nixlore.dev>
 References: <453904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/b69ee28ac999de79fe5807af38cd0092deb5f758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/3a9b0f3c2bb9b5c83ff7ff2a5c15d36bddb1da26
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/fileStructureTransformerNpm.test.ts   | 12 ++--
- .../fileStructureTransformerVendor.test.ts    | 58 ++++++++++++-------
- 2 files changed, 42 insertions(+), 28 deletions(-)
+ .../deno/fetch-deno-deps/default.nix             | 16 +++++++++++-----
+ .../deno/src/fetcher/single-fod-fetcher.ts       |  8 ++++----
+ .../fetch-deno-deps/scripts/deno/src/utils.ts    |  4 ++++
+ .../src/main.rs                                  |  8 ++------
+ .../fetchDenoDeps-e2e-tests/default.nix          |  6 +++---
+ .../src/fetcher.test.ts                          | 12 ++++++------
+ 6 files changed, 30 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts
-index 91a0fc9b383f..94ad33c6c814 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts
-@@ -132,14 +132,14 @@ function _fixtureFrom(
-     inputs: {
-       args: [
-         bin,
--        "--in-path",
--        vars["in-path"],
--        "--cache-path",
--        vars["cache-path"],
-+        "--common-lock-npm-path",
-+        vars["common-lock-npm-path"],
-+        "--deno-dir-path",
-+        vars["deno-dir-path"],
-       ],
-       files: [
-         {
--          path: vars["in-path"],
-+          path: vars["common-lock-npm-path"],
-           isReal: false,
-           content: f.inNpmJsonContent,
-         },
-@@ -154,7 +154,7 @@ function _fixtureFrom(
-       files: {
-         expected: [
-           ...Object.entries(f.outTransformedFilesFS).map(([path, content]) => ({
--            path: `${vars["cache-path"]}/${path}`,
-+            path: `${vars["deno-dir-path"]}/${path}`,
-             isReal: false,
-             content,
-           })),
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts
-index 9e7a7de17ab2..a0334125a2c3 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts
-@@ -17,7 +17,8 @@ import {
- } from "./types.d.ts";
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/default.nix b/pkgs/build-support/deno/fetch-deno-deps/default.nix
+index d07eafd99e82..04861c8339a9 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/default.nix
++++ b/pkgs/build-support/deno/fetch-deno-deps/default.nix
+@@ -51,7 +51,7 @@ let
+           --common-lock-jsr-path ${transformedDenoLock}/jsr.json \
+           --common-lock-npm-path ${transformedDenoLock}/npm.json \
+           --common-lock-https-path ${transformedDenoLock}/https.json \
+-          --out-path-prefix $out \
++          --out-path-prefix $out;
+         cp ${denoLock} $out/deno.lock
+       '';
+       nativeBuildInputs = [
+@@ -90,10 +90,16 @@ let
+       buildPhase = ''
+         export vendorDir="$out/${vendorDir}";
+         export DENO_DIR="$out/${denoDir}";
+-        mkdir -p $DENO_DIR
+-        mkdir -p $vendorDir
+-        file-structure-transformer-npm --deno-dir-path $DENO_DIR --common-lock-npm-path "${fetched}/npm.json"
+-        file-structure-transformer-vendor --deno-dir-path $DENO_DIR --vendor-dir-path $vendorDir --common-lock-jsr-path "${fetched}/jsr.json" --common-lock-https-path "${fetched}/https.json"
++        mkdir -p $DENO_DIR;
++        mkdir -p $vendorDir;
++        file-structure-transformer-npm \
++          --deno-dir-path $DENO_DIR \
++          --common-lock-npm-path "${fetched}/npm.json";
++        file-structure-transformer-vendor \
++          --deno-dir-path $DENO_DIR \
++          --vendor-dir-path $vendorDir \
++          --common-lock-jsr-path "${fetched}/jsr.json" \
++          --common-lock-https-path "${fetched}/https.json";
+       '';
  
- type FileStructureTransformerFixture = {
--  inVendorJsonContent: string;
-+  inJsrJsonContent: string;
-+  inHttpsJsonContent: string;
-   inFetchedFilesFS: VirtualFS;
-   outTransformedFilesFS: VirtualFS;
-   outStdout?: string;
-@@ -31,7 +32,8 @@ function checkFilesFs(f: FileStructureTransformerFixture) {
-     );
-   }
-   const inFilesExpected = [
--    ...getOutPaths(f.inVendorJsonContent),
-+    ...getOutPaths(f.inJsrJsonContent),
-+    ...getOutPaths(f.inHttpsJsonContent),
-   ].sort();
+       meta = {
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts
+index fd64219be17f..ccbae18ddaf5 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts
+@@ -4,7 +4,7 @@
  
-   const inFilesActual = [
-@@ -41,7 +43,7 @@ function checkFilesFs(f: FileStructureTransformerFixture) {
-   assertEq(
-     inFilesExpected,
-     inFilesActual,
--    "outPaths in npm.json don't match files in inFetchedFilesFS",
-+    "outPaths in jsr.json or https.json don't match files in inFetchedFilesFS",
-   );
+ import { fetchAllJsr } from "./fetch-jsr.ts";
+ import { fetchAllNpm } from "./fetch-npm.ts";
+-import { addPrefix } from "../utils.ts";
++import { addPrefix, getFileName } from "../utils.ts";
+ import { fetchAllHttps } from "./fetch-https.ts";
+ import type {
+   CommonLockFormatIn,
+@@ -91,17 +91,17 @@ async function fetchAndWrite(config: Config) {
+   const lockfiles = await fetchAll(config);
+   const promises = [
+     Deno.writeTextFile(
+-      addPrefix(config.commonLockJsrPath, config.outPathPrefix),
++      addPrefix(getFileName(config.commonLockJsrPath), config.outPathPrefix),
+       JSON.stringify(lockfiles.jsr, null, 2),
+       { create: true },
+     ),
+     Deno.writeTextFile(
+-      addPrefix(config.commonLockHttpsPath, config.outPathPrefix),
++      addPrefix(getFileName(config.commonLockHttpsPath), config.outPathPrefix),
+       JSON.stringify(lockfiles.https, null, 2),
+       { create: true },
+     ),
+     Deno.writeTextFile(
+-      addPrefix(config.commonLockNpmPath, config.outPathPrefix),
++      addPrefix(getFileName(config.commonLockNpmPath), config.outPathPrefix),
+       JSON.stringify(lockfiles.npm, null, 2),
+       { create: true },
+     ),
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts
+index 0612b2fe5001..17a158391ee4 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts
+@@ -45,6 +45,10 @@ export function getBasePath(path: PathString): PathString {
+   return path.split("/").slice(0, -1).join("/");
+ }
  
-   const inFilesExtractedActual = [
-@@ -77,9 +79,10 @@ function fixtureFrom(
-   }
++export function getFileName(path: PathString): PathString {
++  return path.split("/").slice(-1).join("/");
++}
++
+ export function normalizeUnixPath(path: PathString): PathString {
+   const segments = path.split("/");
+   const stack = [];
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs
+index b69f1d29e459..ea162e35fba0 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs
++++ b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs
+@@ -34,7 +34,7 @@ struct Args {
+     deno_dir_path: PathBuf,
+     #[arg(short, long)]
+     vendor_dir_path: PathBuf,
+-    #[arg(short, long)]
++    #[arg(short, long, default_value_t=String::from("https://jsr.io/"))]
+     jsr_registry_url: String,
+ }
+ 
+@@ -71,11 +71,7 @@ fn main() -> Result<()> {
+ 
+     let sys = RealSys;
+     let global_cache = Rc::new(GlobalHttpCache::new(sys, args.deno_dir_path));
+-    let jsr_registry_url = if args.jsr_registry_url.is_empty() {
+-        "https://jsr.io/"
+-    } else {
+-        &args.jsr_registry_url
+-    };
++    let jsr_registry_url = &args.jsr_registry_url;
+     let cache = LocalHttpCache::new(
+         args.vendor_dir_path,
+         global_cache.clone(),
+diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
+index 7a0dfa8761eb..920c6bd39119 100644
+--- a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
++++ b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
+@@ -4,17 +4,17 @@
+     just-jsr-linux = fetchDenoDeps {
+       name = "test-deno-fetch";
+       denoLock = ./just-jsr/deno.lock;
+-      hash = "sha256-yjZ7XCjmjAiCL00XrbwRS6UDTNk72kz9uvv5eborq1I=";
++      hash = "sha256-e3PiKCDZo6b+4BsS087cvKwxpSDu2RD5fkhxOLt89uE=";
+     };
+     with-https-linux = fetchDenoDeps {
+       name = "test-deno-fetch";
+       denoLock = ./with-https/deno.lock;
+-      hash = "sha256-Ktjoqz1c7FzhXbez2xtqX6hjFnvAFtXu7YxaSRGtTFs=";
++      hash = "sha256-vhM+WIH28FA+W3wW496UZ+vxWkOK7c9Xlk9t8fMAXco=";
+     };
+     with-https-and-npm-linux = fetchDenoDeps {
+       name = "test-deno-fetch";
+       denoLock = ./with-https-and-npm/deno.lock;
+-      hash = "sha256-VmwJbCXY8du2zkIQCySxwxMBitOuWQO8HQPRXVUiDLg=";
++      hash = "sha256-AeGnHTQHIiK8DbITmUPMqRpfyrEplSYfgrgvXQqRCXg=";
+     };
+   };
+ }
+diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts
+index c2e85613b2bb..9863daa6b9d9 100644
+--- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts
++++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts
+@@ -115,9 +115,9 @@ function _fixtureFrom(f: FetcherFixture, serverConfig: ServerConfig): Fixture {
+   const actualDomain = `http://${serverConfig.host}:${serverConfig.port}`;
  
    const vars: Vars = {
--    "url-file-map": pathToAbs("./vendor.json"),
--    "cache-path": pathToAbs("./deno-cache"),
--    "vendor-path": pathToAbs("./vendor"),
-+    "common-lock-jsr-path": pathToAbs("./jsr.json"),
-+    "common-lock-https-path": pathToAbs("./https.json"),
-+    "deno-dir-path": pathToAbs("./deno-cache"),
-+    "vendor-dir-path": pathToAbs("./vendor"),
+-    "in-path-jsr": "./jsr.json",
+-    "in-path-npm": "./npm.json",
+-    "in-path-https": "./https.json",
++    "common-lock-jsr-path": "./jsr.json",
++    "common-lock-npm-path": "./npm.json",
++    "common-lock-https-path": "./https.json",
+     "in-jsr-registry-url": actualDomain,
+     "out-path-prefix": "./out",
    };
- 
-   // checkFilesFs(f);
-@@ -88,18 +91,25 @@ function fixtureFrom(
-     inputs: {
-       args: [
-         bin,
--        "--url-file-map",
--        vars["url-file-map"],
--        "--cache-path",
--        vars["cache-path"],
--        "--vendor-path",
--        vars["vendor-path"],
-+        "common-lock-jsr-path",
-+        vars["common-lock-jsr-path"],
-+        "common-lock-https-path",
-+        vars["common-lock-https-path"],
-+        "--deno-dir-path",
-+        vars["deno-dir-path"],
-+        "--vendor-dir-path",
-+        vars["vendor-dir-path"],
-       ],
-       files: [
-         {
--          path: vars["url-file-map"],
-+          path: vars["common-lock-jsr-path"],
-           isReal: false,
--          content: f.inVendorJsonContent,
-+          content: f.inJsrJsonContent,
-+        },
-+        {
-+          path: vars["common-lock-https-path"],
-+          isReal: false,
-+          content: f.inHttpsJsonContent,
-         },
-         ...Object.entries(f.inFetchedFilesFS).map(([path, content]) => ({
-           path,
-@@ -112,7 +122,7 @@ function fixtureFrom(
+@@ -177,17 +177,17 @@ function _fixtureFrom(f: FetcherFixture, serverConfig: ServerConfig): Fixture {
        files: {
          expected: [
-           ...Object.entries(f.outTransformedFilesFS).map(([path, content]) => ({
--            path: `${vars["vendor-path"]}/${path}`,
-+            path: `${vars["vendor-dir-path"]}/${path}`,
+           {
+-            path: `${vars["out-path-prefix"]}/jsr.json}`,
++            path: `${vars["out-path-prefix"]}/jsr.json`,
              isReal: false,
-             content,
-           })),
-@@ -133,7 +143,7 @@ const lockfileTransformerTests: Array<Test> = [
-     name: "jsr_2_files_1_package",
-     fixture: fixtureFrom(
-       {
--        inVendorJsonContent: `[
-+        inJsrJsonContent: `[
-   {
-     "url": "https://jsr.io/@scope1/package1/version1/src/file1",
-     "hash": "hash1",
-@@ -169,6 +179,7 @@ const lockfileTransformerTests: Array<Test> = [
-     "outPath": "file2"
-   }
- ]`,
-+        inHttpsJsonContent: `[]`,
-         inFetchedFilesFS: {
-           "src/file1": "file1_content",
-           "file2": "file2_content",
-@@ -191,7 +202,7 @@ const lockfileTransformerTests: Array<Test> = [
-     name: "jsr_2_files_2_packages",
-     fixture: fixtureFrom(
-       {
--        inVendorJsonContent: `[
-+        inJsrJsonContent: `[
-   {
-     "url": "https://jsr.io/@scope1/package1/version1/file1",
-     "outPath": "file1"
-@@ -201,6 +212,7 @@ const lockfileTransformerTests: Array<Test> = [
-     "outPath": "file2"
-   }
- ]`,
-+        inHttpsJsonContent: `[]`,
-         inFetchedFilesFS: {
-           "file1": "file1_content",
-           "file2": "file2_content",
-@@ -222,15 +234,17 @@ const lockfileTransformerTests: Array<Test> = [
-     name: "jsr_and_https",
-     fixture: fixtureFrom(
-       {
--        inVendorJsonContent: `[
--  {
--    "url": "https://esm.sh/@scope1/package1/version1/file1",
--    "outPath": "file1"
--  },
-+        inJsrJsonContent: `[
-   {
-     "url": "https://jsr.io/@scope2/package2/version1/file2",
-     "outPath": "file2"
-   }
-+]`,
-+        inHttpsJsonContent: `[
-+  {
-+    "url": "https://esm.sh/@scope1/package1/version1/file1",
-+    "outPath": "file1"
-+  }
- ]`,
-         inFetchedFilesFS: {
-           "file1": "file1_content",
+             content: JSON.stringify(JSON.parse(outJsrJsonContent), null, 2),
+           },
+           {
+-            path: `${vars["out-path-prefix"]}/npm.json}`,
++            path: `${vars["out-path-prefix"]}/npm.json`,
+             isReal: false,
+             content: JSON.stringify(JSON.parse(outNpmJsonContent), null, 2),
+           },
+           {
+-            path: `${vars["out-path-prefix"]}/https.json}`,
++            path: `${vars["out-path-prefix"]}/https.json`,
+             isReal: false,
+             content: JSON.stringify(
+               JSON.parse(outHttpsJsonContent),
