@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 15.0.3 -> 15.2.0
-Date: Mon, 20 Oct 2025 15:56:34 +0000
-Message-ID: <453898.patch.15e6ddd53066@nixpkgs.nixlore.dev>
-In-Reply-To: <453898@nixpkgs.nixlore.dev>
-References: <453898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchgha: init at 2.4.2
+Date: Mon, 20 Oct 2025 15:56:42 +0000
+Message-ID: <453872.c3422713028@nixpkgs.nixlore.dev>
+In-Reply-To: <453872@nixpkgs.nixlore.dev>
+References: <453872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453898/commits/15e6ddd530669fbe5d5be67106ad9c00d2b494db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453872#issuecomment-3422713028
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/armadillo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/armadillo/package.nix b/pkgs/by-name/ar/armadillo/package.nix
-index f81a7db70d85..6129fd149edf 100644
---- a/pkgs/by-name/ar/armadillo/package.nix
-+++ b/pkgs/by-name/ar/armadillo/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "15.0.3";
-+  version = "15.2.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    hash = "sha256-n1XsEPCpH7ZHmrTtKzelJEWu6RdwaiONFwtSIMAi/kM=";
-+    hash = "sha256-L3HAZh/EpG4t1Wt2Uc87tZKLSZpLEN8x78GkJB7fAEM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453872`
+Commit: [`bd42ec3e4e503dfb3f266fead0d436439418f0e2`](https://github.com/NixOS/nixpkgs/commit/bd42ec3e4e503dfb3f266fead0d436439418f0e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd42ec3e4e503dfb3f266fead0d436439418f0e2..pull/453872/head))
+Merge: [`fead0ccde3e8975c33fe61004dfe6ec73a948003`](https://github.com/NixOS/nixpkgs/commit/fead0ccde3e8975c33fe61004dfe6ec73a948003)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18657438356
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- watchgha
+- watchgha.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- watchgha
+- watchgha.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- watchgha
+- watchgha.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- watchgha
+- watchgha.dist
