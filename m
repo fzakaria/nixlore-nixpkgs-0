@@ -1,57 +1,54 @@
-From: "Redlonghead" <Redlonghead@users.noreply.github.com>
+From: "Redlonghead" <git@beardit.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memos: fix update script
-Date: Mon, 20 Oct 2025 03:04:21 +0000
-Message-ID: <453692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memos: fix update script
+Date: Mon, 20 Oct 2025 03:04:22 +0000
+Message-ID: <453692.patch.bb81a3859810@nixpkgs.nixlore.dev>
+In-Reply-To: <453692@nixpkgs.nixlore.dev>
+References: <453692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453692/commits/bb81a3859810ad39379fabf650cd5fd6672f0cec
 X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the passthrough attribute to inherit the custom packages that are not in nixpkgs that nix-update is looking for.
-
-@5aaee9 @kuflierl
-
-Saw kulflierl's message on [matrix](https://matrix.to/#/!lZLfSUtSOVjwYTmPbU:nixos.org/$u2kiXnREatDLa64lOgBdeD1-blRg_Wu_RItor16VQrA) and my package (pakku) was having the same issue and I figured it out, but had to do a different method in the end. This should work though as nix-update just could not see the `memos-web` & `memos-protobuf-gen` packages.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/memos/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453692
-base-commit: e996452203349694b96e4b30f25f13dbb37c13f0
+diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
+index dfd9ea5bce99..b1beb4d28790 100644
+--- a/pkgs/by-name/me/memos/package.nix
++++ b/pkgs/by-name/me/memos/package.nix
+@@ -24,6 +24,7 @@ let
+ 
+   memos-protobuf-gen = stdenvNoCC.mkDerivation {
+     name = "memos-protobuf-gen";
++    pname = "memos-protobuf-gen";
+     inherit src;
+ 
+     nativeBuildInputs = [
+@@ -101,13 +102,16 @@ buildGoModule {
+     cp -r {${memos-protobuf-gen},.}/proto/gen
+   '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--subpackage"
+-      "memos-web"
+-      "--subpackage"
+-      "memos-protobuf-gen"
+-    ];
++  passthru = {
++    inherit memos-web memos-protobuf-gen;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "memos-web"
++        "--subpackage"
++        "memos-protobuf-gen"
++      ];
++    };
+   };
+ 
+   meta = {
