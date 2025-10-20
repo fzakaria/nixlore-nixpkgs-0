@@ -1,33 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.vscode-pull-request-github: 0.120.0 -> 0.120.2
-Date: Mon, 20 Oct 2025 13:10:44 +0000
-Message-ID: <453864.patch.5cb3cd9b0ee2@nixpkgs.nixlore.dev>
-In-Reply-To: <453864@nixpkgs.nixlore.dev>
-References: <453864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttylog: fix build with cmake4
+Date: Mon, 20 Oct 2025 13:12:35 +0000
+Message-ID: <453860.c3422012765@nixpkgs.nixlore.dev>
+In-Reply-To: <453860@nixpkgs.nixlore.dev>
+References: <453860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453864/commits/5cb3cd9b0ee20140f4f3d1dba8bdfb185ee88ad8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453860#issuecomment-3422012765
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c942f4b79abc..156b33d24848 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1951,8 +1951,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "vscode-pull-request-github";
--          version = "0.120.0";
--          hash = "sha256-zBc6xLUKueT7hgyjZ9b/UHG7kbvUmWLEB0bngXZ8Rd4=";
-+          version = "0.120.2";
-+          hash = "sha256-XY98UQ2XuVhObfaRiVlwiV+thNH9biPN0aDYG1c7xrM=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453860`
+Commit: [`2a1b3cb22bd7b8b974faf07ea99e62671473d77b`](https://github.com/NixOS/nixpkgs/commit/2a1b3cb22bd7b8b974faf07ea99e62671473d77b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a1b3cb22bd7b8b974faf07ea99e62671473d77b..pull/453860/head))
+Merge: [`0e70aa38128d211ee1bcb7ff02c2d81238077522`](https://github.com/NixOS/nixpkgs/commit/0e70aa38128d211ee1bcb7ff02c2d81238077522)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18652922634
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ttylog
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ttylog
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
