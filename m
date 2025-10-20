@@ -1,31 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.python-bsblan: fix tests on Darwin
-Date: Mon, 20 Oct 2025 00:21:34 +0000
-Message-ID: <453655.patch.dda9be0de6f0@nixpkgs.nixlore.dev>
-In-Reply-To: <453655@nixpkgs.nixlore.dev>
-References: <453655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: update-sources.py: use Sequoia instead of GnuPG
+Date: Mon, 20 Oct 2025 00:23:47 +0000
+Message-ID: <453639.rc2443576574@nixpkgs.nixlore.dev>
+In-Reply-To: <453639.rc2443535679@nixpkgs.nixlore.dev>
+References: <453639@nixpkgs.nixlore.dev> <453639.rc2443535679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453655/commits/dda9be0de6f0847f9a27b96d2be8072d30b932df
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453639#discussion_r2443576574
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-bsblan/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
+> @@ -1,7 +1,7 @@
+>  {
+>    "stable": {
+>      "linux": {
+> -      "version": "8.11.12",
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 572447f69c36..fc09767f6dae 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -55,6 +55,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "bsblan" ];
- 
-   meta = with lib; {
+botched branching. dfe99c3 was a prior attempt and is not part of this.
+let me fix.
