@@ -1,15 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-config-6.18-rc1
-Date: Mon, 20 Oct 2025 06:54:24 +0000
-Message-ID: <453251.closed.1760943264@nixpkgs.nixlore.dev>
-In-Reply-To: <453251@nixpkgs.nixlore.dev>
-References: <453251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nihstro: fix build with cmake4
+Date: Mon, 20 Oct 2025 07:05:30 +0000
+Message-ID: <453439.r3355233874@nixpkgs.nixlore.dev>
+In-Reply-To: <453439@nixpkgs.nixlore.dev>
+References: <453439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453251
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453439#pullrequestreview-3355233874
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thanks!
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
