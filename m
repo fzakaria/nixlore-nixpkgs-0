@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: prefix path
-Date: Mon, 20 Oct 2025 08:20:19 +0000
-Message-ID: <453314.c3421029677@nixpkgs.nixlore.dev>
-In-Reply-To: <453314@nixpkgs.nixlore.dev>
-References: <453314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "stdenv: pURL implementation (#421125)"
+Date: Mon, 20 Oct 2025 08:22:15 +0000
+Message-ID: <453322.c3421034805@nixpkgs.nixlore.dev>
+In-Reply-To: <453322@nixpkgs.nixlore.dev>
+References: <453322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453314#issuecomment-3421029677
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453322#issuecomment-3421034805
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @parthiv-krishna no worries, glad to help :-) This is my first contribution so I'm not familiar with the merge procedure. If I read it correctly, only package maintainers can invoke the merge bot? Or do I have to do anything to get this to merge?
-
-Maintainers can use the merge bot if the PR author is the update bot (r-ryantm). In all other cases, we must wait for a committer with merge permissions to review and merge the Pull Request manually.
+Note that there are quite a few of those hacks in nixpkgs.
