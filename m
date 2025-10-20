@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-10-06 -> 0-unstable-2025-10-18
-Date: Mon, 20 Oct 2025 00:00:52 +0000
-Message-ID: <451702.merged.1760918452@nixpkgs.nixlore.dev>
-In-Reply-To: <451702@nixpkgs.nixlore.dev>
-References: <451702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-streaming-server: drop
+Date: Mon, 20 Oct 2025 00:19:24 +0000
+Message-ID: <451793.r3354750317@nixpkgs.nixlore.dev>
+In-Reply-To: <451793@nixpkgs.nixlore.dev>
+References: <451793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451702
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451793#pullrequestreview-3354750317
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f5c2ab7ab7de963bc272b161eb5df8a352b068.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
