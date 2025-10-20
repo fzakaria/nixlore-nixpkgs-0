@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-secrets: 4.6.10 -> 4.7.6
-Date: Mon, 20 Oct 2025 01:34:26 +0000
-Message-ID: <453677.patch.6bfa34810938@nixpkgs.nixlore.dev>
-In-Reply-To: <453677@nixpkgs.nixlore.dev>
-References: <453677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lightning-loop: 0.31.2 -> 0.31.5; add man page; set CGO_ENABLED=0; add starius to maintainers
+Date: Mon, 20 Oct 2025 01:37:46 +0000
+Message-ID: <453641.c3420219730@nixpkgs.nixlore.dev>
+In-Reply-To: <453641@nixpkgs.nixlore.dev>
+References: <453641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453677/commits/6bfa34810938d6f658017ef27abe25e9f0fe05de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453641#issuecomment-3420219730
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-index b0c266c65ecd..6395244fe708 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "helm-secrets";
--  version = "4.6.10";
-+  version = "4.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "jkroepke";
-     repo = "helm-secrets";
-     rev = "v${version}";
--    hash = "sha256-hno6+kik+U9XA7Mr9OnuuVidfc/xoqWRjMbBMI6M3QA=";
-+    hash = "sha256-gCsXnZCvQqc5PIQGheOdzZ1YSUNDhbMvJIROMGA65Jg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453641`
+Commit: [`baad886dc601d455b256d8a651ad7131d34be600`](https://github.com/NixOS/nixpkgs/commit/baad886dc601d455b256d8a651ad7131d34be600) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baad886dc601d455b256d8a651ad7131d34be600..pull/453641/head))
+Merge: [`2ab9a22a90ff04d37101254ada75aa3371c5a1b6`](https://github.com/NixOS/nixpkgs/commit/2ab9a22a90ff04d37101254ada75aa3371c5a1b6)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18638960269
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lightning-loop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lightning-loop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lightning-loop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lightning-loop
