@@ -1,54 +1,54 @@
-From: "Redlonghead" <git@beardit.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memos: fix update script
-Date: Mon, 20 Oct 2025 03:04:22 +0000
-Message-ID: <453692.patch.bb81a3859810@nixpkgs.nixlore.dev>
-In-Reply-To: <453692@nixpkgs.nixlore.dev>
-References: <453692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grpclib: replace async-timeout with asyncio.timeout
+Date: Mon, 20 Oct 2025 03:05:23 +0000
+Message-ID: <453660.c3420373936@nixpkgs.nixlore.dev>
+In-Reply-To: <453660@nixpkgs.nixlore.dev>
+References: <453660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453692/commits/bb81a3859810ad39379fabf650cd5fd6672f0cec
-X-GitHub-Login: Redlonghead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453660#issuecomment-3420373936
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memos/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-index dfd9ea5bce99..b1beb4d28790 100644
---- a/pkgs/by-name/me/memos/package.nix
-+++ b/pkgs/by-name/me/memos/package.nix
-@@ -24,6 +24,7 @@ let
- 
-   memos-protobuf-gen = stdenvNoCC.mkDerivation {
-     name = "memos-protobuf-gen";
-+    pname = "memos-protobuf-gen";
-     inherit src;
- 
-     nativeBuildInputs = [
-@@ -101,13 +102,16 @@ buildGoModule {
-     cp -r {${memos-protobuf-gen},.}/proto/gen
-   '';
- 
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--subpackage"
--      "memos-web"
--      "--subpackage"
--      "memos-protobuf-gen"
--    ];
-+  passthru = {
-+    inherit memos-web memos-protobuf-gen;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "memos-web"
-+        "--subpackage"
-+        "memos-protobuf-gen"
-+      ];
-+    };
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453660`
+Commit: `d0c13bcaa12722af2cf90046f09ab2fca2cda675`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.betterproto
+- python312Packages.betterproto-fw
+- python312Packages.betterproto-fw.dist
+- python312Packages.betterproto.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.grpclib
+- python312Packages.grpclib.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python312Packages.sigstore
+- python312Packages.sigstore-protobuf-specs
+- python312Packages.sigstore-protobuf-specs.dist
+- python312Packages.sigstore.dist
+- python313Packages.betterproto
+- python313Packages.betterproto-fw
+- python313Packages.betterproto-fw.dist
+- python313Packages.betterproto.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.grpclib
+- python313Packages.grpclib.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.sigstore
+- python313Packages.sigstore-protobuf-specs
+- python313Packages.sigstore-protobuf-specs.dist
+- python313Packages.sigstore.dist
