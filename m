@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sorcer: fix build with cmake4
-Date: Mon, 20 Oct 2025 20:20:14 +0000
-Message-ID: <453966.c3423591637@nixpkgs.nixlore.dev>
-In-Reply-To: <453966@nixpkgs.nixlore.dev>
-References: <453966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracefilegen: fix build with cmake4
+Date: Mon, 20 Oct 2025 20:23:37 +0000
+Message-ID: <453913.c3423602208@nixpkgs.nixlore.dev>
+In-Reply-To: <453913@nixpkgs.nixlore.dev>
+References: <453913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453966#issuecomment-3423591637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453913#issuecomment-3423602208
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453966`
-Commit: [`4faba5fe3c25a7cba69563f50069dcc6ef82312c`](https://github.com/NixOS/nixpkgs/commit/4faba5fe3c25a7cba69563f50069dcc6ef82312c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4faba5fe3c25a7cba69563f50069dcc6ef82312c..pull/453966/head))
-Merge: [`670488ef17281c3e599fd70564dc6b44730d7cc2`](https://github.com/NixOS/nixpkgs/commit/670488ef17281c3e599fd70564dc6b44730d7cc2)
+Command: `nixpkgs-review pr 453913`
+Commit: [`9dad938c5872a230e4e276fc3e1a891c446e4964`](https://github.com/NixOS/nixpkgs/commit/9dad938c5872a230e4e276fc3e1a891c446e4964) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9dad938c5872a230e4e276fc3e1a891c446e4964..pull/453913/head))
+Merge: [`ac5af5e494fe798e5ad7609fc3a6ff513f7e0607`](https://github.com/NixOS/nixpkgs/commit/ac5af5e494fe798e5ad7609fc3a6ff513f7e0607)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18663578587
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18663611435
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sorcer
+- tracefilegen
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- tracefilegen
 
 ---
 ### `x86_64-darwin`
