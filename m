@@ -1,224 +1,137 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] muse: move to by-name/
-Date: Mon, 20 Oct 2025 23:38:51 +0000
-Message-ID: <454022.patch.684209fb9993@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] jack-autoconnect: modernize, move to by-name/
+Date: Mon, 20 Oct 2025 23:38:52 +0000
+Message-ID: <454022.patch.91631348ec23@nixpkgs.nixlore.dev>
 In-Reply-To: <454022@nixpkgs.nixlore.dev>
 References: <454022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454022/commits/684209fb9993878e0cb693d004d2c5774f85aef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454022/commits/91631348ec23a31aac1fd38f7d8bca53ca3caa7d
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/muse/default.nix | 89 ------------------------
- pkgs/by-name/mu/muse/package.nix         | 88 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 88 insertions(+), 91 deletions(-)
- delete mode 100644 pkgs/applications/audio/muse/default.nix
- create mode 100644 pkgs/by-name/mu/muse/package.nix
+ .../audio/jack-autoconnect/default.nix        | 45 ------------------
+ pkgs/by-name/ja/jack-autoconnect/package.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 46 insertions(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/audio/jack-autoconnect/default.nix
+ create mode 100644 pkgs/by-name/ja/jack-autoconnect/package.nix
 
-diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
+diff --git a/pkgs/applications/audio/jack-autoconnect/default.nix b/pkgs/applications/audio/jack-autoconnect/default.nix
 deleted file mode 100644
-index 5bf3612596b2..000000000000
---- a/pkgs/applications/audio/muse/default.nix
+index 9d84c9ff669e..000000000000
+--- a/pkgs/applications/audio/jack-autoconnect/default.nix
 +++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  mkDerivation,
 -  fetchFromGitHub,
--  cmake,
--  extra-cmake-modules,
 -  pkg-config,
--  qttools,
--  wrapQtAppsHook,
--  alsa-lib,
--  dssi,
--  fluidsynth,
--  ladspaH,
--  lash,
--  libinstpatch,
+-  qmake,
+-  qtbase,
 -  libjack2,
--  liblo,
--  libsamplerate,
--  libsndfile,
--  lilv,
--  lrdf,
--  lv2,
--  qtsvg,
--  rtaudio,
--  rubberband,
--  sord,
--  serd,
 -}:
+-mkDerivation {
+-  pname = "jack_autoconnect";
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "muse-sequencer";
--  version = "4.2.1";
+-  # It does not have any versions (yet?)
+-  version = "unstable-2021-02-01";
 -
 -  src = fetchFromGitHub {
--    owner = "muse-sequencer";
--    repo = "muse";
--    rev = finalAttrs.version;
--    hash = "sha256-LxibuqopMHuKEfTWXSEXc1g3wTm2F3NQRiV71FHvaY0=";
+-    owner = "kripton";
+-    repo = "jack_autoconnect";
+-    rev = "fe0c8f69149e30979e067646f80b9d326341c02b";
+-    sha256 = "sha256-imvNc498Q2W9RKmiOoNepSoJzIv2tGvFG6hx+seiifw=";
 -  };
--
--  sourceRoot = "${finalAttrs.src.name}/src";
--
--  nativeBuildInputs = [
--    cmake
--    extra-cmake-modules
--    pkg-config
--    qttools
--    wrapQtAppsHook
--  ];
 -
 -  buildInputs = [
--    alsa-lib
--    dssi
--    fluidsynth
--    ladspaH
--    lash
--    libinstpatch
+-    qtbase
 -    libjack2
--    liblo
--    libsamplerate
--    libsndfile
--    lilv
--    lrdf
--    lv2
--    qtsvg
--    rtaudio
--    rubberband
--    sord
+-  ];
+-  nativeBuildInputs = [
+-    pkg-config
+-    qmake
 -  ];
 -
--  env.NIX_CFLAGS_COMPILE = toString [ "-I${lib.getDev serd}/include/serd-0" ];
+-  installPhase = ''
+-    mkdir -p -- "$out/bin"
+-    cp -- jack_autoconnect "$out/bin"
+-  '';
 -
--  meta = {
--    homepage = "https://muse-sequencer.github.io/";
--    description = "MIDI/Audio sequencer with recording and editing capabilities";
--    longDescription = ''
--      MusE is a MIDI/Audio sequencer with recording and editing capabilities
--      written originally by Werner Schweer now developed and maintained
--      by the MusE development team.
--
--      MusE aims to be a complete multitrack virtual studio for Linux,
--      it is published under the GNU General Public License.
--    '';
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ orivej ];
--    platforms = lib.platforms.linux;
--    mainProgram = "muse4";
+-  meta = with lib; {
+-    homepage = "https://github.com/kripton/jack_autoconnect";
+-    description = "Tiny application that reacts on port registrations by clients and connects them";
+-    mainProgram = "jack_autoconnect";
+-    maintainers = with maintainers; [ unclechu ];
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
 -  };
--})
-diff --git a/pkgs/by-name/mu/muse/package.nix b/pkgs/by-name/mu/muse/package.nix
+-}
+diff --git a/pkgs/by-name/ja/jack-autoconnect/package.nix b/pkgs/by-name/ja/jack-autoconnect/package.nix
 new file mode 100644
-index 000000000000..c071db84bf49
+index 000000000000..d7e445f3d18b
 --- /dev/null
-+++ b/pkgs/by-name/mu/muse/package.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/ja/jack-autoconnect/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
-+  extra-cmake-modules,
 +  pkg-config,
-+  alsa-lib,
-+  dssi,
-+  fluidsynth,
-+  ladspaH,
-+  lash,
-+  libinstpatch,
 +  libjack2,
-+  liblo,
-+  libsamplerate,
-+  libsndfile,
-+  lilv,
-+  lrdf,
-+  lv2,
-+  qtsvg,
-+  rtaudio,
-+  rubberband,
-+  sord,
-+  serd,
 +  libsForQt5,
 +}:
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "muse-sequencer";
-+  version = "4.2.1";
++  pname = "jack_autoconnect";
++
++  # It does not have any versions (yet?)
++  version = "unstable-2021-02-01";
 +
 +  src = fetchFromGitHub {
-+    owner = "muse-sequencer";
-+    repo = "muse";
-+    rev = finalAttrs.version;
-+    hash = "sha256-LxibuqopMHuKEfTWXSEXc1g3wTm2F3NQRiV71FHvaY0=";
++    owner = "kripton";
++    repo = "jack_autoconnect";
++    rev = "fe0c8f69149e30979e067646f80b9d326341c02b";
++    hash = "sha256-imvNc498Q2W9RKmiOoNepSoJzIv2tGvFG6hx+seiifw=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/src";
++  buildInputs = [
++    libsForQt5.qtbase
++    libjack2
++  ];
 +
 +  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
 +    pkg-config
-+    libsForQt5.qttools
++    libsForQt5.qmake
 +    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    alsa-lib
-+    dssi
-+    fluidsynth
-+    ladspaH
-+    lash
-+    libinstpatch
-+    libjack2
-+    liblo
-+    libsamplerate
-+    libsndfile
-+    lilv
-+    lrdf
-+    lv2
-+    qtsvg
-+    rtaudio
-+    rubberband
-+    sord
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [ "-I${lib.getDev serd}/include/serd-0" ];
++  installPhase = ''
++    mkdir -p -- "$out/bin"
++    cp -- jack_autoconnect "$out/bin"
++  '';
 +
 +  meta = {
-+    homepage = "https://muse-sequencer.github.io/";
-+    description = "MIDI/Audio sequencer with recording and editing capabilities";
-+    longDescription = ''
-+      MusE is a MIDI/Audio sequencer with recording and editing capabilities
-+      written originally by Werner Schweer now developed and maintained
-+      by the MusE development team.
-+
-+      MusE aims to be a complete multitrack virtual studio for Linux,
-+      it is published under the GNU General Public License.
-+    '';
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ orivej ];
++    homepage = "https://github.com/kripton/jack_autoconnect";
++    description = "Tiny application that reacts on port registrations by clients and connects them";
++    mainProgram = "jack_autoconnect";
++    maintainers = with lib.maintainers; [ unclechu ];
++    license = lib.licenses.gpl2Only;
 +    platforms = lib.platforms.linux;
-+    mainProgram = "muse4";
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac979eb4c0fb..cb1a34e90b6e 100644
+index cb1a34e90b6e..e5d5a48b9acd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14294,8 +14294,6 @@ with pkgs;
+@@ -14258,7 +14258,6 @@ with pkgs;
  
-   openlilylib-fonts = callPackage ../misc/lilypond/fonts.nix { };
+   libjack2 = jack2.override { prefix = "lib"; };
  
--  muse = libsForQt5.callPackage ../applications/audio/muse { };
--
-   nixDependencies = recurseIntoAttrs (
-     callPackage ../tools/package-management/nix/dependencies-scope.nix { }
-   );
+-  jack-autoconnect = libsForQt5.callPackage ../applications/audio/jack-autoconnect { };
+   jack_autoconnect = jack-autoconnect;
+ 
+   j2cli = with python311Packages; toPythonApplication j2cli;
