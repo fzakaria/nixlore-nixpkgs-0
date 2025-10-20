@@ -1,27 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Mon, 20 Oct 2025 08:56:33 +0000
-Message-ID: <453557.rc2444250711@nixpkgs.nixlore.dev>
-In-Reply-To: <453557.rc2443532370@nixpkgs.nixlore.dev>
-References: <453557@nixpkgs.nixlore.dev> <453557.rc2443532370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.16.11 -> 6.17.4
+Date: Mon, 20 Oct 2025 08:57:37 +0000
+Message-ID: <453709.r3355563365@nixpkgs.nixlore.dev>
+In-Reply-To: <453709@nixpkgs.nixlore.dev>
+References: <453709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r2444250711
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453709#pullrequestreview-3355563365
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pwaccess.nix b/nixos/modules/security/pwaccess.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +    systemd.packages = [ cfg.package ];
-> +
-> +    systemd.sockets.pwaccessd.wantedBy = [ "sockets.target" ];
-> +    systemd.sockets.pwupdd.wantedBy = [ "sockets.target" ];
-> +
-> +    # use pwacces passwd
-> +    environment.systemPackages = [ cfg.package ];
+Approved.
 
-Fixed by adding the `pwupd-passwd` pam service.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
