@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tytools: 0.9.8 -> 0.9.9
-Date: Mon, 20 Oct 2025 12:57:54 +0000
-Message-ID: <439071.c3421957230@nixpkgs.nixlore.dev>
-In-Reply-To: <439071@nixpkgs.nixlore.dev>
-References: <439071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Mon, 20 Oct 2025 23:07:15 +0000
+Message-ID: <439308.c3424047693@nixpkgs.nixlore.dev>
+In-Reply-To: <439308@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439071#issuecomment-3421957230
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#issuecomment-3424047693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, thank you for the update! Looks like this one is done regarding https://github.com/NixOS/nixpkgs/issues/445447
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2601
