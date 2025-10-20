@@ -1,88 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.type-infer: 0.0.23 -> 0.0.25
-Date: Mon, 20 Oct 2025 17:43:11 +0000
-Message-ID: <453926.patch.f6736fe5220e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.mindsdb-evaluator: 0.0.18 -> 0.0.20
+Date: Mon, 20 Oct 2025 17:43:12 +0000
+Message-ID: <453926.patch.4c1c308aacb8@nixpkgs.nixlore.dev>
 In-Reply-To: <453926@nixpkgs.nixlore.dev>
 References: <453926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453926/commits/f6736fe5220e1fa51c6546dfb09f3d0c34413a96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453926/commits/4c1c308aacb82fe90aece6f4bdde26c5e4aac0d0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mindsdb/type_infer/compare/v0.0.23...v0.0.25
+Diff: https://github.com/mindsdb/mindsdb_evaluator/compare/v0.0.18...v0.0.20
 
-Changelog: https://github.com/mindsdb/type_infer/releases/tag/v0.0.25
+Changelog: https://github.com/mindsdb/mindsdb_evaluator/releases/tag/v0.0.19
+           https://github.com/mindsdb/mindsdb_evaluator/releases/tag/v0.0.20
 ---
- .../python-modules/type-infer/default.nix     | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../mindsdb-evaluator/default.nix             | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/type-infer/default.nix b/pkgs/development/python-modules/type-infer/default.nix
-index 5bc50ccf9e45..a59301e884ec 100644
---- a/pkgs/development/python-modules/type-infer/default.nix
-+++ b/pkgs/development/python-modules/type-infer/default.nix
-@@ -1,9 +1,8 @@
+diff --git a/pkgs/development/python-modules/mindsdb-evaluator/default.nix b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+index 2f7b18a34653..e9c11be20c46 100644
+--- a/pkgs/development/python-modules/mindsdb-evaluator/default.nix
++++ b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+@@ -1,34 +1,34 @@
  {
    lib,
    buildPythonPackage,
+-  fetchPypi,
 -  pythonOlder,
--  pythonAtLeast,
-   fetchFromGitHub,
-+  fetchpatch,
++  fetchFromGitHub,
    poetry-core,
-   colorlog,
-   dataclasses-json,
-@@ -14,6 +13,8 @@
-   py3langid,
-   pytestCheckHook,
-   python-dateutil,
-+  standard-imghdr,
-+  standard-sndhdr,
-   scipy,
-   toml,
+   dataprep-ml,
+   numpy,
+   pandas,
+   scikit-learn,
+   type-infer,
++  pytestCheckHook,
  }:
-@@ -24,7 +25,7 @@ let
-     d.stopwords
-   ]);
  
--  version = "0.0.23";
-+  version = "0.0.25";
-   tag = "v${version}";
- in
- buildPythonPackage {
-@@ -32,15 +33,21 @@ buildPythonPackage {
-   inherit version;
+ buildPythonPackage rec {
+   pname = "mindsdb-evaluator";
+-  version = "0.0.18";
++  version = "0.0.20";
    pyproject = true;
  
--  disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
+-  disabled = pythonOlder "3.8";
 -
-   src = fetchFromGitHub {
-     owner = "mindsdb";
-     repo = "type_infer";
-     inherit tag;
--    hash = "sha256-tqT/MTcSHcKGoPUUzjPLFpOTchannFsCd2VMC+8kVZ8=";
-+    hash = "sha256-WL/2WSy3e2Mg/jNS8afUEnCt10wpXho4uOPAkVdzHWA=";
+-  # using PyPI as git repository does not have release tags or branches
+-  src = fetchPypi {
+-    pname = "mindsdb_evaluator";
+-    inherit version;
+-    hash = "sha256-UGg7P/OKmRi70z2roRBsA95FAXm7CG+TdPzTRy7+p4w=";
++  src = fetchFromGitHub {
++    owner = "mindsdb";
++    repo = "mindsdb_evaluator";
++    tag = "v${version}";
++    hash = "sha256-ZeJABMbyRdGrZGkWWXcjleOeDQBSicGR06hZAPUKvgI=";
    };
  
-+  patches = [
-+    # https://github.com/mindsdb/type_infer/pull/83
-+    (fetchpatch {
-+      url = "https://github.com/mindsdb/type_infer/commit/d09f88d5ddbe55125b1fff4506b03165d019d88b.patch";
-+      hash = "sha256-wNBzb+RxoZC8zn5gdOrtJeXJIIH3DTt1gTZfgN/WnQQ=";
-+    })
-+  ];
-+
+   build-system = [ poetry-core ];
+ 
    pythonRelaxDeps = [
-     "psutil"
-     "py3langid"
-@@ -59,6 +66,8 @@ buildPythonPackage {
-     py3langid
-     python-dateutil
-     scipy
-+    standard-imghdr
-+    standard-sndhdr
-     toml
++    "dataprep-ml"
+     "numpy"
++    "scikit-learn"
    ];
  
+   dependencies = [
+@@ -41,10 +41,15 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "mindsdb_evaluator" ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/mindsdb/mindsdb_evaluator/releases/tag/${src.tag}";
+     description = "Model evaluation for Machine Learning pipelines";
+-    homepage = "https://pypi.org/project/mindsdb-evaluator/";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ mbalatsko ];
++    homepage = "https://github.com/mindsdb/mindsdb_evaluator";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ mbalatsko ];
+   };
+ }
