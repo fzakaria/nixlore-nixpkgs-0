@@ -1,17 +1,35 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textual-textarea: 0.15.0 -> 0.16.0, harlequin: 2.1.2 -> 2.2.1
-Date: Mon, 20 Oct 2025 21:28:38 +0000
-Message-ID: <454002.c3423790297@nixpkgs.nixlore.dev>
-In-Reply-To: <454002@nixpkgs.nixlore.dev>
-References: <454002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/refind-install: install config file into /boot/EFI too if efiRemovable is selected
+Date: Mon, 20 Oct 2025 21:30:07 +0000
+Message-ID: <453874.c3423795988@nixpkgs.nixlore.dev>
+In-Reply-To: <453874@nixpkgs.nixlore.dev>
+References: <453874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454002#issuecomment-3423790297
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453874#issuecomment-3423795988
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you take a look at https://github.com/NixOS/nixpkgs/pull/453997?
+> This doesn't seem to work.
 
-Also I'm updating textual-dev, just letting you know before we end up doing the same work again.
+It installs all the files to `/EFI/BOOT` but the config still has `/efi/refind`
+```
+timeout 5
+default_selection 2
+
+# NixOS boot entries start here
+menuentry "NixOS default profile Generation 197" {
+  loader /efi/refind/kernels/c55z5v2kq9a7vl0s7g4ngk224p5xph3d-linux-x86_64-unknown-linux-gnu-6.17.0-bzImage
+  initrd /efi/refind/kernels/gl6sk96xhnpa3mzxci4x3ldq87idgidw-initrd-linux-x86_64-unknown-linux-gnu-6.17.0-initrd
+  options "init=/nix/store/g3mzj9ixld5zncavxf1y8nvaq5z2770j-nixos-system-ms-7c94-25.11.19700101.dirty/init zswap.enabled=1 pcie_acs_override=downstream,multifunction amd_pstate=active mitigations=off panic=1 nowatchdog nmi_watchdog=0 quiet rd.systemd.show_status=auto rd.udev.log_priority=3 root=fstab loglevel=3 net.ifnames=0 lsm=landlock,yama,bpf"
+}
+menuentry "NixOS default profile Generation 196" {
+  loader /efi/refind/kernels/c55z5v2kq9a7vl0s7g4ngk224p5xph3d-linux-x86_64-unknown-linux-gnu-6.17.0-bzImage
+  initrd /efi/refind/kernels/gl6sk96xhnpa3mzxci4x3ldq87idgidw-initrd-linux-x86_64-unknown-linux-gnu-6.17.0-initrd
+  options "init=/nix/store/lhfnbwiz1vh0r071f0w3agx3g78x11wd-nixos-system-ms-7c94-25.11.19700101.dirty/init zswap.enabled=1 pcie_acs_override=downstream,multifunction amd_pstate=active mitigations=off panic=1 nowatchdog nmi_watchdog=0 quiet rd.systemd.show_status=auto rd.udev.log_priority=3 root=fstab loglevel=3 net.ifnames=0 lsm=landlock,yama,bpf"
+}
+
+# NixOS boot entries end here
+```
