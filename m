@@ -1,49 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everest{,-bin}: init at 5806 (work around nixpkgs-update bot)
-Date: Sun, 19 Oct 2025 22:29:20 +0000
-Message-ID: <452674.c3420011598@nixpkgs.nixlore.dev>
-In-Reply-To: <452674@nixpkgs.nixlore.dev>
-References: <452674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mjpg-streamer: add patch to fix for CMake 4
+Date: Mon, 20 Oct 2025 02:38:00 +0000
+Message-ID: <452606.r3354873487@nixpkgs.nixlore.dev>
+In-Reply-To: <452606@nixpkgs.nixlore.dev>
+References: <452606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452674#issuecomment-3420011598
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452606#pullrequestreview-3354873487
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is this needed? Should this be considered a bug of nixpkgs? CC @NixOS/dotnet.
+Approved.
 
-This will keep breaking when the runtime is updated.  You need to pull the .net 8 target packages into the sdk like:
+LGTM, but please change the words "fix #445447" in the description so the tracking issue isn't automatically closed.
 
-```
-  dotnet-sdk =
-    with dotnetCorePackages;
-    sdk_9_0
-    // {
-      inherit
-        (combinePackages [
-          sdk_9_0
-          sdk_8_0
-        ])
-        packages
-        targetPackages
-        ;
-    };
-```
-
-That's assuming it needs to target both 8 and 9.  If it only needs 8 it would be:
-
-```
-  dotnet-sdk =
-    with dotnetCorePackages;
-    sdk_9_0
-    // {
-      inherit (sdk_8_0)
-        packages
-        targetPackages
-        ;
-    };
-```
-
-Running fetch-deps after that should remove them.
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
