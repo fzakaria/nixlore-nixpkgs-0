@@ -1,70 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.aiohttp: 3.13.0 -> 3.13.1
-Date: Mon, 20 Oct 2025 01:45:25 +0000
-Message-ID: <453680.patch.6faaad0df64a@nixpkgs.nixlore.dev>
-In-Reply-To: <453680@nixpkgs.nixlore.dev>
-References: <453680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkdeveloptool: fix build on darwin
+Date: Mon, 20 Oct 2025 01:47:23 +0000
+Message-ID: <453564.c3420233769@nixpkgs.nixlore.dev>
+In-Reply-To: <453564@nixpkgs.nixlore.dev>
+References: <453564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453680/commits/6faaad0df64a89bdbc81f3fd773b6a23ea5575ab
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453564#issuecomment-3420233769
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.0...v3.13.1
+## `nixpkgs-review` result
 
-Changelog: https://docs.aiohttp.org/en/v3.13.1/changes.html
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453564`
+Commit: [`36a6c1d35ca52799db829dec24973cddb47aed82`](https://github.com/NixOS/nixpkgs/commit/36a6c1d35ca52799db829dec24973cddb47aed82) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36a6c1d35ca52799db829dec24973cddb47aed82..pull/453564/head))
+Merge: [`61b31b0f0df37a948166120a4402c86778c7eeab`](https://github.com/NixOS/nixpkgs/commit/61b31b0f0df37a948166120a4402c86778c7eeab)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18638964985
+
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+### `x86_64-darwin` (sandbox = true)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 010a997cd972..d9897a535929 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -21,11 +21,11 @@
-   aiosignal,
-   async-timeout,
-   attrs,
-+  backports-zstd,
-   frozenlist,
-   multidict,
-   propcache,
-   yarl,
--  zstandard,
- 
-   # optional dependencies
-   aiodns,
-@@ -51,14 +51,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.13.0";
-+  version = "3.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-X4igOjBeAGDfUGwZAsjUWOWt3EFt53QSuUcdJ/5vBVU=";
-+    hash = "sha256-gjFNGHfbajktxApj1RfUdMB4FuD8cFc6ueHZsRbV/uU=";
-   };
- 
-   patches = lib.optionals (!lib.meta.availableOn stdenv.hostPlatform isa-l) [
-@@ -105,13 +105,10 @@ buildPythonPackage rec {
-   ]
-   ++ optional-dependencies.speedups;
- 
--
-   optional-dependencies.speedups = [
-     aiodns
-+    backports-zstd
-     (if isPyPy then brotlicffi else brotli)
--  ]
--  ++ lib.optionals (pythonOlder "3.14") [
--    zstandard
-   ];
- 
-   nativeCheckInputs = [
+  :white_check_mark: 1 package built:
+
+- rkdeveloptool
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rkdeveloptool
