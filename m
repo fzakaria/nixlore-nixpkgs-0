@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiet: 6.0.0 -> 6.3.0
-Date: Mon, 20 Oct 2025 17:50:07 +0000
-Message-ID: <453706.c3423142950@nixpkgs.nixlore.dev>
-In-Reply-To: <453706@nixpkgs.nixlore.dev>
-References: <453706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imeon-inverter-api: don't depend on async-timeout
+Date: Mon, 20 Oct 2025 17:51:21 +0000
+Message-ID: <453710.c3423146116@nixpkgs.nixlore.dev>
+In-Reply-To: <453710@nixpkgs.nixlore.dev>
+References: <453710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453706#issuecomment-3423142950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453710#issuecomment-3423146116
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,50 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453706`
-Commit: [`b2ae47cd19c814e24b6427fd7de128c9da1cdec4`](https://github.com/NixOS/nixpkgs/commit/b2ae47cd19c814e24b6427fd7de128c9da1cdec4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2ae47cd19c814e24b6427fd7de128c9da1cdec4..pull/453706/head))
-Merge: [`7ec1167daa43f570aae6fdc2ddf4c41323b322b3`](https://github.com/NixOS/nixpkgs/commit/7ec1167daa43f570aae6fdc2ddf4c41323b322b3)
+Command: `nixpkgs-review pr 453710`
+Commit: [`1a53727e5feeae2c4bc837c56db85ca757be43ef`](https://github.com/NixOS/nixpkgs/commit/1a53727e5feeae2c4bc837c56db85ca757be43ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a53727e5feeae2c4bc837c56db85ca757be43ef..pull/453710/head))
+Merge: [`e25048b6ab2ca57e1a5785a9485eec004d142880`](https://github.com/NixOS/nixpkgs/commit/e25048b6ab2ca57e1a5785a9485eec004d142880)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18659880967
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18659882399
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- quiet
+- home-assistant-component-tests.imeon_inverter
+- python312Packages.imeon-inverter-api
+- python312Packages.imeon-inverter-api.dist
+- python313Packages.imeon-inverter-api
+- python313Packages.imeon-inverter-api.dist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.imeon_inverter
+- python312Packages.imeon-inverter-api
+- python312Packages.imeon-inverter-api.dist
+- python313Packages.imeon-inverter-api
+- python313Packages.imeon-inverter-api.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- quiet
+- python312Packages.imeon-inverter-api
+- python312Packages.imeon-inverter-api.dist
+- python313Packages.imeon-inverter-api
+- python313Packages.imeon-inverter-api.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- quiet
+- python312Packages.imeon-inverter-api
+- python312Packages.imeon-inverter-api.dist
+- python313Packages.imeon-inverter-api
+- python313Packages.imeon-inverter-api.dist
