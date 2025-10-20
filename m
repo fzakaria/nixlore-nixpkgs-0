@@ -1,83 +1,58 @@
-From: "libewa" <libewa@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pay-respects: optional dependency on either nix-search-cli or a working nix-index
-Date: Mon, 20 Oct 2025 07:56:45 +0000
-Message-ID: <453776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jellyfin{,-web}: 10.10.7 -> 10.11.0
+Date: Mon, 20 Oct 2025 07:59:10 +0000
+Message-ID: <453777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453776
-X-GitHub-Login: libewa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453777
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- Release announcement: https://jellyfin.org/posts/jellyfin-release-10.11.0/
+- GitHub release: https://github.com/jellyfin/jellyfin/releases/tag/v10.11.0
 
-- Unstable (25.11)
+I didn't test the 10.10.7 -> 10.11.0 database migration yet, which I think we should.
 
-### Describe the bug
+## Things done
 
-`pay-respects` includes a command-not-found script. This functionality relies on either `nix-index` or `nix-search-cli` to find the package providing a command. If neither are installed, pay-respects will only fix typos and ask the user to install one of these utilities.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-1. Install pay-respects, for example using the [home-manager module](https://home-manager-options.extranix.com/?query=pay-respects&release=release-25.05)
-2. Run a command which is not installed
-3. (If installed w/o shell hook): Run the `f` script.
-4. Observe.
-
-### Expected behaviour
-
-pay-respects lists packages providing the missing command
-
-### Screenshots
-
-Expected behavior:
-
-https://github.com/user-attachments/assets/dadcb307-b45d-4315-bb14-eb25fb461e15
-
-Actual behavior:
-
-https://github.com/user-attachments/assets/36e97d1b-d560-4252-b8a6-3c1b75d20407
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.12.51, NixOS, 25.11 (Xantusia), 25.11.20251009.0b4defa`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/3mpwmcgcjld1jxr5r0allm3c0qkxvcfx-source`
-
-### Notify maintainers
-
-@SigmaSquadron
-@faukah
-@ALameLlama
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/453776
+GitHub: https://github.com/NixOS/nixpkgs/pull/453777
+base-commit: 0f5658793185c59ec93286352e068167de0eeeaf
