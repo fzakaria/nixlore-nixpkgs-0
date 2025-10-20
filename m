@@ -1,22 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/patroni: remove dead code
-Date: Sun, 19 Oct 2025 13:44:32 +0000
-Message-ID: <437693.rc2443320463@nixpkgs.nixlore.dev>
-In-Reply-To: <437693.patch.302721d5b2ba@nixpkgs.nixlore.dev>
-References: <437693@nixpkgs.nixlore.dev> <437693.patch.302721d5b2ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkkc: drop
+Date: Mon, 20 Oct 2025 01:47:37 +0000
+Message-ID: <437721.c3420234089@nixpkgs.nixlore.dev>
+In-Reply-To: <437721@nixpkgs.nixlore.dev>
+References: <437721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437693#discussion_r2443320463
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437721#issuecomment-3420234089
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/patroni/default.nix b/nixos/modules/services/cluster/patroni/default.nix
-> @@ -117,17 +117,6 @@ in
->        '';
->      };
->  
-> -    otherNodesIps = lib.mkOption {
-
-Could you add a `mkRemovedOptionModule` to `imports`?
+Looks like nixpkgs-vet is failing because `pkgs/by-name/li/{libkkc,libkkc-data}` are still present.
