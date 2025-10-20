@@ -1,15 +1,17 @@
 From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
-Date: Mon, 20 Oct 2025 07:32:16 +0000
-Message-ID: <450240.c3420912710@nixpkgs.nixlore.dev>
-In-Reply-To: <450240@nixpkgs.nixlore.dev>
-References: <450240@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: julia
+Date: Mon, 20 Oct 2025 07:39:33 +0000
+Message-ID: <450297.c3420931774@nixpkgs.nixlore.dev>
+In-Reply-To: <450297@nixpkgs.nixlore.dev>
+References: <450297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3420912710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450297#issuecomment-3420931774
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Local builds of both source based and binary based Julias worked on x86-64 linux, trying to run `nixpkgs-review` on GH actions per package (simultaneous fails with timeout)
+> There's an open PR to add 1.12: [#450240](https://github.com/NixOS/nixpkgs/pull/450240) which doesn't suffer from this issue, fyi
+
+It wasn't working until yesterday's evening, now seems to be built okay on linux at least, tests in Julia consume a lot of time
