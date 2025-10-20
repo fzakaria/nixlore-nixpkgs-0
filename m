@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF/OVMF-cloud-hypervisor: Add cloud-hypervisor OVMF support for `aarch64`
-Date: Mon, 20 Oct 2025 11:39:21 +0000
-Message-ID: <450675.rc2444766373@nixpkgs.nixlore.dev>
-In-Reply-To: <450675.rc2436758756@nixpkgs.nixlore.dev>
-References: <450675@nixpkgs.nixlore.dev> <450675.rc2436758756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mbedtls_2: mark as vulnerable because EOL
+Date: Mon, 20 Oct 2025 12:12:27 +0000
+Message-ID: <450803.merged.1760962347@nixpkgs.nixlore.dev>
+In-Reply-To: <450803@nixpkgs.nixlore.dev>
+References: <450803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#discussion_r2444766373
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450803
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -185,14 +185,16 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-> [...]
-> +      ''
-> +        (
-> +        cd ${buildPrefix}/FV
-> +        cp QEMU_EFI.fd ${fwPrefix}_CODE.fd
-> +        cp QEMU_VARS.fd ${fwPrefix}_VARS.fd
-> +        )
-> +      ''
-> +    + lib.optionalString (stdenv.hostPlatform.isAarch && (fwPrefix != "CLOUDHV")) ''
-
-No issues on my end.
+Merged into release-25.05 as 996fa5c6bc1d3dcbd04a0308831fca7005ac1d09.
