@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.2.3 -> 3.2.9
-Date: Mon, 20 Oct 2025 21:23:15 +0000
-Message-ID: <451277.merged.1760995395@nixpkgs.nixlore.dev>
-In-Reply-To: <451277@nixpkgs.nixlore.dev>
-References: <451277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop BarinovMaxim
+Date: Mon, 20 Oct 2025 21:24:08 +0000
+Message-ID: <451083.rc2446161633@nixpkgs.nixlore.dev>
+In-Reply-To: <451083@nixpkgs.nixlore.dev>
+References: <451083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451277
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451083#discussion_r2446161633
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990146f6a35a2f578591e84d72329ee5db20280f.
+> diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
+> @@ -6,10 +6,10 @@
+>  }:
+>  let
+>    pname = "remnote";
+> -  version = "1.21.8";
+> +  version = "1.21.5";
+
+I'm just curious about this surprise version rollback and the merge conflict, everything else LGTM
