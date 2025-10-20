@@ -1,15 +1,19 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "DisguisedPigeon" <DisguisedPigeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
-Date: Mon, 20 Oct 2025 06:58:07 +0000
-Message-ID: <440033.c3420817180@nixpkgs.nixlore.dev>
-In-Reply-To: <440033@nixpkgs.nixlore.dev>
-References: <440033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Swap: Ensure directory existence before creating swapfile with dd
+Date: Mon, 20 Oct 2025 16:54:59 +0000
+Message-ID: <439965.c3422963214@nixpkgs.nixlore.dev>
+In-Reply-To: <439965@nixpkgs.nixlore.dev>
+References: <439965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#issuecomment-3420817180
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439965#issuecomment-3422963214
+X-GitHub-Login: DisguisedPigeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's in a mergeable state and we already had 3 people looking at the commits. Think we just need to wait a bit. If it's not merged in about a week or two we can post the PR on discourse/matrix.
+Hey, so a merge conflict appeared and it would be straight-forward to fix. From what I've seen about the alternate fix, `systemd-mkswap@.service`, which is called by the `x-systemd.mkswap` option, executes a general `mkfs` file that would make the btrfs optimization impossible.
+
+The fix on my config was just moving the swap to `/swapfile` instead of the wiki-proposed `/var/lib/swapfile`. Still, this looks like a preventable footgun that, if fixed, makes the option work more predictably.
+
+If you think the contribution is unneeded I'd vouch for closing the PR and I'll propose a change on the wiki article instead.
