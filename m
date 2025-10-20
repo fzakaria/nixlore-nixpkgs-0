@@ -1,99 +1,105 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] hunspellDicts: mkDictFromLinguistico to fixed-point helper
-Date: Mon, 20 Oct 2025 18:38:59 +0000
-Message-ID: <453947.patch.cf3b4ee67039@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] hunspellDicts: mkDictFromLibreOffice to fixed-point helper
+Date: Mon, 20 Oct 2025 18:39:00 +0000
+Message-ID: <453947.patch.edc1f0bde1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <453947@nixpkgs.nixlore.dev>
 References: <453947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453947/commits/cf3b4ee67039c6950bd61f4324064c2e65c51e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453947/commits/edc1f0bde1ba5ebd61b9d366db7abb9449519114
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hu/hunspell/dictionaries.nix | 64 +++++++++++++----------
- 1 file changed, 36 insertions(+), 28 deletions(-)
+ pkgs/by-name/hu/hunspell/dictionaries.nix | 73 +++++++++++++----------
+ 1 file changed, 43 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
-index df4e732a6d54..0c6f70a5e924 100644
+index 0c6f70a5e924..a775939cf0c6 100644
 --- a/pkgs/by-name/hu/hunspell/dictionaries.nix
 +++ b/pkgs/by-name/hu/hunspell/dictionaries.nix
-@@ -299,40 +299,48 @@ let
+@@ -465,39 +465,52 @@ let
        };
    };
  
--  mkDictFromLinguistico =
+-  mkDictFromLibreOffice =
 -    {
 -      shortName,
 -      shortDescription,
 -      dictFileName,
--      src,
+-      license,
+-      readmeFile ? "README_${dictFileName}.txt",
+-      sourceRoot ? dictFileName,
 -    }:
 -    mkDict (finalAttrs: {
--      inherit src dictFileName;
--      pname = "hunspell-dict-${shortName}-linguistico";
--      version = "2.4";
-+  mkDictFromLinguistico = lib.extendMkDerivation {
+-      inherit dictFileName readmeFile;
+-      pname = "hunspell-dict-${shortName}-libreoffice";
+-      version = "6.3.0.4";
+-
+-      src = fetchFromGitHub {
+-        owner = "LibreOffice";
+-        repo = "dictionaries";
+-        rev = "libreoffice-${finalAttrs.version}";
+-        hash = "sha256-w/iD26CfTLCMnYPxN1awkN911WOG6qMTRZwdmx9Y5JM=";
+-      };
++  mkDictFromLibreOffice = lib.extendMkDerivation {
 +    constructDrv = mkDict;
  
--      readmeFile = finalAttrs.dictFileName + "_README.txt";
+-      buildPhase = ''
+-        cp -a ${sourceRoot}/* .
+-      '';
 +    excludeDrvArgNames = [
 +      "shortName"
 +      "shortDescription"
++      "license"
++      "sourceRoot"
 +    ];
  
--      unpackCmd = ''
--        unzip $curSrc ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile}
--      '';
--      sourceRoot = ".";
+-      meta = {
+-        homepage = "https://wiki.documentfoundation.org/Development/Dictionaries";
+-        description = "Hunspell dictionary for ${shortDescription} from LibreOffice";
+-        license = license;
+-        maintainers = with lib.maintainers; [ vlaci ];
+-        platforms = lib.platforms.all;
 +    extendDrvArgs =
 +      finalAttrs:
 +      {
 +        shortName,
 +        shortDescription,
++        dictFileName,
++        license,
++        readmeFile ? "README_${finalAttrs.dictFileName}.txt",
++        sourceRoot ? dictFileName,
 +        ...
 +      }@args:
 +      {
-+        pname = "hunspell-dict-${shortName}-linguistico";
-+        version = "2.4";
- 
--      prePatch = ''
--        # Fix dic file empty lines (FS#22275)
--        sed '/^\/$/d' -i ${finalAttrs.dictFileName}.dic
--      '';
-+        readmeFile = finalAttrs.dictFileName + "_README.txt";
- 
--      depsBuildBuild = [ unzip ];
-+        unpackCmd = ''
-+          unzip $curSrc ${finalAttrs.dictFileName}.dic ${finalAttrs.dictFileName}.aff ${finalAttrs.readmeFile}
-+        '';
-+        sourceRoot = ".";
- 
--      meta = {
--        description = "Hunspell dictionary for ${shortDescription}";
--        homepage = "https://sourceforge.net/projects/linguistico/";
--        license = lib.licenses.gpl3;
--        maintainers = with lib.maintainers; [ renzo ];
--        platforms = lib.platforms.all;
-+        prePatch = ''
-+          # Fix dic file empty lines (FS#22275)
-+          sed '/^\/$/d' -i ${finalAttrs.dictFileName}.dic
-+        '';
++        inherit readmeFile;
++        pname = "hunspell-dict-${shortName}-libreoffice";
++        version = "6.3.0.4";
 +
-+        depsBuildBuild = [ unzip ];
++        src = fetchFromGitHub {
++          owner = "LibreOffice";
++          repo = "dictionaries";
++          rev = "libreoffice-${finalAttrs.version}";
++          hash = "sha256-w/iD26CfTLCMnYPxN1awkN911WOG6qMTRZwdmx9Y5JM=";
++        };
++
++        buildPhase = ''
++          cp -a ${sourceRoot}/* .
++        '';
 +
 +        meta = {
-+          description = "Hunspell dictionary for ${shortDescription}";
-+          homepage = "https://sourceforge.net/projects/linguistico/";
-+          license = lib.licenses.gpl3;
-+          maintainers = with lib.maintainers; [ renzo ];
++          inherit license;
++          homepage = "https://wiki.documentfoundation.org/Development/Dictionaries";
++          description = "Hunspell dictionary for ${shortDescription} from LibreOffice";
++          maintainers = with lib.maintainers; [ vlaci ];
 +          platforms = lib.platforms.all;
 +        };
        };
 -    });
 +  };
  
-   mkDictFromXuxen = lib.extendMkDerivation {
-     constructDrv = stdenvNoCC.mkDerivation;
+ in
+ rec {
