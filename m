@@ -1,34 +1,60 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uhub: fix build with cmake4
-Date: Mon, 20 Oct 2025 12:53:10 +0000
-Message-ID: <453855.patch.421803a54e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <453855@nixpkgs.nixlore.dev>
-References: <453855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
+Date: Mon, 20 Oct 2025 12:55:14 +0000
+Message-ID: <453856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453855/commits/421803a54e3e266b3c4d381a3176194dc9086ccc
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453856
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uh/uhub/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Followup on https://github.com/NixOS/nixpkgs/pull/453276.
 
-diff --git a/pkgs/by-name/uh/uhub/package.nix b/pkgs/by-name/uh/uhub/package.nix
-index 0cf1f8d2e8ba..9ad62b6accde 100644
---- a/pkgs/by-name/uh/uhub/package.nix
-+++ b/pkgs/by-name/uh/uhub/package.nix
-@@ -35,8 +35,9 @@ stdenv.mkDerivation {
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace "/usr/lib/uhub/" "$out/plugins" \
--      --replace "/etc/uhub" "$TMPDIR"
-+      --replace-fail "/usr/lib/uhub/" "$out/plugins" \
-+      --replace-fail "/etc/uhub" "$TMPDIR" \
-+      --replace-fail "cmake_minimum_required (VERSION 2.8.2)" "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
-   cmakeFlags = [
+## Things done
+
+This removes LLVM version pin added in
+786c47896e030a060f58de4f969193a498bc6fcd.
+
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453856
+base-commit: ddd85024491100e89d24df848c65c4620175a38c
