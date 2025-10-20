@@ -1,17 +1,27 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "seikeundso" <seikeundso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.5.6 -> 2.5.7
-Date: Mon, 20 Oct 2025 15:14:24 +0000
-Message-ID: <446779.r3356874558@nixpkgs.nixlore.dev>
-In-Reply-To: <446779@nixpkgs.nixlore.dev>
-References: <446779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rpki-client: init at 9.6
+Date: Mon, 20 Oct 2025 18:09:00 +0000
+Message-ID: <446920.rc2445750037@nixpkgs.nixlore.dev>
+In-Reply-To: <446920.rc2442861300@nixpkgs.nixlore.dev>
+References: <446920@nixpkgs.nixlore.dev> <446920.rc2442861300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446779#pullrequestreview-3356874558
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446920#discussion_r2445750037
+X-GitHub-Login: seikeundso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rp/rpki-client/package.nix b/pkgs/by-name/rp/rpki-client/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    mkdir ./openbsd
+> +    cp -r ${openbsd}/* ./openbsd/
+> +    chmod -R +w ./openbsd
+> +    ./autogen.sh
+> +  '';
+> +
+> +  meta = {
+> +    description = "rpki-client is a FREE, easy-to-use implementation of the Resource Public Key Infrastructure (RPKI) for Relying Parties (RP) to facilitate validation of BGP announcements";
 
-Reviewed-by: bertof <bertof@users.noreply.github.com>
+Thanks for the input!
