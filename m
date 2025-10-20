@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vc_0_7: drop
+Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump cachix/install-nix-action from 31.8.0 to 31.8.1
 Date: Mon, 20 Oct 2025 13:34:35 +0000
-Message-ID: <453841.merged.1760967275@nixpkgs.nixlore.dev>
-In-Reply-To: <453841@nixpkgs.nixlore.dev>
-References: <453841@nixpkgs.nixlore.dev>
+Message-ID: <453867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453841
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb6cf0ddbbc290a524f9d14306b29747e6014404.
+Bot-based backport to `release-25.05`, triggered by a label in #453840.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453867
+base-commit: 996fa5c6bc1d3dcbd04a0308831fca7005ac1d09
