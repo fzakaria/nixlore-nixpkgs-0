@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.httpx-aiohttp: 0.1.8 -> 0.1.9
-Date: Mon, 20 Oct 2025 03:21:47 +0000
-Message-ID: <452336.c3420400152@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 03:25:09 +0000
+Message-ID: <452336.c3420405495@nixpkgs.nixlore.dev>
 In-Reply-To: <452336@nixpkgs.nixlore.dev>
 References: <452336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452336#issuecomment-3420400152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452336#issuecomment-3420405495
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,16 +20,20 @@ Command: `nixpkgs-review pr 452336`
 Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 4 packages failed to build:
+  :x: 8 packages failed to build:
 
 - python312Packages.llama-index-readers-docling
 - python312Packages.llama-index-readers-docling.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
 - python313Packages.llama-index-readers-docling
 - python313Packages.llama-index-readers-docling.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
 
-  :white_check_mark: 612 packages built:
+  :white_check_mark: 565 packages built:
 
 - aider-chat
 - aider-chat-full
@@ -43,22 +47,12 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - aider-chat-with-playwright
 - aider-chat-with-playwright.dist
 - aider-chat.dist
-- alpaca
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
 - chatblade
 - chatblade.dist
 - checkov
 - checkov.dist
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- frigate
-- gnome-frog
 - gpt-cli
 - gpt-cli.dist
-- home-assistant-component-tests.open_router
-- home-assistant-component-tests.openai_conversation
-- home-assistant-component-tests.tami4
 - lacus
 - lacus.dist
 - langgraph-cli (python313Packages.langgraph-cli)
@@ -74,11 +68,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - mealie.dist
 - mlflow-server
 - mlflow-server.dist
-- newelle
-- open-interpreter (python313Packages.open-interpreter)
-- open-interpreter.dist (python313Packages.open-interpreter.dist)
-- open-webui
-- open-webui.dist
 - openai (python313Packages.openai)
 - openai.dist (python313Packages.openai.dist)
 - oterm
@@ -89,8 +78,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python312Packages.banks.dist
 - python312Packages.chromadb
 - python312Packages.chromadb.dist
-- python312Packages.crewai
-- python312Packages.crewai.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
 - python312Packages.fastmcp
@@ -111,8 +98,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python312Packages.jupysql-plugin
 - python312Packages.jupysql-plugin.dist
 - python312Packages.jupysql.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
 - python312Packages.lacuscore
 - python312Packages.lacuscore.dist
 - python312Packages.langchain
@@ -173,8 +158,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
-- python312Packages.lida
-- python312Packages.lida.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
 - python312Packages.llama-cloud-services
@@ -236,8 +219,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-milvus
 - python312Packages.llama-index-vector-stores-milvus.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
@@ -327,8 +308,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python312Packages.mmcv.dist
 - python312Packages.mmengine
 - python312Packages.mmengine.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
 - python312Packages.openai
 - python312Packages.openai-agents
 - python312Packages.openai-agents.dist
@@ -347,20 +326,12 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python312Packages.sagemaker-mlflow.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
 - python312Packages.speechrecognition
 - python312Packages.speechrecognition.dist
 - python312Packages.sqlite-vec
 - python312Packages.sqlite-vec.dist
 - python312Packages.tami4edgeapi
 - python312Packages.tami4edgeapi.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
 - python313Packages.banks
 - python313Packages.banks.dist
 - python313Packages.chromadb
@@ -385,8 +356,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python313Packages.jupysql-plugin
 - python313Packages.jupysql-plugin.dist
 - python313Packages.jupysql.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
 - python313Packages.lacuscore
 - python313Packages.lacuscore.dist
 - python313Packages.langchain
@@ -445,8 +414,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python313Packages.langgraph.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
-- python313Packages.lida
-- python313Packages.lida.dist
 - python313Packages.litellm
 - python313Packages.litellm.dist
 - python313Packages.llama-cloud-services
@@ -506,8 +473,6 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python313Packages.llama-index-vector-stores-google.dist
 - python313Packages.llama-index-vector-stores-milvus
 - python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
@@ -613,20 +578,12 @@ Commit: `a016ab2929c95a61283111b7dabfc03cfa63472a`
 - python313Packages.sagemaker-mlflow.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
 - python313Packages.speechrecognition
 - python313Packages.speechrecognition.dist
 - python313Packages.sqlite-vec
 - python313Packages.sqlite-vec.dist
 - python313Packages.tami4edgeapi
 - python313Packages.tami4edgeapi.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
 - seagoat
 - seagoat.dist
 - shell-genie
