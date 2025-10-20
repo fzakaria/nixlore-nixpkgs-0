@@ -1,41 +1,53 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mullvad-browser: 14.5.7 -> 14.5.8
-Date: Mon, 20 Oct 2025 19:33:15 +0000
-Message-ID: <453961.patch.cc1b18a19990@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-browser: remove with lib
+Date: Mon, 20 Oct 2025 19:33:16 +0000
+Message-ID: <453961.patch.3cd0ff85e5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <453961@nixpkgs.nixlore.dev>
 References: <453961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453961/commits/cc1b18a19990c1d3989e7782e11403789f75466a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453961/commits/3cd0ff85e5cc65c276bcf722270763c6196f9960
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/14.5.8
 ---
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/mullvad-browser/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index f6646986ea2d..9df5af7ed192 100644
+index 9df5af7ed192..dae3483f249a 100644
 --- a/pkgs/by-name/mu/mullvad-browser/package.nix
 +++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "14.5.7";
-+  version = "14.5.8";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-/PR0CDQByiUWlU5lP8QlJ7IQUWiXGTwrZbn9Cbe5xEg=";
-+      hash = "sha256-82Y1QpnvXFKEXQtgUHCGh+2KYytbA+B1YwF0OtfvtSA=";
+@@ -296,12 +296,12 @@ stdenv.mkDerivation rec {
      };
    };
  
+-  meta = with lib; {
++  meta = {
+     description = "Privacy-focused browser made in a collaboration between The Tor Project and Mullvad";
+     mainProgram = "mullvad-browser";
+     homepage = "https://mullvad.net/en/browser";
+-    platforms = attrNames sources;
+-    maintainers = with maintainers; [
++    platforms = lib.attrNames sources;
++    maintainers = with lib.maintainers; [
+       felschr
+       panicgh
+       sigmasquadron
+@@ -309,12 +309,12 @@ stdenv.mkDerivation rec {
+     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
+     # the compound is "libre" in a strict sense (some components place certain
+     # restrictions on redistribution), it's free enough for our purposes.
+-    license = with licenses; [
++    license = with lib.licenses; [
+       mpl20
+       lgpl21Plus
+       lgpl3Plus
+       free
+     ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ }
