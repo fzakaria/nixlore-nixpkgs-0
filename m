@@ -1,15 +1,17 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siril: 1.2.6 -> 1.4.0-beta4
-Date: Mon, 20 Oct 2025 08:19:27 +0000
-Message-ID: <453513.c3421027434@nixpkgs.nixlore.dev>
-In-Reply-To: <453513@nixpkgs.nixlore.dev>
-References: <453513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: prefix path
+Date: Mon, 20 Oct 2025 08:20:19 +0000
+Message-ID: <453314.c3421029677@nixpkgs.nixlore.dev>
+In-Reply-To: <453314@nixpkgs.nixlore.dev>
+References: <453314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453513#issuecomment-3421027434
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453314#issuecomment-3421029677
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have had this draft PR #441906 which I'd put to ready once the final release is out. Their 1.4.0 milestone has a [due date in December](https://gitlab.com/free-astro/siril/-/milestones/17) so I think we can wait until then. Anyways, given that we are close to the 25.11 release and all breaking changes are restricted(#444721 #443568) I'd say this is not mergeable currently anyways (at least until 2025-11-23)
+> @parthiv-krishna no worries, glad to help :-) This is my first contribution so I'm not familiar with the merge procedure. If I read it correctly, only package maintainers can invoke the merge bot? Or do I have to do anything to get this to merge?
+
+Maintainers can use the merge bot if the PR author is the update bot (r-ryantm). In all other cases, we must wait for a committer with merge permissions to review and merge the Pull Request manually.
