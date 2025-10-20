@@ -1,48 +1,80 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "June Stepp" <git@junestepp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] funkwhale: init dependencies
-Date: Mon, 20 Oct 2025 19:56:06 +0000
-Message-ID: <453976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.lb-matching-tools: init at 2024.01.30.1
+Date: Mon, 20 Oct 2025 19:56:07 +0000
+Message-ID: <453976.patch.e9d565b25c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <453976@nixpkgs.nixlore.dev>
+References: <453976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976/commits/e9d565b25c8f7f38661bba5d5fd35f54966b69bd
 X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are dependencies needed for [Funkwhale](https://www.funkwhale.audio/) 2.0.0-alpha.2. The actual package, module, ect will be in [ngipkgs](https://github.com/ngi-nix/ngipkgs) until 2.0.0 is released. The ngipkgs PR is at https://github.com/ngi-nix/ngipkgs/pull/1707.
-
-Progress on #114161.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../lb-matching-tools/default.nix             | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lb-matching-tools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453976
-base-commit: 89c2b2330e733d6cdb5eae7b899326930c2c0648
+diff --git a/pkgs/development/python-modules/lb-matching-tools/default.nix b/pkgs/development/python-modules/lb-matching-tools/default.nix
+new file mode 100644
+index 000000000000..856a641689ec
+--- /dev/null
++++ b/pkgs/development/python-modules/lb-matching-tools/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  regex,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "lb-matching-tools";
++  version = "2024.01.30.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "metabrainz";
++    repo = "listenbrainz-matching-tools";
++    tag = "v${version}";
++    hash = "sha256-RQ4X6DKigQsNxaAWXB1meATKP+ddMUgkoAIyX8iIisU=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ regex ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "lb_matching_tools" ];
++
++  meta = {
++    description = "ListenBrainz tools for matching metadata to and from MusicBrainz";
++    homepage = "https://github.com/metabrainz/listenbrainz-matching-tools";
++    changelog = "https://github.com/metabrainz/listenbrainz-matching-tools/releases/tag/${src.tag}";
++    license = lib.licenses.gpl2Plus;
++    teams = [ lib.teams.ngi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 79d3dc79a613..53d0d51a95cc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8186,6 +8186,8 @@ self: super: with self; {
+ 
+   lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
+ 
++  lb-matching-tools = callPackage ../development/python-modules/lb-matching-tools { };
++
+   lc7001 = callPackage ../development/python-modules/lc7001 { };
+ 
+   lcd-i2c = callPackage ../development/python-modules/lcd-i2c { };
