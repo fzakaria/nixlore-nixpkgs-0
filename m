@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchgha: init at 2.4.2
-Date: Mon, 20 Oct 2025 13:58:03 +0000
-Message-ID: <453839.closed.1760968683@nixpkgs.nixlore.dev>
-In-Reply-To: <453839@nixpkgs.nixlore.dev>
-References: <453839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synergy: Bump CMake minimum required version
+Date: Mon, 20 Oct 2025 13:58:07 +0000
+Message-ID: <453865.c3422180843@nixpkgs.nixlore.dev>
+In-Reply-To: <453865@nixpkgs.nixlore.dev>
+References: <453865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453839
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453865#issuecomment-3422180843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
