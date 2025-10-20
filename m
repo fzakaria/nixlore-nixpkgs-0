@@ -1,17 +1,15 @@
-From: "minionflo" <minionflo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjpg-streamer: add patch to fix for CMake 4
-Date: Mon, 20 Oct 2025 11:02:36 +0000
-Message-ID: <452606.c3421599536@nixpkgs.nixlore.dev>
-In-Reply-To: <452606@nixpkgs.nixlore.dev>
-References: <452606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.8.1 -> 3.8.2
+Date: Mon, 20 Oct 2025 12:06:49 +0000
+Message-ID: <452612.merged.1760962009@nixpkgs.nixlore.dev>
+In-Reply-To: <452612@nixpkgs.nixlore.dev>
+References: <452612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452606#issuecomment-3421599536
-X-GitHub-Login: minionflo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452612
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, but please change the words "fix #445447" in the description so the tracking issue isn't automatically closed.
-
-Done
+Merged into staging as 94255348ca335b669af265b166a3431fe5a8d097.
