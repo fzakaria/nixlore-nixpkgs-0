@@ -1,54 +1,47 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gt: 0-unstable-2022-05-08 -> 0-unstable-2025-06-26, libusbgx: 0-unstable-2021-10-31 -> 0.3.0
-Date: Mon, 20 Oct 2025 19:42:50 +0000
-Message-ID: <453965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libusbgx: 0-unstable-2021-10-31 -> 0.3.0
+Date: Mon, 20 Oct 2025 19:42:51 +0000
+Message-ID: <453965.patch.20cf2c448a55@nixpkgs.nixlore.dev>
+In-Reply-To: <453965@nixpkgs.nixlore.dev>
+References: <453965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453965/commits/20cf2c448a55d00a05884827aa6ac4192753afb9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #453940
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libusbgx/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453965
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/li/libusbgx/package.nix b/pkgs/by-name/li/libusbgx/package.nix
+index bdec752d21f2..b482e3802a2c 100644
+--- a/pkgs/by-name/li/libusbgx/package.nix
++++ b/pkgs/by-name/li/libusbgx/package.nix
+@@ -6,14 +6,14 @@
+   libconfig,
+   autoreconfHook,
+ }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libusbgx";
+-  version = "0-unstable-2021-10-31";
++  version = "0.3.0";
+   src = fetchFromGitHub {
+     owner = "linux-usb-gadgets";
+     repo = "libusbgx";
+-    rev = "060784424609d5a4e3bce8355f788c93f09802a5";
+-    sha256 = "172qh8gva17jr18ldhf9zi960w2bqzmp030w6apxq57c9nv6d8k7";
++    tag = "libusbgx-v${finalAttrs.version}";
++    sha256 = "sha256-cG9hSv9TEs9+nfVtMrh88Gsg3P45aH+dr0d98hzqo0I=";
+   };
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -30,4 +30,4 @@ stdenv.mkDerivation {
+     maintainers = [ ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
