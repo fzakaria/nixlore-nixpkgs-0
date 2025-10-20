@@ -1,57 +1,102 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quint: 0.25.1 -> 0.29.1
-Date: Mon, 20 Oct 2025 03:43:54 +0000
-Message-ID: <453700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quint: 0.25.1 -> 0.29.0
+Date: Mon, 20 Oct 2025 03:43:55 +0000
+Message-ID: <453700.patch.c365e306b545@nixpkgs.nixlore.dev>
+In-Reply-To: <453700@nixpkgs.nixlore.dev>
+References: <453700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453700/commits/c365e306b545d4a1bb184375060149c0c8d5e3f5
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/informalsystems/quint/blob/v0.29.1/CHANGELOG.md#v0291----2025-11-11
-https://github.com/informalsystems/quint/releases/tag/v0.29.1
-https://github.com/informalsystems/quint/compare/v0.25.1...v0.29.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qu/quint/package.nix | 42 ++++++++++++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453700
-base-commit: efaabf9a4054d08766f03436efdc98b5c4b4771a
+diff --git a/pkgs/by-name/qu/quint/package.nix b/pkgs/by-name/qu/quint/package.nix
+index a08c6e35f12d..3c62a4d8426f 100644
+--- a/pkgs/by-name/qu/quint/package.nix
++++ b/pkgs/by-name/qu/quint/package.nix
+@@ -9,12 +9,18 @@
+   jre,
+   fetchzip,
+   buildNpmPackage,
++  _experimental-update-script-combinators,
++  nix-update-script,
++  writeShellScript,
++  gnugrep,
++  nix-update,
++  common-updater-scripts,
+ }:
+ 
+ let
+-  version = "0.25.1";
+-  apalacheVersion = "0.47.2";
+-  evaluatorVersion = "0.2.0";
++  version = "0.29.0";
++  apalacheVersion = "0.50.3";
++  evaluatorVersion = "0.3.0";
+ 
+   metaCommon = {
+     description = "Formal specification language with TLA+ semantics";
+@@ -28,7 +34,7 @@ let
+     owner = "informalsystems";
+     repo = "quint";
+     tag = "v${version}";
+-    hash = "sha256-CYQesIoDlIGCKXIJ/hpZqOZBVd19Or5VEKVERchJz68=";
++    hash = "sha256-q2pahCsNNJEVivRBijFw5YUCWDzLAtZSYRgxaaROTLo=";
+   };
+ 
+   # Build the Quint CLI from source
+@@ -40,7 +46,7 @@ let
+ 
+     sourceRoot = "${src.name}/quint";
+ 
+-    npmDepsHash = "sha256-FYNSr5B0/oJ4PbU/HUVqSdPG8kFvq4vRFnYwwdMf+jQ=";
++    npmDepsHash = "sha256-wbjktm7A1ey25rWbtBD5uvD1mM9vbwBhGIX5ECzJThI=";
+ 
+     npmBuildScript = "compile";
+ 
+@@ -82,7 +88,7 @@ let
+   # Download Apalache. It runs on the JVM, so no need to build it from source.
+   apalacheDist = fetchzip {
+     url = "https://github.com/apalache-mc/apalache/releases/download/v${apalacheVersion}/apalache.tgz";
+-    hash = "sha256-P0QOxB14OSlphqBALR1YL9WJ0XYaUYE/R52yZytVzds=";
++    hash = "sha256-pePoXbuJq1UNt0yY/Is3jFHtvvX3r/yjOoqG4clsgBw=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -113,6 +119,30 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    inherit
++      quint-cli
++      quint-evaluator
++      apalacheDist
++      apalacheVersion
++      ;
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script {
++        extraArgs = [
++          "--subpackage"
++          "quint-cli"
++        ];
++      })
++      (writeShellScript "update" ''
++        src=$(nix build --print-out-paths --no-link .#quint.src)
++        QUINT_EVALUATOR_VERSION=$(${lib.getExe gnugrep} -m1 "const QUINT_EVALUATOR_VERSION" $src/quint/src/quintRustWrapper.ts | sed -E "s/.*= 'v?([^']+)'.*/\1/")
++        ${lib.getExe nix-update} quint.quint-evaluator --version $QUINT_EVALUATOR_VERSION
++        DEFAULT_APALACHE_VERSION_TAG=$(${lib.getExe gnugrep} "DEFAULT_APALACHE_VERSION_TAG" $src/quint/src/apalache.ts | sed -E "s/.*= '([^']+)'.*/\1/")
++        ${lib.getExe' common-updater-scripts "update-source-version"} quint $DEFAULT_APALACHE_VERSION_TAG --version-key=apalacheVersion --source-key=apalacheDist --ignore-same-version --ignore-same-hash
++      '')
++    ];
++  };
++
+   meta = metaCommon // {
+     mainProgram = "quint";
+   };
