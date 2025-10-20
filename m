@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] necesse-server: 0.33.1-19314669 -> 1.0.1-20456269
-Date: Mon, 20 Oct 2025 05:16:44 +0000
-Message-ID: <453716.patch.2c668c3d56bf@nixpkgs.nixlore.dev>
-In-Reply-To: <453716@nixpkgs.nixlore.dev>
-References: <453716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: convert boolean values
+Date: Mon, 20 Oct 2025 05:22:06 +0000
+Message-ID: <453583.rc2443838192@nixpkgs.nixlore.dev>
+In-Reply-To: <453583.patch.b8af8f2e3d72@nixpkgs.nixlore.dev>
+References: <453583@nixpkgs.nixlore.dev> <453583.patch.b8af8f2e3d72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453716/commits/2c668c3d56bff20f989da5ef83d9c818476a128a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453583#discussion_r2443838192
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+> @@ -439,8 +448,8 @@ def install_bootloader() -> None:
+>          profiles += [(profile, get_gens(profile))]
+>  
+>      timeout = config('timeout')
+> -    editor_enabled = 'yes' if config('enableEditor') else 'no'
+> -    hash_mismatch_panic = 'yes' if config('panicOnChecksumMismatch') else 'no'
+> +    editor_enabled = bool_to_yes_no(config('enableEditor'))
 
-diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
-index 8bf13bf0495e..684d4c5d9b1e 100644
---- a/pkgs/by-name/ne/necesse-server/package.nix
-+++ b/pkgs/by-name/ne/necesse-server/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "0.33.1-19314669";
-+  version = "1.0.1-20456269";
-   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
- 
- in
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
--    hash = "sha256-K9FA4I8dooq1dC+Wnn24AACx49Jh/32sPp3f+IefYzM=";
-+    hash = "sha256-1Du0r/R7wLqnWRkihW3Kwzo58HEmUt8NgNYWSyJwwdc=";
-   };
- 
-   # removing packaged jre since we use our own
+just for the record: technically, things were working already for `editor_enabled` and `hash_mismatch_panic` but not for all other configurations using `option_from_config`, such as `config_file += option_from_config('interface_help_hidden', ['style', 'interface', 'helpHidden'])` et al, but they aren't visible in the diff.
