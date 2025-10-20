@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: 1.3.20 -> 1.3.21
-Date: Mon, 20 Oct 2025 13:18:47 +0000
-Message-ID: <453698.merged.1760966327@nixpkgs.nixlore.dev>
-In-Reply-To: <453698@nixpkgs.nixlore.dev>
-References: <453698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.16.11 -> 6.17.4
+Date: Mon, 20 Oct 2025 14:02:14 +0000
+Message-ID: <453709.c3422204227@nixpkgs.nixlore.dev>
+In-Reply-To: <453709@nixpkgs.nixlore.dev>
+References: <453709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453698
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453709#issuecomment-3422204227
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f702428e9cb2b59159c61167d2d1c2c57257d9.
+It does not look like this rebuilds all nixos tests, at least to me. So merging to master should be just fine.
