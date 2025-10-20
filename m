@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty-theme: 0-unstable-2025-08-18 -> 0-unstable-2025-11-16
-Date: Mon, 20 Oct 2025 23:54:39 +0000
-Message-ID: <454027.patch.f32fe76dadce@nixpkgs.nixlore.dev>
-In-Reply-To: <454027@nixpkgs.nixlore.dev>
-References: <454027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_atuin_18.8.0_=E2=86=92_18.9.0?=
+Date: Mon, 20 Oct 2025 23:55:43 +0000
+Message-ID: <454028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454027/commits/f32fe76dadce7a5d1809970c0e8202d1da3b2075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454028
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alacritty-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/al/alacritty-theme/package.nix b/pkgs/by-name/al/alacritty-theme/package.nix
-index 85e18d938008..0c23155628e6 100644
---- a/pkgs/by-name/al/alacritty-theme/package.nix
-+++ b/pkgs/by-name/al/alacritty-theme/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (self: {
-   pname = "alacritty-theme";
--  version = "0-unstable-2025-08-18";
-+  version = "0-unstable-2025-11-16";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "40e0c6c8690d1c62f58718fcef8a48eb6077740b";
--    hash = "sha256-guNbnnSyENom6SkwN2Zjn3I1KnV5F3hbvYS1ns4q4uE=";
-+    rev = "f82c742634b5e840731dd7c609e95231917681a5";
-+    hash = "sha256-L5Sfex+9DGMLd4Be0w+BzNKdFCVXPBtnyBHQ6O0wPaU=";
-     sparseCheckout = [ "themes" ];
-   };
- 
+- Unstable (25.11)
+
+### Package name
+
+atuin
+
+### Upstream version
+
+18.9.0
+
+### Nixpkgs version
+
+18.8.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@SuperSandro2000 @Sciencentistguy @0x4A6F @R-VdP
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/454028
