@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pn: drop
-Date: Mon, 20 Oct 2025 02:22:17 +0000
-Message-ID: <452759.r3354857368@nixpkgs.nixlore.dev>
-In-Reply-To: <452759@nixpkgs.nixlore.dev>
-References: <452759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdrpp: fix darwin build & server mode, add options, simplify
+Date: Mon, 20 Oct 2025 02:53:32 +0000
+Message-ID: <452963.r3354606118@nixpkgs.nixlore.dev>
+In-Reply-To: <452963@nixpkgs.nixlore.dev>
+References: <452963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452759#pullrequestreview-3354857368
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963#pullrequestreview-3354606118
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+I forgot to submit the review
