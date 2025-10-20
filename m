@@ -1,15 +1,17 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Evolution crashes when opening a PDF attachment on nixos-unstable
-Date: Mon, 20 Oct 2025 12:22:16 +0000
-Message-ID: <447162.c3421841092@nixpkgs.nixlore.dev>
-In-Reply-To: <447162@nixpkgs.nixlore.dev>
-References: <447162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: 2.5.2 -> 2.5.4
+Date: Mon, 20 Oct 2025 19:24:39 +0000
+Message-ID: <447539.r3357642636@nixpkgs.nixlore.dev>
+In-Reply-To: <447539@nixpkgs.nixlore.dev>
+References: <447539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447162#issuecomment-3421841092
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447539#pullrequestreview-3357642636
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed on nixpkgs 25.05, revision 33c6dca0c0cb31d6addcd34e90a63ad61826b28c
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
