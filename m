@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.27.2 -> 1.27.3
-Date: Mon, 20 Oct 2025 19:58:54 +0000
-Message-ID: <453979.patch.7ce090a1de1f@nixpkgs.nixlore.dev>
-In-Reply-To: <453979@nixpkgs.nixlore.dev>
-References: <453979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.primp: drop, python3Packages.ddgs: replace primp with httpx
+Date: Mon, 20 Oct 2025 19:59:39 +0000
+Message-ID: <453960.rc2445980751@nixpkgs.nixlore.dev>
+In-Reply-To: <453960.patch.dcdd4792c2bd@nixpkgs.nixlore.dev>
+References: <453960@nixpkgs.nixlore.dev> <453960.patch.dcdd4792c2bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453979/commits/7ce090a1de1f3596c44f0f62222f57a553a06ebe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453960#discussion_r2445980751
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istioctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -238,6 +238,7 @@ mapAliases {
+>    doctest-ignore-unicode = throw "doctest-ignore-unicode has been removed since it has been unmaintained for 11 years"; # added 2024-05-20
+>    dogpile_cache = dogpile-cache; # added 2021-10-28
+>    dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
+> +  duckduckgo-search = ddgs; # added 2025-10-20
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 7b9533563912..bee109171146 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.27.2";
-+  version = "1.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    hash = "sha256-o+rKTm1Yc2J+/uDp1DCkCpmOrODpfQ7bQ/FB62UyKfk=";
-+    hash = "sha256-MgicdVRYHdp38lHY7VjAH+4xKD9sgEroEIwNkSmbfjU=";
-   };
-   vendorHash = "sha256-AJzEAFZZe4QtuYRcIJ8GwosbBi5gWn+DAOpVS8JnAdQ=";
- 
+I'm sorry but this is nonsense.
+https://pypi.org/project/ddgs/ is not duckduckgo-search
