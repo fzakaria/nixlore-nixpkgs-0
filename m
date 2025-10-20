@@ -1,18 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] funkwhale: init dependencies
-Date: Mon, 20 Oct 2025 23:14:01 +0000
-Message-ID: <453976.c3424061339@nixpkgs.nixlore.dev>
-In-Reply-To: <453976@nixpkgs.nixlore.dev>
-References: <453976@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 23:14:42 +0000
+Message-ID: <453976.rc2446328518@nixpkgs.nixlore.dev>
+In-Reply-To: <453976.rc2446274210@nixpkgs.nixlore.dev>
+References: <453976@nixpkgs.nixlore.dev> <453976.rc2446274210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#issuecomment-3424061339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#discussion_r2446328518
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The 1.x version is software actively used and the current 2.x is both alpha and incompatible. I don't want people getting the wrong software and being confused.
+> diff --git a/pkgs/development/python-modules/django-cache-memoize/default.nix b/pkgs/development/python-modules/django-cache-memoize/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  pytest-cov-stub,
+> +  pytest-django,
+> +  nix-update-script,
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "django-cache-memoize";
+> +  version = "0-unstable-2025-05-05";
 
-We could call the package `funkwhale_2`.
-Anyway, this doesn't have to happen in this PR.
+But then we can still set the correct version and use the commit corresponding to it.
