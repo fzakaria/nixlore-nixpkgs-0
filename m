@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equicord: darwin support
-Date: Sun, 19 Oct 2025 22:16:53 +0000
-Message-ID: <446454.merged.1760912213@nixpkgs.nixlore.dev>
-In-Reply-To: <446454@nixpkgs.nixlore.dev>
-References: <446454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] crates-lsp: init at 0.4.2
+Date: Mon, 20 Oct 2025 12:02:38 +0000
+Message-ID: <446113.c3421780910@nixpkgs.nixlore.dev>
+In-Reply-To: <446113@nixpkgs.nixlore.dev>
+References: <446113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446454
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446113#issuecomment-3421780910
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 337fe8e9d11047d6861c05119f6173b2826d255d.
+Uh, what?  Let's close in favor of the same PR targeting `release-25.05` directly:
+https://github.com/NixOS/nixpkgs/pull/446115
