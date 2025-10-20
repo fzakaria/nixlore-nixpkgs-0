@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: tests: kernelGeneric: Fix testsForKernel when accessed outside nixosTests
-Date: Mon, 20 Oct 2025 06:42:47 +0000
-Message-ID: <453651.merged.1760942567@nixpkgs.nixlore.dev>
-In-Reply-To: <453651@nixpkgs.nixlore.dev>
-References: <453651@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libreoffice-collabora
+Date: Mon, 20 Oct 2025 06:43:24 +0000
+Message-ID: <453652.c3420770975@nixpkgs.nixlore.dev>
+In-Reply-To: <453652@nixpkgs.nixlore.dev>
+References: <453652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453651
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453652#issuecomment-3420770975
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6158d9170f0c55f07123559161447f657dc9f887.
+Hm, it seems to be at least fine on unstable. Looks like some test-disabling needs backporting, but I don't understand how the version and test-blocklist got desynced on 25.05
