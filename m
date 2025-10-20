@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uvcdynctrl: fix build with cmake4
-Date: Mon, 20 Oct 2025 12:47:47 +0000
-Message-ID: <453846.c3421920505@nixpkgs.nixlore.dev>
-In-Reply-To: <453846@nixpkgs.nixlore.dev>
-References: <453846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utox: fix build with cmake4
+Date: Mon, 20 Oct 2025 12:48:17 +0000
+Message-ID: <453848.c3421922082@nixpkgs.nixlore.dev>
+In-Reply-To: <453848@nixpkgs.nixlore.dev>
+References: <453848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453846#issuecomment-3421920505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453848#issuecomment-3421922082
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 453846`
-Commit: [`f420087133046d2e2f30c0906cdae41a466c1595`](https://github.com/NixOS/nixpkgs/commit/f420087133046d2e2f30c0906cdae41a466c1595) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f420087133046d2e2f30c0906cdae41a466c1595..pull/453846/head))
-Merge: [`fb90ea08dff26b126f0a46e105d8590b82234c77`](https://github.com/NixOS/nixpkgs/commit/fb90ea08dff26b126f0a46e105d8590b82234c77)
+Command: `nixpkgs-review pr 453848`
+Commit: [`c0e40f362818443743b6087262da9a50f743a84e`](https://github.com/NixOS/nixpkgs/commit/c0e40f362818443743b6087262da9a50f743a84e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0e40f362818443743b6087262da9a50f743a84e..pull/453848/head))
+Merge: [`aca891aed462948b558414e99be875a5a56eb07f`](https://github.com/NixOS/nixpkgs/commit/aca891aed462948b558414e99be875a5a56eb07f)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18652223729
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18652219655
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- uvcdynctrl
+- utox
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- uvcdynctrl
+- utox
 
 ---
 ### `x86_64-darwin`
