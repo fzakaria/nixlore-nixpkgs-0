@@ -1,59 +1,55 @@
 From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.pyhacrf-datamade: init at 0.2.8-unstable-2025-05-16
-Date: Mon, 20 Oct 2025 09:03:00 +0000
-Message-ID: <453792.patch.2ba14e65cb41@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.dedupe-pylbfgs: init at 0.2.0.16
+Date: Mon, 20 Oct 2025 09:03:01 +0000
+Message-ID: <453792.patch.a21f05cdb18d@nixpkgs.nixlore.dev>
 In-Reply-To: <453792@nixpkgs.nixlore.dev>
 References: <453792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/2ba14e65cb413e739768b17e30c8687aa39c266b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/a21f05cdb18db9b048c8bcbefb3b8f784d884c56
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyhacrf-datamade/default.nix              | 71 +++++++++++++++++++
+ .../python-modules/dedupe-pylbfgs/default.nix | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyhacrf-datamade/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dedupe-pylbfgs/default.nix
 
-diff --git a/pkgs/development/python-modules/pyhacrf-datamade/default.nix b/pkgs/development/python-modules/pyhacrf-datamade/default.nix
+diff --git a/pkgs/development/python-modules/dedupe-pylbfgs/default.nix b/pkgs/development/python-modules/dedupe-pylbfgs/default.nix
 new file mode 100644
-index 000000000000..db850e5809ff
+index 000000000000..83b031473cd9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyhacrf-datamade/default.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/development/python-modules/dedupe-pylbfgs/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  unstableGitUpdater,
 +
 +  # build-system
 +  cython,
 +  numpy,
 +  setuptools,
 +
-+  # dependencies
-+  dedupe-pylbfgs,
-+
 +  # tests
++  pytest-cov-stub,
 +  pytestCheckHook,
 +}:
 +
-+buildPythonPackage {
-+  pname = "pyhacrf-datamade";
-+  # Tagged release requested upstream in https://github.com/dedupeio/pyhacrf/issues/57
-+  version = "0.2.8-unstable-2025-05-16";
++buildPythonPackage rec {
++  pname = "dedupe-pylbfgs";
++  version = "0.2.0.16";
 +  pyproject = true;
 +
-+  # NOTE: This is a fork of dirko/pyhacrf maintained by dedupeio
++  # NOTE: This is a fork of larsmans/pylbfgs maintained by dedupeio
 +  src = fetchFromGitHub {
 +    owner = "dedupeio";
-+    repo = "pyhacrf";
-+    rev = "899aa6c2c48e5afe8fb40727ffd6070e4ba71c31";
-+    hash = "sha256-MVkOChDblu7A/ve51SYqO7lNoTXwh37bHjnZd+NvzK0=";
++    repo = "pylbfgs";
++    tag = "${version}";
++    hash = "sha256-H416dgZQxyqsnhmlK5keW8cJWY6gea4mebVuP0IEVOU=";
 +  };
 +
 +  build-system = [
@@ -63,48 +59,40 @@ index 000000000000..db850e5809ff
 +  ];
 +
 +  dependencies = [
-+    dedupe-pylbfgs
 +    numpy
 +  ];
 +
 +  nativeCheckInputs = [
++    pytest-cov-stub
 +    pytestCheckHook
 +  ];
 +
-+  # Change to temp directory so pytest imports from installed package in $out, not source
++  # Prevent importing from source during test collection (only $out has compiled extensions)
 +  preCheck = ''
-+    export TEST_DIR=$(mktemp -d)
-+    cp -r pyhacrf/tests $TEST_DIR/
-+    pushd $TEST_DIR
-+  '';
-+
-+  postCheck = ''
-+    popd
++    rm -rf lbfgs
 +  '';
 +
 +  pythonImportsCheck = [
-+    "pyhacrf"
++    "lbfgs"
 +  ];
 +
-+  passthru.updateScript = unstableGitUpdater { };
-+
 +  meta = {
-+    description = "Hidden alignment conditional random field for classifying string pairs";
-+    homepage = "https://github.com/dedupeio/pyhacrf";
-+    license = lib.licenses.bsd3;
++    description = "Python wrapper for L-BFGS and OWL-QN optimization algorithms";
++    homepage = "https://github.com/dedupeio/pylbfgs";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ daniel-fahey ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5c331334d060..f568dda5a799 100644
+index f568dda5a799..b50cb59036bd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13187,6 +13187,8 @@ self: super: with self; {
+@@ -3538,6 +3538,8 @@ self: super: with self; {
  
-   pygtrie = callPackage ../development/python-modules/pygtrie { };
+   dedupe-levenshtein-search = callPackage ../development/python-modules/dedupe-levenshtein-search { };
  
-+  pyhacrf-datamade = callPackage ../development/python-modules/pyhacrf-datamade { };
++  dedupe-pylbfgs = callPackage ../development/python-modules/dedupe-pylbfgs { };
 +
-   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
+   deebot-client = callPackage ../development/python-modules/deebot-client { };
  
-   pyhanko = callPackage ../development/python-modules/pyhanko { };
+   deemix = callPackage ../development/python-modules/deemix { };
