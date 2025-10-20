@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: update-sources.py: use Sequoia instead of GnuPG
-Date: Mon, 20 Oct 2025 17:20:50 +0000
-Message-ID: <453639.merged.1760980850@nixpkgs.nixlore.dev>
-In-Reply-To: <453639@nixpkgs.nixlore.dev>
-References: <453639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: 8.7.0 -> 8.8.0
+Date: Mon, 20 Oct 2025 17:33:44 +0000
+Message-ID: <453725.r3357356471@nixpkgs.nixlore.dev>
+In-Reply-To: <453725@nixpkgs.nixlore.dev>
+References: <453725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453639
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453725#pullrequestreview-3357356471
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7566ef46dd390ae49a4fedf8fe88741367e91542.
+Approved.
+
+Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
