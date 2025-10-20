@@ -1,35 +1,143 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/refind-install: install config file into /boot/EFI too if efiRemovable is selected
-Date: Mon, 20 Oct 2025 21:30:07 +0000
-Message-ID: <453874.c3423795988@nixpkgs.nixlore.dev>
-In-Reply-To: <453874@nixpkgs.nixlore.dev>
-References: <453874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-10-20
+Date: Mon, 20 Oct 2025 21:30:44 +0000
+Message-ID: <453954.c3423797925@nixpkgs.nixlore.dev>
+In-Reply-To: <453954@nixpkgs.nixlore.dev>
+References: <453954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453874#issuecomment-3423795988
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453954#issuecomment-3423797925
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't seem to work.
+## `nixpkgs-review` result
 
-It installs all the files to `/EFI/BOOT` but the config still has `/efi/refind`
-```
-timeout 5
-default_selection 2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-# NixOS boot entries start here
-menuentry "NixOS default profile Generation 197" {
-  loader /efi/refind/kernels/c55z5v2kq9a7vl0s7g4ngk224p5xph3d-linux-x86_64-unknown-linux-gnu-6.17.0-bzImage
-  initrd /efi/refind/kernels/gl6sk96xhnpa3mzxci4x3ldq87idgidw-initrd-linux-x86_64-unknown-linux-gnu-6.17.0-initrd
-  options "init=/nix/store/g3mzj9ixld5zncavxf1y8nvaq5z2770j-nixos-system-ms-7c94-25.11.19700101.dirty/init zswap.enabled=1 pcie_acs_override=downstream,multifunction amd_pstate=active mitigations=off panic=1 nowatchdog nmi_watchdog=0 quiet rd.systemd.show_status=auto rd.udev.log_priority=3 root=fstab loglevel=3 net.ifnames=0 lsm=landlock,yama,bpf"
-}
-menuentry "NixOS default profile Generation 196" {
-  loader /efi/refind/kernels/c55z5v2kq9a7vl0s7g4ngk224p5xph3d-linux-x86_64-unknown-linux-gnu-6.17.0-bzImage
-  initrd /efi/refind/kernels/gl6sk96xhnpa3mzxci4x3ldq87idgidw-initrd-linux-x86_64-unknown-linux-gnu-6.17.0-initrd
-  options "init=/nix/store/lhfnbwiz1vh0r071f0w3agx3g78x11wd-nixos-system-ms-7c94-25.11.19700101.dirty/init zswap.enabled=1 pcie_acs_override=downstream,multifunction amd_pstate=active mitigations=off panic=1 nowatchdog nmi_watchdog=0 quiet rd.systemd.show_status=auto rd.udev.log_priority=3 root=fstab loglevel=3 net.ifnames=0 lsm=landlock,yama,bpf"
-}
+Command: `nixpkgs-review pr 453954`
+Commit: `be822c6ebd829a2d481644af6c3c7fc84501df2e`
 
-# NixOS boot entries end here
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.dot
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.sparql
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.dot
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.sparql
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.xresources
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 25 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.dot
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.sparql
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 25 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.dot
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.sparql
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.vectorcode-nvim
