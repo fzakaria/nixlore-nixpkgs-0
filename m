@@ -1,103 +1,46 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ksh93: init at 1.0.10
-Date: Mon, 20 Oct 2025 15:02:07 +0000
-Message-ID: <453889.patch.dc9b67d5c058@nixpkgs.nixlore.dev>
-In-Reply-To: <453889@nixpkgs.nixlore.dev>
-References: <453889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art-standalone: add vixl for arm platform support
+Date: Mon, 20 Oct 2025 15:14:24 +0000
+Message-ID: <453809.c3422529756@nixpkgs.nixlore.dev>
+In-Reply-To: <453809@nixpkgs.nixlore.dev>
+References: <453809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453889/commits/dc9b67d5c058fba4a8360d3f8b03a49c640106cd
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453809#issuecomment-3422529756
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ks/ksh93/darwin-install-names.patch       | 10 ++++
- pkgs/by-name/ks/ksh93/package.nix             | 60 +++++++++++++++++++
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/ks/ksh93/darwin-install-names.patch
- create mode 100644 pkgs/by-name/ks/ksh93/package.nix
-
-diff --git a/pkgs/by-name/ks/ksh93/darwin-install-names.patch b/pkgs/by-name/ks/ksh93/darwin-install-names.patch
-new file mode 100644
-index 000000000000..c08f1ea85ac9
---- /dev/null
-+++ b/pkgs/by-name/ks/ksh93/darwin-install-names.patch
-@@ -0,0 +1,10 @@
-+--- a/src/cmd/INIT/dylink.sh
-++++ b/src/cmd/INIT/dylink.sh
-+@@ -126,6 +126,6 @@
-+ 	case $HOSTTYPE in
-+ 	darwin.*)
-+ 		do_link "lib/$lib_file" -dynamiclib \
-+-			-Wl,-dylib_install_name -Wl,"$lib_linkname" \
-++			-Wl,-dylib_install_name -Wl,"$out/$lib_linkname" \
-+ 			"$@" -L"$dest_dir/lib" $l_flags
-+ 		;;
-diff --git a/pkgs/by-name/ks/ksh93/package.nix b/pkgs/by-name/ks/ksh93/package.nix
-new file mode 100644
-index 000000000000..586175b98702
---- /dev/null
-+++ b/pkgs/by-name/ks/ksh93/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  fetchFromGitHub,
-+  fixDarwinDylibNames,
-+  lib,
-+  stdenv,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ksh93";
-+  version = "1.0.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "ksh93";
-+    repo = "ksh";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hrXW+PKQ6v0CCKiZ8E3HAEcrt9m4ZO5QfwFT9rCgbxc=";
-+  };
-+
-+  patches = [
-+    ./darwin-install-names.patch
-+  ];
-+
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    fixDarwinDylibNames
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    ./bin/package make
-+    runHook postBuild
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    ./bin/package test
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ./bin/package install $out
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    shellPath = "/bin/ksh";
-+  };
-+
-+  meta = {
-+    description = "KornShell 93u+m";
-+    branch = "1.0";
-+    homepage = "https://github.com/ksh93/ksh";
-+    downloadPage = "https://github.com/ksh93/ksh";
-+    changelog = "https://github.com/ksh93/ksh/blob/${finalAttrs.src.tag}/NEWS";
-+    license = lib.licenses.epl20;
-+    maintainers = with lib.maintainers; [ prince213 ];
-+    mainProgram = "ksh";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+i tried to cross-compile with pkgsCross.aarch64-multiplatform.android-translation-layer but i get:
+```
+error: builder for '/nix/store/r5m8rx8m8b6l4sbgkf8p4p9zjv4swl8q-art-standalone-aarch64-unknown-linux-gnu-0-unstable-2025-09-03.drv' failed with exit code 2;
+       last 25 log lines:
+       > Export includes file: libbase/Android.mk -- out/host/linux-x86/obj/SHARED_LIBRARIES/libbase_intermediates/export_includes
+       > Export includes file: art/sigchainlib/Android.mk -- out/host/linux-x86/obj/SHARED_LIBRARIES/libsigchain_intermediates/export_includes
+       > Export includes file: art/dex2oat/Android.mk -- out/host/linux-x86/obj/STATIC_LIBRARIES/libart-dex2oat_intermediates/export_includes
+       > Export includes file: libziparchive/Android.mk -- out/host/linux-x86/obj/SHARED_LIBRARIES/libziparchive_intermediates/export_includes
+       > target Generated: libartbase <= art/libartbase/arch/instruction_set.h
+       > Import includes file: out/host/linux-x86/obj/SHARED_LIBRARIES/libbase_intermediates/import_includes
+       > target Generated: libartbase <= art/libartbase/base/allocator.h
+       > target Generated: libartbase <= art/libartbase/base/unix_file/fd_file.h
+       > Export includes file: system/core/libutils/Android.mk -- out/host/linux-x86/obj/SHARED_LIBRARIES/libutils_intermediates/export_includes
+       > Export includes file: system/core/libutils/binder/Android.mk -- out/host/linux-x86/obj/STATIC_LIBRARIES/libutils_binder_intermediates/export_includes
+       > Import includes file: out/host/linux-x86/obj/STATIC_LIBRARIES/libutils_binder_intermediates/import_includes
+       > Import includes file: out/host/linux-x86/obj/SHARED_LIBRARIES/libartpalette_intermediates/import_includes
+       > target Generated: libdexfile <= art/libdexfile/dex/dex_file.h
+       > target Generated: libdexfile <= art/libdexfile/dex/dex_file_layout.h
+       > target Generated: libdexfile <= art/libdexfile/dex/dex_instruction.h
+       > target Generated: libdexfile <= art/libdexfile/dex/dex_instruction_utils.h
+       > target Generated: libdexfile <= art/libdexfile/dex/invoke_type.h
+       > target Generated: libdexfile <= art/libdexfile/dex/method_reference.h
+       > Import includes file: out/host/linux-x86/obj/SHARED_LIBRARIES/libdexfile_intermediates/import_includes
+       > target Generated: libart-compiler <= art/tools/cpp-define-generator/asm_defines.cc
+       > target Generated: libart-compiler <= art/compiler/driver/compiler_options.h
+       > target Generated: libart-compiler <= art/compiler/linker/linker_patch.h
+       > /nix/store/cl2gkgnh26mmpka81pc2g5bzjfrili92-bash-5.3p3/bin/bash: line 1: g++: command not found
+       > make: *** [art/compiler/Android.mk:212: out/host/linux-x86/gen/SHARED_LIBRARIES/libart-compiler_intermediates/asm_defines.S] Error 127
+       > make: *** Waiting for unfinished jobs....
+       For full logs, run:
+         nix log /nix/store/r5m8rx8m8b6l4sbgkf8p4p9zjv4swl8q-art-standalone-aarch64-unknown-linux-gnu-0-unstable-2025-09-03.drv
+```
