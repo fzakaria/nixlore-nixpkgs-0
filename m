@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlfmt: 0.18.0 -> 0.19.0
-Date: Mon, 20 Oct 2025 19:33:27 +0000
-Message-ID: <453962.patch.728ae37c7460@nixpkgs.nixlore.dev>
-In-Reply-To: <453962@nixpkgs.nixlore.dev>
-References: <453962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teapot: fix build with cmake4
+Date: Mon, 20 Oct 2025 19:33:32 +0000
+Message-ID: <453946.c3423457935@nixpkgs.nixlore.dev>
+In-Reply-To: <453946@nixpkgs.nixlore.dev>
+References: <453946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453962/commits/728ae37c74608ff9d324e244f39a135a85691322
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453946#issuecomment-3423457935
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlfmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yamlfmt/package.nix b/pkgs/by-name/ya/yamlfmt/package.nix
-index c48d98d630ab..d94724591543 100644
---- a/pkgs/by-name/ya/yamlfmt/package.nix
-+++ b/pkgs/by-name/ya/yamlfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "yamlfmt";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "yamlfmt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ifrRqa6GRwzwr9ORsmvDaLmznDp3KVtFyEzaG3EqEhY=";
-+    hash = "sha256-SIjWBXhi5uy34KySxMCTrTDdXXvtVCWWj4LhYcXq5MU=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > "$out/.git_head"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453946`
+Commit: [`93c494f7d2d39dbde52048a132f75d9466b054fb`](https://github.com/NixOS/nixpkgs/commit/93c494f7d2d39dbde52048a132f75d9466b054fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93c494f7d2d39dbde52048a132f75d9466b054fb..pull/453946/head))
+Merge: [`0433186d4aedbc57dbfefef77c0aeedefab3ee9e`](https://github.com/NixOS/nixpkgs/commit/0433186d4aedbc57dbfefef77c0aeedefab3ee9e)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18662463845
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teapot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teapot
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
