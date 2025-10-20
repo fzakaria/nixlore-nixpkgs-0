@@ -1,17 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mettavi" <mettavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-gui: 8.11.12 -> 8.11.14, add maintainer
-Date: Mon, 20 Oct 2025 08:49:54 +0000
-Message-ID: <452203.c3421106753@nixpkgs.nixlore.dev>
-In-Reply-To: <452203@nixpkgs.nixlore.dev>
-References: <452203@nixpkgs.nixlore.dev>
+Subject: Re: nixos/refind: Broken with boot.loader.efi.canTouchEfiVariables = false
+Date: Mon, 20 Oct 2025 09:51:58 +0000
+Message-ID: <452075.c3421315656@nixpkgs.nixlore.dev>
+In-Reply-To: <452075@nixpkgs.nixlore.dev>
+References: <452075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452203#issuecomment-3421106753
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452075#issuecomment-3421315656
+X-GitHub-Login: mettavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure this impacts this PR, but worth keeping an eye on it: #453639
+I am having the same problem. There are no nixos generations in the refind menu.
 
-Good question, thanks for the heads up!
+I am running NixOS on a T2 mac, which doesn't like anything to touch the NVRAM, so I have disabled `canTouchEfiVariables` as above.
+
+If I copy `refind.conf` into the `/boot/efi/BOOT` directory, the generations show up, but subsequent generations or other configuration edits don't show up there, but at `/boot/efi/refind/refind.conf`
