@@ -1,55 +1,38 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmime: unstable-2022-03-26 -> 0-unstable-2025-07-21
-Date: Mon, 20 Oct 2025 11:55:24 +0000
-Message-ID: <453837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmime: unstable-2022-03-26 -> 0-unstable-2025-07-21
+Date: Mon, 20 Oct 2025 11:55:25 +0000
+Message-ID: <453837.patch.a73482b1dfa8@nixpkgs.nixlore.dev>
+In-Reply-To: <453837@nixpkgs.nixlore.dev>
+References: <453837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453837/commits/a73482b1dfa89982a3fb69e6b31673d563ded373
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vm/vmime/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453837
-base-commit: a9440ea00274c95a5647332e0cf953f40d3b9dfe
+diff --git a/pkgs/by-name/vm/vmime/package.nix b/pkgs/by-name/vm/vmime/package.nix
+index 7b82f03b1cfe..238e8bc41ee9 100644
+--- a/pkgs/by-name/vm/vmime/package.nix
++++ b/pkgs/by-name/vm/vmime/package.nix
+@@ -18,12 +18,12 @@ stdenv.mkDerivation {
+   pname = "vmime";
+   # XXX: using unstable rev for now to comply with the removal of
+   # deprecated symbols in the latest release of gsasl
+-  version = "unstable-2022-03-26";
++  version = "0-unstable-2025-07-21";
+   src = fetchFromGitHub {
+     owner = "kisli";
+     repo = "vmime";
+-    rev = "fc69321d5304c73be685c890f3b30528aadcfeaf";
+-    sha256 = "sha256-DUcGQcT7hp5Rs2Z5C8wo+3BYwWqED0KrF3h3vgLiiow=";
++    rev = "7046a4360bbeea21d1d8b5cfa4589bb4df7f980d";
++    sha256 = "sha256-cwilSnybH5E0wq384lPnqAjPkQTLtlWS8NhmoFE/13k=";
+   };
+ 
+   buildInputs = [
