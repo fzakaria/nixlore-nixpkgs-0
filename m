@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-10-20
-Date: Mon, 20 Oct 2025 21:43:25 +0000
-Message-ID: <453954.merged.1760996605@nixpkgs.nixlore.dev>
-In-Reply-To: <453954@nixpkgs.nixlore.dev>
-References: <453954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-dev: 1.7.0 -> 1.8.0
+Date: Mon, 20 Oct 2025 21:43:29 +0000
+Message-ID: <454004.c3423840390@nixpkgs.nixlore.dev>
+In-Reply-To: <454004@nixpkgs.nixlore.dev>
+References: <454004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453954
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454004#issuecomment-3423840390
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 062855e12db18be101e0b7b1243291cb2fee603d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454004`
+Commit: `a50c56b5416f4b11c5e0c7b5d46c1180a05295b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
