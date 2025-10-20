@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.90.9 -> 3.90.11
-Date: Mon, 20 Oct 2025 11:57:31 +0000
-Message-ID: <453835.c3421765678@nixpkgs.nixlore.dev>
-In-Reply-To: <453835@nixpkgs.nixlore.dev>
-References: <453835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] expat: 2.7.2 -> 2.7.3
+Date: Mon, 20 Oct 2025 11:57:35 +0000
+Message-ID: <453838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453835#issuecomment-3421765678
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453838
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #446686.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453835`
-Commit: `24d95540e1c48087d3d6fc5b5f78c57729ec73d0`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- trufflehog
+GitHub: https://github.com/NixOS/nixpkgs/pull/453838
+base-commit: ca699e0c5d26b9aaeec2ce3f8d6c6a515000a54e
