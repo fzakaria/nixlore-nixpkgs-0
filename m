@@ -1,83 +1,47 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpris-timer: cleanup
+Subject: [PATCH 1/1] outline: 0.87.4 -> 1.0.0-test8
 Date: Mon, 20 Oct 2025 05:40:25 +0000
-Message-ID: <453718.patch.203f135faa95@nixpkgs.nixlore.dev>
-In-Reply-To: <453718@nixpkgs.nixlore.dev>
-References: <453718@nixpkgs.nixlore.dev>
+Message-ID: <453719.patch.0edc583bef48@nixpkgs.nixlore.dev>
+In-Reply-To: <453719@nixpkgs.nixlore.dev>
+References: <453719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453718/commits/203f135faa955e60c647c734a2739d5bae37e9df
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453719/commits/0edc583bef48e53bbc94d57b400ed4f0a61dbffc
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpris-timer/package.nix | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/servers/web-apps/outline/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mp/mpris-timer/package.nix b/pkgs/by-name/mp/mpris-timer/package.nix
-index 2e82115f815c..fca703fbdf95 100644
---- a/pkgs/by-name/mp/mpris-timer/package.nix
-+++ b/pkgs/by-name/mp/mpris-timer/package.nix
-@@ -12,21 +12,19 @@
-   wrapGAppsHook4,
- }:
+diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+index a2f9025ba9d3..bb53fe4c7821 100644
+--- a/pkgs/servers/web-apps/outline/default.nix
++++ b/pkgs/servers/web-apps/outline/default.nix
+@@ -14,13 +14,13 @@
  
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "mpris-timer";
-   version = "2.2.2";
+ stdenv.mkDerivation rec {
+   pname = "outline";
+-  version = "0.87.4";
++  version = "1.0.0-test8";
  
    src = fetchFromGitHub {
-     owner = "efogdev";
-     repo = "mpris-timer";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-JuOBLm7+/zOSNhH+sBqvUQV0+AhTAmr+UxhPFtt0NU8=";
+     owner = "outline";
+     repo = "outline";
+     rev = "v${version}";
+-    hash = "sha256-gsQPDbKTzsXV8y8/xMxmhJM6pI+zDkx/r1Zk83ixb7k=";
++    hash = "sha256-NBoGwPBlB+9EuzHY569ZW33XCLBQQH3DSn1sy4n6onE=";
    };
  
-   vendorHash = "sha256-Htni2cMc1vYewVL8oOXL2gPS4h+S3d5y4i5yAZdqFJo=";
- 
--  strictDeps = true;
--
    nativeBuildInputs = [
-     pkg-config
-     glib
-@@ -45,13 +43,10 @@ buildGoModule rec {
-     "-w"
-   ];
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
  
--  tags = [
--    "wayland"
--  ];
-+  tags = [ "wayland" ];
- 
-   postInstall = ''
--    mv $out/bin/cmd $out/bin/mpris-timer
--
-+    mv $out/bin/{cmd,mpris-timer}
-     install -Dm644 internal/ui/res/icon.svg $out/share/icons/hicolor/scalable/apps/io.github.efogdev.mpris-timer.svg
-     install -Dm644 misc/io.github.efogdev.mpris-timer.desktop -t $out/share/applications
-     install -Dm644 misc/io.github.efogdev.mpris-timer.metainfo.xml -t $out/share/metainfo
-@@ -59,9 +54,7 @@ buildGoModule rec {
-     glib-compile-schemas $out/share/glib-2.0/schemas
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script { };
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Timer app with seamless GNOME integration";
-@@ -72,7 +65,6 @@ buildGoModule rec {
-       getchoo
-     ];
-     mainProgram = "mpris-timer";
--    # Always uses ALSA
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux; # Always uses ALSA
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-/bWDFIGElBc1lMODKTxmSkal9c4L1iTPd521/DVYyxo=";
++    hash = "sha256-kMmOuFgCdCNl3cKkN/XMoBZ/+GHPf4iNqO0wo7BBjbs=";
    };
--}
-+})
+ 
+   configurePhase = ''
