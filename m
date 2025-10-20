@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: unpin python
-Date: Mon, 20 Oct 2025 06:49:40 +0000
-Message-ID: <450634.merged.1760942980@nixpkgs.nixlore.dev>
-In-Reply-To: <450634@nixpkgs.nixlore.dev>
-References: <450634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh_hpn, openssh_gssapi: 10.1p1 -> 10.2p1
+Date: Mon, 20 Oct 2025 08:51:27 +0000
+Message-ID: <450673.c3421111453@nixpkgs.nixlore.dev>
+In-Reply-To: <450673@nixpkgs.nixlore.dev>
+References: <450673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450634
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450673#issuecomment-3421111453
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da9c672692eb275976ec59af31cfecfc7d7eccfc.
+See also https://github.com/NixOS/nixpkgs/issues/453782
