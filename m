@@ -1,15 +1,15 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: 1.6.15 -> 1.6.16
-Date: Mon, 20 Oct 2025 13:34:20 +0000
-Message-ID: <453847.c3422090717@nixpkgs.nixlore.dev>
-In-Reply-To: <453847@nixpkgs.nixlore.dev>
-References: <453847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vc_0_7: drop
+Date: Mon, 20 Oct 2025 13:34:35 +0000
+Message-ID: <453841.merged.1760967275@nixpkgs.nixlore.dev>
+In-Reply-To: <453841@nixpkgs.nixlore.dev>
+References: <453841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453847#issuecomment-3422090717
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453841
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but I don't know why [CI](https://github.com/NixOS/nixpkgs/actions/runs/18652172045/job/53172525070?pr=453847) failed. Could anyone tell me?
+Merged into master as bb6cf0ddbbc290a524f9d14306b29747e6014404.
