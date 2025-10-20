@@ -1,27 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
-Date: Mon, 20 Oct 2025 16:44:11 +0000
-Message-ID: <450240.rc2445562052@nixpkgs.nixlore.dev>
-In-Reply-To: <450240.rc2445488710@nixpkgs.nixlore.dev>
-References: <450240@nixpkgs.nixlore.dev> <450240.rc2445488710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgo: move to by-name, unstable-2017-12-18 -> 2.1.1
+Date: Mon, 20 Oct 2025 17:39:58 +0000
+Message-ID: <450510.c3423110276@nixpkgs.nixlore.dev>
+In-Reply-To: <450510@nixpkgs.nixlore.dev>
+References: <450510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#discussion_r2445562052
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450510#issuecomment-3423110276
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.12/0001-skip-failing-and-flaky-tests.patch b/pkgs/development/compilers/julia/patches/1.12/0001-skip-failing-and-flaky-tests.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> +--- a/test/Makefile
-> ++++ b/test/Makefile
-> +@@ -30,7 +30,7 @@ default:
-> +
-> + $(TESTS):
-> + 	@cd $(SRCDIR) && \
-> +-	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl $@)
-> ++	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl --skip NetworkOptions REPL channels FileWatching ccall loading cmdlineargs Distributed precompile compileall $@)
-
-Good point also, I'm not a maintainer of both of them but I prefer the way it's done in bin
+@iedame so many prs, how are you doing this :eyes:
