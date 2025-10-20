@@ -1,17 +1,60 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.keyoxide: migrate from nodePackages
-Date: Mon, 20 Oct 2025 21:40:31 +0000
-Message-ID: <453924.rc2446196100@nixpkgs.nixlore.dev>
-In-Reply-To: <453924.rc2445728996@nixpkgs.nixlore.dev>
-References: <453924@nixpkgs.nixlore.dev> <453924.rc2445728996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.finetuning-scheduler: 2.5.3 -> 2.9.0
+Date: Mon, 20 Oct 2025 21:40:41 +0000
+Message-ID: <453993.c3423831311@nixpkgs.nixlore.dev>
+In-Reply-To: <453993@nixpkgs.nixlore.dev>
+References: <453993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2446196100
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453993#issuecomment-3423831311
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+## `nixpkgs-review` result
 
-Also again, I **manually** grepped for these. If it was used in another package, I didn't delete it. I did my homework.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453993`
+Commit: `af1e9608fe54a54f4ca90fb5aaae7710784f57e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
