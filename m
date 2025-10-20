@@ -1,101 +1,145 @@
-From: "aMOPel" <aMOPel@users.noreply.github.com>
+From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/45] fetchDenoDeps: init
-Date: Mon, 20 Oct 2025 16:52:56 +0000
-Message-ID: <453904@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/45] fetchDenoDeps: init
+Date: Mon, 20 Oct 2025 16:52:57 +0000
+Message-ID: <453904.patch.cfecdd91ff95@nixpkgs.nixlore.dev>
+In-Reply-To: <453904@nixpkgs.nixlore.dev>
+References: <453904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/cfecdd91ff95b3300e8a4588365f8feec4ce13bf
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:warning: **DON'T MERGE THIS BEFORE SQUASHING, THE COMMITS ARE DIRTY**
-
-This PR implements a `fetchDenoDeps` build helper. It's the equivalent to [the fetchNpmDeps build helper](https://nixos.org/manual/nixpkgs/stable/#javascript-buildNpmPackage-fetchNpmDeps) for the deno ecosystem.
-
-- Input: `deno.lock` file
-- Output: derivation containing all dependencies from the `deno.lock` file, ready to be consumed by the deno CLI
-
-### Context and history of this PR
-
-This PR is the first part of the [full buildDenoPackage PR](https://github.com/NixOS/nixpkgs/pull/419255).
-
-The full PR has been split due to its immense size.
-
-Since this is the 4th attempt to get the deno build helper merged and the 1st part, I call this `Season 4 Episode 1`.
-
-The [predecessor of this PR](https://github.com/NixOS/nixpkgs/pull/442056) (S3E1) was not a good partitioning of the full PR.
-
-### Content and goal of this PR
-
-This PR contains:
-- the documentation for maintainers (1k loc)
-- the `fetch-deno-deps` scripts (1.4k loc)
-- the spec tests for each `fetch-deno-deps` script (2.4k loc)
-- the e2e tests for the `fetch-deno-deps` scripts
-- the nix wrapper `fetchDenoDeps` for the `fetch-deno-deps` scripts
-- (the rest of the 6.5k loc are mostly lock files and some other misc files)
-
-Later a second PR will follow which contains:
-- the `buildDenoPackage` build scripts
-- the `buildDenoPackage` nix wrapper
-- the e2e tests for `buildDenoPackage`
-- the end-user documentation
-
-### Notes for reviewers
-
-:warning: **READ THE READMEs** before you read the code, else you will be missing context and won't understand much.
-
-Also, keep in mind that this code was **written in the context of the full buildDenoPackage feature**, and after the fact, parts were removed to keep this PR focused. This means, some things could appear superfluous or unnecessarily factored out.
-
-I keep the latest version of the full code on a separate [branch](https://github.com/aMOPel/nixpkgs/tree/feat/buildDenoPackage-fourth). You can have a look there, too, if you are missing context.
-
-You can run the tests with:
-```sh
-nix-build . -A tests.build-deno-package.fetchDenoDeps-e2e-tests.just-jsr-linux
-nix-build . -A tests.build-deno-package.fetchDenoDeps-e2e-tests.with-https-linux
-nix-build . -A tests.build-deno-package.fetchDenoDeps-e2e-tests.with-https-and-npm-linux
-nix-build . -A tests.build-deno-package.fetchDenoDeps-integration-tests
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../builder-architecture.drawio.svg           |    4 +
+ .../deno/fetch-deno-deps/default.nix          |  147 ++
+ .../deno/fetch-deno-deps/readme.md            |  976 +++++++++++++
+ .../fetch-deno-deps/scripts/deno/.gitignore   |    1 +
+ .../fetch-deno-deps/scripts/deno/default.nix  |   45 +
+ .../fetch-deno-deps/scripts/deno/deno.json    |    5 +
+ .../scripts/deno/src/fetcher/fetch-default.ts |   54 +
+ .../scripts/deno/src/fetcher/fetch-https.ts   |   30 +
+ .../scripts/deno/src/fetcher/fetch-jsr.ts     |  298 ++++
+ .../scripts/deno/src/fetcher/fetch-npm.ts     |  147 ++
+ .../deno/src/fetcher/single-fod-fetcher.ts    |  122 ++
+ .../file-structure-transformer-npm.ts         |   96 ++
+ .../lockfile-transformer.test.ts              |   77 ++
+ .../lockfile-transformer.ts                   |  247 ++++
+ .../scripts/deno/src/types.d.ts               |  125 ++
+ .../fetch-deno-deps/scripts/deno/src/utils.ts |   67 +
+ .../.gitignore                                |    1 +
+ .../Cargo.lock                                |  987 +++++++++++++
+ .../Cargo.toml                                |   13 +
+ .../default.nix                               |   23 +
+ .../src/main.rs                               |   66 +
+ .../deno/fetch-deno-deps/shell.nix            |   13 +
+ pkgs/test/build-deno-package/.gitignore       |    3 +
+ pkgs/test/build-deno-package/default.nix      |    2 +
+ .../fetchDenoDeps-e2e-tests/default.nix       |   20 +
+ .../just-jsr/deno.lock                        |   21 +
+ .../with-https-and-npm/deno.lock              |  305 ++++
+ .../with-https/deno.lock                      |   50 +
+ .../integration-tests/.gitignore              |    1 +
+ .../integration-tests/default.nix             |   39 +
+ .../integration-tests/deno.json               |    5 +
+ .../integration-tests/readme.md               |   42 +
+ .../integration-tests/shell.nix               |   14 +
+ .../integration-tests/src/fetcher.test.ts     | 1223 +++++++++++++++++
+ .../src/fileStructureTransformerNpm.test.ts   |  275 ++++
+ .../fileStructureTransformerVendor.test.ts    |  254 ++++
+ .../src/lockfileTransformer.test.ts           |  366 +++++
+ .../integration-tests/src/types.d.ts          |   36 +
+ .../integration-tests/src/utils.ts            |  211 +++
+ pkgs/test/build-deno-package/shell.nix        |    9 +
+ pkgs/test/default.nix                         |    2 +
+ pkgs/top-level/all-packages.nix               |   13 +
+ 42 files changed, 6435 insertions(+)
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/builder-architecture.drawio.svg
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/default.nix
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/readme.md
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/.gitignore
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/default.nix
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/deno.json
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-default.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/file-structure-transformer/file-structure-transformer-npm.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/types.d.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/.gitignore
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/Cargo.lock
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/Cargo.toml
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/default.nix
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/shell.nix
+ create mode 100644 pkgs/test/build-deno-package/.gitignore
+ create mode 100644 pkgs/test/build-deno-package/default.nix
+ create mode 100644 pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
+ create mode 100644 pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/just-jsr/deno.lock
+ create mode 100644 pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/with-https-and-npm/deno.lock
+ create mode 100644 pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/with-https/deno.lock
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/.gitignore
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/default.nix
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/deno.json
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/readme.md
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/shell.nix
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/src/fetcher.test.ts
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/src/fileStructureTransformerNpm.test.ts
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/src/fileStructureTransformerVendor.test.ts
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/src/lockfileTransformer.test.ts
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/src/types.d.ts
+ create mode 100644 pkgs/test/build-deno-package/integration-tests/src/utils.ts
+ create mode 100644 pkgs/test/build-deno-package/shell.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 871718 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/builder-architecture.drawio.svg b/pkgs/build-support/deno/fetch-deno-deps/builder-architecture.drawio.svg
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/default.nix b/pkgs/build-support/deno/fetch-deno-deps/default.nix
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/readme.md b/pkgs/build-support/deno/fetch-deno-deps/readme.md
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/.gitignore b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/.gitignore
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/default.nix b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/default.nix
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/deno.json b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/deno.json
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-default.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-default.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-https.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-jsr.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/fetch-npm.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/fetcher/single-fod-fetcher.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/file-structure-transformer/file-structure-transformer-npm.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/file-structure-transformer/file-structure-transformer-npm.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.test.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/lockfile-transformer/lockfile-transformer.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/types.d.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/types.d.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts b/pkgs/build-support/deno/fetch-deno-deps/scripts/deno/src/utils.ts
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/.gitignore b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/.gitignore
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/Cargo.lock b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/Cargo.lock
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/Cargo.toml b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/Cargo.toml
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/default.nix b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/default.nix
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs b/pkgs/build-support/deno/fetch-deno-deps/scripts/rust/file-structure-transformer-vendor/src/main.rs
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/shell.nix b/pkgs/build-support/deno/fetch-deno-deps/shell.nix
+diff --git a/pkgs/test/build-deno-package/.gitignore b/pkgs/test/build-deno-package/.gitignore
+diff --git a/pkgs/test/build-deno-package/default.nix b/pkgs/test/build-deno-package/default.nix
+diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
+diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/just-jsr/deno.lock b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/just-jsr/deno.lock
+diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/with-https-and-npm/deno.lock b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/with-https-and-npm/deno.lock
+diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/with-https/deno.lock b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/with-https/deno.lock
+diff --git a/pkgs/test/build-deno-package/integration-tests/.gitignore b/pkgs/test/build-deno-package/integration-tests/.gitignore
+diff --git a/pkgs/test/build-deno-package/integration-tests/default.nix b/pkgs/test/build-deno-package/integration-tests/default.nix
+diff --git a/pkgs/test/build-deno-package/integration-tests/deno.json b/pkgs/test/build-deno-package/integration-tests/deno.json
+diff --git a/pkgs/test/build-deno-package/integration-tests/readme.md b/pkgs/test/build-deno-package/integration-tests/readme.md
+diff --git a/pkgs/test/build-deno-package/integration-tests/shell.nix b/pkgs/test/build-deno-package/integration-tests/shell.nix
+diff --git a/pkgs/test/build-deno-package/integration-tests/src/fetcher.test.ts b/pkgs/test/build-deno-package/integration-tests/src/fetcher.test.ts
+diff --git a/pkgs/test/build-deno-package/integration-tests/src/fileStructureTransformerNpm.test.ts b/pkgs/test/build-deno-package/integration-tests/src/fileStructureTransformerNpm.test.ts
+diff --git a/pkgs/test/build-deno-package/integration-tests/src/fileStructureTransformerVendor.test.ts b/pkgs/test/build-deno-package/integration-tests/src/fileStructureTransformerVendor.test.ts
+diff --git a/pkgs/test/build-deno-package/integration-tests/src/lockfileTransformer.test.ts b/pkgs/test/build-deno-package/integration-tests/src/lockfileTransformer.test.ts
+diff --git a/pkgs/test/build-deno-package/integration-tests/src/types.d.ts b/pkgs/test/build-deno-package/integration-tests/src/types.d.ts
+diff --git a/pkgs/test/build-deno-package/integration-tests/src/utils.ts b/pkgs/test/build-deno-package/integration-tests/src/utils.ts
+diff --git a/pkgs/test/build-deno-package/shell.nix b/pkgs/test/build-deno-package/shell.nix
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453904
-base-commit: 77bfd99d4f8e597c1ee7388dc259fb5c72bb5c30
+The whole patch: https://github.com/NixOS/nixpkgs/commit/cfecdd91ff95b3300e8a4588365f8feec4ce13bf.patch
