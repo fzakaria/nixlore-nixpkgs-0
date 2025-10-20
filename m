@@ -1,15 +1,17 @@
-From: "Salty4life" <Salty4life@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.2.3 -> 3.2.9
-Date: Mon, 20 Oct 2025 09:02:10 +0000
-Message-ID: <451277.c3421141751@nixpkgs.nixlore.dev>
-In-Reply-To: <451277@nixpkgs.nixlore.dev>
-References: <451277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby_{3_3,3_4}: backport patches for GCC 15 and LLVM 21
+Date: Mon, 20 Oct 2025 10:00:05 +0000
+Message-ID: <451386.c3421350940@nixpkgs.nixlore.dev>
+In-Reply-To: <451386@nixpkgs.nixlore.dev>
+References: <451386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451277#issuecomment-3421141751
-X-GitHub-Login: Salty4life
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451386#issuecomment-3421350940
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Review taking a bit too long and there's now a [new release](https://github.com/ebkr/r2modmanPlus/releases/tag/v3.2.9) being `3.2.9`
+> ... https://nixpk.gs/pr-tracker.html?pr=451386
+
+I got `504 Gateway Time-out` now. Did anyone have the same experience?
