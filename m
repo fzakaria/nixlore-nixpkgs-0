@@ -1,53 +1,85 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.mindsdb-evaluator: 0.0.18 -> 0.0.20
-Date: Mon, 20 Oct 2025 17:43:09 +0000
-Message-ID: <453926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.standard-sndhdr: init at 3.13.0
+Date: Mon, 20 Oct 2025 17:43:10 +0000
+Message-ID: <453926.patch.c630f97390d6@nixpkgs.nixlore.dev>
+In-Reply-To: <453926@nixpkgs.nixlore.dev>
+References: <453926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453926/commits/c630f97390d65bcf25e61347f08ad9f1017352de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../standard-sndhdr/default.nix               | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/standard-sndhdr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453926
-base-commit: 0991f82c6db15ac679f7556d8971c0fc48be19d8
+diff --git a/pkgs/development/python-modules/standard-sndhdr/default.nix b/pkgs/development/python-modules/standard-sndhdr/default.nix
+new file mode 100644
+index 000000000000..6fefd2146c00
+--- /dev/null
++++ b/pkgs/development/python-modules/standard-sndhdr/default.nix
+@@ -0,0 +1,42 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  setuptools,
++  standard-aifc,
++}:
++
++buildPythonPackage rec {
++  pname = "standard-sndhdr";
++  version = "3.13.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "youknowone";
++    repo = "python-deadlib";
++    tag = "v${version}";
++    hash = "sha256-vhGFTd1yXL4Frqli5D1GwOatwByDjvcP8sxgkdu6Jqg=";
++  };
++
++  sourceRoot = "${src.name}/sndhdr";
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    standard-aifc
++  ];
++
++  pythonImportsCheck = [ "sndhdr" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Standard library sndhdr redistribution";
++    homepage = "https://github.com/youknowone/python-deadlib/tree/main/sndhdr";
++    license = lib.licenses.psfl;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fb31006dc940..1f3d5e5a277d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17652,6 +17652,12 @@ self: super: with self; {
+   standard-pipes =
+     if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-pipes { } else null;
+ 
++  standard-sndhdr =
++    if pythonAtLeast "3.13" then
++      callPackage ../development/python-modules/standard-sndhdr { }
++    else
++      null;
++
+   standard-sunau =
+     if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-sunau { } else null;
+ 
