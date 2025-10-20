@@ -1,55 +1,57 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linuxKernel.kernels.linux_{zen,lqx}: modify update script for sha256 -> hash
-Date: Mon, 20 Oct 2025 13:35:31 +0000
-Message-ID: <453868.patch.109601b308c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxKernel.kernels.linux_{zen,lqx}: sha256 -> hash
+Date: Mon, 20 Oct 2025 13:35:32 +0000
+Message-ID: <453868.patch.63614e895658@nixpkgs.nixlore.dev>
 In-Reply-To: <453868@nixpkgs.nixlore.dev>
 References: <453868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453868/commits/109601b308c805383229a4acaacbff55f3ee5915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453868/commits/63614e89565850cdae1e6e80b1ff8182266022f8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/update-zen.py | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
-index 5fe19ef8cb84..442b27572ed4 100755
---- a/pkgs/os-specific/linux/kernel/update-zen.py
-+++ b/pkgs/os-specific/linux/kernel/update-zen.py
-@@ -45,7 +45,11 @@ def nix_prefetch_git(url, rev):
-         '--url', url,
-         '--rev', rev,
-         '--fetch-submodules'])
--    return json.loads(out)['sha256']
-+    sha256_hash = json.loads(out)['sha256']
-+    sri_hash = subprocess.check_output([
-+        'nix-hash', '--type', 'sha256', '--to-sri', sha256_hash
-+    ]).decode('utf-8').rstrip()
-+    return sri_hash
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index e6ec7052f1fc..6023aff110f2 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -18,14 +18,14 @@ let
+     zen = {
+       version = "6.17.2"; # zen
+       suffix = "zen1"; # zen
+-      sha256 = "0xb0x8726znk7v39incvdsmqh0plfzyjj4sg0dmbjqlgi2kh560r"; # zen
++      hash = "sha256-GZgCp4iPYrlqA08TKf139AKIq26b2ZjGPtN+Iw7qYHU="; # zen
+       isLqx = false;
+     };
+     # ./update-zen.py lqx
+     lqx = {
+       version = "6.17.5"; # lqx
+       suffix = "lqx1"; # lqx
+-      sha256 = "1jgwpxw1h27kphj0rrf1b9dbhj4jlycr6lnykv8dhf3m0p5vjn46"; # lqx
++      hash = "sha256-hli5ywV1ONjQnt5Sk5mnkki4WlrB5QwkvPMIGHi//Mk="; # lqx
+       isLqx = true;
+     };
+   };
+@@ -33,7 +33,7 @@ let
+     {
+       version,
+       suffix,
+-      sha256,
++      hash,
+       isLqx,
+     }:
+     buildLinux (
+@@ -48,7 +48,7 @@ let
+           owner = "zen-kernel";
+           repo = "zen-kernel";
+           rev = "v${version}-${suffix}";
+-          inherit sha256;
++          inherit hash;
+         };
  
- 
- def nix_prefetch_url(url, unpack=False):
-@@ -58,7 +62,7 @@ def nix_prefetch_url(url, unpack=False):
-     return out.decode('utf-8').rstrip()
- 
- 
--def update_file(relpath, variant, version, suffix, sha256):
-+def update_file(relpath, variant, version, suffix, hash):
-     file_path = os.path.join(DIR, relpath)
-     with fileinput.FileInput(file_path, inplace=True) as f:
-         for line in f:
-@@ -72,8 +76,8 @@ def update_file(relpath, variant, version, suffix, sha256):
-                 f'      suffix = "{suffix}"; # {variant}',
-                 result)
-             result = re.sub(
--                fr'^      sha256 = ".+"; # {variant}',
--                f'      sha256 = "{sha256}"; # {variant}',
-+                fr'^      hash = ".+"; # {variant}',
-+                f'      hash = "{hash}"; # {variant}',
-                 result)
-             print(result, end='')
- 
+         # This is based on the following sources:
