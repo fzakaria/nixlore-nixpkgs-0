@@ -1,55 +1,55 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst-plugins-bad: optionally enable onnx plugin
-Date: Mon, 20 Oct 2025 14:33:40 +0000
-Message-ID: <453886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst-plugins-bad: optionally enable onnx plugin
+Date: Mon, 20 Oct 2025 14:33:41 +0000
+Message-ID: <453886.patch.a55e01ac1e6b@nixpkgs.nixlore.dev>
+In-Reply-To: <453886@nixpkgs.nixlore.dev>
+References: <453886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453886/commits/a55e01ac1e6bdf6682260075f8b15d2f892f0e18
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiles the onnxinference plugin inside the "bad" GST plugin set when the `onnxSupport` is enabled.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/gstreamer/bad/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453886
-base-commit: da544a65e6a370048a17f568061648238e2d7167
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index d0ecc9ffb662..5e6ed2b14355 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -66,6 +66,8 @@
+   libsndfile,
+   libusb1,
+   neon,
++  onnxSupport ? false,
++  onnxruntime,
+   openal,
+   openexr,
+   openh264Support ? lib.meta.availableOn stdenv.hostPlatform openh264,
+@@ -226,6 +228,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals microdnsSupport [
+     libmicrodns
+   ]
++  ++ lib.optionals onnxSupport [
++    onnxruntime
++  ]
+   ++ lib.optionals openh264Support [
+     openh264
+   ]
+@@ -320,12 +325,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dwpe=disabled" # required `wpe-webkit` library not packaged in nixpkgs as of writing
+     "-Dwpe2=disabled"
+     "-Dgs=disabled" # depends on `google-cloud-cpp`
+-    "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
+     "-Dopenaptx=enabled" # since gstreamer-1.20.1 `libfreeaptx` is supported for circumventing the dubious license conflict with `libopenaptx`
+     "-Dopencv=${if opencvSupport then "enabled" else "disabled"}" # Reduces rebuild size when `config.cudaSupport = true`
+     "-Daja=${if ajaSupport then "enabled" else "disabled"}"
+     "-Dmicrodns=${if microdnsSupport then "enabled" else "disabled"}"
+     "-Dbluez=${if bluezSupport then "enabled" else "disabled"}"
++    (lib.mesonEnable "onnx" onnxSupport)
+     (lib.mesonEnable "openh264" openh264Support)
+     (lib.mesonEnable "doc" enableDocumentation)
+     (lib.mesonEnable "directfb" false)
