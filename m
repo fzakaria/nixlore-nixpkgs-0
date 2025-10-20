@@ -1,55 +1,43 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ursadb: fix build with cmake4
-Date: Mon, 20 Oct 2025 10:33:48 +0000
-Message-ID: <453814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ursadb: fix build with cmake4
+Date: Mon, 20 Oct 2025 10:33:49 +0000
+Message-ID: <453814.patch.e5d67461cbd6@nixpkgs.nixlore.dev>
+In-Reply-To: <453814@nixpkgs.nixlore.dev>
+References: <453814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453814/commits/e5d67461cbd667d366b949b6ca90e10efffa5071
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ur/ursadb/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453814
-base-commit: 78e184ebc71ffe05ce6ebf4175bc462c7ee42a8e
+diff --git a/pkgs/by-name/ur/ursadb/package.nix b/pkgs/by-name/ur/ursadb/package.nix
+index 108c9ef067cc..ec3f808df0ee 100644
+--- a/pkgs/by-name/ur/ursadb/package.nix
++++ b/pkgs/by-name/ur/ursadb/package.nix
+@@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace "target_clangformat_setup(ursadb_test)" "" \
+       --replace 'target_include_directories(ursadb_test PUBLIC ${"$"}{CMAKE_SOURCE_DIR})' "" \
+       --replace "ursadb_test" ""
++
++    substituteInPlace extern/spdlog/CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
++    substituteInPlace extern/libzmq/CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 3.0.2)" "cmake_minimum_required(VERSION 3.10)" \
++      --replace-fail "cmake_minimum_required(VERSION 2.8.12)" "cmake_minimum_required(VERSION 3.10)"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -37,6 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ msm ];
+     platforms = platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin;
++    broken = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64;
+   };
+ })
