@@ -1,34 +1,37 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsuspender: fix build with cmake4
-Date: Mon, 20 Oct 2025 01:11:46 +0000
-Message-ID: <453672.patch.a0a29aaac4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <453672@nixpkgs.nixlore.dev>
-References: <453672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwinmosaic: fix build with cmake4
+Date: Mon, 20 Oct 2025 01:16:09 +0000
+Message-ID: <453667.c3420185123@nixpkgs.nixlore.dev>
+In-Reply-To: <453667@nixpkgs.nixlore.dev>
+References: <453667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453672/commits/a0a29aaac4ffaba555ddc7f13ff15dbc56372213
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453667#issuecomment-3420185123
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xs/xsuspender/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xs/xsuspender/package.nix b/pkgs/by-name/xs/xsuspender/package.nix
-index 2d4c230ee712..3084617a5522 100644
---- a/pkgs/by-name/xs/xsuspender/package.nix
-+++ b/pkgs/by-name/xs/xsuspender/package.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
-     libwnck
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required (VERSION 2.8 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   postInstall = ''
-     wrapProgram $out/bin/xsuspender \
-       --prefix PATH : "${lib.makeBinPath [ procps ]}"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453667`
+Commit: [`15acc3398e4b01a570f64cc63b1544a0d945e0a3`](https://github.com/NixOS/nixpkgs/commit/15acc3398e4b01a570f64cc63b1544a0d945e0a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15acc3398e4b01a570f64cc63b1544a0d945e0a3..pull/453667/head))
+Merge: [`74680bf6f3af30868ff527101e60e93848ce8e3f`](https://github.com/NixOS/nixpkgs/commit/74680bf6f3af30868ff527101e60e93848ce8e3f)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18638952693
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xwinmosaic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xwinmosaic
