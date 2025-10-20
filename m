@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby_{3_3,3_4}: backport patches for GCC 15 and LLVM 21
-Date: Mon, 20 Oct 2025 10:03:10 +0000
-Message-ID: <451386.c3421364313@nixpkgs.nixlore.dev>
-In-Reply-To: <451386@nixpkgs.nixlore.dev>
-References: <451386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-detector: 0.11.1 -> 0.16.2
+Date: Mon, 20 Oct 2025 11:54:07 +0000
+Message-ID: <451364.c3421755951@nixpkgs.nixlore.dev>
+In-Reply-To: <451364@nixpkgs.nixlore.dev>
+References: <451364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451386#issuecomment-3421364313
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451364#issuecomment-3421755951
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the merge to master itself you could e.g. follow PR https://github.com/NixOS/nixpkgs/pull/449539 directly on GitHub.
+> Upstream’s test suite relies on snapshot files that require regeneration with UPDATE_SNAPS, which fails in the Nix sandbox. Replace the selective checkFlags skip list with doCheck = false to avoid brittle failures.
+
+The build seems works fine acc. to Hydra (e.g., https://hydra.nixos.org/eval/1819517?filter=osv-detector&compare=1819501&full=).
