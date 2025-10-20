@@ -1,84 +1,110 @@
 From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.dedupe-levenshtein-search: init at 1.4.5
-Date: Mon, 20 Oct 2025 09:02:59 +0000
-Message-ID: <453792.patch.d3edbad75fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.pyhacrf-datamade: init at 0.2.8-unstable-2025-05-16
+Date: Mon, 20 Oct 2025 09:03:00 +0000
+Message-ID: <453792.patch.2ba14e65cb41@nixpkgs.nixlore.dev>
 In-Reply-To: <453792@nixpkgs.nixlore.dev>
 References: <453792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/d3edbad75fba40eb8e7dadc375ddcb8343de29c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/2ba14e65cb413e739768b17e30c8687aa39c266b
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dedupe-levenshtein-search/default.nix     | 45 +++++++++++++++++++
+ .../pyhacrf-datamade/default.nix              | 71 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/dedupe-levenshtein-search/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhacrf-datamade/default.nix
 
-diff --git a/pkgs/development/python-modules/dedupe-levenshtein-search/default.nix b/pkgs/development/python-modules/dedupe-levenshtein-search/default.nix
+diff --git a/pkgs/development/python-modules/pyhacrf-datamade/default.nix b/pkgs/development/python-modules/pyhacrf-datamade/default.nix
 new file mode 100644
-index 000000000000..40527a894cd4
+index 000000000000..db850e5809ff
 --- /dev/null
-+++ b/pkgs/development/python-modules/dedupe-levenshtein-search/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pyhacrf-datamade/default.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  unstableGitUpdater,
 +
 +  # build-system
++  cython,
++  numpy,
 +  setuptools,
++
++  # dependencies
++  dedupe-pylbfgs,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "dedupe-levenshtein-search";
-+  version = "1.4.5";
++buildPythonPackage {
++  pname = "pyhacrf-datamade";
++  # Tagged release requested upstream in https://github.com/dedupeio/pyhacrf/issues/57
++  version = "0.2.8-unstable-2025-05-16";
 +  pyproject = true;
 +
-+  # NOTE: This is a fork of mattandahalfew/Levenshtein_search created for MIT licensing.
-+  # TODO: Evaluate if upstream version could be used instead.
++  # NOTE: This is a fork of dirko/pyhacrf maintained by dedupeio
 +  src = fetchFromGitHub {
 +    owner = "dedupeio";
-+    repo = "Levenshtein_search";
-+    tag = "v${version}";
-+    hash = "sha256-YhsZA28H4OUkQEBtJ+9OXJld4Z/PJbOPqAQQ9qaXSjk=";
++    repo = "pyhacrf";
++    rev = "899aa6c2c48e5afe8fb40727ffd6070e4ba71c31";
++    hash = "sha256-MVkOChDblu7A/ve51SYqO7lNoTXwh37bHjnZd+NvzK0=";
 +  };
 +
 +  build-system = [
++    cython
++    numpy
 +    setuptools
++  ];
++
++  dependencies = [
++    dedupe-pylbfgs
++    numpy
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
++  # Change to temp directory so pytest imports from installed package in $out, not source
++  preCheck = ''
++    export TEST_DIR=$(mktemp -d)
++    cp -r pyhacrf/tests $TEST_DIR/
++    pushd $TEST_DIR
++  '';
++
++  postCheck = ''
++    popd
++  '';
++
 +  pythonImportsCheck = [
-+    "Levenshtein_search"
++    "pyhacrf"
 +  ];
 +
++  passthru.updateScript = unstableGitUpdater { };
++
 +  meta = {
-+    description = "Search through documents for approximately matching strings using Levenshtein distance";
-+    homepage = "https://github.com/dedupeio/Levenshtein_search";
-+    license = lib.licenses.mit;
++    description = "Hidden alignment conditional random field for classifying string pairs";
++    homepage = "https://github.com/dedupeio/pyhacrf";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ daniel-fahey ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f81677a7725..5c331334d060 100644
+index 5c331334d060..f568dda5a799 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3536,6 +3536,8 @@ self: super: with self; {
+@@ -13187,6 +13187,8 @@ self: super: with self; {
  
-   decorator = callPackage ../development/python-modules/decorator { };
+   pygtrie = callPackage ../development/python-modules/pygtrie { };
  
-+  dedupe-levenshtein-search = callPackage ../development/python-modules/dedupe-levenshtein-search { };
++  pyhacrf-datamade = callPackage ../development/python-modules/pyhacrf-datamade { };
 +
-   deebot-client = callPackage ../development/python-modules/deebot-client { };
+   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
  
-   deemix = callPackage ../development/python-modules/deemix { };
+   pyhanko = callPackage ../development/python-modules/pyhanko { };
