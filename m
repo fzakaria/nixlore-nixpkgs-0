@@ -1,79 +1,71 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gt: cleanup
-Date: Mon, 20 Oct 2025 19:42:54 +0000
-Message-ID: <453965.patch.43aaed37c2ad@nixpkgs.nixlore.dev>
-In-Reply-To: <453965@nixpkgs.nixlore.dev>
-References: <453965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traverso: 0.49.6 -> 0-unstable-2024-09-28
+Date: Mon, 20 Oct 2025 19:43:16 +0000
+Message-ID: <453897.c3423484522@nixpkgs.nixlore.dev>
+In-Reply-To: <453897@nixpkgs.nixlore.dev>
+References: <453897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453965/commits/43aaed37c2ada15eb6e2dde6c1715c579fc6674c
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453897#issuecomment-3423484522
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gt/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gt/package.nix b/pkgs/by-name/gt/gt/package.nix
-index 6c5d9e2c3bd9..a8e0c39290c1 100644
---- a/pkgs/by-name/gt/gt/package.nix
-+++ b/pkgs/by-name/gt/gt/package.nix
-@@ -3,12 +3,13 @@
-   lib,
-   fetchFromGitHub,
-   cmake,
--  bash-completion,
-   pkg-config,
-   libconfig,
-   asciidoc,
-   libusbgx,
-+  nix-update-script,
- }:
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gt";
-   version = "0-unstable-2025-06-26";
-@@ -17,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linux-usb-gadgets";
-     repo = "gt";
-     rev = "8ebbf3eb6fb77a53d6ace0eebf4f5debb779b576";
--    sha256 = "sha256-f/1nYnpAJ22ilWeyGtGcz9ZynL8a4UQoiKW+K/97iRI=";
-+    hash = "sha256-f/1nYnpAJ22ilWeyGtGcz9ZynL8a4UQoiKW+K/97iRI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/source";
-@@ -27,9 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
--  preConfigure = ''
--    cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
--  '';
-+  cmakeFlags = [
-+    (lib.cmakeFeature "BASH_COMPLETION_COMPLETIONSDIR" "${placeholder "out"}/share/bash-completion/completions")
-+  ];
-+
-+  strictDeps = true;
- 
-   nativeBuildInputs = [
-     cmake
-@@ -38,14 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    bash-completion
-     libconfig
-     libusbgx
-   ];
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-   meta = {
--    description = "Linux command line tool for setting up USB gadgets using configfs";
-     homepage = "https://github.com/linux-usb-gadgets/gt";
-+    description = "CLI tool for setting up USB gadgets using configfs";
-     mainProgram = "gt";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453897`
+Commit: [`12c58f951f987e96b764da261608953792b32350`](https://github.com/NixOS/nixpkgs/commit/12c58f951f987e96b764da261608953792b32350) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12c58f951f987e96b764da261608953792b32350..pull/453897/head))
+Merge: [`36c8e89884f9203d310ef5af95e9b3cc1e944d24`](https://github.com/NixOS/nixpkgs/commit/36c8e89884f9203d310ef5af95e9b3cc1e944d24)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18662487830
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- traverso
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- traverso
+
+---
+
+Error logs: `aarch64-linux`
+
+traverso
+<pre>cd /build/traverso-f347176/build/src/audiofileio &amp;&amp; /nix/store/frxwlync78r3l94863r2cbnz7ngy273j-gcc-wrapper-14.3.0/bin/g++ -DALSA_SUPPORT -DHAVE_SYS_STAT_H -DHAVE_SYS_VFS_H -DJACK_SUPPORT -DPORTAUDIO_SUPPORT -DPULSEAUDIO_SUPPORT -DSSE_OPTIMIZATIONS -DSTATIC_BUILD -DUSE_DEBUGGER -DUSE_MLOCK -DUSE_XMMINTRIN -I/build/traverso-f347176/build/src/audiofileio -I/build/traverso-f347176/src/audiofileio -I/build/traverso-f347176/build/src/audiofileio/traversoaudiofileio_autogen/include -I/build/traverso-f347176/src/common -I/nix/store/v57qliwajr3ba84slaf40shxv8yxqr2n-qtbase-6.9.2/include/QtWidgets -I/nix/store/v57qliwajr3ba84slaf40shxv8yxqr2n-qtbase-6.9.2/include/QtCore -I/nix/store/v57qliwajr3ba84slaf40shxv8yxqr2n-qtbase-6.9.2/include/QtGui -I/nix/store/v57qliwajr3ba84slaf40shxv8yxqr2n-qtbase-6.9.2/include/QtDBus -I/nix/store/v57qliwajr3ba84slaf40shxv8yxqr2n-qtbase-6.9.2/include/QtXml -I/build/traverso-f347176/src/audiofileio/decode -I/build/traverso-f347176/src/audiofileio/encode -I/build/traverso-f347176/src/core -fPIC -O2 -Wall -Wno-unused-local-typedefs     -msse -mfpmath=sse -std=gnu++17 -MD -MT src/audiofileio/CMakeFiles/traversoaudiofileio.dir/traversoaudiofileio_autogen/mocs_compilation.cpp.o -MF CMakeFiles/traversoaudiofileio.dir/traversoaudiofileio_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/traversoaudiofileio.dir/traversoaudiofileio_autogen/mocs_compilation.cpp.o -c /build/traverso-f347176/build/src/audiofileio/traversoaudiofileio_autogen/mocs_compilation.cpp
+g++: error: unrecognized command-line option &#x27;-msse&#x27;
+g++: error: unrecognized command-line option &#x27;-mfpmath=sse&#x27;
+make[2]: *** [src/audiofileio/CMakeFiles/traversoaudiofileio.dir/build.make:88: src/audiofileio/CMakeFiles/traversoaudiofileio.dir/traversoaudiofileio_autogen/mocs_compilation.cpp.o] Error 1
+make[2]: Leaving directory &#x27;/build/traverso-f347176/build&#x27;
+make[1]: *** [CMakeFiles/Makefile2:454: src/audiofileio/CMakeFiles/traversoaudiofileio.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+cd /build/traverso-f347176/build/src/engine &amp;&amp; /nix/store/h0hdccgw5r28sia1lwaya4hbx10sngqf-cmake-4.1.1/bin/cmake -E touch /build/traverso-f347176/build/src/engine/traversoaudiobackend_autogen/timestamp
+make[2]: Leaving directory &#x27;/build/traverso-f347176/build&#x27;
+[  3%] Built target traversoaudiobackend_autogen
+AutoUic: /build/traverso-f347176/src/sheetcanvas/dialogs/TTrackManagerDialog.ui: Warning: The name &#x27;groupBox&#x27; (QGroupBox) is already in use, defaulting to &#x27;groupBox1&#x27;.
+/build/traverso-f347176/src/sheetcanvas/dialogs/TTrackManagerDialog.ui: Warning: The name &#x27;groupBox&#x27; (QGroupBox) is already in use, defaulting to &#x27;groupBox2&#x27;.
+cd /build/traverso-f347176/build/src/sheetcanvas &amp;&amp; /nix/store/h0hdccgw5r28sia1lwaya4hbx10sngqf-cmake-4.1.1/bin/cmake -E touch /build/traverso-f347176/build/src/sheetcanvas/traversosheetcanvas_autogen/timestamp
+cd /build/traverso-f347176/build/src/core &amp;&amp; /nix/store/h0hdccgw5r28sia1lwaya4hbx10sngqf-cmake-4.1.1/bin/cmake -E touch /build/traverso-f347176/build/src/core/traversocore_autogen/timestamp
+make[2]: Leaving directory &#x27;/build/traverso-f347176/build&#x27;
+make[2]: Leaving directory &#x27;/build/traverso-f347176/build&#x27;
+[  3%] Built target traversosheetcanvas_autogen
+[  3%] Built target traversocore_autogen
+make[1]: Leaving directory &#x27;/build/traverso-f347176/build&#x27;
+make: *** [Makefile:159: all] Error 2</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
