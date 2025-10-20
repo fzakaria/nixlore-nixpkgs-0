@@ -1,19 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Anninzy" <Anninzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.keyoxide: migrate from nodePackages
-Date: Mon, 20 Oct 2025 20:05:00 +0000
-Message-ID: <453924.rc2445992702@nixpkgs.nixlore.dev>
-In-Reply-To: <453924.rc2445728996@nixpkgs.nixlore.dev>
-References: <453924@nixpkgs.nixlore.dev> <453924.rc2445728996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: init at 0.51.1
+Date: Mon, 20 Oct 2025 20:05:45 +0000
+Message-ID: <453977.c3423545596@nixpkgs.nixlore.dev>
+In-Reply-To: <453977@nixpkgs.nixlore.dev>
+References: <453977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2445992702
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453977#issuecomment-3423545596
+X-GitHub-Login: Anninzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+## `nixpkgs-review` result
 
-> Also, I've checked and no other packages are affected by this change, so it's not an issue if I don't use it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-How did you check that?
+Command: `nixpkgs-review pr 453977`
+Commit: `a07e2ab4e8587275375df35ce2e8f8261a0b3715`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlandPlugins.hypr-darkwindow
