@@ -1,31 +1,30 @@
-From: "Paul Menhart" <paul@menhart.net>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sage: update pkgs path in README
-Date: Mon, 20 Oct 2025 13:01:40 +0000
-Message-ID: <453858.patch.38025a8756c2@nixpkgs.nixlore.dev>
-In-Reply-To: <453858@nixpkgs.nixlore.dev>
-References: <453858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
+Date: Mon, 20 Oct 2025 13:01:44 +0000
+Message-ID: <453856.c3421973748@nixpkgs.nixlore.dev>
+In-Reply-To: <453856@nixpkgs.nixlore.dev>
+References: <453856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453858/commits/38025a8756c2767f3ef5a53d0cae60b2320ae760
-X-GitHub-Login: punsii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453856#issuecomment-3421973748
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sage/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/sage/README.md b/pkgs/by-name/sa/sage/README.md
-index 94a9b0b6bc29..80e09a0d8616 100644
---- a/pkgs/by-name/sa/sage/README.md
-+++ b/pkgs/by-name/sa/sage/README.md
-@@ -26,7 +26,7 @@ Then make the needed changes and generate a patch with `git diff`:
- 
- ```
- [user@localhost ~]$ <make changes>
--[user@localhost ~]$ git diff -u > /path/to/nixpkgs/pkgs/applications/science/math/sage/patches/name-of-patch.patch
-+[user@localhost ~]$ git diff -u > /path/to/nixpkgs/pkgs/by-name/sa/sage/patches/name-of-patch.patch
- ```
- 
- Now just add the patch to `sage-src.nix` and test your changes. If they fix the problem, submit a PR upstream (refer to sages [Developer's Guide](http://doc.sagemath.org/html/en/developer/index.html) for further details).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453856`
+Commit: `ce40f962413902eb63130cbcb7ca8eb5c22036bf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hawkmoth
+- python312Packages.hawkmoth.dist
+- python313Packages.hawkmoth
+- python313Packages.hawkmoth.dist
