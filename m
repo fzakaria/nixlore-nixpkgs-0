@@ -1,48 +1,34 @@
-From: "jasonxue" <jason@xuechunxi.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbw: add nushell completion
-Date: Mon, 20 Oct 2025 14:29:42 +0000
-Message-ID: <453882.patch.d0086b7bff80@nixpkgs.nixlore.dev>
-In-Reply-To: <453882@nixpkgs.nixlore.dev>
-References: <453882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ursadb: fix build with cmake4
+Date: Mon, 20 Oct 2025 14:30:19 +0000
+Message-ID: <453814.c3422333667@nixpkgs.nixlore.dev>
+In-Reply-To: <453814@nixpkgs.nixlore.dev>
+References: <453814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453882/commits/d0086b7bff80a0b8a73281299ed520e56cd8d188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453814#issuecomment-3422333667
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rb/rbw/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rb/rbw/package.nix b/pkgs/by-name/rb/rbw/package.nix
-index 68ae87c74759..4028ed210d5a 100644
---- a/pkgs/by-name/rb/rbw/package.nix
-+++ b/pkgs/by-name/rb/rbw/package.nix
-@@ -11,17 +11,14 @@
-   withFzf ? false,
-   fzf,
-   perl,
--
-   # rbw-rofi
-   withRofi ? false,
-   rofi,
-   xclip,
--
-   # pass-import
-   withPass ? false,
-   pass,
- }:
--
- rustPlatform.buildRustPackage rec {
-   pname = "rbw";
-   version = "1.14.1";
-@@ -52,6 +49,7 @@ rustPlatform.buildRustPackage rec {
-     installShellCompletion --cmd rbw \
-       --bash <($out/bin/rbw gen-completions bash) \
-       --fish <($out/bin/rbw gen-completions fish) \
-+      --nushell <($out/bin/rbw gen-completions nushell) \
-       --zsh <($out/bin/rbw gen-completions zsh)
-   ''
-   + lib.optionalString withFzf ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453814`
+Commit: [`e1119cddefed5d84f8d9b4b85f6bf412afd586f7`](https://github.com/NixOS/nixpkgs/commit/e1119cddefed5d84f8d9b4b85f6bf412afd586f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1119cddefed5d84f8d9b4b85f6bf412afd586f7..pull/453814/head))
+Merge: [`6e8587bac22374db432437a3fb4826d6e55fde0c`](https://github.com/NixOS/nixpkgs/commit/6e8587bac22374db432437a3fb4826d6e55fde0c)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18655154276
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ursadb
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
