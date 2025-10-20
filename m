@@ -1,17 +1,26 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miro: init at 0.6.2
-Date: Mon, 20 Oct 2025 12:30:40 +0000
-Message-ID: <452790.r3356289268@nixpkgs.nixlore.dev>
-In-Reply-To: <452790@nixpkgs.nixlore.dev>
-References: <452790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdrpp: fix darwin build & server mode, add options, simplify
+Date: Mon, 20 Oct 2025 13:54:57 +0000
+Message-ID: <452963.rc2445098493@nixpkgs.nixlore.dev>
+In-Reply-To: <452963.rc2443412021@nixpkgs.nixlore.dev>
+References: <452963@nixpkgs.nixlore.dev> <452963.rc2443412021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452790#pullrequestreview-3356289268
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452963#discussion_r2445098493
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
+> @@ -125,25 +136,31 @@ stdenv.mkDerivation rec {
+>      uhd
+>      boost
+>    ]
+> -  ++ lib.optional audio_sink rtaudio
+> +  ++ lib.optional (audio_source || audio_sink) rtaudio
+>    ++ lib.optional portaudio_sink portaudio
+> +  # ++ lib.optional (dab_decoder || m17_decoder) codec2;
+>    ++ lib.optional m17_decoder codec2;
 
-Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
+Thanks, fixed.
