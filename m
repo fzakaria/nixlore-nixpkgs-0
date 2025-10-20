@@ -1,19 +1,15 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
-Date: Mon, 20 Oct 2025 13:40:30 +0000
-Message-ID: <453856.r3356518513@nixpkgs.nixlore.dev>
-In-Reply-To: <453856@nixpkgs.nixlore.dev>
-References: <453856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freediameter: 1.5.0-unstable-2025-03-16 -> 1.6.0-unstable-2025-10-18
+Date: Mon, 20 Oct 2025 13:40:56 +0000
+Message-ID: <453780.merged.1760967656@nixpkgs.nixlore.dev>
+In-Reply-To: <453780@nixpkgs.nixlore.dev>
+References: <453780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453856#pullrequestreview-3356518513
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453780
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jasonxue1 <jasonxue1@users.noreply.github.com>
+Merged into master as 38278e3906a82da89b6bc03606b347cff7ddefe3.
