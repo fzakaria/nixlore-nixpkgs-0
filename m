@@ -1,15 +1,17 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/traefik: refactor, add `plugins` option, add documentation
-Date: Mon, 20 Oct 2025 19:02:50 +0000
-Message-ID: <437073.c3423368980@nixpkgs.nixlore.dev>
-In-Reply-To: <437073@nixpkgs.nixlore.dev>
-References: <437073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] artix-games-launcher: init at 2.20
+Date: Mon, 20 Oct 2025 22:03:25 +0000
+Message-ID: <437315.c3423891682@nixpkgs.nixlore.dev>
+In-Reply-To: <437315@nixpkgs.nixlore.dev>
+References: <437315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437073#issuecomment-3423368980
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437315#issuecomment-3423891682
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I'd like to see here is an example of inline traefik plugin definitions. Since a fetcher was added, it should be relatively simple to bring it in scope and grab plugins that aren't in nixpkgs as an end user, given proper guidance on where to find the relevant values (plugin, owner, version, and how to obtain the proper hash for those who aren't familiar with fetchers)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5967
