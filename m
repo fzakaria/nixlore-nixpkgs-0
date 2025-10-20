@@ -1,17 +1,27 @@
 From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-bright: init at 5.527
-Date: Mon, 20 Oct 2025 16:30:11 +0000
-Message-ID: <453679.r3357154868@nixpkgs.nixlore.dev>
-In-Reply-To: <453679@nixpkgs.nixlore.dev>
-References: <453679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpp: init at 0.6.0
+Date: Mon, 20 Oct 2025 16:33:07 +0000
+Message-ID: <453653.rc2445536814@nixpkgs.nixlore.dev>
+In-Reply-To: <453653.patch.2d401b8df7f1@nixpkgs.nixlore.dev>
+References: <453653@nixpkgs.nixlore.dev> <453653.patch.2d401b8df7f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453679#pullrequestreview-3357154868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453653#discussion_r2445536814
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/dp/dplusplus/package.nix b/pkgs/by-name/dp/dplusplus/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  lib,
+> +  dtools,
+> +  libclang,
+> +  buildDubPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildDubPackage rec {
 
-Squash [lxgw-bright: init at 5.527](https://github.com/NixOS/nixpkgs/pull/453679/commits/dbd418d560cf521921a72ea1ef80cf9390f149c2) and [lxgw-bright: format with treefmt](https://github.com/NixOS/nixpkgs/pull/453679/commits/2703df50a7227cbf190edce9f82ea047cbfef690) into one commit.
+replace `rec` with `finalAttrs` or `let` ... `in`
