@@ -1,21 +1,18 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtc: Clean-up and fix cross-builds
-Date: Mon, 20 Oct 2025 20:01:58 +0000
-Message-ID: <450055.r3357751875@nixpkgs.nixlore.dev>
-In-Reply-To: <450055@nixpkgs.nixlore.dev>
-References: <450055@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.hipblaslt
+Date: Mon, 20 Oct 2025 20:12:14 +0000
+Message-ID: <449880.c3423565664@nixpkgs.nixlore.dev>
+In-Reply-To: <449880@nixpkgs.nixlore.dev>
+References: <449880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450055#pullrequestreview-3357751875
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449880#issuecomment-3423565664
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> You are running out of disk. The package is still expensive to build, but at the same time it gets cached on nixpkgs channels.
 
-check the shebang of `$out/bin/dtdiff`: it's `#! /bin/bash`.
-
-it used to be the actual `bash` when natively compiled: `strictDeps = true;` probably regressed that. hopefully just need to add `bash` to `buildInputs`, or do an explicit substitution somewhere.
-
-everything else LGTM though
+I believe nixpkgs caches don't contain the build output (I have to build it locally), since Hydra fails -- https://hydra.nixos.org/build/310038468/nixlog/1 says:
+> OSError: [Errno 28] No space left on device
