@@ -1,91 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mindsdb-evaluator: 0.0.18 -> 0.0.20
-Date: Mon, 20 Oct 2025 17:43:12 +0000
-Message-ID: <453926.patch.4c1c308aacb8@nixpkgs.nixlore.dev>
-In-Reply-To: <453926@nixpkgs.nixlore.dev>
-References: <453926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir_1_19: 1.19.0 -> 1.19.1
+Date: Mon, 20 Oct 2025 17:44:38 +0000
+Message-ID: <453927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453926/commits/4c1c308aacb82fe90aece6f4bdde26c5e4aac0d0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453927
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mindsdb/mindsdb_evaluator/compare/v0.0.18...v0.0.20
+Changelog: https://github.com/elixir-lang/elixir/releases/tag/v1.19.1
 
-Changelog: https://github.com/mindsdb/mindsdb_evaluator/releases/tag/v0.0.19
-           https://github.com/mindsdb/mindsdb_evaluator/releases/tag/v0.0.20
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../mindsdb-evaluator/default.nix             | 33 +++++++++++--------
- 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mindsdb-evaluator/default.nix b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
-index 2f7b18a34653..e9c11be20c46 100644
---- a/pkgs/development/python-modules/mindsdb-evaluator/default.nix
-+++ b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
-@@ -1,34 +1,34 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  pythonOlder,
-+  fetchFromGitHub,
-   poetry-core,
-   dataprep-ml,
-   numpy,
-   pandas,
-   scikit-learn,
-   type-infer,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "mindsdb-evaluator";
--  version = "0.0.18";
-+  version = "0.0.20";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
--  # using PyPI as git repository does not have release tags or branches
--  src = fetchPypi {
--    pname = "mindsdb_evaluator";
--    inherit version;
--    hash = "sha256-UGg7P/OKmRi70z2roRBsA95FAXm7CG+TdPzTRy7+p4w=";
-+  src = fetchFromGitHub {
-+    owner = "mindsdb";
-+    repo = "mindsdb_evaluator";
-+    tag = "v${version}";
-+    hash = "sha256-ZeJABMbyRdGrZGkWWXcjleOeDQBSicGR06hZAPUKvgI=";
-   };
- 
-   build-system = [ poetry-core ];
- 
-   pythonRelaxDeps = [
-+    "dataprep-ml"
-     "numpy"
-+    "scikit-learn"
-   ];
- 
-   dependencies = [
-@@ -41,10 +41,15 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "mindsdb_evaluator" ];
- 
--  meta = with lib; {
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/mindsdb/mindsdb_evaluator/releases/tag/${src.tag}";
-     description = "Model evaluation for Machine Learning pipelines";
--    homepage = "https://pypi.org/project/mindsdb-evaluator/";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ mbalatsko ];
-+    homepage = "https://github.com/mindsdb/mindsdb_evaluator";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ mbalatsko ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453927
+base-commit: 0991f82c6db15ac679f7556d8971c0fc48be19d8
