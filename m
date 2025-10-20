@@ -1,17 +1,25 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: add versions
-Date: Mon, 20 Oct 2025 07:40:47 +0000
-Message-ID: <450373.c3420934691@nixpkgs.nixlore.dev>
-In-Reply-To: <450373@nixpkgs.nixlore.dev>
-References: <450373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_112{,-bin}: init at 1.12.1
+Date: Mon, 20 Oct 2025 07:57:31 +0000
+Message-ID: <450240.c3420969078@nixpkgs.nixlore.dev>
+In-Reply-To: <450240@nixpkgs.nixlore.dev>
+References: <450240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450373#issuecomment-3420934691
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450240#issuecomment-3420969078
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, thanks! I think adding just 1.8.8 and 1.12.2 is too little, and the original idea of ​​adding all versions is too much. Popular versions are already in Nixpkgs, and I think people who really care about this will just customize the overlay. Thanks for your time and thought; I finally realized this. By the way, I'd be incredibly grateful if you could tell me how to make an overlay for my custom version. I have no idea at all, even though I spent half an hour reading the derivation. Thanks!
+On darwin `nixpkgs-review` finished with 
+```
+--------- Report for 'aarch64-darwin' ---------
+1 package marked as broken and skipped:
+julia
+```
+though I can't see where it's marked broken.
 
-I'm going to provide you an example once I find time during the next few days :)
+For binary package it fails on testing due to Distributed module (probably tries accessing localhost), this module was used in tests prior 1.12, currently I can't see better solution than setting JULIA_TEST_USE_MULTIPLE_WORKERS to false on darwin.
+
+upd: setting JULIA_TEST_USE_MULTIPLE_WORKERS to false didn't help
