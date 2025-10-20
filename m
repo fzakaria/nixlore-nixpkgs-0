@@ -1,60 +1,57 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quint: 0.29.0 -> 0.29.1
-Date: Mon, 20 Oct 2025 03:43:56 +0000
-Message-ID: <453700.patch.3f4b707ea89f@nixpkgs.nixlore.dev>
-In-Reply-To: <453700@nixpkgs.nixlore.dev>
-References: <453700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-pooldose: 0.6.0 -> 0.7.0
+Date: Mon, 20 Oct 2025 03:49:11 +0000
+Message-ID: <453701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453700/commits/3f4b707ea89f5f720f33a21925a76abd8e6cd751
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453701
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quint/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/lmaertin/python-pooldose/compare/0.6.0...0.7.0
 
-diff --git a/pkgs/by-name/qu/quint/package.nix b/pkgs/by-name/qu/quint/package.nix
-index 3c62a4d8426f..2b48be3b4102 100644
---- a/pkgs/by-name/qu/quint/package.nix
-+++ b/pkgs/by-name/qu/quint/package.nix
-@@ -18,8 +18,8 @@
- }:
- 
- let
--  version = "0.29.0";
--  apalacheVersion = "0.50.3";
-+  version = "0.29.1";
-+  apalacheVersion = "0.51.1";
-   evaluatorVersion = "0.3.0";
- 
-   metaCommon = {
-@@ -34,7 +34,7 @@ let
-     owner = "informalsystems";
-     repo = "quint";
-     tag = "v${version}";
--    hash = "sha256-q2pahCsNNJEVivRBijFw5YUCWDzLAtZSYRgxaaROTLo=";
-+    hash = "sha256-lnvtyL4GKOyKdBDC5vevx5LgaiB7xTkfuN1rRTxKyv4=";
-   };
- 
-   # Build the Quint CLI from source
-@@ -46,7 +46,7 @@ let
- 
-     sourceRoot = "${src.name}/quint";
- 
--    npmDepsHash = "sha256-wbjktm7A1ey25rWbtBD5uvD1mM9vbwBhGIX5ECzJThI=";
-+    npmDepsHash = "sha256-CBwovC7PTdjJHwL9lKRlJbl8rNjd9J3hVBFJz24+cbw=";
- 
-     npmBuildScript = "compile";
- 
-@@ -88,7 +88,7 @@ let
-   # Download Apalache. It runs on the JVM, so no need to build it from source.
-   apalacheDist = fetchzip {
-     url = "https://github.com/apalache-mc/apalache/releases/download/v${apalacheVersion}/apalache.tgz";
--    hash = "sha256-pePoXbuJq1UNt0yY/Is3jFHtvvX3r/yjOoqG4clsgBw=";
-+    hash = "sha256-xYQQH9XxPwf3+YmjiRs7XlW49LdHrEnMeuvd16Ir0B4=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
+Changelog: https://github.com/lmaertin/python-pooldose/blob/0.7.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453701
+base-commit: 50d1764ad0aa9fe975e80fa3c2ca0cda961f0f35
