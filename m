@@ -1,46 +1,49 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/54] libressl: no with lib; in meta
-Date: Mon, 20 Oct 2025 06:56:24 +0000
-Message-ID: <453748.patch.e68505d8ba6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/54] libressl: 4.1.0 -> 4.2.0
+Date: Mon, 20 Oct 2025 06:56:25 +0000
+Message-ID: <453748.patch.7d0242f2dba3@nixpkgs.nixlore.dev>
 In-Reply-To: <453748@nixpkgs.nixlore.dev>
 References: <453748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453748/commits/e68505d8ba6ef91c65384b6b7065b4c73c5c3b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453748/commits/7d0242f2dba3062e11c2d0c5513c50c003a406f7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libressl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libressl/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                 | 3 ++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index fe8731c0a38f..29be2facc0e8 100644
+index 29be2facc0e8..7528e89a33d6 100644
 --- a/pkgs/development/libraries/libressl/default.nix
 +++ b/pkgs/development/libraries/libressl/default.nix
-@@ -86,10 +86,10 @@ let
-         moveToOutput "share/man/man1/nc.1.gz" "$nc"
-       '';
+@@ -167,4 +167,9 @@ in
+       } include/arch/loongarch64/opensslconf.h
+     '';
+   };
++
++  libressl_4_2 = generic {
++    version = "4.2.0";
++    hash = "sha256-D326RNfLjfjVPyz78ZVSVLwSjgCJWV8aui+s+u6ECLI=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2c59749b7bc..15788f08675b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8324,9 +8324,10 @@ with pkgs;
+     libressl_3_9
+     libressl_4_0
+     libressl_4_1
++    libressl_4_2
+     ;
  
--      meta = with lib; {
-+      meta = {
-         description = "Free TLS/SSL implementation";
-         homepage = "https://www.libressl.org";
--        license = with licenses; [
-+        license = with lib.licenses; [
-           publicDomain
-           bsdOriginal
-           bsd0
-@@ -98,8 +98,8 @@ let
-           isc
-           openssl
-         ];
--        platforms = platforms.all;
--        maintainers = with maintainers; [
-+        platforms = lib.platforms.all;
-+        maintainers = with lib.maintainers; [
-           thoughtpolice
-           fpletz
-         ];
+-  libressl = libressl_4_1;
++  libressl = libressl_4_2;
+ 
+   openssl = openssl_3_5;
+ 
