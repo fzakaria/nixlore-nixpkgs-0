@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-doctor: 7.2.1 -> 7.3.0
-Date: Mon, 20 Oct 2025 10:09:30 +0000
-Message-ID: <453643.merged.1760954970@nixpkgs.nixlore.dev>
-In-Reply-To: <453643@nixpkgs.nixlore.dev>
-References: <453643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.16.11 -> 6.17.4
+Date: Mon, 20 Oct 2025 10:31:49 +0000
+Message-ID: <453709.c3421501021@nixpkgs.nixlore.dev>
+In-Reply-To: <453709@nixpkgs.nixlore.dev>
+References: <453709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453643
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453709#issuecomment-3421501021
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c45b63d478e82bc04d7145ba7e748488b66af92.
+@Ma27 @wolfgangwalther
+These updates should go into [staging-nixos](https://github.com/NixOS/nixpkgs/pull/444973) now, right?
+Because the bot has not yet been updated to reflect the change.
