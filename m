@@ -1,17 +1,15 @@
-From: "mk3z" <mk3z@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0; parmmg: 1.4.0-unstable-2024-04-22 -> 1.5.0
-Date: Mon, 20 Oct 2025 11:55:13 +0000
-Message-ID: <453036.r3356199036@nixpkgs.nixlore.dev>
-In-Reply-To: <453036@nixpkgs.nixlore.dev>
-References: <453036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rar: 7.01 -> 7.12; generate manpage from rar.txt
+Date: Mon, 20 Oct 2025 11:58:04 +0000
+Message-ID: <453045.r3356205844@nixpkgs.nixlore.dev>
+In-Reply-To: <453045@nixpkgs.nixlore.dev>
+References: <453045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036#pullrequestreview-3356199036
-X-GitHub-Login: mk3z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045#pullrequestreview-3356205844
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mk3z <mk3z@users.noreply.github.com>
+Can we maybe replace the `manSrc` with something more reliable? I know the manpage is old but it is still a useful source of information considering that `rar` didn't really change that much.
