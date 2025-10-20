@@ -1,42 +1,55 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: 2.7.2 -> 2.7.3
-Date: Mon, 20 Oct 2025 11:57:36 +0000
-Message-ID: <453838.patch.b6f48ce6d2ca@nixpkgs.nixlore.dev>
-In-Reply-To: <453838@nixpkgs.nixlore.dev>
-References: <453838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watchgha: init at 2.4.2
+Date: Mon, 20 Oct 2025 11:58:05 +0000
+Message-ID: <453839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453838/commits/b6f48ce6d2caf21e24615a6b6519ae7ca3faedd5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453839
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libexpat/libexpat/blob/R_2_7_3/expat/Changes
-(cherry picked from commit aa4a715d84e3e65f1eae4b511e369f1c0a1e7da7)
----
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds a new package for `watchgha`, which provides a small TUI utility for watching the current state of all GitHub Actions runs for a branch or repo.
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index ba5a46d034f8..d650a64b19fc 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.7.2";
-+  version = "2.7.3";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-Ibd4s07IN8KsKFrvNA+ftfoGOoEbIepNJBKpcCyImVw=";
-+    hash = "sha256-cd+PQHBqe7CoClNnB56nXZHaT4xlxY7Fm837997Nq58=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453839
+base-commit: 62ce7da0f20dcf1344cf3b0c077d74b9bebfc943
