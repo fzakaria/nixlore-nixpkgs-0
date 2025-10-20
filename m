@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docling-ibm-models: 3.9.1 -> 3.10.2
-Date: Mon, 20 Oct 2025 02:51:52 +0000
-Message-ID: <453689.patch.8c8310d5a7c4@nixpkgs.nixlore.dev>
-In-Reply-To: <453689@nixpkgs.nixlore.dev>
-References: <453689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{zigpy-zigate,zha}: update dependencies
+Date: Mon, 20 Oct 2025 02:54:19 +0000
+Message-ID: <453688.c3420357572@nixpkgs.nixlore.dev>
+In-Reply-To: <453688@nixpkgs.nixlore.dev>
+References: <453688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453689/commits/8c8310d5a7c4f36b26d1ec26a5d20b337c5e6df5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453688#issuecomment-3420357572
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/docling-ibm-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
-index eb898d3e5c26..9e60ca4554d1 100644
---- a/pkgs/development/python-modules/docling-ibm-models/default.nix
-+++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "docling-ibm-models";
--  version = "3.9.1";
-+  version = "3.10.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-ibm-models";
-     tag = "v${version}";
--    hash = "sha256-2yoXV6iE9AGjdfQtOSqoMWlNtTM2ueL+cl5IcCHguDg=";
-+    hash = "sha256-71US/jW0d38dA+hY9uPxtCWmrD9Rl43Ozx5cS3fGEtM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453688`
+Commit: `0773375076d70f08fc51f71a440f463f1338a8aa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- home-assistant-component-tests.homeassistant_connect_zbt2
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
+- python312Packages.zha
+- python312Packages.zha.dist
+- python312Packages.zigpy-zigate
+- python312Packages.zigpy-zigate.dist
+- python313Packages.zha
+- python313Packages.zha.dist
+- python313Packages.zigpy-zigate
+- python313Packages.zigpy-zigate.dist
+- zigpy-cli
+- zigpy-cli.dist
