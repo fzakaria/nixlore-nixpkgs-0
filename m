@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.primp: mark as broken (requires outdated and unsecure version of boringssl)
-Date: Mon, 20 Oct 2025 19:56:51 +0000
-Message-ID: <448952.closed.1760990211@nixpkgs.nixlore.dev>
-In-Reply-To: <448952@nixpkgs.nixlore.dev>
-References: <448952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
+Date: Mon, 20 Oct 2025 20:22:28 +0000
+Message-ID: <449048.r3357813724@nixpkgs.nixlore.dev>
+In-Reply-To: <449048@nixpkgs.nixlore.dev>
+References: <449048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448952
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#pullrequestreview-3357813724
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
