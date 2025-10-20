@@ -1,27 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] funkwhale: init dependencies
+Subject: Re: [PATCH 0/1] python3Packages.textual-dev: 1.7.0 -> 1.8.0
 Date: Mon, 20 Oct 2025 22:34:57 +0000
-Message-ID: <453976.rc2446280683@nixpkgs.nixlore.dev>
-In-Reply-To: <453976.patch.2af6de63ab2c@nixpkgs.nixlore.dev>
-References: <453976@nixpkgs.nixlore.dev> <453976.patch.2af6de63ab2c@nixpkgs.nixlore.dev>
+Message-ID: <454004.c3423976272@nixpkgs.nixlore.dev>
+In-Reply-To: <454004@nixpkgs.nixlore.dev>
+References: <454004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#discussion_r2446280683
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454004#issuecomment-3423976272
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typesense/default.nix b/pkgs/development/python-modules/typesense/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +    TYPESENSE_API_KEY="xyz" \
-> +    TYPESENSE_DATA_DIR="$(mktemp -d)" \
-> +    typesense-server &
-> +    # Wait for typesense to finish starting.
-> +    timeout 20 bash -c 'while [[ \
-> +        "$(curl -s -o /dev/null -w '''%{http_code}''' localhost:8108/health)" != "200" \
-> +      ]]; do sleep 1; done' || false
+## `nixpkgs-review` result
 
-Put this in `preCheck` and use `pytestCheckHook`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454004`
+Commit: `a50c56b5416f4b11c5e0c7b5d46c1180a05295b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
