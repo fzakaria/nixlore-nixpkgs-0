@@ -1,107 +1,101 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] jack-autoconnect: modernize, move to by-name/
-Date: Mon, 20 Oct 2025 23:38:52 +0000
-Message-ID: <454022.patch.91631348ec23@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] iannix: modernize, move to by-name/
+Date: Mon, 20 Oct 2025 23:38:53 +0000
+Message-ID: <454022.patch.d29beaf0a8a6@nixpkgs.nixlore.dev>
 In-Reply-To: <454022@nixpkgs.nixlore.dev>
 References: <454022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454022/commits/91631348ec23a31aac1fd38f7d8bca53ca3caa7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454022/commits/d29beaf0a8a63b03eb9c094157227bf16a92657c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/jack-autoconnect/default.nix        | 45 ------------------
- pkgs/by-name/ja/jack-autoconnect/package.nix  | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 46 insertions(+), 46 deletions(-)
- delete mode 100644 pkgs/applications/audio/jack-autoconnect/default.nix
- create mode 100644 pkgs/by-name/ja/jack-autoconnect/package.nix
+ pkgs/applications/audio/iannix/default.nix | 45 ----------------------
+ pkgs/by-name/ia/iannix/package.nix         | 45 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/audio/iannix/default.nix
+ create mode 100644 pkgs/by-name/ia/iannix/package.nix
 
-diff --git a/pkgs/applications/audio/jack-autoconnect/default.nix b/pkgs/applications/audio/jack-autoconnect/default.nix
+diff --git a/pkgs/applications/audio/iannix/default.nix b/pkgs/applications/audio/iannix/default.nix
 deleted file mode 100644
-index 9d84c9ff669e..000000000000
---- a/pkgs/applications/audio/jack-autoconnect/default.nix
+index a6b3cd769205..000000000000
+--- a/pkgs/applications/audio/iannix/default.nix
 +++ /dev/null
 @@ -1,45 +0,0 @@
 -{
--  lib,
 -  mkDerivation,
+-  lib,
 -  fetchFromGitHub,
+-  alsa-lib,
 -  pkg-config,
--  qmake,
 -  qtbase,
--  libjack2,
+-  qtscript,
+-  qmake,
 -}:
--mkDerivation {
--  pname = "jack_autoconnect";
 -
--  # It does not have any versions (yet?)
--  version = "unstable-2021-02-01";
+-mkDerivation {
+-  pname = "iannix";
+-  version = "unstable-2020-12-09";
 -
 -  src = fetchFromGitHub {
--    owner = "kripton";
--    repo = "jack_autoconnect";
--    rev = "fe0c8f69149e30979e067646f80b9d326341c02b";
--    sha256 = "sha256-imvNc498Q2W9RKmiOoNepSoJzIv2tGvFG6hx+seiifw=";
+-    owner = "iannix";
+-    repo = "IanniX";
+-    rev = "287b51d9b90b3e16ae206c0c4292599619f7b159";
+-    sha256 = "AhoP+Ok78Vk8Aee/RP572hJeM8O7v2ZTvFalOZZqRy8=";
 -  };
 -
--  buildInputs = [
--    qtbase
--    libjack2
--  ];
 -  nativeBuildInputs = [
 -    pkg-config
 -    qmake
 -  ];
+-  buildInputs = [
+-    alsa-lib
+-    qtbase
+-    qtscript
+-  ];
 -
--  installPhase = ''
--    mkdir -p -- "$out/bin"
--    cp -- jack_autoconnect "$out/bin"
--  '';
+-  qmakeFlags = [ "PREFIX=/" ];
+-
+-  installFlags = [ "INSTALL_ROOT=$(out)" ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/kripton/jack_autoconnect";
--    description = "Tiny application that reacts on port registrations by clients and connects them";
--    mainProgram = "jack_autoconnect";
--    maintainers = with maintainers; [ unclechu ];
--    license = licenses.gpl2Only;
+-    description = "Graphical open-source sequencer";
+-    mainProgram = "iannix";
+-    homepage = "https://www.iannix.org/";
+-    license = licenses.lgpl3;
 -    platforms = platforms.linux;
+-    maintainers = with maintainers; [ freezeboy ];
 -  };
 -}
-diff --git a/pkgs/by-name/ja/jack-autoconnect/package.nix b/pkgs/by-name/ja/jack-autoconnect/package.nix
+diff --git a/pkgs/by-name/ia/iannix/package.nix b/pkgs/by-name/ia/iannix/package.nix
 new file mode 100644
-index 000000000000..d7e445f3d18b
+index 000000000000..88558e8854d8
 --- /dev/null
-+++ b/pkgs/by-name/ja/jack-autoconnect/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/ia/iannix/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  alsa-lib,
 +  pkg-config,
-+  libjack2,
 +  libsForQt5,
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "jack_autoconnect";
 +
-+  # It does not have any versions (yet?)
-+  version = "unstable-2021-02-01";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "iannix";
++  version = "unstable-2020-12-09";
 +
 +  src = fetchFromGitHub {
-+    owner = "kripton";
-+    repo = "jack_autoconnect";
-+    rev = "fe0c8f69149e30979e067646f80b9d326341c02b";
-+    hash = "sha256-imvNc498Q2W9RKmiOoNepSoJzIv2tGvFG6hx+seiifw=";
++    owner = "iannix";
++    repo = "IanniX";
++    rev = "287b51d9b90b3e16ae206c0c4292599619f7b159";
++    sha256 = "AhoP+Ok78Vk8Aee/RP572hJeM8O7v2ZTvFalOZZqRy8=";
 +  };
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    libjack2
-+  ];
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -109,29 +103,35 @@ index 000000000000..d7e445f3d18b
 +    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  installPhase = ''
-+    mkdir -p -- "$out/bin"
-+    cp -- jack_autoconnect "$out/bin"
-+  '';
++  buildInputs = [
++    alsa-lib
++    libsForQt5.qtbase
++    libsForQt5.qtscript
++  ];
++
++  qmakeFlags = [ "PREFIX=/" ];
++
++  installFlags = [ "INSTALL_ROOT=$(out)" ];
 +
 +  meta = {
-+    homepage = "https://github.com/kripton/jack_autoconnect";
-+    description = "Tiny application that reacts on port registrations by clients and connects them";
-+    mainProgram = "jack_autoconnect";
-+    maintainers = with lib.maintainers; [ unclechu ];
-+    license = lib.licenses.gpl2Only;
++    description = "Graphical open-source sequencer";
++    mainProgram = "iannix";
++    homepage = "https://www.iannix.org/";
++    license = lib.licenses.lgpl3;
 +    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ freezeboy ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb1a34e90b6e..e5d5a48b9acd 100644
+index e5d5a48b9acd..d2eec1a33298 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14258,7 +14258,6 @@ with pkgs;
+@@ -3076,8 +3076,6 @@ with pkgs;
  
-   libjack2 = jack2.override { prefix = "lib"; };
+   hyphenDicts = recurseIntoAttrs (callPackages ../development/libraries/hyphen/dictionaries.nix { });
  
--  jack-autoconnect = libsForQt5.callPackage ../applications/audio/jack-autoconnect { };
-   jack_autoconnect = jack-autoconnect;
+-  iannix = libsForQt5.callPackage ../applications/audio/iannix { };
+-
+   iaito = libsForQt5.callPackage ../tools/security/iaito { };
  
-   j2cli = with python311Packages; toPythonApplication j2cli;
+   icemon = libsForQt5.callPackage ../applications/networking/icemon { };
