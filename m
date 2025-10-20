@@ -1,49 +1,71 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] fparser: 0-unstable-2015-09-25 -> 0-unstable-2025-06-23
-Date: Mon, 20 Oct 2025 19:03:15 +0000
-Message-ID: <453953.patch.95f063d9fb8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] csxcad: patch for CMake v4 + clean
+Date: Mon, 20 Oct 2025 19:03:16 +0000
+Message-ID: <453953.patch.ebd8917c6ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <453953@nixpkgs.nixlore.dev>
 References: <453953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453953/commits/95f063d9fb8b2f847f70ef52b80b2774c0309a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453953/commits/ebd8917c6ac385c6a325806483c13ef143247349
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix for CMake v4
-Part of https://github.com/NixOS/nixpkgs/issues/445447
 ---
- pkgs/by-name/fp/fparser/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/cs/csxcad/package.nix | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/fp/fparser/package.nix b/pkgs/by-name/fp/fparser/package.nix
-index 69506dcb38dc..ba6b540bcbc2 100644
---- a/pkgs/by-name/fp/fparser/package.nix
-+++ b/pkgs/by-name/fp/fparser/package.nix
-@@ -7,22 +7,22 @@
+diff --git a/pkgs/by-name/cs/csxcad/package.nix b/pkgs/by-name/cs/csxcad/package.nix
+index 5482166b4d76..7ee94a9253da 100644
+--- a/pkgs/by-name/cs/csxcad/package.nix
++++ b/pkgs/by-name/cs/csxcad/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   fparser,
+   tinyxml,
+@@ -13,18 +14,26 @@
+   mpfr,
+ }:
  
- stdenv.mkDerivation {
-   pname = "fparser";
--  version = "0-unstable-2015-09-25";
-+  version = "0-unstable-2025-06-23";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "csxcad";
+   version = "0.6.3";
  
    src = fetchFromGitHub {
      owner = "thliebig";
-     repo = "fparser";
--    rev = "a59e1f51e32096bfe2a0a2640d5dffc7ae6ba37b";
--    sha256 = "0wayml1mlyi922gp6am3fsidhzsilziksdn5kbnpcln01h8555ad";
-+    rev = "ee15c675514e53b37304179b4a91319d44ba9a85";
-+    hash = "sha256-YlkaJlZ60EAsaejdyaV7OK3zF7pnkhyr+PssuToFplA=";
+     repo = "CSXCAD";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-SSV5ulx3rCJg99I/oOQbqe+gOSs+BfcCo6UkWHVhnSs=";
    };
+ 
+-  patches = [ ./searchPath.patch ];
++  patches = [
++    ./searchPath.patch
++    # ref. https://github.com/thliebig/CSXCAD/pull/62 merged upstream
++    (fetchpatch {
++      name = "update-cmake-minimum-required.patch";
++      url = "https://github.com/thliebig/CSXCAD/commit/b8ea64e11320910109a49b6da5352e1a1a18a736.patch";
++      hash = "sha256-mpQmpvrEDjOKgEAZ5laIIepG+PWqSr637tOY7FQst2s=";
++    })
++  ];
+ 
+   buildInputs = [
+     cgal
+@@ -39,11 +48,11 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ cmake ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "C++ Library for Evaluating Mathematical Functions";
-     homepage = "https://github.com/thliebig/fparser";
+     description = "C++ library to describe geometrical objects";
+     homepage = "https://github.com/thliebig/CSXCAD";
 -    license = licenses.lgpl3;
 -    maintainers = with maintainers; [ matthuszagh ];
 -    platforms = platforms.linux;
@@ -51,4 +73,5 @@ index 69506dcb38dc..ba6b540bcbc2 100644
 +    maintainers = with lib.maintainers; [ matthuszagh ];
 +    platforms = lib.platforms.linux;
    };
- }
+-}
++})
