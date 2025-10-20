@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook-sync-server: init at 1.0-beta.5
-Date: Mon, 20 Oct 2025 02:06:45 +0000
-Message-ID: <453408.c3420267114@nixpkgs.nixlore.dev>
-In-Reply-To: <453408@nixpkgs.nixlore.dev>
-References: <453408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl_0_24: remove unused
+Date: Mon, 20 Oct 2025 02:23:42 +0000
+Message-ID: <453334.r3354858695@nixpkgs.nixlore.dev>
+In-Reply-To: <453334@nixpkgs.nixlore.dev>
+References: <453334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453408#issuecomment-3420267114
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453334#pullrequestreview-3354858695
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on figuring out an issue with the package's dependencies and Newtonsoft JSON.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
