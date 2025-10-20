@@ -1,46 +1,54 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/6]_ocamlPackages.ppx=5Ftyped=5Ffields:_0.17.0_?= =?utf-8?q?=E2=86=92_0.17.1?=
-Date: Mon, 20 Oct 2025 00:28:16 +0000
-Message-ID: <453656.patch.80e35e85394c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/6]_ocamlPackages.streamable:_0.17.0_=E2=86=92_0.17.1?=
+Date: Mon, 20 Oct 2025 00:28:17 +0000
+Message-ID: <453656.patch.e1d816b18a12@nixpkgs.nixlore.dev>
 In-Reply-To: <453656@nixpkgs.nixlore.dev>
 References: <453656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453656/commits/80e35e85394cb6dab6cb6ee964e3567b107ddbf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453656/commits/e1d816b18a12d4efbf7b0f8d0efc8f9d6d7e9f53
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/janestreet/0.17.nix         | 34 +++++++++++++------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ .../ocaml-modules/janestreet/0.17.nix         | 42 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/ocaml-modules/janestreet/0.17.nix b/pkgs/development/ocaml-modules/janestreet/0.17.nix
-index 23443f5553f9..0b3514ea3486 100644
+index 0b3514ea3486..43db542b5a1f 100644
 --- a/pkgs/development/ocaml-modules/janestreet/0.17.nix
 +++ b/pkgs/development/ocaml-modules/janestreet/0.17.nix
-@@ -1759,17 +1759,29 @@ with self;
-     )
-   );
+@@ -2100,21 +2100,33 @@ with self;
+     ];
+   };
  
--  ppx_typed_fields = janePackage {
--    pname = "ppx_typed_fields";
--    hash = "sha256-aTPEBBc1zniZkEmzubGkU064bwGnefBOjVDqTdPm2w8=";
--    meta.description = "GADT-based field accessors and utilities";
+-  streamable = janePackage {
+-    pname = "streamable";
+-    hash = "sha256-FtrAX4nsacCO5HTVxwLgwwT8R2sASJ05qu4gT2ZVSDg=";
+-    meta.description = "Collection of types suitable for incremental serialization";
 -    propagatedBuildInputs = [
+-      async_kernel
+-      async_rpc_kernel
+-      base
 -      core
+-      core_kernel
 -      ppx_jane
 -      ppxlib
 -    ];
 -    meta.broken = lib.versionAtLeast ppxlib.version "0.36";
 -  };
-+  ppx_typed_fields = janePackage (
++  streamable = janePackage (
 +    {
-+      pname = "ppx_typed_fields";
-+      meta.description = "GADT-based field accessors and utilities";
++      pname = "streamable";
++      meta.description = "Collection of types suitable for incremental serialization";
 +      propagatedBuildInputs = [
++        async_kernel
++        async_rpc_kernel
++        base
 +        core
++        core_kernel
 +        ppx_jane
 +        ppxlib
 +      ];
@@ -49,15 +57,15 @@ index 23443f5553f9..0b3514ea3486 100644
 +      if lib.versionAtLeast ppxlib.version "0.36" then
 +        {
 +          version = "0.17.1";
-+          hash = "sha256-M+UhZst98gRg6pVg828UZn8AEFK2a/KAzGkuUkWoBaI=";
++          hash = "sha256-3d7tByQCOfA44wSBKbHXDvyomenWVaEDMHujlK++n8Y=";
 +        }
 +      else
 +        {
 +          version = "0.17.0";
-+          hash = "sha256-aTPEBBc1zniZkEmzubGkU064bwGnefBOjVDqTdPm2w8=";
++          hash = "sha256-FtrAX4nsacCO5HTVxwLgwwT8R2sASJ05qu4gT2ZVSDg=";
 +        }
 +    )
 +  );
  
-   ppx_typerep_conv = janePackage (
-     {
+   textutils = janePackage {
+     pname = "textutils";
