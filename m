@@ -1,19 +1,23 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksh93: init at 1.0.10
-Date: Mon, 20 Oct 2025 16:17:59 +0000
-Message-ID: <453889.r3357109935@nixpkgs.nixlore.dev>
-In-Reply-To: <453889@nixpkgs.nixlore.dev>
-References: <453889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0-unstable-2025-10-18 -> e8850c3-unstable-2025-10-20
+Date: Mon, 20 Oct 2025 16:21:55 +0000
+Message-ID: <453853.rc2445503449@nixpkgs.nixlore.dev>
+In-Reply-To: <453853.rc2445455410@nixpkgs.nixlore.dev>
+References: <453853@nixpkgs.nixlore.dev> <453853.rc2445455410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453889#pullrequestreview-3357109935
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453853#discussion_r2445503449
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+> @@ -9,12 +9,12 @@
+>    nix-update-script,
+>  }:
+>  let
+> -  version = "0-unstable-2025-10-18";
+> +  version = "e8850c3-unstable-2025-10-20";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jasonxue1 <jasonxue1@users.noreply.github.com>
+Yes, I saw that too. Maybe I should wire it to use those tags.
