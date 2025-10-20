@@ -1,22 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.keyoxide: migrate from nodePackages
-Date: Mon, 20 Oct 2025 19:20:19 +0000
-Message-ID: <453924.rc2445891618@nixpkgs.nixlore.dev>
-In-Reply-To: <453924.rc2445726977@nixpkgs.nixlore.dev>
-References: <453924@nixpkgs.nixlore.dev> <453924.rc2445726977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] top-level/all-packages: remove overwriting by-name callPackage
+Date: Mon, 20 Oct 2025 19:21:02 +0000
+Message-ID: <453948.r3357562686@nixpkgs.nixlore.dev>
+In-Reply-To: <453948@nixpkgs.nixlore.dev>
+References: <453948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453924#discussion_r2445891618
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453948#pullrequestreview-3357562686
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-> @@ -146,6 +146,7 @@ mapAliases {
->    inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
->    inherit (pkgs) kaput-cli; # added 2024-12-03
->    karma = pkgs.karma-runner; # added 2023-07-29
-> +  keyoxide = pkgs.keyoxide-cli; # Added 2025-10-20
+I would like to see the changes in “by-name/various: move default values to override interface”, “by-name/various: use scopes as arguments”, “aegisub: remove overrides from all-package.nix”, and “by-name/various: move overrides to package.nix” consistently move the overrides into a `let … in …` in `package.nix` rather than adjusting all the references in the files.
 
-The new package is called keyoxide-cli.
+This will not always produce what I think is a superior end result, but in some cases it will, and it minimizes churn – both review and `git blame` – while making it easier to review for correctness. Since the packages were written this way to begin with, we should by default assume that the identifiers they chose are appropriate – and if we think we should remove that layer of indirection, that should be a separate refactoring change, distinct from this mechanical lifting.
