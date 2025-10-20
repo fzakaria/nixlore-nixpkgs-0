@@ -1,89 +1,92 @@
 From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.affinegap: init at 1.12
-Date: Mon, 20 Oct 2025 09:02:57 +0000
-Message-ID: <453792.patch.25b4acf2eacd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.categorical-distance: init at 1.9-unstable-2020-03-31
+Date: Mon, 20 Oct 2025 09:02:58 +0000
+Message-ID: <453792.patch.0d1deaa35fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <453792@nixpkgs.nixlore.dev>
 References: <453792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/25b4acf2eacda5546ab89394aa8b877ac52a8538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453792/commits/0d1deaa35fdf15527790c1fc0b239b2c70933f34
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/affinegap/default.nix      | 50 +++++++++++++++++++
+ .../categorical-distance/default.nix          | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/affinegap/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/categorical-distance/default.nix
 
-diff --git a/pkgs/development/python-modules/affinegap/default.nix b/pkgs/development/python-modules/affinegap/default.nix
+diff --git a/pkgs/development/python-modules/categorical-distance/default.nix b/pkgs/development/python-modules/categorical-distance/default.nix
 new file mode 100644
-index 000000000000..6d315b347729
+index 000000000000..451474d2f848
 --- /dev/null
-+++ b/pkgs/development/python-modules/affinegap/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/categorical-distance/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  unstableGitUpdater,
 +
 +  # build-system
-+  cython,
 +  setuptools,
++
++  # dependencies
++  numpy,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "affinegap";
-+  version = "1.12";
++buildPythonPackage {
++  pname = "categorical-distance";
++  version = "1.9-unstable-2020-03-31";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "dedupeio";
-+    repo = "affinegap";
-+    tag = "v${version}";
-+    hash = "sha256-9eX41eoME5Vdtq+c04eQbMYnViy6QKOhKkafrkeMylI=";
++    repo = "categorical-distance";
++    rev = "07d079fd412ccf06cdb200b3cd2cfa4b67f78722";
++    hash = "sha256-zSjSrlFiRus/T2XZdakLQpF1u/LV0VNWwrc8lhss6kU=";
 +  };
 +
 +  build-system = [
-+    cython
 +    setuptools
++  ];
++
++  dependencies = [
++    numpy
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  # Prevent importing from source during test collection (only $out has compiled extensions)
-+  preCheck = ''
-+    rm -rf affinegap
-+  '';
-+
 +  pythonImportsCheck = [
-+    "affinegap"
++    "categorical"
 +  ];
 +
++  passthru.updateScript = unstableGitUpdater { };
++
 +  meta = {
-+    description = "Cython implementation of the affine gap string distance";
-+    homepage = "https://github.com/dedupeio/affinegap";
++    description = "Compare similarity of categorical variables using Jaccard index";
++    homepage = "https://github.com/dedupeio/categorical-distance";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ daniel-fahey ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99a8ce5fcd78..23224850d8a5 100644
+index 23224850d8a5..8f81677a7725 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -124,6 +124,8 @@ self: super: with self; {
+@@ -2397,6 +2397,8 @@ self: super: with self; {
+     };
+   };
  
-   affine-gaps = callPackage ../development/python-modules/affine-gaps { };
- 
-+  affinegap = callPackage ../development/python-modules/affinegap { };
++  categorical-distance = callPackage ../development/python-modules/categorical-distance { };
 +
-   afsapi = callPackage ../development/python-modules/afsapi { };
+   catkin-pkg = callPackage ../development/python-modules/catkin-pkg { };
  
-   agate = callPackage ../development/python-modules/agate { };
+   catppuccin = callPackage ../development/python-modules/catppuccin { };
