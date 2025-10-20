@@ -1,70 +1,103 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webos.cmake-modules, webos.novacom, webos.novacomd: fix build with cmake4
-Date: Mon, 20 Oct 2025 10:06:27 +0000
-Message-ID: <453808.patch.668354dfbe48@nixpkgs.nixlore.dev>
-In-Reply-To: <453808@nixpkgs.nixlore.dev>
-References: <453808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-cling: fix build with cmake4
+Date: Mon, 20 Oct 2025 10:07:49 +0000
+Message-ID: <453803.c3421385609@nixpkgs.nixlore.dev>
+In-Reply-To: <453803@nixpkgs.nixlore.dev>
+References: <453803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453808/commits/668354dfbe4830df8e10045a06983e88dbae75df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453803#issuecomment-3421385609
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/webos/cmake-modules.nix | 7 +++++++
- pkgs/development/mobile/webos/novacom.nix       | 5 +++++
- pkgs/development/mobile/webos/novacomd.nix      | 5 +++++
- 3 files changed, 17 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/mobile/webos/cmake-modules.nix b/pkgs/development/mobile/webos/cmake-modules.nix
-index be7818a9cab5..a982ae8b7b33 100644
---- a/pkgs/development/mobile/webos/cmake-modules.nix
-+++ b/pkgs/development/mobile/webos/cmake-modules.nix
-@@ -29,6 +29,13 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./cmake-setup-hook.sh;
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.7)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace webOS/webOS.cmake \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.7)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     description = "CMake modules needed to build Open WebOS components";
-     license = licenses.asl20;
-diff --git a/pkgs/development/mobile/webos/novacom.nix b/pkgs/development/mobile/webos/novacom.nix
-index 9cd3fb152e31..6ce1bfdefb88 100644
---- a/pkgs/development/mobile/webos/novacom.nix
-+++ b/pkgs/development/mobile/webos/novacom.nix
-@@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
-     webos.cmake-modules
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.7)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   postInstall = ''
-     install -Dm755 -t $out/bin ../scripts/novaterm
-     substituteInPlace $out/bin/novaterm --replace "exec novacom" "exec $out/bin/novacom"
-diff --git a/pkgs/development/mobile/webos/novacomd.nix b/pkgs/development/mobile/webos/novacomd.nix
-index 617ec9c83651..65a54306d41d 100644
---- a/pkgs/development/mobile/webos/novacomd.nix
-+++ b/pkgs/development/mobile/webos/novacomd.nix
-@@ -49,6 +49,11 @@ stdenv.mkDerivation rec {
- 
-   passthru.tests = { inherit (nixosTests) novacomd; };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.7)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     description = "Daemon for communicating with WebOS devices";
-     mainProgram = "novacomd";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453803`
+Commit: [`991737f6e9845340ce6bdaccaa485fd36b5da656`](https://github.com/NixOS/nixpkgs/commit/991737f6e9845340ce6bdaccaa485fd36b5da656) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/991737f6e9845340ce6bdaccaa485fd36b5da656..pull/453803/head))
+Merge: [`736d0bff972033a22bef3cd26383e467f0a4a623`](https://github.com/NixOS/nixpkgs/commit/736d0bff972033a22bef3cd26383e467f0a4a623)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18648476527
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xeus-cling
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xeus-cling
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+---
+
+Error logs: `x86_64-darwin`
+
+xeus-cling
+<pre>    result = await obj
+             ^^^^^^^^^
+  File &quot;/nix/store/kbw6r94dzhdbq7nbj5bz0cwm8i46wzwp-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 96, in wrapper
+    raise e
+  File &quot;/nix/store/kbw6r94dzhdbq7nbj5bz0cwm8i46wzwp-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 87, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/kbw6r94dzhdbq7nbj5bz0cwm8i46wzwp-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 435, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/kbw6r94dzhdbq7nbj5bz0cwm8i46wzwp-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 400, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/kbw6r94dzhdbq7nbj5bz0cwm8i46wzwp-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py&quot;, line 185, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/kbw6r94dzhdbq7nbj5bz0cwm8i46wzwp-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/connect.py&quot;, line 704, in find_available_port
+    tmp_sock.bind((ip, 0))
+    ~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+---
+
+Error logs: `aarch64-darwin`
+
+xeus-cling
+<pre>    result = await obj
+             ^^^^^^^^^
+  File &quot;/nix/store/xychd3lp0c2nyb9v8wvxwd0qw70rilha-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 96, in wrapper
+    raise e
+  File &quot;/nix/store/xychd3lp0c2nyb9v8wvxwd0qw70rilha-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 87, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/xychd3lp0c2nyb9v8wvxwd0qw70rilha-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 435, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/xychd3lp0c2nyb9v8wvxwd0qw70rilha-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 400, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/xychd3lp0c2nyb9v8wvxwd0qw70rilha-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py&quot;, line 185, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/xychd3lp0c2nyb9v8wvxwd0qw70rilha-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/connect.py&quot;, line 704, in find_available_port
+    tmp_sock.bind((ip, 0))
+    ~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted</pre>
