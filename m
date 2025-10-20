@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 25.07.5 -> 25.09.2
-Date: Mon, 20 Oct 2025 07:14:28 +0000
-Message-ID: <444594.merged.1760944468@nixpkgs.nixlore.dev>
-In-Reply-To: <444594@nixpkgs.nixlore.dev>
-References: <444594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 20 Oct 2025 07:35:31 +0000
+Message-ID: <444721.c3420921340@nixpkgs.nixlore.dev>
+In-Reply-To: <444721@nixpkgs.nixlore.dev>
+References: <444721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3420921340
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 682fa7d227d18138bd9916913ffbf4b0f80c206e.
+Hi! For the geospatial team, we'd really like to have geos 3.14. It's currently sitting on staging for weeks (no idea why staging hashn't been merged yet). It's https://github.com/NixOS/nixpkgs/pull/445802
