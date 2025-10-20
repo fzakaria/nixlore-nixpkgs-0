@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scdl: Add ffmpeg as a dependency of scdl
-Date: Sun, 19 Oct 2025 21:22:37 +0000
-Message-ID: <439763.merged.1760908957@nixpkgs.nixlore.dev>
-In-Reply-To: <439763@nixpkgs.nixlore.dev>
-References: <439763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
+Date: Mon, 20 Oct 2025 03:26:06 +0000
+Message-ID: <440052.c3420407071@nixpkgs.nixlore.dev>
+In-Reply-To: <440052@nixpkgs.nixlore.dev>
+References: <440052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439763
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#issuecomment-3420407071
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c301b3afb81d7bc0c64835218f156b066d27374.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5963
