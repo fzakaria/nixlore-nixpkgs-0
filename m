@@ -1,32 +1,57 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-server: 3.10.0 -> 3.11.0
-Date: Mon, 20 Oct 2025 10:03:23 +0000
-Message-ID: <453806.patch.3edd9740d27f@nixpkgs.nixlore.dev>
-In-Reply-To: <453806@nixpkgs.nixlore.dev>
-References: <453806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-journal-gateway: remove assertion
+Date: Mon, 20 Oct 2025 10:05:45 +0000
+Message-ID: <453807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453806/commits/3edd9740d27f9a1d2204fb8e1c73758cf64da42b
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453807
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This assertion is incorrect, because `--user` reads only messages for the current user, whereas specifying no flags at all includes all users.
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index daa6598b0184..495d0a67ad5e 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- let
--  version = "3.10.0";
--  srcHash = "sha256-Z9EGm14q9DySZ0lgw/wwam3NjvicltWBkVJ3cwi/eds=";
-+  version = "3.11.0";
-+  srcHash = "sha256-mLyEHNMePVZI6MOSyeD9NMp9QXRXQ7h3LFSxHxpf878=";
-   # The tarball contains vendored dependencies
-   vendorHash = null;
- in
+Ideally we'd change the defaults for the `user` and `system` options to `false` so they match the default behavior of systemd-journal-gatewayd itself, but I'm not sure what the best procedure is to do that. Perhaps we should add a `noDefaults` to transition users away, and print warnings along the way?
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453807
+base-commit: c4259a0fddae8197b1408a5474f2eafcb3beedb9
