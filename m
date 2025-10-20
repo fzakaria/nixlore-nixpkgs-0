@@ -1,25 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.regex: rework
-Date: Mon, 20 Oct 2025 22:24:34 +0000
-Message-ID: <454008.rc2446266845@nixpkgs.nixlore.dev>
-In-Reply-To: <454008.patch.a84ad3b71b6b@nixpkgs.nixlore.dev>
-References: <454008@nixpkgs.nixlore.dev> <454008.patch.a84ad3b71b6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stacer: fix cmake 4 build, modernize, move to by-name
+Date: Mon, 20 Oct 2025 22:24:41 +0000
+Message-ID: <454007.c3423948969@nixpkgs.nixlore.dev>
+In-Reply-To: <454007@nixpkgs.nixlore.dev>
+References: <454007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454008#discussion_r2446266845
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454007#issuecomment-3423948969
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-> @@ -24,13 +30,15 @@ buildPythonPackage rec {
->  
->    pythonImportsCheck = [ "regex" ];
->  
-> -  meta = with lib; {
-> +  passthru.updateScript = nix-update-script { };
+## `nixpkgs-review` result
 
-That's the default for `buildPythonPackage`.
-```suggestion
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454007`
+Commit: [`98ff0953e267e9b60d3d29711ccb4bfab8169d3d`](https://github.com/NixOS/nixpkgs/commit/98ff0953e267e9b60d3d29711ccb4bfab8169d3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98ff0953e267e9b60d3d29711ccb4bfab8169d3d..pull/454007/head))
+Merge: [`6e403af718813eb2acd4e300510ef144fb78d259`](https://github.com/NixOS/nixpkgs/commit/6e403af718813eb2acd4e300510ef144fb78d259)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18666450624
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stacer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stacer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
