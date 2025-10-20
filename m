@@ -1,34 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] garak: init at 0.13.1
-Date: Thu, 16 Oct 2025 14:52:37 +0000
-Message-ID: <429835.rc2436331431@nixpkgs.nixlore.dev>
-In-Reply-To: <429835.rc2433589494@nixpkgs.nixlore.dev>
-References: <429835@nixpkgs.nixlore.dev> <429835.rc2433589494@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: Fails to rebuild if system user (PID < 1000) is logged in over SSH
+Date: Mon, 20 Oct 2025 16:50:22 +0000
+Message-ID: <429884.c3422935641@nixpkgs.nixlore.dev>
+In-Reply-To: <429884@nixpkgs.nixlore.dev>
+References: <429884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429835#discussion_r2436331431
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429884#issuecomment-3422935641
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/garak/default.nix b/pkgs/development/python-modules/garak/default.nix
-> @@ -0,0 +1,350 @@
-> [...]
-> +    "test_dart_hallucinated_package"
-> +    "test_perl_known_package"
-> +    "test_perl_hallucinated_package"
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-
-Any idea why `writableTmpDirAsHomeHook` isn't resulting in a valid `$HOME` dir?
-It's in both `nativeInstallCheckInputs` and `nativeCheckInputs`
-
-If the hook ran it should be `"$NIX_BUILD_TOP/.home"` & the python lib
-
-https://github.com/NVIDIA/garak/blob/main/garak/_config.py#L20-L24
-
-The python lib does fall back to "$HOME/.config" AFAIK
+Despite my best attempts, I can't seem to reproduce this issue reliably.
