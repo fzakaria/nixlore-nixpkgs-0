@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 20 Oct 2025 07:40:23 +0000
-Message-ID: <444721.c3420933711@nixpkgs.nixlore.dev>
-In-Reply-To: <444721@nixpkgs.nixlore.dev>
-References: <444721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pypiserver: 2.3.2 -> 2.4.0
+Date: Mon, 20 Oct 2025 13:27:45 +0000
+Message-ID: <444961.c3422068152@nixpkgs.nixlore.dev>
+In-Reply-To: <444961@nixpkgs.nixlore.dev>
+References: <444961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3420933711
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444961#issuecomment-3422068152
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry.  That's normal and won't be a problem.  Feel free to follow e.g. https://nixpk.gs/pr-tracker.html?pr=445802 or PR https://github.com/NixOS/nixpkgs/pull/449539
+I believe the `legacy-cgi` package needs to be added as a dependency for newer Python versions
