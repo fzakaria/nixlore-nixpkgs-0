@@ -1,49 +1,55 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/45] fetchDenoDeps: automatic e2e test invalidation on source change
-Date: Mon, 20 Oct 2025 16:53:18 +0000
-Message-ID: <453904.patch.501a6ba92ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/45] fetchDenoDeps: fix doc headings
+Date: Mon, 20 Oct 2025 16:53:19 +0000
+Message-ID: <453904.patch.787f87628ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <453904@nixpkgs.nixlore.dev>
 References: <453904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/501a6ba92ac4474aad6cd8c42d964ac853682be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/787f87628ef80441e0de1cc15d4b7c6c83a61020
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fetchDenoDeps-e2e-tests/default.nix              | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ doc/languages-frameworks/javascript.section.md |  2 +-
+ doc/redirects.json                             | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
-index 920c6bd39119..c98fff3aa90a 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-e2e-tests/default.nix
-@@ -1,18 +1,22 @@
--{ fetchDenoDeps }:
-+{ fetchDenoDeps, fetch-deno-deps-scripts }:
-+let
-+  # to invalidate tests when source changed
-+  fetcherSrc = "${fetch-deno-deps-scripts.deno}";
-+in
- {
-   fetchDenoDeps-e2e-tests = {
-     just-jsr-linux = fetchDenoDeps {
--      name = "test-deno-fetch";
-+      name = "test-deno-fetch-${fetcherSrc}";
-       denoLock = ./just-jsr/deno.lock;
-       hash = "sha256-e3PiKCDZo6b+4BsS087cvKwxpSDu2RD5fkhxOLt89uE=";
-     };
-     with-https-linux = fetchDenoDeps {
--      name = "test-deno-fetch";
-+      name = "test-deno-fetch-${fetcherSrc}";
-       denoLock = ./with-https/deno.lock;
-       hash = "sha256-vhM+WIH28FA+W3wW496UZ+vxWkOK7c9Xlk9t8fMAXco=";
-     };
-     with-https-and-npm-linux = fetchDenoDeps {
--      name = "test-deno-fetch";
-+      name = "test-deno-fetch-${fetcherSrc}";
-       denoLock = ./with-https-and-npm/deno.lock;
-       hash = "sha256-AeGnHTQHIiK8DbITmUPMqRpfyrEplSYfgrgvXQqRCXg=";
-     };
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 929b281bcb7f..b6386301493d 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -913,7 +913,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+ `fetchDenoDeps` allows you to create a derivation containing all dependencies needed to run a [Deno](https://deno.com/) package.
+ 
+-### Usage
++### Usage {#javascript-fetchDenoDeps-usage}
+ 
+ 1. Define the derivation for the dependencies like this:
+ 
+diff --git a/doc/redirects.json b/doc/redirects.json
+index b4cec3d403eb..f3a4ebacfa50 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -3384,6 +3384,18 @@
+   "javascript-buildNpmPackage-importNpmLock.buildNodeModules": [
+     "index.html#javascript-buildNpmPackage-importNpmLock.buildNodeModules"
+   ],
++  "javascript-fetchDenoDeps": [
++    "index.html#javascript-fetchDenoDeps"
++  ],
++  "javascript-fetchDenoDeps-usage": [
++    "index.html#javascript-fetchDenoDeps-usage"
++  ],
++  "javascript-fetchDenoDeps-missing-deno-features": [
++    "index.html#javascript-fetchDenoDeps-missing-deno-features"
++  ],
++  "javascript-fetchDenoDeps-missing-deno-features-type-files": [
++    "index.html#javascript-fetchDenoDeps-missing-deno-features-type-files"
++  ],
+   "javascript-corepack": [
+     "index.html#javascript-corepack"
+   ],
