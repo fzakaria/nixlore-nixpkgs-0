@@ -1,24 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-json: 0.20.0 -> 0.21.0
-Date: Mon, 20 Oct 2025 17:00:47 +0000
-Message-ID: <453857.c3422982781@nixpkgs.nixlore.dev>
-In-Reply-To: <453857@nixpkgs.nixlore.dev>
-References: <453857@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22.0.0?= =?utf-8?q?-unstable-2025-10-12_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 20 Oct 2025 17:01:01 +0000
+Message-ID: <453907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453857#issuecomment-3422982781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453907
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.05`, triggered by a label in #453712.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-453857-to-release-25.05 origin/release-25.05
-cd .worktree/backport-453857-to-release-25.05
-git switch --create backport-453857-to-release-25.05
-git cherry-pick -x cd6bc56474d8334801f4d6322afb8a17bc5bc2d6
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/453907
+base-commit: e755547441a0413942a37692f7bf7fc6315bb7f6
