@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Mon, 20 Oct 2025 18:08:56 +0000
-Message-ID: <450864.r3357448586@nixpkgs.nixlore.dev>
-In-Reply-To: <450864@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solvespace: fix cmake4 requiring a minimum version
+Date: Mon, 20 Oct 2025 19:54:45 +0000
+Message-ID: <450608.c3423516593@nixpkgs.nixlore.dev>
+In-Reply-To: <450608@nixpkgs.nixlore.dev>
+References: <450608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#pullrequestreview-3357448586
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450608#issuecomment-3423516593
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocking until https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2422679485 is figured out. I will open a PR for a policy later.
+- https://github.com/NixOS/nixpkgs/issues/445447
