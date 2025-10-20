@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 8.3.3 -> 8.3.4
-Date: Mon, 20 Oct 2025 11:26:56 +0000
-Message-ID: <453368.c3421677007@nixpkgs.nixlore.dev>
-In-Reply-To: <453368@nixpkgs.nixlore.dev>
-References: <453368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siril: 1.2.6 -> 1.4.0-beta4
+Date: Mon, 20 Oct 2025 11:27:58 +0000
+Message-ID: <453513.c3421679974@nixpkgs.nixlore.dev>
+In-Reply-To: <453513@nixpkgs.nixlore.dev>
+References: <453513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453368#issuecomment-3421677007
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453513#issuecomment-3421679974
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #453830
+No worries, I did not see the update request and could have linked it there at least.
