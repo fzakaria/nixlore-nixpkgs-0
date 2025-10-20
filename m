@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winboat: init at 0.8.7
-Date: Mon, 20 Oct 2025 18:40:46 +0000
-Message-ID: <451068.merged.1760985646@nixpkgs.nixlore.dev>
-In-Reply-To: <451068@nixpkgs.nixlore.dev>
-References: <451068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onscripter: init at 20230825
+Date: Mon, 20 Oct 2025 19:26:26 +0000
+Message-ID: <451514.rc2445903797@nixpkgs.nixlore.dev>
+In-Reply-To: <451514.patch.c49d51b8232e@nixpkgs.nixlore.dev>
+References: <451514@nixpkgs.nixlore.dev> <451514.patch.c49d51b8232e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451068
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451514#discussion_r2445903797
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43cf7510a6d0ac5ac7763c1057fc2798d44c0ff4.
+> diff --git a/pkgs/by-name/on/onscripter/package.nix b/pkgs/by-name/on/onscripter/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +        ++ lib.optionals isDarwin [
+> +          "${lib.getDev freetype}/bin/freetype-config"
+> +        ];
+> +      in
+> +      runCommand "onscripter-host-deps" { } ''
+> +        mkdir -p $out/bin
+> +        ln -s ${lib.escapeShellArgs commands} $out/bin
+> +      ''
+
+I think this should technically be `buildPackages.runCommand`, but it shouldn’t make a difference in practice.
