@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 3.4.2 -> 3.5.0
-Date: Mon, 20 Oct 2025 11:26:47 +0000
-Message-ID: <453574.r3356129557@nixpkgs.nixlore.dev>
-In-Reply-To: <453574@nixpkgs.nixlore.dev>
-References: <453574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.9.5 -> 2025.10
+Date: Mon, 20 Oct 2025 11:27:49 +0000
+Message-ID: <453686.merged.1760959669@nixpkgs.nixlore.dev>
+In-Reply-To: <453686@nixpkgs.nixlore.dev>
+References: <453686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453574#pullrequestreview-3356129557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453686
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as d0cdaf8fc955dd513f39121a7f853ea1c2ba2179.
