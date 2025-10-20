@@ -1,27 +1,27 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karing: init at 1.2.5.880
-Date: Mon, 20 Oct 2025 22:33:30 +0000
-Message-ID: <453818.rc2446278279@nixpkgs.nixlore.dev>
-In-Reply-To: <453818.rc2445104345@nixpkgs.nixlore.dev>
-References: <453818@nixpkgs.nixlore.dev> <453818.rc2445104345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init dependencies
+Date: Mon, 20 Oct 2025 22:33:31 +0000
+Message-ID: <453976.rc2446278299@nixpkgs.nixlore.dev>
+In-Reply-To: <453976.patch.d8d3f6cabde8@nixpkgs.nixlore.dev>
+References: <453976@nixpkgs.nixlore.dev> <453976.patch.d8d3f6cabde8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453818#discussion_r2446278279
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#discussion_r2446278299
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karing/package.nix b/pkgs/by-name/ka/karing/package.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/development/python-modules/troi/default.nix b/pkgs/development/python-modules/troi/default.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +    homepage = "https://github.com/KaringX/karing";
-> +    license = with lib.licenses; [
-> +      gpl3Plus
-> +      unfree
-> +    ];
-> +    mainProgram = "karing";
-> +    maintainers = with lib.maintainers; [ qzylinra ];
-> +    platforms = [ "x86_64-linux" ];
+> +    setuptools
+> +    setuptools-scm
+> +  ];
+> +
+> +  pythonRelaxDeps = [ "mutagen" ];
+> +  pythonRemoveDeps = [
+> +    # It's not used anywhere in the code
+> +    "countryinfo"
 
-OK
+Please open an upstream issue.
