@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/54] linux/common-config: enable CDEV and NOIOMMU for VFIO (#452951)
-Date: Mon, 20 Oct 2025 06:56:50 +0000
-Message-ID: <453748.patch.8eb7aeced952@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/54] Merge master into staging-nixos
+Date: Mon, 20 Oct 2025 06:56:51 +0000
+Message-ID: <453748.patch.ff7c264dc226@nixpkgs.nixlore.dev>
 In-Reply-To: <453748@nixpkgs.nixlore.dev>
 References: <453748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453748/commits/8eb7aeced95298a0e65071fe3dac070878300e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453748/commits/ff7c264dc22627e42783ecd8a257ba8427f639f8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8eb7aeced95298a0e65071fe3dac070878300e91 is a merge and has no patch of its own.]
+[nixlore: commit ff7c264dc22627e42783ecd8a257ba8427f639f8 is a merge and has no patch of its own.]
