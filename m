@@ -1,60 +1,49 @@
-From: "PlushIrony" <PlushIrony@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_mpris-timer_2.1.1_=E2=86=92_2.2.1?=
-Date: Mon, 20 Oct 2025 01:21:46 +0000
-Message-ID: <453674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsuspender: fix build with cmake4
+Date: Mon, 20 Oct 2025 01:22:39 +0000
+Message-ID: <453672.c3420195620@nixpkgs.nixlore.dev>
+In-Reply-To: <453672@nixpkgs.nixlore.dev>
+References: <453672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453674
-X-GitHub-Login: PlushIrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453672#issuecomment-3420195620
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 453672`
+Commit: [`a0a29aaac4ffaba555ddc7f13ff15dbc56372213`](https://github.com/NixOS/nixpkgs/commit/a0a29aaac4ffaba555ddc7f13ff15dbc56372213) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0a29aaac4ffaba555ddc7f13ff15dbc56372213..pull/453672/head))
+Merge: [`8075cecbf99eaeecda957a668f3891126076b744`](https://github.com/NixOS/nixpkgs/commit/8075cecbf99eaeecda957a668f3891126076b744)
 
-mpris-timer
-
-### Upstream version
-
-2.2.1
-
-### Nixpkgs version
-
-2.1.1
-
-### Changelog
-
-https://github.com/efogdev/mpris-timer/releases/tag/2.2.1
-
-### Additional context
-
-I don't know about other people, but for me, the current version of the package crashes on launch due to a bug that should be patched in this version. 
-
-### Notify maintainers
-
-@Stunkymonkey, @getchoo 
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18639077654
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 3 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- xsuspender
+- xsuspender.doc
+- xsuspender.man
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/453674
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- xsuspender
+- xsuspender.doc
+- xsuspender.man
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
