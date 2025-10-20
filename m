@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sshwifty: update to 0.4.1 and fix updateScript
-Date: Mon, 20 Oct 2025 13:47:56 +0000
-Message-ID: <449841.merged.1760968076@nixpkgs.nixlore.dev>
-In-Reply-To: <449841@nixpkgs.nixlore.dev>
-References: <449841@nixpkgs.nixlore.dev>
+Subject: Re: Nixos no longer boots since kernel 6.17
+Date: Mon, 20 Oct 2025 13:59:56 +0000
+Message-ID: <449939.c3422188034@nixpkgs.nixlore.dev>
+In-Reply-To: <449939@nixpkgs.nixlore.dev>
+References: <449939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3422188034
+X-GitHub-Login: mhkarimi1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 254f2523a7e842ef33dfc8a594bcabafc8bf8dc9.
+It is interesting that testing (`6.18.0-rc2`) is working
