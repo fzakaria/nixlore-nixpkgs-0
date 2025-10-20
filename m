@@ -1,21 +1,27 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "gshipunov" <gshipunov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdsf: add shell completions
-Date: Mon, 20 Oct 2025 15:33:10 +0000
-Message-ID: <453880.c3422614095@nixpkgs.nixlore.dev>
-In-Reply-To: <453880@nixpkgs.nixlore.dev>
-References: <453880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimon-ng: fix build with cmake4
+Date: Mon, 20 Oct 2025 15:36:02 +0000
+Message-ID: <453890.c3422623676@nixpkgs.nixlore.dev>
+In-Reply-To: <453890@nixpkgs.nixlore.dev>
+References: <453890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453880#issuecomment-3422614095
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453890#issuecomment-3422623676
+X-GitHub-Login: gshipunov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
+## `nixpkgs-review` result
 
-I don't know why CI failed.  
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I tried to 'force-pushed' to run CI again but not work.
+Command: `nixpkgs-review pr 453890`
+Commit: `d81da59b334287de21cf11eb3bf6a420716db506`
 
-`Nixpkgs-review` tells me there is no problem.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- multimon-ng
