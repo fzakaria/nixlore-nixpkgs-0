@@ -1,33 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.eugleo.magic-racket: 0.7.0 -> 0.8.0
-Date: Mon, 20 Oct 2025 07:52:54 +0000
-Message-ID: <453774.patch.5eecc693f5ec@nixpkgs.nixlore.dev>
-In-Reply-To: <453774@nixpkgs.nixlore.dev>
-References: <453774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lincity-ng: 2.13.1 -> 2.14.2
+Date: Mon, 20 Oct 2025 07:55:45 +0000
+Message-ID: <453770.c3420965586@nixpkgs.nixlore.dev>
+In-Reply-To: <453770@nixpkgs.nixlore.dev>
+References: <453770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453774/commits/5eecc693f5ec876f6c3ee28825334ee27ae2eea8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453770#issuecomment-3420965586
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/eugleo.magic-racket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/eugleo.magic-racket/default.nix b/pkgs/applications/editors/vscode/extensions/eugleo.magic-racket/default.nix
-index f03ccea78b82..27974e7a23fc 100644
---- a/pkgs/applications/editors/vscode/extensions/eugleo.magic-racket/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/eugleo.magic-racket/default.nix
-@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "magic-racket";
-     publisher = "evzen-wybitul";
--    version = "0.7.0";
--    hash = "sha256-8q2H9VPmdIAh4VmtGjIAwUfpr1P7+zmDLGiyCNbAXBU=";
-+    version = "0.8.0";
-+    hash = "sha256-yWmJFLXktsJDEDwHO8ZCXQBTw8j5bOv6TXEOO/V8mZs=";
-   };
-   nativeBuildInputs = [
-     jq
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 453770`
+Commit: [`b1144748e95e3e8b1bf54cd3ba1e082a0a58d8e5`](https://github.com/NixOS/nixpkgs/commit/b1144748e95e3e8b1bf54cd3ba1e082a0a58d8e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1144748e95e3e8b1bf54cd3ba1e082a0a58d8e5..pull/453770/head))
+Merge: [`f451080308cfde7701eec75671476c8c8ce6a593`](https://github.com/NixOS/nixpkgs/commit/f451080308cfde7701eec75671476c8c8ce6a593)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18645758348
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lincity-ng
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lincity-ng
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
