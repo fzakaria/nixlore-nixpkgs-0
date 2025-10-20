@@ -1,18 +1,29 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harper: 0.65.0 -> 0.68.0
-Date: Mon, 20 Oct 2025 09:27:07 +0000
-Message-ID: <447791.c3421215800@nixpkgs.nixlore.dev>
-In-Reply-To: <447791@nixpkgs.nixlore.dev>
-References: <447791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] duckmarines: build from source, add love 11 support, move to by-name, fix license
+Date: Mon, 20 Oct 2025 12:47:55 +0000
+Message-ID: <447796.rc2444915214@nixpkgs.nixlore.dev>
+In-Reply-To: <447796.rc2443395511@nixpkgs.nixlore.dev>
+References: <447796@nixpkgs.nixlore.dev> <447796.rc2443395511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447791#issuecomment-3421215800
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796#discussion_r2444915214
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, exactly. Because the vscode extension uses the harper binary, I have tied the two together. In hindsight I am not sure if this is the best idea, if anybody has any ideas on how to improve this feel free to tell me!
+> diff --git a/pkgs/by-name/du/duckmarines/love-11-support.patch b/pkgs/by-name/du/duckmarines/love-11-support.patch
+> @@ -0,0 +1,842 @@
+> [...]
+> +Date: Sat, 1 Jun 2019 00:39:11 +0100
+> +Subject: [PATCH 1/4] updated setColor and getInfo
+> +
+> +---
+> + conf.lua                           |   2 +-
+> + configuration.lua                  |   2 +-
+> + main.lua                           |   2 +-
+> + menu.lua                           |  10 +++++-----
 
-
-I think that's valid. It's how we do it for tinymist as well.
+merging a 800 lines patch for such a niche software seems wrong. It hasn't been merged since 2019, last commit is 9 years old.I think we:
+a) either drop the game
+b) can fetch the patch directly from github, it will live in the nix cache. If the PR gets merged than we can update the derivation.
