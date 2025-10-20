@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-network-connectivity: 2.10.0 -> 2.11.0
-Date: Mon, 20 Oct 2025 23:18:14 +0000
-Message-ID: <454021.patch.fbe7517d6ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <454021@nixpkgs.nixlore.dev>
-References: <454021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stacer: fix cmake 4 build, modernize, move to by-name
+Date: Mon, 20 Oct 2025 23:22:03 +0000
+Message-ID: <454007.r3358207372@nixpkgs.nixlore.dev>
+In-Reply-To: <454007@nixpkgs.nixlore.dev>
+References: <454007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454021/commits/fbe7517d6ef6e6d94fff63aa221932d9ac810a0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454007#pullrequestreview-3358207372
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-network-connectivity/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-index ee8d07c264bb..f56cc87aea13 100644
---- a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-network-connectivity";
--  version = "2.10.0";
-+  version = "2.11.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "google_cloud_network_connectivity";
--    hash = "sha256-wbznAUjwh57xuvuLWOrk1eXvxuDE+wWh6Cx3oQI8dqE=";
-+    hash = "sha256-PBqFMVGTn7si4UgAc4zk/97M9mWSnVJMX9gZk0eXpSY=";
-   };
- 
-   build-system = [ setuptools ];
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
