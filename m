@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.sail: 0.19.1 -> 0.20
-Date: Mon, 20 Oct 2025 06:38:33 +0000
-Message-ID: <451775.merged.1760942313@nixpkgs.nixlore.dev>
-In-Reply-To: <451775@nixpkgs.nixlore.dev>
-References: <451775@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.goland: Pop-up Dialogs Not Rendering (UI Freeze) in version `2025.2.2`
+Date: Mon, 20 Oct 2025 07:03:35 +0000
+Message-ID: <451918.c3420835851@nixpkgs.nixlore.dev>
+In-Reply-To: <451918@nixpkgs.nixlore.dev>
+References: <451918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451775
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451918#issuecomment-3420835851
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aba5cb3d22fd6a77210e0a02798d50b42dd4a928.
+Latest update resolved the issue for everyone?
