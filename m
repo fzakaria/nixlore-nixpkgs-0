@@ -1,55 +1,71 @@
-From: "whitespire" <whitespire@users.noreply.github.com>
+From: "Whitespire" <whitespire@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: drop 1.31, add 1.34, 1.33.0 -> 1.33.1, set default 1.34
-Date: Mon, 20 Oct 2025 11:26:30 +0000
-Message-ID: <453829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: drop 1.31, add 1.34, 1.33.0 -> 1.33.1, default 1.34
+Date: Mon, 20 Oct 2025 11:26:31 +0000
+Message-ID: <453829.patch.23c6cd989677@nixpkgs.nixlore.dev>
+In-Reply-To: <453829@nixpkgs.nixlore.dev>
+References: <453829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453829/commits/23c6cd98967713e4ff0c8a59c425eee560cf5b5c
 X-GitHub-Login: whitespire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating kOps package due to a new major release. Also taking the chance to update the previous version to latest minor release.  Assuming this goes to 25.11 still.
-https://github.com/kubernetes/kops/releases/tag/v1.34.0
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/cluster/kops/default.nix          | 16 ++++++++--------
+ pkgs/top-level/all-packages.nix                  |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453829
-base-commit: 4df684f1454215cdd30d33d82eff5762ec302339
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 2e08c978fd39..df9ac45c44de 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -70,12 +70,6 @@ in
+ rec {
+   mkKops = generic;
+ 
+-  kops_1_31 = mkKops rec {
+-    version = "1.31.0";
+-    sha256 = "sha256-q9megrNXXKJ/YqP/fjPHh8Oji4dPK5M3HLHa+ufwRAM=";
+-    rev = "v${version}";
+-  };
+-
+   kops_1_32 = mkKops rec {
+     version = "1.32.1";
+     sha256 = "sha256-nQKeTDajtUffPBhPrPuaJ+1XWgLDUltwDQDZHkylys4=";
+@@ -83,8 +77,14 @@ rec {
+   };
+ 
+   kops_1_33 = mkKops rec {
+-    version = "1.33.0";
+-    sha256 = "sha256-VnnKWcU83yqsKW54Q1tr99/Ln8ppMyB7GLl70rUFGDY=";
++    version = "1.33.1";
++    sha256 = "sha256-hxW6wM7TDedUdJ2mZGkseJncJaBG/AxjYCw1XdBuQK8=";
++    rev = "v${version}";
++  };
++
++  kops_1_34 = mkKops rec {
++    version = "1.34.1";
++    sha256 = "sha256-OFc6g0AYTGU8UQ/pFN59iup/m1uPm60n9ivIAqqNS1w=";
+     rev = "v${version}";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c425e76621f7..10655538dc09 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12365,11 +12365,11 @@ with pkgs;
+   # Exceptions are versions that we need to keep to allow upgrades from older NixOS releases
+   inherit (callPackage ../applications/networking/cluster/kops { })
+     mkKops
+-    kops_1_31
+     kops_1_32
+     kops_1_33
++    kops_1_34
+     ;
+-  kops = kops_1_33;
++  kops = kops_1_34;
+ 
+   lilypond-unstable-with-fonts = lilypond-with-fonts.override {
+     lilypond = lilypond-unstable;
