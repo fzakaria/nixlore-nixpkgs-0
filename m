@@ -1,193 +1,243 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/45] fetchDenoDeps: rename prefn to setupfn and cleanupfn to teardownfn
-Date: Mon, 20 Oct 2025 16:53:10 +0000
-Message-ID: <453904.patch.2fad0811777d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/45] fetchDenoDeps: rename more cli args in integration tests
+Date: Mon, 20 Oct 2025 16:53:11 +0000
+Message-ID: <453904.patch.a4a48e7fa094@nixpkgs.nixlore.dev>
 In-Reply-To: <453904@nixpkgs.nixlore.dev>
 References: <453904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/2fad0811777d9ddd4481f271dddecd72e0229076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904/commits/a4a48e7fa09434f42a028ee4ffd663ce1f41d175
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/fetcher.test.ts                          | 14 +++++++-------
- .../src/fileStructureTransformerNpm.test.ts      |  8 ++++----
- .../src/fileStructureTransformerVendor.test.ts   |  2 +-
- .../src/types.d.ts                               |  5 +++--
- .../fetchDenoDeps-integration-tests/src/utils.ts | 16 ++++++++--------
- 5 files changed, 23 insertions(+), 22 deletions(-)
+ .../src/fetcher.test.ts                       | 75 +++++++++++--------
+ 1 file changed, 43 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts
-index 0bb655f30e7e..45d86ccc1edc 100644
+index 45d86ccc1edc..c2e85613b2bb 100644
 --- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts
 +++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fetcher.test.ts
-@@ -1,5 +1,5 @@
- import { argsToCommand, assertEq, dec, runTests } from "./utils.ts";
--import { Fixture, PreFn, Test, Vars, VirtualFS } from "./types.d.ts";
-+import { Fixture, SetupFn, Test, Vars, VirtualFS } from "./types.d.ts";
- 
- type FetcherFixture = {
-   inJsrJsonContent: string;
-@@ -21,7 +21,7 @@ type ServerConfig = {
- 
- function startMockServer(
-   serverConfig: ServerConfig,
--): PreFn {
-+): SetupFn {
-   return async () => {
-     await Deno.mkdir(serverConfig.root, { recursive: true });
-     const command = argsToCommand([
-@@ -36,8 +36,8 @@ function startMockServer(
-     console.log("starting server");
-     const p = command.spawn();
-     p.stdin.close();
--    const cleanupFn = async () => {
--      console.log("cleanup server");
-+    const teardownFn = async () => {
-+      console.log("teardown server");
-       p.kill();
- 
-       const { code, stdout, stderr } = await p.output();
-@@ -45,9 +45,9 @@ function startMockServer(
-       console.log(dec.decode(stderr));
-       // assertEq(code, 0);
- 
--      console.log("cleanup server done");
-+      console.log("teardown server done");
-     };
--    return cleanupFn;
-+    return teardownFn;
-   };
- }
- 
-@@ -59,7 +59,7 @@ const serverConfig = {
- 
- const PLACEHOLDER = "$DOMAIN$";
- 
--function fixtureFrom(f: FetcherFixture): { fixture: Fixture; preFn: PreFn } {
-+function fixtureFrom(f: FetcherFixture): { fixture: Fixture; preFn: SetupFn } {
-   return {
-     fixture: _fixtureFrom(f, serverConfig),
-     preFn: startMockServer(serverConfig),
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts
-index f2cd137bf5ee..91a0fc9b383f 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerNpm.test.ts
-@@ -8,7 +8,7 @@ import {
- import {
-   Fixture,
-   NestedVirtualFS,
--  PreFn,
-+  SetupFn,
-   Test,
-   Vars,
-   VirtualFile,
-@@ -52,7 +52,7 @@ async function toArchive(
-   assertEq(code, 0, "archiving failed");
- }
- 
--function createArchives(f: FileStructureTransformerFixture): PreFn {
-+function createArchives(f: FileStructureTransformerFixture): SetupFn {
-   return async () => {
-     await Promise.all(
-       Object.entries(f.inFetchedFilesFS).map(([path, archiveFS]) =>
-@@ -64,10 +64,10 @@ function createArchives(f: FileStructureTransformerFixture): PreFn {
- 
- function fixtureFrom(
-   f: FileStructureTransformerFixture,
--): { fixture: Fixture; preFn: PreFn } {
-+): { fixture: Fixture; setupFn: SetupFn } {
-   return {
-     fixture: _fixtureFrom(f),
--    preFn: createArchives(f),
-+    setupFn: createArchives(f),
-   };
- }
- 
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts
-index ec7d64f8fd22..9e7a7de17ab2 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/fileStructureTransformerVendor.test.ts
-@@ -9,7 +9,7 @@ import {
- import {
-   Fixture,
-   NestedVirtualFS,
--  PreFn,
-+  SetupFn,
-   Test,
-   Vars,
-   VirtualFile,
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/types.d.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/types.d.ts
-index 16eee4165be5..76cc860d2cbf 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/types.d.ts
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/types.d.ts
-@@ -26,11 +26,12 @@ export type Fixture = {
-     };
-   };
- };
--export type PreFn = () => Promise<(() => Promise<void>) | void>;
-+export type TeardownFn = () => Promise<void>;
-+export type SetupFn = () => Promise<TeardownFn | void>;
- export type Test = {
-   name: string;
-   fixture: Fixture;
--  preFn?: PreFn;
-+  setupFn?: SetupFn;
- };
- export type VirtualFS = Record<string, string>;
- export type NestedVirtualFS = Record<string, VirtualFS>;
-diff --git a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/utils.ts b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/utils.ts
-index c329c537b751..b6d05a77dc1b 100644
---- a/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/utils.ts
-+++ b/pkgs/test/build-deno-package/fetchDenoDeps-integration-tests/src/utils.ts
-@@ -1,4 +1,4 @@
--import { Args, Fixture, Test, VirtualFile } from "./types.d.ts";
-+import { Args, Fixture, SetupFn, TeardownFn, Test, VirtualFile } from "./types.d.ts";
- 
- export const globalPathPrefix = "./testFolder";
- 
-@@ -137,7 +137,7 @@ export function assertEq(a: any, b: any, msg?: string) {
- 
- async function runTest(
-   f: Fixture,
--  preFn?: () => Promise<(() => Promise<void>) | void>,
-+  setupFn?: SetupFn,
- ) {
-   try {
-     await Deno.remove("testFolder", { recursive: true });
-@@ -145,9 +145,9 @@ async function runTest(
+@@ -6,7 +6,8 @@ type FetcherFixture = {
+   inNpmJsonContent: string;
+   inHttpsJsonContent: string;
+   inServerFS: VirtualFS;
+-  outVendoredJsonContent: string;
++  outJsrJsonContent: string;
++  outHttpsJsonContent: string;
+   outNpmJsonContent: string;
+   outFetchedFilesFS: VirtualFS;
+   outStdout?: string;
+@@ -73,8 +74,9 @@ function checkOutFetchedFilesFs(f: FetcherFixture) {
+     );
    }
-   await Deno.mkdir("testFolder", { recursive: true });
-   Deno.chdir("testFolder");
--  let cleanupFn: (() => Promise<void>) | void = async () => {};
--  if (preFn !== undefined) {
--    cleanupFn = await preFn();
-+  let teardownFn: TeardownFn | void = async () => {};
-+  if (setupFn !== undefined) {
-+    teardownFn = await setupFn();
-   }
+   const fetchedFilesFsExpected = [
++    ...getOutPaths(f.outJsrJsonContent),
++    ...getOutPaths(f.outHttpsJsonContent),
+     ...getOutPaths(f.outNpmJsonContent),
+-    ...getOutPaths(f.outVendoredJsonContent),
+   ].sort();
+   const fetchedFilesFsFromFixture = Object.keys(f.outFetchedFilesFS).sort();
+   assertEq(
+@@ -96,7 +98,8 @@ function replacePlaceholder(
+     inJsrJsonContent: doReplace(f.inJsrJsonContent),
+     inNpmJsonContent: doReplace(f.inNpmJsonContent),
+     inHttpsJsonContent: doReplace(f.inHttpsJsonContent),
+-    outVendoredJsonContent: doReplace(f.outVendoredJsonContent),
++    outJsrJsonContent: doReplace(f.outJsrJsonContent),
++    outHttpsJsonContent: doReplace(f.outHttpsJsonContent),
+     outNpmJsonContent: doReplace(f.outNpmJsonContent),
+     outStdout: doReplace(f.outStdout || ""),
+     outStderr: doReplace(f.outStderr || ""),
+@@ -116,8 +119,6 @@ function _fixtureFrom(f: FetcherFixture, serverConfig: ServerConfig): Fixture {
+     "in-path-npm": "./npm.json",
+     "in-path-https": "./https.json",
+     "in-jsr-registry-url": actualDomain,
+-    "out-path-vendored": "./vendor.json",
+-    "out-path-npm": "./npm.json",
+     "out-path-prefix": "./out",
+   };
  
-   try {
-@@ -192,8 +192,8 @@ async function runTest(
-       await fancyDiff(actual, expected);
-     }));
-   } finally {
--    if (cleanupFn) {
--      await cleanupFn();
-+    if (teardownFn) {
-+      await teardownFn();
+@@ -127,7 +128,8 @@ function _fixtureFrom(f: FetcherFixture, serverConfig: ServerConfig): Fixture {
+     inJsrJsonContent,
+     inNpmJsonContent,
+     inHttpsJsonContent,
+-    outVendoredJsonContent,
++    outJsrJsonContent,
++    outHttpsJsonContent,
+     outNpmJsonContent,
+     outStdout,
+     outStderr,
+@@ -137,34 +139,30 @@ function _fixtureFrom(f: FetcherFixture, serverConfig: ServerConfig): Fixture {
+     inputs: {
+       args: [
+         bin,
+-        "--in-path-jsr",
+-        vars["in-path-jsr"],
+-        "--in-path-npm",
+-        vars["in-path-npm"],
+-        "--in-path-https",
+-        vars["in-path-https"],
+-        "--in-jsr-registry-url",
+-        vars["in-jsr-registry-url"],
+-        "--out-path-vendored",
+-        vars["out-path-vendored"],
+-        "--out-path-npm",
+-        vars["out-path-npm"],
++        "--common-lock-jsr-path",
++        vars["common-lock-jsr-path"],
++        "--common-lock-https-path",
++        vars["common-lock-https-path"],
++        "--common-lock-npm-path",
++        vars["common-lock-npm-path"],
++        "--jsr-registry-url",
++        vars["jsr-registry-url"],
+         "--out-path-prefix",
+         vars["out-path-prefix"],
+       ],
+       files: [
+         {
+-          path: vars["in-path-jsr"],
++          path: vars["common-lock-jsr-path"],
+           isReal: false,
+           content: inJsrJsonContent,
+         },
+         {
+-          path: vars["in-path-npm"],
++          path: vars["common-lock-npm-path"],
+           isReal: false,
+           content: inNpmJsonContent,
+         },
+         {
+-          path: vars["in-path-https"],
++          path: vars["common-lock-https-path"],
+           isReal: false,
+           content: inHttpsJsonContent,
+         },
+@@ -179,15 +177,20 @@ function _fixtureFrom(f: FetcherFixture, serverConfig: ServerConfig): Fixture {
+       files: {
+         expected: [
+           {
+-            path: `${vars["out-path-prefix"]}/${vars["out-path-npm"]}`,
++            path: `${vars["out-path-prefix"]}/jsr.json}`,
++            isReal: false,
++            content: JSON.stringify(JSON.parse(outJsrJsonContent), null, 2),
++          },
++          {
++            path: `${vars["out-path-prefix"]}/npm.json}`,
+             isReal: false,
+             content: JSON.stringify(JSON.parse(outNpmJsonContent), null, 2),
+           },
+           {
+-            path: `${vars["out-path-prefix"]}/${vars["out-path-vendored"]}`,
++            path: `${vars["out-path-prefix"]}/https.json}`,
+             isReal: false,
+             content: JSON.stringify(
+-              JSON.parse(outVendoredJsonContent),
++              JSON.parse(outHttpsJsonContent),
+               null,
+               2,
+             ),
+@@ -216,7 +219,8 @@ const lockfileTransformerTests: Array<Test> = [
+       inNpmJsonContent: `[]`,
+       inHttpsJsonContent: `[]`,
+       inServerFS: {},
+-      outVendoredJsonContent: `[]`,
++      outJsrJsonContent: `[]`,
++      outHttpsJsonContent: `[]`,
+       outNpmJsonContent: `[]`,
+       outFetchedFilesFS: {},
+     }),
+@@ -238,7 +242,8 @@ const lockfileTransformerTests: Array<Test> = [
+ }
+ ]`,
+       inServerFS: { "file1": "file1_content" },
+-      outVendoredJsonContent: `
++      outJsrJsonContent: `[]`,
++      outHttpsJsonContent: `
+ [
+   {
+     "url": "${PLACEHOLDER}/file1",
+@@ -277,7 +282,8 @@ const lockfileTransformerTests: Array<Test> = [
+ }
+ ]`,
+       inServerFS: { "file2": "file2_content" },
+-      outVendoredJsonContent: `
++      outJsrJsonContent: `[]`,
++      outHttpsJsonContent: `
+ [
+   {
+     "url": "original_url",
+@@ -340,7 +346,8 @@ const lockfileTransformerTests: Array<Test> = [
+       ]`,
+       inHttpsJsonContent: `[]`,
+       inServerFS: { "file1": "file1_content", "file2": "file2_content" },
+-      outVendoredJsonContent: `[]`,
++      outJsrJsonContent: `[]`,
++      outHttpsJsonContent: `[]`,
+       outNpmJsonContent: `
+ [
+   {
+@@ -494,7 +501,8 @@ const lockfileTransformerTests: Array<Test> = [
+       ]`,
+       inHttpsJsonContent: `[]`,
+       inServerFS: { "file1": "file1_content", "file2": "file2_content" },
+-      outVendoredJsonContent: `[]`,
++      outJsrJsonContent: `[]`,
++      outHttpsJsonContent: `[]`,
+       outNpmJsonContent: `
+ [
+   {
+@@ -630,7 +638,7 @@ const lockfileTransformerTests: Array<Test> = [
+ }`,
+         "@scope/package/version1/file2": "file2_content",
+       },
+-      outVendoredJsonContent: `
++      outJsrJsonContent: `
+ [
+   {
+     "url": "${PLACEHOLDER}/@scope/package/version1_meta.json",
+@@ -689,6 +697,7 @@ const lockfileTransformerTests: Array<Test> = [
      }
-     Deno.chdir("..");
    }
-@@ -205,7 +205,7 @@ export function runTests(
-   tests.forEach((test) => {
-     Deno.test({
-       name: test.name,
--      fn: async () => await runTest(test.fixture, test.preFn),
-+      fn: async () => await runTest(test.fixture, test.setupFn),
-     });
-   });
- }
+ ]`,
++      outHttpsJsonContent: `[]`,
+       outNpmJsonContent: `[]`,
+       outFetchedFilesFS: {
+         "ZS2orl8MomYoRTcvFcGUK8cR3iQqWPpFbe3X2n5JIJQ=": "file2_content",
+@@ -780,7 +789,7 @@ const lockfileTransformerTests: Array<Test> = [
+         "@scope/package/version1/file1": "file1_content",
+         "@scope/package/version2/file2": "file2_content",
+       },
+-      outVendoredJsonContent: `
++      outJsrJsonContent: `
+ [
+   {
+     "url": "${PLACEHOLDER}/@scope/package/version1_meta.json",
+@@ -888,6 +897,7 @@ const lockfileTransformerTests: Array<Test> = [
+     }
+   }
+ ]`,
++      outHttpsJsonContent: `[]`,
+       outNpmJsonContent: `[]`,
+       outFetchedFilesFS: {
+         "KQ5N5yM__YJBNzLFQdW_5QAD0gjbxac+y2HoBs6o0Ng=": `{
+@@ -1002,7 +1012,7 @@ const lockfileTransformerTests: Array<Test> = [
+         "@scope/package/version1/dir1/file1_1": "file1_1_content",
+         "@scope/package/version1/dir1/dir2/file2_1": "file2_1_content",
+       },
+-      outVendoredJsonContent: `[
++      outJsrJsonContent: `[
+   {
+     "url": "${PLACEHOLDER}/@scope/package/version1_meta.json",
+     "hash": "hash1",
+@@ -1155,6 +1165,7 @@ const lockfileTransformerTests: Array<Test> = [
+     }
+   }
+ ]`,
++      outHttpsJsonContent: `[]`,
+       outNpmJsonContent: `[]`,
+       outFetchedFilesFS: {
+         "e0_ikqYUmXwwhLQX9Knb8udGb06OtTa2aj70CfVldR0=": `file1_content`,
