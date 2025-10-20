@@ -1,34 +1,17 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ttwatch: fix build with cmake4
-Date: Mon, 20 Oct 2025 13:10:22 +0000
-Message-ID: <453863.patch.d9042b545e15@nixpkgs.nixlore.dev>
-In-Reply-To: <453863@nixpkgs.nixlore.dev>
-References: <453863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-json: 0.20.0 -> 0.21.0
+Date: Mon, 20 Oct 2025 13:10:36 +0000
+Message-ID: <453857.c3422005918@nixpkgs.nixlore.dev>
+In-Reply-To: <453857@nixpkgs.nixlore.dev>
+References: <453857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453863/commits/d9042b545e1539814672a9ed123cbba477e530f9
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453857#issuecomment-3422005918
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/ttwatch/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ref: https://github.com/NixOS/nixpkgs/pull/453041#issuecomment-3417760940
 
-diff --git a/pkgs/by-name/tt/ttwatch/package.nix b/pkgs/by-name/tt/ttwatch/package.nix
-index 03913b58134b..1fce9718389f 100644
---- a/pkgs/by-name/tt/ttwatch/package.nix
-+++ b/pkgs/by-name/tt/ttwatch/package.nix
-@@ -41,6 +41,11 @@ stdenv.mkDerivation {
-     chmod +x $out/bin/ttbin2mysports
-   '';
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required (VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/ryanbinns/ttwatch";
-     description = "Linux TomTom GPS Watch Utilities";
+The bot has been raising incorrect review requests recently. Will moving it to another namespace resolve this problem?
