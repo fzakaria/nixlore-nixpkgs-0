@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libreoffice-collabora
-Date: Mon, 20 Oct 2025 06:43:24 +0000
-Message-ID: <453652.c3420770975@nixpkgs.nixlore.dev>
-In-Reply-To: <453652@nixpkgs.nixlore.dev>
-References: <453652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.87.4 -> 1.0.0-test8
+Date: Mon, 20 Oct 2025 06:43:49 +0000
+Message-ID: <453719.c3420771921@nixpkgs.nixlore.dev>
+In-Reply-To: <453719@nixpkgs.nixlore.dev>
+References: <453719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453652#issuecomment-3420770975
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453719#issuecomment-3420771921
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, it seems to be at least fine on unstable. Looks like some test-disabling needs backporting, but I don't understand how the version and test-blocklist got desynced on 25.05
+This is a pre-release tag
