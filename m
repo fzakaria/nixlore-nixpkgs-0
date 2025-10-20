@@ -1,53 +1,76 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icesprog: init 1.1b
-Date: Mon, 20 Oct 2025 01:05:29 +0000
-Message-ID: <453669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icesprog: init 1.1b
+Date: Mon, 20 Oct 2025 01:05:30 +0000
+Message-ID: <453669.patch.beceaec1c104@nixpkgs.nixlore.dev>
+In-Reply-To: <453669@nixpkgs.nixlore.dev>
+References: <453669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453669/commits/beceaec1c1046bfdcf215dbaada17d5ec9183e02
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ic/icesprog/package.nix | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ic/icesprog/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/453669
-base-commit: 6fd6c247df156146991e409602a2622577efa35c
+diff --git a/pkgs/by-name/ic/icesprog/package.nix b/pkgs/by-name/ic/icesprog/package.nix
+new file mode 100644
+index 000000000000..a453534f7820
+--- /dev/null
++++ b/pkgs/by-name/ic/icesprog/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  installShellFiles,
++  gnumake,
++  pkg-config,
++  libusb1,
++  hidapi,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "icesprog";
++  version = "1.1b";
++
++  src = fetchFromGitHub {
++    owner = "wuxx";
++    repo = "icesugar";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LGmT+GEZvo0oxmr2kMfSztutnguPpNt2QJfVyBJo82w=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/tools/src";
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    gnumake
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    libusb1
++    hidapi
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    installBin icesprog
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "iCESugar FPGA flash utility";
++    mainProgram = "icesprog";
++    license = with lib.licenses; [ gpl2Only ];
++    maintainers = with lib.maintainers; [ RossComputerGuy ];
++    homepage = "https://github.com/wuxx/icesugar";
++  };
++})
