@@ -1,73 +1,83 @@
 From: "June Stepp" <git@junestepp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.pluralizer: init at 2.0.0
-Date: Mon, 20 Oct 2025 19:56:10 +0000
-Message-ID: <453976.patch.4fe56dbdfca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.requests-http-message-signatures: init at 0.3.0
+Date: Mon, 20 Oct 2025 19:56:11 +0000
+Message-ID: <453976.patch.e8d174411fa8@nixpkgs.nixlore.dev>
 In-Reply-To: <453976@nixpkgs.nixlore.dev>
 References: <453976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976/commits/4fe56dbdfca4bf58ab8a0075b87a52735abcf895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976/commits/e8d174411fa8a21aa371b99641a92b0b34dabdf5
 X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pluralizer/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pluralizer/default.nix
+ .../default.nix                               | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/requests-http-message-signatures/default.nix
 
-diff --git a/pkgs/development/python-modules/pluralizer/default.nix b/pkgs/development/python-modules/pluralizer/default.nix
+diff --git a/pkgs/development/python-modules/requests-http-message-signatures/default.nix b/pkgs/development/python-modules/requests-http-message-signatures/default.nix
 new file mode 100644
-index 000000000000..b798c810ac7e
+index 000000000000..94662782c827
 --- /dev/null
-+++ b/pkgs/development/python-modules/pluralizer/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/requests-http-message-signatures/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytestCheckHook,
++  fetchFromGitLab,
++  poetry-core,
++  cryptography,
++  requests,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pluralizer";
-+  version = "2.0.0";
++  pname = "requests-http-message-signatures";
++  version = "0.3.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "weixu365";
-+    repo = "pluralizer-py";
-+    tag = "v${version}";
-+    hash = "sha256-2m7E4cwAdmny/5R5FqaCzk8mu9so/ZCgNPBckTdIc/0=";
++  src = fetchFromGitLab {
++    domain = "dev.funkwhale.audio";
++    owner = "funkwhale";
++    repo = "requests-http-message-signatures";
++    tag = version;
++    hash = "sha256-1GObY+bF5wwgjDORUlO61bmIadK+EpZtyYGMgS9Bqzg=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [ poetry-core ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    cryptography
++    requests
++  ];
 +
-+  pythonImportsCheck = [ "pluralizer" ];
++  # Tests require network access.
++  doCheck = false;
++
++  pythonImportsCheck = [ "requests_http_message_signatures" ];
 +
 +  meta = {
-+    description = "Singularize or pluralize a given word using a pre-defined list of rules";
-+    homepage = "https://github.com/weixu365/pluralizer-py";
-+    changelog = "https://github.com/weixu365/pluralizer-py/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
++    description = "Request authentication plugin implementing IETF HTTP Message Signatures";
++    homepage = "https://dev.funkwhale.audio/funkwhale/requests-http-message-signatures";
++    changelog = "https://dev.funkwhale.audio/funkwhale/requests-http-message-signatures/-/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    teams = [ lib.teams.ngi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3714bd74ceb5..6365e5d1ab6a 100644
+index 6365e5d1ab6a..783ab5563ac1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12136,6 +12136,8 @@ self: super: with self; {
+@@ -16128,6 +16128,10 @@ self: super: with self; {
  
-   plumbum = callPackage ../development/python-modules/plumbum { };
+   requests-hawk = callPackage ../development/python-modules/requests-hawk { };
  
-+  pluralizer = callPackage ../development/python-modules/pluralizer { };
++  requests-http-message-signatures =
++    callPackage ../development/python-modules/requests-http-message-signatures
++      { };
 +
-   pluthon = callPackage ../development/python-modules/pluthon { };
+   requests-http-signature = callPackage ../development/python-modules/requests-http-signature { };
  
-   plux = callPackage ../development/python-modules/plux { };
+   requests-kerberos = callPackage ../development/python-modules/requests-kerberos { };
