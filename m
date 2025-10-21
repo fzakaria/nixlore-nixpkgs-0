@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mobile2: 0.21.1 -> 0.22.1
-Date: Tue, 21 Oct 2025 23:46:26 +0000
-Message-ID: <454392.merged.1761090386@nixpkgs.nixlore.dev>
-In-Reply-To: <454392@nixpkgs.nixlore.dev>
-References: <454392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.2.20 -> 3.2.21
+Date: Tue, 21 Oct 2025 23:48:02 +0000
+Message-ID: <454362.r3363110480@nixpkgs.nixlore.dev>
+In-Reply-To: <454362@nixpkgs.nixlore.dev>
+References: <454362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454392
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454362#pullrequestreview-3363110480
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024e11df83d6e354d7e149f05255344ada4a6e69.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
