@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
-Date: Mon, 20 Oct 2025 23:07:15 +0000
-Message-ID: <439308.c3424047693@nixpkgs.nixlore.dev>
-In-Reply-To: <439308@nixpkgs.nixlore.dev>
-References: <439308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: drop due to broken src
+Date: Tue, 21 Oct 2025 21:32:44 +0000
+Message-ID: <439158.c3429643797@nixpkgs.nixlore.dev>
+In-Reply-To: <439158@nixpkgs.nixlore.dev>
+References: <439158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#issuecomment-3424047693
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439158#issuecomment-3429643797
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2601
+should this be backported to 25.05? or are we gonna wait for the 25.11 release?
