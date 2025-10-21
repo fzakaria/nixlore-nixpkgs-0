@@ -1,17 +1,21 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-20 -> GE-Proton10-21
-Date: Tue, 21 Oct 2025 12:55:26 +0000
-Message-ID: <453983.r3360531862@nixpkgs.nixlore.dev>
-In-Reply-To: <453983@nixpkgs.nixlore.dev>
-References: <453983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: update all plugins
+Date: Tue, 21 Oct 2025 12:55:33 +0000
+Message-ID: <453928.rc2448132930@nixpkgs.nixlore.dev>
+In-Reply-To: <453928.rc2447935847@nixpkgs.nixlore.dev>
+References: <453928@nixpkgs.nixlore.dev> <453928.rc2447935847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453983#pullrequestreview-3360531862
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453928#discussion_r2448132930
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+> @@ -1,5 +1,5 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell -i python -p nix 'python3.withPackages (pp: [ pp.requests ])'
+> +#!nix-shell --pure -i python -p nix cacert nixfmt 'python3.withPackages (ps: [ ps.requests ])'
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+I think python vs python3 matters in -p flag not -i. Will change it to python3.
