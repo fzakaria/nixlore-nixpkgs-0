@@ -1,29 +1,19 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.208.5 -> 0.208.6
-Date: Tue, 21 Oct 2025 05:07:59 +0000
-Message-ID: <454055.c3424689734@nixpkgs.nixlore.dev>
-In-Reply-To: <454055@nixpkgs.nixlore.dev>
-References: <454055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno-cli: fix Darwin build
+Date: Tue, 21 Oct 2025 05:28:18 +0000
+Message-ID: <453888.r3358798640@nixpkgs.nixlore.dev>
+In-Reply-To: <453888@nixpkgs.nixlore.dev>
+References: <453888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454055#issuecomment-3424689734
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453888#pullrequestreview-3358798640
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Wfm on an m1 chip
 
-Command: `nixpkgs-review pr 454055`
-Commit: `98ccd689bd83277461372aa85dea35fa6f63f18f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
