@@ -1,46 +1,80 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taskwarrior3: 3.4.1 -> 3.4.2
-Date: Tue, 21 Oct 2025 10:37:12 +0000
-Message-ID: <454163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taskwarrior3: 3.4.1 -> 3.4.2
+Date: Tue, 21 Oct 2025 10:37:13 +0000
+Message-ID: <454163.patch.f11a23da215b@nixpkgs.nixlore.dev>
+In-Reply-To: <454163@nixpkgs.nixlore.dev>
+References: <454163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454163/commits/f11a23da215bc28bfc682460f972ba32e5d1b54e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/GothenburgBitFactory/taskwarrior/compare/v3.4.1...v3.4.2
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/GothenburgBitFactory/taskwarrior/releases/tag/v3.4.2
 ---
+ pkgs/by-name/ta/taskwarrior3/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454163
-base-commit: 627630276c62426e9468295b5aaac6971c7fc24a
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 3f100fbb6b7c..9a1c94241827 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -11,6 +11,7 @@
+   installShellFiles,
+ 
+   # buildInputs
++  corrosion,
+   libuuid,
+ 
+   # passthru.tests
+@@ -24,18 +25,18 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taskwarrior";
+-  version = "3.4.1";
++  version = "3.4.2";
+   src = fetchFromGitHub {
+     owner = "GothenburgBitFactory";
+     repo = "taskwarrior";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-00HiGju4pIswx8Z+M+ATdBSupiMS2xIm2ZnE52k/RwA=";
++    hash = "sha256-Y0jnAW4OtPI9GCOSFRPf8/wo4qBB6O1FASj40S601+E=";
+     fetchSubmodules = true;
+   };
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-trc5DIWf68XRBSMjeG/ZchuwFA56wJnLbqm17gE+jYQ=";
++    hash = "sha256-03HG8AGe6PJ516zL23iNjGUYmGOZa8NuFljb1ll2pjs=";
+   };
+ 
+   # The CMakeLists files used by upstream issue a `cargo install` command to
+@@ -46,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
+   postUnpack = ''
+     export CARGO_HOME=$PWD/.cargo
+   '';
++  cmakeFlags = [
++    (lib.cmakeBool "SYSTEM_CORROSION" true)
++  ];
+   failingTests = [
+     # It would be very hard to make this test succeed, as the bash completion
+     # needs to be installed and the builder's `bash` should be aware of it.
+@@ -74,12 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    corrosion
+     libuuid
+   ];
+ 
+   doCheck = true;
+   # See:
+-  # https://github.com/GothenburgBitFactory/taskwarrior/blob/v3.2.0/doc/devel/contrib/development.md#run-the-test-suite
++  # https://github.com/GothenburgBitFactory/taskwarrior/blob/v3.4.1/doc/devel/contrib/development.md#run-the-test-suite
+   preCheck = ''
+     make test_runner
+   '';
