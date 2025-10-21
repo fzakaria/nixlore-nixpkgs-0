@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-wlr: 0.7.1 -> 0.8.0
-Date: Tue, 21 Oct 2025 18:31:08 +0000
-Message-ID: <454287.patch.b0a797069dca@nixpkgs.nixlore.dev>
-In-Reply-To: <454287@nixpkgs.nixlore.dev>
-References: <454287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/by-name-overlay: remove optimization TODO
+Date: Tue, 21 Oct 2025 18:31:41 +0000
+Message-ID: <454148.c3428706024@nixpkgs.nixlore.dev>
+In-Reply-To: <454148@nixpkgs.nixlore.dev>
+References: <454148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454287/commits/b0a797069dca1cadbbc248d69ad56412b4aef38c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454148#issuecomment-3428706024
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Before this PR:
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-index 6dfac779d3c7..daec6e238113 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-wlr";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = "xdg-desktop-portal-wlr";
-     rev = "v${version}";
--    sha256 = "sha256-GIIDeZMIGUiZV0IUhcclRVThE5LKaqVc5VwnNT8beNU=";
-+    sha256 = "sha256-TAWrDH6kud4eXFJvfihImuEFm2uTOaqAOatG+7JmaEM=";
-   };
- 
-   strictDeps = true;
+```
+Benchmark 1: nix-instantiate --eval -A hello .
+  Time (mean ± σ):     188.9 ms ±   6.3 ms    [User: 115.9 ms, System: 71.2 ms]
+  Range (min … max):   177.3 ms … 206.1 ms    100 runs
+```
+
+With this PR:
+
+```
+Benchmark 1: nix-instantiate --eval -A hello .
+  Time (mean ± σ):     227.1 ms ±   7.0 ms    [User: 150.3 ms, System: 74.4 ms]
+  Range (min … max):   210.6 ms … 244.8 ms    100 runs
+```
