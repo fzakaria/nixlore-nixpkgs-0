@@ -1,27 +1,17 @@
 From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
-Date: Tue, 21 Oct 2025 18:10:13 +0000
-Message-ID: <445238.rc2449268430@nixpkgs.nixlore.dev>
-In-Reply-To: <445238.rc2371524209@nixpkgs.nixlore.dev>
-References: <445238@nixpkgs.nixlore.dev> <445238.rc2371524209@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 18:19:50 +0000
+Message-ID: <445238.c3428611835@nixpkgs.nixlore.dev>
+In-Reply-To: <445238@nixpkgs.nixlore.dev>
+References: <445238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#discussion_r2449268430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#issuecomment-3428611835
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wanderer.nix b/nixos/modules/services/web-apps/wanderer.nix
-> @@ -0,0 +1,293 @@
-> [...]
-> +        ++ attrValues (mapAttrs (name: value: name + "=" + builtins.toString value) cfg.extraConfig);
-> +        EnvironmentFile = cfg.secretsFile;
-> +        ExecStartPre =
-> +          pkgs.writeShellScript "wanderer-web-start-pre" # bash
-> +            ''
-> +              ln -sfn ${cfg.package}/share/web ${stateDir}/web
-> +            '';
-> +        ExecStart = "${pkgs.nodejs}/bin/node build";
+@Frontear @h7x4 this is ready for review now :)
 
-Swapped it out for something looking a little more sane.
+I have not been able to come up with a good solution for adding the custom  `about.md`, so that's (to my knowledge) the only thing not working right now.
