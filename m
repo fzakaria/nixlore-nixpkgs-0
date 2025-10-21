@@ -1,51 +1,46 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispike: fix build with cmake4
-Date: Tue, 21 Oct 2025 14:56:08 +0000
-Message-ID: <454221.c3427120877@nixpkgs.nixlore.dev>
-In-Reply-To: <454221@nixpkgs.nixlore.dev>
-References: <454221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: improve docs for 'lib.attrsets.recursiveUpdateUntil'
+Date: Tue, 21 Oct 2025 14:58:44 +0000
+Message-ID: <454140.rc2448673068@nixpkgs.nixlore.dev>
+In-Reply-To: <454140.patch.eda04ce64e5a@nixpkgs.nixlore.dev>
+References: <454140@nixpkgs.nixlore.dev> <454140.patch.eda04ce64e5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454221#issuecomment-3427120877
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454140#discussion_r2448673068
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -1628,26 +1628,29 @@ rec {
+> [...]
+> -    replaced by the value of the second attribute set.
+> +    Recursively updates attributes from `lhs` with attributes from `rhs`.
+> +
+> +    Returns a new attribute set containing all attributes from `lhs` and `rhs` recursively
+> +    In case of conflicts the value from `rhs` takes precedence over the value from `lhs`.
+> +
+> +    If the given predicate (`pred`) returns `true`, the recursion stops
+> +    and the value from `rhs` replaces the value from `lhs`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This description (or the old one for that matter) is kind of all about recursion, but without saying along what this recursion is performed.
+I'm not even sure that recursion is necessary for this description.
 
-Command: `nixpkgs-review pr 454221`
-Commit: [`e39a45fb2e594077d039466f6fb2852354b4603e`](https://github.com/NixOS/nixpkgs/commit/e39a45fb2e594077d039466f6fb2852354b4603e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e39a45fb2e594077d039466f6fb2852354b4603e..pull/454221/head))
-Merge: [`b7ea48cf39579b03312534b46f35c787ecd24e2a`](https://github.com/NixOS/nixpkgs/commit/b7ea48cf39579b03312534b46f35c787ecd24e2a)
+```suggestion
+    "Update" `lhs` so that `rhs` wins for any given attribute path that occurs in both.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18687860477
+    Unlike the `//` (update) operator, which operates on a single attribute set,
+    this function views its operands `lhs` and `rhs` as a mapping from attribute *paths*
+    to values; that is to say a sequence of attribute names that describes the location
+    in a nesting of attribute sets.
 
----
-### `x86_64-linux`
+    The caller-provided function `pred` decides whether any given path is
+    - `true`: a value in the mapping
+    - `false`: an attribute set that's part of the nesting structure.
 
-  :white_check_mark: 1 package built:
+    `recursive` in the function name refers to ability to process attribute sets contained
+    within attribute sets.
+```
 
-- ispike
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ispike
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ispike
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ispike
+I don't know if this is better, but it's an example of explaining the function behavior without going into "recursion" which is somewhat of an implementation detail.
