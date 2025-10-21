@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-19 -> GE-Proton10-20
-Date: Tue, 21 Oct 2025 15:14:41 +0000
-Message-ID: <453311.merged.1761059681@nixpkgs.nixlore.dev>
-In-Reply-To: <453311@nixpkgs.nixlore.dev>
-References: <453311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.memcached: 3.3.0 -> 3.4.0
+Date: Tue, 21 Oct 2025 15:15:29 +0000
+Message-ID: <453394.merged.1761059729@nixpkgs.nixlore.dev>
+In-Reply-To: <453394@nixpkgs.nixlore.dev>
+References: <453394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453311
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453394
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 03a83dc61d59e7a0842a72a935c117ada377775c.
+Merged into master as 779ca609285e1f0c1f52038e6c277dd4a197da3c.
