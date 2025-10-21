@@ -1,15 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboostWithCuda: 3.0.5 -> 3.4.2
-Date: Tue, 21 Oct 2025 14:21:28 +0000
-Message-ID: <453110.c3426939577@nixpkgs.nixlore.dev>
-In-Reply-To: <453110@nixpkgs.nixlore.dev>
-References: <453110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: ensure `ExecReload` kill fields has absolute path
+Date: Tue, 21 Oct 2025 15:08:44 +0000
+Message-ID: <453135.r3361313977@nixpkgs.nixlore.dev>
+In-Reply-To: <453135@nixpkgs.nixlore.dev>
+References: <453135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453110#issuecomment-3426939577
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453135#pullrequestreview-3361313977
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xgboost
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
