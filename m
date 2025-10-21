@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 12.0.5 -> 12.0.6
-Date: Tue, 21 Oct 2025 15:16:13 +0000
-Message-ID: <454037.merged.1761059773@nixpkgs.nixlore.dev>
-In-Reply-To: <454037@nixpkgs.nixlore.dev>
-References: <454037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.debugpy: 2025.10.0 -> 2025.14.1
+Date: Tue, 21 Oct 2025 15:19:00 +0000
+Message-ID: <453797.merged.1761059940@nixpkgs.nixlore.dev>
+In-Reply-To: <453797@nixpkgs.nixlore.dev>
+References: <453797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453797
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a913d1330c2bfd2dbab8634a8c62aec9b067ccd.
+Merged into master as 70676cd20e993f46e14c3d2de5e7d8dcc94815a8.
