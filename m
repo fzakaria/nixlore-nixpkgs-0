@@ -1,45 +1,22 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebcam: fix build with cmake4
-Date: Tue, 21 Oct 2025 23:52:00 +0000
-Message-ID: <454379.c3429955297@nixpkgs.nixlore.dev>
-In-Reply-To: <454379@nixpkgs.nixlore.dev>
-References: <454379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
+Date: Tue, 21 Oct 2025 23:52:40 +0000
+Message-ID: <454358.rc2449994427@nixpkgs.nixlore.dev>
+In-Reply-To: <454358.patch.e6aa2e34a15e@nixpkgs.nixlore.dev>
+References: <454358@nixpkgs.nixlore.dev> <454358.patch.e6aa2e34a15e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454379#issuecomment-3429955297
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2449994427
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -325,7 +325,9 @@
+>  
+>  - `services.dnscrypt-proxy2` was renamed to `services.dnscrypt-proxy` to match the package name. The systemd service is now also `dnscrypt-proxy`, but the old name is still provided as an alias for backwards compatibility.
+>  
+> -- `services.dnscrypt-proxy` gains a `package` option to specify dnscrypt-proxy package to use.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 454379`
-Commit: [`001f5c9c5953bba44bc5d222d9da760eaff5f43d`](https://github.com/NixOS/nixpkgs/commit/001f5c9c5953bba44bc5d222d9da760eaff5f43d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/001f5c9c5953bba44bc5d222d9da760eaff5f43d..pull/454379/head))
-Merge: [`edc23fc6cf71744499b915bb2cac09f72628d770`](https://github.com/NixOS/nixpkgs/commit/edc23fc6cf71744499b915bb2cac09f72628d770)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18700818336
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- libwebcam
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- libwebcam
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Rebase gone wrong maybe?
