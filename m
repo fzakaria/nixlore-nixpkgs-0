@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-vpc-access: 1.13.2 -> 1.14.0
-Date: Tue, 21 Oct 2025 17:36:47 +0000
-Message-ID: <454046.merged.1761068207@nixpkgs.nixlore.dev>
-In-Reply-To: <454046@nixpkgs.nixlore.dev>
-References: <454046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init dependencies
+Date: Tue, 21 Oct 2025 17:57:07 +0000
+Message-ID: <453976.r3362025094@nixpkgs.nixlore.dev>
+In-Reply-To: <453976@nixpkgs.nixlore.dev>
+References: <453976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454046
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453976#pullrequestreview-3362025094
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9db5930068c0a524dbc577ed92e1a64ea7452a6.
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
