@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add intel gpu docs
-Date: Tue, 21 Oct 2025 11:38:59 +0000
-Message-ID: <452052.merged.1761046739@nixpkgs.nixlore.dev>
-In-Reply-To: <452052@nixpkgs.nixlore.dev>
-References: <452052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix cmake builds #445447
+Date: Tue, 21 Oct 2025 12:28:02 +0000
+Message-ID: <451892.c3426350376@nixpkgs.nixlore.dev>
+In-Reply-To: <451892@nixpkgs.nixlore.dev>
+References: <451892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452052
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892#issuecomment-3426350376
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe9b62205b19e47b87824ce67d7eb186724bf8c7.
+@LordGrimmauld feel free to merge. I have no time to fix more. I will open a new PR if I have time again.
