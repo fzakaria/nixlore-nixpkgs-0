@@ -1,32 +1,51 @@
-From: "Andrew Zah" <zah@andrewzah.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcork: fix build issue with cmake 4
-Date: Tue, 21 Oct 2025 02:00:34 +0000
-Message-ID: <454062.patch.012fbf5a34aa@nixpkgs.nixlore.dev>
-In-Reply-To: <454062@nixpkgs.nixlore.dev>
-References: <454062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcaption: 0.7 -> 0.8, fix cmake 4 build issue
+Date: Tue, 21 Oct 2025 02:01:49 +0000
+Message-ID: <454058.c3424377006@nixpkgs.nixlore.dev>
+In-Reply-To: <454058@nixpkgs.nixlore.dev>
+References: <454058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454062/commits/012fbf5a34aa7ac1014a3c00d624a3b49ac8408a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454058#issuecomment-3424377006
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcork/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libcork/package.nix b/pkgs/by-name/li/libcork/package.nix
-index ffcf1683533b..d8261ba99721 100644
---- a/pkgs/by-name/li/libcork/package.nix
-+++ b/pkgs/by-name/li/libcork/package.nix
-@@ -31,6 +31,9 @@ stdenv.mkDerivation rec {
-       --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
-       --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR} \
-       --replace '\$'{datarootdir}/'$'{base_docdir} '$'{CMAKE_INSTALL_FULL_DOCDIR}
-+
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454058`
+Commit: [`26aa06fad6311da23d26032ff93f1d89bca7c955`](https://github.com/NixOS/nixpkgs/commit/26aa06fad6311da23d26032ff93f1d89bca7c955) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26aa06fad6311da23d26032ff93f1d89bca7c955..pull/454058/head))
+Merge: [`a32701afc463fc269bd66ca0e00663fd7e441b41`](https://github.com/NixOS/nixpkgs/commit/a32701afc463fc269bd66ca0e00663fd7e441b41)
+
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18670306295
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libcaption
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libcaption
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libcaption
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libcaption
