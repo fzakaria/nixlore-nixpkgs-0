@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AndrewBastin" <AndrewBastin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retool: 2.4.2 -> 2.4.3
-Date: Tue, 21 Oct 2025 09:15:57 +0000
-Message-ID: <454081.r3359617001@nixpkgs.nixlore.dev>
-In-Reply-To: <454081@nixpkgs.nixlore.dev>
-References: <454081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-10-02 -> 0-unstable-2025-10-20
+Date: Tue, 21 Oct 2025 09:16:00 +0000
+Message-ID: <454104.r3359617478@nixpkgs.nixlore.dev>
+In-Reply-To: <454104@nixpkgs.nixlore.dev>
+References: <454104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454081#pullrequestreview-3359617001
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454104#pullrequestreview-3359617478
+X-GitHub-Login: AndrewBastin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Tested on `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+
+Reviewed-by: AndrewBastin <AndrewBastin@users.noreply.github.com>
