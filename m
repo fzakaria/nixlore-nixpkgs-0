@@ -1,15 +1,15 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adjustor: init at 3.11.8
-Date: Tue, 21 Oct 2025 17:36:46 +0000
-Message-ID: <453542.c3428160903@nixpkgs.nixlore.dev>
-In-Reply-To: <453542@nixpkgs.nixlore.dev>
-References: <453542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: k3s_1_33 -> k3s_1_34
+Date: Tue, 21 Oct 2025 17:48:15 +0000
+Message-ID: <453222.merged.1761068895@nixpkgs.nixlore.dev>
+In-Reply-To: <453222@nixpkgs.nixlore.dev>
+References: <453222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453542#issuecomment-3428160903
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453222
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the ppd emulation feature doesn't work, we can leave that for another pr at another time.
+Merged into master as f5b51194ce5011f8cf34e7e0e750a228e2f9bd07.
