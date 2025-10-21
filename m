@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix.optimise: cleanups
-Date: Tue, 21 Oct 2025 15:36:29 +0000
-Message-ID: <453638.closed.1761060989@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 15:36:31 +0000
+Message-ID: <453638.reopened.1761060991@nixpkgs.nixlore.dev>
 In-Reply-To: <453638@nixpkgs.nixlore.dev>
 References: <453638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
