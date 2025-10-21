@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_atuin_18.8.0_=E2=86=92_18.9.0?=
-Date: Tue, 21 Oct 2025 12:46:42 +0000
-Message-ID: <454028.c3426432602@nixpkgs.nixlore.dev>
-In-Reply-To: <454028@nixpkgs.nixlore.dev>
-References: <454028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-20 -> GE-Proton10-21
+Date: Tue, 21 Oct 2025 12:55:26 +0000
+Message-ID: <453983.r3360531862@nixpkgs.nixlore.dev>
+In-Reply-To: <453983@nixpkgs.nixlore.dev>
+References: <453983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454028#issuecomment-3426432602
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453983#pullrequestreview-3360531862
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an open pull request for the `rustc` 1.90.0 update: https://github.com/NixOS/nixpkgs/pull/451179
+Approved.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
