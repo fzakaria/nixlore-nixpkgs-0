@@ -1,19 +1,17 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qview: migrate to `Qt6` and add `HEIF` support
-Date: Mon, 20 Oct 2025 23:04:30 +0000
-Message-ID: <453428.c3424042413@nixpkgs.nixlore.dev>
-In-Reply-To: <453428@nixpkgs.nixlore.dev>
-References: <453428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.duckduckgo-search: drop
+Date: Tue, 21 Oct 2025 00:10:07 +0000
+Message-ID: <453344.c3424195439@nixpkgs.nixlore.dev>
+In-Reply-To: <453344@nixpkgs.nixlore.dev>
+References: <453344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453428#issuecomment-3424042413
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453344#issuecomment-3424195439
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the feedback.
+> Sorry for not seeing this PR when removing duckduckgo-search in #453960! The release notes are good and I'm in favor of throwing instead of aliasing, so if you'd be willing to rebase this PR we can still land it in addition.
 
-As `qView` has supported `Qt6` since version 5.0, I have migrated it from `Qt5` to `Qt6`.
-
-This allows the `kdePackages.kimageformats` library to be used.
+Ahah no problem, I understand that the situation wasn't easy. Just rebased on `master` to only include the throw and the release note.
