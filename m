@@ -1,45 +1,38 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: fix build with cmake4
-Date: Tue, 21 Oct 2025 23:57:23 +0000
-Message-ID: <454393.c3429962457@nixpkgs.nixlore.dev>
-In-Reply-To: <454393@nixpkgs.nixlore.dev>
-References: <454393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
+Date: Tue, 21 Oct 2025 23:59:52 +0000
+Message-ID: <454358.rc2450002531@nixpkgs.nixlore.dev>
+In-Reply-To: <454358.patch.6e1fb5d6b26c@nixpkgs.nixlore.dev>
+References: <454358@nixpkgs.nixlore.dev> <454358.patch.6e1fb5d6b26c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454393#issuecomment-3429962457
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2450002531
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+> @@ -99,6 +111,8 @@ in
+>  
+>        enable = mkEnableOption "Plymouth boot splash screen";
+>  
+> +      package = mkPackageOption pkgs "plymouth" { };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Maybe it would be better to move the entire default down here so people aren't locked out of modifying systemd?
 
-Command: `nixpkgs-review pr 454393`
-Commit: [`a4d2b357132258b504438810a8df30a340cf9827`](https://github.com/NixOS/nixpkgs/commit/a4d2b357132258b504438810a8df30a340cf9827) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4d2b357132258b504438810a8df30a340cf9827..pull/454393/head))
-Merge: [`ffd567dfca2587ca231b66ad58d620ee8b42c70a`](https://github.com/NixOS/nixpkgs/commit/ffd567dfca2587ca231b66ad58d620ee8b42c70a)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18700875216
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lobster
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lobster
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```suggestion
+      package = mkOption {
+        description = "The plymouth package to use.";
+        type = types.package;
+        default = pkgs.plymouth.override {
+          systemd = config.boot.initrd.systemd.package;
+        };
+        defaultText = literalExpression ''
+          pkgs.plymouth.override {
+            systemd = config.boot.initrd.systemd.package;
+          }
+        '';
+      };
+```
