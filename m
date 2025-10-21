@@ -1,30 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/README: add github-script policy
-Date: Tue, 21 Oct 2025 07:46:18 +0000
-Message-ID: <453985.rc2447081935@nixpkgs.nixlore.dev>
-In-Reply-To: <453985.rc2446210468@nixpkgs.nixlore.dev>
-References: <453985@nixpkgs.nixlore.dev> <453985.rc2446210468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.8.4 -> 1.9.0
+Date: Tue, 21 Oct 2025 07:51:09 +0000
+Message-ID: <454006.c3425252970@nixpkgs.nixlore.dev>
+In-Reply-To: <454006@nixpkgs.nixlore.dev>
+References: <454006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453985#discussion_r2447081935
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454006#issuecomment-3425252970
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/README.md b/ci/README.md
-> @@ -10,6 +10,14 @@ In order to ensure that the needed packages are generally available without buil
->  
->  Run [`update-pinned.sh`](./update-pinned.sh) to update it.
->  
-> +## GitHub Actions specific code
-> +
-> +Some of the code is specific to GitHub Actions.
+## `nixpkgs-review` result
 
-Right, changed GitHub Actions to just GitHub.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Btw note that this also means that code which doesn't interact with GitHub doesn't fall under this policy (e.g. `ci/eval`, `nixpkgs-vet`), and indeed I think it should be the goal to make the code as GitHub-independent as possible.
+Command: `nixpkgs-review pr 454006 --package nixosTests.firefly-iii-data-importer`
+Commit: `a75357dc04f3da099bb0ccba095ffd7a2ec7e9cb`
 
-Absolutely. The intent is to clearly split the github specific code from the forge agnostic code. Let's assume a hypothetical migration to a different forge: In this scenario, one should only need to replace the `ci/github-script` folder, because it is forge specific, but not any of the other things.
+---
+### `x86_64-linux`
 
-At the same time, I believe in both of "make code forge agnostic where possible" *and* "deeply integrate with the current forge". A clear split allows us to do that.
+  :white_check_mark: 1 test built:
+
+- nixosTests.firefly-iii-data-importer
