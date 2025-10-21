@@ -1,23 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: update all plugins
-Date: Tue, 21 Oct 2025 11:42:27 +0000
-Message-ID: <453928.rc2447839766@nixpkgs.nixlore.dev>
-In-Reply-To: <453928.rc2447419091@nixpkgs.nixlore.dev>
-References: <453928@nixpkgs.nixlore.dev> <453928.rc2447419091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.nixpkgs-plugin-update: init from maintainer script
+Date: Tue, 21 Oct 2025 11:44:27 +0000
+Message-ID: <453943.r3360167084@nixpkgs.nixlore.dev>
+In-Reply-To: <453943@nixpkgs.nixlore.dev>
+References: <453943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453928#discussion_r2447839766
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453943#pullrequestreview-3360167084
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
-> @@ -138,7 +138,7 @@ def update_plugins():
->              "updateUrl": update_url,
->              "pname": pname,
->              "version": e["version"],
-> -            "description": e["description"],
-> +            "description": e["description"].rstrip("."),
+Approved.
 
-Yes, https://github.com/NixOS/nixpkgs/commit/1e377fedf7c63e229b3c86ea46116123b8048332 made it a requirement.
+The change makes sense, I had started sthg similar in https://github.com/NixOS/nixpkgs/pull/344320. Fine by me
+
+Reviewed-by: teto <teto@users.noreply.github.com>
