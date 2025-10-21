@@ -1,203 +1,132 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/32] pithos: move to by-name/
-Date: Tue, 21 Oct 2025 00:10:46 +0000
-Message-ID: <454032.patch.f4be23dfcc23@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/32] linvstmanager: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:47 +0000
+Message-ID: <454032.patch.153be6ef09d9@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/f4be23dfcc236585a1ee1b8824a81042c7aa9047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/153be6ef09d94cfbea09d3ed3d5a3cb313e6bf24
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pithos/default.nix | 77 ----------------------
- pkgs/by-name/pi/pithos/package.nix         | 77 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 77 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/applications/audio/pithos/default.nix
- create mode 100644 pkgs/by-name/pi/pithos/package.nix
+ .../audio/linvstmanager/default.nix           | 43 -------------------
+ pkgs/by-name/li/linvstmanager/package.nix     | 42 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 42 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/audio/linvstmanager/default.nix
+ create mode 100644 pkgs/by-name/li/linvstmanager/package.nix
 
-diff --git a/pkgs/applications/audio/pithos/default.nix b/pkgs/applications/audio/pithos/default.nix
+diff --git a/pkgs/applications/audio/linvstmanager/default.nix b/pkgs/applications/audio/linvstmanager/default.nix
 deleted file mode 100644
-index 1cf887ab07cd..000000000000
---- a/pkgs/applications/audio/pithos/default.nix
+index 6da4c7fcc626..000000000000
+--- a/pkgs/applications/audio/linvstmanager/default.nix
 +++ /dev/null
-@@ -1,77 +0,0 @@
+@@ -1,43 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  meson,
--  ninja,
--  pkg-config,
--  appstream-glib,
--  glib,
--  wrapGAppsHook3,
--  pythonPackages,
--  gtk3,
--  adwaita-icon-theme,
--  gobject-introspection,
--  libnotify,
--  libsecret,
--  gst_all_1,
+-  cmake,
+-  qtbase,
+-  wrapQtAppsHook,
 -}:
 -
--pythonPackages.buildPythonApplication rec {
--  pname = "pithos";
--  version = "1.6.2";
+-stdenv.mkDerivation rec {
+-  pname = "linvstmanager";
+-  version = "1.1.1";
 -
 -  src = fetchFromGitHub {
--    owner = "pithos";
--    repo = "pithos";
--    tag = version;
--    hash = "sha256-3j6IoMi30BQ8WHK4BxbsW+/3XZx7rBFd47EBENa2GiQ=";
+-    owner = "Goli4thus";
+-    repo = "linvstmanager";
+-    rev = "v${version}";
+-    hash = "sha256-K6eugimMy/MZgHYkg+zfF8DDqUuqqoeymxHtcFGu2Uk=";
 -  };
 -
--  format = "other";
--
--  postPatch = ''
--    chmod +x meson_post_install.py
--    patchShebangs meson_post_install.py
--  '';
--
 -  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    appstream-glib
--    wrapGAppsHook3
--    gobject-introspection
+-    cmake
+-    wrapQtAppsHook
 -  ];
 -
 -  buildInputs = [
--    gtk3
--    libnotify
--    libsecret
--    glib
--  ]
--  ++ (with gst_all_1; [
--    gstreamer
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
--    gst-plugins-bad
--  ]);
+-    qtbase
+-  ];
 -
--  propagatedBuildInputs = [
--    adwaita-icon-theme
--  ]
--  ++ (with pythonPackages; [
--    pygobject3
--    pylast
--  ]);
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.0.0)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
 -
 -  meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
--    description = "Pandora Internet Radio player for GNOME";
--    mainProgram = "pithos";
--    homepage = "https://pithos.github.io/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ obadz ];
+-    description = "Graphical companion application for various bridges like LinVst, etc";
+-    mainProgram = "linvstmanager";
+-    homepage = "https://github.com/Goli4thus/linvstmanager";
+-    license = with licenses; [ gpl3 ];
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.GabrielDougherty ];
 -  };
 -}
-diff --git a/pkgs/by-name/pi/pithos/package.nix b/pkgs/by-name/pi/pithos/package.nix
+diff --git a/pkgs/by-name/li/linvstmanager/package.nix b/pkgs/by-name/li/linvstmanager/package.nix
 new file mode 100644
-index 000000000000..e293b5b28ed0
+index 000000000000..5358d1d975d7
 --- /dev/null
-+++ b/pkgs/by-name/pi/pithos/package.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/by-name/li/linvstmanager/package.nix
+@@ -0,0 +1,42 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  appstream-glib,
-+  glib,
-+  wrapGAppsHook3,
-+  python3Packages,
-+  gtk3,
-+  adwaita-icon-theme,
-+  gobject-introspection,
-+  libnotify,
-+  libsecret,
-+  gst_all_1,
++  cmake,
++  qt5,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "pithos";
-+  version = "1.6.2";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "linvstmanager";
++  version = "1.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "pithos";
-+    repo = "pithos";
-+    tag = version;
-+    hash = "sha256-3j6IoMi30BQ8WHK4BxbsW+/3XZx7rBFd47EBENa2GiQ=";
++    owner = "Goli4thus";
++    repo = "linvstmanager";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-K6eugimMy/MZgHYkg+zfF8DDqUuqqoeymxHtcFGu2Uk=";
 +  };
 +
-+  format = "other";
-+
-+  postPatch = ''
-+    chmod +x meson_post_install.py
-+    patchShebangs meson_post_install.py
-+  '';
-+
 +  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    appstream-glib
-+    wrapGAppsHook3
-+    gobject-introspection
++    cmake
++    qt5.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    gtk3
-+    libnotify
-+    libsecret
-+    glib
-+  ]
-+  ++ (with gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-ugly
-+    gst-plugins-bad
-+  ]);
++    qt5.qtbase
++  ];
 +
-+  propagatedBuildInputs = [
-+    adwaita-icon-theme
-+  ]
-+  ++ (with python3Packages; [
-+    pygobject3
-+    pylast
-+  ]);
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 3.0.0)" "cmake_minimum_required(VERSION 3.10)"
++  '';
 +
 +  meta = {
-+    broken = stdenv.hostPlatform.isDarwin;
-+    description = "Pandora Internet Radio player for GNOME";
-+    mainProgram = "pithos";
-+    homepage = "https://pithos.github.io/";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ obadz ];
++    description = "Graphical companion application for various bridges like LinVst, etc";
++    mainProgram = "linvstmanager";
++    homepage = "https://github.com/Goli4thus/linvstmanager";
++    license = with lib.licenses; [ gpl3 ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ GabrielDougherty ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 681e5213b1fc..c253431db594 100644
+index c253431db594..38daf75b0be8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12100,10 +12100,6 @@ with pkgs;
+@@ -11271,8 +11271,6 @@ with pkgs;
  
-   inherit (pidginPackages) pidgin;
+   linssid = libsForQt5.callPackage ../applications/networking/linssid { };
  
--  pithos = callPackage ../applications/audio/pithos {
--    pythonPackages = python3Packages;
--  };
+-  linvstmanager = qt5.callPackage ../applications/audio/linvstmanager { };
 -
-   pineapple-pictures = qt6Packages.callPackage ../applications/graphics/pineapple-pictures { };
- 
-   plex-mpv-shim = python3Packages.callPackage ../applications/video/plex-mpv-shim { };
+   deadd-notification-center = haskell.lib.compose.justStaticExecutables (
+     haskellPackages.callPackage ../applications/misc/deadd-notification-center { }
+   );
