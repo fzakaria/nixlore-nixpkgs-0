@@ -1,23 +1,51 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CI: request reviews from maintainers of NixOS modules when changed
-Date: Tue, 21 Oct 2025 23:04:02 +0000
-Message-ID: <454385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzra: fix build with cmake4
+Date: Tue, 21 Oct 2025 23:04:40 +0000
+Message-ID: <454380.c3429871854@nixpkgs.nixlore.dev>
+In-Reply-To: <454380@nixpkgs.nixlore.dev>
+References: <454380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454385
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454380#issuecomment-3429871854
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today, when a NixOS module is changed, the maintainers are not pinged.
+## `nixpkgs-review` result
 
-Example is #454351
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Next steps:
-- [ ] If a NixOS module is changed, evaluate its `meta.maintainers` field and add those people to the review.
+Command: `nixpkgs-review pr 454380`
+Commit: [`b14dc913cda785a4c3921dd7efbc4a0832852684`](https://github.com/NixOS/nixpkgs/commit/b14dc913cda785a4c3921dd7efbc4a0832852684) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b14dc913cda785a4c3921dd7efbc4a0832852684..pull/454380/head))
+Merge: [`22e2da88aa55b626d155cce75bcb8f5546cbef5a`](https://github.com/NixOS/nixpkgs/commit/22e2da88aa55b626d155cce75bcb8f5546cbef5a)
 
-cc @wolfgangwalther
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18699939510
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/454385
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libzra
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libzra
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libzra
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libzra
