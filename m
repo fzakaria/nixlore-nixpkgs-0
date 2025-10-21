@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipse-mat: 1.15.0.20231206 -> 1.17.0.20260601
-Date: Tue, 21 Oct 2025 09:25:14 +0000
-Message-ID: <454145.patch.0c0a76719e30@nixpkgs.nixlore.dev>
-In-Reply-To: <454145@nixpkgs.nixlore.dev>
-References: <454145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] air-formatter: 0.7.1 -> 0.8.0
+Date: Tue, 21 Oct 2025 09:28:59 +0000
+Message-ID: <454146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454145/commits/0c0a76719e301bfe38cfc04eca5e1a67e97b078c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454146
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/eclipse-mat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ec/eclipse-mat/package.nix b/pkgs/by-name/ec/eclipse-mat/package.nix
-index 3f0dfba9ca2a..5086dbf5b1c8 100644
---- a/pkgs/by-name/ec/eclipse-mat/package.nix
-+++ b/pkgs/by-name/ec/eclipse-mat/package.nix
-@@ -20,7 +20,7 @@
- }:
- 
- let
--  pVersion = "1.15.0.20231206";
-+  pVersion = "1.17.0.20260601";
-   pVersionTriple = lib.splitVersion pVersion;
-   majorVersion = lib.elemAt pVersionTriple 0;
-   minorVersion = lib.elemAt pVersionTriple 1;
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://ftp.halifax.rwth-aachen.de/eclipse//mat/${baseVersion}/rcp/MemoryAnalyzer-${version}-linux.gtk.x86_64.zip";
--    sha256 = "sha256-icmo5zdK0XaH32kXwZUVaQ0VPSGEgvlLr7v7PtdbmCg=";
-+    sha256 = "sha256-4eqAp5hNQR5MTX37qwktqSVfe3ctaBolamEEm8yIN2c=";
-   };
- 
-   desktopItem = makeDesktopItem {
+## Things done
+
+Diff: https://github.com/posit-dev/air/compare/0.7.1...0.8.0
+Changelog: https://github.com/posit-dev/air/blob/0.8.0/CHANGELOG.md
+
+cc @Kupac
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454146
+base-commit: cab0f8f3a1931d596f156144e471bab1608815df
