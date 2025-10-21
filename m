@@ -1,17 +1,20 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdmr: 0.12.3 -> 0.13.1
-Date: Tue, 21 Oct 2025 15:36:31 +0000
-Message-ID: <454174.c3427304518@nixpkgs.nixlore.dev>
-In-Reply-To: <454174@nixpkgs.nixlore.dev>
-References: <454174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-20 -> GE-Proton10-21
+Date: Tue, 21 Oct 2025 15:37:49 +0000
+Message-ID: <454241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454174#issuecomment-3427304518
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would volunteer to maintain the package provided I can get some guidance when I run into problems - I am using nix for a year now and have not contributed much so far - I maintain x2gokdriveclient tho which is QT as well ... 
+Bot-based backport to `release-25.05`, triggered by a label in #453983.
 
-I also use qdmr regularly and would benefit from it being maintained properly and updated swiftly :)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454241
+base-commit: 03a83dc61d59e7a0842a72a935c117ada377775c
