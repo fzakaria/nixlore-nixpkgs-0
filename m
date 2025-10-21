@@ -1,39 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] duplicity: clean up dependencies
-Date: Tue, 21 Oct 2025 20:58:27 +0000
-Message-ID: <454346.patch.b16459bfd1df@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.plugp100: update dependencies
+Date: Tue, 21 Oct 2025 20:58:28 +0000
+Message-ID: <454346.patch.0fc3a2dc01a4@nixpkgs.nixlore.dev>
 In-Reply-To: <454346@nixpkgs.nixlore.dev>
 References: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/b16459bfd1df53ddf26d22fe4fd07ea52ac7a5c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/0fc3a2dc01a4508ae311d706d1db5b0226ac74d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/duplicity/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/plugp100/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
-index 161efe0f35ee..42907aa7d1a4 100644
---- a/pkgs/by-name/du/duplicity/package.nix
-+++ b/pkgs/by-name/du/duplicity/package.nix
-@@ -80,16 +80,10 @@ let
-       [
-         b2sdk
-         boto3
--        cffi
--        cryptography
--        ecdsa
-         idna
-         pygobject3
-         fasteners
--        lockfile
-         paramiko
--        pyasn1
--        pycrypto
-         # Currently marked as broken.
-         # pydrive2
-       ]
+diff --git a/pkgs/development/python-modules/plugp100/default.nix b/pkgs/development/python-modules/plugp100/default.nix
+index de9c7beb41cc..9e139df6a276 100644
+--- a/pkgs/development/python-modules/plugp100/default.nix
++++ b/pkgs/development/python-modules/plugp100/default.nix
+@@ -9,11 +9,10 @@
+   aiohttp,
+   jsons,
+   requests,
++  cryptography,
+   # Test inputs
+   pytestCheckHook,
+-  pyyaml,
+   pytest-asyncio,
+-  async-timeout,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -34,15 +33,14 @@ buildPythonPackage rec {
+     requests
+     aiohttp
+     semantic-version
++    cryptography
+     scapy
+     urllib3
+-    pyyaml
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-asyncio
+-    async-timeout
+   ];
+ 
+   disabledTestPaths = [
