@@ -1,63 +1,40 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "PhilipJohnBasile" <PhilipJohnBasile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firm: init at 0.5.0
-Date: Tue, 21 Oct 2025 04:25:52 +0000
-Message-ID: <454086.patch.a2b56b63692b@nixpkgs.nixlore.dev>
-In-Reply-To: <454086@nixpkgs.nixlore.dev>
-References: <454086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vecstore: init at 0.1.0-unstable-2026-09-01
+Date: Tue, 21 Oct 2025 04:28:52 +0000
+Message-ID: <454087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454086/commits/a2b56b63692b61eb6f09e58d63a768eb1e4dc587
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087
+X-GitHub-Login: PhilipJohnBasile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firm/package.nix | 38 ++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/fi/firm/package.nix
+**Description:**
 
-diff --git a/pkgs/by-name/fi/firm/package.nix b/pkgs/by-name/fi/firm/package.nix
-new file mode 100644
-index 000000000000..aa44b96106a1
---- /dev/null
-+++ b/pkgs/by-name/fi/firm/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "firm";
-+  version = "0.5.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "42futures";
-+    repo = "firm";
-+    tag = finalAttrs.version;
-+    hash = "sha256-kTmyAuz2Q6uvsDeCNbDcdq+D+JJQuH0S/oy0mUzV+Qs=";
-+    fetchSubmodules = true;
-+  };
-+
-+  cargoHash = "sha256-ajR2NbNQy9ruTbDxSG9c8Y05Ck11zsbfepckiFyRKbc=";
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Text-based work management system for technologists";
-+    homepage = "https://firm.42futures.com/";
-+    changelog = "https://github.com/42futures/firm/blob/${finalAttrs.src.tag}/CHANGES.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "firm";
-+  };
-+})
+High-performance embeddable vector database with HNSW indexing, hybrid search, and comprehensive RAG toolkit.
+
+**Features:**
+- HNSW vector indexing
+- Dense and sparse vector search
+- Hybrid search with BM25
+- Multi-language bindings (Rust, Python, JavaScript)
+- Production-ready server mode
+
+**Links:**
+- Homepage: https://github.com/PhilipJohnBasile/vecstore
+- Release: https://github.com/PhilipJohnBasile/vecstore/releases/tag/v1.0.0
+- docs.rs: https://docs.rs/vecstore
+
+**Testing:**
+```bash
+nix-build -A vecstore
+./result/bin/vecstore-server --help
+```
+
+---
+*Automated submission from GitHub Actions*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454087
+base-commit: 98132713e90246fed837ddb78f0bd1463d035811
