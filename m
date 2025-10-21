@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip-term: 0.7.0 -> 0.7.0-unstable-2025-05-19
-Date: Tue, 21 Oct 2025 02:46:16 +0000
-Message-ID: <453570.merged.1761014776@nixpkgs.nixlore.dev>
-In-Reply-To: <453570@nixpkgs.nixlore.dev>
-References: <453570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-bright: init at 5.527
+Date: Tue, 21 Oct 2025 03:38:15 +0000
+Message-ID: <453679.rc2446641913@nixpkgs.nixlore.dev>
+In-Reply-To: <453679.rc2445529189@nixpkgs.nixlore.dev>
+References: <453679@nixpkgs.nixlore.dev> <453679.rc2445529189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453570
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453679#discussion_r2446641913
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d0c36a934d3f07f97b4f4b9d795ed3d43e9b19c.
+> diff --git a/pkgs/by-name/lx/lxgw-bright/package.nix b/pkgs/by-name/lx/lxgw-bright/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "lxgw-bright";
+> +  version = "5.527";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/lxgw/LxgwBright/releases/download/v${version}/LXGWBright.7z";
+> +    hash = "sha256-COBFjC44uiAUz/DSUnaB/laQlq4QK8g399HLiHnzTO0=";
+> +  };
+
+No problem. But like some other fonts, the LXGW Bright repo itself already contains the font files. :)
