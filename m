@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test failure: opensshTest
-Date: Tue, 21 Oct 2025 06:47:59 +0000
-Message-ID: <453782.c3424974116@nixpkgs.nixlore.dev>
-In-Reply-To: <453782@nixpkgs.nixlore.dev>
-References: <453782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove onemoresuza from hare, harec and haredoc
+Date: Tue, 21 Oct 2025 06:54:52 +0000
+Message-ID: <453973.r3358990315@nixpkgs.nixlore.dev>
+In-Reply-To: <453973@nixpkgs.nixlore.dev>
+References: <453973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453782#issuecomment-3424974116
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453973#pullrequestreview-3358990315
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so the short-term resolution is to just skip the softhsm stuff?  A quick test of mine shows that it passes when I do that.
+Approved.
+
+Thank you!
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
