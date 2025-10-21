@@ -1,276 +1,161 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/32] carla: move to by-name/
-Date: Tue, 21 Oct 2025 00:10:30 +0000
-Message-ID: <454032.patch.38a526329486@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/32] seq66: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:31 +0000
+Message-ID: <454032.patch.873872959d90@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/38a526329486c6091a6d7e5a6ed0e8616c053171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/873872959d90f6539061bdf229c76e027b1527c6
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/carla/default.nix | 115 ----------------------
- pkgs/by-name/ca/carla/package.nix         | 114 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   2 -
- 3 files changed, 114 insertions(+), 117 deletions(-)
- delete mode 100644 pkgs/applications/audio/carla/default.nix
- create mode 100644 pkgs/by-name/ca/carla/package.nix
+ pkgs/applications/audio/seq66/default.nix | 58 -----------------------
+ pkgs/by-name/se/seq66/package.nix         | 56 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 56 insertions(+), 60 deletions(-)
+ delete mode 100644 pkgs/applications/audio/seq66/default.nix
+ create mode 100644 pkgs/by-name/se/seq66/package.nix
 
-diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+diff --git a/pkgs/applications/audio/seq66/default.nix b/pkgs/applications/audio/seq66/default.nix
 deleted file mode 100644
-index ece20404eac8..000000000000
---- a/pkgs/applications/audio/carla/default.nix
+index 90ed92fa2039..000000000000
+--- a/pkgs/applications/audio/seq66/default.nix
 +++ /dev/null
-@@ -1,115 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  alsa-lib,
--  file,
--  fluidsynth,
--  jack2,
--  liblo,
--  libpulseaudio,
--  libsndfile,
+-  autoreconfHook,
 -  pkg-config,
--  python3Packages,
+-  qttools,
 -  which,
--  gtk3 ? null,
--  qtbase ? null,
--  withFrontend ? true,
--  withGtk3 ? true,
--  withQt ? true,
--  wrapQtAppsHook ? null,
+-  alsa-lib,
+-  libjack2,
+-  liblo,
+-  qtbase,
+-  wrapQtAppsHook,
 -}:
 -
--assert withQt -> qtbase != null;
--assert withQt -> wrapQtAppsHook != null;
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "carla";
--  version = "2.5.10";
+-stdenv.mkDerivation rec {
+-  pname = "seq66";
+-  version = "0.99.21";
 -
 -  src = fetchFromGitHub {
--    owner = "falkTX";
--    repo = "carla";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-21QaFCIjGjRTcJtf2nwC5RcVJF8JgcFPIbS8apvf9tw=";
+-    owner = "ahlstromcj";
+-    repo = "seq66";
+-    rev = version;
+-    hash = "sha256-0joa69nSX3lcpoRq9YToNA75Sg9dlYMGRZEfcJm9Vjg=";
 -  };
 -
 -  nativeBuildInputs = [
--    python3Packages.wrapPython
+-    autoreconfHook
 -    pkg-config
+-    qttools
 -    which
 -    wrapQtAppsHook
 -  ];
 -
--  pythonPath =
--    with python3Packages;
--    [
--      rdflib
--      pyliblo3
--    ]
--    ++ lib.optional withFrontend pyqt5;
--
 -  buildInputs = [
--    file
--    liblo
 -    alsa-lib
--    fluidsynth
--    jack2
--    libpulseaudio
--    libsndfile
--  ]
--  ++ lib.optional withQt qtbase
--  ++ lib.optional withGtk3 gtk3;
+-    libjack2
+-    liblo
+-    qtbase
+-  ];
 -
--  propagatedBuildInputs = finalAttrs.pythonPath;
+-  postPatch = ''
+-    for d in libseq66/src libsessions/include libsessions/src seq_qt5/src seq_rtmidi/src; do
+-      substituteInPlace "$d/Makefile.am" --replace-fail '$(git_info)' '${version}'
+-    done
+-  '';
 -
 -  enableParallelBuilding = true;
 -
--  installFlags = [ "PREFIX=$(out)" ];
--
--  postPatch = ''
--    # --with-appname="$0" is evaluated with $0=.carla-wrapped instead of carla. Fix that.
--    for file in $(grep -rl -- '--with-appname="$0"'); do
--        filename="$(basename -- "$file")"
--        substituteInPlace "$file" --replace-fail '--with-appname="$0"' "--with-appname=\"$filename\""
--    done
--  '';
--
--  dontWrapQtApps = true;
--  postFixup = ''
--    # Also sets program_PYTHONPATH and program_PATH variables
--    wrapPythonPrograms
--    wrapPythonProgramsIn "$out/share/carla/resources" "$out $pythonPath"
--
--    find "$out/share/carla" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
--      patchPythonScript "$f"
--    done
--    patchPythonScript "$out/share/carla/carla_settings.py"
--
--    for program in $out/bin/*; do
--      wrapQtApp "$program" \
--        --prefix PATH : "$program_PATH:${which}/bin" \
--        --set PYTHONNOUSERSITE true
--    done
--
--    find "$out/share/carla/resources" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
--      wrapQtApp "$f" \
--        --prefix PATH : "$program_PATH:${which}/bin" \
--        --set PYTHONNOUSERSITE true
--    done
--  '';
--
 -  meta = with lib; {
--    homepage = "https://kx.studio/Applications:Carla";
--    description = "Audio plugin host";
--    longDescription = ''
--      It currently supports LADSPA (including LRDF), DSSI, LV2, VST2/3
--      and AU plugin formats, plus GIG, SF2 and SFZ file support.
--      It uses JACK as the default and preferred audio driver but also
--      supports native drivers like ALSA, DirectSound or CoreAudio.
--    '';
+-    homepage = "https://github.com/ahlstromcj/seq66";
+-    description = "Loop based midi sequencer with Qt GUI derived from seq24 and sequencer64";
 -    license = licenses.gpl2Plus;
--    maintainers = [ maintainers.minijackson ];
+-    maintainers = with maintainers; [ orivej ];
+-    mainProgram = "qseq66";
 -    platforms = platforms.linux;
 -  };
--})
-diff --git a/pkgs/by-name/ca/carla/package.nix b/pkgs/by-name/ca/carla/package.nix
+-}
+diff --git a/pkgs/by-name/se/seq66/package.nix b/pkgs/by-name/se/seq66/package.nix
 new file mode 100644
-index 000000000000..5e89d64292bf
+index 000000000000..0d0415ba25cb
 --- /dev/null
-+++ b/pkgs/by-name/ca/carla/package.nix
-@@ -0,0 +1,114 @@
++++ b/pkgs/by-name/se/seq66/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  alsa-lib,
-+  file,
-+  fluidsynth,
-+  jack2,
-+  liblo,
-+  libpulseaudio,
-+  libsndfile,
++  autoreconfHook,
 +  pkg-config,
-+  python3Packages,
-+  libsForQt5,
 +  which,
-+  gtk3 ? null,
-+  withFrontend ? true,
-+  withGtk3 ? true,
-+  withQt ? true,
++  alsa-lib,
++  libjack2,
++  liblo,
++  qt5,
 +}:
 +
-+assert withQt -> libsForQt5.qtbase != null;
-+assert withQt -> libsForQt5.wrapQtAppsHook != null;
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "carla";
-+  version = "2.5.10";
++  pname = "seq66";
++  version = "0.99.21";
 +
 +  src = fetchFromGitHub {
-+    owner = "falkTX";
-+    repo = "carla";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-21QaFCIjGjRTcJtf2nwC5RcVJF8JgcFPIbS8apvf9tw=";
++    owner = "ahlstromcj";
++    repo = "seq66";
++    tag = finalAttrs.version;
++    hash = "sha256-0joa69nSX3lcpoRq9YToNA75Sg9dlYMGRZEfcJm9Vjg=";
 +  };
 +
 +  nativeBuildInputs = [
-+    python3Packages.wrapPython
++    autoreconfHook
 +    pkg-config
++    qt5.qttools
 +    which
-+    libsForQt5.wrapQtAppsHook
++    qt5.wrapQtAppsHook
 +  ];
 +
-+  pythonPath =
-+    with python3Packages;
-+    [
-+      rdflib
-+      pyliblo3
-+    ]
-+    ++ lib.optional withFrontend pyqt5;
-+
 +  buildInputs = [
-+    file
-+    liblo
 +    alsa-lib
-+    fluidsynth
-+    jack2
-+    libpulseaudio
-+    libsndfile
-+  ]
-+  ++ lib.optional withQt libsForQt5.qtbase
-+  ++ lib.optional withGtk3 gtk3;
++    libjack2
++    liblo
++    qt5.qtbase
++  ];
 +
-+  propagatedBuildInputs = finalAttrs.pythonPath;
++  postPatch = ''
++    for d in libseq66/src libsessions/include libsessions/src seq_qt5/src seq_rtmidi/src; do
++      substituteInPlace "$d/Makefile.am" --replace-fail '$(git_info)' '${finalAttrs.version}'
++    done
++  '';
 +
 +  enableParallelBuilding = true;
 +
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postPatch = ''
-+    # --with-appname="$0" is evaluated with $0=.carla-wrapped instead of carla. Fix that.
-+    for file in $(grep -rl -- '--with-appname="$0"'); do
-+        filename="$(basename -- "$file")"
-+        substituteInPlace "$file" --replace-fail '--with-appname="$0"' "--with-appname=\"$filename\""
-+    done
-+  '';
-+
-+  dontWrapQtApps = true;
-+  postFixup = ''
-+    # Also sets program_PYTHONPATH and program_PATH variables
-+    wrapPythonPrograms
-+    wrapPythonProgramsIn "$out/share/carla/resources" "$out $pythonPath"
-+
-+    find "$out/share/carla" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
-+      patchPythonScript "$f"
-+    done
-+    patchPythonScript "$out/share/carla/carla_settings.py"
-+
-+    for program in $out/bin/*; do
-+      wrapQtApp "$program" \
-+        --prefix PATH : "$program_PATH:${which}/bin" \
-+        --set PYTHONNOUSERSITE true
-+    done
-+
-+    find "$out/share/carla/resources" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
-+      wrapQtApp "$f" \
-+        --prefix PATH : "$program_PATH:${which}/bin" \
-+        --set PYTHONNOUSERSITE true
-+    done
-+  '';
-+
 +  meta = {
-+    homepage = "https://kx.studio/Applications:Carla";
-+    description = "Audio plugin host";
-+    longDescription = ''
-+      It currently supports LADSPA (including LRDF), DSSI, LV2, VST2/3
-+      and AU plugin formats, plus GIG, SF2 and SFZ file support.
-+      It uses JACK as the default and preferred audio driver but also
-+      supports native drivers like ALSA, DirectSound or CoreAudio.
-+    '';
++    homepage = "https://github.com/ahlstromcj/seq66";
++    description = "Loop based midi sequencer with Qt GUI derived from seq24 and sequencer64";
 +    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ minijackson ];
++    maintainers = with lib.maintainers; [ orivej ];
++    mainProgram = "qseq66";
 +    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b0c025fd583..9822dbf4263c 100644
+index 9822dbf4263c..1e7eadd6cb59 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10842,8 +10842,6 @@ with pkgs;
-     confd-calico
-     ;
+@@ -12348,8 +12348,6 @@ with pkgs;
  
--  carla = libsForQt5.callPackage ../applications/audio/carla { };
+   scantailor-universal = callPackage ../applications/graphics/scantailor/universal.nix { };
+ 
+-  seq66 = qt5.callPackage ../applications/audio/seq66 { };
 -
-   cb2bib = libsForQt5.callPackage ../applications/office/cb2bib { };
+   sfxr-qt = libsForQt5.callPackage ../applications/audio/sfxr-qt { };
  
-   cbconvert-gui = cbconvert.gui;
+   stag = callPackage ../applications/misc/stag {
