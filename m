@@ -1,45 +1,35 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air-formatter: 0.7.1 -> 0.8.0
-Date: Tue, 21 Oct 2025 09:29:00 +0000
-Message-ID: <454146.patch.b121e29725a6@nixpkgs.nixlore.dev>
-In-Reply-To: <454146@nixpkgs.nixlore.dev>
-References: <454146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] gitlab: 18.4.2 -> 18.5.0
+Date: Tue, 21 Oct 2025 09:32:06 +0000
+Message-ID: <454132.c3425634089@nixpkgs.nixlore.dev>
+In-Reply-To: <454132@nixpkgs.nixlore.dev>
+References: <454132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454146/commits/b121e29725a64585549b9cd87ff3c4a1218f8490
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454132#issuecomment-3425634089
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/posit-dev/air/compare/0.7.1...0.8.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/posit-dev/air/blob/0.8.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454132`
+Commit: `96564f765788ce3928ecb0095732c4c8c1f7450e`
+
 ---
- pkgs/by-name/ai/air-formatter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
-index 4d8bc5240a7e..e36ffb8c68c4 100644
---- a/pkgs/by-name/ai/air-formatter/package.nix
-+++ b/pkgs/by-name/ai/air-formatter/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "air-formatter";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "posit-dev";
-     repo = "air";
-     tag = finalAttrs.version;
--    hash = "sha256-FGucu5emmBtxVloun7Kh+MWKZDYdKw+75L7g3GqQ7Tw=";
-+    hash = "sha256-LNU//dQico54GhZdehynEuukfGuU8rQvfFO4zvRsZL0=";
-   };
- 
--  cargoHash = "sha256-+cksQnHNXGyqbu+CoGhCEmQux7zfLIt5K5rWABfppDo=";
-+  cargoHash = "sha256-9HRDUTYzKLYuh9KCcnvPXB6gDKcht79TOZZ3ze9+gbg=";
- 
-   useNextest = true;
- 
+  :white_check_mark: 9 packages built:
+
+- gitaly
+- gitlab
+- gitlab-container-registry
+- gitlab-ee
+- gitlab-elasticsearch-indexer
+- gitlab-pages
+- gitlab-runner
+- gitlab-shell
+- gitlab-workhorse
