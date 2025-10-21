@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo4j-desktop: drop
-Date: Tue, 21 Oct 2025 20:43:12 +0000
-Message-ID: <454292.r3362640119@nixpkgs.nixlore.dev>
-In-Reply-To: <454292@nixpkgs.nixlore.dev>
-References: <454292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] jruby: 9.4.12.0 -> 9.4.14.0
+Date: Tue, 21 Oct 2025 20:43:57 +0000
+Message-ID: <454332.r3362642411@nixpkgs.nixlore.dev>
+In-Reply-To: <454332@nixpkgs.nixlore.dev>
+References: <454332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454292#pullrequestreview-3362640119
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454332#pullrequestreview-3362642411
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an entry to `pkgs/top-level/aliases.nix`.
+Approved.
+
+Reviewed-by: fzakaria <fzakaria@users.noreply.github.com>
