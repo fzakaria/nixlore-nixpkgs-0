@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geos: 3.13.1 -> 3.14.0
-Date: Tue, 21 Oct 2025 08:08:28 +0000
-Message-ID: <445802.c3425325814@nixpkgs.nixlore.dev>
-In-Reply-To: <445802@nixpkgs.nixlore.dev>
-References: <445802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-electron: 9.18.0 -> 9.20.0
+Date: Tue, 21 Oct 2025 11:04:26 +0000
+Message-ID: <445972.c3425969760@nixpkgs.nixlore.dev>
+In-Reply-To: <445972@nixpkgs.nixlore.dev>
+References: <445972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802#issuecomment-3425325814
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445972#issuecomment-3425969760
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that this is in nixpkgs master since a few minutes ago.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Vladimír, Thanks for letting us know and for all your great work .
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5968
