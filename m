@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Tue, 21 Oct 2025 18:12:21 +0000
-Message-ID: <450864.r3362090686@nixpkgs.nixlore.dev>
-In-Reply-To: <450864@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meowhttp: init at 1.0
+Date: Tue, 21 Oct 2025 19:37:14 +0000
+Message-ID: <450762.rc2449506126@nixpkgs.nixlore.dev>
+In-Reply-To: <450762.patch.28400df3e934@nixpkgs.nixlore.dev>
+References: <450762@nixpkgs.nixlore.dev> <450762.patch.28400df3e934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#pullrequestreview-3362090686
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450762#discussion_r2449506126
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Putting another tiny blocking review for this comment: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2449156674
+> diff --git a/pkgs/by-name/me/meowhttp/package.nix b/pkgs/by-name/me/meowhttp/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "maukkis";
+> +    repo = "meowHttp";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-/V9k84Cew9IT63DeuOVG/4KxErbQz3x/6579QZ/eU60=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    clang
 
-(peti should not be added to haskell team, we don't want to accidentally spam him with notifications)
+why is clang in here?
