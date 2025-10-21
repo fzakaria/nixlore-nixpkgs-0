@@ -1,171 +1,64 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llm, python3Packages.symbex: disable tests that fail due to click 8.2.0
-Date: Tue, 21 Oct 2025 20:57:53 +0000
-Message-ID: <454329.c3429527520@nixpkgs.nixlore.dev>
-In-Reply-To: <454329@nixpkgs.nixlore.dev>
-References: <454329@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] python3Packages.ecdsa: mark insecure
+Date: Tue, 21 Oct 2025 20:58:24 +0000
+Message-ID: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454329#issuecomment-3429527520
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The package is vulnerable to CVE-2024-23342 and shouldn't be used anyway:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> I don't want people to use this library in production environments...
+>
+> It's a teaching tool, it's a testing tool, it's absolutely not an production grade implementation.
+> I maintain it to have support for ECDH and ECDSA in tlsfuzzer, which I need to be first and foremost portable. Security does not even enter a picture for that tool.
+>
+> If you need enterprise grade implementation you should use pyca/cryptography.
 
-Command: `nixpkgs-review pr 454329`
-Commit: `3c25c6c08bec800eab39577d931c89817ddf4b73`
+* https://github.com/tlsfuzzer/python-ecdsa/issues/330
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 145 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- llm
-- python312Packages.llm
-- python312Packages.llm-anthropic
-- python312Packages.llm-anthropic.dist
-- python312Packages.llm-cmd
-- python312Packages.llm-cmd.dist
-- python312Packages.llm-command-r
-- python312Packages.llm-command-r.dist
-- python312Packages.llm-deepseek
-- python312Packages.llm-deepseek.dist
-- python312Packages.llm-docs
-- python312Packages.llm-docs.dist
-- python312Packages.llm-echo
-- python312Packages.llm-echo.dist
-- python312Packages.llm-fragments-github
-- python312Packages.llm-fragments-github.dist
-- python312Packages.llm-fragments-pypi
-- python312Packages.llm-fragments-pypi.dist
-- python312Packages.llm-fragments-reader
-- python312Packages.llm-fragments-reader.dist
-- python312Packages.llm-fragments-symbex
-- python312Packages.llm-fragments-symbex.dist
-- python312Packages.llm-gemini
-- python312Packages.llm-gemini.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python312Packages.llm-git
-- python312Packages.llm-git.dist
-- python312Packages.llm-github-copilot
-- python312Packages.llm-github-copilot.dist
-- python312Packages.llm-grok
-- python312Packages.llm-grok.dist
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python312Packages.llm-hacker-news
-- python312Packages.llm-hacker-news.dist
-- python312Packages.llm-jq
-- python312Packages.llm-jq.dist
-- python312Packages.llm-llama-server
-- python312Packages.llm-llama-server.dist
-- python312Packages.llm-mistral
-- python312Packages.llm-mistral.dist
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python312Packages.llm-openai-plugin
-- python312Packages.llm-openai-plugin.dist
-- python312Packages.llm-openrouter
-- python312Packages.llm-openrouter.dist
-- python312Packages.llm-pdf-to-images
-- python312Packages.llm-pdf-to-images.dist
-- python312Packages.llm-perplexity
-- python312Packages.llm-perplexity.dist
-- python312Packages.llm-sentence-transformers
-- python312Packages.llm-sentence-transformers.dist
-- python312Packages.llm-templates-fabric
-- python312Packages.llm-templates-fabric.dist
-- python312Packages.llm-templates-github
-- python312Packages.llm-templates-github.dist
-- python312Packages.llm-tools-datasette
-- python312Packages.llm-tools-datasette.dist
-- python312Packages.llm-tools-quickjs
-- python312Packages.llm-tools-quickjs.dist
-- python312Packages.llm-tools-simpleeval
-- python312Packages.llm-tools-simpleeval.dist
-- python312Packages.llm-tools-sqlite
-- python312Packages.llm-tools-sqlite.dist
-- python312Packages.llm-venice
-- python312Packages.llm-venice.dist
-- python312Packages.llm-video-frames
-- python312Packages.llm-video-frames.dist
-- python312Packages.llm.dist
-- python312Packages.symbex
-- python312Packages.symbex.dist
-- python313Packages.llm
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
-- python313Packages.llm-cmd
-- python313Packages.llm-cmd.dist
-- python313Packages.llm-command-r
-- python313Packages.llm-command-r.dist
-- python313Packages.llm-deepseek
-- python313Packages.llm-deepseek.dist
-- python313Packages.llm-docs
-- python313Packages.llm-docs.dist
-- python313Packages.llm-echo
-- python313Packages.llm-echo.dist
-- python313Packages.llm-fragments-github
-- python313Packages.llm-fragments-github.dist
-- python313Packages.llm-fragments-pypi
-- python313Packages.llm-fragments-pypi.dist
-- python313Packages.llm-fragments-reader
-- python313Packages.llm-fragments-reader.dist
-- python313Packages.llm-fragments-symbex
-- python313Packages.llm-fragments-symbex.dist
-- python313Packages.llm-gemini
-- python313Packages.llm-gemini.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
-- python313Packages.llm-git
-- python313Packages.llm-git.dist
-- python313Packages.llm-github-copilot
-- python313Packages.llm-github-copilot.dist
-- python313Packages.llm-grok
-- python313Packages.llm-grok.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-- python313Packages.llm-hacker-news
-- python313Packages.llm-hacker-news.dist
-- python313Packages.llm-jq
-- python313Packages.llm-jq.dist
-- python313Packages.llm-llama-server
-- python313Packages.llm-llama-server.dist
-- python313Packages.llm-mistral
-- python313Packages.llm-mistral.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
-- python313Packages.llm-openai-plugin
-- python313Packages.llm-openai-plugin.dist
-- python313Packages.llm-openrouter
-- python313Packages.llm-openrouter.dist
-- python313Packages.llm-pdf-to-images
-- python313Packages.llm-pdf-to-images.dist
-- python313Packages.llm-perplexity
-- python313Packages.llm-perplexity.dist
-- python313Packages.llm-sentence-transformers
-- python313Packages.llm-sentence-transformers.dist
-- python313Packages.llm-templates-fabric
-- python313Packages.llm-templates-fabric.dist
-- python313Packages.llm-templates-github
-- python313Packages.llm-templates-github.dist
-- python313Packages.llm-tools-datasette
-- python313Packages.llm-tools-datasette.dist
-- python313Packages.llm-tools-quickjs
-- python313Packages.llm-tools-quickjs.dist
-- python313Packages.llm-tools-simpleeval
-- python313Packages.llm-tools-simpleeval.dist
-- python313Packages.llm-tools-sqlite
-- python313Packages.llm-tools-sqlite.dist
-- python313Packages.llm-venice
-- python313Packages.llm-venice.dist
-- python313Packages.llm-video-frames
-- python313Packages.llm-video-frames.dist
-- python313Packages.llm.dist
-- python313Packages.symbex
-- python313Packages.symbex.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454346
+base-commit: 6c2b7646e74342b131edacf4fe90a9fa8245240d
