@@ -1,16 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] bcachefs-tools: 1.31.7 -> 1.31.11
+Subject: Re: [PATCH 0/3] iroh: Split into multiple packages
 Date: Tue, 21 Oct 2025 16:08:37 +0000
-Message-ID: <454223.c3427461146@nixpkgs.nixlore.dev>
-In-Reply-To: <454223@nixpkgs.nixlore.dev>
-References: <454223@nixpkgs.nixlore.dev>
+Message-ID: <454240.r3361575835@nixpkgs.nixlore.dev>
+In-Reply-To: <454240@nixpkgs.nixlore.dev>
+References: <454240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454223#issuecomment-3427461146
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454240#pullrequestreview-3361575835
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively set `versionCheckProgram` manually, merge it for now, and soon enough the `versionCheckHook` change will make its way to release-25.11 when we start on 26.05.
-There will hopefully be a treewide to catch cases like these where `versionCheckProgram`'s last component matches `mainProgram`
+Changes requested.
+
+That definitely won't work, the whole point of `by-name` is that the directory name corresponds to the attribute name.
+
+You can move it out of `by-name` and use the following pattern: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#recommendation-for-new-packages-with-multiple-versions
