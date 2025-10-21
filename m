@@ -1,12 +1,12 @@
 From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: compile with systemd support flag
-Date: Tue, 21 Oct 2025 22:20:43 +0000
-Message-ID: <440226.c3429777442@nixpkgs.nixlore.dev>
-In-Reply-To: <440226@nixpkgs.nixlore.dev>
-References: <440226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: patch getopt path at build time
+Date: Tue, 21 Oct 2025 22:21:16 +0000
+Message-ID: <440224.c3429779026@nixpkgs.nixlore.dev>
+In-Reply-To: <440224@nixpkgs.nixlore.dev>
+References: <440224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440226#issuecomment-3429777442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440224#issuecomment-3429779026
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 440226`
-Commit: `610063e1c875022ee55550ebb101b0a376fec3b5`
+Command: `nixpkgs-review pr 440224`
+Commit: `e59c784a9626c70166d94a4664d640978a8bf2f3`
 
 ---
 ### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
   :white_check_mark: 14 packages built:
 
@@ -41,6 +46,11 @@ Commit: `610063e1c875022ee55550ebb101b0a376fec3b5`
 
 ---
 ### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
   :white_check_mark: 10 packages built:
 
