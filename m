@@ -1,15 +1,15 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2025-09-11 -> 0-unstable-2025-10-11
-Date: Tue, 21 Oct 2025 18:59:47 +0000
-Message-ID: <445951.c3428907146@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 18:59:58 +0000
+Message-ID: <445951.c3428908514@nixpkgs.nixlore.dev>
 In-Reply-To: <445951@nixpkgs.nixlore.dev>
 References: <445951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445951#issuecomment-3428907146
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445951#issuecomment-3428908514
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
