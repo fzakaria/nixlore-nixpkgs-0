@@ -1,53 +1,72 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/plymouth: refresh
-Date: Tue, 21 Oct 2025 21:41:31 +0000
-Message-ID: <454358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/plymouth: replace `with lib;` with `inherit`
+Date: Tue, 21 Oct 2025 21:41:32 +0000
+Message-ID: <454358.patch.115adc466a67@nixpkgs.nixlore.dev>
+In-Reply-To: <454358@nixpkgs.nixlore.dev>
+References: <454358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358/commits/115adc466a67265e2352e4dc3431e25f4c59bc29
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/system/boot/plymouth.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454358
-base-commit: 622a720881400e9b21f99b8636e1e413d2a70262
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 395632466f27..1023fa8ce42d 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -6,9 +6,20 @@
+   ...
+ }:
+ 
+-with lib;
+-
+ let
++  inherit (lib)
++    mkOption
++    mkEnableOption
++    optional
++    mkIf
++    mkBefore
++    mkAfter
++    literalExpression
++    types
++    literalMD
++    getBin
++    escapeShellArg
++    ;
+ 
+   plymouth = pkgs.plymouth.override {
+     systemd = config.boot.initrd.systemd.package;
+@@ -109,7 +120,7 @@ in
+       };
+ 
+       themePackages = mkOption {
+-        default = lib.optional (cfg.theme == "breeze") nixosBreezePlymouth;
++        default = optional (cfg.theme == "breeze") nixosBreezePlymouth;
+         defaultText = literalMD ''
+           A NixOS branded variant of the breeze theme when
+           `config.${opt.theme} == "breeze"`, otherwise
+@@ -202,7 +213,7 @@ in
+     boot.initrd.systemd = {
+       extraBin.plymouth = "${plymouth}/bin/plymouth"; # for the recovery shell
+       storePaths = [
+-        "${lib.getBin config.boot.initrd.systemd.package}/bin/systemd-tty-ask-password-agent"
++        "${getBin config.boot.initrd.systemd.package}/bin/systemd-tty-ask-password-agent"
+         "${plymouth}/bin/plymouthd"
+         "${plymouth}/sbin/plymouthd"
+       ];
+@@ -306,7 +317,7 @@ in
+       '')
+     ];
+ 
+-    boot.initrd.extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable) (
++    boot.initrd.extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) (
+       ''
+         copy_bin_and_libs ${plymouth}/bin/plymouth
+         copy_bin_and_libs ${plymouth}/bin/plymouthd
