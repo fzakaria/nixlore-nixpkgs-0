@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperglot: init at 0.7.3
-Date: Tue, 21 Oct 2025 11:17:46 +0000
-Message-ID: <444808.c3426059865@nixpkgs.nixlore.dev>
-In-Reply-To: <444808@nixpkgs.nixlore.dev>
-References: <444808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ollama: 0.5.3 -> 0.6.0
+Date: Tue, 21 Oct 2025 21:14:19 +0000
+Message-ID: <444778.c3429575757@nixpkgs.nixlore.dev>
+In-Reply-To: <444778@nixpkgs.nixlore.dev>
+References: <444778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444808#issuecomment-3426059865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444778#issuecomment-3429575757
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2602
+@fabaff friendly ping, let me know if there's anything I can do to help with moving this forward (i.e. reviewing more software and making sure they work with the latest ollama lib version).
