@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goverlay: 1.3-2 -> 1.6.1, pascube: init at 1.5.1
-Date: Tue, 21 Oct 2025 14:27:06 +0000
-Message-ID: <451539.r3361121498@nixpkgs.nixlore.dev>
-In-Reply-To: <451539@nixpkgs.nixlore.dev>
-References: <451539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: remove leftover file for removed mpich nixos test
+Date: Tue, 21 Oct 2025 14:29:57 +0000
+Message-ID: <451288.merged.1761056997@nixpkgs.nixlore.dev>
+In-Reply-To: <451288@nixpkgs.nixlore.dev>
+References: <451288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451539#pullrequestreview-3361121498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451288
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do we need autopatchelfHook here?
+Merged into master as f40eb860726ce1003f4aaf09ae3af41f67ca78ba.
