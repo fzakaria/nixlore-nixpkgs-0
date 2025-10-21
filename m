@@ -1,57 +1,24 @@
-From: "adam" <me@adamperkowski.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-webhook: init at 0.2.0
-Date: Tue, 21 Oct 2025 00:42:13 +0000
-Message-ID: <454040.patch.bcfb9e6fadfb@nixpkgs.nixlore.dev>
-In-Reply-To: <454040@nixpkgs.nixlore.dev>
-References: <454040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_28: 28.1 -> 28.1.1
+Date: Tue, 21 Oct 2025 00:42:23 +0000
+Message-ID: <453925.c3424251436@nixpkgs.nixlore.dev>
+In-Reply-To: <453925@nixpkgs.nixlore.dev>
+References: <453925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454040/commits/bcfb9e6fadfb88044722e5b5aad89fec6673d77e
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453925#issuecomment-3424251436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-webhook/package.nix | 32 ++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-webhook/package.nix
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/gh/gh-webhook/package.nix b/pkgs/by-name/gh/gh-webhook/package.nix
-new file mode 100644
-index 000000000000..86655fa75d45
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-webhook/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "gh-webhook";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cli";
-+    repo = "gh-webhook";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-y/lJmLxuTIZoxkxSksLxZ7nOBfOOSMD8Z08Ku9f0na8=";
-+  };
-+
-+  vendorHash = "sha256-MAvrtuxB0iH+1ESYrE1JZFUE1Jy8TaAAnhTuwsh+frc=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "GitHub CLI extension to chatter with Webhooks";
-+    homepage = "https://github.com/cli/gh-webhook";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ adamperkowski ];
-+    mainProgram = "gh-webhook";
-+  };
-+})
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-453925-to-release-25.05 origin/release-25.05
+cd .worktree/backport-453925-to-release-25.05
+git switch --create backport-453925-to-release-25.05
+git cherry-pick -x 486002e08a07d1537d48c5d0028e9445a333b6df
+```
