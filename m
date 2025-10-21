@@ -1,93 +1,60 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "juman-y" <juman-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aimssh: init at 0.1.1
-Date: Tue, 21 Oct 2025 05:18:51 +0000
-Message-ID: <454093.c3424712810@nixpkgs.nixlore.dev>
-In-Reply-To: <454093@nixpkgs.nixlore.dev>
-References: <454093@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_jigmo_20230816_=E2=86=92_20250912?=
+Date: Tue, 21 Oct 2025 05:22:55 +0000
+Message-ID: <454094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454093#issuecomment-3424712810
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454094
+X-GitHub-Login: juman-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 454093`
-Commit: [`39025a3cc545730f534415d1e82107d90441410a`](https://github.com/NixOS/nixpkgs/commit/39025a3cc545730f534415d1e82107d90441410a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39025a3cc545730f534415d1e82107d90441410a..pull/454093/head))
-Merge: [`7d2fff67ba00d6676c29a5ff1dc31c2f47468d12`](https://github.com/NixOS/nixpkgs/commit/7d2fff67ba00d6676c29a5ff1dc31c2f47468d12)
+### Package name
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/18673568299
+jigmo
 
-Download packages from cache:
+### Upstream version
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-454093-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/kd7gcgm6zi04vi8g1aa63jzj30wnil15-aimssh-0.1.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-454093-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/b6p4svgalwdzllrh9g78nbcyqgkv78f8-aimssh-0.1.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-454093-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5nmygfl7q7j7hslilig8zfj7r2hxf56q-aimssh-0.1.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-454093-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/p4djrcspwjm7rx2jq94njlczihnx7s8y-aimssh-0.1.1
-```
----
-### `x86_64-linux`
+20250912
 
-  :white_check_mark: 1 package built:
+### Nixpkgs version
 
-- aimssh
+20230816
+
+### Changelog
+
+https://kamichikoichi.github.io/jigmo/#:~:text=%E6%9C%80%E5%88%9D%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3-,2025%2D09%2D12,-Unicode%2017.0%E3%81%8A%E3%82%88%E3%81%B3
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- aimssh
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- aimssh
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- aimssh
+GitHub: https://github.com/NixOS/nixpkgs/issues/454094
