@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: archipelago: The Wind Waker Client can't find Dolphin Emulator
-Date: Mon, 20 Oct 2025 13:36:29 +0000
-Message-ID: <440284.closed.1760967389@nixpkgs.nixlore.dev>
-In-Reply-To: <440284@nixpkgs.nixlore.dev>
-References: <440284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Tue, 21 Oct 2025 05:50:55 +0000
+Message-ID: <440456.c3424797632@nixpkgs.nixlore.dev>
+In-Reply-To: <440456@nixpkgs.nixlore.dev>
+References: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440284
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3424797632
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased on top of staging-next
