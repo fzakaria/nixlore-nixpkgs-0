@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperglot: init at 0.7.3
-Date: Mon, 20 Oct 2025 21:52:01 +0000
-Message-ID: <444808.c3423863331@nixpkgs.nixlore.dev>
-In-Reply-To: <444808@nixpkgs.nixlore.dev>
-References: <444808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 21 Oct 2025 08:05:16 +0000
+Message-ID: <444721.c3425314102@nixpkgs.nixlore.dev>
+In-Reply-To: <444721@nixpkgs.nixlore.dev>
+References: <444721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444808#issuecomment-3423863331
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3425314102
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+# Geospatial team
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5966
+## TODOs
+
+* Get GEOS 3.14 merged from staging to master (https://github.com/NixOS/nixpkgs/pull/445802) - DONE
+* Maybe https://github.com/NixOS/nixpkgs/pull/445739
+
+Other than that, we are in a pretty good shape.
+
+cc: @imincik @autra @sikmir
