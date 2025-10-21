@@ -1,12 +1,12 @@
 From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kaitai-struct-cpp-stl-runtime: init at 0.11
-Date: Tue, 21 Oct 2025 21:36:44 +0000
-Message-ID: <454243.rc2449768113@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 21:37:08 +0000
+Message-ID: <454243.rc2449768743@nixpkgs.nixlore.dev>
 In-Reply-To: <454243.rc2449678014@nixpkgs.nixlore.dev>
 References: <454243@nixpkgs.nixlore.dev> <454243.rc2449678014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454243#discussion_r2449768113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454243#discussion_r2449768743
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pkgconfigItems = [
 
-pkgconfig is an output artifact for other things to consume.
-I think stdenv.mkDerivation when cmake is present detects cmake and builds correctly.
+I have used this in my meson application as it's written now correctly.
