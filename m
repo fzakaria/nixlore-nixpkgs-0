@@ -1,15 +1,15 @@
-From: "benjumanji" <benjumanji@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/default.nix: Allow specialArgs to be passed
-Date: Mon, 20 Oct 2025 10:05:46 +0000
-Message-ID: <442886.c3421375788@nixpkgs.nixlore.dev>
-In-Reply-To: <442886@nixpkgs.nixlore.dev>
-References: <442886@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation: missing zsh/fish completion for `docker <command>` when `virtualisation.podman.dockerCompat = true`
+Date: Tue, 21 Oct 2025 15:08:28 +0000
+Message-ID: <442641.closed.1761059308@nixpkgs.nixlore.dev>
+In-Reply-To: <442641@nixpkgs.nixlore.dev>
+References: <442641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442886#issuecomment-3421375788
-X-GitHub-Login: benjumanji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442641
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil you were added as a reviewer automatically, do you have any thoughts about this?
+Closed.
