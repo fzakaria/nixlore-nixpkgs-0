@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: 0.5.12 -> 0.5.13
-Date: Tue, 21 Oct 2025 00:53:09 +0000
-Message-ID: <451806.merged.1761007989@nixpkgs.nixlore.dev>
-In-Reply-To: <451806@nixpkgs.nixlore.dev>
-References: <451806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages.meta: clean up
+Date: Tue, 21 Oct 2025 03:52:29 +0000
+Message-ID: <451987.c3424566524@nixpkgs.nixlore.dev>
+In-Reply-To: <451987@nixpkgs.nixlore.dev>
+References: <451987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451806
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451987#issuecomment-3424566524
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 459986346a7cdb9e914c7efd8ccbdeaae2bb1465.
+I don't think I've found any active usages but there's a commented out ref here: https://github.com/borh/dm-annotations/blob/0b4d9fbc26eaddc22f8eb2c818b193c1019151bd/devenv.nix#L79
+
+Hard to search properly without colliding with entirely too many forks of nixpkgs.
