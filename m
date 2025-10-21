@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmdstan: 2.36.0 -> 2.37.0
-Date: Mon, 20 Oct 2025 19:37:42 +0000
-Message-ID: <439670.c3423469292@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 07:27:16 +0000
+Message-ID: <439670.c3425151811@nixpkgs.nixlore.dev>
 In-Reply-To: <439670@nixpkgs.nixlore.dev>
 References: <439670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670#issuecomment-3423469292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670#issuecomment-3425151811
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 439670`
 Commit: `48f009e15b0f93f6dcb39e11ce2ab02580f92f94`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 10 packages built:
 
