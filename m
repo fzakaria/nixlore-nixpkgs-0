@@ -1,189 +1,368 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/32] raysession: move to by-name/
-Date: Tue, 21 Oct 2025 00:10:35 +0000
-Message-ID: <454032.patch.83581bafc24c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/32] mixxx: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:36 +0000
+Message-ID: <454032.patch.c8a90d6bb490@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/83581bafc24ce2b89926f1630220a9ed960ba3da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/c8a90d6bb4906539aea1a1935148081d452ab162
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/raysession/default.nix | 72 -------------------
- pkgs/by-name/ra/raysession/package.nix        | 70 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 70 insertions(+), 74 deletions(-)
- delete mode 100644 pkgs/applications/audio/raysession/default.nix
- create mode 100644 pkgs/by-name/ra/raysession/package.nix
+ pkgs/applications/audio/mixxx/default.nix | 163 ----------------------
+ pkgs/by-name/mi/mixxx/package.nix         | 158 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   2 -
+ 3 files changed, 158 insertions(+), 165 deletions(-)
+ delete mode 100644 pkgs/applications/audio/mixxx/default.nix
+ create mode 100644 pkgs/by-name/mi/mixxx/package.nix
 
-diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
 deleted file mode 100644
-index ad6ae6e03dd9..000000000000
---- a/pkgs/applications/audio/raysession/default.nix
+index 82bd51e8ad17..000000000000
+--- a/pkgs/applications/audio/mixxx/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,163 +0,0 @@
 -{
 -  lib,
--  fetchurl,
--  buildPythonApplication,
--  libjack2,
--  pyliblo3,
--  pyqt5,
--  which,
--  bash,
--  qt5,
+-  stdenv,
+-  fetchFromGitHub,
+-  chromaprint,
+-  cmake,
+-  faad2,
+-  ffmpeg,
+-  fftw,
+-  flac,
+-  gbenchmark,
+-  glibcLocales,
+-  gtest,
+-  hidapi,
+-  lame,
+-  libebur128,
+-  libdjinterop,
+-  libGLU,
+-  libid3tag,
+-  libkeyfinder,
+-  libmad,
+-  libmodplug,
+-  libopus,
+-  libsecret,
+-  libshout,
+-  libsndfile,
+-  libusb1,
+-  libvorbis,
+-  libxcb,
+-  lilv,
+-  lv2,
+-  microsoft-gsl,
+-  mp4v2,
+-  opusfile,
+-  pkg-config,
+-  portaudio,
+-  portmidi,
+-  protobuf,
+-  qt5compat,
+-  qtbase,
+-  qtdeclarative,
+-  qtkeychain,
+-  qtsvg,
+-  rubberband,
+-  serd,
+-  sord,
+-  soundtouch,
+-  sratom,
+-  sqlite,
+-  taglib,
+-  upower,
+-  vamp-plugin-sdk,
+-  wavpack,
+-  wrapQtAppsHook,
 -}:
 -
--buildPythonApplication rec {
--  pname = "raysession";
--  version = "0.14.4";
+-stdenv.mkDerivation rec {
+-  pname = "mixxx";
+-  version = "2.5.3";
 -
--  src = fetchurl {
--    url = "https://github.com/Houston4444/RaySession/releases/download/v${version}/RaySession-${version}-source.tar.gz";
--    sha256 = "sha256-cr9kqZdqY6Wq+RkzwYxNrb/PLFREKUgWeVNILVUkc7A=";
+-  src = fetchFromGitHub {
+-    owner = "mixxxdj";
+-    repo = "mixxx";
+-    rev = version;
+-    hash = "sha256-WmYoblIVygLnjNaFnRoEHmfnQcaBtIVOBZicEwD4NMw=";
 -  };
 -
+-  # Should be removed when bumping to 2.6.x
 -  postPatch = ''
--    # Fix installation path of xdg schemas.
--    substituteInPlace Makefile --replace '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
--    # Do not wrap an importable module with a shell script.
--    chmod -x src/daemon/desktops_memory.py
--    chmod -x src/clients/jackpatch/main_loop.py
+-    substituteInPlace CMakeLists.txt \
+-      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.26.1"
 -  '';
--
--  format = "other";
 -
 -  nativeBuildInputs = [
--    pyqt5 # pyuic5 and pyrcc5 to build resources.
--    qt5.qttools # lrelease to build translations.
--    which # which to find lrelease.
--    qt5.wrapQtAppsHook
+-    cmake
+-    pkg-config
+-    wrapQtAppsHook
 -  ];
+-
 -  buildInputs = [
--    libjack2
--    bash
+-    chromaprint
+-    faad2
+-    ffmpeg
+-    fftw
+-    flac
+-    gbenchmark
+-    glibcLocales
+-    gtest
+-    hidapi
+-    lame
+-    libebur128
+-    libGLU
+-    libid3tag
+-    libdjinterop
+-    libkeyfinder
+-    libmad
+-    libmodplug
+-    libopus
+-    libsecret
+-    libshout
+-    libsndfile
+-    libusb1
+-    libvorbis
+-    libxcb
+-    lilv
+-    lv2
+-    microsoft-gsl
+-    mp4v2
+-    opusfile
+-    portaudio
+-    portmidi
+-    protobuf
+-    qt5compat
+-    qtbase
+-    qtdeclarative
+-    qtkeychain
+-    qtsvg
+-    rubberband
+-    serd
+-    sord
+-    soundtouch
+-    sratom
+-    sqlite
+-    taglib
+-    upower
+-    vamp-plugin-sdk
+-    wavpack
 -  ];
--  dependencies = [
--    pyliblo3
--    pyqt5
+-
+-  qtWrapperArgs = [ "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive" ];
+-
+-  # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
+-  # let's disable this and install udev rules manually via postInstall
+-  # see https://github.com/mixxxdj/mixxx/blob/2.3.5/CMakeLists.txt#L1381-L1392
+-  cmakeFlags = [
+-    "-DINSTALL_USER_UDEV_RULES=OFF"
+-    # "BUILD_TESTING=OFF" must imply "BUILD_BENCH=OFF"
+-    "-DBUILD_BENCH=OFF"
 -  ];
 -
--  dontWrapQtApps = true; # The program is a python script.
--
--  installFlags = [ "PREFIX=$(out)" ];
--
--  makeWrapperArgs = [
--    "--suffix"
--    "LD_LIBRARY_PATH"
--    ":"
--    (lib.makeLibraryPath [ libjack2 ])
--  ];
--
--  postFixup = ''
--    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
--    for file in $out/bin/*; do
--      wrapQtApp "$file"
--    done
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    rules="$src/res/linux/mixxx-usb-uaccess.rules"
+-    if [ ! -f "$rules" ]; then
+-        echo "$rules is missing, must update the Nix file."
+-        exit 1
+-    fi
+-    mkdir -p "$out/lib/udev/rules.d"
+-    cp "$rules" "$out/lib/udev/rules.d/69-mixxx-usb-uaccess.rules"
 -  '';
 -
--  meta = with lib; {
--    homepage = "https://github.com/Houston4444/RaySession";
--    description = "Session manager for Linux musical programs";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ orivej ];
--    platforms = platforms.linux;
+-  meta = {
+-    homepage = "https://mixxx.org";
+-    description = "Digital DJ mixing software";
+-    mainProgram = "mixxx";
+-    changelog = "https://github.com/mixxxdj/mixxx/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [
+-      benley
+-      bfortz
+-    ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/ra/raysession/package.nix b/pkgs/by-name/ra/raysession/package.nix
+diff --git a/pkgs/by-name/mi/mixxx/package.nix b/pkgs/by-name/mi/mixxx/package.nix
 new file mode 100644
-index 000000000000..27cfceef16e6
+index 000000000000..ee9cbed563a7
 --- /dev/null
-+++ b/pkgs/by-name/ra/raysession/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/mi/mixxx/package.nix
+@@ -0,0 +1,158 @@
 +{
 +  lib,
-+  fetchurl,
-+  python3Packages,
-+  libjack2,
-+  which,
-+  bash,
-+  qt5,
++  stdenv,
++  fetchFromGitHub,
++  chromaprint,
++  cmake,
++  faad2,
++  ffmpeg,
++  fftw,
++  flac,
++  gbenchmark,
++  glibcLocales,
++  gtest,
++  hidapi,
++  lame,
++  libebur128,
++  libdjinterop,
++  libGLU,
++  libid3tag,
++  libkeyfinder,
++  libmad,
++  libmodplug,
++  libopus,
++  libsecret,
++  libshout,
++  libsndfile,
++  libusb1,
++  libvorbis,
++  libxcb,
++  lilv,
++  lv2,
++  microsoft-gsl,
++  mp4v2,
++  opusfile,
++  pkg-config,
++  portaudio,
++  portmidi,
++  protobuf,
++  rubberband,
++  serd,
++  sord,
++  soundtouch,
++  sratom,
++  sqlite,
++  taglib,
++  upower,
++  vamp-plugin-sdk,
++  wavpack,
++  kdePackages,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "raysession";
-+  version = "0.14.4";
++stdenv.mkDerivation rec {
++  pname = "mixxx";
++  version = "2.5.3";
 +
-+  src = fetchurl {
-+    url = "https://github.com/Houston4444/RaySession/releases/download/v${version}/RaySession-${version}-source.tar.gz";
-+    hash = "sha256-cr9kqZdqY6Wq+RkzwYxNrb/PLFREKUgWeVNILVUkc7A=";
++  src = fetchFromGitHub {
++    owner = "mixxxdj";
++    repo = "mixxx";
++    rev = version;
++    hash = "sha256-WmYoblIVygLnjNaFnRoEHmfnQcaBtIVOBZicEwD4NMw=";
 +  };
 +
++  # Should be removed when bumping to 2.6.x
 +  postPatch = ''
-+    # Fix installation path of xdg schemas.
-+    substituteInPlace Makefile --replace '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
-+    # Do not wrap an importable module with a shell script.
-+    chmod -x src/daemon/desktops_memory.py
-+    chmod -x src/clients/jackpatch/main_loop.py
++    substituteInPlace CMakeLists.txt \
++      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.26.1"
 +  '';
 +
-+  format = "other";
-+
 +  nativeBuildInputs = [
-+    python3Packages.pyqt5 # pyuic5 and pyrcc5 to build resources.
-+    qt5.qttools # lrelease to build translations.
-+    which # which to find lrelease.
-+    qt5.wrapQtAppsHook
++    cmake
++    pkg-config
++    kdePackages.wrapQtAppsHook
 +  ];
++
 +  buildInputs = [
-+    libjack2
-+    bash
++    chromaprint
++    faad2
++    ffmpeg
++    fftw
++    flac
++    gbenchmark
++    glibcLocales
++    gtest
++    hidapi
++    lame
++    libebur128
++    libGLU
++    libid3tag
++    libdjinterop
++    libkeyfinder
++    libmad
++    libmodplug
++    libopus
++    libsecret
++    libshout
++    libsndfile
++    libusb1
++    libvorbis
++    libxcb
++    lilv
++    lv2
++    microsoft-gsl
++    mp4v2
++    opusfile
++    portaudio
++    portmidi
++    protobuf
++    kdePackages.qt5compat
++    kdePackages.qtbase
++    kdePackages.qtdeclarative
++    kdePackages.qtkeychain
++    kdePackages.qtsvg
++    rubberband
++    serd
++    sord
++    soundtouch
++    sratom
++    sqlite
++    taglib
++    upower
++    vamp-plugin-sdk
++    wavpack
 +  ];
-+  dependencies = [
-+    python3Packages.pyliblo3
-+    python3Packages.pyqt5
++
++  qtWrapperArgs = [ "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive" ];
++
++  # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
++  # let's disable this and install udev rules manually via postInstall
++  # see https://github.com/mixxxdj/mixxx/blob/2.3.5/CMakeLists.txt#L1381-L1392
++  cmakeFlags = [
++    "-DINSTALL_USER_UDEV_RULES=OFF"
++    # "BUILD_TESTING=OFF" must imply "BUILD_BENCH=OFF"
++    "-DBUILD_BENCH=OFF"
 +  ];
 +
-+  dontWrapQtApps = true; # The program is a python script.
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  makeWrapperArgs = [
-+    "--suffix"
-+    "LD_LIBRARY_PATH"
-+    ":"
-+    (lib.makeLibraryPath [ libjack2 ])
-+  ];
-+
-+  postFixup = ''
-+    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
-+    for file in $out/bin/*; do
-+      wrapQtApp "$file"
-+    done
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    rules="$src/res/linux/mixxx-usb-uaccess.rules"
++    if [ ! -f "$rules" ]; then
++        echo "$rules is missing, must update the Nix file."
++        exit 1
++    fi
++    mkdir -p "$out/lib/udev/rules.d"
++    cp "$rules" "$out/lib/udev/rules.d/69-mixxx-usb-uaccess.rules"
 +  '';
 +
 +  meta = {
-+    homepage = "https://github.com/Houston4444/RaySession";
-+    description = "Session manager for Linux musical programs";
++    homepage = "https://mixxx.org";
++    description = "Digital DJ mixing software";
++    mainProgram = "mixxx";
++    changelog = "https://github.com/mixxxdj/mixxx/blob/${version}/CHANGELOG.md";
 +    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ orivej ];
++    maintainers = with lib.maintainers; [
++      benley
++      bfortz
++    ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b82f42e5eb62..85c68d5e51e4 100644
+index 85c68d5e51e4..139fcdbf8766 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3847,8 +3847,6 @@ with pkgs;
+@@ -11795,8 +11795,6 @@ with pkgs;
  
-   pywal = with python3Packages; toPythonApplication pywal;
+   minitube = libsForQt5.callPackage ../applications/video/minitube { };
  
--  raysession = python3Packages.callPackage ../applications/audio/raysession { };
+-  mixxx = qt6Packages.callPackage ../applications/audio/mixxx { };
 -
-   remarshal = with python3Packages; toPythonApplication remarshal;
- 
-   riseup-vpn = qt6Packages.callPackage ../tools/networking/bitmask-vpn {
+   mldonkey = callPackage ../applications/networking/p2p/mldonkey {
+     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+   };
