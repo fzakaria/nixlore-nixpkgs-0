@@ -1,17 +1,21 @@
-From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: 1.7.1 -> 1.7.2
-Date: Tue, 21 Oct 2025 21:58:35 +0000
-Message-ID: <453233.r3362856043@nixpkgs.nixlore.dev>
-In-Reply-To: <453233@nixpkgs.nixlore.dev>
-References: <453233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hypr{launcher,pwcenter,toolkit,wire}: init at 0.1.0
+Date: Tue, 21 Oct 2025 22:02:49 +0000
+Message-ID: <453264.rc2449815023@nixpkgs.nixlore.dev>
+In-Reply-To: <453264.rc2449721738@nixpkgs.nixlore.dev>
+References: <453264@nixpkgs.nixlore.dev> <453264.rc2449721738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453233#pullrequestreview-3362856043
-X-GitHub-Login: joshheinrichs-shopify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#discussion_r2449815023
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hy/hyprlauncher/package.nix b/pkgs/by-name/hy/hyprlauncher/package.nix
+> @@ -0,0 +1,60 @@
+> +{
+> +  lib,
+> +  gcc15Stdenv,
 
-Reviewed-by: joshheinrichs-shopify <joshheinrichs-shopify@users.noreply.github.com>
+I didn't know about this. I will do this.
