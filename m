@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niworkflows: 1.14.2 -> 1.14.3
-Date: Tue, 21 Oct 2025 20:38:16 +0000
-Message-ID: <454014.r3362625162@nixpkgs.nixlore.dev>
-In-Reply-To: <454014@nixpkgs.nixlore.dev>
-References: <454014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rigour: 1.3.11 -> 1.3.13
+Date: Tue, 21 Oct 2025 20:39:06 +0000
+Message-ID: <454015.r3362627391@nixpkgs.nixlore.dev>
+In-Reply-To: <454015@nixpkgs.nixlore.dev>
+References: <454015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454014#pullrequestreview-3362625162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454015#pullrequestreview-3362627391
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
