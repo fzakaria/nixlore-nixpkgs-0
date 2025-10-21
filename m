@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wait4x: 3.5.1 -> 3.6.0
-Date: Tue, 21 Oct 2025 20:35:18 +0000
-Message-ID: <454075.merged.1761078918@nixpkgs.nixlore.dev>
-In-Reply-To: <454075@nixpkgs.nixlore.dev>
-References: <454075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2235 -> 2.0.2241
+Date: Tue, 21 Oct 2025 20:36:48 +0000
+Message-ID: <454077.merged.1761079008@nixpkgs.nixlore.dev>
+In-Reply-To: <454077@nixpkgs.nixlore.dev>
+References: <454077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454077
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d73b858ec67ee2ee7015f3bd2be07ffb5faa491a.
+Merged into master as a8b3f3cec67b596096ccdfcc5ae67e92c7ad1f9a.
