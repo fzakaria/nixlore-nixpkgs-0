@@ -1,41 +1,20 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ensemble-chorus: fix build with cmake4
-Date: Tue, 21 Oct 2025 10:44:16 +0000
-Message-ID: <454164.patch.f8c8434b0e0b@nixpkgs.nixlore.dev>
-In-Reply-To: <454164@nixpkgs.nixlore.dev>
-References: <454164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/immich: set $XDG_CACHE_HOME
+Date: Tue, 21 Oct 2025 10:44:31 +0000
+Message-ID: <454165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454164/commits/f8c8434b0e0b5a5254aba145a2aa5be2d98acd12
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/ensemble-chorus/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #444330.
 
-diff --git a/pkgs/by-name/en/ensemble-chorus/package.nix b/pkgs/by-name/en/ensemble-chorus/package.nix
-index 0bc9963b7bfd..ba5f43d8b69a 100644
---- a/pkgs/by-name/en/ensemble-chorus/package.nix
-+++ b/pkgs/by-name/en/ensemble-chorus/package.nix
-@@ -47,6 +47,18 @@ stdenv.mkDerivation {
-     libjack2
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required(VERSION "3.3")' \
-+      'cmake_minimum_required(VERSION 4.0)'
-+    substituteInPlace thirdparty/gsl-lite/CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required( VERSION 3.0 FATAL_ERROR )' \
-+      'cmake_minimum_required(VERSION 4.0)'
-+    substituteInPlace thirdparty/jsl/CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required(VERSION 3.3)' \
-+      'cmake_minimum_required(VERSION 4.0)'
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/jpcima/ensemble-chorus";
-     description = "Digital model of electronic string ensemble chorus";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454165
+base-commit: 071d614dba7bf16c67e880e4fddfb9fa21bf461f
