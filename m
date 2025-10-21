@@ -1,15 +1,34 @@
-From: "Kitt3120" <Kitt3120@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: segfaulting
-Date: Mon, 20 Oct 2025 20:15:29 +0000
-Message-ID: <448456.c3423576931@nixpkgs.nixlore.dev>
-In-Reply-To: <448456@nixpkgs.nixlore.dev>
-References: <448456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedv: 2.0.1 -> 2.0.2
+Date: Tue, 21 Oct 2025 11:17:20 +0000
+Message-ID: <448554.c3426056542@nixpkgs.nixlore.dev>
+In-Reply-To: <448554@nixpkgs.nixlore.dev>
+References: <448554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3423576931
-X-GitHub-Login: Kitt3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448554#issuecomment-3426056542
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On latest unstable now (https://github.com/NixOS/nixpkgs/commit/5e2a59a5b1a82f89f2c7e598302a9cacebb72a67). Thanks to LunNova's patch, I was able to include hipblas again (the systemd tmpfiles workaround for hardcoded paths), just in case. Didn't help tho, still crashing.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 448554`
+Commit: `ece31170f2692391629935dfcc3284c844c63f36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freedv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freedv
