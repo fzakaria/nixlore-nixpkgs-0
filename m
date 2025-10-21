@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nelm: 1.13.2 -> 1.14.1
-Date: Tue, 21 Oct 2025 03:38:19 +0000
-Message-ID: <454082.patch.8259baad29a9@nixpkgs.nixlore.dev>
-In-Reply-To: <454082@nixpkgs.nixlore.dev>
-References: <454082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcmatrix: 0.0.3 -> 0.0.4
+Date: Tue, 21 Oct 2025 03:49:53 +0000
+Message-ID: <454073.c3424562951@nixpkgs.nixlore.dev>
+In-Reply-To: <454073@nixpkgs.nixlore.dev>
+References: <454073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454082/commits/8259baad29a9d20eae9f4a0b89de5be650913427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454073#issuecomment-3424562951
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nelm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nelm/package.nix b/pkgs/by-name/ne/nelm/package.nix
-index d31162a9ef91..17eb53bbe9f2 100644
---- a/pkgs/by-name/ne/nelm/package.nix
-+++ b/pkgs/by-name/ne/nelm/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "nelm";
--  version = "1.13.2";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "nelm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g/JnFD1TPVKllY1yrODJ9P0bJe2357B11XAn9tQPLE8=";
-+    hash = "sha256-yAd+4Up5SDVlrwa/46lQmCS257T16Wf6PSo7an07H8I=";
-   };
- 
-   vendorHash = "sha256-yd9qSQi7ktbI9b5eaTc98TjhxDsBVvh9qrf3+F2Twu4=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454073`
+Commit: [`ff49ecfad82b63b2264f0636fafaf0e0be3688db`](https://github.com/NixOS/nixpkgs/commit/ff49ecfad82b63b2264f0636fafaf0e0be3688db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff49ecfad82b63b2264f0636fafaf0e0be3688db..pull/454073/head))
+Merge: [`e5d8d2fbce870f34869687687d2398738d6eedb3`](https://github.com/NixOS/nixpkgs/commit/e5d8d2fbce870f34869687687d2398738d6eedb3)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/18672160439
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatty
+- libcmatrix
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatty
+- libcmatrix
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- libcmatrix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- libcmatrix
