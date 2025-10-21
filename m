@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfbview: fix build with cmake4
-Date: Tue, 21 Oct 2025 14:55:55 +0000
-Message-ID: <454226.c3427119132@nixpkgs.nixlore.dev>
-In-Reply-To: <454226@nixpkgs.nixlore.dev>
-References: <454226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispike: fix build with cmake4
+Date: Tue, 21 Oct 2025 14:56:08 +0000
+Message-ID: <454221.c3427120877@nixpkgs.nixlore.dev>
+In-Reply-To: <454221@nixpkgs.nixlore.dev>
+References: <454221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454226#issuecomment-3427119132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454221#issuecomment-3427120877
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454226`
-Commit: [`4ab2d8965c925c0f0c4d7b44bfa2dd90fb2ab2c6`](https://github.com/NixOS/nixpkgs/commit/4ab2d8965c925c0f0c4d7b44bfa2dd90fb2ab2c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ab2d8965c925c0f0c4d7b44bfa2dd90fb2ab2c6..pull/454226/head))
-Merge: [`7bf90597d71512a7748bbd60888d7bca3f3de1ac`](https://github.com/NixOS/nixpkgs/commit/7bf90597d71512a7748bbd60888d7bca3f3de1ac)
+Command: `nixpkgs-review pr 454221`
+Commit: [`e39a45fb2e594077d039466f6fb2852354b4603e`](https://github.com/NixOS/nixpkgs/commit/e39a45fb2e594077d039466f6fb2852354b4603e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e39a45fb2e594077d039466f6fb2852354b4603e..pull/454221/head))
+Merge: [`b7ea48cf39579b03312534b46f35c787ecd24e2a`](https://github.com/NixOS/nixpkgs/commit/b7ea48cf39579b03312534b46f35c787ecd24e2a)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18687875113
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18687860477
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- jfbview
+- ispike
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- jfbview
+- ispike
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ispike
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ispike
