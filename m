@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Sebaguardian" <Sebaguardian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rar: 7.01 -> 7.12; generate manpage from rar.txt
-Date: Tue, 21 Oct 2025 14:36:25 +0000
-Message-ID: <453045.merged.1761057385@nixpkgs.nixlore.dev>
-In-Reply-To: <453045@nixpkgs.nixlore.dev>
-References: <453045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julec.hook: init
+Date: Tue, 21 Oct 2025 14:52:31 +0000
+Message-ID: <452762.r3361238693@nixpkgs.nixlore.dev>
+In-Reply-To: <452762@nixpkgs.nixlore.dev>
+References: <452762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452762#pullrequestreview-3361238693
+X-GitHub-Login: Sebaguardian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3997920e2f0c7f1330a3b036aeeef522fc950bab.
+Approved.
+
+Reviewed-by: Sebaguardian <Sebaguardian@users.noreply.github.com>
