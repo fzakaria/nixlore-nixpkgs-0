@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigsum: init at 0.11.2
-Date: Tue, 21 Oct 2025 21:11:54 +0000
-Message-ID: <454310.merged.1761081114@nixpkgs.nixlore.dev>
-In-Reply-To: <454310@nixpkgs.nixlore.dev>
-References: <454310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pylitterbot: 2024.2.4 -> 2024.2.6
+Date: Tue, 21 Oct 2025 21:12:24 +0000
+Message-ID: <454272.r3362724812@nixpkgs.nixlore.dev>
+In-Reply-To: <454272@nixpkgs.nixlore.dev>
+References: <454272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454310
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454272#pullrequestreview-3362724812
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb4be7f800c12b5729a4f5a873217da12a49b7b4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
