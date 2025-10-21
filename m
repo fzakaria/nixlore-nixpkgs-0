@@ -1,146 +1,103 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speedcrunch: migrate to `qt6`
-Date: Tue, 21 Oct 2025 02:08:56 +0000
-Message-ID: <454065.patch.55ce457ff501@nixpkgs.nixlore.dev>
-In-Reply-To: <454065@nixpkgs.nixlore.dev>
-References: <454065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcork: fix build issue with cmake 4
+Date: Tue, 21 Oct 2025 02:09:10 +0000
+Message-ID: <454062.c3424392736@nixpkgs.nixlore.dev>
+In-Reply-To: <454062@nixpkgs.nixlore.dev>
+References: <454062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454065/commits/55ce457ff501d6977e43d147a21bc7a9e2a8eeb8
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454062#issuecomment-3424392736
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Speedcrunch supports `Qt6`, this commit implements it.
+## `nixpkgs-review` result
 
-- The commit used has been bumped as the prior update limited the
-  unstable version to the latest penultimate upstream commit as the
-  latest commit enforced the use of `Qt6`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- Updated the `description` and `longDescription` to align closer to the
-  current upstream documentation of the program.
+Command: `nixpkgs-review pr 454062`
+Commit: [`012fbf5a34aa7ac1014a3c00d624a3b49ac8408a`](https://github.com/NixOS/nixpkgs/commit/012fbf5a34aa7ac1014a3c00d624a3b49ac8408a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/012fbf5a34aa7ac1014a3c00d624a3b49ac8408a..pull/454062/head))
+Merge: [`cbfd464bf3ce5d8002e91f5c788a4e939effe2f7`](https://github.com/NixOS/nixpkgs/commit/cbfd464bf3ce5d8002e91f5c788a4e939effe2f7)
 
-- General reformatting.
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18670433781
+
 ---
- .../sp/speedcrunch/01-fix-qt6-build.patch     | 38 +++++++++++++++++++
- pkgs/by-name/sp/speedcrunch/package.nix       | 35 +++++++++--------
- 2 files changed, 58 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/by-name/sp/speedcrunch/01-fix-qt6-build.patch
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sp/speedcrunch/01-fix-qt6-build.patch b/pkgs/by-name/sp/speedcrunch/01-fix-qt6-build.patch
-new file mode 100644
-index 000000000000..db42a355309f
---- /dev/null
-+++ b/pkgs/by-name/sp/speedcrunch/01-fix-qt6-build.patch
-@@ -0,0 +1,38 @@
-+# Sourced from https://bitbucket.org/heldercorreia/speedcrunch/pull-requests/140/commits
-+
-+diff --git a/cmake/QtWin32Deploy.cmake b/cmake/QtWin32Deploy.cmake
-+
-+--- a/cmake/QtWin32Deploy.cmake
-++++ b/cmake/QtWin32Deploy.cmake
-+@@ -15,7 +15,7 @@ set(qtwin32_QMLPLUGIN_SUFFIX_DEBUG "plugin${qtwin32_DLL_SUFFIX_DEBUG}")
-+ 
-+ # Determine the Qt minor version (so '6.4' or '6.5') for version checking. There's unlikely to be enough changes in
-+ # patch releases to make it worth distinguishing based on those.
-+-string(REGEX MATCH "[0-9]+[.][0-9]+" qtwin32_QT_MINOR_VERSION ${Qt6Core_VERSION_STRING})
-++string(REGEX MATCH "[0-9]+[.][0-9]+" qtwin32_QT_MINOR_VERSION "${Qt6Core_VERSION}")
-+ 
-+ 
-+ # qtwin32_check_qt_version([STRICT] <version>...)
-+diff --git a/math/rational.h b/math/rational.h
-+--- a/math/rational.h
-++++ b/math/rational.h
-+@@ -19,6 +19,8 @@
-+ #ifndef RATIONAL_H
-+ #define RATIONAL_H
-+ 
-++#include <QHash>
-++
-+ class HNumber;
-+ class QString;
-+ 
-+@@ -64,6 +66,10 @@ public:
-+     QString toString() const;
-+     HNumber toHNumber( )const;
-+     double toDouble() const;
-++
-++    friend size_t qHash(const Rational &r, size_t seed = 0) {
-++        return qHashMulti(seed, r.m_num, r.m_denom, r.m_valid);
-++    }
-+ };
-+ 
-+ #endif // RATIONAL_H
-diff --git a/pkgs/by-name/sp/speedcrunch/package.nix b/pkgs/by-name/sp/speedcrunch/package.nix
-index 5a5ceaacb6a9..7d807a5fe2b4 100644
---- a/pkgs/by-name/sp/speedcrunch/package.nix
-+++ b/pkgs/by-name/sp/speedcrunch/package.nix
-@@ -3,7 +3,7 @@
-   lib,
-   fetchFromBitbucket,
-   cmake,
--  libsForQt5,
-+  qt6,
- }:
- 
- stdenv.mkDerivation {
-@@ -13,39 +13,44 @@ stdenv.mkDerivation {
-   src = fetchFromBitbucket {
-     owner = "heldercorreia";
-     repo = "speedcrunch";
--    rev = "db51fc5e547aa83834761d874d3518c06d0fec9e";
--    hash = "sha256-rnl4z/HU3lAF9Y1JvdM8LZWIV1NGfR4q5gOMxlNU2EA=";
-+    rev = "3c1b4c18ccb275eb2891f9d8ff36a9205c0f566b";
-+    hash = "sha256-9/id5h+5aBntlcsEUGkyEzMJf7we7hMslnkqKDcbaNY=";
-   };
- 
-   sourceRoot = "source/src";
- 
--  buildInputs = with libsForQt5; [
--    qtbase
--    qttools
-+  patches = [
-+    ./01-fix-qt6-build.patch
-   ];
- 
-   nativeBuildInputs = [
-     cmake
--  ]
--  ++ [
--    libsForQt5.wrapQtAppsHook
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qttools
-   ];
- 
-   meta = {
-     homepage = "https://speedcrunch.org";
-     license = lib.licenses.gpl2Plus;
--    description = "Fast power user calculator";
-+    description = "High-precision scientific calculator";
-     mainProgram = "speedcrunch";
-     longDescription = ''
--      SpeedCrunch is a fast, high precision and powerful desktop calculator.
--      Among its distinctive features are a scrollable display, up to 50 decimal
--      precisions, unlimited variable storage, intelligent automatic completion
--      full keyboard-friendly and more than 15 built-in math function.
-+      SpeedCrunch is a high-precision scientific calculator.
-+      Among its distinctive features are a syntax-highlighted scrollable display,
-+      up to 50 decimal places of precision, complex number support, various
-+      numeric bases, unit conversions, intelligent automatic completion of functions
-+      and variables, integrated formula book, over 150 built-in scientific constants,
-+      fully keyboard-driven interface, over 80 built-in mathematical functions and
-+      support for user-defined functions.
-     '';
-     maintainers = with lib.maintainers; [
-       j0hax
-     ];
--    inherit (libsForQt5.qtbase.meta) platforms;
-+    inherit (qt6.qtbase.meta) platforms;
-     broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+  :white_check_mark: 1 package built:
+
+- libcork
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libcork
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- libcork
+
+---
+
+Error logs: `x86_64-darwin`
+
+libcork
+<pre>-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/include/libcork/helpers
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/include/libcork/helpers/errors.h
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/include/libcork/helpers/gc.h
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/include/libcork/helpers/posix.h
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/include/libcork/config/version.h
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/share/valgrind
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/share/valgrind/libcork.supp
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/libcork.16.1.0.dylib
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/libcork.16.dylib
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/libcork.dylib
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/libcork.a
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/pkgconfig/libcork.pc
+-- Installing: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/bin/cork-hash
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+checking for references to /nix/build/nix-6935-2498141460/ in /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3...
+patching script interpreter paths in /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3
+stripping (with command strip and flags -S) in  /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/bin
+ERROR: noBrokenSymlinks: the symlink /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/libcork.so.1 points to a missing target: /nix/store/i0fhnal0g0myh23k2n48qnfcq2xx09m6-libcork-1.0.0--rc3/lib/libcork.so
+ERROR: noBrokenSymlinks: found 1 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- libcork
+
+---
+
+Error logs: `aarch64-darwin`
+
+libcork
+<pre>-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/include/libcork/helpers
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/include/libcork/helpers/errors.h
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/include/libcork/helpers/gc.h
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/include/libcork/helpers/posix.h
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/include/libcork/config/version.h
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/share/valgrind
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/share/valgrind/libcork.supp
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/libcork.16.1.0.dylib
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/libcork.16.dylib
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/libcork.dylib
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/libcork.a
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/pkgconfig/libcork.pc
+-- Installing: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/bin/cork-hash
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+checking for references to /nix/build/nix-13229-1485070379/ in /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3...
+patching script interpreter paths in /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3
+stripping (with command strip and flags -S) in  /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/bin
+ERROR: noBrokenSymlinks: the symlink /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/libcork.so.1 points to a missing target: /nix/store/p9z66407hjm68jm64v8nyjf7jxbrfkl9-libcork-1.0.0--rc3/lib/libcork.so
+ERROR: noBrokenSymlinks: found 1 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks</pre>
