@@ -1,36 +1,40 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/stage: assert no by-name overwrites
-Date: Tue, 21 Oct 2025 09:35:00 +0000
-Message-ID: <454147.patch.c6ac6df30f36@nixpkgs.nixlore.dev>
-In-Reply-To: <454147@nixpkgs.nixlore.dev>
-References: <454147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level/by-name-overlay: remove optimization TODO
+Date: Tue, 21 Oct 2025 09:38:41 +0000
+Message-ID: <454148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454147/commits/c6ac6df30f36afc38c62d270a9d6105dc2f4bba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454148
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This asserts that no by-name packages are overwritten by definitions in
-all-packages.nix.
----
- pkgs/top-level/stage.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+This applies the TODO left open.
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 926a132a3805..12d3b9315e9a 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -186,7 +186,11 @@ let
-           overlays
-           ;
-       } res self super;
-+
-+      conflictingAttrs = lib.intersectAttrs res super;
-     in
-+    assert lib.assertMsg (conflictingAttrs == { })
-+      "The following attributes were defined both in `pkgs/top-level/all-packages.nix` and elsewhere, most likely in `pkgs/by-name/`: ${lib.concatStringsSep ", " (lib.attrNames conflictingAttrs)}";
-     res;
- 
-   aliases = self: super: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib self super);
+## Things done
+
+- [x] Test performance.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454148
+base-commit: fb695df49626ca6397f4c31dd8ca635d834fcc84
