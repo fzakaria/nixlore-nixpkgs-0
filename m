@@ -1,136 +1,223 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] iannix: modernize, move to by-name/
-Date: Tue, 21 Oct 2025 00:10:17 +0000
-Message-ID: <454032.patch.acb5e4763e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] muse: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:18 +0000
+Message-ID: <454032.patch.236eab40dc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/acb5e4763e151dd12b35657911bf50f6a3de7693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/236eab40dc3d00512351c54f56f2b8f1fc4c7963
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/iannix/default.nix | 45 ----------------------
- pkgs/by-name/ia/iannix/package.nix         | 44 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 44 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/applications/audio/iannix/default.nix
- create mode 100644 pkgs/by-name/ia/iannix/package.nix
+ pkgs/applications/audio/muse/default.nix | 89 ------------------------
+ pkgs/by-name/mu/muse/package.nix         | 87 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 87 insertions(+), 91 deletions(-)
+ delete mode 100644 pkgs/applications/audio/muse/default.nix
+ create mode 100644 pkgs/by-name/mu/muse/package.nix
 
-diff --git a/pkgs/applications/audio/iannix/default.nix b/pkgs/applications/audio/iannix/default.nix
+diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
 deleted file mode 100644
-index a6b3cd769205..000000000000
---- a/pkgs/applications/audio/iannix/default.nix
+index 5bf3612596b2..000000000000
+--- a/pkgs/applications/audio/muse/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,89 +0,0 @@
 -{
--  mkDerivation,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  alsa-lib,
+-  cmake,
+-  extra-cmake-modules,
 -  pkg-config,
--  qtbase,
--  qtscript,
--  qmake,
+-  qttools,
+-  wrapQtAppsHook,
+-  alsa-lib,
+-  dssi,
+-  fluidsynth,
+-  ladspaH,
+-  lash,
+-  libinstpatch,
+-  libjack2,
+-  liblo,
+-  libsamplerate,
+-  libsndfile,
+-  lilv,
+-  lrdf,
+-  lv2,
+-  qtsvg,
+-  rtaudio,
+-  rubberband,
+-  sord,
+-  serd,
 -}:
 -
--mkDerivation {
--  pname = "iannix";
--  version = "unstable-2020-12-09";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "muse-sequencer";
+-  version = "4.2.1";
 -
 -  src = fetchFromGitHub {
--    owner = "iannix";
--    repo = "IanniX";
--    rev = "287b51d9b90b3e16ae206c0c4292599619f7b159";
--    sha256 = "AhoP+Ok78Vk8Aee/RP572hJeM8O7v2ZTvFalOZZqRy8=";
+-    owner = "muse-sequencer";
+-    repo = "muse";
+-    rev = finalAttrs.version;
+-    hash = "sha256-LxibuqopMHuKEfTWXSEXc1g3wTm2F3NQRiV71FHvaY0=";
 -  };
+-
+-  sourceRoot = "${finalAttrs.src.name}/src";
 -
 -  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
 -    pkg-config
--    qmake
+-    qttools
+-    wrapQtAppsHook
 -  ];
+-
 -  buildInputs = [
 -    alsa-lib
--    qtbase
--    qtscript
+-    dssi
+-    fluidsynth
+-    ladspaH
+-    lash
+-    libinstpatch
+-    libjack2
+-    liblo
+-    libsamplerate
+-    libsndfile
+-    lilv
+-    lrdf
+-    lv2
+-    qtsvg
+-    rtaudio
+-    rubberband
+-    sord
 -  ];
 -
--  qmakeFlags = [ "PREFIX=/" ];
+-  env.NIX_CFLAGS_COMPILE = toString [ "-I${lib.getDev serd}/include/serd-0" ];
 -
--  installFlags = [ "INSTALL_ROOT=$(out)" ];
+-  meta = {
+-    homepage = "https://muse-sequencer.github.io/";
+-    description = "MIDI/Audio sequencer with recording and editing capabilities";
+-    longDescription = ''
+-      MusE is a MIDI/Audio sequencer with recording and editing capabilities
+-      written originally by Werner Schweer now developed and maintained
+-      by the MusE development team.
 -
--  meta = with lib; {
--    description = "Graphical open-source sequencer";
--    mainProgram = "iannix";
--    homepage = "https://www.iannix.org/";
--    license = licenses.lgpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ freezeboy ];
+-      MusE aims to be a complete multitrack virtual studio for Linux,
+-      it is published under the GNU General Public License.
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ orivej ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "muse4";
 -  };
--}
-diff --git a/pkgs/by-name/ia/iannix/package.nix b/pkgs/by-name/ia/iannix/package.nix
+-})
+diff --git a/pkgs/by-name/mu/muse/package.nix b/pkgs/by-name/mu/muse/package.nix
 new file mode 100644
-index 000000000000..1ba5fd2405cd
+index 000000000000..411bc19c4c0f
 --- /dev/null
-+++ b/pkgs/by-name/ia/iannix/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/mu/muse/package.nix
+@@ -0,0 +1,87 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  alsa-lib,
++  cmake,
++  extra-cmake-modules,
 +  pkg-config,
++  alsa-lib,
++  dssi,
++  fluidsynth,
++  ladspaH,
++  lash,
++  libinstpatch,
++  libjack2,
++  liblo,
++  libsamplerate,
++  libsndfile,
++  lilv,
++  lrdf,
++  lv2,
++  rtaudio,
++  rubberband,
++  sord,
++  serd,
 +  libsForQt5,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "iannix";
-+  version = "unstable-2020-12-09";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "muse-sequencer";
++  version = "4.2.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "iannix";
-+    repo = "IanniX";
-+    rev = "287b51d9b90b3e16ae206c0c4292599619f7b159";
-+    sha256 = "AhoP+Ok78Vk8Aee/RP572hJeM8O7v2ZTvFalOZZqRy8=";
++    owner = "muse-sequencer";
++    repo = "muse";
++    tag = finalAttrs.version;
++    hash = "sha256-LxibuqopMHuKEfTWXSEXc1g3wTm2F3NQRiV71FHvaY0=";
 +  };
++
++  sourceRoot = "${finalAttrs.src.name}/src";
 +
 +  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
 +    pkg-config
-+    libsForQt5.qmake
++    libsForQt5.qttools
 +    libsForQt5.wrapQtAppsHook
 +  ];
++
 +  buildInputs = [
 +    alsa-lib
-+    libsForQt5.qtbase
-+    libsForQt5.qtscript
++    dssi
++    fluidsynth
++    ladspaH
++    lash
++    libinstpatch
++    libjack2
++    liblo
++    libsamplerate
++    libsndfile
++    lilv
++    lrdf
++    lv2
++    libsForQt5.qtsvg
++    rtaudio
++    rubberband
++    sord
 +  ];
 +
-+  qmakeFlags = [ "PREFIX=/" ];
-+
-+  installFlags = [ "INSTALL_ROOT=$(out)" ];
++  env.NIX_CFLAGS_COMPILE = toString [ "-I${lib.getDev serd}/include/serd-0" ];
 +
 +  meta = {
-+    description = "Graphical open-source sequencer";
-+    mainProgram = "iannix";
-+    homepage = "https://www.iannix.org/";
-+    license = lib.licenses.lgpl3;
++    homepage = "https://muse-sequencer.github.io/";
++    description = "MIDI/Audio sequencer with recording and editing capabilities";
++    longDescription = ''
++      MusE is a MIDI/Audio sequencer with recording and editing capabilities
++      written originally by Werner Schweer now developed and maintained
++      by the MusE development team.
++
++      MusE aims to be a complete multitrack virtual studio for Linux,
++      it is published under the GNU General Public License.
++    '';
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ orivej ];
 +    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ freezeboy ];
++    mainProgram = "muse4";
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b1888b04b63..248202caea78 100644
+index 248202caea78..08eda57a5239 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3078,8 +3078,6 @@ with pkgs;
+@@ -14290,8 +14290,6 @@ with pkgs;
  
-   hyphenDicts = recurseIntoAttrs (callPackages ../development/libraries/hyphen/dictionaries.nix { });
+   openlilylib-fonts = callPackage ../misc/lilypond/fonts.nix { };
  
--  iannix = libsForQt5.callPackage ../applications/audio/iannix { };
+-  muse = libsForQt5.callPackage ../applications/audio/muse { };
 -
-   iaito = libsForQt5.callPackage ../tools/security/iaito { };
- 
-   icemon = libsForQt5.callPackage ../applications/networking/icemon { };
+   nixDependencies = recurseIntoAttrs (
+     callPackage ../tools/package-management/nix/dependencies-scope.nix { }
+   );
