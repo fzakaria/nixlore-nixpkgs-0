@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bentalexanderhaase" <bentalexanderhaase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-storage-queue: 12.13.0 -> 12.14.0
-Date: Tue, 21 Oct 2025 13:45:14 +0000
-Message-ID: <454204.patch.3e9e6bd925b5@nixpkgs.nixlore.dev>
-In-Reply-To: <454204@nixpkgs.nixlore.dev>
-References: <454204@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace: installation not wokring anymore due to removed 'webkitgtk_4_0' dependency
+Date: Tue, 21 Oct 2025 13:46:37 +0000
+Message-ID: <454151.c3426767119@nixpkgs.nixlore.dev>
+In-Reply-To: <454151@nixpkgs.nixlore.dev>
+References: <454151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454204/commits/3e9e6bd925b58235ba0d0acd00d0b93a3dd41b46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454151#issuecomment-3426767119
+X-GitHub-Login: bentalexanderhaase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-storage-queue/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In case anyone else needs a workaround.
 
-diff --git a/pkgs/development/python-modules/azure-storage-queue/default.nix b/pkgs/development/python-modules/azure-storage-queue/default.nix
-index 8e0814f06fa5..11aa7ee0506d 100644
---- a/pkgs/development/python-modules/azure-storage-queue/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-queue/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-storage-queue";
--  version = "12.13.0";
-+  version = "12.14.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_storage_queue";
-     inherit version;
--    hash = "sha256-JWkeeVjSSXA5JFETTfpUdjf9Lfz95bNHai4VLlaXP4w=";
-+    hash = "sha256-WIhM62wQqF3NIuOJreMr46bzbsWHxC5O/AZO/D7yV0M=";
-   };
- 
-   build-system = [ setuptools ];
+**⚠️ Disclaimer: This may introduce serious security risks.**
+Use at your own discretion and only if you understand the implications.
+
+In your `/etc/nixos/configuration.nix`, add the following snippet:
+
+```nix
+# Overlay citrix-workspace with the last known working release from nixpkgs-unstable
+  let
+    pkgs = import (builtins.fetchTarball {
+      url = "https://github.com/NixOS/nixpkgs/archive/29b6e7097f50955f49a81d2665fb21c94c43df19.tar.gz";
+      sha256 = "0zrkfxj130gbgixgk8yaxk5d9s5ppj667x38n4vys4zxw5r60bjz";
+    }) {
+      config = {
+        allowUnfree = true;
+        allowInsecure = true;
+        permittedInsecurePackages = [
+          "libsoup-2.74.3"
+        ];
+      };
+    };
+
+    citrix_workspace_overlay = pkgs.citrix_workspace;
+  in
+```
+
+```nix
+# Then, add this to your package installation list:
+#...
+citrix_workspace_overlay
+#...
+```
+
+Run: `nixos-rebuild switch`
