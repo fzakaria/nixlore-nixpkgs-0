@@ -1,53 +1,16 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.fcitx5-qt: fix build for Qt 6.10
-Date: Tue, 21 Oct 2025 12:07:10 +0000
-Message-ID: <454184.patch.b208b07fd098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.fcitx5-qt: fix build for Qt 6.10
+Date: Tue, 21 Oct 2025 12:09:00 +0000
+Message-ID: <454184.c3426275001@nixpkgs.nixlore.dev>
 In-Reply-To: <454184@nixpkgs.nixlore.dev>
 References: <454184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454184/commits/b208b07fd09818a1b3308ef197dc4cf869827e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454184#issuecomment-3426275001
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-index 0a7564adfbfc..efc7719e6c8b 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-@@ -10,6 +10,7 @@
-   qtwayland,
-   wrapQtAppsHook,
-   wayland,
-+  fetchpatch2,
- }:
- let
-   majorVersion = lib.versions.major qtbase.version;
-@@ -25,6 +26,22 @@ stdenv.mkDerivation rec {
-     hash = "sha256-JhmaAAJ1fevCPItVnneUCAalnDDaCjjkAl9QRhSkBk4=";
-   };
- 
-+  patches = [
-+    # TODO: remove on next release
-+    (fetchpatch2 {
-+      url = "https://github.com/fcitx/fcitx5-qt/commit/46a07a85d191fd77a1efc39c8ed43d0cd87788d2.patch?full_index=1";
-+      hash = "sha256-qv8Rj6YoFdMQLOB2R9LGgwCHKdhEji0Sg67W37jSIac=";
-+    })
-+    (fetchpatch2 {
-+      url = "https://github.com/fcitx/fcitx5-qt/commit/6ac4fdd8e90ff9c25a5219e15e83740fa38c9c71.patch?full_index=1";
-+      hash = "sha256-x0OdlIVmwVuq2TfBlgmfwaQszXLxwRFVf+gEU224uVA=";
-+    })
-+    (fetchpatch2 {
-+      url = "https://github.com/fcitx/fcitx5-qt/commit/1d07f7e8d6a7ae8651eda658f87ab0c9df08bef4.patch?full_index=1";
-+      hash = "sha256-22tKD7sbsTJcNqur9/Uf+XAvMvA7tzNQ9hUCMm+E+E0=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace qt${majorVersion}/platforminputcontext/CMakeLists.txt \
-       --replace \$"{CMAKE_INSTALL_QT${majorVersion}PLUGINDIR}" $out/${qtbase.qtPluginPrefix}
+:crying_cat_face: 
+> Unhandled error: HttpError: Server Error: Sorry, this diff is taking too long to generate.: {"resource":"Comparison","field":"diff","code":"not_available"}
