@@ -1,106 +1,32 @@
 From: "Franek" <me@sador.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] chore: reformat and fix typo
-Date: Tue, 21 Oct 2025 15:21:28 +0000
-Message-ID: <454234.patch.5d7a4ed3d9f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] chore: reformat file properly
+Date: Tue, 21 Oct 2025 15:21:29 +0000
+Message-ID: <454234.patch.06a0338fbc80@nixpkgs.nixlore.dev>
 In-Reply-To: <454234@nixpkgs.nixlore.dev>
 References: <454234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454234/commits/5d7a4ed3d9f1ea28ff89415cfe0effe997f0836a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454234/commits/06a0338fbc80e76fdf8a778a5b008cfc2c655ef9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59f3789f45371fe301fd6c3bea2a93cb15c87729)
+(cherry picked from commit 3fd6717c2207fd9cae2049c634432e3bbaf1e06c)
 ---
- nixos/modules/services/web-apps/invidious.nix | 44 +++++++++++--------
- 1 file changed, 25 insertions(+), 19 deletions(-)
+ nixos/modules/services/web-apps/invidious.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-index a2009ac3fc68..1256903d644c 100644
+index 1256903d644c..1857e32741f5 100644
 --- a/nixos/modules/services/web-apps/invidious.nix
 +++ b/nixos/modules/services/web-apps/invidious.nix
-@@ -16,21 +16,25 @@ let
+@@ -27,7 +27,7 @@ let
+             nativeBuildInputs = [ pkgs.yq-go ];
+           }
+           ''
+-          ${pkgs.yq-go}/bin/yq -o=yaml < ${lib.escapeShellArg file} > $out
++            ${pkgs.yq-go}/bin/yq -o=yaml < ${lib.escapeShellArg file} > $out
+           ''
+     );
  
-   # This needs to stay here for backwards compatibility
-   # with pre-25.11 configs
--  convertSettings = file: lib.escapeShellArg (
--    if isNew then
--      file
--    else
--      pkgs.runCommand "converted-settings.yaml" {
--        nativeBuildInputs = [ pkgs.yq-go ];
--      } ''
--        ${pkgs.yq-go}/bin/yq -o=yaml < ${lib.escapeShellArg file} > $out
--      ''
--  );
-+  convertSettings =
-+    file:
-+    lib.escapeShellArg (
-+      if isNew then
-+        file
-+      else
-+        pkgs.runCommand "converted-settings.yaml"
-+          {
-+            nativeBuildInputs = [ pkgs.yq-go ];
-+          }
-+          ''
-+          ${pkgs.yq-go}/bin/yq -o=yaml < ${lib.escapeShellArg file} > $out
-+          ''
-+    );
- 
-   generatedHmacKeyFile = "/var/lib/invidious/hmac_key";
-   generateHmac = cfg.hmacKeyFile == null;
- 
--  commonInvidousServiceConfig = {
-+  commonInvidiousServiceConfig = {
-     description = "Invidious (An alternative YouTube front-end)";
-     wants = [ "network-online.target" ];
-     after = [ "network-online.target" ] ++ lib.optional cfg.database.createLocally "postgresql.service";
-@@ -74,7 +78,8 @@ let
-     };
-   };
- 
--  configScript = scaleIndex:
-+  configScript =
-+    scaleIndex:
-     ''
-       configParts=()
-     ''
-@@ -108,10 +113,11 @@ let
-     ''
-     # merge all parts into a single configuration with later elements overriding previous elements
-     + ''
--      export INVIDIOUS_CONFIG="$(${if isNew then
--        "${pkgs.yq-go}/bin/yq ea '. as $item ireduce ({}; . * $item)'"
--      else
--        "${pkgs.jq}/bin/jq -s 'reduce .[] as $item ({}; . * $item)'"
-+      export INVIDIOUS_CONFIG="$(${
-+        if isNew then
-+          "${pkgs.yq-go}/bin/yq ea '. as $item ireduce ({}; . * $item)'"
-+        else
-+          "${pkgs.jq}/bin/jq -s 'reduce .[] as $item ({}; . * $item)'"
-       } <<<"''${configParts[*]}")"
- 
-       exec ${cfg.package}/bin/invidious
-@@ -119,7 +125,7 @@ let
- 
-   mkInvidiousService =
-     scaleIndex:
--    lib.foldl' lib.recursiveUpdate commonInvidousServiceConfig [
-+    lib.foldl' lib.recursiveUpdate commonInvidiousServiceConfig [
-       # only generate the hmac file in the first service
-       (lib.optionalAttrs (scaleIndex == 0) {
-         preStart = lib.optionalString generateHmac ''
-@@ -131,8 +137,8 @@ let
-       })
-       # configure the secondary services to run after the first service
-       (lib.optionalAttrs (scaleIndex > 0) {
--        after = commonInvidousServiceConfig.after ++ [ "invidious.service" ];
--        wants = commonInvidousServiceConfig.wants ++ [ "invidious.service" ];
-+        after = commonInvidiousServiceConfig.after ++ [ "invidious.service" ];
-+        wants = commonInvidiousServiceConfig.wants ++ [ "invidious.service" ];
-       })
-       { script = configScript scaleIndex; }
-     ];
