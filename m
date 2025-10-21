@@ -1,13 +1,13 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rar: 7.01 -> 7.12; generate manpage from rar.txt
-Date: Tue, 21 Oct 2025 14:00:38 +0000
-Message-ID: <453045.rc2448457140@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 14:06:07 +0000
+Message-ID: <453045.rc2448480533@nixpkgs.nixlore.dev>
 In-Reply-To: <453045.rc2448073391@nixpkgs.nixlore.dev>
 References: <453045@nixpkgs.nixlore.dev> <453045.rc2448073391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045#discussion_r2448457140
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453045#discussion_r2448480533
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-👍
-I think it mostly looks awful because the text is ragged right.
+Yes, there is also some paragraphs that have one indentation and others that have another indentation. But again, it is fine for a quick reference, and at least it will always be up-to-date.
