@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.59.5 -> 0.59.7
-Date: Tue, 21 Oct 2025 15:19:00 +0000
-Message-ID: <453040.merged.1761059940@nixpkgs.nixlore.dev>
-In-Reply-To: <453040@nixpkgs.nixlore.dev>
-References: <453040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 14.18.0 -> 14.20.0
+Date: Tue, 21 Oct 2025 15:25:58 +0000
+Message-ID: <452984.merged.1761060358@nixpkgs.nixlore.dev>
+In-Reply-To: <452984@nixpkgs.nixlore.dev>
+References: <452984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452984
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cbfca7acd0bac87c34bb184130e4542c27da52c.
+Merged into master as f28b6352d5a876cdc84dfe402093062e6c40a6b3.
