@@ -1,67 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Commander07" <Commander07@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-desktop: 0.99.1 -> 0.99.3
-Date: Tue, 21 Oct 2025 14:45:25 +0000
-Message-ID: <454224.patch.40e97ec96d10@nixpkgs.nixlore.dev>
-In-Reply-To: <454224@nixpkgs.nixlore.dev>
-References: <454224@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.psycopg
+Date: Tue, 21 Oct 2025 14:45:31 +0000
+Message-ID: <454225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454224/commits/40e97ec96d105913769e726dd1472efc70ad99c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454225
+X-GitHub-Login: Commander07
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trilium-desktop/package.nix | 10 +++++-----
- pkgs/by-name/tr/trilium-server/package.nix  |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-index 151a132289ad..09fef4b4181d 100644
---- a/pkgs/by-name/tr/trilium-desktop/package.nix
-+++ b/pkgs/by-name/tr/trilium-desktop/package.nix
-@@ -15,7 +15,7 @@
- 
- let
-   pname = "trilium-desktop";
--  version = "0.99.1";
-+  version = "0.99.3";
- 
-   triliumSource = os: arch: hash: {
-     url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-v${version}-${os}-${arch}.zip";
-@@ -26,10 +26,10 @@ let
-   darwinSource = triliumSource "macos";
- 
-   # exposed like this for update.sh
--  x86_64-linux.hash = "sha256-cn1Y6wMYoVCuNNdAxesNKcZiRo2uKGV8nL6yK1KtNP8=";
--  aarch64-linux.hash = "sha256-KhSSrdITpbGiIAEkdNfRAoIlhC2uUV6+8ZUaEYW7dyA=";
--  x86_64-darwin.hash = "sha256-jKAZnCtNEEnvJ6p6lziOG7+uAyMuEel4dAKRXvMHo8c=";
--  aarch64-darwin.hash = "sha256-1p0rUoZPunP3fRgn/EO3obdGp6l5BbsfZyKMlsgrl80=";
-+  x86_64-linux.hash = "sha256-xq0T2Qi6kabKD66eY7GERE4VB5cXy+1Oixh1Q7O4Eh4=";
-+  aarch64-linux.hash = "sha256-QjhmvwoX7N8HjUEStUGuJUA2MndrS6RsA68JhZqZLBQ=";
-+  x86_64-darwin.hash = "sha256-jXT8EuKn9vmXyFInwvWOjKz92+XdZplHw4zA09mamZk=";
-+  aarch64-darwin.hash = "sha256-N0aKPfUd8oV5QQ1IrAdnxff1fB6QCT09QSAqAcCeyHU=";
- 
-   sources = {
-     x86_64-linux = linuxSource "x64" x86_64-linux.hash;
-diff --git a/pkgs/by-name/tr/trilium-server/package.nix b/pkgs/by-name/tr/trilium-server/package.nix
-index 8aaf775d5145..cca71a873286 100644
---- a/pkgs/by-name/tr/trilium-server/package.nix
-+++ b/pkgs/by-name/tr/trilium-server/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- let
--  version = "0.99.1";
-+  version = "0.99.3";
- 
-   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
--  serverSource_x64.hash = "sha256-4DiPgWKXzVMm6JTBnJGOZrQLOIjQQvxkNvcawkzsg4M=";
-+  serverSource_x64.hash = "sha256-WcyLXpVfVzKFj0pvC4j+0Hx3eSUC0euwfkKIQ2qxCN8=";
-   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
--  serverSource_arm64.hash = "sha256-dyf6t2y1RO6+NCPDAD19DocAYchkIgV+x4Shn3BNEK8=";
-+  serverSource_arm64.hash = "sha256-SUcv9N4/mSqDAAWjlB1bG6y7/PQpqwOte7UniN8SwZI=";
- 
-   serverSource =
-     if stdenv.hostPlatform.isx86_64 then
+- Unstable (25.11)
+
+### Steps to reproduce
+
+build python313Packages.psycopg
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+XFAIL tests/types/test_datetime.py::TestDateTimeTz::test_load_datetimetz_tzname[MDY-SQL-2000,1,1~2-2000-01-01]
+XFAIL tests/types/test_datetime.py::TestDateTimeTz::test_load_datetimetz_tzname[DMY-SQL-2000,1,1~2-2000-01-01]
+XFAIL tests/types/test_string.py::test_quote_percent
+FAILED tests/test_waiting.py::test_wait_r[wait_epoll-RW-R-2] - pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-90...
+FAILED tests/test_waiting.py::test_wait_r[wait-R-R-2] - pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-12...
+FAILED tests/test_waiting.py::test_wait_r[wait_select-R-R-0.2] - pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-14...
+= 3 failed, 5172 passed, 234 skipped, 489 deselected, 37 xfailed in 250.23s (0:04:10) =
+```
+
+### Additional context
+
+Amount of tests failed varies but it is always `Exception in thread Thread-*` 
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.11-xanmod1, NixOS, 25.11 (Xantusia), 25.11.20251016.3cbe716`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/znhfiza0p3jc6p24nxbkp2npwsviw8nc-source`
+
+### Notify maintainers
+
+@mweinelt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/454225
