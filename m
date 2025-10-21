@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: add pkg-config for build (fix crosscompilation)
-Date: Tue, 21 Oct 2025 14:36:18 +0000
-Message-ID: <452240.rc2448596983@nixpkgs.nixlore.dev>
-In-Reply-To: <452240.patch.b80bd9544df7@nixpkgs.nixlore.dev>
-References: <452240@nixpkgs.nixlore.dev> <452240.patch.b80bd9544df7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: 1.0.1 -> 1.0.2
+Date: Tue, 21 Oct 2025 15:30:18 +0000
+Message-ID: <452288.merged.1761060618@nixpkgs.nixlore.dev>
+In-Reply-To: <452288@nixpkgs.nixlore.dev>
+References: <452288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452240#discussion_r2448596983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452288
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
-> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-MoDYjHU6aJY9e5cgjm9InOEDGCs+jvlEurMWg9wo4RY=";
->    };
->  
-> +  depsBuildBuild = [ pkg-config ];
->    nativeBuildInputs = [
->      pkg-config
-
-```suggestion
-```
-Should we do this?
+Merged into master as a202d5cca16674430e537fc4bc93f255618d2c92.
