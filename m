@@ -1,17 +1,18 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sadorowo" <sadorowo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] invidious: pass configuration in INVIDIOUS_CONFIG as YAML
-Date: Tue, 21 Oct 2025 14:03:45 +0000
-Message-ID: <448855.r3360984767@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 14:09:55 +0000
+Message-ID: <448855.c3426882161@nixpkgs.nixlore.dev>
 In-Reply-To: <448855@nixpkgs.nixlore.dev>
 References: <448855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#pullrequestreview-3360984767
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448855#issuecomment-3426882161
+X-GitHub-Login: sadorowo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are failing can we fix it?
+https://github.com/user-attachments/assets/14a2a206-ad8f-436b-b2b8-959360e84946
+It seems that this error is unrelated to this issue. It's related to Invidious sighelper. For some reason it isn't listening on port 2999
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.448855&attempt_id=c9807ea3-f1f5-4079-b285-7704e04aab33
+(By the way, NixOS module for invidious companion still isn't implemented. I guess we're waiting for native Deno build tool?)
