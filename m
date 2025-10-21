@@ -1,43 +1,38 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pounce: migrate to finalAttrs
-Date: Tue, 21 Oct 2025 22:26:28 +0000
-Message-ID: <454372.patch.047bd6a5b7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pounce: avoid with lib
+Date: Tue, 21 Oct 2025 22:26:29 +0000
+Message-ID: <454372.patch.ffbd32696827@nixpkgs.nixlore.dev>
 In-Reply-To: <454372@nixpkgs.nixlore.dev>
 References: <454372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454372/commits/047bd6a5b7cf197817d87f2b99f3fb2015f9b15f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454372/commits/ffbd32696827d7a1ef3ff371424c4b181a1e4cec
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pounce/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pounce/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/po/pounce/package.nix b/pkgs/by-name/po/pounce/package.nix
-index 84fac59714c6..e7ca38499fd2 100644
+index e7ca38499fd2..426c77dfb57f 100644
 --- a/pkgs/by-name/po/pounce/package.nix
 +++ b/pkgs/by-name/po/pounce/package.nix
-@@ -7,12 +7,12 @@
-   libxcrypt,
- }:
+@@ -29,11 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "PREFIX=$(out)"
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pounce";
-   version = "3.1";
- 
-   src = fetchzip {
--    url = "https://git.causal.agency/pounce/snapshot/pounce-${version}.tar.gz";
-+    url = "https://git.causal.agency/pounce/snapshot/pounce-${finalAttrs.version}.tar.gz";
-     sha256 = "sha256-6PGiaU5sOwqO4V2PKJgIi3kI2jXsBOldEH51D7Sx9tg=";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://code.causal.agency/june/pounce";
+     description = "Simple multi-client TLS-only IRC bouncer";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ edef ];
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ edef ];
    };
- 
-@@ -36,4 +36,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ edef ];
-   };
--}
-+})
+ })
