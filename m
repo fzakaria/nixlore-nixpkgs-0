@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-binary-encoding: init at 1.36.0
-Date: Mon, 20 Oct 2025 14:48:28 +0000
-Message-ID: <449202.merged.1760971708@nixpkgs.nixlore.dev>
-In-Reply-To: <449202@nixpkgs.nixlore.dev>
-References: <449202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine-staging: 10.15 -> 10.17
+Date: Tue, 21 Oct 2025 02:09:28 +0000
+Message-ID: <449143.merged.1761012568@nixpkgs.nixlore.dev>
+In-Reply-To: <449143@nixpkgs.nixlore.dev>
+References: <449143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449202
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449143
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4f20898dd57ef3c3e60db9584039aa931f8176e.
+Merged into master as 1435a441d60bc2541161c4a666173efe7649a262.
