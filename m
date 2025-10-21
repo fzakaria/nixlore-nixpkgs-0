@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] various: migrate applications/audio to by-name/ part 2
-Date: Tue, 21 Oct 2025 13:10:31 +0000
-Message-ID: <454032.rc2448198500@nixpkgs.nixlore.dev>
-In-Reply-To: <454032.patch.490bc12f6de3@nixpkgs.nixlore.dev>
-References: <454032@nixpkgs.nixlore.dev> <454032.patch.490bc12f6de3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.spx: 0.4.21 -> 0.4.22
+Date: Tue, 21 Oct 2025 13:12:59 +0000
+Message-ID: <454000.r3360639711@nixpkgs.nixlore.dev>
+In-Reply-To: <454000@nixpkgs.nixlore.dev>
+References: <454000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032#discussion_r2448198500
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454000#pullrequestreview-3360639711
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/traverso/package.nix b/pkgs/by-name/tr/traverso/package.nix
-> @@ -15,10 +15,10 @@
-> [...]
->    libvorbis,
->    portaudio,
-> -  qtbase,
->    wavpack,
-> +  libsForQt5,
->  }:
-> -mkDerivation {
-> +stdenv.mkDerivation (finalAttrs: {
+Approved.
 
-Unused, but should probably be used in `src`.
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
