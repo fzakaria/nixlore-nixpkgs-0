@@ -1,59 +1,57 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libitl: fix build with cmake4
-Date: Tue, 21 Oct 2025 19:41:40 +0000
-Message-ID: <454305.c3429221851@nixpkgs.nixlore.dev>
-In-Reply-To: <454305@nixpkgs.nixlore.dev>
-References: <454305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymobiledevice3: 4.27.5 -> 4.27.6
+Date: Tue, 21 Oct 2025 19:44:28 +0000
+Message-ID: <454318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454305#issuecomment-3429221851
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454318
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/doronz88/pymobiledevice3/compare/v4.27.5...v4.27.6
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/doronz88/pymobiledevice3/releases/tag/v4.27.6
 
-Command: `nixpkgs-review pr 454305`
-Commit: [`87a7f0217fd3bdcf3f376cae5556b291eda7c465`](https://github.com/NixOS/nixpkgs/commit/87a7f0217fd3bdcf3f376cae5556b291eda7c465) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87a7f0217fd3bdcf3f376cae5556b291eda7c465..pull/454305/head))
-Merge: [`e61d96e733bcc4277f26a0e6bcff28567897a392`](https://github.com/NixOS/nixpkgs/commit/e61d96e733bcc4277f26a0e6bcff28567897a392)
+## Things done
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18695406472
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 3 packages built:
-
-- itools
-- itools.man
-- libitl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- itools
-- itools.man
-- libitl
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- itools
-- itools.man
-- libitl
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- itools
-- itools.man
-- libitl
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454318
+base-commit: 4c19f6c7b4ddb1c0d90037abda491fcbb9473fc3
