@@ -1,56 +1,95 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildDartApplication: add workspace-package-config.py
-Date: Tue, 21 Oct 2025 10:59:22 +0000
-Message-ID: <454169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildDartApplication: add workspace-package-config.py
+Date: Tue, 21 Oct 2025 10:59:23 +0000
+Message-ID: <454169.patch.a8e88a1be440@nixpkgs.nixlore.dev>
+In-Reply-To: <454169@nixpkgs.nixlore.dev>
+References: <454169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454169/commits/a8e88a1be440042dfcecfd7350b9ac714e095e0e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled support for Pub workspaces in buildDartApplication. The key change is to add workspace packages (which are no longer in pubspec.lock) to package_config.json so that Dart can find them at build time. Tested with jaspr_cli, melos, and protoc-gen-dart.
-@fusion44
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../hooks/dart-config-hook.sh                 |  3 ++
+ .../build-dart-application/hooks/default.nix  |  1 +
+ .../workspace-package-config.py               | 42 +++++++++++++++++++
+ 3 files changed, 46 insertions(+)
+ create mode 100644 pkgs/build-support/dart/build-dart-application/workspace-package-config.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454169
-base-commit: 116d4c5e16843f6c0c9dd61e490d0055f854c103
+diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh
+index 56f20a4f63a3..80fef886e122 100644
+--- a/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh
++++ b/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh
+@@ -9,6 +9,9 @@ dartConfigHook() {
+     echo "Installing dependencies"
+     mkdir -p .dart_tool
+     cp "$packageConfig" .dart_tool/package_config.json
++    chmod u+w .dart_tool/package_config.json
++    @python3@ @workspacePackageConfigScript@
++    chmod u-w .dart_tool/package_config.json
+     @python3@ @packageGraphScript@ > .dart_tool/package_graph.json
+ 
+     packagePath() {
+diff --git a/pkgs/build-support/dart/build-dart-application/hooks/default.nix b/pkgs/build-support/dart/build-dart-application/hooks/default.nix
+index 64f1019f882f..a22db27f4d97 100644
+--- a/pkgs/build-support/dart/build-dart-application/hooks/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/hooks/default.nix
+@@ -14,6 +14,7 @@
+     substitutions.jq = "${jq}/bin/jq";
+     substitutions.python3 = lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]));
+     substitutions.packageGraphScript = ../../pub2nix/package-graph.py;
++    substitutions.workspacePackageConfigScript = ../workspace-package-config.py;
+   } ./dart-config-hook.sh;
+   dartBuildHook = makeSetupHook {
+     name = "dart-build-hook";
+diff --git a/pkgs/build-support/dart/build-dart-application/workspace-package-config.py b/pkgs/build-support/dart/build-dart-application/workspace-package-config.py
+new file mode 100644
+index 000000000000..7d7d00988f9a
+--- /dev/null
++++ b/pkgs/build-support/dart/build-dart-application/workspace-package-config.py
+@@ -0,0 +1,42 @@
++import json
++import re
++from pathlib import Path
++
++import yaml
++
++
++def main() -> None:
++    with Path("pubspec.yaml").open("r", encoding="utf-8") as f:
++        pubspec = yaml.load(f, Loader=yaml.CSafeLoader)
++    if not pubspec.get("workspace"):
++        return
++    with Path(".dart_tool/package_config.json").open("r", encoding="utf-8") as f:
++        package_config = json.load(f)
++    for package_path in pubspec.get("workspace", []):
++        with (Path(package_path) / "pubspec.yaml").open("r", encoding="utf-8") as f:
++            package_pubspec = yaml.load(f, Loader=yaml.CSafeLoader)
++        m = re.match(
++            r"^[ \t]*(\^|>=|>)?[ \t]*([0-9]+\.[0-9]+)\.[0-9]+.*$",
++            package_pubspec.get("environment", {}).get("sdk", ""),
++        )
++        if m:
++            languageVersion = m.group(2)
++        elif package_pubspec.get("environment", {}).get("sdk") == "any":
++            languageVersion = "null"
++        else:
++            languageVersion = "2.7"
++        if not any(
++            pkg["name"] == package_pubspec["name"] for pkg in package_config["packages"]
++        ):
++            package_config["packages"].append({
++                "name": package_pubspec["name"],
++                "rootUri": Path(package_path).resolve().as_uri(),
++                "packageUri": "lib/",
++                "languageVersion": languageVersion,
++            })
++    with Path(".dart_tool/package_config.json").open("w", encoding="utf-8") as f:
++        json.dump(package_config, f, sort_keys=True, indent=4)
++
++
++if __name__ == "__main__":
++    main()
