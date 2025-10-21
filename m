@@ -1,18 +1,30 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hypr{launcher,pwcenter,toolkit,wire}: init at 0.1.0
-Date: Tue, 21 Oct 2025 17:00:05 +0000
-Message-ID: <453264.c3427796199@nixpkgs.nixlore.dev>
-In-Reply-To: <453264@nixpkgs.nixlore.dev>
-References: <453264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adjustor: init at 3.11.8
+Date: Tue, 21 Oct 2025 17:21:46 +0000
+Message-ID: <453542.rc2449125387@nixpkgs.nixlore.dev>
+In-Reply-To: <453542.patch.0731872d157c@nixpkgs.nixlore.dev>
+References: <453542@nixpkgs.nixlore.dev> <453542.patch.0731872d157c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#issuecomment-3427796199
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453542#discussion_r2449125387
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `hyprpwcenter` seem to work as it should. As for `hyprlauncher`, it opens but only list a few entries. I'm not sure if this is an upstream issue.
+> diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
+> @@ -26,35 +38,48 @@ in
+> [...]
+>  
+> -      serviceConfig = {
+> -        ExecStart = "${lib.getExe cfg.package} --user ${cfg.user}";
+> -        Nice = "-12";
+> -        Restart = "on-failure";
+> -        RestartSec = "10";
+> +        serviceConfig = {
+> +          ExecStart = "${lib.getExe cfg.package} --user ${cfg.user}";
 
-`hyprlauncher` searches for deskop items by default. (In my case only the Steam Games)
-You can also search for unicode characters with "." and calcuate with "=" as a prefix.
+```suggestion
+          ExecStart = "${lib.getExe hhdPackage} --user ${cfg.user}";
+```
+The hhd `serviceConfig` is still using the non overridden hhd package
