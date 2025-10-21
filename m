@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.restrictedpython: 8.0 -> 8.1
-Date: Tue, 21 Oct 2025 19:43:19 +0000
-Message-ID: <453908.merged.1761075799@nixpkgs.nixlore.dev>
-In-Reply-To: <453908@nixpkgs.nixlore.dev>
-References: <453908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bring-api: 1.1.0 -> 1.1.1, python3Packages.python-bring-api: drop
+Date: Tue, 21 Oct 2025 19:43:53 +0000
+Message-ID: <453910.merged.1761075833@nixpkgs.nixlore.dev>
+In-Reply-To: <453910@nixpkgs.nixlore.dev>
+References: <453910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453910
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfb4dcf9a904fd602640d265c7b1001c94a60e68.
+Merged into master as 4c19f6c7b4ddb1c0d90037abda491fcbb9473fc3.
