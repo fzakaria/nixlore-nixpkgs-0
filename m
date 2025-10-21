@@ -1,32 +1,35 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc: `versionCheckProgram` first defaults to `$outputBin/bin/$NIX_MAIN_PROGRAM`
-Date: Tue, 21 Oct 2025 15:00:14 +0000
-Message-ID: <454228.patch.07d6cf7ed43b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] versionCheckHook: emit warning when falling back to pname
+Date: Tue, 21 Oct 2025 15:00:15 +0000
+Message-ID: <454228.patch.cf3fc8e36e19@nixpkgs.nixlore.dev>
 In-Reply-To: <454228@nixpkgs.nixlore.dev>
 References: <454228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454228/commits/07d6cf7ed43b6007b71dd1d8940af6fa9633e74f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454228/commits/cf3fc8e36e19cec1cf200cff66af1a0515e9043b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 651abd93078062cc19f0fa0e44b225d98f60839e)
+(cherry picked from commit 32a6fb65a103f1021cb6c1d361273367034e4e37)
 ---
- doc/hooks/versionCheckHook.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ve/versionCheckHook/hook.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
-index 49caff371aec..c21b87051d13 100644
---- a/doc/hooks/versionCheckHook.section.md
-+++ b/doc/hooks/versionCheckHook.section.md
-@@ -29,7 +29,7 @@ It does so in a clean environment (using `env --ignore-environment`), and it che
- The variables that this phase control are:
- 
- - `dontVersionCheck`: Disable adding this hook to the [`preInstallCheckHooks`](#ssec-installCheck-phase). Useful if you do want to load the bash functions of the hook, but run them differently.
--- `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults roughly to `${placeholder "out"}/bin/${pname}`. Using `$out` in the value of this variable won't work, as environment variables from this variable are not expanded by the hook. Hence using `placeholder` is unavoidable.
-+- `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults to using the first non-empty value `$binary` out of `${NIX_MAIN_PROGRAM}` and `${pname}`, in that order, to build roughly `${placeholder "out"}/bin/$binary`. `${NIX_MAIN_PROGRAM}`'s value comes from `meta.mainProgram`, and does not normally need to be set explicitly. When setting `versionCheckProgram`, using `$out` directly won't work, as environment variables from this variable are not expanded by the hook. Hence using `placeholder "out"` is unavoidable.
- - `versionCheckProgramArg`: The argument that needs to be passed to `versionCheckProgram`. If undefined the hook tries first `--help` and then `--version`. Examples: `version`, `-V`, `-v`.
- - `preVersionCheck`: A hook to run before the check is done.
- - `postVersionCheck`: A hook to run after the check is done.
+diff --git a/pkgs/by-name/ve/versionCheckHook/hook.sh b/pkgs/by-name/ve/versionCheckHook/hook.sh
+index 4347bc56ab5b..d0db5953b891 100644
+--- a/pkgs/by-name/ve/versionCheckHook/hook.sh
++++ b/pkgs/by-name/ve/versionCheckHook/hook.sh
+@@ -30,6 +30,11 @@ versionCheckHook(){
+     elif [[ ! -z "${NIX_MAIN_PROGRAM-}" ]]; then
+         cmdProgram="${!outputBin}/bin/${NIX_MAIN_PROGRAM}"
+     elif [[ ! -z "${pname-}" ]]; then
++        echo "versionCheckHook: Package \`${pname}\` does not have the \`meta.mainProgram\` attribute." \
++            "We'll assume that the main program has the same name for now, but this behavior is deprecated," \
++            "because it leads to surprising errors when the assumption does not hold." \
++            "If the package has a main program, please set \`meta.mainProgram\` in its definition to make this warning go away." \
++            "Should the binary that outputs the intended version differ from \`meta.mainProgram\`, consider setting \`versionCheckProgram\` instead." >&2
+         cmdProgram="${!outputBin}/bin/${pname}"
+     else
+         echo "versionCheckHook: \$NIX_MAIN_PROGRAM, \$versionCheckProgram and \$pname are all empty, so" \
