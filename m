@@ -1,214 +1,129 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] dfasma: modernize, move to by-name/
-Date: Tue, 21 Oct 2025 00:10:24 +0000
-Message-ID: <454032.patch.db37f785a819@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] qmidinet: modernize, move to by-name/
+Date: Tue, 21 Oct 2025 00:10:25 +0000
+Message-ID: <454032.patch.f4ec3db3f4ff@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/db37f785a819c352879d95ad4d1d52471cea55fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/f4ec3db3f4ffbe83f3fe99f814a2f4141d96d099
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/dfasma/default.nix | 83 ---------------------
- pkgs/by-name/df/dfasma/package.nix         | 84 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 84 insertions(+), 85 deletions(-)
- delete mode 100644 pkgs/applications/audio/dfasma/default.nix
- create mode 100644 pkgs/by-name/df/dfasma/package.nix
+ pkgs/applications/audio/qmidinet/default.nix | 40 -------------------
+ pkgs/by-name/qm/qmidinet/package.nix         | 42 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 42 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/audio/qmidinet/default.nix
+ create mode 100644 pkgs/by-name/qm/qmidinet/package.nix
 
-diff --git a/pkgs/applications/audio/dfasma/default.nix b/pkgs/applications/audio/dfasma/default.nix
+diff --git a/pkgs/applications/audio/qmidinet/default.nix b/pkgs/applications/audio/qmidinet/default.nix
 deleted file mode 100644
-index dd3827ab8a19..000000000000
---- a/pkgs/applications/audio/dfasma/default.nix
+index 782ddc613260..000000000000
+--- a/pkgs/applications/audio/qmidinet/default.nix
 +++ /dev/null
-@@ -1,83 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  mkDerivation,
 -  lib,
--  fetchFromGitHub,
--  fftw,
--  libsndfile,
+-  fetchurl,
+-  pkg-config,
 -  qtbase,
--  qtmultimedia,
--  qmake,
+-  qttools,
+-  alsa-lib,
+-  libjack2,
 -}:
 -
--let
--
--  reaperFork = {
--    src = fetchFromGitHub {
--      sha256 = "07m2wf2gqyya95b65gawrnr4pvc9jyzmg6h8sinzgxlpskz93wwc";
--      rev = "39053e8896eedd7b3e8a9e9a9ffd80f1fc6ceb16";
--      repo = "REAPER";
--      owner = "gillesdegottex";
--    };
--    meta = with lib; {
--      license = licenses.asl20;
--    };
--  };
--
--  libqaudioextra = {
--    src = fetchFromGitHub {
--      sha256 = "0m6x1qm7lbjplqasr2jhnd2ndi0y6z9ybbiiixnlwfm23sp15wci";
--      rev = "9ae051989a8fed0b2f8194b1501151909a821a89";
--      repo = "libqaudioextra";
--      owner = "gillesdegottex";
--    };
--    meta = with lib; {
--      license = licenses.gpl3Plus;
--    };
--  };
--
--in
 -mkDerivation rec {
--  pname = "dfasma";
--  version = "1.4.5";
+-  version = "0.9.4";
+-  pname = "qmidinet";
 -
--  src = fetchFromGitHub {
--    sha256 = "09fcyjm0hg3y51fnjax88m93im39nbynxj79ffdknsazmqw9ac0h";
--    rev = "v${version}";
--    repo = "dfasma";
--    owner = "gillesdegottex";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/qmidinet/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-7Ui4kUgYgpPVAaaINrd6WGZoYon5UuHszGVaHafb/p0=";
 -  };
+-
+-  hardeningDisable = [ "format" ];
 -
 -  buildInputs = [
--    fftw
--    libsndfile
 -    qtbase
--    qtmultimedia
+-    qttools
+-    alsa-lib
+-    libjack2
 -  ];
 -
--  nativeBuildInputs = [ qmake ];
--
--  postPatch = ''
--    cp -Rv "${reaperFork.src}"/* external/REAPER
--    cp -Rv "${libqaudioextra.src}"/* external/libqaudioextra
--    substituteInPlace dfasma.pro --replace "CONFIG += file_sdif" "";
--  '';
+-  nativeBuildInputs = [ pkg-config ];
 -
 -  meta = with lib; {
--    description = "Analyse and compare audio files in time and frequency";
--    mainProgram = "dfasma";
--    longDescription = ''
--      DFasma is free open-source software to compare audio files by time and
--      frequency. The comparison is first visual, using wavforms and spectra. It
--      is also possible to listen to time-frequency segments in order to allow
--      perceptual comparison. It is basically dedicated to analysis. Even though
--      there are basic functionalities to align the signals in time and
--      amplitude, this software does not aim to be an audio editor.
--    '';
--    homepage = "https://gillesdegottex.gitlab.io/dfasma-website/";
--    license = [
--      licenses.gpl3Plus
--      reaperFork.meta.license
--    ];
+-    description = "MIDI network gateway application that sends and receives MIDI data (ALSA Sequencer and/or JACK MIDI) over the network";
+-    mainProgram = "qmidinet";
+-    homepage = "http://qmidinet.sourceforge.net/";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.magnetophon ];
 -    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/df/dfasma/package.nix b/pkgs/by-name/df/dfasma/package.nix
+diff --git a/pkgs/by-name/qm/qmidinet/package.nix b/pkgs/by-name/qm/qmidinet/package.nix
 new file mode 100644
-index 000000000000..96ad53f3bb7b
+index 000000000000..ba981125e1ac
 --- /dev/null
-+++ b/pkgs/by-name/df/dfasma/package.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/by-name/qm/qmidinet/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  stdenv,
 +  lib,
-+  fetchFromGitHub,
-+  fftw,
-+  libsndfile,
++  fetchurl,
++  pkg-config,
++  alsa-lib,
++  libjack2,
 +  libsForQt5,
 +}:
 +
-+let
-+
-+  reaperFork = {
-+    src = fetchFromGitHub {
-+      sha256 = "07m2wf2gqyya95b65gawrnr4pvc9jyzmg6h8sinzgxlpskz93wwc";
-+      rev = "39053e8896eedd7b3e8a9e9a9ffd80f1fc6ceb16";
-+      repo = "REAPER";
-+      owner = "gillesdegottex";
-+    };
-+    meta = with lib; {
-+      license = licenses.asl20;
-+    };
-+  };
-+
-+  libqaudioextra = {
-+    src = fetchFromGitHub {
-+      sha256 = "0m6x1qm7lbjplqasr2jhnd2ndi0y6z9ybbiiixnlwfm23sp15wci";
-+      rev = "9ae051989a8fed0b2f8194b1501151909a821a89";
-+      repo = "libqaudioextra";
-+      owner = "gillesdegottex";
-+    };
-+    meta = with lib; {
-+      license = licenses.gpl3Plus;
-+    };
-+  };
-+
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "dfasma";
-+  version = "1.4.5";
++  version = "0.9.4";
++  pname = "qmidinet";
 +
-+  src = fetchFromGitHub {
-+    sha256 = "09fcyjm0hg3y51fnjax88m93im39nbynxj79ffdknsazmqw9ac0h";
-+    tag = "v${finalAttrs.version}";
-+    repo = "dfasma";
-+    owner = "gillesdegottex";
++  src = fetchurl {
++    url = "mirror://sourceforge/qmidinet/qmidinet-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-7Ui4kUgYgpPVAaaINrd6WGZoYon5UuHszGVaHafb/p0=";
 +  };
++
++  hardeningDisable = [ "format" ];
 +
 +  buildInputs = [
-+    fftw
-+    libsndfile
 +    libsForQt5.qtbase
-+    libsForQt5.qtmultimedia
++    libsForQt5.qttools
++    alsa-lib
++    libjack2
 +  ];
 +
 +  nativeBuildInputs = [
-+    libsForQt5.qmake
++    pkg-config
 +    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  postPatch = ''
-+    cp -Rv "${reaperFork.src}"/* external/REAPER
-+    cp -Rv "${libqaudioextra.src}"/* external/libqaudioextra
-+    substituteInPlace dfasma.pro --replace "CONFIG += file_sdif" "";
-+  '';
-+
 +  meta = {
-+    description = "Analyse and compare audio files in time and frequency";
-+    mainProgram = "dfasma";
-+    longDescription = ''
-+      DFasma is free open-source software to compare audio files by time and
-+      frequency. The comparison is first visual, using wavforms and spectra. It
-+      is also possible to listen to time-frequency segments in order to allow
-+      perceptual comparison. It is basically dedicated to analysis. Even though
-+      there are basic functionalities to align the signals in time and
-+      amplitude, this software does not aim to be an audio editor.
-+    '';
-+    homepage = "https://gillesdegottex.gitlab.io/dfasma-website/";
-+    license = [
-+      lib.licenses.gpl3Plus
-+      reaperFork.meta.license
-+    ];
++    description = "MIDI network gateway application that sends and receives MIDI data (ALSA Sequencer and/or JACK MIDI) over the network";
++    mainProgram = "qmidinet";
++    homepage = "http://qmidinet.sourceforge.net/";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ magnetophon ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a0e4d8350ee..a820d305ac35 100644
+index a820d305ac35..575e54cfa88f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10934,8 +10934,6 @@ with pkgs;
+@@ -12218,8 +12218,6 @@ with pkgs;
+   qmplay2-qt5 = qmplay2.override { qtVersion = "5"; };
+   qmplay2-qt6 = qmplay2.override { qtVersion = "6"; };
  
-   inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
- 
--  dfasma = libsForQt5.callPackage ../applications/audio/dfasma { };
+-  qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
 -
-   djv = callPackage ../by-name/dj/djv/package.nix { openexr = openexr_2; };
+   qnotero = libsForQt5.callPackage ../applications/office/qnotero { };
  
-   djview4 = djview;
+   qsampler = libsForQt5.callPackage ../applications/audio/qsampler { };
