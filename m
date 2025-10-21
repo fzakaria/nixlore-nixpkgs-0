@@ -1,183 +1,205 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] projectm_3: move to by-name/
-Date: Tue, 21 Oct 2025 00:10:28 +0000
-Message-ID: <454032.patch.b2ed4d386a81@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] jackmix: modernize, move to by-name/
+Date: Tue, 21 Oct 2025 00:10:29 +0000
+Message-ID: <454032.patch.0d1e5fd68008@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/b2ed4d386a8178619db0fa00e9df664573c18595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/0d1e5fd68008ccc0c3a830e5213f77afd42192e7
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/projectm_3/default.nix | 68 -------------------
- pkgs/by-name/pr/projectm_3/package.nix        | 68 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 68 insertions(+), 70 deletions(-)
- delete mode 100644 pkgs/applications/audio/projectm_3/default.nix
- create mode 100644 pkgs/by-name/pr/projectm_3/package.nix
+ pkgs/applications/audio/jackmix/default.nix   | 58 ------------------
+ .../applications/audio/jackmix/no_error.patch | 13 ----
+ pkgs/by-name/ja/jackmix/no_error.patch        | 13 ++++
+ pkgs/by-name/ja/jackmix/package.nix           | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 -
+ 5 files changed, 72 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/applications/audio/jackmix/default.nix
+ delete mode 100644 pkgs/applications/audio/jackmix/no_error.patch
+ create mode 100644 pkgs/by-name/ja/jackmix/no_error.patch
+ create mode 100644 pkgs/by-name/ja/jackmix/package.nix
 
-diff --git a/pkgs/applications/audio/projectm_3/default.nix b/pkgs/applications/audio/projectm_3/default.nix
+diff --git a/pkgs/applications/audio/jackmix/default.nix b/pkgs/applications/audio/jackmix/default.nix
 deleted file mode 100644
-index 09db5ad83393..000000000000
---- a/pkgs/applications/audio/projectm_3/default.nix
+index d4a0bf6064a4..000000000000
+--- a/pkgs/applications/audio/jackmix/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
--  stdenv,
 -  mkDerivation,
 -  lib,
 -  fetchFromGitHub,
--  autoreconfHook,
 -  pkg-config,
--  SDL2,
--  qtdeclarative,
--  libpulseaudio,
--  glm,
--  which,
+-  scons,
+-  qtbase,
+-  lash,
+-  libjack2,
+-  jack ? libjack2,
+-  alsa-lib,
+-  fetchpatch,
 -}:
 -
 -mkDerivation rec {
--  pname = "projectm";
--  version = "3.1.12";
+-  pname = "jackmix";
+-  version = "0.6.0";
 -
 -  src = fetchFromGitHub {
--    owner = "projectM-visualizer";
--    repo = "projectM";
--    rev = "v${version}";
--    sha256 = "sha256-oEfOx93JyR94II5NkUCvMwqxuV7ktpOHZ8PNMLCiqDw=";
+-    owner = "kampfschlaefer";
+-    repo = "jackmix";
+-    rev = version;
+-    sha256 = "0p59411vk38lccn24r7nih10jpgg9i46yc26zpc3x13amxwwpd4h";
 -  };
+-
+-  patches = [
+-    ./no_error.patch
+-    (fetchpatch {
+-      name = "sconstruct-python3.patch";
+-      url = "https://github.com/kampfschlaefer/jackmix/commit/3a0c868b267728fdbc69cc3dc1941edac27d97f6.patch";
+-      hash = "sha256-MLgxIiZ0+C1IVEci9Q347DR+SJUlPG2N3iPvuhRptJU=";
+-    })
+-  ];
 -
 -  nativeBuildInputs = [
+-    scons
 -    pkg-config
--    autoreconfHook
--    which
 -  ];
--
 -  buildInputs = [
--    SDL2
--    qtdeclarative
--    libpulseaudio
--    glm
+-    qtbase
+-    lash
+-    jack
+-    alsa-lib
 -  ];
 -
--  configureFlags = [
--    "--enable-qt"
--    "--enable-sdl"
--  ];
+-  installPhase = ''
+-    install -D jackmix/jackmix $out/bin/jackmix
+-  '';
 -
--  fixupPhase =
--    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--      # NOTE: 2019-10-05: Upstream inserts the src path buring build into ELF rpath, so must delete it out
--      # upstream report: https://github.com/projectM-visualizer/projectm/issues/245
--      for entry in $out/bin/* ; do
--        patchelf --set-rpath "$(patchelf --print-rpath $entry | tr ':' '\n' | grep -v 'src/libprojectM' | tr '\n' ':')" "$entry"
--      done
--    ''
--    + ''
--      wrapQtApp $out/bin/projectM-pulseaudio
--      rm $out/bin/projectM-unittest
--    '';
--
--  meta = {
--    homepage = "https://github.com/projectM-visualizer/projectm";
--    description = "Cross-platform Milkdrop-compatible music visualizer";
--    license = lib.licenses.lgpl21;
--    platforms = lib.platforms.unix;
--    maintainers = [ ];
--    longDescription = ''
--      The open-source project that reimplements the esteemed Winamp Milkdrop by Geiss in a more modern, cross-platform reusable library.
--      Read an audio input and produces mesmerizing visuals, detecting tempo, and rendering advanced equations into a limitless array of user-contributed visualizations.
--    '';
+-  meta = with lib; {
+-    description = "Matrix-Mixer for the Jack-Audio-connection-Kit";
+-    mainProgram = "jackmix";
+-    homepage = "https://github.com/kampfschlaefer/jackmix";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ kampfschlaefer ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/pr/projectm_3/package.nix b/pkgs/by-name/pr/projectm_3/package.nix
+diff --git a/pkgs/applications/audio/jackmix/no_error.patch b/pkgs/applications/audio/jackmix/no_error.patch
+deleted file mode 100644
+index 593800134e1f..000000000000
+--- a/pkgs/applications/audio/jackmix/no_error.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/SConstruct b/SConstruct
+-index 8bf6517..a432aa9 100644
+---- a/SConstruct
+-+++ b/SConstruct
+-@@ -16,7 +16,7 @@ env = Environment(
+- env.Replace(LIBS="")
+- env.Replace(LIBPATH="")
+- 
+--env.MergeFlags(['-Wall', '-Werror', '-g', '-fpic', '-std=c++11'])
+-+env.MergeFlags(['-g', '-fpic', '-std=c++11'])
+- 
+- tests = {}
+- tests.update(env['PKGCONFIG_TESTS'])
+diff --git a/pkgs/by-name/ja/jackmix/no_error.patch b/pkgs/by-name/ja/jackmix/no_error.patch
 new file mode 100644
-index 000000000000..fb283966c723
+index 000000000000..593800134e1f
 --- /dev/null
-+++ b/pkgs/by-name/pr/projectm_3/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/ja/jackmix/no_error.patch
+@@ -0,0 +1,13 @@
++diff --git a/SConstruct b/SConstruct
++index 8bf6517..a432aa9 100644
++--- a/SConstruct
+++++ b/SConstruct
++@@ -16,7 +16,7 @@ env = Environment(
++ env.Replace(LIBS="")
++ env.Replace(LIBPATH="")
++ 
++-env.MergeFlags(['-Wall', '-Werror', '-g', '-fpic', '-std=c++11'])
+++env.MergeFlags(['-g', '-fpic', '-std=c++11'])
++ 
++ tests = {}
++ tests.update(env['PKGCONFIG_TESTS'])
+diff --git a/pkgs/by-name/ja/jackmix/package.nix b/pkgs/by-name/ja/jackmix/package.nix
+new file mode 100644
+index 000000000000..7b57e6571bcb
+--- /dev/null
++++ b/pkgs/by-name/ja/jackmix/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  autoreconfHook,
 +  pkg-config,
-+  SDL2,
-+  libpulseaudio,
-+  glm,
-+  which,
++  scons,
++  lash,
++  libjack2,
++  jack ? libjack2,
++  alsa-lib,
 +  libsForQt5,
++  fetchpatch,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "projectm";
-+  version = "3.1.12";
++  pname = "jackmix";
++  version = "0.6.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "projectM-visualizer";
-+    repo = "projectM";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oEfOx93JyR94II5NkUCvMwqxuV7ktpOHZ8PNMLCiqDw=";
++    owner = "kampfschlaefer";
++    repo = "jackmix";
++    tag = finalAttrs.version;
++    sha256 = "0p59411vk38lccn24r7nih10jpgg9i46yc26zpc3x13amxwwpd4h";
 +  };
 +
++  patches = [
++    ./no_error.patch
++    (fetchpatch {
++      name = "sconstruct-python3.patch";
++      url = "https://github.com/kampfschlaefer/jackmix/commit/3a0c868b267728fdbc69cc3dc1941edac27d97f6.patch";
++      hash = "sha256-MLgxIiZ0+C1IVEci9Q347DR+SJUlPG2N3iPvuhRptJU=";
++    })
++  ];
++
 +  nativeBuildInputs = [
++    scons
 +    pkg-config
-+    autoreconfHook
-+    which
 +    libsForQt5.wrapQtAppsHook
 +  ];
-+
 +  buildInputs = [
-+    SDL2
-+    libsForQt5.qtdeclarative
-+    libpulseaudio
-+    glm
++    libsForQt5.qtbase
++    lash
++    jack
++    alsa-lib
 +  ];
 +
-+  configureFlags = [
-+    "--enable-qt"
-+    "--enable-sdl"
-+  ];
++  installPhase = ''
++    install -D jackmix/jackmix $out/bin/jackmix
++  '';
 +
-+  fixupPhase =
-+    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+      # NOTE: 2019-10-05: Upstream inserts the src path buring build into ELF rpath, so must delete it out
-+      # upstream report: https://github.com/projectM-visualizer/projectm/issues/245
-+      for entry in $out/bin/* ; do
-+        patchelf --set-rpath "$(patchelf --print-rpath $entry | tr ':' '\n' | grep -v 'src/libprojectM' | tr '\n' ':')" "$entry"
-+      done
-+    ''
-+    + ''
-+      wrapQtApp $out/bin/projectM-pulseaudio
-+      rm $out/bin/projectM-unittest
-+    '';
-+
-+  meta = {
-+    homepage = "https://github.com/projectM-visualizer/projectm";
-+    description = "Cross-platform Milkdrop-compatible music visualizer";
-+    license = lib.licenses.lgpl21;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ ];
-+    longDescription = ''
-+      The open-source project that reimplements the esteemed Winamp Milkdrop by Geiss in a more modern, cross-platform reusable library.
-+      Read an audio input and produces mesmerizing visuals, detecting tempo, and rendering advanced equations into a limitless array of user-contributed visualizations.
-+    '';
++  meta = with lib; {
++    description = "Matrix-Mixer for the Jack-Audio-connection-Kit";
++    mainProgram = "jackmix";
++    homepage = "https://github.com/kampfschlaefer/jackmix";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ kampfschlaefer ];
++    platforms = platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77825ef64ec5..96ce666dc72a 100644
+index 96ce666dc72a..8b0c025fd583 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3833,8 +3833,6 @@ with pkgs;
+@@ -11578,7 +11578,6 @@ with pkgs;
+     subproject = "reader";
+   };
  
-   polaris-web = callPackage ../servers/polaris/web.nix { };
+-  jackmix = libsForQt5.callPackage ../applications/audio/jackmix { };
+   jackmix_jack1 = jackmix.override { jack = jack1; };
  
--  projectm_3 = libsForQt5.callPackage ../applications/audio/projectm_3 { };
--
-   proxmark3 = libsForQt5.callPackage ../tools/security/proxmark3/default.nix { };
- 
-   pycflow2dot = with python3.pkgs; toPythonApplication pycflow2dot;
+   js8call = qt5.callPackage ../applications/radio/js8call { };
