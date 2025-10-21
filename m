@@ -1,17 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages.meta: clean up
-Date: Tue, 21 Oct 2025 03:52:29 +0000
-Message-ID: <451987.c3424566524@nixpkgs.nixlore.dev>
-In-Reply-To: <451987@nixpkgs.nixlore.dev>
-References: <451987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 52.04 -> 52.05
+Date: Tue, 21 Oct 2025 07:31:07 +0000
+Message-ID: <451594.r3359141064@nixpkgs.nixlore.dev>
+In-Reply-To: <451594@nixpkgs.nixlore.dev>
+References: <451594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451987#issuecomment-3424566524
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451594#pullrequestreview-3359141064
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think I've found any active usages but there's a commented out ref here: https://github.com/borh/dm-annotations/blob/0b4d9fbc26eaddc22f8eb2c818b193c1019151bd/devenv.nix#L79
+Approved.
 
-Hard to search properly without colliding with entirely too many forks of nixpkgs.
+Works, audio is even good.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
