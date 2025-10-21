@@ -1,57 +1,79 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwinfo: 23.5 -> 25.0
-Date: Tue, 21 Oct 2025 18:21:36 +0000
-Message-ID: <454283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwinfo: 23.5 -> 25.0
+Date: Tue, 21 Oct 2025 18:21:37 +0000
+Message-ID: <454283.patch.260935802aea@nixpkgs.nixlore.dev>
+In-Reply-To: <454283@nixpkgs.nixlore.dev>
+References: <454283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454283/commits/260935802aeaeb81d6165e9a7ef282b5c4c686d4
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrades hwinfo from 23.5 to 25.0. This includes a change to Makefile which introduces INSTALL_PREFIX, which defaults to /usr. Instead of replacing /usr we can now use an empty INSTALL_PREFIX.
-
-See the relevant changes: https://github.com/openSUSE/hwinfo/compare/23.5..25.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This upgrades hwinfo from 23.5 to 25.0. This includes a change to
+Makefile which introduces INSTALL_PREFIX, which defaults to /usr.
+Instead of replacing /usr we can now use an empty INSTALL_PREFIX.
 ---
+ pkgs/by-name/hw/hwinfo/package.nix       | 12 +++++++-----
+ pkgs/by-name/ni/nixos-facter/package.nix |  4 ++--
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454283
-base-commit: 7687f55dc50230782e1adb1f5ef17ce5cb73ddfb
+diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
+index 2a72312211fe..cbce9883b497 100644
+--- a/pkgs/by-name/hw/hwinfo/package.nix
++++ b/pkgs/by-name/hw/hwinfo/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hwinfo";
+-  version = "23.5";
++  version = "25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opensuse";
+     repo = "hwinfo";
+     rev = finalAttrs.version;
+-    hash = "sha256-OweEFxNxQpD7blHywhmHTA66vsYG+Qvsufm3huyUhi0=";
++    hash = "sha256-8C+FM4UAn219ZQzPxk2IfK6ZKmTZNweo4oCoSYeZJ6A=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,8 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Replace /usr paths with Nix store paths
+     substituteInPlace Makefile \
+-      --replace-fail "/sbin" "/bin" \
+-      --replace-fail "/usr/" "/"
++      --replace-fail "/sbin" "/bin"
+     substituteInPlace src/isdn/cdb/Makefile \
+       --replace-fail "lex isdn_cdb.lex" "flex isdn_cdb.lex"
+     substituteInPlace hwinfo.pc.in \
+@@ -99,7 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "ARCH=${stdenv.hostPlatform.uname.processor}"
+   ];
+-  installFlags = [ "DESTDIR=$(out)" ];
++  installFlags = [
++    "INSTALL_PREFIX="
++    "DESTDIR=$(out)"
++  ];
+ 
+   enableParallelBuilding = false; # broken parallel dependencies
+ 
+diff --git a/pkgs/by-name/ni/nixos-facter/package.nix b/pkgs/by-name/ni/nixos-facter/package.nix
+index 6b75db216fc4..92e4edc377c7 100644
+--- a/pkgs/by-name/ni/nixos-facter/package.nix
++++ b/pkgs/by-name/ni/nixos-facter/package.nix
+@@ -17,8 +17,8 @@ let
+     src = fetchFromGitHub {
+       owner = "numtide";
+       repo = "hwinfo";
+-      rev = "c2259845d10694c099fb306a8cfc5a403e71c708";
+-      hash = "sha256-RGIoJkYiNMRHwUclzdRMELxCgBU9Pfvaghvt3op0zM0=";
++      rev = "bfeab0b4e38b200c7a62a44d4d01601a86fe1091";
++      hash = "sha256-GL3fNCSaU45fNihEksgtPtbuLkc+tVGXtPH05wbrHwI=";
+     };
+   };
+ in
