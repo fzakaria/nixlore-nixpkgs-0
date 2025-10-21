@@ -1,76 +1,21 @@
-From: "Defelo" <mail@defelo.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigsum: init at 0.11.2
-Date: Tue, 21 Oct 2025 19:21:01 +0000
-Message-ID: <454310.patch.401adf55dfc9@nixpkgs.nixlore.dev>
-In-Reply-To: <454310@nixpkgs.nixlore.dev>
-References: <454310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spek: update meta.homepage to a relevant URL
+Date: Tue, 21 Oct 2025 19:23:56 +0000
+Message-ID: <454293.r3362382682@nixpkgs.nixlore.dev>
+In-Reply-To: <454293@nixpkgs.nixlore.dev>
+References: <454293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454310/commits/401adf55dfc9ce41ad8366b93f348d1690f71e7f
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454293#pullrequestreview-3362382682
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigsum/package.nix | 51 ++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/si/sigsum/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/si/sigsum/package.nix b/pkgs/by-name/si/sigsum/package.nix
-new file mode 100644
-index 000000000000..03bf0d55345b
---- /dev/null
-+++ b/pkgs/by-name/si/sigsum/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitLab,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "sigsum";
-+  version = "0.11.2";
-+
-+  src = fetchFromGitLab {
-+    domain = "git.glasklar.is";
-+    group = "sigsum";
-+    owner = "core";
-+    repo = "sigsum-go";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oaYquy0N8yHfKLoNEv8Vte3dpp/UQFZ74mZHin8dDzw=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace internal/version/version.go \
-+      --replace-fail "info.Main.Version" '"${finalAttrs.version}"'
-+  '';
-+
-+  vendorHash = "sha256-8Tyhd13PRTO2dGOdhkgYmwsVzWfqwOpZ9XSsAtiCcyM=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  excludedPackages = [ "./test" ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/sigsum-key";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "System for public and transparent logging of signed checksums";
-+    homepage = "https://www.sigsum.org/";
-+    downloadPage = "https://git.glasklar.is/sigsum/core/sigsum-go";
-+    changelog = "https://git.glasklar.is/sigsum/core/sigsum-go/-/blob/v${finalAttrs.version}/NEWS";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ defelo ];
-+  };
-+})
+Thanks!
+
+Nit: git commit message body is missing period/full stop.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
