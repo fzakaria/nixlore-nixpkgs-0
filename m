@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdnf: 0.74.0 -> 0.75.0
-Date: Tue, 21 Oct 2025 06:29:07 +0000
-Message-ID: <453974.merged.1761028147@nixpkgs.nixlore.dev>
-In-Reply-To: <453974@nixpkgs.nixlore.dev>
-References: <453974@nixpkgs.nixlore.dev>
+Subject: Re: Test failure: opensshTest
+Date: Tue, 21 Oct 2025 06:47:59 +0000
+Message-ID: <453782.c3424974116@nixpkgs.nixlore.dev>
+In-Reply-To: <453782@nixpkgs.nixlore.dev>
+References: <453782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453974
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453782#issuecomment-3424974116
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abf4bca9bfc5a9a58ff06522039eae162ac7b79c.
+OK, so the short-term resolution is to just skip the softhsm stuff?  A quick test of mine shows that it passes when I do that.
