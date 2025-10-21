@@ -1,19 +1,51 @@
 From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenspect: init at 1.0.2
-Date: Tue, 21 Oct 2025 14:14:43 +0000
-Message-ID: <453585.r3361050541@nixpkgs.nixlore.dev>
-In-Reply-To: <453585@nixpkgs.nixlore.dev>
-References: <453585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termirs: init at 0.2.0
+Date: Tue, 21 Oct 2025 14:21:18 +0000
+Message-ID: <453751.c3426938700@nixpkgs.nixlore.dev>
+In-Reply-To: <453751@nixpkgs.nixlore.dev>
+References: <453751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453585#pullrequestreview-3361050541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453751#issuecomment-3426938700
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: jasonxue1 <jasonxue1@users.noreply.github.com>
+Command: `nixpkgs-review pr 453751`
+Commit: [`c178e46b5f4327f11a0d787e39c77aa5f97b5f63`](https://github.com/NixOS/nixpkgs/commit/c178e46b5f4327f11a0d787e39c77aa5f97b5f63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c178e46b5f4327f11a0d787e39c77aa5f97b5f63..pull/453751/head))
+Merge: [`85ccf747712651f4282e79d15fee774ca7e3a3a8`](https://github.com/NixOS/nixpkgs/commit/85ccf747712651f4282e79d15fee774ca7e3a3a8)
+
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/18686594941
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termirs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termirs
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- termirs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- termirs
