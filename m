@@ -1,36 +1,53 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/by-name-overlay: remove optimization TODO
-Date: Tue, 21 Oct 2025 09:38:42 +0000
-Message-ID: <454148.patch.cad599f3526b@nixpkgs.nixlore.dev>
-In-Reply-To: <454148@nixpkgs.nixlore.dev>
-References: <454148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] team-list: add e1mo to cyberus team
+Date: Tue, 21 Oct 2025 09:46:24 +0000
+Message-ID: <454149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454148/commits/cad599f3526b0f1515e323a817fb5821a4a175b0
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454149
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We tried to apply this, but this won't consistently help performance.
-While it can potentially make full eval a tad faster, we'd pay the price
-when evaluating single packages.
----
- pkgs/top-level/by-name-overlay.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-index 9a011439596a..e6fe5b721556 100644
---- a/pkgs/top-level/by-name-overlay.nix
-+++ b/pkgs/top-level/by-name-overlay.nix
-@@ -41,10 +41,6 @@ let
-   # if the overlay has to be applied multiple times
-   packageFiles = mergeAttrsList (mapAttrsToList namesForShard (readDir baseDirectory));
- in
--# TODO: Consider optimising this using `builtins.deepSeq packageFiles`,
--# which could free up the above thunks and reduce GC times.
--# Currently this would be hard to measure until we have more packages
--# and ideally https://github.com/NixOS/nix/pull/8895
- self: super:
- {
-   # This attribute is necessary to allow CI to ensure that all packages defined in `pkgs/by-name`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454149
+base-commit: ab56e0b3874529b0ec4b2685c429fda5dc82a098
