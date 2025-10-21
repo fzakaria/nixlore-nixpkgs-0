@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2025-09-27 -> 2025-10-15
-Date: Tue, 21 Oct 2025 15:30:18 +0000
-Message-ID: <449661.merged.1761060618@nixpkgs.nixlore.dev>
-In-Reply-To: <449661@nixpkgs.nixlore.dev>
-References: <449661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.1.29 -> 2.1.31
+Date: Tue, 21 Oct 2025 15:32:51 +0000
+Message-ID: <449898.merged.1761060771@nixpkgs.nixlore.dev>
+In-Reply-To: <449898@nixpkgs.nixlore.dev>
+References: <449898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449898
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0db6336af89484e54eb3b6611f0866a33781b5e.
+Merged into master as 5eaf5762cb13d43260267398d401df4344e29a58.
