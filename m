@@ -1,15 +1,15 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.rust-tools-nvim: deprecated by upstream (will be broken with nvim-lspconfig v3)
-Date: Tue, 21 Oct 2025 22:01:27 +0000
-Message-ID: <454172.c3429724432@nixpkgs.nixlore.dev>
-In-Reply-To: <454172@nixpkgs.nixlore.dev>
-References: <454172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llm, python3Packages.symbex: disable tests that fail due to click 8.2.0
+Date: Tue, 21 Oct 2025 22:03:51 +0000
+Message-ID: <454329.merged.1761084231@nixpkgs.nixlore.dev>
+In-Reply-To: <454329@nixpkgs.nixlore.dev>
+References: <454329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454172#issuecomment-3429724432
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454329
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While rust-tools is indeed archived, the warning you are seeing is unrelated. It is due to using the lspconfig plugin's old framework.
+Merged into master as 6d81757d32ec31f6d6d9d63bcfbd7dac072ad96b.
