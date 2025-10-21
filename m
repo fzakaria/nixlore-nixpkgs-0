@@ -1,15 +1,16 @@
-From: "burmudar" <burmudar@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amp-cli: 0.0.1760546826-g6984fa -> 0.0.1761583653-gd8c2df
-Date: Tue, 21 Oct 2025 18:07:47 +0000
-Message-ID: <454276.c3428482364@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 18:08:03 +0000
+Message-ID: <454276.c3428485473@nixpkgs.nixlore.dev>
 In-Reply-To: <454276@nixpkgs.nixlore.dev>
 References: <454276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454276#issuecomment-3428482364
-X-GitHub-Login: burmudar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454276#issuecomment-3428485473
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@burmudar merge not possible, check suite failed: 
+Check suite GitHub Actions has the state: failure
