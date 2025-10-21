@@ -1,57 +1,42 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "astal.source: 0-unstable-2025-10-09 -> 0-unstable-2025-10-18"
-Date: Tue, 21 Oct 2025 16:23:53 +0000
-Message-ID: <454254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "astal.source: 0-unstable-2025-10-09 -> 0-unstable-2025-10-18"
+Date: Tue, 21 Oct 2025 16:23:54 +0000
+Message-ID: <454254.patch.70b786f0bcfe@nixpkgs.nixlore.dev>
+In-Reply-To: <454254@nixpkgs.nixlore.dev>
+References: <454254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454254/commits/70b786f0bcfe97688a840fc10d1d8d6df6e6e82f
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit PR #453430. The same as with #454239
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-CC @pyrox0
-
+This reverts commit dced4c3dafc28cb3717e44e3ceb7d69078f3e3b8.
 ---
+ pkgs/development/libraries/astal/source.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454254
-base-commit: 536ac0d6ad7ae9a687f26613522c998a6aaef62b
+diff --git a/pkgs/development/libraries/astal/source.nix b/pkgs/development/libraries/astal/source.nix
+index 68184fc380ae..7c121da0a806 100644
+--- a/pkgs/development/libraries/astal/source.nix
++++ b/pkgs/development/libraries/astal/source.nix
+@@ -7,15 +7,15 @@ let
+   originalDrv = fetchFromGitHub {
+     owner = "Aylur";
+     repo = "astal";
+-    rev = "0b57af330086ee9492f63d2cb77b993b1ce38b6f";
+-    hash = "sha256-fXJFoYjjiqkAXfiadshGrABuZ2VxmINKjXFbYtWBHiY=";
++    rev = "71b008e5fb59e0a992724db78d54a5ddcf234515";
++    hash = "sha256-vMhDAwwSrwMd5xWcTiA56fsk7LRz4tHOsKhrt2hXi48=";
+   };
+ in
+ originalDrv.overrideAttrs (
+   final: prev: {
+     name = "${final.pname}-${final.version}"; # fetchFromGitHub already defines name
+     pname = "astal-source";
+-    version = "0-unstable-2025-10-18";
++    version = "0-unstable-2025-10-09";
+ 
+     meta = prev.meta // {
+       description = "Building blocks for creating custom desktop shells (source)";
