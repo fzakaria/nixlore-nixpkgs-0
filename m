@@ -1,368 +1,296 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/32] mixxx: move to by-name/
-Date: Tue, 21 Oct 2025 00:10:36 +0000
-Message-ID: <454032.patch.c8a90d6bb490@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/32] pragha: modernize, move to by-name/
+Date: Tue, 21 Oct 2025 00:10:37 +0000
+Message-ID: <454032.patch.ed5d911fafe7@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/c8a90d6bb4906539aea1a1935148081d452ab162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/ed5d911fafe738234b1046b7d611cfc665d80e74
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mixxx/default.nix | 163 ----------------------
- pkgs/by-name/mi/mixxx/package.nix         | 158 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   2 -
- 3 files changed, 158 insertions(+), 165 deletions(-)
- delete mode 100644 pkgs/applications/audio/mixxx/default.nix
- create mode 100644 pkgs/by-name/mi/mixxx/package.nix
+ pkgs/applications/audio/pragha/default.nix | 124 --------------------
+ pkgs/by-name/pr/pragha/package.nix         | 125 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |   2 -
+ 3 files changed, 125 insertions(+), 126 deletions(-)
+ delete mode 100644 pkgs/applications/audio/pragha/default.nix
+ create mode 100644 pkgs/by-name/pr/pragha/package.nix
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+diff --git a/pkgs/applications/audio/pragha/default.nix b/pkgs/applications/audio/pragha/default.nix
 deleted file mode 100644
-index 82bd51e8ad17..000000000000
---- a/pkgs/applications/audio/mixxx/default.nix
+index a96b037d8c5b..000000000000
+--- a/pkgs/applications/audio/pragha/default.nix
 +++ /dev/null
-@@ -1,163 +0,0 @@
+@@ -1,124 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchFromGitHub,
--  chromaprint,
--  cmake,
--  faad2,
--  ffmpeg,
--  fftw,
--  flac,
--  gbenchmark,
--  glibcLocales,
--  gtest,
--  hidapi,
--  lame,
--  libebur128,
--  libdjinterop,
--  libGLU,
--  libid3tag,
--  libkeyfinder,
--  libmad,
--  libmodplug,
--  libopus,
--  libsecret,
--  libshout,
--  libsndfile,
--  libusb1,
--  libvorbis,
--  libxcb,
--  lilv,
--  lv2,
--  microsoft-gsl,
--  mp4v2,
--  opusfile,
+-  intltool,
+-  mkDerivation,
+-  installShellFiles,
 -  pkg-config,
--  portaudio,
--  portmidi,
--  protobuf,
--  qt5compat,
+-  fetchFromGitHub,
+-  dbus-glib,
+-  desktop-file-utils,
+-  hicolor-icon-theme,
 -  qtbase,
--  qtdeclarative,
--  qtkeychain,
--  qtsvg,
--  rubberband,
--  serd,
--  sord,
--  soundtouch,
--  sratom,
 -  sqlite,
 -  taglib,
--  upower,
--  vamp-plugin-sdk,
--  wavpack,
--  wrapQtAppsHook,
+-  zlib,
+-  gtk3,
+-  libpeas,
+-  libcddb,
+-  libcdio,
+-  gst_all_1,
+-  withGstPlugins ? true,
+-  glyr,
+-  withGlyr ? true,
+-  liblastfmSF,
+-  withLastfm ? true,
+-  libcdio-paranoia,
+-  withCD ? true,
+-  keybinder3,
+-  withKeybinder ? false,
+-  libnotify,
+-  withLibnotify ? false,
+-  libsoup_2_4,
+-  withLibsoup ? false,
+-  libgudev,
+-  withGudev ? false, # experimental
+-  libmtp,
+-  withMtp ? false, # experimental
+-  xfce,
+-  withXfce4ui ? false,
+-  totem-pl-parser,
+-  withTotemPlParser ? false,
+-# , grilo, withGrilo ? false
+-# , rygel, withRygel ? true
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "mixxx";
--  version = "2.5.3";
+-assert withGlyr -> withLastfm;
+-assert withLastfm -> withCD;
+-
+-mkDerivation rec {
+-  pname = "pragha";
+-  version = "1.3.99.1";
 -
 -  src = fetchFromGitHub {
--    owner = "mixxxdj";
--    repo = "mixxx";
--    rev = version;
--    hash = "sha256-WmYoblIVygLnjNaFnRoEHmfnQcaBtIVOBZicEwD4NMw=";
+-    owner = "pragha-music-player";
+-    repo = "pragha";
+-    rev = "v${version}";
+-    sha256 = "sha256-C4zh2NHqP4bwKMi5s+3AfEtKqxRlzL66H8OyNonGzxE=";
 -  };
--
--  # Should be removed when bumping to 2.6.x
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.26.1"
--  '';
 -
 -  nativeBuildInputs = [
--    cmake
+-    intltool
 -    pkg-config
--    wrapQtAppsHook
+-    xfce.xfce4-dev-tools
+-    desktop-file-utils
+-    installShellFiles
 -  ];
 -
--  buildInputs = [
--    chromaprint
--    faad2
--    ffmpeg
--    fftw
--    flac
--    gbenchmark
--    glibcLocales
--    gtest
--    hidapi
--    lame
--    libebur128
--    libGLU
--    libid3tag
--    libdjinterop
--    libkeyfinder
--    libmad
--    libmodplug
--    libopus
--    libsecret
--    libshout
--    libsndfile
--    libusb1
--    libvorbis
--    libxcb
--    lilv
--    lv2
--    microsoft-gsl
--    mp4v2
--    opusfile
--    portaudio
--    portmidi
--    protobuf
--    qt5compat
--    qtbase
--    qtdeclarative
--    qtkeychain
--    qtsvg
--    rubberband
--    serd
--    sord
--    soundtouch
--    sratom
--    sqlite
--    taglib
--    upower
--    vamp-plugin-sdk
--    wavpack
--  ];
+-  buildInputs =
+-    with gst_all_1;
+-    [
+-      dbus-glib
+-      gstreamer
+-      gst-plugins-base
+-      gtk3
+-      hicolor-icon-theme
+-      libpeas
+-      qtbase
+-      sqlite
+-      taglib
+-      zlib
+-    ]
+-    ++ lib.optionals withGstPlugins [
+-      gst-plugins-good
+-      gst-plugins-bad
+-      gst-plugins-ugly
+-    ]
+-    ++ lib.optionals withCD [
+-      libcddb
+-      libcdio
+-      libcdio-paranoia
+-    ]
+-    ++ lib.optional withGudev libgudev
+-    ++ lib.optional withKeybinder keybinder3
+-    ++ lib.optional withLibnotify libnotify
+-    ++ lib.optional withLastfm liblastfmSF
+-    ++ lib.optional withGlyr glyr
+-    ++ lib.optional withLibsoup libsoup_2_4
+-    ++ lib.optional withMtp libmtp
+-    ++ lib.optional withXfce4ui xfce.libxfce4ui
+-    ++ lib.optional withTotemPlParser totem-pl-parser
+-  # ++ lib.optional withGrilo grilo
+-  # ++ lib.optional withRygel rygel
+-  ;
 -
--  qtWrapperArgs = [ "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive" ];
+-  CFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
 -
--  # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
--  # let's disable this and install udev rules manually via postInstall
--  # see https://github.com/mixxxdj/mixxx/blob/2.3.5/CMakeLists.txt#L1381-L1392
--  cmakeFlags = [
--    "-DINSTALL_USER_UDEV_RULES=OFF"
--    # "BUILD_TESTING=OFF" must imply "BUILD_BENCH=OFF"
--    "-DBUILD_BENCH=OFF"
--  ];
+-  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
 -
--  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
--    rules="$src/res/linux/mixxx-usb-uaccess.rules"
--    if [ ! -f "$rules" ]; then
--        echo "$rules is missing, must update the Nix file."
--        exit 1
--    fi
--    mkdir -p "$out/lib/udev/rules.d"
--    cp "$rules" "$out/lib/udev/rules.d/69-mixxx-usb-uaccess.rules"
+-  postInstall = ''
+-    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+-
+-    install -m 444 data/${pname}.desktop $out/share/applications
+-    install -d $out/share/pixmaps
+-    installManPage data/${pname}.1
 -  '';
 -
--  meta = {
--    homepage = "https://mixxx.org";
--    description = "Digital DJ mixing software";
--    mainProgram = "mixxx";
--    changelog = "https://github.com/mixxxdj/mixxx/blob/${version}/CHANGELOG.md";
--    license = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [
--      benley
--      bfortz
--    ];
--    platforms = lib.platforms.linux;
+-  meta = with lib; {
+-    description = "Lightweight GTK+ music manager - fork of Consonance Music Manager";
+-    mainProgram = "pragha";
+-    homepage = "https://pragha-music-player.github.io/";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ mbaeten ];
+-    platforms = platforms.unix;
 -  };
 -}
-diff --git a/pkgs/by-name/mi/mixxx/package.nix b/pkgs/by-name/mi/mixxx/package.nix
+diff --git a/pkgs/by-name/pr/pragha/package.nix b/pkgs/by-name/pr/pragha/package.nix
 new file mode 100644
-index 000000000000..ee9cbed563a7
+index 000000000000..067359851eb7
 --- /dev/null
-+++ b/pkgs/by-name/mi/mixxx/package.nix
-@@ -0,0 +1,158 @@
++++ b/pkgs/by-name/pr/pragha/package.nix
+@@ -0,0 +1,125 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  chromaprint,
-+  cmake,
-+  faad2,
-+  ffmpeg,
-+  fftw,
-+  flac,
-+  gbenchmark,
-+  glibcLocales,
-+  gtest,
-+  hidapi,
-+  lame,
-+  libebur128,
-+  libdjinterop,
-+  libGLU,
-+  libid3tag,
-+  libkeyfinder,
-+  libmad,
-+  libmodplug,
-+  libopus,
-+  libsecret,
-+  libshout,
-+  libsndfile,
-+  libusb1,
-+  libvorbis,
-+  libxcb,
-+  lilv,
-+  lv2,
-+  microsoft-gsl,
-+  mp4v2,
-+  opusfile,
++  intltool,
++  installShellFiles,
 +  pkg-config,
-+  portaudio,
-+  portmidi,
-+  protobuf,
-+  rubberband,
-+  serd,
-+  sord,
-+  soundtouch,
-+  sratom,
++  fetchFromGitHub,
++  dbus-glib,
++  desktop-file-utils,
++  hicolor-icon-theme,
 +  sqlite,
 +  taglib,
-+  upower,
-+  vamp-plugin-sdk,
-+  wavpack,
-+  kdePackages,
++  zlib,
++  gtk3,
++  libpeas,
++  libcddb,
++  libcdio,
++  gst_all_1,
++  libsForQt5,
++  withGstPlugins ? true,
++  glyr,
++  withGlyr ? true,
++  liblastfmSF,
++  withLastfm ? true,
++  libcdio-paranoia,
++  withCD ? true,
++  keybinder3,
++  withKeybinder ? false,
++  libnotify,
++  withLibnotify ? false,
++  libsoup_2_4,
++  withLibsoup ? false,
++  libgudev,
++  withGudev ? false, # experimental
++  libmtp,
++  withMtp ? false, # experimental
++  xfce,
++  withXfce4ui ? false,
++  totem-pl-parser,
++  withTotemPlParser ? false,
++# , grilo, withGrilo ? false
++# , rygel, withRygel ? true
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "mixxx";
-+  version = "2.5.3";
++assert withGlyr -> withLastfm;
++assert withLastfm -> withCD;
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pragha";
++  version = "1.3.99.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "mixxxdj";
-+    repo = "mixxx";
-+    rev = version;
-+    hash = "sha256-WmYoblIVygLnjNaFnRoEHmfnQcaBtIVOBZicEwD4NMw=";
++    owner = "pragha-music-player";
++    repo = "pragha";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-C4zh2NHqP4bwKMi5s+3AfEtKqxRlzL66H8OyNonGzxE=";
 +  };
 +
-+  # Should be removed when bumping to 2.6.x
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.26.1"
-+  '';
-+
 +  nativeBuildInputs = [
-+    cmake
++    intltool
 +    pkg-config
-+    kdePackages.wrapQtAppsHook
++    xfce.xfce4-dev-tools
++    desktop-file-utils
++    installShellFiles
++    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    chromaprint
-+    faad2
-+    ffmpeg
-+    fftw
-+    flac
-+    gbenchmark
-+    glibcLocales
-+    gtest
-+    hidapi
-+    lame
-+    libebur128
-+    libGLU
-+    libid3tag
-+    libdjinterop
-+    libkeyfinder
-+    libmad
-+    libmodplug
-+    libopus
-+    libsecret
-+    libshout
-+    libsndfile
-+    libusb1
-+    libvorbis
-+    libxcb
-+    lilv
-+    lv2
-+    microsoft-gsl
-+    mp4v2
-+    opusfile
-+    portaudio
-+    portmidi
-+    protobuf
-+    kdePackages.qt5compat
-+    kdePackages.qtbase
-+    kdePackages.qtdeclarative
-+    kdePackages.qtkeychain
-+    kdePackages.qtsvg
-+    rubberband
-+    serd
-+    sord
-+    soundtouch
-+    sratom
-+    sqlite
-+    taglib
-+    upower
-+    vamp-plugin-sdk
-+    wavpack
-+  ];
++  buildInputs =
++    with gst_all_1;
++    [
++      dbus-glib
++      gstreamer
++      gst-plugins-base
++      gtk3
++      hicolor-icon-theme
++      libpeas
++      libsForQt5.qtbase
++      sqlite
++      taglib
++      zlib
++    ]
++    ++ lib.optionals withGstPlugins [
++      gst-plugins-good
++      gst-plugins-bad
++      gst-plugins-ugly
++    ]
++    ++ lib.optionals withCD [
++      libcddb
++      libcdio
++      libcdio-paranoia
++    ]
++    ++ lib.optional withGudev libgudev
++    ++ lib.optional withKeybinder keybinder3
++    ++ lib.optional withLibnotify libnotify
++    ++ lib.optional withLastfm liblastfmSF
++    ++ lib.optional withGlyr glyr
++    ++ lib.optional withLibsoup libsoup_2_4
++    ++ lib.optional withMtp libmtp
++    ++ lib.optional withXfce4ui xfce.libxfce4ui
++    ++ lib.optional withTotemPlParser totem-pl-parser
++  # ++ lib.optional withGrilo grilo
++  # ++ lib.optional withRygel rygel
++  ;
 +
-+  qtWrapperArgs = [ "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive" ];
++  CFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
 +
-+  # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
-+  # let's disable this and install udev rules manually via postInstall
-+  # see https://github.com/mixxxdj/mixxx/blob/2.3.5/CMakeLists.txt#L1381-L1392
-+  cmakeFlags = [
-+    "-DINSTALL_USER_UDEV_RULES=OFF"
-+    # "BUILD_TESTING=OFF" must imply "BUILD_BENCH=OFF"
-+    "-DBUILD_BENCH=OFF"
-+  ];
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
 +
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    rules="$src/res/linux/mixxx-usb-uaccess.rules"
-+    if [ ! -f "$rules" ]; then
-+        echo "$rules is missing, must update the Nix file."
-+        exit 1
-+    fi
-+    mkdir -p "$out/lib/udev/rules.d"
-+    cp "$rules" "$out/lib/udev/rules.d/69-mixxx-usb-uaccess.rules"
++  postInstall = ''
++    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++
++    install -m 444 data/pragha.desktop $out/share/applications
++    install -d $out/share/pixmaps
++    installManPage data/pragha.1
 +  '';
 +
 +  meta = {
-+    homepage = "https://mixxx.org";
-+    description = "Digital DJ mixing software";
-+    mainProgram = "mixxx";
-+    changelog = "https://github.com/mixxxdj/mixxx/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [
-+      benley
-+      bfortz
-+    ];
-+    platforms = lib.platforms.linux;
++    description = "Lightweight GTK+ music manager - fork of Consonance Music Manager";
++    mainProgram = "pragha";
++    homepage = "https://pragha-music-player.github.io/";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ mbaeten ];
++    platforms = lib.platforms.unix;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 85c68d5e51e4..139fcdbf8766 100644
+index 139fcdbf8766..104ff7b6ca1a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11795,8 +11795,6 @@ with pkgs;
- 
-   minitube = libsForQt5.callPackage ../applications/video/minitube { };
- 
--  mixxx = qt6Packages.callPackage ../applications/audio/mixxx { };
--
-   mldonkey = callPackage ../applications/networking/p2p/mldonkey {
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+@@ -11858,8 +11858,6 @@ with pkgs;
+     withConplay = false;
    };
+ 
+-  pragha = libsForQt5.callPackage ../applications/audio/pragha { };
+-
+   rofi-emoji = (callPackage ../applications/misc/rofi-emoji { }).v3;
+ 
+   rofi-rbw = python3Packages.callPackage ../applications/misc/rofi-rbw {
