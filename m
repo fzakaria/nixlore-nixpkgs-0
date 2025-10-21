@@ -1,15 +1,15 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: Steam fails to launch
-Date: Sat, 18 Oct 2025 10:35:47 +0000
-Message-ID: <428938.c3418197139@nixpkgs.nixlore.dev>
-In-Reply-To: <428938@nixpkgs.nixlore.dev>
-References: <428938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: 2.5.2 -> 2.5.3
+Date: Tue, 21 Oct 2025 05:24:43 +0000
+Message-ID: <428996.closed.1761024283@nixpkgs.nixlore.dev>
+In-Reply-To: <428996@nixpkgs.nixlore.dev>
+References: <428996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428938#issuecomment-3418197139
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428996
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, ok, thanks for clarification!
+Closed without merging.
