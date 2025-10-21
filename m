@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ovito: init at 3.14.1
-Date: Tue, 21 Oct 2025 17:55:28 +0000
-Message-ID: <452864.c3428358279@nixpkgs.nixlore.dev>
-In-Reply-To: <452864@nixpkgs.nixlore.dev>
-References: <452864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdrmerge: 0.5.0-unstable-2024-08-02 -> 0.5.0-unstable-2025-04-26
+Date: Tue, 21 Oct 2025 19:14:46 +0000
+Message-ID: <453030.merged.1761074086@nixpkgs.nixlore.dev>
+In-Reply-To: <453030@nixpkgs.nixlore.dev>
+References: <453030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452864#issuecomment-3428358279
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453030
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any duplication that should be addressed?
-
-none, `pkgs.ovito`, as well as its source, has no Python code in it
+Merged into master as 9f615c455f95f154782e711ba2bfe84230aa695b.
