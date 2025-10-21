@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Tue, 21 Oct 2025 17:02:23 +0000
-Message-ID: <452275.rc2449070115@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 17:03:13 +0000
+Message-ID: <452275.rc2449072967@nixpkgs.nixlore.dev>
 In-Reply-To: <452275.rc2436411019@nixpkgs.nixlore.dev>
 References: <452275@nixpkgs.nixlore.dev> <452275.rc2436411019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2449070115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2449072967
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      }) tree-sitter-grammars
 > +    );
 
-I'm not sure what you mean by " keep the number of derivations low". Why does this matter? All this does is bloat Nixpkg's S3 bucket size by duplicating the shared objects.
+With your change you are increasing the transient closure size by copying the shared objects. Also what you have done is broken on darwin.
