@@ -1,38 +1,29 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nbCloud91" <nbCloud91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knightos-z80e: fix build with cmake4
-Date: Tue, 21 Oct 2025 16:49:30 +0000
-Message-ID: <454262.patch.a8c190adbd7c@nixpkgs.nixlore.dev>
-In-Reply-To: <454262@nixpkgs.nixlore.dev>
-References: <454262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valent: 1.0.0.alpha.46-unstable-2024-10-26 -> 1.0.0.alpha.48
+Date: Tue, 21 Oct 2025 16:55:00 +0000
+Message-ID: <454263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454262/commits/a8c190adbd7cff5bcc2794875305848536c7f6d4
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454263
+X-GitHub-Login: nbCloud91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knightos-z80e/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Updates Valent to the latest alpha release (v1.0.0.alpha.48).
 
-diff --git a/pkgs/by-name/kn/knightos-z80e/package.nix b/pkgs/by-name/kn/knightos-z80e/package.nix
-index 0b39ebfa0999..6b15c23bed03 100644
---- a/pkgs/by-name/kn/knightos-z80e/package.nix
-+++ b/pkgs/by-name/kn/knightos-z80e/package.nix
-@@ -29,6 +29,15 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-Denable-sdl=YES" ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.5)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace libz80e/CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace frontends/libz80e/CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://knightos.org/";
-     description = "Z80 calculator emulator and debugger";
+## Changelog
+- Support connecting to devices by IP address
+- Support compose mode and grab release for input remote  
+- Support mounting specific SFTP volumes
+- Async improvements for connections, transfers, and mDNS
+- Various bug fixes
+
+## Testing
+Tested locally with `nix build .#valent`.
+
+Release notes: https://github.com/andyholmes/valent/releases/tag/v1.0.0.alpha.48
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454263
+base-commit: 9ecae119b7821538b050183ad5abee0b97ca4f2a
