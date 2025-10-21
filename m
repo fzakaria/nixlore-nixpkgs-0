@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccache: 0.11.0 -> 0.12.0
-Date: Tue, 21 Oct 2025 09:51:51 +0000
-Message-ID: <454069.merged.1761040311@nixpkgs.nixlore.dev>
-In-Reply-To: <454069@nixpkgs.nixlore.dev>
-References: <454069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.18.6 -> 0.18.9
+Date: Tue, 21 Oct 2025 10:02:36 +0000
+Message-ID: <454084.c3425738797@nixpkgs.nixlore.dev>
+In-Reply-To: <454084@nixpkgs.nixlore.dev>
+References: <454084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454069
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454084#issuecomment-3425738797
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ef818aee104e3b446ec486f624dc8409e7b7901.
+@NixOS/nixpkgs-merge-bot merge
