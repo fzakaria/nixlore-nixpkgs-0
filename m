@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbtbb: fix build issue related to cmake 4
-Date: Tue, 21 Oct 2025 08:23:02 +0000
-Message-ID: <454056.merged.1761034982@nixpkgs.nixlore.dev>
-In-Reply-To: <454056@nixpkgs.nixlore.dev>
-References: <454056@nixpkgs.nixlore.dev>
+Subject: Re: monado: segfaults
+Date: Tue, 21 Oct 2025 08:31:40 +0000
+Message-ID: <454117.c3425410420@nixpkgs.nixlore.dev>
+In-Reply-To: <454117@nixpkgs.nixlore.dev>
+References: <454117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454056
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454117#issuecomment-3425410420
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b67556008852a7f294b3aab5d1e150a366da4d6.
+Duplicates https://github.com/NixOS/nixpkgs/issues/451387 and https://github.com/NixOS/nixpkgs/issues/439075
+
+Already fixed on latest unstable (you are on 2025/10/02 apparently)
