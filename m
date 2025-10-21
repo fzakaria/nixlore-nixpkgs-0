@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcmatrix: 0.0.3 -> 0.0.4
-Date: Tue, 21 Oct 2025 19:43:19 +0000
-Message-ID: <454073.merged.1761075799@nixpkgs.nixlore.dev>
-In-Reply-To: <454073@nixpkgs.nixlore.dev>
-References: <454073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mercantile: cleanup
+Date: Tue, 21 Oct 2025 20:15:31 +0000
+Message-ID: <454113.c3429405910@nixpkgs.nixlore.dev>
+In-Reply-To: <454113@nixpkgs.nixlore.dev>
+References: <454113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454073
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454113#issuecomment-3429405910
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300a13360011d26a7fdd61849399cf93fdd3c71c.
+Darwin failures are tracing back to ~~the pytest-asyncio bump and/or the pytest-httpx~~ click 8.2.0.
