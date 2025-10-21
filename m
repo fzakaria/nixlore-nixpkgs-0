@@ -1,17 +1,103 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot-node-agent: 1.26.3 -> 1.26.4
-Date: Tue, 21 Oct 2025 21:15:25 +0000
-Message-ID: <454238.r3362731890@nixpkgs.nixlore.dev>
-In-Reply-To: <454238@nixpkgs.nixlore.dev>
-References: <454238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.5.10 -> 2.6.6
+Date: Tue, 21 Oct 2025 21:16:17 +0000
+Message-ID: <454349.c3429581238@nixpkgs.nixlore.dev>
+In-Reply-To: <454349@nixpkgs.nixlore.dev>
+References: <454349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454238#pullrequestreview-3362731890
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454349#issuecomment-3429581238
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454349`
+Commit: [`e06d166cf848fb8a67045850c9b566a3b518e08f`](https://github.com/NixOS/nixpkgs/commit/e06d166cf848fb8a67045850c9b566a3b518e08f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e06d166cf848fb8a67045850c9b566a3b518e08f..pull/454349/head))
+Merge: [`cfb357a5f1b82dec8185cbe4d95ab00aa3204c75`](https://github.com/NixOS/nixpkgs/commit/cfb357a5f1b82dec8185cbe4d95ab00aa3204c75)
+
+Logs: https://github.com/yapxuan/nixpkgs-review-gha/actions/runs/18697646250
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- teams-for-linux
+
+---
+
+Error logs: `x86_64-linux`
+
+teams-for-linux
+<pre>🔄 Generating release info for Linux publishing...
+🔄 Generating Debian changelog...
+✅ Release info ready for Linux publishing
+   Release Name: 2.6.1
+   Release Date: 2025-01-20
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+~/source/build/icons ~/source
+~/source
+Copying &#x27;/nix/store/vsr7kw571h3m7hqmnc7zwhsc97lxz6wy-teams-for-linux.desktop/share/applications/teams-for-linux.desktop&#x27; into &#x27;/nix/store/m96dpmcd1lqq0460bfzfzlminph4hkyz-teams-for-linux-2.6.1/share/applications&#x27;
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+shrinking RPATHs of ELF executables and libraries in /nix/store/m96dpmcd1lqq0460bfzfzlminph4hkyz-teams-for-linux-2.6.1
+checking for references to /build/ in /nix/store/m96dpmcd1lqq0460bfzfzlminph4hkyz-teams-for-linux-2.6.1...
+patching script interpreter paths in /nix/store/m96dpmcd1lqq0460bfzfzlminph4hkyz-teams-for-linux-2.6.1
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Did not find version 2.6.1 in the output of the command /nix/store/m96dpmcd1lqq0460bfzfzlminph4hkyz-teams-for-linux-2.6.1/bin/teams-for-linux --version
+[915:1021/211126.316365:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I&#x27;m aborting now. You need to make sure that {{storeDir}}/libexec/electron/chrome-sandbox is owned by root and has mode 4755.</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- teams-for-linux
+
+---
+
+Error logs: `aarch64-linux`
+
+teams-for-linux
+<pre>🔄 Generating Debian changelog...
+✅ Release info ready for Linux publishing
+   Release Name: 2.6.1
+   Release Date: 2025-01-20
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+~/source/build/icons ~/source
+~/source
+Copying &#x27;/nix/store/m4mw732vf89w8sn850208mh0460fy5j2-teams-for-linux.desktop/share/applications/teams-for-linux.desktop&#x27; into &#x27;/nix/store/qc00s5p7v7afm7xkc8gfpg66gk9g2jjf-teams-for-linux-2.6.1/share/applications&#x27;
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+shrinking RPATHs of ELF executables and libraries in /nix/store/qc00s5p7v7afm7xkc8gfpg66gk9g2jjf-teams-for-linux-2.6.1
+checking for references to /build/ in /nix/store/qc00s5p7v7afm7xkc8gfpg66gk9g2jjf-teams-for-linux-2.6.1...
+patching script interpreter paths in /nix/store/qc00s5p7v7afm7xkc8gfpg66gk9g2jjf-teams-for-linux-2.6.1
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Did not find version 2.6.1 in the output of the command /nix/store/qc00s5p7v7afm7xkc8gfpg66gk9g2jjf-teams-for-linux-2.6.1/bin/teams-for-linux --version
+[915:1021/211035.375495:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I&#x27;m aborting now. You need to make sure that {{storeDir}}/libexec/electron/chrome-sandbox is owned by root and has mode 4755.
+[920:1021/211035.399979:ERROR:content/app/content_main_runner_impl.cc:431] Failed to initialize cpuinfo</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
