@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DrTeagle" <DrTeagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.sonarsource.sonarlint-vscode: 4.32.0 -> 4.40.0
-Date: Tue, 21 Oct 2025 22:01:16 +0000
-Message-ID: <454365.patch.5b69ffe0336a@nixpkgs.nixlore.dev>
-In-Reply-To: <454365@nixpkgs.nixlore.dev>
-References: <454365@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.rust-tools-nvim: deprecated by upstream (will be broken with nvim-lspconfig v3)
+Date: Tue, 21 Oct 2025 22:01:27 +0000
+Message-ID: <454172.c3429724432@nixpkgs.nixlore.dev>
+In-Reply-To: <454172@nixpkgs.nixlore.dev>
+References: <454172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454365/commits/5b69ffe0336a344d757bab7fbd66a461a6c2ad5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454172#issuecomment-3429724432
+X-GitHub-Login: DrTeagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f0dd8556189a..475b54e22872 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4335,8 +4335,8 @@ let
-         mktplcRef = {
-           publisher = "sonarsource";
-           name = "sonarlint-vscode";
--          version = "4.32.0";
--          hash = "sha256-faFX58fYzJ94tkKxHkTHpyt9zBc2nxmPd6xOgO59qPc=";
-+          version = "4.40.0";
-+          hash = "sha256-Jzb+ywEGINN4eRVRMUnBloXWT2wubrU91NEBoySx0NQ=";
-         };
-         meta.license = lib.licenses.lgpl3Only;
-       };
+While rust-tools is indeed archived, the warning you are seeing is unrelated. It is due to using the lspconfig plugin's old framework.
