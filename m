@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/stage-1: work around bcachefs mount failures
-Date: Tue, 21 Oct 2025 06:56:27 +0000
-Message-ID: <451444.closed.1761029787@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 06:56:29 +0000
+Message-ID: <451444.reopened.1761029789@nixpkgs.nixlore.dev>
 In-Reply-To: <451444@nixpkgs.nixlore.dev>
 References: <451444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
