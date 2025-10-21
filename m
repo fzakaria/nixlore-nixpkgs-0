@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restinio: 0.7.7 -> 0.7.8
-Date: Tue, 21 Oct 2025 13:40:04 +0000
-Message-ID: <454203.patch.65a7c106e546@nixpkgs.nixlore.dev>
-In-Reply-To: <454203@nixpkgs.nixlore.dev>
-References: <454203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-getter: fix build with cmake4
+Date: Tue, 21 Oct 2025 13:40:06 +0000
+Message-ID: <454200.c3426730007@nixpkgs.nixlore.dev>
+In-Reply-To: <454200@nixpkgs.nixlore.dev>
+References: <454200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454203/commits/65a7c106e5467c587d15080dc8caff515b421036
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454200#issuecomment-3426730007
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/restinio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/restinio/package.nix b/pkgs/by-name/re/restinio/package.nix
-index cff1d36155c4..4bf8302a89cf 100644
---- a/pkgs/by-name/re/restinio/package.nix
-+++ b/pkgs/by-name/re/restinio/package.nix
-@@ -21,13 +21,13 @@ assert !with_boost_asio -> asio != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "restinio";
--  version = "0.7.7";
-+  version = "0.7.8";
- 
-   src = fetchFromGitHub {
-     owner = "Stiffstream";
-     repo = "restinio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bbiBz/WkQc3HiS7+x/qsRdHoravPX8LBKb+a2WeC81s=";
-+    hash = "sha256-PXm9s586V1aZ7D5GwYzBc/Fljif/Iq3VChDe2NHWKSU=";
-   };
- 
-   # https://www.github.com/Stiffstream/restinio/issues/230
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454200`
+Commit: [`fb95ae72677f9b6bfeb4553fd19daa903a513d0f`](https://github.com/NixOS/nixpkgs/commit/fb95ae72677f9b6bfeb4553fd19daa903a513d0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb95ae72677f9b6bfeb4553fd19daa903a513d0f..pull/454200/head))
+Merge: [`16575a4f7490a8c31b39ad30d68e129414e5e52a`](https://github.com/NixOS/nixpkgs/commit/16575a4f7490a8c31b39ad30d68e129414e5e52a)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18685461866
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- http-getter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- http-getter
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- http-getter
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- http-getter
