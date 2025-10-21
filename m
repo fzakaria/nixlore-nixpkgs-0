@@ -1,63 +1,17 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.groq: 0.32.0 -> 0.33.0
-Date: Tue, 21 Oct 2025 19:36:41 +0000
-Message-ID: <454288.c3429184677@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 19:37:18 +0000
+Message-ID: <454288.r3362442368@nixpkgs.nixlore.dev>
 In-Reply-To: <454288@nixpkgs.nixlore.dev>
 References: <454288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454288#issuecomment-3429184677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454288#pullrequestreview-3362442368
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 454288`
-Commit: `7afd4188d5458d6ddf370d67746890f4ae12b5fc`
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-
-  :white_check_mark: 30 packages built:
-
-- lacus
-- lacus.dist
-- python312Packages.groq
-- python312Packages.groq.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.pypasser
-- python312Packages.pypasser.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.tami4edgeapi
-- python312Packages.tami4edgeapi.dist
-- python313Packages.groq
-- python313Packages.groq.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
