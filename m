@@ -1,22 +1,36 @@
-From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
+From: "LoganWalls" <LoganWalls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/installer: add new options to customize sd-card image creation
-Date: Tue, 21 Oct 2025 21:53:35 +0000
-Message-ID: <450774.rc2449796636@nixpkgs.nixlore.dev>
-In-Reply-To: <450774.rc2448376089@nixpkgs.nixlore.dev>
-References: <450774@nixpkgs.nixlore.dev> <450774.rc2448376089@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gitui (aarch64-darwin)
+Date: Tue, 21 Oct 2025 21:59:15 +0000
+Message-ID: <450861.c3429716604@nixpkgs.nixlore.dev>
+In-Reply-To: <450861@nixpkgs.nixlore.dev>
+References: <450861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450774#discussion_r2449796636
-X-GitHub-Login: Keksgesicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450861#issuecomment-3429716604
+X-GitHub-Login: LoganWalls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-> @@ -128,6 +142,15 @@ in
->        '';
->      };
->  
-> +    rootImage = mkOption {
+Appending the following to `postPatch` fixes the build:
+```nix
+ lib.optionalString stdenv.hostPlatform.isDarwin ''
+        # Patch the sha1-asm dependency for aarch64-darwin. The GNU-style
+        # relocation specifiers (#:lo12:...@PAGEOFF) are not supported by the
+        # macOS assembler. We replace the single complex `ldr` instruction with
+        # a standard two-instruction sequence: `add` to calculate the full
+        # address using the @PAGEOFF relocation, and then a simple `ldr`.
+        local asm_file="../gitui-0.27.0-vendor/sha1-asm-0.5.3/src/aarch64_apple.S"
+        substituteInPlace "$asm_file" \
+          --replace-fail $'\tldr\tq4, [x1, #:lo12:.K0@PAGEOFF]' $'\tadd\tx1, x1, .K0@PAGEOFF\n\tldr\tq4, [x1]'
+        substituteInPlace "$asm_file" \
+          --replace-fail $'\tldr\tq4, [x1, #:lo12:.K1@PAGEOFF]' $'\tadd\tx1, x1, .K1@PAGEOFF\n\tldr\tq4, [x1]'
+        substituteInPlace "$asm_file" \
+          --replace-fail $'\tldr\tq4, [x1, #:lo12:.K2@PAGEOFF]' $'\tadd\tx1, x1, .K2@PAGEOFF\n\tldr\tq4, [x1]'
+        substituteInPlace "$asm_file" \
+          --replace-fail $'\tldr\tq4, [x1, #:lo12:.K3@PAGEOFF]' $'\tadd\tx1, x1, .K3@PAGEOFF\n\tldr\tq4, [x1]'
+      '';
+```
+It passes the check phase too, which is a good sign.
 
-I would go along with that.
+However, I arrived at this solution using my very limited knowledge and some LLM help, so I'm not comfortable suggesting it as an official solution / PR until someone with more relevant knowledge can verify it. (Especially since patching ASM instructions feels incredibly risky).
