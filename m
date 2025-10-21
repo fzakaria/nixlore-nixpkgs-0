@@ -1,15 +1,15 @@
-From: "straight-shoota" <straight-shoota@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] crystal_1_18: init at 1.18.2
-Date: Tue, 21 Oct 2025 19:45:16 +0000
-Message-ID: <453209.c3429251297@nixpkgs.nixlore.dev>
-In-Reply-To: <453209@nixpkgs.nixlore.dev>
-References: <453209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalp: fix build
+Date: Tue, 21 Oct 2025 19:57:30 +0000
+Message-ID: <453184.merged.1761076650@nixpkgs.nixlore.dev>
+In-Reply-To: <453184@nixpkgs.nixlore.dev>
+References: <453184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453209#issuecomment-3429251297
-X-GitHub-Login: straight-shoota
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453184
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running `nixpkgs-review` but it crashed my system 😞 Probably an issue with WSL.
+Merged into master as adb5d91c5b917dbb3b481df7a5c47e494b18095f.
