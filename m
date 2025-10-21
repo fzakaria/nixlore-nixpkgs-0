@@ -1,39 +1,30 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libportal: remove darwin from platforms
-Date: Tue, 21 Oct 2025 17:56:14 +0000
-Message-ID: <454277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libportal: remove darwin from platforms
+Date: Tue, 21 Oct 2025 17:56:15 +0000
+Message-ID: <454277.patch.7d14d8c13fcd@nixpkgs.nixlore.dev>
+In-Reply-To: <454277@nixpkgs.nixlore.dev>
+References: <454277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454277/commits/7d14d8c13fcd5bc7d2cf02440d98c3054b7e40c5
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libportal needs memfd_create which is available on some unixes (at least linux + freebsd) but not darwin
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libportal/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454277
-base-commit: 0af24ccb88ca178279669717d42e7959e7d70bbd
+diff --git a/pkgs/by-name/li/libportal/package.nix b/pkgs/by-name/li/libportal/package.nix
+index 2ac26a43b3b8..a26b79f2b48d 100644
+--- a/pkgs/by-name/li/libportal/package.nix
++++ b/pkgs/by-name/li/libportal/package.nix
+@@ -102,5 +102,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.lgpl3Plus;
+     maintainers = with lib.maintainers; [ jtojnar ];
+     platforms = lib.platforms.unix;
++    # needs memfd_create which is available on some unixes but not darwin
++    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
+   };
+ }
