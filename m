@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] idris2: Move to by-name, clean-up, add `withPackages` helper, make unwrapped compiler
-Date: Tue, 21 Oct 2025 16:44:56 +0000
-Message-ID: <445120.c3427651797@nixpkgs.nixlore.dev>
-In-Reply-To: <445120@nixpkgs.nixlore.dev>
-References: <445120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
+Date: Tue, 21 Oct 2025 18:10:13 +0000
+Message-ID: <445238.rc2449268430@nixpkgs.nixlore.dev>
+In-Reply-To: <445238.rc2371524209@nixpkgs.nixlore.dev>
+References: <445238@nixpkgs.nixlore.dev> <445238.rc2371524209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120#issuecomment-3427651797
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#discussion_r2449268430
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I lied I forgot to incorporate the change of the build-idris wrapper. Next will be a rebase.
+> diff --git a/nixos/modules/services/web-apps/wanderer.nix b/nixos/modules/services/web-apps/wanderer.nix
+> @@ -0,0 +1,293 @@
+> [...]
+> +        ++ attrValues (mapAttrs (name: value: name + "=" + builtins.toString value) cfg.extraConfig);
+> +        EnvironmentFile = cfg.secretsFile;
+> +        ExecStartPre =
+> +          pkgs.writeShellScript "wanderer-web-start-pre" # bash
+> +            ''
+> +              ln -sfn ${cfg.package}/share/web ${stateDir}/web
+> +            '';
+> +        ExecStart = "${pkgs.nodejs}/bin/node build";
+
+Swapped it out for something looking a little more sane.
