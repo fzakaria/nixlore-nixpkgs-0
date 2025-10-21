@@ -1,12 +1,12 @@
 From: "Elias Chokeir" <112160364+ltpie123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Update pkgs/applications/networking/ipfs-desktop/default.nix
-Date: Tue, 21 Oct 2025 05:50:16 +0000
-Message-ID: <454096.patch.3c9db8fb01b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Update pkgs/applications/networking/ipfs-desktop/default.nix
+Date: Tue, 21 Oct 2025 05:50:17 +0000
+Message-ID: <454096.patch.5d83491e1caa@nixpkgs.nixlore.dev>
 In-Reply-To: <454096@nixpkgs.nixlore.dev>
 References: <454096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454096/commits/3c9db8fb01b9abb9bfc8ffe9aad58a347e63301b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454096/commits/5d83491e1caacb1e0b9bbddc4bc2a0675efe3b8e
 X-GitHub-Login: ltpie123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/ipfs-desktop/default.nix b/pkgs/applications/networking/ipfs-desktop/default.nix
-index 85e8a4a322be..abfec2dbd2c4 100644
+index abfec2dbd2c4..bb87b60cbc49 100644
 --- a/pkgs/applications/networking/ipfs-desktop/default.nix
 +++ b/pkgs/applications/networking/ipfs-desktop/default.nix
-@@ -151,7 +151,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Desktop application for IPFS";
+@@ -153,7 +153,7 @@ stdenv.mkDerivation rec {
      homepage = "https://github.com/ipfs/ipfs-desktop";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
+     license = lib.licenses.mit;
      maintainers = with maintainers; [ ltpie123 ];
-     platforms = platforms.linux;
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
      mainProgram = "ipfs-desktop";
+   };
+ }
