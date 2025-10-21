@@ -1,15 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "aksiksi" <aksiksi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bcachefs-6.18-rc2-1.31.11
-Date: Tue, 21 Oct 2025 00:18:08 +0000
-Message-ID: <453978.c3424210035@nixpkgs.nixlore.dev>
-In-Reply-To: <453978@nixpkgs.nixlore.dev>
-References: <453978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.10.0 -> 2.11.0
+Date: Tue, 21 Oct 2025 00:19:01 +0000
+Message-ID: <454021.r3358380673@nixpkgs.nixlore.dev>
+In-Reply-To: <454021@nixpkgs.nixlore.dev>
+References: <454021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453978#issuecomment-3424210035
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454021#pullrequestreview-3358380673
+X-GitHub-Login: aksiksi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bcachefs-tools currently doesn't support v6.18. For the bio_iov_iter_get_pages error, Kent currently has a [pull request open](https://lore.kernel.org/lkml/ov54jszhism7mbeu74vtyoysxnx3y3tsjbj5esszlrx3edq77s@j2vtyy45gsna/) upstream
+Approved.
+
+Reviewed-by: aksiksi <aksiksi@users.noreply.github.com>
