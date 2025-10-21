@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.frser-sqlite-datasource: 3.8.0 -> 3.8.2
-Date: Tue, 21 Oct 2025 15:19:00 +0000
-Message-ID: <454154.merged.1761059940@nixpkgs.nixlore.dev>
-In-Reply-To: <454154@nixpkgs.nixlore.dev>
-References: <454154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-25.05] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
+Date: Tue, 21 Oct 2025 15:19:38 +0000
+Message-ID: <454228.rc2448741154@nixpkgs.nixlore.dev>
+In-Reply-To: <454228.patch.6cd9783fb265@nixpkgs.nixlore.dev>
+References: <454228@nixpkgs.nixlore.dev> <454228.patch.6cd9783fb265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454154
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454228#discussion_r2448741154
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26afda1803886eab9161182bf169e6e43f3f6aed.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -17,6 +17,11 @@
+>  
+>  - Create the first release note entry in this section!
+>  
+> +- `meta.mainProgram`: Changing this `meta` entry can lead to a package rebuild due to being used to determine the `NIX_MAIN_PROGRAM` environment variable.
+> +
+> +- `versionCheckHook`: Packages that previously relied solely on `pname` to locate the program used to version check, but have a differing `meta.mainProgram` entry, might now fail.
+
+As you can see here, this is a breaking change, and therefore not suitable for backport.
