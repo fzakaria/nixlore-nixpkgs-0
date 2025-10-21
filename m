@@ -1,53 +1,58 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vecstore: init at 0.1.0-unstable-2026-09-01
-Date: Tue, 21 Oct 2025 06:46:28 +0000
-Message-ID: <454087.c3424967674@nixpkgs.nixlore.dev>
-In-Reply-To: <454087@nixpkgs.nixlore.dev>
-References: <454087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki,anki-bin,anki-utils,anki-sync-server,ankiAddons: mv to pkgs/by-name
+Date: Tue, 21 Oct 2025 06:47:05 +0000
+Message-ID: <454102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087#issuecomment-3424967674
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454102
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding nixfmt formatting: I don't currently have Nix installed locally, so I wasn't able to run nixfmt. Would you be able to help with the formatting, or should I install Nix and format it myself in a follow-up commit?
+* moved `anki`, `anki-bin`, `anki-utils`, `anki-sync-server`, and `ankiAddons` to `pkgs/by-name/an/anki`.
+* renamed `anki/default.nix` to `anki/package.nix`
+  * changed `protobuf` to `protobuf_31`
+* removed `anki` from `top-level/all-packages.nix`
 
-```diff
-diff --git i/pkgs/by-name/ve/vecstore/package.nix w/pkgs/by-name/ve/vecstore/package.nix
-index bbc1e9f31cc1..7709561eabb2 100644
---- i/pkgs/by-name/ve/vecstore/package.nix
-+++ w/pkgs/by-name/ve/vecstore/package.nix
-@@ -1,10 +1,11 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, protobuf
--, stdenv
--, darwin
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  protobuf,
-+  stdenv,
-+  darwin,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -33,7 +34,10 @@ rustPlatform.buildRustPackage rec {
-   buildFeatures = [ "server" ];
- 
-   # Build only the server binary
--  cargoBuildFlags = [ "--bin" "vecstore-server" ];
-+  cargoBuildFlags = [
-+    "--bin"
-+    "vecstore-server"
-+  ];
- 
-   meta = with lib; {
-     description = "High-performance embeddable vector database (100/100 feature matrix vs competitors) - HNSW, hybrid search, multi-language, production-ready";
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454102
+base-commit: 6cb24b770ce8760d9358d1d78b284bda65bff339
