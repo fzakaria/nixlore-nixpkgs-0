@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baresip: 4.1.0 -> 4.2.0
-Date: Tue, 21 Oct 2025 15:10:17 +0000
-Message-ID: <454232.patch.30629a8ec7bb@nixpkgs.nixlore.dev>
-In-Reply-To: <454232@nixpkgs.nixlore.dev>
-References: <454232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] bcachefs-tools: 1.31.7 -> 1.31.11
+Date: Tue, 21 Oct 2025 15:13:40 +0000
+Message-ID: <454223.c3427198045@nixpkgs.nixlore.dev>
+In-Reply-To: <454223@nixpkgs.nixlore.dev>
+References: <454223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454232/commits/30629a8ec7bbf9246567727fce3a0f9e9d51c3f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454223#issuecomment-3427198045
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baresip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/baresip/package.nix b/pkgs/by-name/ba/baresip/package.nix
-index 77a50d2a1670..6f1b79be95e8 100644
---- a/pkgs/by-name/ba/baresip/package.nix
-+++ b/pkgs/by-name/ba/baresip/package.nix
-@@ -31,14 +31,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.0";
-+  version = "4.2.0";
-   pname = "baresip";
- 
-   src = fetchFromGitHub {
-     owner = "baresip";
-     repo = "baresip";
-     rev = "v${version}";
--    hash = "sha256-KbjdwvXUiNvHb6AXt38M9gkhliiie+8frvuqYJEsnJE=";
-+    hash = "sha256-kC1pqquIddjqIvGSIE9Rzlvr6qzTXF+mFsZlIzFBExI=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454223`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18687707613
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.bcachefs
