@@ -1,19 +1,15 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pip-system-certs: 5.2 -> 5.3
-Date: Tue, 21 Oct 2025 17:12:27 +0000
-Message-ID: <452572.r3361846515@nixpkgs.nixlore.dev>
-In-Reply-To: <452572@nixpkgs.nixlore.dev>
-References: <452572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xv: fix build, add xrandr support
+Date: Tue, 21 Oct 2025 18:26:08 +0000
+Message-ID: <452756.merged.1761071168@nixpkgs.nixlore.dev>
+In-Reply-To: <452756@nixpkgs.nixlore.dev>
+References: <452756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452572#pullrequestreview-3361846515
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452756
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: slotThe <slotThe@users.noreply.github.com>
+Merged into master as 5539317cc76c35fbe1a10df955766f08020cb3f7.
