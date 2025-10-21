@@ -1,28 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.89.0 -> 1.90.0
-Date: Tue, 21 Oct 2025 14:06:47 +0000
-Message-ID: <451179.rc2448482735@nixpkgs.nixlore.dev>
-In-Reply-To: <451179.rc2423222721@nixpkgs.nixlore.dev>
-References: <451179@nixpkgs.nixlore.dev> <451179.rc2423222721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goverlay: 1.3-2 -> 1.6.1, pascube: init at 1.5.1
+Date: Tue, 21 Oct 2025 14:27:06 +0000
+Message-ID: <451539.r3361121498@nixpkgs.nixlore.dev>
+In-Reply-To: <451539@nixpkgs.nixlore.dev>
+References: <451539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451179#discussion_r2448482735
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451539#pullrequestreview-3361121498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-> @@ -62,6 +62,12 @@ rustPlatform.buildRustPackage.override
->      # fixes: the cargo feature `edition` requires a nightly version of Cargo, but this is the `stable` channel
->      RUSTC_BOOTSTRAP = 1;
->  
-> +    RUSTFLAGS = lib.concatStringsSep " " [
-> +      # Upstream defaults to lld, we want to use our linker
-> +      "-Clinker-features=-lld"
-> +      "-Clink-self-contained=-linker"
-> +    ];
-
-> No, this only seems to be required to build cargo
-
-This makes me somewhat suspect... I'd argue that if this were true, we wouldn't even need it to build Cargo, just rustc. :thinking:
+Why do we need autopatchelfHook here?
