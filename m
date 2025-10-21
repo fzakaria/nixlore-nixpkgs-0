@@ -1,85 +1,59 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Minimal: have reference to bootstrap-tools (which should not) when store path containing dot `.`
-Date: Tue, 21 Oct 2025 13:20:13 +0000
-Message-ID: <454199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-blosc: fix build with cmake4
+Date: Tue, 21 Oct 2025 13:23:13 +0000
+Message-ID: <454196.c3426631031@nixpkgs.nixlore.dev>
+In-Reply-To: <454196@nixpkgs.nixlore.dev>
+References: <454196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454199
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454196#issuecomment-3426631031
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 454196`
+Commit: [`4b0ac4b4f13b6d99476dd7d8cf3284c73bb94cc9`](https://github.com/NixOS/nixpkgs/commit/4b0ac4b4f13b6d99476dd7d8cf3284c73bb94cc9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b0ac4b4f13b6d99476dd7d8cf3284c73bb94cc9..pull/454196/head))
+Merge: [`6f72bbb2278313e65a4b294d357caa928c83ea12`](https://github.com/NixOS/nixpkgs/commit/6f72bbb2278313e65a4b294d357caa928c83ea12)
 
-When `store` is set to a path containing dot (e.g., `/data/gpfs01/wlin/.nix/store` ), python3-minimal will have reference to bootstrap-tools, which breaks `strictDeps` and makes bootstrap fail.
-
-This issue did not exist in June this year. I have not tested the current stable branch.
-
-### Steps to reproduce
-
-To reproduce the issue on `5e2a59a5` (current nixos-unstable), following these steps:
-
-1. `sudo mkdir -p /data/gpfs01/wlin/{nix,.nix}`, we will place nix store there.
-2. run `sudo nix --store 'local?store=/data/gpfs01/wlin/nix/store&state=/data/gpfs01/wlin/nix/state&log=/data/gpfs01/wlin/nix/log' build 'github:NixOS/nixpkgs?ref=5e2a59a5#stdenv'`, it works fine.
-3. run `sudo nix --store 'local?store=/data/gpfs01/wlin/.nix/store&state=/data/gpfs01/wlin/.nix/state&log=/data/gpfs01/wlin/.nix/log' build 'github:NixOS/nixpkgs?ref=5e2a59a5#stdenv'`, python3-minimal build failed:
-```
-error: output '/data/gpfs01/wlin/.nix/store/2a0fnhjjywbwpyxxji9r535rjx1lmcp4-python3-minimal-3.13.7' is not allowed to refer to the following paths:
-/data/gpfs01/wlin/.nix/store/4wqc1b8yjpycdn12ly3vbkak1l4w1jw1-bootstrap-tools
-```
-
-### Expected behaviour
-
-The output of python3-minimal does not have reference to bootstrap-tools and bootstrap success.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.17.3-cachyos, NixOS, 25.11 (Xantusia), 25.11`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.28.5`
-- nixpkgs: `/nix/store/w8hgirarw0swzjy8k6krgfpbxkf6h6ia-source`
-
-### Notify maintainers
-
-
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18684867044
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 3 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- hdf5-blosc
+- hdf5-blosc.dev
+- hdf5-blosc.plugin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/454199
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hdf5-blosc
+- hdf5-blosc.dev
+- hdf5-blosc.plugin
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- hdf5-blosc
+- hdf5-blosc.dev
+- hdf5-blosc.plugin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- hdf5-blosc
+- hdf5-blosc.dev
+- hdf5-blosc.plugin
