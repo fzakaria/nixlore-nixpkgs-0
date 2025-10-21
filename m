@@ -1,323 +1,85 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h3, h3_3: fix build with cmake4
-Date: Tue, 21 Oct 2025 13:19:15 +0000
-Message-ID: <454194.c3426609235@nixpkgs.nixlore.dev>
-In-Reply-To: <454194@nixpkgs.nixlore.dev>
-References: <454194@nixpkgs.nixlore.dev>
+Subject: python3Minimal: have reference to bootstrap-tools (which should not) when store path containing dot `.`
+Date: Tue, 21 Oct 2025 13:20:13 +0000
+Message-ID: <454199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454194#issuecomment-3426609235
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454199
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 454194`
-Commit: [`43fcec5186ca28285f480aa692b35664fd640f56`](https://github.com/NixOS/nixpkgs/commit/43fcec5186ca28285f480aa692b35664fd640f56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43fcec5186ca28285f480aa692b35664fd640f56..pull/454194/head))
-Merge: [`14896706077197f5f1cde34abe2f2a632b93c1e7`](https://github.com/NixOS/nixpkgs/commit/14896706077197f5f1cde34abe2f2a632b93c1e7)
+### Describe the bug
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18684859919
+When `store` is set to a path containing dot (e.g., `/data/gpfs01/wlin/.nix/store` ), python3-minimal will have reference to bootstrap-tools, which breaks `strictDeps` and makes bootstrap fail.
 
----
-### `x86_64-linux`
+This issue did not exist in June this year. I have not tested the current stable branch.
 
-  :x: 4 packages failed to build:
+### Steps to reproduce
 
-- python312Packages.timezonefinder
-- python312Packages.timezonefinder.dist
-- python313Packages.timezonefinder
-- python313Packages.timezonefinder.dist
+To reproduce the issue on `5e2a59a5` (current nixos-unstable), following these steps:
 
-  :white_check_mark: 14 packages built:
+1. `sudo mkdir -p /data/gpfs01/wlin/{nix,.nix}`, we will place nix store there.
+2. run `sudo nix --store 'local?store=/data/gpfs01/wlin/nix/store&state=/data/gpfs01/wlin/nix/state&log=/data/gpfs01/wlin/nix/log' build 'github:NixOS/nixpkgs?ref=5e2a59a5#stdenv'`, it works fine.
+3. run `sudo nix --store 'local?store=/data/gpfs01/wlin/.nix/store&state=/data/gpfs01/wlin/.nix/state&log=/data/gpfs01/wlin/.nix/log' build 'github:NixOS/nixpkgs?ref=5e2a59a5#stdenv'`, python3-minimal build failed:
+```
+error: output '/data/gpfs01/wlin/.nix/store/2a0fnhjjywbwpyxxji9r535rjx1lmcp4-python3-minimal-3.13.7' is not allowed to refer to the following paths:
+/data/gpfs01/wlin/.nix/store/4wqc1b8yjpycdn12ly3vbkak1l4w1jw1-bootstrap-tools
+```
 
-- h3 (h3_3)
-- h3.dev (h3_3.dev)
-- h3_4
-- h3_4.dev
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-- postgresql18Packages.h3-pg
-- python312Packages.h3
-- python312Packages.h3.dist
-- python313Packages.h3
-- python313Packages.h3.dist
+### Expected behaviour
 
----
+The output of python3-minimal does not have reference to bootstrap-tools and bootstrap success.
 
-Error logs: `x86_64-linux`
+### Screenshots
 
-python312Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built timezonefinder-8.0.0-cp312-cp312-linux_x86_64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp312-cp312-linux_x86_64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
+_No response_
 
-python313Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built timezonefinder-8.0.0-cp313-cp313-linux_x86_64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp313-cp313-linux_x86_64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
+### Relevant log output
 
----
-### `aarch64-linux`
+```console
 
-  :x: 4 packages failed to build:
+```
 
-- python312Packages.timezonefinder
-- python312Packages.timezonefinder.dist
-- python313Packages.timezonefinder
-- python313Packages.timezonefinder.dist
+### Additional context
 
-  :white_check_mark: 14 packages built:
+_No response_
 
-- h3 (h3_3)
-- h3.dev (h3_3.dev)
-- h3_4
-- h3_4.dev
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-- postgresql18Packages.h3-pg
-- python312Packages.h3
-- python312Packages.h3.dist
-- python313Packages.h3
-- python313Packages.h3.dist
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.17.3-cachyos, NixOS, 25.11 (Xantusia), 25.11`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.28.5`
+- nixpkgs: `/nix/store/w8hgirarw0swzjy8k6krgfpbxkf6h6ia-source`
+
+### Notify maintainers
+
+
 
 ---
 
-Error logs: `aarch64-linux`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python312Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-aarch64/wheel
-Successfully built timezonefinder-8.0.0-cp312-cp312-linux_aarch64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp312-cp312-linux_aarch64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
 
-python313Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-aarch64/wheel
-Successfully built timezonefinder-8.0.0-cp313-cp313-linux_aarch64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp313-cp313-linux_aarch64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.timezonefinder
-- python312Packages.timezonefinder.dist
-- python313Packages.timezonefinder
-- python313Packages.timezonefinder.dist
-
-  :white_check_mark: 14 packages built:
-
-- h3 (h3_3)
-- h3.dev (h3_3.dev)
-- h3_4
-- h3_4.dev
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-- postgresql18Packages.h3-pg
-- python312Packages.h3
-- python312Packages.h3.dist
-- python313Packages.h3
-- python313Packages.h3.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python312Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-x86_64/wheel
-Successfully built timezonefinder-8.0.0-cp312-cp312-macosx_11_0_x86_64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp312-cp312-macosx_11_0_x86_64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
-
-python313Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-x86_64/wheel
-Successfully built timezonefinder-8.0.0-cp313-cp313-macosx_11_0_x86_64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp313-cp313-macosx_11_0_x86_64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.timezonefinder
-- python312Packages.timezonefinder.dist
-- python313Packages.timezonefinder
-- python313Packages.timezonefinder.dist
-
-  :white_check_mark: 14 packages built:
-
-- h3 (h3_3)
-- h3.dev (h3_3.dev)
-- h3_4
-- h3_4.dev
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-- postgresql18Packages.h3-pg
-- python312Packages.h3
-- python312Packages.h3.dist
-- python313Packages.h3
-- python313Packages.h3.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-arm64/wheel
-Successfully built timezonefinder-8.0.0-cp312-cp312-macosx_11_0_arm64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp312-cp312-macosx_11_0_arm64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
-
-python313Packages.timezonefinder
-<pre>adding &#x27;timezonefinder/flatbuf/shortcut_schema.fbs&#x27;
-adding &#x27;timezonefinder/flatbuf/shortcut_utils.py&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.c&#x27;
-adding &#x27;timezonefinder/inside_poly_extension/inside_polygon_int.h&#x27;
-adding &#x27;timezonefinder-8.0.0.data/data/DATA_LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/METADATA&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/WHEEL&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/entry_points.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/top_level.txt&#x27;
-adding &#x27;timezonefinder-8.0.0.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-arm64/wheel
-Successfully built timezonefinder-8.0.0-cp313-cp313-macosx_11_0_arm64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for timezonefinder-8.0.0-cp313-cp313-macosx_11_0_arm64.whl
-  - cffi&lt;2,&gt;=1.15.1 not satisfied by version 2.0.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/454199
