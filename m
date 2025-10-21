@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-tasks: 2.21.0 -> 2.22.0
-Date: Tue, 21 Oct 2025 06:07:56 +0000
-Message-ID: <454097.patch.df2cd4da0924@nixpkgs.nixlore.dev>
-In-Reply-To: <454097@nixpkgs.nixlore.dev>
-References: <454097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocblas: move tests and benchmarks to passthru.tests
+Date: Tue, 21 Oct 2025 06:11:17 +0000
+Message-ID: <454088.c3424859136@nixpkgs.nixlore.dev>
+In-Reply-To: <454088@nixpkgs.nixlore.dev>
+References: <454088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454097/commits/df2cd4da0924f34e3f4d1d3120369ad6463f6507
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454088#issuecomment-3424859136
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-tasks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-tasks/default.nix b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-index 341d36a9e3f7..2983e4425d86 100644
---- a/pkgs/development/python-modules/google-cloud-tasks/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-tasks";
--  version = "2.21.0";
-+  version = "2.22.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_tasks";
-     inherit version;
--    hash = "sha256-0o8zJIVT+vD/Ap4Zgaq1bNE72TNjXDvDOqGHZ15+FNE=";
-+    hash = "sha256-vJfYR/HfvxtgK2e5Kbe69XD+o13O2q2rta39+BameEE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454088 --skip-package-regex python312Packages.*`
+Commit: `e96455db689c4a7b7ea418ecb6dd3a72db2f72a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- llama-cpp-rocm
+- magma (magma-hip)
+- magma.test (magma-hip.test)
+- ollama-rocm
+- python313Packages.torchWithRocm
+- python313Packages.torchWithRocm.cxxdev
+- python313Packages.torchWithRocm.dev
+- python313Packages.torchWithRocm.dist
+- python313Packages.torchWithRocm.lib
+- rocmPackages.hipblas
+- rocmPackages.hipsolver
+- rocmPackages.migraphx
+- rocmPackages.miopen (rocmPackages.miopen-hip)
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocsolver
+- zluda
