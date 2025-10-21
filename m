@@ -1,15 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw88: 0-unstable-2025-09-05 -> 0-unstable-2025-10-20
-Date: Tue, 21 Oct 2025 14:22:16 +0000
-Message-ID: <452138.merged.1761056536@nixpkgs.nixlore.dev>
-In-Reply-To: <452138@nixpkgs.nixlore.dev>
-References: <452138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: add pkg-config for build (fix crosscompilation)
+Date: Tue, 21 Oct 2025 14:36:18 +0000
+Message-ID: <452240.rc2448596983@nixpkgs.nixlore.dev>
+In-Reply-To: <452240.patch.b80bd9544df7@nixpkgs.nixlore.dev>
+References: <452240@nixpkgs.nixlore.dev> <452240.patch.b80bd9544df7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452138
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452240#discussion_r2448596983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f52f2bd1197bae48240e7102bb608585cb3d4059.
+> diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
+> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-MoDYjHU6aJY9e5cgjm9InOEDGCs+jvlEurMWg9wo4RY=";
+>    };
+>  
+> +  depsBuildBuild = [ pkg-config ];
+>    nativeBuildInputs = [
+>      pkg-config
+
+```suggestion
+```
+Should we do this?
