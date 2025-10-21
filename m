@@ -1,43 +1,34 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Tue, 21 Oct 2025 09:39:41 +0000
-Message-ID: <452275.c3425661589@nixpkgs.nixlore.dev>
-In-Reply-To: <452275@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: 28.12 -> 29.0
+Date: Tue, 21 Oct 2025 10:58:47 +0000
+Message-ID: <452289.c3425952906@nixpkgs.nixlore.dev>
+In-Reply-To: <452289@nixpkgs.nixlore.dev>
+References: <452289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3425661589
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452289#issuecomment-3425952906
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way the tree-sitter grammars under `pkgs.tree-sitter-grammars.tree-sitter-<lang>` have no licenses set neither.
-Also the ones under `python31Packages.tree-sitter-grammars.tree-sitter-vim`.
+## `nixpkgs-review` result
 
-Otherwise we may use the generic `lib.licenses.free` license which evaluates to
-```
-{
-  deprecated = false;
-  free = true;
-  fullName = "Unspecified free software license";
-  redistributable = true;
-  shortName = "free";
-}
-```
-At the moment the `meta` attribute of grammars built here looks like this
-```
-{
-  available = true;
-  broken = false;
-  identifiers = { ... };
-  insecure = false;
-  maintainers = [ ... ];
-  name = "helix-tree-sitter-<lang>-<hash>";
-  outputsToInstall = [ ... ];
-  position = "/nix/store/<hash>-source/pkgs/by-name/he/helix/grammars.nix:19";
-  unfree = false;
-  unsupported = false;
-}
-```
-Which means that by default it already sets `unfree = false`. Honestly I would leave everything at it is now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452289`
+Commit: `86e6d056b681e45557825e3137831a495b57ed83`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- owntone
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- owntone
