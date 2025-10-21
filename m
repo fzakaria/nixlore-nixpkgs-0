@@ -1,32 +1,20 @@
-From: "Elias Chokeir" <112160364+ltpie123@users.noreply.github.com>
+From: "PhilipJohnBasile" <PhilipJohnBasile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update pkgs/applications/networking/ipfs-desktop/default.nix
-Date: Tue, 21 Oct 2025 05:50:17 +0000
-Message-ID: <454096.patch.5d83491e1caa@nixpkgs.nixlore.dev>
-In-Reply-To: <454096@nixpkgs.nixlore.dev>
-References: <454096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vecstore: init at 0.1.0-unstable-2026-09-01
+Date: Tue, 21 Oct 2025 05:56:50 +0000
+Message-ID: <454087.c3424819121@nixpkgs.nixlore.dev>
+In-Reply-To: <454087@nixpkgs.nixlore.dev>
+References: <454087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454096/commits/5d83491e1caacb1e0b9bbddc4bc2a0675efe3b8e
-X-GitHub-Login: ltpie123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087#issuecomment-3424819121
+X-GitHub-Login: PhilipJohnBasile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
----
- pkgs/applications/networking/ipfs-desktop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for the review! I've addressed both points:
 
-diff --git a/pkgs/applications/networking/ipfs-desktop/default.nix b/pkgs/applications/networking/ipfs-desktop/default.nix
-index abfec2dbd2c4..bb87b60cbc49 100644
---- a/pkgs/applications/networking/ipfs-desktop/default.nix
-+++ b/pkgs/applications/networking/ipfs-desktop/default.nix
-@@ -153,7 +153,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/ipfs/ipfs-desktop";
-     license = lib.licenses.mit;
-     maintainers = with maintainers; [ ltpie123 ];
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-     mainProgram = "ipfs-desktop";
-   };
- }
+1. ✅ Added myself to `maintainer-list.nix` as `philipjohnbasile`
+2. ✅ Updated `package.nix` to reference the maintainer
+
+Regarding nixfmt formatting: I don't currently have Nix installed locally, so I wasn't able to run nixfmt. Would you be able to help with the formatting, or should I install Nix and format it myself in a follow-up commit?
