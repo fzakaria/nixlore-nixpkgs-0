@@ -1,66 +1,57 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.groq: 0.32.0 -> 0.33.0
-Date: Tue, 21 Oct 2025 19:51:24 +0000
-Message-ID: <454288.c3429305104@nixpkgs.nixlore.dev>
-In-Reply-To: <454288@nixpkgs.nixlore.dev>
-References: <454288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.calver: 2025.04.17 -> 2025.10.20
+Date: Tue, 21 Oct 2025 19:54:15 +0000
+Message-ID: <454320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454288#issuecomment-3429305104
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454320
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/di/calver/compare/2025.04.17...2025.10.20
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/di/calver/releases/tag/2025.10.20
 
-Command: `nixpkgs-review pr 454288`
-Commit: `7afd4188d5458d6ddf370d67746890f4ae12b5fc`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- alpaca
-- newelle
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 31 packages built:
-
-- home-assistant-component-tests.tami4
-- lacus
-- lacus.dist
-- python312Packages.groq
-- python312Packages.groq.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.pypasser
-- python312Packages.pypasser.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.tami4edgeapi
-- python312Packages.tami4edgeapi.dist
-- python313Packages.groq
-- python313Packages.groq.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454320
+base-commit: 25927dcec2695183271ba17c8546f6f4ce9fd8cf
