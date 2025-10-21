@@ -1,227 +1,214 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/32] sayonara: modernize, move to by-name/
-Date: Tue, 21 Oct 2025 00:10:23 +0000
-Message-ID: <454032.patch.94e81c1f9536@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/32] dfasma: modernize, move to by-name/
+Date: Tue, 21 Oct 2025 00:10:24 +0000
+Message-ID: <454032.patch.db37f785a819@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/94e81c1f953643fbdd1eebe79f9f1edc36d97cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/db37f785a819c352879d95ad4d1d52471cea55fd
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sayonara/default.nix | 90 --------------------
- pkgs/by-name/sa/sayonara/package.nix         | 90 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 90 insertions(+), 92 deletions(-)
- delete mode 100644 pkgs/applications/audio/sayonara/default.nix
- create mode 100644 pkgs/by-name/sa/sayonara/package.nix
+ pkgs/applications/audio/dfasma/default.nix | 83 ---------------------
+ pkgs/by-name/df/dfasma/package.nix         | 84 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 84 insertions(+), 85 deletions(-)
+ delete mode 100644 pkgs/applications/audio/dfasma/default.nix
+ create mode 100644 pkgs/by-name/df/dfasma/package.nix
 
-diff --git a/pkgs/applications/audio/sayonara/default.nix b/pkgs/applications/audio/sayonara/default.nix
+diff --git a/pkgs/applications/audio/dfasma/default.nix b/pkgs/applications/audio/dfasma/default.nix
 deleted file mode 100644
-index bd9331d6bc7e..000000000000
---- a/pkgs/applications/audio/sayonara/default.nix
+index dd3827ab8a19..000000000000
+--- a/pkgs/applications/audio/dfasma/default.nix
 +++ /dev/null
-@@ -1,90 +0,0 @@
+@@ -1,83 +0,0 @@
 -{
 -  mkDerivation,
--  cmake,
--  fetchFromGitLab,
--  nix-update-script,
--  gst_all_1,
 -  lib,
--  libpulseaudio,
--  ninja,
--  pcre,
--  pkg-config,
+-  fetchFromGitHub,
+-  fftw,
+-  libsndfile,
 -  qtbase,
--  qttools,
--  taglib,
--  zlib,
--  python3,
+-  qtmultimedia,
+-  qmake,
 -}:
 -
 -let
--  py = python3.withPackages (
--    ps: with ps; [
--      pydbus
--    ]
--  );
+-
+-  reaperFork = {
+-    src = fetchFromGitHub {
+-      sha256 = "07m2wf2gqyya95b65gawrnr4pvc9jyzmg6h8sinzgxlpskz93wwc";
+-      rev = "39053e8896eedd7b3e8a9e9a9ffd80f1fc6ceb16";
+-      repo = "REAPER";
+-      owner = "gillesdegottex";
+-    };
+-    meta = with lib; {
+-      license = licenses.asl20;
+-    };
+-  };
+-
+-  libqaudioextra = {
+-    src = fetchFromGitHub {
+-      sha256 = "0m6x1qm7lbjplqasr2jhnd2ndi0y6z9ybbiiixnlwfm23sp15wci";
+-      rev = "9ae051989a8fed0b2f8194b1501151909a821a89";
+-      repo = "libqaudioextra";
+-      owner = "gillesdegottex";
+-    };
+-    meta = with lib; {
+-      license = licenses.gpl3Plus;
+-    };
+-  };
+-
 -in
 -mkDerivation rec {
--  pname = "sayonara";
--  version = "1.10.0-stable1";
+-  pname = "dfasma";
+-  version = "1.4.5";
 -
--  src = fetchFromGitLab {
--    owner = "luciocarreras";
--    repo = "sayonara-player";
--    rev = version;
--    hash = "sha256-ZcuWe1dsLJS4/nLXSSKB7wzPU9COFyE4vPSwZIo0bgI=";
+-  src = fetchFromGitHub {
+-    sha256 = "09fcyjm0hg3y51fnjax88m93im39nbynxj79ffdknsazmqw9ac0h";
+-    rev = "v${version}";
+-    repo = "dfasma";
+-    owner = "gillesdegottex";
 -  };
--
--  # error: no matching function for call to 'max'
--  postPatch = ''
--    substituteInPlace src/Components/Playlist/PlaylistModifiers.cpp \
--      --replace-fail "std::max" "std::max<MilliSeconds>"
--  '';
--
--  nativeBuildInputs = [
--    cmake
--    ninja
--    pkg-config
--    qttools
--  ];
 -
 -  buildInputs = [
--    libpulseaudio
--    pcre
+-    fftw
+-    libsndfile
 -    qtbase
--    taglib
--    zlib
--    py
--  ]
--  ++ (with gst_all_1; [
--    gstreamer
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-bad
--    gst-plugins-ugly
--  ]);
--
--  # we carry the patched taglib 1.11.1 that doesn't break ogg but sayonara just
--  # checks for the version
--  cmakeFlags = [
--    "-DWITH_SYSTEM_TAGLIB=ON"
+-    qtmultimedia
 -  ];
 -
--  # gstreamer cannot otherwise be found
--  env.NIX_CFLAGS_COMPILE = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
+-  nativeBuildInputs = [ qmake ];
 -
--  postInstall = ''
--    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+-  postPatch = ''
+-    cp -Rv "${reaperFork.src}"/* external/REAPER
+-    cp -Rv "${libqaudioextra.src}"/* external/libqaudioextra
+-    substituteInPlace dfasma.pro --replace "CONFIG += file_sdif" "";
 -  '';
 -
--  passthru = {
--    updateScript = nix-update-script { };
--  };
--
 -  meta = with lib; {
--    description = "Sayonara music player";
--    homepage = "https://sayonara-player.com/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ deepfire ];
--    platforms = platforms.unix;
+-    description = "Analyse and compare audio files in time and frequency";
+-    mainProgram = "dfasma";
+-    longDescription = ''
+-      DFasma is free open-source software to compare audio files by time and
+-      frequency. The comparison is first visual, using wavforms and spectra. It
+-      is also possible to listen to time-frequency segments in order to allow
+-      perceptual comparison. It is basically dedicated to analysis. Even though
+-      there are basic functionalities to align the signals in time and
+-      amplitude, this software does not aim to be an audio editor.
+-    '';
+-    homepage = "https://gillesdegottex.gitlab.io/dfasma-website/";
+-    license = [
+-      licenses.gpl3Plus
+-      reaperFork.meta.license
+-    ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/sa/sayonara/package.nix b/pkgs/by-name/sa/sayonara/package.nix
+diff --git a/pkgs/by-name/df/dfasma/package.nix b/pkgs/by-name/df/dfasma/package.nix
 new file mode 100644
-index 000000000000..ac4043f3b686
+index 000000000000..96ad53f3bb7b
 --- /dev/null
-+++ b/pkgs/by-name/sa/sayonara/package.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/by-name/df/dfasma/package.nix
+@@ -0,0 +1,84 @@
 +{
 +  stdenv,
-+  cmake,
-+  fetchFromGitLab,
-+  nix-update-script,
-+  gst_all_1,
 +  lib,
-+  libpulseaudio,
-+  ninja,
-+  pcre,
-+  pkg-config,
-+  taglib,
-+  zlib,
-+  python3,
++  fetchFromGitHub,
++  fftw,
++  libsndfile,
 +  libsForQt5,
 +}:
 +
 +let
-+  py = python3.withPackages (
-+    ps: with ps; [
-+      pydbus
-+    ]
-+  );
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sayonara";
-+  version = "1.10.0-stable1";
 +
-+  src = fetchFromGitLab {
-+    owner = "luciocarreras";
-+    repo = "sayonara-player";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZcuWe1dsLJS4/nLXSSKB7wzPU9COFyE4vPSwZIo0bgI=";
++  reaperFork = {
++    src = fetchFromGitHub {
++      sha256 = "07m2wf2gqyya95b65gawrnr4pvc9jyzmg6h8sinzgxlpskz93wwc";
++      rev = "39053e8896eedd7b3e8a9e9a9ffd80f1fc6ceb16";
++      repo = "REAPER";
++      owner = "gillesdegottex";
++    };
++    meta = with lib; {
++      license = licenses.asl20;
++    };
 +  };
 +
-+  # error: no matching function for call to 'max'
-+  postPatch = ''
-+    substituteInPlace src/Components/Playlist/PlaylistModifiers.cpp \
-+      --replace-fail "std::max" "std::max<MilliSeconds>"
-+  '';
++  libqaudioextra = {
++    src = fetchFromGitHub {
++      sha256 = "0m6x1qm7lbjplqasr2jhnd2ndi0y6z9ybbiiixnlwfm23sp15wci";
++      rev = "9ae051989a8fed0b2f8194b1501151909a821a89";
++      repo = "libqaudioextra";
++      owner = "gillesdegottex";
++    };
++    meta = with lib; {
++      license = licenses.gpl3Plus;
++    };
++  };
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dfasma";
++  version = "1.4.5";
++
++  src = fetchFromGitHub {
++    sha256 = "09fcyjm0hg3y51fnjax88m93im39nbynxj79ffdknsazmqw9ac0h";
++    tag = "v${finalAttrs.version}";
++    repo = "dfasma";
++    owner = "gillesdegottex";
++  };
++
++  buildInputs = [
++    fftw
++    libsndfile
++    libsForQt5.qtbase
++    libsForQt5.qtmultimedia
++  ];
 +
 +  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    libsForQt5.qttools
++    libsForQt5.qmake
 +    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    libpulseaudio
-+    pcre
-+    libsForQt5.qtbase
-+    taglib
-+    zlib
-+    py
-+  ]
-+  ++ (with gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-bad
-+    gst-plugins-ugly
-+  ]);
-+
-+  # we carry the patched taglib 1.11.1 that doesn't break ogg but sayonara just
-+  # checks for the version
-+  cmakeFlags = [
-+    "-DWITH_SYSTEM_TAGLIB=ON"
-+  ];
-+
-+  # gstreamer cannot otherwise be found
-+  env.NIX_CFLAGS_COMPILE = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
-+
-+  postInstall = ''
-+    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++  postPatch = ''
++    cp -Rv "${reaperFork.src}"/* external/REAPER
++    cp -Rv "${libqaudioextra.src}"/* external/libqaudioextra
++    substituteInPlace dfasma.pro --replace "CONFIG += file_sdif" "";
 +  '';
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
 +  meta = {
-+    description = "Sayonara music player";
-+    homepage = "https://sayonara-player.com/";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ deepfire ];
-+    platforms = lib.platforms.unix;
++    description = "Analyse and compare audio files in time and frequency";
++    mainProgram = "dfasma";
++    longDescription = ''
++      DFasma is free open-source software to compare audio files by time and
++      frequency. The comparison is first visual, using wavforms and spectra. It
++      is also possible to listen to time-frequency segments in order to allow
++      perceptual comparison. It is basically dedicated to analysis. Even though
++      there are basic functionalities to align the signals in time and
++      amplitude, this software does not aim to be an audio editor.
++    '';
++    homepage = "https://gillesdegottex.gitlab.io/dfasma-website/";
++    license = [
++      lib.licenses.gpl3Plus
++      reaperFork.meta.license
++    ];
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 28073e101548..5a0e4d8350ee 100644
+index 5a0e4d8350ee..a820d305ac35 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12357,8 +12357,6 @@ with pkgs;
+@@ -10934,8 +10934,6 @@ with pkgs;
  
-   rusty-psn-gui = rusty-psn.override { withGui = true; };
+   inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
  
--  sayonara = libsForQt5.callPackage ../applications/audio/sayonara { };
+-  dfasma = libsForQt5.callPackage ../applications/audio/dfasma { };
 -
-   scantailor-advanced = callPackage ../applications/graphics/scantailor/advanced.nix { };
+   djv = callPackage ../by-name/dj/djv/package.nix { openexr = openexr_2; };
  
-   scantailor-universal = callPackage ../applications/graphics/scantailor/universal.nix { };
+   djview4 = djview;
