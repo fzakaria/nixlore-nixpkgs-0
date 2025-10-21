@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerfmt: 0.3.7 -> 0.3.9
-Date: Tue, 21 Oct 2025 09:56:46 +0000
-Message-ID: <454153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerfmt: 0.3.7 -> 0.3.9
+Date: Tue, 21 Oct 2025 09:56:47 +0000
+Message-ID: <454153.patch.df6d44b95b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <454153@nixpkgs.nixlore.dev>
+References: <454153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454153/commits/df6d44b95b3da1da5fa85874dc11129f1074a098
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,27 @@ Content-Transfer-Encoding: 8bit
 Changes:
 https://github.com/reteps/dockerfmt/releases/tag/v0.3.9
 https://github.com/reteps/dockerfmt/releases/tag/v0.3.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/do/dockerfmt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454153
-base-commit: 2ef818aee104e3b446ec486f624dc8409e7b7901
+diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+index a07d22af7c8a..98bbbfa00381 100644
+--- a/pkgs/by-name/do/dockerfmt/package.nix
++++ b/pkgs/by-name/do/dockerfmt/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dockerfmt";
+-  version = "0.3.7";
++  version = "0.3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "reteps";
+     repo = "dockerfmt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cNxPe0LOZyUxyw43fmTQeoxvXcT9K+not/3SvChBSx4=";
++    hash = "sha256-eTsYL2UAVW2M1aQGc5X1gT5cXpXKgshLmN+U5Qro/Qw=";
+   };
+ 
+   vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
