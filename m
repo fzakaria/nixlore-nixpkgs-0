@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hwinfo: 23.5 -> 25.0
-Date: Tue, 21 Oct 2025 18:23:32 +0000
-Message-ID: <454283.closed.1761071012@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 18:23:34 +0000
+Message-ID: <454283.reopened.1761071014@nixpkgs.nixlore.dev>
 In-Reply-To: <454283@nixpkgs.nixlore.dev>
 References: <454283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
