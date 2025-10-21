@@ -1,32 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 12.1.2 -> 12.1.3
-Date: Tue, 21 Oct 2025 02:06:34 +0000
-Message-ID: <454064.patch.1440d8f55f43@nixpkgs.nixlore.dev>
-In-Reply-To: <454064@nixpkgs.nixlore.dev>
-References: <454064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libclipboard: fix build issue with cmake 4
+Date: Tue, 21 Oct 2025 02:07:35 +0000
+Message-ID: <454061.c3424389212@nixpkgs.nixlore.dev>
+In-Reply-To: <454061@nixpkgs.nixlore.dev>
+References: <454061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454064/commits/1440d8f55f4380baeaa0cf4dfbb56321f797c186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454061#issuecomment-3424389212
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index 69b76f17421b..a4f12d7b676b 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -57,7 +57,7 @@ in
-   };
- 
-   jetty_12 = common {
--    version = "12.1.2";
--    hash = "sha256-GtaEIXqOSutgrSJJ/+oFuGSe7y8omVX7sBgcG3GJzvs=";
-+    version = "12.1.3";
-+    hash = "sha256-+DCfP0tFBouTZqOEzCFaQ4dl78xPFudUzS9hAzUkc7Y=";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454061`
+Commit: [`97aaac0bb197d8dbb41aa0f7f9563ce68e24c456`](https://github.com/NixOS/nixpkgs/commit/97aaac0bb197d8dbb41aa0f7f9563ce68e24c456) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97aaac0bb197d8dbb41aa0f7f9563ce68e24c456..pull/454061/head))
+Merge: [`2dcc44c4338fc1bf13d624cafb8eea9daab18976`](https://github.com/NixOS/nixpkgs/commit/2dcc44c4338fc1bf13d624cafb8eea9daab18976)
+
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18670377753
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libclipboard
+- libclipboard.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libclipboard
+- libclipboard.dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- libclipboard
+- libclipboard.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- libclipboard
+- libclipboard.dev
