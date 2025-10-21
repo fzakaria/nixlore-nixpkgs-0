@@ -1,44 +1,105 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 12.5.1 -> 12.6.0
-Date: Tue, 21 Oct 2025 13:07:59 +0000
-Message-ID: <454198.patch.16501b04e2a6@nixpkgs.nixlore.dev>
-In-Reply-To: <454198@nixpkgs.nixlore.dev>
-References: <454198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix: 1.7.9 -> 1.9.1
+Date: Tue, 21 Oct 2025 13:08:21 +0000
+Message-ID: <454178.c3426548073@nixpkgs.nixlore.dev>
+In-Reply-To: <454178@nixpkgs.nixlore.dev>
+References: <454178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454198/commits/16501b04e2a698d95748b23a2f1d5aca566387ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454178#issuecomment-3426548073
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 08bbd94b9e98..a1e68c3d6965 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "12.5.1";
-+  version = "12.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-F85GYOOheQ1Gx4NAWErfRwUjmjjRIv6EbXrlUPt9TX4=";
-+    hash = "sha256-wV3LzrATUlNdPuqh/uB+EPeAPqbfWXEEhtctOIxJrWs=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-ayv4qwiOHbZkLWIA8RIJ2GiS2QZlDeJnnbDXIHP7BCE=";
-+  vendorHash = "sha256-NDwPDij1dFpBjgePyQ7y2f4BIMl92ugDAYNOZJk+6bs=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454178`
+Commit: `dd7d99efa9cbc19260910a288708f683385c9f86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- cachix (cachix.bin, cachix.doc)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.bin
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hercules-ci-agent
+- omnix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- cachix (cachix.bin, cachix.doc)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.bin
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hercules-ci-agent
+- omnix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- cachix (cachix.bin, cachix.doc)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.bin
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hercules-ci-agent
+- omnix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- cachix (cachix.bin, cachix.doc)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.bin
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hci.doc
+- hercules-ci-agent
+- omnix
