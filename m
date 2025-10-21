@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-qtutils: fix build with Qt 6.10
-Date: Tue, 21 Oct 2025 20:56:55 +0000
-Message-ID: <454280.merged.1761080215@nixpkgs.nixlore.dev>
-In-Reply-To: <454280@nixpkgs.nixlore.dev>
-References: <454280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: 5.13.0 -> 5.14.0
+Date: Tue, 21 Oct 2025 20:57:49 +0000
+Message-ID: <454210.merged.1761080269@nixpkgs.nixlore.dev>
+In-Reply-To: <454210@nixpkgs.nixlore.dev>
+References: <454210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454280
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454210
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 633e604886b6d573a7ba3861acc2972e6da44269.
+Merged into master as d580dc1de23ac381ccb0f1b6feaf49f2e5b63255.
