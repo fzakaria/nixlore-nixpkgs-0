@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] live-server: 0.10.1 -> 0.11.0
-Date: Tue, 21 Oct 2025 17:33:54 +0000
-Message-ID: <454218.merged.1761068034@nixpkgs.nixlore.dev>
-In-Reply-To: <454218@nixpkgs.nixlore.dev>
-References: <454218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] bcachefs-tools: 1.31.7 -> 1.31.11
+Date: Tue, 21 Oct 2025 17:34:06 +0000
+Message-ID: <454223.merged.1761068046@nixpkgs.nixlore.dev>
+In-Reply-To: <454223@nixpkgs.nixlore.dev>
+References: <454223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454218
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454223
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e499fc644f6f54a70aad823666651845e8163d7a.
+Merged into release-25.05 as a38150e9d00a8d54ccabad45077d3bac235d01e0.
