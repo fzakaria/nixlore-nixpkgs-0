@@ -1,55 +1,31 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.fenics-ffcx: 0.9.0 -> 0.10.0
-Date: Tue, 21 Oct 2025 19:31:53 +0000
-Message-ID: <454312.patch.a938e2f7ea6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] slepc: shellHook -> setupHook
+Date: Tue, 21 Oct 2025 19:31:54 +0000
+Message-ID: <454312.patch.c0f391c5ec66@nixpkgs.nixlore.dev>
 In-Reply-To: <454312@nixpkgs.nixlore.dev>
 References: <454312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454312/commits/a938e2f7ea6c3e55d4d1b82f52e2f47038b73bcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454312/commits/c0f391c5ec66d7ea28c264e0503bcca51b94b8e8
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fenics-ffcx/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/sl/slepc/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fenics-ffcx/default.nix b/pkgs/development/python-modules/fenics-ffcx/default.nix
-index c0b212d7b01d..2ce03df4821e 100644
---- a/pkgs/development/python-modules/fenics-ffcx/default.nix
-+++ b/pkgs/development/python-modules/fenics-ffcx/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-@@ -16,14 +15,14 @@
+diff --git a/pkgs/by-name/sl/slepc/package.nix b/pkgs/by-name/sl/slepc/package.nix
+index 02a989552844..fa217811adff 100644
+--- a/pkgs/by-name/sl/slepc/package.nix
++++ b/pkgs/by-name/sl/slepc/package.nix
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
  
- buildPythonPackage rec {
-   pname = "fenics-ffcx";
--  version = "0.9.0";
-+  version = "0.10.0";
-   pyproject = true;
+   pythonImportsCheck = [ "slepc4py" ];
  
-   src = fetchFromGitHub {
-     owner = "fenics";
-     repo = "ffcx";
-     tag = "v${version}";
--    hash = "sha256-eAV//RLbrxyhqgbZ2DiR7qML7xfgPn0/Seh+2no0x8w=";
-+    hash = "sha256-i8fawnXWxIHfOvb0nK4/bzhrzfRJJACMCkFZKtdUwkU=";
-   };
+-  shellHook = ./setup-hook.sh;
++  setupHook = ./setup-hook.sh;
  
-   pythonRelaxDeps = [
-@@ -53,8 +52,6 @@ buildPythonPackage rec {
-     addBinToPathHook
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=unused-command-line-argument";
--
    meta = {
-     homepage = "https://fenicsproject.org";
-     downloadPage = "https://github.com/fenics/ffcx";
+     description = "Scalable Library for Eigenvalue Problem Computations";
