@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix cmake builds #445447
-Date: Tue, 21 Oct 2025 12:28:02 +0000
-Message-ID: <451892.c3426350376@nixpkgs.nixlore.dev>
-In-Reply-To: <451892@nixpkgs.nixlore.dev>
-References: <451892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages.meta: clean up
+Date: Tue, 21 Oct 2025 13:28:02 +0000
+Message-ID: <451987.merged.1761053282@nixpkgs.nixlore.dev>
+In-Reply-To: <451987@nixpkgs.nixlore.dev>
+References: <451987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451892#issuecomment-3426350376
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451987
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld feel free to merge. I have no time to fix more. I will open a new PR if I have time again.
+Merged into master as 877ac94baf0e11efd681336b91fe8f2a44debf7a.
