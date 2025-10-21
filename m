@@ -1,19 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baresip: 4.1.0 -> 4.2.0
-Date: Tue, 21 Oct 2025 21:52:57 +0000
-Message-ID: <454232.r3362838785@nixpkgs.nixlore.dev>
-In-Reply-To: <454232@nixpkgs.nixlore.dev>
-References: <454232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.5.10 -> 2.6.6
+Date: Tue, 21 Oct 2025 21:53:52 +0000
+Message-ID: <454349.c3429699577@nixpkgs.nixlore.dev>
+In-Reply-To: <454349@nixpkgs.nixlore.dev>
+References: <454349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454232#pullrequestreview-3362838785
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454349#issuecomment-3429699577
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Built and tested calling. Looks ok to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Command: `nixpkgs-review pr 454349`
+Commit: `e06d166cf848fb8a67045850c9b566a3b518e08f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+seem is problem of nixpkgs-review-gha. local build LGTM
