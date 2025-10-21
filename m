@@ -1,296 +1,286 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/32] pragha: modernize, move to by-name/
-Date: Tue, 21 Oct 2025 00:10:37 +0000
-Message-ID: <454032.patch.ed5d911fafe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/32] hqplayer-desktop: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:38 +0000
+Message-ID: <454032.patch.3f9b9a9212d9@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/ed5d911fafe738234b1046b7d611cfc665d80e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/3f9b9a9212d9c5f749acc9901fb60e2a5af85b7e
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pragha/default.nix | 124 --------------------
- pkgs/by-name/pr/pragha/package.nix         | 125 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |   2 -
- 3 files changed, 125 insertions(+), 126 deletions(-)
- delete mode 100644 pkgs/applications/audio/pragha/default.nix
- create mode 100644 pkgs/by-name/pr/pragha/package.nix
+ .../audio/hqplayer-desktop/default.nix        | 122 ------------------
+ pkgs/by-name/hq/hqplayer-desktop/package.nix  | 117 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 117 insertions(+), 124 deletions(-)
+ delete mode 100644 pkgs/applications/audio/hqplayer-desktop/default.nix
+ create mode 100644 pkgs/by-name/hq/hqplayer-desktop/package.nix
 
-diff --git a/pkgs/applications/audio/pragha/default.nix b/pkgs/applications/audio/pragha/default.nix
+diff --git a/pkgs/applications/audio/hqplayer-desktop/default.nix b/pkgs/applications/audio/hqplayer-desktop/default.nix
 deleted file mode 100644
-index a96b037d8c5b..000000000000
---- a/pkgs/applications/audio/pragha/default.nix
+index 36fc6235dad5..000000000000
+--- a/pkgs/applications/audio/hqplayer-desktop/default.nix
 +++ /dev/null
-@@ -1,124 +0,0 @@
+@@ -1,122 +0,0 @@
 -{
+-  stdenv,
+-  alsa-lib,
+-  autoPatchelfHook,
+-  dpkg,
+-  evince,
+-  fetchurl,
+-  flac,
 -  lib,
--  intltool,
--  mkDerivation,
--  installShellFiles,
--  pkg-config,
--  fetchFromGitHub,
--  dbus-glib,
--  desktop-file-utils,
--  hicolor-icon-theme,
--  qtbase,
--  sqlite,
--  taglib,
--  zlib,
--  gtk3,
--  libpeas,
--  libcddb,
--  libcdio,
--  gst_all_1,
--  withGstPlugins ? true,
--  glyr,
--  withGlyr ? true,
--  liblastfmSF,
--  withLastfm ? true,
--  libcdio-paranoia,
--  withCD ? true,
--  keybinder3,
--  withKeybinder ? false,
--  libnotify,
--  withLibnotify ? false,
--  libsoup_2_4,
--  withLibsoup ? false,
--  libgudev,
--  withGudev ? false, # experimental
--  libmtp,
--  withMtp ? false, # experimental
--  xfce,
--  withXfce4ui ? false,
--  totem-pl-parser,
--  withTotemPlParser ? false,
--# , grilo, withGrilo ? false
--# , rygel, withRygel ? true
+-  libmicrohttpd,
+-  libogg,
+-  libusb-compat-0_1,
+-  llvmPackages,
+-  mpfr,
+-  qtcharts,
+-  qtdeclarative,
+-  qtwayland,
+-  qtwebengine,
+-  qtwebview,
+-  wavpack,
+-  wrapQtAppsHook,
 -}:
 -
--assert withGlyr -> withLastfm;
--assert withLastfm -> withCD;
--
--mkDerivation rec {
--  pname = "pragha";
--  version = "1.3.99.1";
--
--  src = fetchFromGitHub {
--    owner = "pragha-music-player";
--    repo = "pragha";
--    rev = "v${version}";
--    sha256 = "sha256-C4zh2NHqP4bwKMi5s+3AfEtKqxRlzL66H8OyNonGzxE=";
+-let
+-  version = "5.13.0-35";
+-  srcs = {
+-    aarch64-linux = fetchurl {
+-      url = "https://signalyst.com/bins/bookworm/hqplayer5desktop_${version}_arm64.deb";
+-      hash = "sha256-ofS+EDNHKv94GSi9DrZPUhosAZsjSuP8rQghldKZmkU=";
+-    };
+-    x86_64-linux = fetchurl {
+-      url = "https://signalyst.com/bins/noble/hqplayer5desktop_${version}_amd64.deb";
+-      hash = "sha256-ej4H7SuDMkihlJsHcvPIFSGghyqCvVY/7LbCdq6lky4=";
+-    };
 -  };
+-in
+-stdenv.mkDerivation {
+-  pname = "hqplayer-desktop";
+-  inherit version;
+-
+-  src =
+-    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 -
 -  nativeBuildInputs = [
--    intltool
--    pkg-config
--    xfce.xfce4-dev-tools
--    desktop-file-utils
--    installShellFiles
+-    autoPatchelfHook
+-    dpkg
+-    wrapQtAppsHook
 -  ];
 -
--  buildInputs =
--    with gst_all_1;
--    [
--      dbus-glib
--      gstreamer
--      gst-plugins-base
--      gtk3
--      hicolor-icon-theme
--      libpeas
--      qtbase
--      sqlite
--      taglib
--      zlib
--    ]
--    ++ lib.optionals withGstPlugins [
--      gst-plugins-good
--      gst-plugins-bad
--      gst-plugins-ugly
--    ]
--    ++ lib.optionals withCD [
--      libcddb
--      libcdio
--      libcdio-paranoia
--    ]
--    ++ lib.optional withGudev libgudev
--    ++ lib.optional withKeybinder keybinder3
--    ++ lib.optional withLibnotify libnotify
--    ++ lib.optional withLastfm liblastfmSF
--    ++ lib.optional withGlyr glyr
--    ++ lib.optional withLibsoup libsoup_2_4
--    ++ lib.optional withMtp libmtp
--    ++ lib.optional withXfce4ui xfce.libxfce4ui
--    ++ lib.optional withTotemPlParser totem-pl-parser
--  # ++ lib.optional withGrilo grilo
--  # ++ lib.optional withRygel rygel
--  ;
+-  buildInputs = [
+-    alsa-lib
+-    flac
+-    stdenv.cc.cc.lib
+-    libmicrohttpd
+-    libogg
+-    libusb-compat-0_1
+-    llvmPackages.openmp
+-    mpfr
+-    qtcharts
+-    qtdeclarative
+-    qtwayland
+-    qtwebengine
+-    qtwebview
+-    wavpack
+-  ];
 -
--  CFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
+-  dontPatch = true;
+-  dontConfigure = true;
+-  dontBuild = true;
 -
--  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
+-  installPhase = ''
+-    runHook preInstall
+-
+-    # main executable
+-    mkdir -p "$out"/bin
+-    mv ./usr/bin/* "$out"/bin
+-
+-    # documentation
+-    mkdir -p "$doc/share/doc/hqplayer-desktop" "$doc/share/applications"
+-    mv ./usr/share/doc/hqplayer5desktop/* "$doc/share/doc/hqplayer-desktop"
+-    mv ./usr/share/applications/hqplayer5desktop-manual.desktop "$doc/share/applications"
+-
+-    # desktop files
+-    mkdir -p "$out/share/applications"
+-    mv ./usr/share/applications/* "$out/share/applications"
+-
+-    # pixmaps
+-    mkdir -p "$out/share/pixmaps"
+-    mv ./usr/share/pixmaps/* "$out/share/pixmaps"
+-
+-    runHook postInstall
+-  '';
+-
+-  # doc has dependencies on evince that is not required by main app
+-  outputs = [
+-    "out"
+-    "doc"
+-  ];
 -
 -  postInstall = ''
--    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+-    for desktopFile in $out/share/applications/hqplayer5{client,desktop}.desktop; do
+-      substituteInPlace "$desktopFile" \
+-        --replace /usr/bin "$out"/bin
+-    done
+-    substituteInPlace "$doc/share/applications/hqplayer5desktop-manual.desktop" \
+-        --replace /usr/share/doc/hqplayer5desktop "$doc/share/doc/hqplayer-desktop" \
+-        --replace evince "${evince}/bin/evince"
+-  '';
 -
--    install -m 444 data/${pname}.desktop $out/share/applications
--    install -d $out/share/pixmaps
--    installManPage data/${pname}.1
+-  postFixup = ''
+-    patchelf --replace-needed libomp.so.5 libomp.so $out/bin/.hqplayer5*-wrapped
 -  '';
 -
 -  meta = with lib; {
--    description = "Lightweight GTK+ music manager - fork of Consonance Music Manager";
--    mainProgram = "pragha";
--    homepage = "https://pragha-music-player.github.io/";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ mbaeten ];
--    platforms = platforms.unix;
+-    homepage = "https://www.signalyst.com";
+-    description = "High-end upsampling multichannel software HD-audio player";
+-    license = licenses.unfree;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = builtins.attrNames srcs;
+-    maintainers = with maintainers; [ lovesegfault ];
 -  };
 -}
-diff --git a/pkgs/by-name/pr/pragha/package.nix b/pkgs/by-name/pr/pragha/package.nix
+diff --git a/pkgs/by-name/hq/hqplayer-desktop/package.nix b/pkgs/by-name/hq/hqplayer-desktop/package.nix
 new file mode 100644
-index 000000000000..067359851eb7
+index 000000000000..2b8acc8aa1ab
 --- /dev/null
-+++ b/pkgs/by-name/pr/pragha/package.nix
-@@ -0,0 +1,125 @@
++++ b/pkgs/by-name/hq/hqplayer-desktop/package.nix
+@@ -0,0 +1,117 @@
 +{
-+  lib,
 +  stdenv,
-+  intltool,
-+  installShellFiles,
-+  pkg-config,
-+  fetchFromGitHub,
-+  dbus-glib,
-+  desktop-file-utils,
-+  hicolor-icon-theme,
-+  sqlite,
-+  taglib,
-+  zlib,
-+  gtk3,
-+  libpeas,
-+  libcddb,
-+  libcdio,
-+  gst_all_1,
-+  libsForQt5,
-+  withGstPlugins ? true,
-+  glyr,
-+  withGlyr ? true,
-+  liblastfmSF,
-+  withLastfm ? true,
-+  libcdio-paranoia,
-+  withCD ? true,
-+  keybinder3,
-+  withKeybinder ? false,
-+  libnotify,
-+  withLibnotify ? false,
-+  libsoup_2_4,
-+  withLibsoup ? false,
-+  libgudev,
-+  withGudev ? false, # experimental
-+  libmtp,
-+  withMtp ? false, # experimental
-+  xfce,
-+  withXfce4ui ? false,
-+  totem-pl-parser,
-+  withTotemPlParser ? false,
-+# , grilo, withGrilo ? false
-+# , rygel, withRygel ? true
++  alsa-lib,
++  autoPatchelfHook,
++  dpkg,
++  evince,
++  fetchurl,
++  flac,
++  lib,
++  libmicrohttpd,
++  libogg,
++  libusb-compat-0_1,
++  llvmPackages,
++  mpfr,
++  wavpack,
++  kdePackages,
 +}:
 +
-+assert withGlyr -> withLastfm;
-+assert withLastfm -> withCD;
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pragha";
-+  version = "1.3.99.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "pragha-music-player";
-+    repo = "pragha";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-C4zh2NHqP4bwKMi5s+3AfEtKqxRlzL66H8OyNonGzxE=";
++let
++  version = "5.13.0-35";
++  srcs = {
++    aarch64-linux = fetchurl {
++      url = "https://signalyst.com/bins/bookworm/hqplayer5desktop_${version}_arm64.deb";
++      hash = "sha256-ofS+EDNHKv94GSi9DrZPUhosAZsjSuP8rQghldKZmkU=";
++    };
++    x86_64-linux = fetchurl {
++      url = "https://signalyst.com/bins/noble/hqplayer5desktop_${version}_amd64.deb";
++      hash = "sha256-ej4H7SuDMkihlJsHcvPIFSGghyqCvVY/7LbCdq6lky4=";
++    };
 +  };
++in
++stdenv.mkDerivation {
++  pname = "hqplayer-desktop";
++  inherit version;
++
++  src =
++    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 +
 +  nativeBuildInputs = [
-+    intltool
-+    pkg-config
-+    xfce.xfce4-dev-tools
-+    desktop-file-utils
-+    installShellFiles
-+    libsForQt5.wrapQtAppsHook
++    autoPatchelfHook
++    dpkg
++    kdePackages.wrapQtAppsHook
 +  ];
 +
-+  buildInputs =
-+    with gst_all_1;
-+    [
-+      dbus-glib
-+      gstreamer
-+      gst-plugins-base
-+      gtk3
-+      hicolor-icon-theme
-+      libpeas
-+      libsForQt5.qtbase
-+      sqlite
-+      taglib
-+      zlib
-+    ]
-+    ++ lib.optionals withGstPlugins [
-+      gst-plugins-good
-+      gst-plugins-bad
-+      gst-plugins-ugly
-+    ]
-+    ++ lib.optionals withCD [
-+      libcddb
-+      libcdio
-+      libcdio-paranoia
-+    ]
-+    ++ lib.optional withGudev libgudev
-+    ++ lib.optional withKeybinder keybinder3
-+    ++ lib.optional withLibnotify libnotify
-+    ++ lib.optional withLastfm liblastfmSF
-+    ++ lib.optional withGlyr glyr
-+    ++ lib.optional withLibsoup libsoup_2_4
-+    ++ lib.optional withMtp libmtp
-+    ++ lib.optional withXfce4ui xfce.libxfce4ui
-+    ++ lib.optional withTotemPlParser totem-pl-parser
-+  # ++ lib.optional withGrilo grilo
-+  # ++ lib.optional withRygel rygel
-+  ;
++  buildInputs = [
++    alsa-lib
++    flac
++    stdenv.cc.cc.lib
++    libmicrohttpd
++    libogg
++    libusb-compat-0_1
++    llvmPackages.openmp
++    mpfr
++    kdePackages.qtcharts
++    kdePackages.qtdeclarative
++    kdePackages.qtwayland
++    kdePackages.qtwebengine
++    kdePackages.qtwebview
++    wavpack
++  ];
 +
-+  CFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
 +
-+  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev gst_all_1.gst-plugins-base}/include/gstreamer-1.0";
++  installPhase = ''
++    runHook preInstall
++
++    # main executable
++    mkdir -p "$out"/bin
++    mv ./usr/bin/* "$out"/bin
++
++    # documentation
++    mkdir -p "$doc/share/doc/hqplayer-desktop" "$doc/share/applications"
++    mv ./usr/share/doc/hqplayer5desktop/* "$doc/share/doc/hqplayer-desktop"
++    mv ./usr/share/applications/hqplayer5desktop-manual.desktop "$doc/share/applications"
++
++    # desktop files
++    mkdir -p "$out/share/applications"
++    mv ./usr/share/applications/* "$out/share/applications"
++
++    # pixmaps
++    mkdir -p "$out/share/pixmaps"
++    mv ./usr/share/pixmaps/* "$out/share/pixmaps"
++
++    runHook postInstall
++  '';
++
++  # doc has dependencies on evince that is not required by main app
++  outputs = [
++    "out"
++    "doc"
++  ];
 +
 +  postInstall = ''
-+    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++    for desktopFile in $out/share/applications/hqplayer5{client,desktop}.desktop; do
++      substituteInPlace "$desktopFile" \
++        --replace /usr/bin "$out"/bin
++    done
++    substituteInPlace "$doc/share/applications/hqplayer5desktop-manual.desktop" \
++        --replace /usr/share/doc/hqplayer5desktop "$doc/share/doc/hqplayer-desktop" \
++        --replace evince "${evince}/bin/evince"
++  '';
 +
-+    install -m 444 data/pragha.desktop $out/share/applications
-+    install -d $out/share/pixmaps
-+    installManPage data/pragha.1
++  postFixup = ''
++    patchelf --replace-needed libomp.so.5 libomp.so $out/bin/.hqplayer5*-wrapped
 +  '';
 +
 +  meta = {
-+    description = "Lightweight GTK+ music manager - fork of Consonance Music Manager";
-+    mainProgram = "pragha";
-+    homepage = "https://pragha-music-player.github.io/";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ mbaeten ];
-+    platforms = lib.platforms.unix;
++    homepage = "https://www.signalyst.com";
++    description = "High-end upsampling multichannel software HD-audio player";
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = builtins.attrNames srcs;
++    maintainers = with lib.maintainers; [ lovesegfault ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 139fcdbf8766..104ff7b6ca1a 100644
+index 104ff7b6ca1a..818bebe35901 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11858,8 +11858,6 @@ with pkgs;
-     withConplay = false;
-   };
+@@ -3062,8 +3062,6 @@ with pkgs;
  
--  pragha = libsForQt5.callPackage ../applications/audio/pragha { };
+   hpccm = with python3Packages; toPythonApplication hpccm;
+ 
+-  hqplayer-desktop = qt6Packages.callPackage ../applications/audio/hqplayer-desktop { };
 -
-   rofi-emoji = (callPackage ../applications/misc/rofi-emoji { }).v3;
+   html-proofer = callPackage ../tools/misc/html-proofer { };
  
-   rofi-rbw = python3Packages.callPackage ../applications/misc/rofi-rbw {
+   httpie = with python3Packages; toPythonApplication httpie;
