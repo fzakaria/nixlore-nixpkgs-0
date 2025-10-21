@@ -1,50 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mysql84: 8.4.6 -> 8.4.7
-Date: Tue, 21 Oct 2025 20:47:08 +0000
-Message-ID: <454338.patch.9a28cade70d5@nixpkgs.nixlore.dev>
-In-Reply-To: <454338@nixpkgs.nixlore.dev>
-References: <454338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.1.1 -> 1.2.1
+Date: Tue, 21 Oct 2025 20:49:00 +0000
+Message-ID: <454279.merged.1761079740@nixpkgs.nixlore.dev>
+In-Reply-To: <454279@nixpkgs.nixlore.dev>
+References: <454279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454338/commits/9a28cade70d5a9fea018d794d9ce70eb3b276159
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454279
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-* CVE-2025-53054
-* CVE-2025-53053
-* CVE-2025-53044
-* CVE-2025-53045
-* CVE-2025-53062
-* CVE-2025-53069
-* CVE-2025-53040
-* CVE-2025-53042
-
-https://www.oracle.com/security-alerts/cpuoct2025.html#AppendixMSQL
-
-Changes:
-https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-7.html
----
- pkgs/by-name/my/mysql84/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
-index c7ed5567b802..22a1752e0df7 100644
---- a/pkgs/by-name/my/mysql84/package.nix
-+++ b/pkgs/by-name/my/mysql84/package.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql";
--  version = "8.4.6";
-+  version = "8.4.7";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
--    hash = "sha256-oeUj3IvpbRilreEGmYZhKFygG29bRsCLJlQRDkDfL7c=";
-+    hash = "sha256-wL8zqUzbkI8UmuoHl6/7GxOSYszw4Ll4ehckYgdULmk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as d80613fadc44f8e9531461e8493fe0ba77947a01.
