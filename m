@@ -1,35 +1,43 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] gitlab: 18.4.2 -> 18.5.0
-Date: Tue, 21 Oct 2025 09:32:06 +0000
-Message-ID: <454132.c3425634089@nixpkgs.nixlore.dev>
-In-Reply-To: <454132@nixpkgs.nixlore.dev>
-References: <454132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level/stage: assert no by-name overwrites
+Date: Tue, 21 Oct 2025 09:34:59 +0000
+Message-ID: <454147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454132#issuecomment-3425634089
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454147
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This asserts that no by-name packages are overwritten by definitions in all-packages.nix.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The relevant code from https://github.com/NixOS/nixpkgs/blob/804ab2ecb7d5c8471e91844e9b31d4addca174ed/pkgs/top-level/by-name-overlay.nix#L49-L57 can only be removed once nixpkgs-vet has removed the check, too.
 
-Command: `nixpkgs-review pr 454132`
-Commit: `96564f765788ce3928ecb0095732c4c8c1f7450e`
+## Things done
+
+- [x] #453943
+- [ ] #453948
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gitaly
-- gitlab
-- gitlab-container-registry
-- gitlab-ee
-- gitlab-elasticsearch-indexer
-- gitlab-pages
-- gitlab-runner
-- gitlab-shell
-- gitlab-workhorse
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454147
+base-commit: f1eda55c59f9d55edddbfec59499e22733731dec
