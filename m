@@ -1,28 +1,59 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: disable broken tests under click 8.2.0
-Date: Tue, 21 Oct 2025 19:41:28 +0000
-Message-ID: <454297.c3429220204@nixpkgs.nixlore.dev>
-In-Reply-To: <454297@nixpkgs.nixlore.dev>
-References: <454297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libitl: fix build with cmake4
+Date: Tue, 21 Oct 2025 19:41:40 +0000
+Message-ID: <454305.c3429221851@nixpkgs.nixlore.dev>
+In-Reply-To: <454305@nixpkgs.nixlore.dev>
+References: <454305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454297#issuecomment-3429220204
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454305#issuecomment-3429221851
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454297`
-Commit: `7bf4f2e930456a452dcbf004ca5baa004e0c5089`
+Command: `nixpkgs-review pr 454305`
+Commit: [`87a7f0217fd3bdcf3f376cae5556b291eda7c465`](https://github.com/NixOS/nixpkgs/commit/87a7f0217fd3bdcf3f376cae5556b291eda7c465) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87a7f0217fd3bdcf3f376cae5556b291eda7c465..pull/454305/head))
+Merge: [`e61d96e733bcc4277f26a0e6bcff28567897a392`](https://github.com/NixOS/nixpkgs/commit/e61d96e733bcc4277f26a0e6bcff28567897a392)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18695406472
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- seagoat
-- seagoat.dist
+- itools
+- itools.man
+- libitl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- libitl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- libitl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- libitl
