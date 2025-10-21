@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-electron: 9.18.0 -> 9.20.0
-Date: Tue, 21 Oct 2025 11:04:26 +0000
-Message-ID: <445972.c3425969760@nixpkgs.nixlore.dev>
-In-Reply-To: <445972@nixpkgs.nixlore.dev>
-References: <445972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2025-09-11 -> 0-unstable-2025-10-11
+Date: Tue, 21 Oct 2025 18:59:09 +0000
+Message-ID: <445951.r3362276943@nixpkgs.nixlore.dev>
+In-Reply-To: <445951@nixpkgs.nixlore.dev>
+References: <445951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445972#issuecomment-3425969760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445951#pullrequestreview-3362276943
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5968
+Reviewed-by: majiru <majiru@users.noreply.github.com>
