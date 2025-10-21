@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpmalloc: init at 1.4.5
-Date: Tue, 21 Oct 2025 15:45:48 +0000
-Message-ID: <451140.rc2448831286@nixpkgs.nixlore.dev>
-In-Reply-To: <451140.patch.87c4c3a94b5e@nixpkgs.nixlore.dev>
-References: <451140@nixpkgs.nixlore.dev> <451140.patch.87c4c3a94b5e@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 16:17:32 +0000
+Message-ID: <451140.rc2448928166@nixpkgs.nixlore.dev>
+In-Reply-To: <451140.rc2448831286@nixpkgs.nixlore.dev>
+References: <451140@nixpkgs.nixlore.dev> <451140.rc2448831286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451140#discussion_r2448831286
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451140#discussion_r2448928166
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        throw "unsupported compiler"
 > +    )
 
-I don't think we should be `throw`ing when there's an unsupported platform. Instead, we should be setting `meta.platforms` or `meta.broken` appropriately. This is because it becomes difficult for external things to identify whether or not something is actually broken or not.
+What should the else case be then?
+
+This pattern is pretty common in Nixpkgs, and I'm not sure what "This is because it becomes difficult for external things to identify whether or not something is actually broken or not." means. This derivation will fail if you try to build it with a compiler that is not supported.
