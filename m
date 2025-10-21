@@ -1,48 +1,59 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: 0.7.1 -> 0.8.0
-Date: Tue, 21 Oct 2025 10:26:58 +0000
-Message-ID: <454146.c3425852624@nixpkgs.nixlore.dev>
-In-Reply-To: <454146@nixpkgs.nixlore.dev>
-References: <454146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scanpy: 1.11.4 -> 1.11.5
+Date: Tue, 21 Oct 2025 10:27:34 +0000
+Message-ID: <454159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454146#issuecomment-3425852624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454159
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 454146`
-Commit: `b121e29725a64585549b9cd87ff3c4a1218f8490`
+Diff: https://github.com/scverse/scanpy/compare/1.11.4...1.11.5
+Changelog: https://github.com/scverse/scanpy/releases/tag/1.11.5
+
+cc @bcdarwin
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- air-formatter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
+GitHub: https://github.com/NixOS/nixpkgs/pull/454159
+base-commit: 627630276c62426e9468295b5aaac6971c7fc24a
