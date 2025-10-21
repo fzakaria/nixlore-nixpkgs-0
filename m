@@ -1,79 +1,61 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "carbolymer" <carbolymer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_knightos-{genkfs,_kcc,_kimg,_kpack,_mktiupgrade?= =?utf-8?q?,_patchrom,_scas,_z80e}:_fix=E2=80=A6?=
-Date: Tue, 21 Oct 2025 18:02:22 +0000
-Message-ID: <454262.c3428429872@nixpkgs.nixlore.dev>
-In-Reply-To: <454262@nixpkgs.nixlore.dev>
-References: <454262@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_netdata_2.6.3_=E2=86=92_2.7.2?=
+Date: Tue, 21 Oct 2025 18:02:47 +0000
+Message-ID: <454278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454262#issuecomment-3428429872
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454278
+X-GitHub-Login: carbolymer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 454262`
-Commit: [`3e1bcc81ec7a97997e4c3502d0f1a1687e052a07`](https://github.com/NixOS/nixpkgs/commit/3e1bcc81ec7a97997e4c3502d0f1a1687e052a07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e1bcc81ec7a97997e4c3502d0f1a1687e052a07..pull/454262/head))
-Merge: [`d9a9efd720776e5f13c1c253e4ad987482850d04`](https://github.com/NixOS/nixpkgs/commit/d9a9efd720776e5f13c1c253e4ad987482850d04)
+### Package name
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18692819187
+netdata
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 8 packages built:
+2.7.1
 
-- knightos-genkfs
-- knightos-kcc
-- knightos-kimg
-- knightos-kpack
-- knightos-mktiupgrade
-- knightos-patchrom
-- knightos-scas
-- knightos-z80e
+### Nixpkgs version
 
----
-### `aarch64-linux`
+2.6.3
 
-  :white_check_mark: 8 packages built:
+### Changelog
 
-- knightos-genkfs
-- knightos-kcc
-- knightos-kimg
-- knightos-kpack
-- knightos-mktiupgrade
-- knightos-patchrom
-- knightos-scas
-- knightos-z80e
+https://github.com/netdata/netdata/releases/tag/v2.7.2
+
+### Additional context
+
+2.7.1 upgrade is being addressed in: 
+ - https://github.com/NixOS/nixpkgs/pull/446721
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- knightos-genkfs
-- knightos-kcc
-- knightos-kimg
-- knightos-kpack
-- knightos-mktiupgrade
-- knightos-patchrom
-- knightos-scas
-- knightos-z80e
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- knightos-genkfs
-- knightos-kcc
-- knightos-kimg
-- knightos-kpack
-- knightos-mktiupgrade
-- knightos-patchrom
-- knightos-scas
-- knightos-z80e
+GitHub: https://github.com/NixOS/nixpkgs/issues/454278
