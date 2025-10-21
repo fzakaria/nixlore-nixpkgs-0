@@ -1,27 +1,19 @@
 From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adjustor: init at 3.11.8
-Date: Tue, 21 Oct 2025 21:34:14 +0000
-Message-ID: <453542.rc2449764173@nixpkgs.nixlore.dev>
-In-Reply-To: <453542.rc2449140574@nixpkgs.nixlore.dev>
-References: <453542@nixpkgs.nixlore.dev> <453542.rc2449140574@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 21:43:58 +0000
+Message-ID: <453542.r3362818295@nixpkgs.nixlore.dev>
+In-Reply-To: <453542@nixpkgs.nixlore.dev>
+References: <453542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453542#discussion_r2449764173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453542#pullrequestreview-3362818295
 X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
-> @@ -26,35 +38,48 @@ in
-> [...]
-> +      hhdPackage = cfg.package.override {
-> +        withAdjustor = cfg.adjustor.enable;
-> +        adjustor = cfg.adjustor.package;
-> +      };
-> +    in
-> +    mkIf cfg.enable {
-> +      services.handheld-daemon.ui.enable = mkDefault true;
-> +      services.handheld-daemon.adjustor.loadAcpiCallModule = mkDefault cfg.adjustor.enable;
+Approved.
 
-Ok, that makes sense
+Looks good to me
+
+Reviewed-by: toast003 <toast003@users.noreply.github.com>
