@@ -1,52 +1,63 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firm: init at 0.5.0
-Date: Tue, 21 Oct 2025 04:25:51 +0000
-Message-ID: <454086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firm: init at 0.5.0
+Date: Tue, 21 Oct 2025 04:25:52 +0000
+Message-ID: <454086.patch.a2b56b63692b@nixpkgs.nixlore.dev>
+In-Reply-To: <454086@nixpkgs.nixlore.dev>
+References: <454086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454086/commits/a2b56b63692b61eb6f09e58d63a768eb1e4dc587
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fi/firm/package.nix | 38 ++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/fi/firm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454086
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/fi/firm/package.nix b/pkgs/by-name/fi/firm/package.nix
+new file mode 100644
+index 000000000000..aa44b96106a1
+--- /dev/null
++++ b/pkgs/by-name/fi/firm/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "firm";
++  version = "0.5.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "42futures";
++    repo = "firm";
++    tag = finalAttrs.version;
++    hash = "sha256-kTmyAuz2Q6uvsDeCNbDcdq+D+JJQuH0S/oy0mUzV+Qs=";
++    fetchSubmodules = true;
++  };
++
++  cargoHash = "sha256-ajR2NbNQy9ruTbDxSG9c8Y05Ck11zsbfepckiFyRKbc=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Text-based work management system for technologists";
++    homepage = "https://firm.42futures.com/";
++    changelog = "https://github.com/42futures/firm/blob/${finalAttrs.src.tag}/CHANGES.md";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "firm";
++  };
++})
