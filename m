@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir: simplifiy generic builder and overriding
-Date: Tue, 21 Oct 2025 00:44:41 +0000
-Message-ID: <453635.r3358410012@nixpkgs.nixlore.dev>
-In-Reply-To: <453635@nixpkgs.nixlore.dev>
-References: <453635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.4.1 -> 11.5.2
+Date: Tue, 21 Oct 2025 01:26:37 +0000
+Message-ID: <453627.c3424319108@nixpkgs.nixlore.dev>
+In-Reply-To: <453627@nixpkgs.nixlore.dev>
+References: <453627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453635#pullrequestreview-3358410012
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453627#issuecomment-3424319108
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
