@@ -1,34 +1,33 @@
 From: "Rexiel Scarlet" <37258415+Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rang: fix build with cmake 4
-Date: Tue, 21 Oct 2025 12:17:03 +0000
-Message-ID: <454187.patch.ad3aba152b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] d-seams: fix build with cmake 4
+Date: Tue, 21 Oct 2025 12:17:04 +0000
+Message-ID: <454187.patch.cd0ddf1e7a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <454187@nixpkgs.nixlore.dev>
 References: <454187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454187/commits/ad3aba152b0405d314b628a487ccc814dafe02b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454187/commits/cd0ddf1e7a7e566a0bc2bcfa07bf2ab1d02ae50c
 X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rang/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/d-/d-seams/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ra/rang/package.nix b/pkgs/by-name/ra/rang/package.nix
-index 37d67d44d103..91e4c573ed1a 100644
---- a/pkgs/by-name/ra/rang/package.nix
-+++ b/pkgs/by-name/ra/rang/package.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-NK7jB5ijcu9OObmfLgiWxlJi4cVAhr7p6m9HKf+5TnQ=";
-   };
- 
+diff --git a/pkgs/by-name/d-/d-seams/package.nix b/pkgs/by-name/d-/d-seams/package.nix
+index d70e0a7b9de2..46d7cf14ef24 100644
+--- a/pkgs/by-name/d-/d-seams/package.nix
++++ b/pkgs/by-name/d-/d-seams/package.nix
+@@ -35,6 +35,10 @@ clangStdenv.mkDerivation rec {
+       hash = "sha256-PLbT1lqdw+69lIHH96MPcGRjfIeZyb88vc875QLYyqw=";
+     })
+   ];
 +  postPatch = ''
 +    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
++      --replace-fail "cmake_minimum_required(VERSION 3.0 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
 +  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   meta = {
+   nativeBuildInputs = [
+     cmake
+     lua
