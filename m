@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.22 -> 2.0.24
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-10-02 -> 0-unstable-2025-10-20
 Date: Tue, 21 Oct 2025 09:16:56 +0000
-Message-ID: <454103.merged.1761038216@nixpkgs.nixlore.dev>
-In-Reply-To: <454103@nixpkgs.nixlore.dev>
-References: <454103@nixpkgs.nixlore.dev>
+Message-ID: <454104.c3425571907@nixpkgs.nixlore.dev>
+In-Reply-To: <454104@nixpkgs.nixlore.dev>
+References: <454104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454103
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454104#issuecomment-3425571907
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f2acd2406f5e98e758d3cc67a8c519759c50f9d.
+Enabled Auto Merge (#306934)
