@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myks: 4.11.4 -> 5.0.0
-Date: Tue, 21 Oct 2025 06:18:52 +0000
-Message-ID: <454041.merged.1761027532@nixpkgs.nixlore.dev>
-In-Reply-To: <454041@nixpkgs.nixlore.dev>
-References: <454041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.74.0 -> 0.75.0
+Date: Tue, 21 Oct 2025 06:25:21 +0000
+Message-ID: <453974.r3358900463@nixpkgs.nixlore.dev>
+In-Reply-To: <453974@nixpkgs.nixlore.dev>
+References: <453974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454041
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453974#pullrequestreview-3358900463
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c05385ba263be9f396ac8274af4eaa15d6f619e6.
+Approved.
+
+microdnf is broken due to cmake 4 on master.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
