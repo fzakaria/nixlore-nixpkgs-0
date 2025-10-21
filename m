@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpmalloc: init at 1.4.5
-Date: Tue, 21 Oct 2025 16:19:20 +0000
-Message-ID: <451140.rc2448933512@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 16:35:35 +0000
+Message-ID: <451140.rc2448979924@nixpkgs.nixlore.dev>
 In-Reply-To: <451140.rc2448831286@nixpkgs.nixlore.dev>
 References: <451140@nixpkgs.nixlore.dev> <451140.rc2448831286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451140#discussion_r2448933512
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451140#discussion_r2448979924
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        throw "unsupported compiler"
 > +    )
 
-It should be an empty string. I know it's a common pattern but I think it's a bad one.
+I am unsure how that makes debugging easier
