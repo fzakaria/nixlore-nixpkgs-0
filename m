@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: add missing test input
-Date: Tue, 21 Oct 2025 07:33:53 +0000
-Message-ID: <453163.closed.1761032033@nixpkgs.nixlore.dev>
-In-Reply-To: <453163@nixpkgs.nixlore.dev>
-References: <453163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboostWithCuda: 3.0.5 -> 3.4.2
+Date: Tue, 21 Oct 2025 14:21:28 +0000
+Message-ID: <453110.c3426939577@nixpkgs.nixlore.dev>
+In-Reply-To: <453110@nixpkgs.nixlore.dev>
+References: <453110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453163
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453110#issuecomment-3426939577
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build xgboost
