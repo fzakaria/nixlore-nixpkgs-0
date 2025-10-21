@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Quipyowert2" <Quipyowert2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-10-07
-Date: Tue, 21 Oct 2025 07:20:05 +0000
-Message-ID: <449539.merged.1761031205@nixpkgs.nixlore.dev>
-In-Reply-To: <449539@nixpkgs.nixlore.dev>
-References: <449539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash: 0.5.12 -> 0.5.13
+Date: Tue, 21 Oct 2025 09:50:55 +0000
+Message-ID: <449338.c3425699355@nixpkgs.nixlore.dev>
+In-Reply-To: <449338@nixpkgs.nixlore.dev>
+References: <449338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449539
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449338#issuecomment-3425699355
+X-GitHub-Login: Quipyowert2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a91dd3189a51bbb5c7239e5790a947f9f31cb2d1.
+I guess I'll close this since this PR is outdated now – https://github.com/NixOS/nixpkgs/pull/446025 updated Dash to a newer version than in this PR.
