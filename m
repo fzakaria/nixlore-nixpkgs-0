@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsboat: fix build on darwin, use mkDerivation/cargoSetupHook
-Date: Tue, 21 Oct 2025 20:28:15 +0000
-Message-ID: <449525.r3362596970@nixpkgs.nixlore.dev>
-In-Reply-To: <449525@nixpkgs.nixlore.dev>
-References: <449525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gerrit: Enable RemoveIPC hardening in service config
+Date: Tue, 21 Oct 2025 20:36:46 +0000
+Message-ID: <449210.c3429467880@nixpkgs.nixlore.dev>
+In-Reply-To: <449210@nixpkgs.nixlore.dev>
+References: <449210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449525#pullrequestreview-3362596970
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449210#issuecomment-3429467880
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+@ofborg test gerrit
