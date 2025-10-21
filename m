@@ -1,35 +1,89 @@
-From: "K900" <me@0upti.me>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtdeclarative: backport fix for another common crash
-Date: Tue, 21 Oct 2025 07:45:00 +0000
-Message-ID: <454121.patch.d08e570bb45d@nixpkgs.nixlore.dev>
-In-Reply-To: <454121@nixpkgs.nixlore.dev>
-References: <454121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 7.0 -> 9.1
+Date: Tue, 21 Oct 2025 07:46:49 +0000
+Message-ID: <454109.c3425234833@nixpkgs.nixlore.dev>
+In-Reply-To: <454109@nixpkgs.nixlore.dev>
+References: <454109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454121/commits/d08e570bb45d396671aa0b6ff554bd2a3831bdd8
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454109#issuecomment-3425234833
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qt-6/modules/qtdeclarative/default.nix        | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-index 5578dc8a8236..91671df7294b 100644
---- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-@@ -42,6 +42,12 @@ qtModule {
-       url = "https://invent.kde.org/qt/qt/qtdeclarative/-/commit/2b7f93da38d41ffaeb5322a7dca40ec26fc091a1.diff";
-       hash = "sha256-AOXey18lJlswpZ8tpTTZeFb0VE9k1louXy8TPPGNiA4=";
-     })
-+    # Fix another common crash
-+    # https://bugreports.qt.io/browse/QTBUG-139626
-+    (fetchpatch {
-+      url = "https://invent.kde.org/qt/qt/qtdeclarative/-/commit/0de0b0ffdb44d73c605e20f00934dfb44bdf7ad9.diff";
-+      hash = "sha256-DCoaSxH1MgywGXmmK21LLzCBi2KAmJIv5YKpFS6nw7M=";
-+    })
-   ];
- 
-   cmakeFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454109`
+
+Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/18676289510
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- veridian
+
+  :white_check_mark: 1 package built:
+
+- sv-lang
+
+---
+
+Error logs: `x86_64-linux`
+
+veridian
+<pre>
+  --- stderr
+  CMake Error at CMakeLists.txt:9 (find_package):
+    Could not find a configuration file for package &quot;slang&quot; that is compatible
+    with requested version &quot;7.0&quot;.
+
+    The following configuration files were considered but not accepted:
+
+      /nix/store/ggck5awrzs30in7ivn27gnpb7731k1qr-sv-lang-9.1/lib/cmake/slang/slangConfig.cmake, version: 9.1.0
+
+  thread &#x27;main&#x27; panicked at /build/veridian-0-unstable-2024-12-25-vendor/cmake-0.1.50/src/lib.rs:1098:5:
+
+  command did not execute successfully, got: exit status: 1
+
+  build script failed, must exit now
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...</pre>
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- veridian
+
+  :white_check_mark: 1 package built:
+
+- sv-lang
+
+---
+
+Error logs: `aarch64-linux`
+
+veridian
+<pre>
+  --- stderr
+  CMake Error at CMakeLists.txt:9 (find_package):
+    Could not find a configuration file for package &quot;slang&quot; that is compatible
+    with requested version &quot;7.0&quot;.
+
+    The following configuration files were considered but not accepted:
+
+      /nix/store/ccql01xp7g5hfsi4bxx51gyv1dbjbnl4-sv-lang-9.1/lib/cmake/slang/slangConfig.cmake, version: 9.1.0
+
+  thread &#x27;main&#x27; panicked at /build/veridian-0-unstable-2024-12-25-vendor/cmake-0.1.50/src/lib.rs:1098:5:
+
+  command did not execute successfully, got: exit status: 1
+
+  build script failed, must exit now
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...</pre>
