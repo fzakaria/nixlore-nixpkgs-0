@@ -1,17 +1,31 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
-Date: Tue, 21 Oct 2025 18:19:50 +0000
-Message-ID: <445238.c3428611835@nixpkgs.nixlore.dev>
-In-Reply-To: <445238@nixpkgs.nixlore.dev>
-References: <445238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] idris2: Move to by-name, clean-up, add `withPackages` helper, make unwrapped compiler
+Date: Tue, 21 Oct 2025 22:49:43 +0000
+Message-ID: <445120.c3429840767@nixpkgs.nixlore.dev>
+In-Reply-To: <445120@nixpkgs.nixlore.dev>
+References: <445120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#issuecomment-3428611835
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120#issuecomment-3429840767
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frontear @h7x4 this is ready for review now :)
+## `nixpkgs-review` result
 
-I have not been able to come up with a good solution for adding the custom  `about.md`, so that's (to my knowledge) the only thing not working right now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445120`
+Commit: `159c2cb8941ff709a9a674f4fb321f3d16426c81`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- idris2
+- idris2Packages.idris2Api
+- idris2Packages.idris2Lsp
+- idris2Packages.pack
+- nixpkgs-manual
