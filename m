@@ -1,35 +1,83 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.ecdsa: mark insecure
-Date: Tue, 21 Oct 2025 20:58:25 +0000
-Message-ID: <454346.patch.f88a462a4478@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.scapy: use optional-dependencies
+Date: Tue, 21 Oct 2025 20:58:26 +0000
+Message-ID: <454346.patch.a33f37292c71@nixpkgs.nixlore.dev>
 In-Reply-To: <454346@nixpkgs.nixlore.dev>
 References: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/f88a462a447841201f7b7639112263fdce3d3ee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/a33f37292c71051f683283af27a35c891d7aafa1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Packages like graphviz, imagemagick, and texliveBasic don't belong in
+propagatedBuildInputs. If needed, the path to their executables should
+be hardcoded using a patch instead.
 ---
- pkgs/development/python-modules/ecdsa/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/scapy/default.nix          | 35 +++++--------------
+ 1 file changed, 9 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
-index 11fb0ac08cc4..62524edf4f01 100644
---- a/pkgs/development/python-modules/ecdsa/default.nix
-+++ b/pkgs/development/python-modules/ecdsa/default.nix
-@@ -24,5 +24,12 @@ buildPythonPackage rec {
-     description = "ECDSA cryptographic signature library";
-     homepage = "https://github.com/warner/python-ecdsa";
-     license = licenses.mit;
-+    knownVulnerabilities = [
-+      # "I don't want people to use this library in production environments.
-+      # It's a teaching tool, it's a testing tool, it's absolutely not an
-+      # production grade implementation."
-+      # https://github.com/tlsfuzzer/python-ecdsa/issues/330
-+      "CVE-2024-23342"
+diff --git a/pkgs/development/python-modules/scapy/default.nix b/pkgs/development/python-modules/scapy/default.nix
+index 5c457b80a29c..e554dd9df25a 100644
+--- a/pkgs/development/python-modules/scapy/default.nix
++++ b/pkgs/development/python-modules/scapy/default.nix
+@@ -4,25 +4,15 @@
+   stdenv,
+   lib,
+   isPyPy,
+-  pycrypto,
+-  ecdsa, # TODO
+   mock,
+   python-can,
+   brotli,
+-  withOptionalDeps ? true,
+-  tcpdump,
+   ipython,
+-  withCryptography ? true,
+   cryptography,
+   withVoipSupport ? true,
+   sox,
+-  withPlottingSupport ? true,
+   matplotlib,
+-  withGraphicsSupport ? false,
+   pyx,
+-  texliveBasic,
+-  graphviz,
+-  imagemagick,
+   withManufDb ? false,
+   wireshark,
+   libpcap,
+@@ -63,22 +53,15 @@ buildPythonPackage rec {
+ 
+   buildInputs = lib.optional withVoipSupport sox;
+ 
+-  propagatedBuildInputs = [
+-    pycrypto
+-    ecdsa
+-  ]
+-  ++ lib.optionals withOptionalDeps [
+-    tcpdump
+-    ipython
+-  ]
+-  ++ lib.optional withCryptography cryptography
+-  ++ lib.optional withPlottingSupport matplotlib
+-  ++ lib.optionals withGraphicsSupport [
+-    pyx
+-    texliveBasic
+-    graphviz
+-    imagemagick
+-  ];
++  optional-dependencies = {
++    all = [
++      cryptography
++      ipython
++      matplotlib
++      pyx
 +    ];
-   };
- }
++    cli = [ ipython ];
++  };
+ 
+   # Running the tests seems too complicated:
+   doCheck = false;
