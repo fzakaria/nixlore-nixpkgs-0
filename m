@@ -1,57 +1,50 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.maestral, maestral-qt: 1.9.4 -> 1.9.5
-Date: Tue, 21 Oct 2025 15:45:39 +0000
-Message-ID: <454245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.maestral: 1.9.4 -> 1.9.5
+Date: Tue, 21 Oct 2025 15:45:40 +0000
+Message-ID: <454245.patch.78f1706789d5@nixpkgs.nixlore.dev>
+In-Reply-To: <454245@nixpkgs.nixlore.dev>
+References: <454245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454245/commits/78f1706789d5441b3ed8454918c915bd26b3bad1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/samschott/maestral/releases/tag/v1.9.5
-
-Needs click >= 8.2 which has now landed on master.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/maestral/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454245
-base-commit: c0df53a387e55cc22d9b444c45597ef42f6606a5
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index 78ddcc7d8d51..de2b186f348c 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -31,16 +31,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "maestral";
+-  version = "1.9.4";
++  version = "1.9.5";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "SamSchott";
+     repo = "maestral";
+     tag = "v${version}";
+-    hash = "sha256-akh0COltpUU4Z4kfubg6A7k6W8ICoqVYkmFpMkTC8H8=";
++    hash = "sha256-xFSnJPKTAPXYa4FuqkFF5gLzGZ9TltNVDhyBnswiut4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -51,7 +51,6 @@ buildPythonPackage rec {
+     dbus-python
+     dropbox
+     fasteners
+-    importlib-metadata
+     keyring
+     keyrings-alt
+     packaging
