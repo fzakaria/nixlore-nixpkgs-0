@@ -1,10 +1,12 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 0.15.8 -> 0.15.10
-Date: Tue, 21 Oct 2025 11:00:05 +0000
-Message-ID: <454170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 0.15.8 -> 0.15.10
+Date: Tue, 21 Oct 2025 11:00:06 +0000
+Message-ID: <454170.patch.9ac9b3e391e0@nixpkgs.nixlore.dev>
+In-Reply-To: <454170@nixpkgs.nixlore.dev>
+References: <454170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454170/commits/9ac9b3e391e05158745775782931b934a8229f2d
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,47 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/sst/opencode/releases/tag/v0.15.9
 https://github.com/sst/opencode/releases/tag/v0.15.10
-
-Resolves #454111
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opencode/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454170
-base-commit: 74ad36b5befd11dac791d24b6f2aa185ce888230
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 4f303a9d42d0..1d38172673f5 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -22,12 +22,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.15.8";
++  version = "0.15.10";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6brfh6yTFGnhUo9kZ5VAcC1whhMPJYYwVIT7j6g+wkw=";
++    hash = "sha256-aP0CLHfuF21GXIvBTgs8RWpcCXOwy1oPW2P8jEU/4u4=";
+   };
+ 
+   tui = buildGoModule {
+@@ -111,10 +111,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHash =
+       {
+-        x86_64-linux = "sha256-EfH8fBgP0zsKVu26BxFq1NCwWLG6vlOhDD/WQ7152hA=";
+-        aarch64-linux = "sha256-Bwwe9PTYwEJvTLhB2+6yzC4pB2/1J/JGI8S1TSrdOuM=";
+-        x86_64-darwin = "sha256-TBSBpuPE+V7oanEMW6F8PvCZSLqIokibsyO1NtbLQnM=";
+-        aarch64-darwin = "sha256-+wUulok3OdJ0YewuyOkv5zbiC+3QzhokfT3aCdL5akk=";
++        x86_64-linux = "sha256-iJbflfKwDwKrJQgy5jxrEhkyCie2hsEMmiLf2btE60E=";
++        aarch64-linux = "sha256-wQ+ToXRi+l24WM24PHGCw6acD9cvLDldOv9WvOzHYGU=";
++        x86_64-darwin = "sha256-DyvteSN+mEFZojH8mY4LNQE2C6lCWwrIVbJUFn4lAh0=";
++        aarch64-darwin = "sha256-oICPefgikykFWNDlxCXH4tILdjv4NytgQdejdQBeQ+A=";
+       }
+       .${stdenv.hostPlatform.system};
+     outputHashAlgo = "sha256";
