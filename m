@@ -1,36 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmdstan: 2.36.0 -> 2.37.0
-Date: Tue, 21 Oct 2025 07:27:16 +0000
-Message-ID: <439670.c3425151811@nixpkgs.nixlore.dev>
-In-Reply-To: <439670@nixpkgs.nixlore.dev>
-References: <439670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: 0.106.1 -> 0.108.0
+Date: Tue, 21 Oct 2025 10:51:58 +0000
+Message-ID: <439792.c3425934460@nixpkgs.nixlore.dev>
+In-Reply-To: <439792@nixpkgs.nixlore.dev>
+References: <439792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670#issuecomment-3425151811
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439792#issuecomment-3425934460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439670`
-Commit: `48f009e15b0f93f6dcb39e11ce2ab02580f92f94`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- cmdstan
-- python312Packages.cmdstanpy
-- python312Packages.cmdstanpy.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.cmdstanpy
-- python313Packages.cmdstanpy.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
-- stanc
+The diff for the temporary merge commit 1dc25efde29cda859e5ccd7c668c7678827b20e2 is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
