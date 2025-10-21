@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli-pac: 0.38.0 -> 0.39.0
-Date: Tue, 21 Oct 2025 06:42:53 +0000
-Message-ID: <454101.patch.f9f9399c63ec@nixpkgs.nixlore.dev>
-In-Reply-To: <454101@nixpkgs.nixlore.dev>
-References: <454101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vecstore: init at 0.1.0-unstable-2026-09-01
+Date: Tue, 21 Oct 2025 06:46:28 +0000
+Message-ID: <454087.c3424967674@nixpkgs.nixlore.dev>
+In-Reply-To: <454087@nixpkgs.nixlore.dev>
+References: <454087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454101/commits/f9f9399c63ec810a7527aed020a8f061a858375c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087#issuecomment-3424967674
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tektoncd-cli-pac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Regarding nixfmt formatting: I don't currently have Nix installed locally, so I wasn't able to run nixfmt. Would you be able to help with the formatting, or should I install Nix and format it myself in a follow-up commit?
 
-diff --git a/pkgs/by-name/te/tektoncd-cli-pac/package.nix b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-index 718643366ae2..22ace41e9b2f 100644
---- a/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-@@ -10,13 +10,13 @@
+```diff
+diff --git i/pkgs/by-name/ve/vecstore/package.nix w/pkgs/by-name/ve/vecstore/package.nix
+index bbc1e9f31cc1..7709561eabb2 100644
+--- i/pkgs/by-name/ve/vecstore/package.nix
++++ w/pkgs/by-name/ve/vecstore/package.nix
+@@ -1,10 +1,11 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, protobuf
+-, stdenv
+-, darwin
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  protobuf,
++  stdenv,
++  darwin,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "tektoncd-cli-pac";
--  version = "0.38.0";
-+  version = "0.39.0";
+ rustPlatform.buildRustPackage rec {
+@@ -33,7 +34,10 @@ rustPlatform.buildRustPackage rec {
+   buildFeatures = [ "server" ];
  
-   src = fetchFromGitHub {
-     owner = "openshift-pipelines";
-     repo = "pipelines-as-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ti2IVI6ECXOhSxeeW7ufD1XjsOtr1R2J5Beq/ADRHaA=";
-+    hash = "sha256-39jVFnLEUQHakVcSkrjrTRANp6D8FAoy+kIGi/QL5gk=";
-   };
+   # Build only the server binary
+-  cargoBuildFlags = [ "--bin" "vecstore-server" ];
++  cargoBuildFlags = [
++    "--bin"
++    "vecstore-server"
++  ];
  
-   vendorHash = null;
+   meta = with lib; {
+     description = "High-performance embeddable vector database (100/100 feature matrix vs competitors) - HNSW, hybrid search, multi-language, production-ready";
+```
