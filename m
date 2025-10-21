@@ -1,42 +1,28 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.beancount: disable broken tests on Darwin
-Date: Tue, 21 Oct 2025 23:18:49 +0000
-Message-ID: <454388.patch.3c738597b91a@nixpkgs.nixlore.dev>
-In-Reply-To: <454388@nixpkgs.nixlore.dev>
-References: <454388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.fcitx5-qt: fix build for Qt 6.10
+Date: Tue, 21 Oct 2025 23:20:06 +0000
+Message-ID: <454184.rc2449951661@nixpkgs.nixlore.dev>
+In-Reply-To: <454184.patch.b208b07fd098@nixpkgs.nixlore.dev>
+References: <454184@nixpkgs.nixlore.dev> <454184.patch.b208b07fd098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454388/commits/3c738597b91ac7a90ed3c996082d98b825d63c8b
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454184#discussion_r2449951661
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beancount/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+> @@ -25,6 +26,22 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-JhmaAAJ1fevCPItVnneUCAalnDDaCjjkAl9QRhSkBk4=";
+>    };
+>  
+> +  patches = [
+> +    # TODO: remove on next release
+> +    (fetchpatch2 {
+> +      url = "https://github.com/fcitx/fcitx5-qt/commit/46a07a85d191fd77a1efc39c8ed43d0cd87788d2.patch";
 
-diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index 90b763598e74..91afb6fe23ab 100644
---- a/pkgs/development/python-modules/beancount/default.nix
-+++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   bison,
-   buildPythonPackage,
-   click,
-@@ -51,6 +52,12 @@ buildPythonPackage rec {
-     mv beancount tests
-   '';
- 
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Cannot run the gpg-agent. If needed, implement as passthru tests.
-+    "test_read_encrypted_file"
-+    "test_include_encrypted"
-+  ];
-+
-   pythonImportsCheck = [ "beancount" ];
- 
-   meta = {
+```suggestion
+      url = "https://github.com/fcitx/fcitx5-qt/commit/46a07a85d191fd77a1efc39c8ed43d0cd87788d2.patch?full_index=1";
+```
+Same for the other patches, and double check if the hashes change.
