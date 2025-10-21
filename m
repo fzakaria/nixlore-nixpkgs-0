@@ -1,15 +1,18 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-10-14 -> 11.7-unstable-2025-10-20
-Date: Tue, 21 Oct 2025 11:26:38 +0000
-Message-ID: <454067.merged.1761045998@nixpkgs.nixlore.dev>
-In-Reply-To: <454067@nixpkgs.nixlore.dev>
-References: <454067@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: opencode 0.15.8 -> 0.15.10
+Date: Tue, 21 Oct 2025 11:48:12 +0000
+Message-ID: <454111.c3426196917@nixpkgs.nixlore.dev>
+In-Reply-To: <454111@nixpkgs.nixlore.dev>
+References: <454111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454067
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454111#issuecomment-3426196917
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4a5dd212019171d97edf917c4b06ae4d08dc2d9.
+> @MisileLab You might find this useful: https://github.com/numtide/nix-ai-tools automatically updates its packages daily, so you'll always have the latest versions.
+
+
+Thanks!
