@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrome-pak-customizer: fix build with cmake4
-Date: Tue, 21 Oct 2025 19:18:16 +0000
-Message-ID: <454129.merged.1761074296@nixpkgs.nixlore.dev>
-In-Reply-To: <454129@nixpkgs.nixlore.dev>
-References: <454129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2025.10.13.00 -> 2025.10.20.00
+Date: Tue, 21 Oct 2025 19:20:23 +0000
+Message-ID: <454137.merged.1761074423@nixpkgs.nixlore.dev>
+In-Reply-To: <454137@nixpkgs.nixlore.dev>
+References: <454137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454129
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454137
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 848f20458ca7a24f6ed4ae482813a7f7d7a7401e.
+Merged into master as de0874b8bd108f0b0e20fd5694b2b667d1879db6.
