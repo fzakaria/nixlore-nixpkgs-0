@@ -1,83 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.scapy: use optional-dependencies
-Date: Tue, 21 Oct 2025 20:58:26 +0000
-Message-ID: <454346.patch.a33f37292c71@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] duplicity: clean up dependencies
+Date: Tue, 21 Oct 2025 20:58:27 +0000
+Message-ID: <454346.patch.b16459bfd1df@nixpkgs.nixlore.dev>
 In-Reply-To: <454346@nixpkgs.nixlore.dev>
 References: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/a33f37292c71051f683283af27a35c891d7aafa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/b16459bfd1df53ddf26d22fe4fd07ea52ac7a5c9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages like graphviz, imagemagick, and texliveBasic don't belong in
-propagatedBuildInputs. If needed, the path to their executables should
-be hardcoded using a patch instead.
 ---
- .../python-modules/scapy/default.nix          | 35 +++++--------------
- 1 file changed, 9 insertions(+), 26 deletions(-)
+ pkgs/by-name/du/duplicity/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scapy/default.nix b/pkgs/development/python-modules/scapy/default.nix
-index 5c457b80a29c..e554dd9df25a 100644
---- a/pkgs/development/python-modules/scapy/default.nix
-+++ b/pkgs/development/python-modules/scapy/default.nix
-@@ -4,25 +4,15 @@
-   stdenv,
-   lib,
-   isPyPy,
--  pycrypto,
--  ecdsa, # TODO
-   mock,
-   python-can,
-   brotli,
--  withOptionalDeps ? true,
--  tcpdump,
-   ipython,
--  withCryptography ? true,
-   cryptography,
-   withVoipSupport ? true,
-   sox,
--  withPlottingSupport ? true,
-   matplotlib,
--  withGraphicsSupport ? false,
-   pyx,
--  texliveBasic,
--  graphviz,
--  imagemagick,
-   withManufDb ? false,
-   wireshark,
-   libpcap,
-@@ -63,22 +53,15 @@ buildPythonPackage rec {
- 
-   buildInputs = lib.optional withVoipSupport sox;
- 
--  propagatedBuildInputs = [
--    pycrypto
--    ecdsa
--  ]
--  ++ lib.optionals withOptionalDeps [
--    tcpdump
--    ipython
--  ]
--  ++ lib.optional withCryptography cryptography
--  ++ lib.optional withPlottingSupport matplotlib
--  ++ lib.optionals withGraphicsSupport [
--    pyx
--    texliveBasic
--    graphviz
--    imagemagick
--  ];
-+  optional-dependencies = {
-+    all = [
-+      cryptography
-+      ipython
-+      matplotlib
-+      pyx
-+    ];
-+    cli = [ ipython ];
-+  };
- 
-   # Running the tests seems too complicated:
-   doCheck = false;
+diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
+index 161efe0f35ee..42907aa7d1a4 100644
+--- a/pkgs/by-name/du/duplicity/package.nix
++++ b/pkgs/by-name/du/duplicity/package.nix
+@@ -80,16 +80,10 @@ let
+       [
+         b2sdk
+         boto3
+-        cffi
+-        cryptography
+-        ecdsa
+         idna
+         pygobject3
+         fasteners
+-        lockfile
+         paramiko
+-        pyasn1
+-        pycrypto
+         # Currently marked as broken.
+         # pydrive2
+       ]
