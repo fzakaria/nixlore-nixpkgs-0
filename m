@@ -1,42 +1,17 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.9.4 -> 0.9.5
-Date: Tue, 21 Oct 2025 19:07:40 +0000
-Message-ID: <454303.patch.47f6f194cc7f@nixpkgs.nixlore.dev>
-In-Reply-To: <454303@nixpkgs.nixlore.dev>
-References: <454303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blint: 3.0.1 -> 3.0.2
+Date: Tue, 21 Oct 2025 19:08:14 +0000
+Message-ID: <454257.r3362317494@nixpkgs.nixlore.dev>
+In-Reply-To: <454257@nixpkgs.nixlore.dev>
+References: <454257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454303/commits/47f6f194cc7f29d3a5aad3d9aa976b8798d5ed15
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454257#pullrequestreview-3362317494
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 30abf2f91dbc..51b50cafc036 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-EbLmE+Pwe/LASWIPDRlxvu7k1HCQyYfq5eAwrVoXSXQ=";
-+    hash = "sha256-Js62zaO44/gXCCwji4LmlyO62zI96CFhnfnYqgI2p+U=";
-   };
- 
--  cargoHash = "sha256-/MD3D2s+JXIg3J5eErRnknszd7xj89APhjFSApqAE5Q=";
-+  cargoHash = "sha256-TadS0YrZV5psCcGiu21w55nQhlzU+gXZPmFCAONLbXE=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
