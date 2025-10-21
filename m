@@ -1,17 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: 2.0.1 -> 2.0.2
-Date: Tue, 21 Oct 2025 11:49:52 +0000
-Message-ID: <448554.r3360188276@nixpkgs.nixlore.dev>
-In-Reply-To: <448554@nixpkgs.nixlore.dev>
-References: <448554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-todotxt: init at 2024-01-15
+Date: Tue, 21 Oct 2025 12:24:08 +0000
+Message-ID: <448345.c3426332070@nixpkgs.nixlore.dev>
+In-Reply-To: <448345@nixpkgs.nixlore.dev>
+References: <448345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448554#pullrequestreview-3360188276
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448345#issuecomment-3426332070
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5969
