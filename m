@@ -1,37 +1,53 @@
-From: "sadorowo" <me@sador.me>
+From: "savalet" <savalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fix: add missing lib.escapeShellArg
-Date: Tue, 21 Oct 2025 15:21:32 +0000
-Message-ID: <454234.patch.2af71e09587d@nixpkgs.nixlore.dev>
-In-Reply-To: <454234@nixpkgs.nixlore.dev>
-References: <454234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] winbox4: 4.0beta33 -> 4.0beta35
+Date: Tue, 21 Oct 2025 15:21:35 +0000
+Message-ID: <454235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454234/commits/2af71e09587da8aeb056c6ddc2640712b6128b22
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454235
+X-GitHub-Login: savalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63da2caa10ec7ddbe3775b8db6fe826af0193489)
----
- nixos/modules/services/web-apps/invidious.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-index 4ec772c82346..f05530a75e16 100644
---- a/nixos/modules/services/web-apps/invidious.nix
-+++ b/nixos/modules/services/web-apps/invidious.nix
-@@ -82,11 +82,11 @@ let
-     ''
-     # optional extra settings file
-     + lib.optionalString (cfg.extraSettingsFile != null) ''
--      configParts+=("$(< ${cfg.extraSettingsFile})")
-+      configParts+=("$(< ${lib.escapeShellArg cfg.extraSettingsFile})")
-     ''
-     # explicitly specified hmac key file
-     + lib.optionalString (cfg.hmacKeyFile != null) ''
--      configParts+=("$(< ${cfg.hmacKeyFile})")
-+      configParts+=("$(< ${lib.escapeShellArg cfg.hmacKeyFile})")
-     ''
-     # configure threads for secondary instances
-     + lib.optionalString (scaleIndex > 0) ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454235
+base-commit: 4bf0692068dd4843a97d04856e1cce80b5451c22
