@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/traefik: Change LimitNPROC to TasksMax
-Date: Tue, 21 Oct 2025 00:23:15 +0000
-Message-ID: <440693.reopened.1761006195@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 02:33:20 +0000
+Message-ID: <440693.merged.1761014000@nixpkgs.nixlore.dev>
 In-Reply-To: <440693@nixpkgs.nixlore.dev>
 References: <440693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440693
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into wip-traefik-plugins as .
