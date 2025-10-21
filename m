@@ -1,27 +1,20 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/facter: add core library and system detection
-Date: Tue, 21 Oct 2025 15:57:14 +0000
-Message-ID: <454237.rc2448864661@nixpkgs.nixlore.dev>
-In-Reply-To: <454237.rc2448774982@nixpkgs.nixlore.dev>
-References: <454237@nixpkgs.nixlore.dev> <454237.rc2448774982@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 15:58:50 +0000
+Message-ID: <454237.c3427404639@nixpkgs.nixlore.dev>
+In-Reply-To: <454237@nixpkgs.nixlore.dev>
+References: <454237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454237#discussion_r2448864661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454237#issuecomment-3427404639
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/system.nix b/nixos/modules/hardware/facter/system.nix
-> @@ -0,0 +1,13 @@
-> [...]
-> +  config,
-> +  options,
-> +  lib,
-> +  ...
-> +}:
-> +{
-> +  nixpkgs = lib.mkIf (!options.nixpkgs.pkgs.isDefined) {
-> +    hostPlatform = lib.mkIf (config.hardware.facter.report.system or null != null) (
+Tested with:
 
-Fixed it.
+```
+$ nix-build --eval-system aarch64-linux -A nixos-facter.tests
+$ nix-build --eval-system x86_64-linux -A nixos-facter.tests
+```
