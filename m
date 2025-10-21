@@ -1,15 +1,28 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.54.0 -> 1.55.0
-Date: Tue, 21 Oct 2025 19:02:27 +0000
-Message-ID: <454215.c3428926934@nixpkgs.nixlore.dev>
-In-Reply-To: <454215@nixpkgs.nixlore.dev>
-References: <454215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seagoat: disable broken tests under click 8.2.0
+Date: Tue, 21 Oct 2025 19:02:34 +0000
+Message-ID: <454297.c3428927557@nixpkgs.nixlore.dev>
+In-Reply-To: <454297@nixpkgs.nixlore.dev>
+References: <454297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454215#issuecomment-3428926934
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454297#issuecomment-3428927557
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454297`
+Commit: `7bf4f2e930456a452dcbf004ca5baa004e0c5089`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- seagoat
+- seagoat.dist
