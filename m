@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speedscope: 1.23.1 -> 1.24.0
-Date: Tue, 21 Oct 2025 02:21:55 +0000
-Message-ID: <454068.patch.7cb33540161f@nixpkgs.nixlore.dev>
-In-Reply-To: <454068@nixpkgs.nixlore.dev>
-References: <454068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfann: 2.2.0 -> 2.2.0-unstable-2025-10-13
+Date: Tue, 21 Oct 2025 02:26:39 +0000
+Message-ID: <454066.c3424424294@nixpkgs.nixlore.dev>
+In-Reply-To: <454066@nixpkgs.nixlore.dev>
+References: <454066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454068/commits/7cb33540161f47f2a252f413cc058a62263ee353
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454066#issuecomment-3424424294
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/speedscope/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/speedscope/package.nix b/pkgs/by-name/sp/speedscope/package.nix
-index 4c75e2e21633..cfa8807566e7 100644
---- a/pkgs/by-name/sp/speedscope/package.nix
-+++ b/pkgs/by-name/sp/speedscope/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage rec {
-   pname = "speedscope";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "jlfwong";
-     repo = "speedscope";
-     tag = "v${version}";
--    hash = "sha256-PIyx4ceihTSLRDP5MW3n6edtYNFOnx8Uo7qUWW7LTs8=";
-+    hash = "sha256-QL+Hm3ujfZeKHMoNgQdxYStgWOIbxjDmXMHKnWddTfs=";
- 
-     # scripts/prepack.sh wants to extract the git commit from .git
-     # We don't want to keep .git for reproducibility reasons, so save the commit
-@@ -25,7 +25,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-xpFrkKAaFbVE1zJ/haibQte4HjUWmeBR8BVjZuSoyjI=";
-+  npmDepsHash = "sha256-MgCIiVeq9w5XRPIsZ/9AbZpVwRQdzZgK7VC5Gl7cn78=";
- 
-   patches = [
-     ./fix-shebang.patch
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454066`
+Commit: [`d50ec10adb240bb32a11239143c9e827701aa986`](https://github.com/NixOS/nixpkgs/commit/d50ec10adb240bb32a11239143c9e827701aa986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d50ec10adb240bb32a11239143c9e827701aa986..pull/454066/head))
+Merge: [`5f01f0a41f6ef11295dedf7ab0d77b2376a24faa`](https://github.com/NixOS/nixpkgs/commit/5f01f0a41f6ef11295dedf7ab0d77b2376a24faa)
+
+Logs: https://github.com/andrewzah/nixpkgs-review-gha/actions/runs/18670694650
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libfann
+- libfann.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libfann
+- libfann.dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- libfann
+- libfann.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- libfann
+- libfann.dev
