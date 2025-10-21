@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test failure: opensshTest
-Date: Tue, 21 Oct 2025 07:25:04 +0000
-Message-ID: <453782.c3425142267@nixpkgs.nixlore.dev>
-In-Reply-To: <453782@nixpkgs.nixlore.dev>
-References: <453782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.208.5 -> 0.208.6
+Date: Tue, 21 Oct 2025 07:27:09 +0000
+Message-ID: <454055.merged.1761031629@nixpkgs.nixlore.dev>
+In-Reply-To: <454055@nixpkgs.nixlore.dev>
+References: <454055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453782#issuecomment-3425142267
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454055
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it is a fairly infrequently used feature... obviously not worth hard blocking staging. Have close to 400 builds before I can say for sure anyway because tpm2-pkcs11 is fairly low in the tree 😅
+Merged into master as 3b7d8ce9f99115870bb4fb3e45ba616cb85f07a6.
