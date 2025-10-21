@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: remove dependency on ksh
-Date: Tue, 21 Oct 2025 18:03:34 +0000
-Message-ID: <453514.r3362052916@nixpkgs.nixlore.dev>
-In-Reply-To: <453514@nixpkgs.nixlore.dev>
-References: <453514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: 2.7.0 -> 2.7.1
+Date: Tue, 21 Oct 2025 18:19:01 +0000
+Message-ID: <453292.r3362116435@nixpkgs.nixlore.dev>
+In-Reply-To: <453292@nixpkgs.nixlore.dev>
+References: <453292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453514#pullrequestreview-3362052916
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453292#pullrequestreview-3362116435
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-An optional check input, no objections in https://github.com/NixOS/nixpkgs/issues/453415.
-Seems simple enough then.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Reviewed-by: TheArcaneBrony <TheArcaneBrony@users.noreply.github.com>
