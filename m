@@ -1,34 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5-blosc: fix build with cmake4
-Date: Tue, 21 Oct 2025 13:00:19 +0000
-Message-ID: <454196.patch.4b0ac4b4f13b@nixpkgs.nixlore.dev>
-In-Reply-To: <454196@nixpkgs.nixlore.dev>
-References: <454196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grip-search: fix build with cmake4
+Date: Tue, 21 Oct 2025 13:03:45 +0000
+Message-ID: <454193.c3426525898@nixpkgs.nixlore.dev>
+In-Reply-To: <454193@nixpkgs.nixlore.dev>
+References: <454193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454196/commits/4b0ac4b4f13b6d99476dd7d8cf3284c73bb94cc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454193#issuecomment-3426525898
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdf5-blosc/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hd/hdf5-blosc/package.nix b/pkgs/by-name/hd/hdf5-blosc/package.nix
-index d0eb807a72a3..323a57698210 100644
---- a/pkgs/by-name/hd/hdf5-blosc/package.nix
-+++ b/pkgs/by-name/hd/hdf5-blosc/package.nix
-@@ -43,6 +43,11 @@ stdenv.mkDerivation rec {
-     "-DBUILD_TESTS=ON"
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8.10)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   postInstall = ''
-     mkdir -p $out/lib/pkgconfig
-     substituteAll ${./blosc_filter.pc.in} $out/lib/pkgconfig/blosc_filter.pc
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454193`
+Commit: [`235f38852d9dff2971eebf5b5dd521e36a7b8de5`](https://github.com/NixOS/nixpkgs/commit/235f38852d9dff2971eebf5b5dd521e36a7b8de5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/235f38852d9dff2971eebf5b5dd521e36a7b8de5..pull/454193/head))
+Merge: [`712b483ff6fd7f6f33c9b33dd6909a0662c78d0d`](https://github.com/NixOS/nixpkgs/commit/712b483ff6fd7f6f33c9b33dd6909a0662c78d0d)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18684464655
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grip-search
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grip-search
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- grip-search
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- grip-search
