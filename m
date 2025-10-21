@@ -1,229 +1,400 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/32] ladspa{H,-sdk}: modernize, move to by-name/
-Date: Tue, 21 Oct 2025 00:10:44 +0000
-Message-ID: <454032.patch.343db01d3188@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/32] espeak-ng: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:45 +0000
+Message-ID: <454032.patch.5376c4415b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/343db01d3188f6e0de3c822033fa25c8e7e34696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/5376c4415b7bc074deee332dc921160f73b8be72
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/ladspa-sdk/default.nix | 50 -------------------
- .../applications/audio/ladspa-sdk/ladspah.nix | 30 -----------
- pkgs/by-name/la/ladspa-sdk/package.nix        | 50 +++++++++++++++++++
- pkgs/by-name/la/ladspaH/package.nix           | 30 +++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 5 files changed, 80 insertions(+), 84 deletions(-)
- delete mode 100644 pkgs/applications/audio/ladspa-sdk/default.nix
- delete mode 100644 pkgs/applications/audio/ladspa-sdk/ladspah.nix
- create mode 100644 pkgs/by-name/la/ladspa-sdk/package.nix
- create mode 100644 pkgs/by-name/la/ladspaH/package.nix
+ pkgs/applications/audio/espeak-ng/default.nix | 142 ------------------
+ .../applications/audio/espeak-ng/mbrola.patch |  26 ----
+ pkgs/by-name/es/espeak-ng/mbrola.patch        |  26 ++++
+ pkgs/by-name/es/espeak-ng/package.nix         | 142 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   3 +-
+ 5 files changed, 169 insertions(+), 170 deletions(-)
+ delete mode 100644 pkgs/applications/audio/espeak-ng/default.nix
+ delete mode 100644 pkgs/applications/audio/espeak-ng/mbrola.patch
+ create mode 100644 pkgs/by-name/es/espeak-ng/mbrola.patch
+ create mode 100644 pkgs/by-name/es/espeak-ng/package.nix
 
-diff --git a/pkgs/applications/audio/ladspa-sdk/default.nix b/pkgs/applications/audio/ladspa-sdk/default.nix
+diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
 deleted file mode 100644
-index 0103db6a7422..000000000000
---- a/pkgs/applications/audio/ladspa-sdk/default.nix
+index 0afba656b601..000000000000
+--- a/pkgs/applications/audio/espeak-ng/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,142 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
+-  lib,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  replaceVars,
+-
+-  # build system
+-  autoconf,
+-  automake,
+-  cmake,
+-  libtool,
+-  makeWrapper,
+-  ninja,
+-  pkg-config,
+-  ronn,
+-  which,
+-
+-  # dependencies
+-  alsa-plugins,
+-  asyncSupport ? true,
+-  klattSupport ? true,
+-  mbrola,
+-  mbrolaSupport ? true,
+-  pcaudiolib,
+-  pcaudiolibSupport ? true,
+-  sonic,
+-  sonicSupport ? true,
+-  speechPlayerSupport ? true,
+-  ucdSupport ? false,
+-  buildPackages,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "ladspa-sdk";
--  version = "1.15";
--  src = fetchurl {
--    url = "https://www.ladspa.org/download/ladspa_sdk_${version}.tgz";
--    sha256 = "1vgx54cgsnc3ncl9qbgjbmq12c444xjafjkgr348h36j16draaa2";
+-let
+-  version = "1.52.0.1-unstable-2025-09-09";
+-
+-  src = fetchFromGitHub {
+-    owner = "espeak-ng";
+-    repo = "espeak-ng";
+-    rev = "0d451f8c1c6ae837418b823bd9c4cbc574ea9ff5";
+-    hash = "sha256-wpPi+YjSLhsEWfE3KEbL4A7o48qtz9fLRZ/u4xGOM2g=";
 -  };
 -
--  sourceRoot = "ladspa_sdk_${version}/src";
+-  ucd-tools = stdenv.mkDerivation {
+-    pname = "ucd-tools";
+-    inherit version src;
 -
--  strictDeps = true;
+-    sourceRoot = "${src.name}/src/ucd-tools";
 -
--  patchPhase = ''
--    sed -i 's@/usr/@$(out)/@g'  Makefile
--    substituteInPlace Makefile \
--      --replace /tmp/test.wav $NIX_BUILD_TOP/${sourceRoot}/test.wav
--  '';
+-    # fix compatibility with CMake (https://cmake.org/cmake/help/v4.0/policy/CMP0000.html)
+-    postPatch = ''
+-      echo 'cmake_minimum_required(VERSION 4.0)' >> CMakeLists.txt
+-    '';
 -
--  makeFlags = [
--    "CC=${stdenv.cc.targetPrefix}cc"
--    "CPP=${stdenv.cc.targetPrefix}c++"
+-    nativeBuildInputs = [ cmake ];
+-
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir $out
+-      cp -v libucd.a $out/
+-      runHook postInstall
+-    '';
+-  };
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "espeak-ng";
+-  inherit version src;
+-
+-  patches = [
+-    # https://github.com/espeak-ng/espeak-ng/pull/2274
+-    (fetchpatch {
+-      name = "libsonic.patch";
+-      url = "https://github.com/espeak-ng/espeak-ng/commit/83e646e711af608fafa8c01dd812cd29e073f644.patch";
+-      hash = "sha256-UHuURyqRy/JVYYJH5EI5J2cpBfCNeTE24sMmheb+D2Q=";
+-    })
+-  ]
+-  ++ lib.optionals mbrolaSupport [
+-    # Hardcode correct mbrola paths.
+-    (replaceVars ./mbrola.patch {
+-      inherit mbrola;
+-    })
 -  ];
 -
--  # The default target also runs tests, which we don't want to do in
--  # the build phase as it would break cross.
--  buildFlags = [ "targets" ];
--
--  # Tests try to create and play a sound file.  Playing will fail, but
--  # it's probably still useful to run the part that creates the file.
--  doCheck = true;
--
--  meta = {
--    description = "SDK for the LADSPA audio plugin standard";
--    longDescription = ''
--      The LADSPA SDK, including the ladspa.h API header file,
--      ten example LADSPA plugins and
--      three example programs (applyplugin, analyseplugin and listplugins).
--    '';
--    homepage = "http://www.ladspa.org/ladspa_sdk/overview.html";
--    license = lib.licenses.lgpl2;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/applications/audio/ladspa-sdk/ladspah.nix b/pkgs/applications/audio/ladspa-sdk/ladspah.nix
-deleted file mode 100644
-index fae714eb19ae..000000000000
---- a/pkgs/applications/audio/ladspa-sdk/ladspah.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--}:
--stdenv.mkDerivation rec {
--  pname = "ladspa.h";
--  version = "1.15";
--  src = fetchurl {
--    url = "https://www.ladspa.org/download/ladspa_sdk_${version}.tgz";
--    sha256 = "1vgx54cgsnc3ncl9qbgjbmq12c444xjafjkgr348h36j16draaa2";
--  };
--
--  installPhase = ''
--    mkdir -p $out/include
--    cp src/ladspa.h $out/include/ladspa.h
+-  postPatch = lib.optionalString ucdSupport ''
+-    ln -s ${ucd-tools}/libucd.a src/ucd-tools/libucd.a
 -  '';
 -
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    cmake
+-    libtool
+-    ninja
+-    pkg-config
+-    ronn
+-    makeWrapper
+-    which
+-  ]
+-  # Provide a native espeak-ng when cross compiling so intonations can be built
+-  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    buildPackages.espeak-ng
+-  ];
+-
+-  buildInputs =
+-    lib.optional mbrolaSupport mbrola
+-    ++ lib.optional pcaudiolibSupport pcaudiolib
+-    ++ lib.optional sonicSupport sonic;
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+-    (lib.cmakeBool "USE_ASYNC" asyncSupport)
+-    (lib.cmakeBool "USE_KLATT" klattSupport)
+-    (lib.cmakeBool "USE_LIBPCAUDIO" pcaudiolibSupport)
+-    (lib.cmakeBool "USE_LIBSONIC" sonicSupport)
+-    (lib.cmakeBool "USE_MBROLA" mbrolaSupport)
+-    (lib.cmakeBool "USE_SPEECHPLAYER" speechPlayerSupport)
+-  ]
+-  # Point CMake to the native build’s binary dir when cross compiling
+-  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    "-DNativeBuild_DIR=${buildPackages.espeak-ng}/bin/"
+-  ];
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    wrapProgram $out/bin/espeak-ng \
+-      --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib
+-  '';
+-
+-  passthru = {
+-    inherit mbrolaSupport ucd-tools;
+-  };
+-
 -  meta = {
--    description = "LADSPA format audio plugins header file";
--    longDescription = ''
--      The ladspa.h API header file from the LADSPA SDK.
--      For the full SDK, use the ladspa-sdk package.
--    '';
--    homepage = "http://www.ladspa.org/ladspa_sdk/overview.html";
--    license = lib.licenses.lgpl2;
--    maintainers = [ lib.maintainers.magnetophon ];
+-    description = "Speech synthesizer that supports more than hundred languages and accents";
+-    homepage = "https://github.com/espeak-ng/espeak-ng";
+-    changelog = "https://github.com/espeak-ng/espeak-ng/blob/${src.rev}/ChangeLog.md";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ aske ];
 -    platforms = lib.platforms.all;
+-    mainProgram = "espeak-ng";
 -  };
 -}
-diff --git a/pkgs/by-name/la/ladspa-sdk/package.nix b/pkgs/by-name/la/ladspa-sdk/package.nix
+diff --git a/pkgs/applications/audio/espeak-ng/mbrola.patch b/pkgs/applications/audio/espeak-ng/mbrola.patch
+deleted file mode 100644
+index 47a1560ee569..000000000000
+--- a/pkgs/applications/audio/espeak-ng/mbrola.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/src/libespeak-ng/mbrowrap.c b/src/libespeak-ng/mbrowrap.c
+-index e3e4b702..de06dd21 100644
+---- a/src/libespeak-ng/mbrowrap.c
+-+++ b/src/libespeak-ng/mbrowrap.c
+-@@ -209,7 +209,7 @@ static int start_mbrola(const char *voice_path)
+- 		signal(SIGTERM, SIG_IGN);
+- 
+- 		snprintf(charbuf, sizeof(charbuf), "%g", mbr_volume);
+--		execlp("mbrola", "mbrola", "-e", "-v", charbuf,
+-+		execlp("@mbrola/bin/mbrola@", "mbrola", "-e", "-v", charbuf,
+- 		       voice_path, "-", "-.wav", (char *)NULL);
+- 		/* if execution reaches this point then the exec() failed */
+- 		snprintf(mbr_errorbuf, sizeof(mbr_errorbuf),
+-diff --git a/src/libespeak-ng/synth_mbrola.c b/src/libespeak-ng/synth_mbrola.c
+-index 5f9b0458..26a05635 100644
+---- a/src/libespeak-ng/synth_mbrola.c
+-+++ b/src/libespeak-ng/synth_mbrola.c
+-@@ -95,7 +95,7 @@ espeak_ng_STATUS LoadMbrolaTable(const char *mbrola_voice, const char *phtrans,
+- 	if (!load_MBR())
+- 		return ENS_MBROLA_NOT_FOUND;
+- 
+--	sprintf(path, "%s/mbrola/%s", path_home, mbrola_voice);
+-+	sprintf(path, "%s/@mbrola@/%s", path_home, mbrola_voice);
+- #if PLATFORM_POSIX
+- 	// if not found, then also look in
+- 	//   $data_dir/mbrola/xx, $data_dir/mbrola/xx/xx, $data_dir/mbrola/voices/xx
+diff --git a/pkgs/by-name/es/espeak-ng/mbrola.patch b/pkgs/by-name/es/espeak-ng/mbrola.patch
 new file mode 100644
-index 000000000000..6f154ea224d8
+index 000000000000..47a1560ee569
 --- /dev/null
-+++ b/pkgs/by-name/la/ladspa-sdk/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/es/espeak-ng/mbrola.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/libespeak-ng/mbrowrap.c b/src/libespeak-ng/mbrowrap.c
++index e3e4b702..de06dd21 100644
++--- a/src/libespeak-ng/mbrowrap.c
+++++ b/src/libespeak-ng/mbrowrap.c
++@@ -209,7 +209,7 @@ static int start_mbrola(const char *voice_path)
++ 		signal(SIGTERM, SIG_IGN);
++ 
++ 		snprintf(charbuf, sizeof(charbuf), "%g", mbr_volume);
++-		execlp("mbrola", "mbrola", "-e", "-v", charbuf,
+++		execlp("@mbrola/bin/mbrola@", "mbrola", "-e", "-v", charbuf,
++ 		       voice_path, "-", "-.wav", (char *)NULL);
++ 		/* if execution reaches this point then the exec() failed */
++ 		snprintf(mbr_errorbuf, sizeof(mbr_errorbuf),
++diff --git a/src/libespeak-ng/synth_mbrola.c b/src/libespeak-ng/synth_mbrola.c
++index 5f9b0458..26a05635 100644
++--- a/src/libespeak-ng/synth_mbrola.c
+++++ b/src/libespeak-ng/synth_mbrola.c
++@@ -95,7 +95,7 @@ espeak_ng_STATUS LoadMbrolaTable(const char *mbrola_voice, const char *phtrans,
++ 	if (!load_MBR())
++ 		return ENS_MBROLA_NOT_FOUND;
++ 
++-	sprintf(path, "%s/mbrola/%s", path_home, mbrola_voice);
+++	sprintf(path, "%s/@mbrola@/%s", path_home, mbrola_voice);
++ #if PLATFORM_POSIX
++ 	// if not found, then also look in
++ 	//   $data_dir/mbrola/xx, $data_dir/mbrola/xx/xx, $data_dir/mbrola/voices/xx
+diff --git a/pkgs/by-name/es/espeak-ng/package.nix b/pkgs/by-name/es/espeak-ng/package.nix
+new file mode 100644
+index 000000000000..0afba656b601
+--- /dev/null
++++ b/pkgs/by-name/es/espeak-ng/package.nix
+@@ -0,0 +1,142 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
++  lib,
++  fetchFromGitHub,
++  fetchpatch,
++  replaceVars,
++
++  # build system
++  autoconf,
++  automake,
++  cmake,
++  libtool,
++  makeWrapper,
++  ninja,
++  pkg-config,
++  ronn,
++  which,
++
++  # dependencies
++  alsa-plugins,
++  asyncSupport ? true,
++  klattSupport ? true,
++  mbrola,
++  mbrolaSupport ? true,
++  pcaudiolib,
++  pcaudiolibSupport ? true,
++  sonic,
++  sonicSupport ? true,
++  speechPlayerSupport ? true,
++  ucdSupport ? false,
++  buildPackages,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ladspa-sdk";
-+  version = "1.15";
-+  src = fetchurl {
-+    url = "https://www.ladspa.org/download/ladspa_sdk_${finalAttrs.version}.tgz";
-+    sha256 = "1vgx54cgsnc3ncl9qbgjbmq12c444xjafjkgr348h36j16draaa2";
++let
++  version = "1.52.0.1-unstable-2025-09-09";
++
++  src = fetchFromGitHub {
++    owner = "espeak-ng";
++    repo = "espeak-ng";
++    rev = "0d451f8c1c6ae837418b823bd9c4cbc574ea9ff5";
++    hash = "sha256-wpPi+YjSLhsEWfE3KEbL4A7o48qtz9fLRZ/u4xGOM2g=";
 +  };
 +
-+  sourceRoot = "ladspa_sdk_${finalAttrs.version}/src";
++  ucd-tools = stdenv.mkDerivation {
++    pname = "ucd-tools";
++    inherit version src;
 +
-+  strictDeps = true;
++    sourceRoot = "${src.name}/src/ucd-tools";
 +
-+  patchPhase = ''
-+    sed -i 's@/usr/@$(out)/@g'  Makefile
-+    substituteInPlace Makefile \
-+      --replace /tmp/test.wav $NIX_BUILD_TOP/${finalAttrs.sourceRoot}/test.wav
-+  '';
++    # fix compatibility with CMake (https://cmake.org/cmake/help/v4.0/policy/CMP0000.html)
++    postPatch = ''
++      echo 'cmake_minimum_required(VERSION 4.0)' >> CMakeLists.txt
++    '';
 +
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "CPP=${stdenv.cc.targetPrefix}c++"
++    nativeBuildInputs = [ cmake ];
++
++    installPhase = ''
++      runHook preInstall
++      mkdir $out
++      cp -v libucd.a $out/
++      runHook postInstall
++    '';
++  };
++in
++
++stdenv.mkDerivation rec {
++  pname = "espeak-ng";
++  inherit version src;
++
++  patches = [
++    # https://github.com/espeak-ng/espeak-ng/pull/2274
++    (fetchpatch {
++      name = "libsonic.patch";
++      url = "https://github.com/espeak-ng/espeak-ng/commit/83e646e711af608fafa8c01dd812cd29e073f644.patch";
++      hash = "sha256-UHuURyqRy/JVYYJH5EI5J2cpBfCNeTE24sMmheb+D2Q=";
++    })
++  ]
++  ++ lib.optionals mbrolaSupport [
++    # Hardcode correct mbrola paths.
++    (replaceVars ./mbrola.patch {
++      inherit mbrola;
++    })
 +  ];
 +
-+  # The default target also runs tests, which we don't want to do in
-+  # the build phase as it would break cross.
-+  buildFlags = [ "targets" ];
-+
-+  # Tests try to create and play a sound file.  Playing will fail, but
-+  # it's probably still useful to run the part that creates the file.
-+  doCheck = true;
-+
-+  meta = {
-+    description = "SDK for the LADSPA audio plugin standard";
-+    longDescription = ''
-+      The LADSPA SDK, including the ladspa.h API header file,
-+      ten example LADSPA plugins and
-+      three example programs (applyplugin, analyseplugin and listplugins).
-+    '';
-+    homepage = "http://www.ladspa.org/ladspa_sdk/overview.html";
-+    license = lib.licenses.lgpl2;
-+    maintainers = [ lib.maintainers.magnetophon ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/by-name/la/ladspaH/package.nix b/pkgs/by-name/la/ladspaH/package.nix
-new file mode 100644
-index 000000000000..7c2515002b1c
---- /dev/null
-+++ b/pkgs/by-name/la/ladspaH/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ladspa.h";
-+  version = "1.15";
-+  src = fetchurl {
-+    url = "https://www.ladspa.org/download/ladspa_sdk_${finalAttrs.version}.tgz";
-+    sha256 = "1vgx54cgsnc3ncl9qbgjbmq12c444xjafjkgr348h36j16draaa2";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/include
-+    cp src/ladspa.h $out/include/ladspa.h
++  postPatch = lib.optionalString ucdSupport ''
++    ln -s ${ucd-tools}/libucd.a src/ucd-tools/libucd.a
 +  '';
 +
-+  meta = {
-+    description = "LADSPA format audio plugins header file";
-+    longDescription = ''
-+      The ladspa.h API header file from the LADSPA SDK.
-+      For the full SDK, use the ladspa-sdk package.
-+    '';
-+    homepage = "http://www.ladspa.org/ladspa_sdk/overview.html";
-+    license = lib.licenses.lgpl2;
-+    maintainers = [ lib.maintainers.magnetophon ];
-+    platforms = lib.platforms.all;
++  nativeBuildInputs = [
++    autoconf
++    automake
++    cmake
++    libtool
++    ninja
++    pkg-config
++    ronn
++    makeWrapper
++    which
++  ]
++  # Provide a native espeak-ng when cross compiling so intonations can be built
++  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    buildPackages.espeak-ng
++  ];
++
++  buildInputs =
++    lib.optional mbrolaSupport mbrola
++    ++ lib.optional pcaudiolibSupport pcaudiolib
++    ++ lib.optional sonicSupport sonic;
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++    (lib.cmakeBool "USE_ASYNC" asyncSupport)
++    (lib.cmakeBool "USE_KLATT" klattSupport)
++    (lib.cmakeBool "USE_LIBPCAUDIO" pcaudiolibSupport)
++    (lib.cmakeBool "USE_LIBSONIC" sonicSupport)
++    (lib.cmakeBool "USE_MBROLA" mbrolaSupport)
++    (lib.cmakeBool "USE_SPEECHPLAYER" speechPlayerSupport)
++  ]
++  # Point CMake to the native build’s binary dir when cross compiling
++  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "-DNativeBuild_DIR=${buildPackages.espeak-ng}/bin/"
++  ];
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/espeak-ng \
++      --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib
++  '';
++
++  passthru = {
++    inherit mbrolaSupport ucd-tools;
 +  };
-+})
++
++  meta = {
++    description = "Speech synthesizer that supports more than hundred languages and accents";
++    homepage = "https://github.com/espeak-ng/espeak-ng";
++    changelog = "https://github.com/espeak-ng/espeak-ng/blob/${src.rev}/ChangeLog.md";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ aske ];
++    platforms = lib.platforms.all;
++    mainProgram = "espeak-ng";
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2431e91887a0..45b2ee319010 100644
+index 45b2ee319010..681e5213b1fc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11647,14 +11647,10 @@ with pkgs;
+@@ -10997,8 +10997,7 @@ with pkgs;
  
-   kvirc = libsForQt5.callPackage ../applications/networking/irc/kvirc { };
+   espeak-classic = callPackage ../applications/audio/espeak { };
  
--  ladspaH = callPackage ../applications/audio/ladspa-sdk/ladspah.nix { };
--
-   ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
-     fftw = fftwSinglePrec;
-   };
+-  espeak-ng = callPackage ../applications/audio/espeak-ng { };
+-  espeak = res.espeak-ng;
++  espeak = espeak-ng;
  
--  ladspa-sdk = callPackage ../applications/audio/ladspa-sdk { };
--
-   lemonbar = callPackage ../applications/window-managers/lemonbar { };
+   espeakedit = callPackage ../applications/audio/espeak/edit.nix { };
  
-   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
