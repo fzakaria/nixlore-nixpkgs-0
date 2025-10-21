@@ -1,77 +1,60 @@
-From: "Philip John Basile" <PBasile@Basilecom.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vecstore: init at 0.1.0-unstable-2026-09-01
-Date: Tue, 21 Oct 2025 04:28:54 +0000
-Message-ID: <454087.patch.d3a89ecd8ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <454087@nixpkgs.nixlore.dev>
-References: <454087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.rocblas: move tests and benchmarks to passthru.tests
+Date: Tue, 21 Oct 2025 04:33:59 +0000
+Message-ID: <454088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087/commits/d3a89ecd8ef7a77c9a709da21050775bae6a8c0b
-X-GitHub-Login: PhilipJohnBasile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454088
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Philip John Basile <PBasile@Basilecom.com>
----
- pkgs/by-name/ve/vecstore/package.nix | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ve/vecstore/package.nix
+Fixes #454079. Test and bench data bloated rocblas' closure size by around 1.1G.
 
-diff --git a/pkgs/by-name/ve/vecstore/package.nix b/pkgs/by-name/ve/vecstore/package.nix
-new file mode 100644
-index 000000000000..f0364d955cce
---- /dev/null
-+++ b/pkgs/by-name/ve/vecstore/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  protobuf,
-+  unstableGitUpdater,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "vecstore";
-+  version = "0.1.0-unstable-2026-09-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "PhilipJohnBasile";
-+    repo = "vecstore";
-+    rev = "1868a6273174f58856af25ba6c45eb057d3bbfd0";
-+    hash = "sha256-sLhQjb3+7H7rgRoFNTRvTPtRaiDfJq8IqUbdwOu1g74=";
-+  };
-+
-+  cargoHash = "sha256-zcqmVMC8xCftzDegDyJAu7xVeMjiZImBg7A3hXHMveU=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
-+  ];
-+
-+  buildFeatures = [ "server" ];
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "vecstore-server"
-+  ];
-+
-+  # VecStore's release profile uses panic=abort, while Rust's test harness
-+  # requires unwind. Source tests run in the VecStore CI.
-+  doCheck = false;
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Embeddable vector database with HNSW search and RAG tooling";
-+    homepage = "https://github.com/PhilipJohnBasile/vecstore";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.philipjohnbasile ];
-+    mainProgram = "vecstore-server";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Before:
+```log
+$ nix path-info --size -h github:nixos/nixpkgs/master#rocmPackages.rocblas
+/nix/store/smy4a23mx4zzyvhrwfksdp2p8ffqh3qf-rocblas-6.4.3          1.7G
+$ nix path-info --closure-size -h github:nixos/nixpkgs/master#llama-cpp-rocm
+/nix/store/hz1dz57qwq9dzmlwmsvy163ay64j66lc-llama-cpp-6782         4.2G
+```
+After:
+```shell
+$ nix path-info --size -h .#rocmPackages.rocblas
+/nix/store/nhr7h2fc5qj4p546yl5gc274nwxgdrkr-rocblas-6.4.3        677.5M
+$ nix path-info --closure-size -h .#llama-cpp-rocm
+/nix/store/pjyiwpi84jj9nljmk3nwhkmr887dcvig-llama-cpp-6782         3.1G
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - Tested langle mangle inference on gfx90a (MI210)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454088
+base-commit: 1321f1b2c4afbcb74c8b324d301bd13b4448474f
