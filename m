@@ -1,74 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: fix build on darwin
-Date: Tue, 21 Oct 2025 18:31:30 +0000
-Message-ID: <452143.c3428705008@nixpkgs.nixlore.dev>
-In-Reply-To: <452143@nixpkgs.nixlore.dev>
-References: <452143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: transition from pytestFlagsArray (2nd round)
+Date: Tue, 21 Oct 2025 18:50:28 +0000
+Message-ID: <452102.rc2449378259@nixpkgs.nixlore.dev>
+In-Reply-To: <452102.rc2430850941@nixpkgs.nixlore.dev>
+References: <452102@nixpkgs.nixlore.dev> <452102.rc2430850941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452143#issuecomment-3428705008
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452102#discussion_r2449378259
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
+> @@ -290,7 +290,7 @@ buildPythonPackage {
+>    ++ optional-dependencies.api
+>    ++ optional-dependencies.similarity;
+>  
+> -  pytestFlagsArray = [
+> +  enabledTestPaths = [
+>      "test/python/*"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Current `enabledTestPaths` specification seems okay for me.
 
-Command: `nixpkgs-review pr 452143`
-Commit: `cb95077c89f7c6a6d612d98674e9258cda26d2ca`
+To make it more precise, we could consider `-o` or `--override-ini` and set the pytest configuration `python_files` to control the file-matching glob pattern). For this, I would recommand `__structuredAttrs = true` in case we would like to add more patterns into `python_files` in the future.
 
----
-### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+```nix
+{
+  pytestFlags = [
+    "-opython_files=test*.py"
+  ];
 
-- mysql-shell (mysql-shell_8)
-- mysql-shell-innovation
-
----
-
-Error logs: `aarch64-darwin`
-
-mysql-shell
-<pre>-- CURL_VERSION (system) is 8.16
--- RAPIDJSON_INCLUDE_DIR /nix/var/nix/builds/nix-86204-377643222/mysql/extra/rapidjson/include
--- RAPIDJSON_MAJOR_VERSION is 1
--- RAPIDJSON_MINOR_VERSION is 1
--- Looking for fido.h
--- Looking for fido.h - found
--- FIDO_VERSION (system) is 1.16.0
-CMake Error at CMakeLists.txt:2043 (MESSAGE):
-  WITH_ICU=system is not compatible with Homebrew boost
-
-  MySQL depends on boost_1_84_0 with a set of patches.
-
-  Including headers from /opt/homebrew/include will break the build.
-
-  Please use WITH_ICU=bundled
-
-  or do &#x27;brew uninstall boost&#x27; or &#x27;brew unlink boost&#x27;
-
--- Configuring incomplete, errors occurred!</pre>
-
-mysql-shell-innovation
-<pre>-- CURL_VERSION (system) is 8.16
--- RAPIDJSON_INCLUDE_DIR /nix/var/nix/builds/nix-86204-377643223/mysql/extra/rapidjson/include
--- RAPIDJSON_MAJOR_VERSION is 1
--- RAPIDJSON_MINOR_VERSION is 1
--- Looking for fido.h
--- Looking for fido.h - found
--- FIDO_VERSION (system) is 1.16.0
-CMake Error at CMakeLists.txt:2080 (MESSAGE):
-  WITH_ICU=system is not compatible with Homebrew boost
-
-  MySQL depends on boost_1_87_0 with a set of patches.
-
-  Including headers from /opt/homebrew/include will break the build.
-
-  Please use WITH_ICU=bundled
-
-  or do &#x27;brew uninstall boost&#x27; or &#x27;brew unlink boost&#x27;
-
--- Configuring incomplete, errors occurred!</pre>
+  enabledTestPaths = [
+    "test/python"
+  ];
+}
+```
