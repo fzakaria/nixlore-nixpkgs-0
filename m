@@ -1,19 +1,31 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 25.2.2 -> 25.2.3
-Date: Tue, 21 Oct 2025 01:37:09 +0000
-Message-ID: <453998.r3358476425@nixpkgs.nixlore.dev>
-In-Reply-To: <453998@nixpkgs.nixlore.dev>
-References: <453998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.3 -> 25.4
+Date: Tue, 21 Oct 2025 01:39:06 +0000
+Message-ID: <454048.c3424336878@nixpkgs.nixlore.dev>
+In-Reply-To: <454048@nixpkgs.nixlore.dev>
+References: <454048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453998#pullrequestreview-3358476425
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454048#issuecomment-3424336878
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Command: `nixpkgs-review pr 454048 --package nixosTests.nzbget --package nzbget`
+Commit: `92597b5a5b9d4f310386bcb2af2fd6a68625df75`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbget
+
+  :white_check_mark: 1 package built:
+
+- nzbget
