@@ -1,53 +1,54 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "James Ward" <james@jamesward.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amazon-q-cli: 1.17.1 -> 1.18.1
-Date: Tue, 21 Oct 2025 21:21:05 +0000
-Message-ID: <454355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-q-cli: 1.17.1 -> 1.18.1
+Date: Tue, 21 Oct 2025 21:21:06 +0000
+Message-ID: <454355.patch.e2a14b9697ba@nixpkgs.nixlore.dev>
+In-Reply-To: <454355@nixpkgs.nixlore.dev>
+References: <454355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454355/commits/e2a14b9697ba960be0ae8a08693bfa460ddcb999
 X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/am/amazon-q-cli/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454355
-base-commit: 32e76b0109db0ff639de7fd35acba37f1f266c85
+diff --git a/pkgs/by-name/am/amazon-q-cli/package.nix b/pkgs/by-name/am/amazon-q-cli/package.nix
+index 8690a64d5509..235b5a2c1d07 100644
+--- a/pkgs/by-name/am/amazon-q-cli/package.nix
++++ b/pkgs/by-name/am/amazon-q-cli/package.nix
+@@ -3,24 +3,27 @@
+   fetchFromGitHub,
+   rustPlatform,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "amazon-q-cli";
+-  version = "1.17.1";
++  version = "1.18.1";
++
++  passthru.updateScript = nix-update-script { };
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "amazon-q-developer-cli";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-bRin4JKnBsWLvk+dIwHWAf4KKD1n6FOf2wICYNZpHd4=";
++    tag = finalAttrs.version;
++    hash = "sha256-wAcxXDEadPgyb3OpQXWxOEX3AMtf0ubx0J/H9Iff+rk=";
+   };
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+   ];
+ 
+-  cargoHash = "sha256-Isa7kxnov4D+Sd7b4LJW52TIR864CDFkAjAHJoVQRcA=";
++  cargoHash = "sha256-jjx9HBJQ5eTS8+0Wus8hfNPZ+eETKHjjX3BsEq2LRn0=";
+ 
+   cargoBuildFlags = [
+     "-p"
