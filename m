@@ -1,22 +1,36 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
-Date: Tue, 21 Oct 2025 23:52:40 +0000
-Message-ID: <454358.rc2449994427@nixpkgs.nixlore.dev>
-In-Reply-To: <454358.patch.e6aa2e34a15e@nixpkgs.nixlore.dev>
-References: <454358@nixpkgs.nixlore.dev> <454358.patch.e6aa2e34a15e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.40.1 -> 3.41.0
+Date: Tue, 21 Oct 2025 23:53:45 +0000
+Message-ID: <454331.c3429957643@nixpkgs.nixlore.dev>
+In-Reply-To: <454331@nixpkgs.nixlore.dev>
+References: <454331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2449994427
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454331#issuecomment-3429957643
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -325,7 +325,9 @@
->  
->  - `services.dnscrypt-proxy2` was renamed to `services.dnscrypt-proxy` to match the package name. The systemd service is now also `dnscrypt-proxy`, but the old name is still provided as an alias for backwards compatibility.
->  
-> -- `services.dnscrypt-proxy` gains a `package` option to specify dnscrypt-proxy package to use.
+## `nixpkgs-review` result
 
-Rebase gone wrong maybe?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454331`
+Commit: `c63a1d81f5f4ca6f1736b4e3d52dee3f57208777`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
