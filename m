@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chewing-editor: 0.1.1 -> 0.1.2
-Date: Tue, 21 Oct 2025 09:35:52 +0000
-Message-ID: <454126.c3425646408@nixpkgs.nixlore.dev>
-In-Reply-To: <454126@nixpkgs.nixlore.dev>
-References: <454126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.18.6 -> 0.18.9
+Date: Tue, 21 Oct 2025 09:45:04 +0000
+Message-ID: <454084.c3425678610@nixpkgs.nixlore.dev>
+In-Reply-To: <454084@nixpkgs.nixlore.dev>
+References: <454084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454126#issuecomment-3425646408
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454084#issuecomment-3425678610
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,74 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454126`
-Commit: [`e5a0743f2b5794c6c8169dc13ab8bacec200dd30`](https://github.com/NixOS/nixpkgs/commit/e5a0743f2b5794c6c8169dc13ab8bacec200dd30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5a0743f2b5794c6c8169dc13ab8bacec200dd30..pull/454126/head))
-Merge: [`a9056ac941b420bc01e35d81e52f56e4d7985dee`](https://github.com/NixOS/nixpkgs/commit/a9056ac941b420bc01e35d81e52f56e4d7985dee)
+Command: `nixpkgs-review pr 454084`
+Commit: [`479b9bac700ebda909eaa0dc29fb07de5d98c317`](https://github.com/NixOS/nixpkgs/commit/479b9bac700ebda909eaa0dc29fb07de5d98c317) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/479b9bac700ebda909eaa0dc29fb07de5d98c317..pull/454084/head))
+Merge: [`e77482fab05ec321d426f3bc10bac2aa1508ed0e`](https://github.com/NixOS/nixpkgs/commit/e77482fab05ec321d426f3bc10bac2aa1508ed0e)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18679301733
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 1 package failed to build:
-
-- chewing-editor
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/18679353238
 
 ---
+### `x86_64-linux`
 
-Error logs: `x86_64-darwin`
+  :white_check_mark: 1 package built:
 
-chewing-editor
-<pre>Undefined symbols for architecture x86_64:
-  &quot;_chewing_delete&quot;, referenced from:
-      UserphraseModel::UserphraseModel(QObject*, char const*) in UserphraseModel.cpp.o
-  &quot;_chewing_new2&quot;, referenced from:
-      UserphraseModel::UserphraseModel(QObject*, char const*) in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_add&quot;, referenced from:
-      UserphraseModel::add(QString const&amp;, QString const&amp;) in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_enumerate&quot;, referenced from:
-      UserphraseModel::refresh() in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_get&quot;, referenced from:
-      UserphraseModel::refresh() in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_has_next&quot;, referenced from:
-      UserphraseModel::refresh() in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_remove&quot;, referenced from:
-      UserphraseModel::remove(QList&lt;QModelIndex&gt;) in UserphraseModel.cpp.o
-ld: symbol(s) not found for architecture x86_64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [CMakeFiles/chewing-editor.dir/build.make:319: chewing-editor.app/Contents/MacOS/chewing-editor] Error 1
-make[1]: *** [CMakeFiles/Makefile2:416: CMakeFiles/chewing-editor.dir/all] Error 2
-make: *** [Makefile:166: all] Error 2</pre>
+- vacuum-go
 
 ---
-### `aarch64-darwin` (sandbox = false)
+### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- chewing-editor
+- vacuum-go
 
 ---
+### `x86_64-darwin` (sandbox = true)
 
-Error logs: `aarch64-darwin`
+  :white_check_mark: 1 package built:
 
-chewing-editor
-<pre>Undefined symbols for architecture arm64:
-  &quot;_chewing_delete&quot;, referenced from:
-      UserphraseModel::UserphraseModel(QObject*, char const*) in UserphraseModel.cpp.o
-  &quot;_chewing_new2&quot;, referenced from:
-      UserphraseModel::UserphraseModel(QObject*, char const*) in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_add&quot;, referenced from:
-      UserphraseModel::add(QString const&amp;, QString const&amp;) in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_enumerate&quot;, referenced from:
-      UserphraseModel::refresh() in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_get&quot;, referenced from:
-      UserphraseModel::refresh() in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_has_next&quot;, referenced from:
-      UserphraseModel::refresh() in UserphraseModel.cpp.o
-  &quot;_chewing_userphrase_remove&quot;, referenced from:
-      UserphraseModel::remove(QList&lt;QModelIndex&gt;) in UserphraseModel.cpp.o
-ld: symbol(s) not found for architecture arm64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [CMakeFiles/chewing-editor.dir/build.make:319: chewing-editor.app/Contents/MacOS/chewing-editor] Error 1
-make[1]: *** [CMakeFiles/Makefile2:416: CMakeFiles/chewing-editor.dir/all] Error 2
-make: *** [Makefile:166: all] Error 2</pre>
+- vacuum-go
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
