@@ -1,285 +1,176 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/32] mbrola{-voices}: move to by-name/
-Date: Tue, 21 Oct 2025 00:10:33 +0000
-Message-ID: <454032.patch.89d1c448c152@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/32] patchance: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:34 +0000
+Message-ID: <454032.patch.73e26854d1ed@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/89d1c448c15200fa772aeef5aa6bb182474201f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/73e26854d1ed03f2df5bf12bb32aa6f072136570
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mbrola/default.nix | 60 ----------------------
- pkgs/applications/audio/mbrola/voices.nix  | 50 ------------------
- pkgs/by-name/mb/mbrola-voices/package.nix  | 50 ++++++++++++++++++
- pkgs/by-name/mb/mbrola/package.nix         | 60 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 --
- 5 files changed, 110 insertions(+), 114 deletions(-)
- delete mode 100644 pkgs/applications/audio/mbrola/default.nix
- delete mode 100644 pkgs/applications/audio/mbrola/voices.nix
- create mode 100644 pkgs/by-name/mb/mbrola-voices/package.nix
- create mode 100644 pkgs/by-name/mb/mbrola/package.nix
+ pkgs/applications/audio/patchance/default.nix | 65 -------------------
+ pkgs/by-name/pa/patchance/package.nix         | 64 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 64 insertions(+), 67 deletions(-)
+ delete mode 100644 pkgs/applications/audio/patchance/default.nix
+ create mode 100644 pkgs/by-name/pa/patchance/package.nix
 
-diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
+diff --git a/pkgs/applications/audio/patchance/default.nix b/pkgs/applications/audio/patchance/default.nix
 deleted file mode 100644
-index e025827fed7a..000000000000
---- a/pkgs/applications/audio/mbrola/default.nix
+index c527bc7037c2..000000000000
+--- a/pkgs/applications/audio/patchance/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,65 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchFromGitHub,
--  runCommandLocal,
--  mbrola-voices,
+-  fetchurl,
+-  buildPythonApplication,
+-  libjack2,
+-  pyqt5,
+-  qt5,
+-  which,
+-  bash,
 -}:
 -
--let
--  pname = "mbrola";
--  version = "3.3-unstable-2024-01-29";
+-buildPythonApplication rec {
+-  pname = "patchance";
+-  version = "1.1.0";
+-
+-  src = fetchurl {
+-    url = "https://github.com/Houston4444/Patchance/releases/download/v${version}/Patchance-${version}-source.tar.gz";
+-    sha256 = "sha256-wlkEKkPH2C/y7TQicIVycWbtLUdX2hICcUWi7nFN51w=";
+-  };
+-
+-  format = "other";
+-
+-  nativeBuildInputs = [
+-    pyqt5 # pyuic5 and pyrcc5 to build resources.
+-    qt5.qttools # lrelease to build translations.
+-    which # which to find lrelease.
+-    qt5.wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    libjack2
+-    bash
+-  ];
+-  propagatedBuildInputs = [ pyqt5 ];
+-
+-  dontWrapQtApps = true; # The program is a python script.
+-
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  makeWrapperArgs = [
+-    "--suffix"
+-    "LD_LIBRARY_PATH"
+-    ":"
+-    (lib.makeLibraryPath [ libjack2 ])
+-  ];
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
+-
+-  postFixup = ''
+-    wrapPythonProgramsIn "$out/share/patchance/src" "$out $pythonPath"
+-    for file in $out/bin/*; do
+-      wrapQtApp "$file"
+-    done
+-  '';
 -
 -  meta = with lib; {
--    license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ davidak ];
--    platforms = platforms.all;
--    description = "Speech synthesizer based on the concatenation of diphones";
--    homepage = "https://github.com/numediart/MBROLA";
+-    homepage = "https://github.com/Houston4444/Patchance";
+-    description = "JACK Patchbay GUI";
+-    mainProgram = "patchance";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ orivej ];
+-    platforms = platforms.linux;
 -  };
--
--  bin = stdenv.mkDerivation {
--    pname = "${pname}-bin";
--    inherit version;
--
--    src = fetchFromGitHub {
--      owner = "numediart";
--      repo = "MBROLA";
--      rev = "bf17e9e1416a647979ac683657a536e8ca5d880e";
--      hash = "sha256-ZjCl1gx/6sGtpXAYO4sAh6dutjwzClQ7kZoq0WaaBlU=";
--    };
--
--    # required for cross compilation
--    makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
--
--    env = lib.optionalAttrs stdenv.cc.isGNU {
--      NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
--    };
--
--    installPhase = ''
--      runHook preInstall
--      install -D Bin/mbrola $out/bin/mbrola
--      rm -rf $out/share/mbrola/voices/*
--      runHook postInstall
--    '';
--
--    meta = meta // {
--      description = "Speech synthesizer based on the concatenation of diphones (binary only)";
--    };
--  };
--
--in
--runCommandLocal "${pname}-${version}"
--  {
--    inherit pname version meta;
--  }
--  ''
--    mkdir -p "$out/share/mbrola"
--    ln -s '${mbrola-voices}/data' "$out/share/mbrola/voices"
--    ln -s '${bin}/bin' "$out/"
--  ''
-diff --git a/pkgs/applications/audio/mbrola/voices.nix b/pkgs/applications/audio/mbrola/voices.nix
-deleted file mode 100644
-index df4521acd609..000000000000
---- a/pkgs/applications/audio/mbrola/voices.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  mbrola,
--  languages ? [ ],
--}:
--
--let
--  src = fetchFromGitHub {
--    owner = "numediart";
--    repo = "MBROLA-voices";
--    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";
--    hash = "sha256-QBUggnde5iNeCESzxE0btVVTDOxc3Kdk483mdGUXHvA=";
--  };
--
--  meta = {
--    description = "Speech synthesizer based on the concatenation of diphones (voice files)";
--    homepage = "https://github.com/numediart/MBROLA-voices";
--    license = mbrola.meta.license;
--  };
--in
--
--if (languages == [ ]) then
--  src // { inherit meta; }
--else
--  stdenv.mkDerivation {
--    pname = "mbrola-voices";
--    version = "0-unstable-2020-03-30";
--
--    inherit src;
--
--    postPatch = ''
--      shopt -s extglob
--      pushd data
--      rm -rfv !(${lib.concatStringsSep "|" languages})
--      popd
--    '';
--
--    installPhase = ''
--      runHook preInstall
--
--      mkdir $out
--      cp -R data $out/
--
--      runHook postInstall
--    '';
--
--    inherit meta;
--  }
-diff --git a/pkgs/by-name/mb/mbrola-voices/package.nix b/pkgs/by-name/mb/mbrola-voices/package.nix
+-}
+diff --git a/pkgs/by-name/pa/patchance/package.nix b/pkgs/by-name/pa/patchance/package.nix
 new file mode 100644
-index 000000000000..df4521acd609
+index 000000000000..dbe985fd808f
 --- /dev/null
-+++ b/pkgs/by-name/mb/mbrola-voices/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/pa/patchance/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  mbrola,
-+  languages ? [ ],
++  fetchurl,
++  python3Packages,
++  libjack2,
++  qt5,
++  which,
++  bash,
 +}:
 +
-+let
-+  src = fetchFromGitHub {
-+    owner = "numediart";
-+    repo = "MBROLA-voices";
-+    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";
-+    hash = "sha256-QBUggnde5iNeCESzxE0btVVTDOxc3Kdk483mdGUXHvA=";
++python3Packages.buildPythonApplication rec {
++  pname = "patchance";
++  version = "1.1.0";
++
++  src = fetchurl {
++    url = "https://github.com/Houston4444/Patchance/releases/download/v${version}/Patchance-${version}-source.tar.gz";
++    hash = "sha256-wlkEKkPH2C/y7TQicIVycWbtLUdX2hICcUWi7nFN51w=";
 +  };
++
++  format = "other";
++
++  nativeBuildInputs = [
++    python3Packages.pyqt5 # pyuic5 and pyrcc5 to build resources.
++    qt5.qttools # lrelease to build translations.
++    which # which to find lrelease.
++    qt5.wrapQtAppsHook
++  ];
++  buildInputs = [
++    libjack2
++    bash
++  ];
++  propagatedBuildInputs = [ python3Packages.pyqt5 ];
++
++  dontWrapQtApps = true; # The program is a python script.
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  makeWrapperArgs = [
++    "--suffix"
++    "LD_LIBRARY_PATH"
++    ":"
++    (lib.makeLibraryPath [ libjack2 ])
++  ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  postFixup = ''
++    wrapPythonProgramsIn "$out/share/patchance/src" "$out $pythonPath"
++    for file in $out/bin/*; do
++      wrapQtApp "$file"
++    done
++  '';
 +
 +  meta = {
-+    description = "Speech synthesizer based on the concatenation of diphones (voice files)";
-+    homepage = "https://github.com/numediart/MBROLA-voices";
-+    license = mbrola.meta.license;
++    homepage = "https://github.com/Houston4444/Patchance";
++    description = "JACK Patchbay GUI";
++    mainProgram = "patchance";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ orivej ];
++    platforms = lib.platforms.linux;
 +  };
-+in
-+
-+if (languages == [ ]) then
-+  src // { inherit meta; }
-+else
-+  stdenv.mkDerivation {
-+    pname = "mbrola-voices";
-+    version = "0-unstable-2020-03-30";
-+
-+    inherit src;
-+
-+    postPatch = ''
-+      shopt -s extglob
-+      pushd data
-+      rm -rfv !(${lib.concatStringsSep "|" languages})
-+      popd
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir $out
-+      cp -R data $out/
-+
-+      runHook postInstall
-+    '';
-+
-+    inherit meta;
-+  }
-diff --git a/pkgs/by-name/mb/mbrola/package.nix b/pkgs/by-name/mb/mbrola/package.nix
-new file mode 100644
-index 000000000000..e025827fed7a
---- /dev/null
-+++ b/pkgs/by-name/mb/mbrola/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  runCommandLocal,
-+  mbrola-voices,
-+}:
-+
-+let
-+  pname = "mbrola";
-+  version = "3.3-unstable-2024-01-29";
-+
-+  meta = with lib; {
-+    license = licenses.agpl3Plus;
-+    maintainers = with maintainers; [ davidak ];
-+    platforms = platforms.all;
-+    description = "Speech synthesizer based on the concatenation of diphones";
-+    homepage = "https://github.com/numediart/MBROLA";
-+  };
-+
-+  bin = stdenv.mkDerivation {
-+    pname = "${pname}-bin";
-+    inherit version;
-+
-+    src = fetchFromGitHub {
-+      owner = "numediart";
-+      repo = "MBROLA";
-+      rev = "bf17e9e1416a647979ac683657a536e8ca5d880e";
-+      hash = "sha256-ZjCl1gx/6sGtpXAYO4sAh6dutjwzClQ7kZoq0WaaBlU=";
-+    };
-+
-+    # required for cross compilation
-+    makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-+
-+    env = lib.optionalAttrs stdenv.cc.isGNU {
-+      NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+    };
-+
-+    installPhase = ''
-+      runHook preInstall
-+      install -D Bin/mbrola $out/bin/mbrola
-+      rm -rf $out/share/mbrola/voices/*
-+      runHook postInstall
-+    '';
-+
-+    meta = meta // {
-+      description = "Speech synthesizer based on the concatenation of diphones (binary only)";
-+    };
-+  };
-+
-+in
-+runCommandLocal "${pname}-${version}"
-+  {
-+    inherit pname version meta;
-+  }
-+  ''
-+    mkdir -p "$out/share/mbrola"
-+    ln -s '${mbrola-voices}/data' "$out/share/mbrola/voices"
-+    ln -s '${bin}/bin' "$out/"
-+  ''
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 214bea99b2ff..2f5ec60f0304 100644
+index 2f5ec60f0304..b82f42e5eb62 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11774,10 +11774,6 @@ with pkgs;
-     python3Packages.callPackage ../applications/networking/instant-messengers/matrix-commander
-       { };
+@@ -3747,8 +3747,6 @@ with pkgs;
  
--  mbrola = callPackage ../applications/audio/mbrola { };
--
--  mbrola-voices = callPackage ../applications/audio/mbrola/voices.nix { };
--
-   mediaelch-qt5 = callPackage ../by-name/me/mediaelch/package.nix { qtVersion = 5; };
-   mediaelch-qt6 = mediaelch;
+   patch = gnupatch;
  
+-  patchance = python3Packages.callPackage ../applications/audio/patchance { };
+-
+   pcscliteWithPolkit = pcsclite.override {
+     pname = "pcsclite-with-polkit";
+     polkitSupport = true;
