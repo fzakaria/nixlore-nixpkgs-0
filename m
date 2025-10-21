@@ -1,64 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python3Packages.ecdsa: mark insecure
-Date: Tue, 21 Oct 2025 20:58:24 +0000
-Message-ID: <454346@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.ecdsa: mark insecure
+Date: Tue, 21 Oct 2025 20:58:25 +0000
+Message-ID: <454346.patch.f88a462a4478@nixpkgs.nixlore.dev>
+In-Reply-To: <454346@nixpkgs.nixlore.dev>
+References: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346/commits/f88a462a447841201f7b7639112263fdce3d3ee5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is vulnerable to CVE-2024-23342 and shouldn't be used anyway:
-
-> I don't want people to use this library in production environments...
->
-> It's a teaching tool, it's a testing tool, it's absolutely not an production grade implementation.
-> I maintain it to have support for ECDH and ECDSA in tlsfuzzer, which I need to be first and foremost portable. Security does not even enter a picture for that tool.
->
-> If you need enterprise grade implementation you should use pyca/cryptography.
-
-* https://github.com/tlsfuzzer/python-ecdsa/issues/330
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/ecdsa/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454346
-base-commit: 6c2b7646e74342b131edacf4fe90a9fa8245240d
+diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
+index 11fb0ac08cc4..62524edf4f01 100644
+--- a/pkgs/development/python-modules/ecdsa/default.nix
++++ b/pkgs/development/python-modules/ecdsa/default.nix
+@@ -24,5 +24,12 @@ buildPythonPackage rec {
+     description = "ECDSA cryptographic signature library";
+     homepage = "https://github.com/warner/python-ecdsa";
+     license = licenses.mit;
++    knownVulnerabilities = [
++      # "I don't want people to use this library in production environments.
++      # It's a teaching tool, it's a testing tool, it's absolutely not an
++      # production grade implementation."
++      # https://github.com/tlsfuzzer/python-ecdsa/issues/330
++      "CVE-2024-23342"
++    ];
+   };
+ }
