@@ -1,34 +1,21 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xnec2c: 4.4.16 -> 4.4.17
-Date: Tue, 21 Oct 2025 10:42:26 +0000
-Message-ID: <449240.c3425908503@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 10:45:30 +0000
+Message-ID: <449240.r3359937030@nixpkgs.nixlore.dev>
 In-Reply-To: <449240@nixpkgs.nixlore.dev>
 References: <449240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449240#issuecomment-3425908503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449240#pullrequestreview-3359937030
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Package outputs look good and binaries can be run on `aarch64-linux` and `x86_64-linux`.
 
-Command: `nixpkgs-review pr 449240`
-Commit: `d2780ecd0cb861fe8af527179a26a11ae960bbfe`
+I am unable to verify whether this release fixes Darwin support.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xnec2c
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xnec2c
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>
