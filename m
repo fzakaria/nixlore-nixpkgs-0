@@ -1,61 +1,110 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "Sander" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cachix: 1.7.9 -> 1.9.1
-Date: Tue, 21 Oct 2025 11:41:06 +0000
-Message-ID: <454178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cachix: refactor overrides
+Date: Tue, 21 Oct 2025 11:41:07 +0000
+Message-ID: <454178.patch.1d1668a995ab@nixpkgs.nixlore.dev>
+In-Reply-To: <454178@nixpkgs.nixlore.dev>
+References: <454178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454178/commits/1d1668a995abb6ea578c8f3c70f8e5d3618fc94d
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Cachix to v1.9.1.
-
-Release notes: https://github.com/cachix/cachix/blob/c5bfd933d1033672f51a863c47303fc0e093c2d2/cachix/CHANGELOG.md
-
-I've also [refactored the package definitions](https://github.com/NixOS/nixpkgs/commit/1d1668a995abb6ea578c8f3c70f8e5d3618fc94d), addressing the notes left by the Haskell maintainers.
-
-cc @domenkozar
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../haskell-modules/configuration-common.nix  | 77 ++++++++++---------
+ 1 file changed, 40 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454178
-base-commit: fe9b62205b19e47b87824ce67d7eb186724bf8c7
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d6bd8bc4302a..0587161a6a68 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -747,43 +747,6 @@ with haskellLib;
+   # https://github.com/illia-shkroba/pfile/issues/2
+   pfile = doJailbreak super.pfile;
+ 
+-  # Manually maintained
+-  cachix-api = overrideCabal (drv: {
+-    # FIXME: should use overrideSrc
+-    version = "1.7.9";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "cachix";
+-      repo = "cachix";
+-      tag = "v1.7.9";
+-      hash = "sha256-R0W7uAg+BLoHjMRMQ8+oiSbTq8nkGz5RDpQ+ZfxxP3A=";
+-    };
+-    postUnpack = "sourceRoot=$sourceRoot/cachix-api";
+-  }) super.cachix-api;
+-  cachix = (
+-    overrideCabal
+-      (drv: {
+-        # FIXME: should use overrideSrc
+-        version = "1.7.9";
+-        src = pkgs.fetchFromGitHub {
+-          owner = "cachix";
+-          repo = "cachix";
+-          tag = "v1.7.9";
+-          hash = "sha256-R0W7uAg+BLoHjMRMQ8+oiSbTq8nkGz5RDpQ+ZfxxP3A=";
+-        };
+-        postUnpack = "sourceRoot=$sourceRoot/cachix";
+-        # Fix ambiguous 'show' reference: https://github.com/cachix/cachix/pull/704
+-        postPatch = ''
+-          sed -i 's/<> show i/<> Protolude.show i/' src/Cachix/Client/NixVersion.hs
+-        '';
+-      })
+-      (
+-        super.cachix.override {
+-          nix = self.hercules-ci-cnix-store.nixPackage;
+-          hnix-store-core = self.hnix-store-core_0_8_0_0;
+-        }
+-      )
+-  );
+-
+   # Overly strict bounds on postgresql-simple (< 0.7), tasty (< 1.5) and tasty-quickcheck (< 0.11)
+   # https://github.com/tdammers/migrant/pull/5
+   migrant-core = doJailbreak super.migrant-core;
+@@ -4070,3 +4033,43 @@ with haskellLib;
+     );
+   }
+ )
++
++# cachix: manually maintained
++// (
++  let
++    version = "1.7.9";
++
++    src = pkgs.fetchFromGitHub {
++      owner = "cachix";
++      repo = "cachix";
++      tag = "v${version}";
++      hash = "sha256-R0W7uAg+BLoHjMRMQ8+oiSbTq8nkGz5RDpQ+ZfxxP3A=";
++    };
++  in
++  {
++    cachix-api = overrideSrc {
++      inherit version;
++      src = src + "/cachix-api";
++    } super.cachix-api;
++
++    cachix = lib.pipe super.cachix [
++      (overrideSrc {
++        inherit version;
++        src = src + "/cachix";
++      })
++      # Fix ambiguous 'show' reference: https://github.com/cachix/cachix/pull/704
++      (overrideCabal (_: {
++        postPatch = ''
++          sed -i 's/<> show i/<> Protolude.show i/' src/Cachix/Client/NixVersion.hs
++        '';
++      }))
++      (
++        drv:
++        drv.override {
++          nix = self.hercules-ci-cnix-store.nixPackage;
++          hnix-store-core = self.hnix-store-core_0_8_0_0;
++        }
++      )
++    ];
++  }
++)
