@@ -1,21 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: update all plugins
-Date: Tue, 21 Oct 2025 11:35:55 +0000
-Message-ID: <453928.rc2447817273@nixpkgs.nixlore.dev>
-In-Reply-To: <453928.rc2447408260@nixpkgs.nixlore.dev>
-References: <453928@nixpkgs.nixlore.dev> <453928.rc2447408260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno-cli: fix Darwin build
+Date: Tue, 21 Oct 2025 11:36:27 +0000
+Message-ID: <453888.merged.1761046587@nixpkgs.nixlore.dev>
+In-Reply-To: <453888@nixpkgs.nixlore.dev>
+References: <453888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453928#discussion_r2447817273
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453888
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i python -p nix 'python3.withPackages (pp: [ pp.requests ])'
-> +#!nix-shell -i python -p nix nixfmt-rfc-style 'python3.withPackages (pp: [ pp.requests ])'
-
-changed to nixfmt, and also added pure flag.
+Merged into master as 94d8c47306819708412b3d8619c616ddbb1db76a.
