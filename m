@@ -1,22 +1,19 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
-Date: Tue, 21 Oct 2025 19:09:01 +0000
-Message-ID: <451447.rc2449429449@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 19:20:38 +0000
+Message-ID: <451447.c3429062122@nixpkgs.nixlore.dev>
 In-Reply-To: <451447@nixpkgs.nixlore.dev>
 References: <451447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#discussion_r2449429449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#issuecomment-3429062122
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/itk/generic.nix b/pkgs/development/libraries/itk/generic.nix
-> @@ -183,6 +183,7 @@ stdenv.mkDerivation {
->    '';
->  
->    meta = {
-> +    broken = true;
+> trilinos is 4 major behind!
 
-only itk_5_2 broken. cc @bcdarwin can we drop itk_5_2 and ezminc(this project is archived and mirgrated).
+xyce can unpin trilions accroding to spack https://github.com/spack/spack-packages/blob/5ce2e954ef85769b410ce2550bac78382d75be27/repos/spack_repo/builtin/packages/xyce/package.py#L106
+
+i will give it a try to upgrade trilinos since some of my packages (e.g. petsc) may optional rely on trilinos.
