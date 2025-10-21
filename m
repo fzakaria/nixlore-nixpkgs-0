@@ -1,59 +1,28 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jigmo: cleanup
-Date: Tue, 21 Oct 2025 06:51:26 +0000
-Message-ID: <454105.patch.fe6aaa1c44b3@nixpkgs.nixlore.dev>
-In-Reply-To: <454105@nixpkgs.nixlore.dev>
-References: <454105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.22 -> 2.0.24
+Date: Tue, 21 Oct 2025 06:54:18 +0000
+Message-ID: <454103.c3425004509@nixpkgs.nixlore.dev>
+In-Reply-To: <454103@nixpkgs.nixlore.dev>
+References: <454103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454105/commits/fe6aaa1c44b3337f889cb027c189be0395e9d013
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454103#issuecomment-3425004509
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jigmo/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ji/jigmo/package.nix b/pkgs/by-name/ji/jigmo/package.nix
-index f4d929905db2..a4344e0b0136 100644
---- a/pkgs/by-name/ji/jigmo/package.nix
-+++ b/pkgs/by-name/ji/jigmo/package.nix
-@@ -4,12 +4,12 @@
-   fetchzip,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "jigmo";
-   version = "20250912";
- 
-   src = fetchzip {
--    url = "https://kamichikoichi.github.io/jigmo/Jigmo-${version}.zip";
-+    url = "https://kamichikoichi.github.io/jigmo/Jigmo-${finalAttrs.version}.zip";
-     hash = "sha256-Z9WYPqNjHqnYjRndxtHsQ9XhFshMR50hVkQsXgUMKE8=";
-     stripRoot = false;
-   };
-@@ -17,16 +17,16 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 *.ttf -t $out/share/fonts/truetype/
-+    install -Dm644 *.ttf --target-directory=$out/share/fonts/truetype
- 
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Japanese Kanji font set which is the official successor to Hanazono Mincho";
-     homepage = "https://kamichikoichi.github.io/jigmo/";
--    license = licenses.cc0;
-+    license = lib.licenses.cc0;
-     maintainers = [ ];
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454103`
+Commit: `8ea0e0a9d3f9ec7ba325fd41cd65511bcfbeeaf1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
