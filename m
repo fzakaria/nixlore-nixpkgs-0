@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202510201 -> 0.1.202510211
-Date: Tue, 21 Oct 2025 17:37:03 +0000
-Message-ID: <454261.c3428164061@nixpkgs.nixlore.dev>
-In-Reply-To: <454261@nixpkgs.nixlore.dev>
-References: <454261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blint: 3.0.1 -> 3.0.2
+Date: Tue, 21 Oct 2025 17:41:32 +0000
+Message-ID: <454257.c3428214196@nixpkgs.nixlore.dev>
+In-Reply-To: <454257@nixpkgs.nixlore.dev>
+References: <454257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454261#issuecomment-3428164061
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454257#issuecomment-3428214196
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 454261`
-Commit: `a9e76a7564113c95a860ada1560b7f88ec45fbcc`
+Command: `nixpkgs-review pr 454257`
+Commit: `08112f77485414006f99a9a29c25ca1ca5c35205`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+- blint
+- blint.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- blint
+- blint.dist
