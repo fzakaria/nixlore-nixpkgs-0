@@ -1,26 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test failure: opensshTest
-Date: Tue, 21 Oct 2025 05:36:23 +0000
-Message-ID: <453782.c3424760552@nixpkgs.nixlore.dev>
-In-Reply-To: <453782@nixpkgs.nixlore.dev>
-References: <453782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.13.2 -> 1.13.7
+Date: Tue, 21 Oct 2025 05:49:40 +0000
+Message-ID: <453805.c3424794158@nixpkgs.nixlore.dev>
+In-Reply-To: <453805@nixpkgs.nixlore.dev>
+References: <453805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453782#issuecomment-3424760552
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453805#issuecomment-3424794158
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://salsa.debian.org/ssh-team/openssh/-/jobs/8462136/raw
+## `nixpkgs-review` result
 
-Debian skips them FWIW...
-```
-09:49:09.299679201 E: run test agent-pkcs11-restrict.sh ...
-09:49:09.532517695 O: SKIPPED: No PKCS#11 library found
-09:49:09.535320134 E: run test agent-pkcs11-cert.sh ...
-09:49:09.768385281 O: SKIPPED: No PKCS#11 library found
-```
-Edit: Ran them on Debian Sid with softhsm2 installed... fails for a slightly different reason:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/user-attachments/assets/15f27455-82b1-4d07-8b51-c629d6657ff8
+Command: `nixpkgs-review pr 453805`
+Commit: `d0125c4ba1deaa10e78e64b39a937f8267fd94fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- immich-public-proxy
