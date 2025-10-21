@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-webrisk: 1.18.1 -> 1.19.0
-Date: Tue, 21 Oct 2025 11:58:03 +0000
-Message-ID: <454183.patch.18bd2aac0efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.google-cloud-webrisk: 1.18.1 -> 1.19.0
+Date: Tue, 21 Oct 2025 11:58:04 +0000
+Message-ID: <454183.patch.cecb26c2a79e@nixpkgs.nixlore.dev>
 In-Reply-To: <454183@nixpkgs.nixlore.dev>
 References: <454183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454183/commits/18bd2aac0efb143410f827772bd51c814cc969fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454183/commits/cecb26c2a79e8e3e4cc4fdb7f1688ba6f674db05
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed pythonOlder dependency and its usage.
 ---
- .../python-modules/google-cloud-webrisk/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-webrisk/default.nix            | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-webrisk/default.nix b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-index ad6b545c1306..43db35398b72 100644
+index 43db35398b72..81a1af721fb0 100644
 --- a/pkgs/development/python-modules/google-cloud-webrisk/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-@@ -15,7 +15,7 @@
+@@ -9,7 +9,6 @@
+   protobuf,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "google-cloud-webrisk";
--  version = "1.18.1";
-+  version = "1.19.0";
+@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   version = "1.19.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      pname = "google_cloud_webrisk";
      inherit version;
--    hash = "sha256-3OUxiDZtRfmipeyCW8in6+GkVnlilWgE8Hzr6G+1KQU=";
-+    hash = "sha256-TuWU+3pfwFt8E06zUDAY8+JJb+2j4l/eHP7Y0dgE0gs=";
-   };
- 
-   build-system = [ setuptools ];
