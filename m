@@ -1,205 +1,276 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/32] jackmix: modernize, move to by-name/
-Date: Tue, 21 Oct 2025 00:10:29 +0000
-Message-ID: <454032.patch.0d1e5fd68008@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/32] carla: move to by-name/
+Date: Tue, 21 Oct 2025 00:10:30 +0000
+Message-ID: <454032.patch.38a526329486@nixpkgs.nixlore.dev>
 In-Reply-To: <454032@nixpkgs.nixlore.dev>
 References: <454032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/0d1e5fd68008ccc0c3a830e5213f77afd42192e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454032/commits/38a526329486c6091a6d7e5a6ed0e8616c053171
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/jackmix/default.nix   | 58 ------------------
- .../applications/audio/jackmix/no_error.patch | 13 ----
- pkgs/by-name/ja/jackmix/no_error.patch        | 13 ++++
- pkgs/by-name/ja/jackmix/package.nix           | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 -
- 5 files changed, 72 insertions(+), 72 deletions(-)
- delete mode 100644 pkgs/applications/audio/jackmix/default.nix
- delete mode 100644 pkgs/applications/audio/jackmix/no_error.patch
- create mode 100644 pkgs/by-name/ja/jackmix/no_error.patch
- create mode 100644 pkgs/by-name/ja/jackmix/package.nix
+ pkgs/applications/audio/carla/default.nix | 115 ----------------------
+ pkgs/by-name/ca/carla/package.nix         | 114 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   2 -
+ 3 files changed, 114 insertions(+), 117 deletions(-)
+ delete mode 100644 pkgs/applications/audio/carla/default.nix
+ create mode 100644 pkgs/by-name/ca/carla/package.nix
 
-diff --git a/pkgs/applications/audio/jackmix/default.nix b/pkgs/applications/audio/jackmix/default.nix
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
 deleted file mode 100644
-index d4a0bf6064a4..000000000000
---- a/pkgs/applications/audio/jackmix/default.nix
+index ece20404eac8..000000000000
+--- a/pkgs/applications/audio/carla/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,115 +0,0 @@
 -{
--  mkDerivation,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  pkg-config,
--  scons,
--  qtbase,
--  lash,
--  libjack2,
--  jack ? libjack2,
 -  alsa-lib,
--  fetchpatch,
+-  file,
+-  fluidsynth,
+-  jack2,
+-  liblo,
+-  libpulseaudio,
+-  libsndfile,
+-  pkg-config,
+-  python3Packages,
+-  which,
+-  gtk3 ? null,
+-  qtbase ? null,
+-  withFrontend ? true,
+-  withGtk3 ? true,
+-  withQt ? true,
+-  wrapQtAppsHook ? null,
 -}:
 -
--mkDerivation rec {
--  pname = "jackmix";
--  version = "0.6.0";
+-assert withQt -> qtbase != null;
+-assert withQt -> wrapQtAppsHook != null;
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "carla";
+-  version = "2.5.10";
 -
 -  src = fetchFromGitHub {
--    owner = "kampfschlaefer";
--    repo = "jackmix";
--    rev = version;
--    sha256 = "0p59411vk38lccn24r7nih10jpgg9i46yc26zpc3x13amxwwpd4h";
+-    owner = "falkTX";
+-    repo = "carla";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-21QaFCIjGjRTcJtf2nwC5RcVJF8JgcFPIbS8apvf9tw=";
 -  };
 -
--  patches = [
--    ./no_error.patch
--    (fetchpatch {
--      name = "sconstruct-python3.patch";
--      url = "https://github.com/kampfschlaefer/jackmix/commit/3a0c868b267728fdbc69cc3dc1941edac27d97f6.patch";
--      hash = "sha256-MLgxIiZ0+C1IVEci9Q347DR+SJUlPG2N3iPvuhRptJU=";
--    })
--  ];
--
 -  nativeBuildInputs = [
--    scons
+-    python3Packages.wrapPython
 -    pkg-config
--  ];
--  buildInputs = [
--    qtbase
--    lash
--    jack
--    alsa-lib
+-    which
+-    wrapQtAppsHook
 -  ];
 -
--  installPhase = ''
--    install -D jackmix/jackmix $out/bin/jackmix
+-  pythonPath =
+-    with python3Packages;
+-    [
+-      rdflib
+-      pyliblo3
+-    ]
+-    ++ lib.optional withFrontend pyqt5;
+-
+-  buildInputs = [
+-    file
+-    liblo
+-    alsa-lib
+-    fluidsynth
+-    jack2
+-    libpulseaudio
+-    libsndfile
+-  ]
+-  ++ lib.optional withQt qtbase
+-  ++ lib.optional withGtk3 gtk3;
+-
+-  propagatedBuildInputs = finalAttrs.pythonPath;
+-
+-  enableParallelBuilding = true;
+-
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  postPatch = ''
+-    # --with-appname="$0" is evaluated with $0=.carla-wrapped instead of carla. Fix that.
+-    for file in $(grep -rl -- '--with-appname="$0"'); do
+-        filename="$(basename -- "$file")"
+-        substituteInPlace "$file" --replace-fail '--with-appname="$0"' "--with-appname=\"$filename\""
+-    done
+-  '';
+-
+-  dontWrapQtApps = true;
+-  postFixup = ''
+-    # Also sets program_PYTHONPATH and program_PATH variables
+-    wrapPythonPrograms
+-    wrapPythonProgramsIn "$out/share/carla/resources" "$out $pythonPath"
+-
+-    find "$out/share/carla" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
+-      patchPythonScript "$f"
+-    done
+-    patchPythonScript "$out/share/carla/carla_settings.py"
+-
+-    for program in $out/bin/*; do
+-      wrapQtApp "$program" \
+-        --prefix PATH : "$program_PATH:${which}/bin" \
+-        --set PYTHONNOUSERSITE true
+-    done
+-
+-    find "$out/share/carla/resources" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
+-      wrapQtApp "$f" \
+-        --prefix PATH : "$program_PATH:${which}/bin" \
+-        --set PYTHONNOUSERSITE true
+-    done
 -  '';
 -
 -  meta = with lib; {
--    description = "Matrix-Mixer for the Jack-Audio-connection-Kit";
--    mainProgram = "jackmix";
--    homepage = "https://github.com/kampfschlaefer/jackmix";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ kampfschlaefer ];
+-    homepage = "https://kx.studio/Applications:Carla";
+-    description = "Audio plugin host";
+-    longDescription = ''
+-      It currently supports LADSPA (including LRDF), DSSI, LV2, VST2/3
+-      and AU plugin formats, plus GIG, SF2 and SFZ file support.
+-      It uses JACK as the default and preferred audio driver but also
+-      supports native drivers like ALSA, DirectSound or CoreAudio.
+-    '';
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.minijackson ];
 -    platforms = platforms.linux;
 -  };
--}
-diff --git a/pkgs/applications/audio/jackmix/no_error.patch b/pkgs/applications/audio/jackmix/no_error.patch
-deleted file mode 100644
-index 593800134e1f..000000000000
---- a/pkgs/applications/audio/jackmix/no_error.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/SConstruct b/SConstruct
--index 8bf6517..a432aa9 100644
----- a/SConstruct
--+++ b/SConstruct
--@@ -16,7 +16,7 @@ env = Environment(
-- env.Replace(LIBS="")
-- env.Replace(LIBPATH="")
-- 
---env.MergeFlags(['-Wall', '-Werror', '-g', '-fpic', '-std=c++11'])
--+env.MergeFlags(['-g', '-fpic', '-std=c++11'])
-- 
-- tests = {}
-- tests.update(env['PKGCONFIG_TESTS'])
-diff --git a/pkgs/by-name/ja/jackmix/no_error.patch b/pkgs/by-name/ja/jackmix/no_error.patch
+-})
+diff --git a/pkgs/by-name/ca/carla/package.nix b/pkgs/by-name/ca/carla/package.nix
 new file mode 100644
-index 000000000000..593800134e1f
+index 000000000000..5e89d64292bf
 --- /dev/null
-+++ b/pkgs/by-name/ja/jackmix/no_error.patch
-@@ -0,0 +1,13 @@
-+diff --git a/SConstruct b/SConstruct
-+index 8bf6517..a432aa9 100644
-+--- a/SConstruct
-++++ b/SConstruct
-+@@ -16,7 +16,7 @@ env = Environment(
-+ env.Replace(LIBS="")
-+ env.Replace(LIBPATH="")
-+ 
-+-env.MergeFlags(['-Wall', '-Werror', '-g', '-fpic', '-std=c++11'])
-++env.MergeFlags(['-g', '-fpic', '-std=c++11'])
-+ 
-+ tests = {}
-+ tests.update(env['PKGCONFIG_TESTS'])
-diff --git a/pkgs/by-name/ja/jackmix/package.nix b/pkgs/by-name/ja/jackmix/package.nix
-new file mode 100644
-index 000000000000..7b57e6571bcb
---- /dev/null
-+++ b/pkgs/by-name/ja/jackmix/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/ca/carla/package.nix
+@@ -0,0 +1,114 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  pkg-config,
-+  scons,
-+  lash,
-+  libjack2,
-+  jack ? libjack2,
 +  alsa-lib,
++  file,
++  fluidsynth,
++  jack2,
++  liblo,
++  libpulseaudio,
++  libsndfile,
++  pkg-config,
++  python3Packages,
 +  libsForQt5,
-+  fetchpatch,
++  which,
++  gtk3 ? null,
++  withFrontend ? true,
++  withGtk3 ? true,
++  withQt ? true,
 +}:
 +
++assert withQt -> libsForQt5.qtbase != null;
++assert withQt -> libsForQt5.wrapQtAppsHook != null;
++
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "jackmix";
-+  version = "0.6.0";
++  pname = "carla";
++  version = "2.5.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "kampfschlaefer";
-+    repo = "jackmix";
-+    tag = finalAttrs.version;
-+    sha256 = "0p59411vk38lccn24r7nih10jpgg9i46yc26zpc3x13amxwwpd4h";
++    owner = "falkTX";
++    repo = "carla";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-21QaFCIjGjRTcJtf2nwC5RcVJF8JgcFPIbS8apvf9tw=";
 +  };
 +
-+  patches = [
-+    ./no_error.patch
-+    (fetchpatch {
-+      name = "sconstruct-python3.patch";
-+      url = "https://github.com/kampfschlaefer/jackmix/commit/3a0c868b267728fdbc69cc3dc1941edac27d97f6.patch";
-+      hash = "sha256-MLgxIiZ0+C1IVEci9Q347DR+SJUlPG2N3iPvuhRptJU=";
-+    })
-+  ];
-+
 +  nativeBuildInputs = [
-+    scons
++    python3Packages.wrapPython
 +    pkg-config
++    which
 +    libsForQt5.wrapQtAppsHook
 +  ];
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    lash
-+    jack
-+    alsa-lib
-+  ];
 +
-+  installPhase = ''
-+    install -D jackmix/jackmix $out/bin/jackmix
++  pythonPath =
++    with python3Packages;
++    [
++      rdflib
++      pyliblo3
++    ]
++    ++ lib.optional withFrontend pyqt5;
++
++  buildInputs = [
++    file
++    liblo
++    alsa-lib
++    fluidsynth
++    jack2
++    libpulseaudio
++    libsndfile
++  ]
++  ++ lib.optional withQt libsForQt5.qtbase
++  ++ lib.optional withGtk3 gtk3;
++
++  propagatedBuildInputs = finalAttrs.pythonPath;
++
++  enableParallelBuilding = true;
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  postPatch = ''
++    # --with-appname="$0" is evaluated with $0=.carla-wrapped instead of carla. Fix that.
++    for file in $(grep -rl -- '--with-appname="$0"'); do
++        filename="$(basename -- "$file")"
++        substituteInPlace "$file" --replace-fail '--with-appname="$0"' "--with-appname=\"$filename\""
++    done
 +  '';
 +
-+  meta = with lib; {
-+    description = "Matrix-Mixer for the Jack-Audio-connection-Kit";
-+    mainProgram = "jackmix";
-+    homepage = "https://github.com/kampfschlaefer/jackmix";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ kampfschlaefer ];
-+    platforms = platforms.linux;
++  dontWrapQtApps = true;
++  postFixup = ''
++    # Also sets program_PYTHONPATH and program_PATH variables
++    wrapPythonPrograms
++    wrapPythonProgramsIn "$out/share/carla/resources" "$out $pythonPath"
++
++    find "$out/share/carla" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
++      patchPythonScript "$f"
++    done
++    patchPythonScript "$out/share/carla/carla_settings.py"
++
++    for program in $out/bin/*; do
++      wrapQtApp "$program" \
++        --prefix PATH : "$program_PATH:${which}/bin" \
++        --set PYTHONNOUSERSITE true
++    done
++
++    find "$out/share/carla/resources" -maxdepth 1 -type f -not -name "*.py" -print0 | while read -d "" f; do
++      wrapQtApp "$f" \
++        --prefix PATH : "$program_PATH:${which}/bin" \
++        --set PYTHONNOUSERSITE true
++    done
++  '';
++
++  meta = {
++    homepage = "https://kx.studio/Applications:Carla";
++    description = "Audio plugin host";
++    longDescription = ''
++      It currently supports LADSPA (including LRDF), DSSI, LV2, VST2/3
++      and AU plugin formats, plus GIG, SF2 and SFZ file support.
++      It uses JACK as the default and preferred audio driver but also
++      supports native drivers like ALSA, DirectSound or CoreAudio.
++    '';
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ minijackson ];
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96ce666dc72a..8b0c025fd583 100644
+index 8b0c025fd583..9822dbf4263c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11578,7 +11578,6 @@ with pkgs;
-     subproject = "reader";
-   };
+@@ -10842,8 +10842,6 @@ with pkgs;
+     confd-calico
+     ;
  
--  jackmix = libsForQt5.callPackage ../applications/audio/jackmix { };
-   jackmix_jack1 = jackmix.override { jack = jack1; };
+-  carla = libsForQt5.callPackage ../applications/audio/carla { };
+-
+   cb2bib = libsForQt5.callPackage ../applications/office/cb2bib { };
  
-   js8call = qt5.callPackage ../applications/radio/js8call { };
+   cbconvert-gui = cbconvert.gui;
