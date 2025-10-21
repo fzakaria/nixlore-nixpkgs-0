@@ -1,118 +1,63 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.fenics-dolfinx: 0.9.0.post1 -> 0.10.0.post1
-Date: Tue, 21 Oct 2025 19:31:55 +0000
-Message-ID: <454312.patch.e3c7cc511b82@nixpkgs.nixlore.dev>
-In-Reply-To: <454312@nixpkgs.nixlore.dev>
-References: <454312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imageio: 2.37.0 -> 2.37.1
+Date: Tue, 21 Oct 2025 19:32:25 +0000
+Message-ID: <454313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454312/commits/e3c7cc511b82cf28447250c7606ec3eea90e3aa1
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454313
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolfinx/package.nix             |  6 ++++--
- .../python-modules/fenics-dolfinx/default.nix   | 17 ++++-------------
- 2 files changed, 8 insertions(+), 15 deletions(-)
+changelog: https://github.com/imageio/imageio/releases/tag/v2.37.1
+diff: https://github.com/imageio/imageio/compare/v2.37.0...v2.37.1
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
-index 383b7132bb81..16a5b11a8364 100644
---- a/pkgs/by-name/do/dolfinx/package.nix
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -12,6 +12,7 @@
-   kahip,
-   adios2,
-   python3Packages,
-+  darwinMinVersionHook,
-   catch2_3,
-   withParmetis ? false,
- }:
-@@ -25,14 +26,14 @@ let
-   );
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "0.9.0.post1";
-+  version = "0.10.0.post1";
-   pname = "dolfinx";
- 
-   src = fetchFromGitHub {
-     owner = "fenics";
-     repo = "dolfinx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4IIx7vUZeDwOGVdyC2PBvfhVjrmGZeVQKAwgDYScbY0=";
-+    hash = "sha256-ZsaEcJdvsf3dxJ739/CU20+drjbAvuc/HkIGCfh9U5A=";
-   };
- 
-   preConfigure = ''
-@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     dolfinxPackages.kahip
-     dolfinxPackages.scotch
-   ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin (darwinMinVersionHook "13.3")
-   ++ lib.optional withParmetis dolfinxPackages.parmetis;
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-index 34f1bcd37087..f37135fffab6 100644
---- a/pkgs/development/python-modules/fenics-dolfinx/default.nix
-+++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-@@ -16,6 +16,7 @@
- 
-   # buildInputs
-   dolfinx,
-+  darwinMinVersionHook,
- 
-   # dependency
-   numpy,
-@@ -63,7 +64,6 @@ buildPythonPackage rec {
-   pyproject = true;
- 
-   pythonRelaxDeps = [
--    "cffi"
-     "fenics-ufl"
-   ];
- 
-@@ -87,7 +87,8 @@ buildPythonPackage rec {
- 
-   buildInputs = [
-     fenicsPackages.dolfinx
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin (darwinMinVersionHook "13.3");
- 
-   dependencies = [
-     numpy
-@@ -102,8 +103,6 @@ buildPythonPackage rec {
-     (mpi4py.override { inherit (fenicsPackages) mpi; })
-   ];
- 
--  doCheck = true;
--
-   nativeCheckInputs = [
-     scipy
-     matplotlib
-@@ -113,21 +112,13 @@ buildPythonPackage rec {
-   ];
- 
-   preCheck = ''
--    rm -rf dolfinx
-+    cd test
-   '';
- 
-   pythonImportsCheck = [
-     "dolfinx"
-   ];
- 
--  disabledTests = [
--    # require cffi<1.17
--    "test_cffi_expression"
--    "test_hexahedron_mesh"
--    # https://github.com/FEniCS/dolfinx/issues/1104
--    "test_cube_distance"
--  ];
--
-   passthru = {
-     tests = {
-       complex = fenics-dolfinx.override {
+Includes three major bugfixes:
+* Add fsspec as freeimage dependency (https://github.com/imageio/imageio/pull/1145, 0f9692e)
+* Fix plugin ffmpeg cannot load file with carets (https://github.com/imageio/imageio/pull/1135, 3009a96)
+* Fix the error when time_base is set to null (https://github.com/imageio/imageio/pull/1144, eadfc59)
+
+Removed the patch for 1144.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454313
+base-commit: 17a68fbb1b5da8cef2c7f007d832cef4822b4425
