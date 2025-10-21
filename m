@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] projectm-sdl-cpp: 0-unstable-2025-10-08 -> 0-unstable-2025-10-17
-Date: Tue, 21 Oct 2025 11:26:14 +0000
-Message-ID: <454175.patch.cf4d56f72ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <454175@nixpkgs.nixlore.dev>
-References: <454175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 141.0.3537.85 -> 141.0.3537.92
+Date: Tue, 21 Oct 2025 11:28:58 +0000
+Message-ID: <454176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454175/commits/cf4d56f72ee30929377f416b0a4f0aab7b9611ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/projectm-sdl-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #454003.
 
-diff --git a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-index d5b93b643ce7..f5b99b1af790 100644
---- a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-+++ b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "projectm-sdl-cpp";
--  version = "0-unstable-2025-10-08";
-+  version = "0-unstable-2025-10-17";
- 
-   src = fetchFromGitHub {
-     owner = "projectM-visualizer";
-     repo = "frontend-sdl-cpp";
--    rev = "7131af0618e4d7f4b64c623ad92795fef5a2d87a";
--    hash = "sha256-pXQGMwjOh7LjDuUPbXp5l9O4aSWqnTxdZSMtDzZ8118=";
-+    rev = "72e5632897c9d9bef452c679d3cbe8c7b4bb4157";
-+    hash = "sha256-uO2+CX2DqVn6NdcZhBlKFIPuUQpz6N8LazG3ALJTSx0=";
-     fetchSubmodules = true;
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454176
+base-commit: 6d97866055e2773453c8d5a315800affcfc080da
