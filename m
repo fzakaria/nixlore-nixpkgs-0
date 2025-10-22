@@ -1,15 +1,15 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] louvain-community, arjun-cnf: fix build with cmake4
-Date: Wed, 22 Oct 2025 13:09:36 +0000
-Message-ID: <454506.c3432293802@nixpkgs.nixlore.dev>
-In-Reply-To: <454506@nixpkgs.nixlore.dev>
-References: <454506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
+Date: Wed, 22 Oct 2025 13:10:52 +0000
+Message-ID: <454333.c3432298621@nixpkgs.nixlore.dev>
+In-Reply-To: <454333@nixpkgs.nixlore.dev>
+References: <454333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454506#issuecomment-3432293802
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#issuecomment-3432298621
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, updating `arjun-cnf` to `2.6.1` comes with higher cmake version bound already but that can be done in a separate PR, but maybe leave a comment to remove the flag after update
+I'm still a bit uneasy about doing this without a plan for handling Cargo/NPM/etc libraries.  I'd like to hear from other people who do think this is good to go (e.g. @arianvp) what they imagine the path to having complete pURL information to look like.
