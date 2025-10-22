@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.calver: 2025.04.17 -> 2025.10.20
-Date: Wed, 22 Oct 2025 11:04:28 +0000
-Message-ID: <454320.c3431824608@nixpkgs.nixlore.dev>
-In-Reply-To: <454320@nixpkgs.nixlore.dev>
-References: <454320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] api-linter: 1.71.0 -> 1.72.0
+Date: Wed, 22 Oct 2025 11:04:50 +0000
+Message-ID: <454398.c3431826116@nixpkgs.nixlore.dev>
+In-Reply-To: <454398@nixpkgs.nixlore.dev>
+References: <454398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454320#issuecomment-3431824608
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454398#issuecomment-3431826116
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even after a re-run, CI still tries to request the same reviewers from the log. This is clearly wrong and still confusing. I am still looking into it.
+@NixOS/nixpkgs-merge-bot merge
