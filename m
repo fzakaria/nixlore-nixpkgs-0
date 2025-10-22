@@ -1,34 +1,48 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] darwin.remote_cmds: 303.0.2 -> 306
-Date: Wed, 22 Oct 2025 00:37:42 +0000
-Message-ID: <454402.patch.15b2c6f38053@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] darwin.removefile: 75 -> 81
+Date: Wed, 22 Oct 2025 00:37:43 +0000
+Message-ID: <454402.patch.a864b5b2cce5@nixpkgs.nixlore.dev>
 In-Reply-To: <454402@nixpkgs.nixlore.dev>
 References: <454402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454402/commits/15b2c6f38053137ded709653f8c5c3fc6928d08c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454402/commits/a864b5b2cce5dbf7682ff039b6e12d9c1fe992da
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/remote_cmds/compare/remote_cmds-303.0.2...remote_cmds-306
+https://github.com/apple-oss-distributions/removefile/compare/removefile-75...removefile-81
 ---
- pkgs/os-specific/darwin/apple-source-releases/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../darwin/apple-source-releases/removefile/package.nix       | 2 +-
+ pkgs/os-specific/darwin/apple-source-releases/versions.json   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix b/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
+index 24cd68ead681..2ece68a526a2 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
+@@ -37,7 +37,7 @@ mkAppleDerivation {
+     "man"
+   ];
+ 
+-  xcodeHash = "sha256-pE92mVI0KTHOVKBA4T5R1rHy5//uipOimas7DaTVe0U=";
++  xcodeHash = "sha256-7dNq0nE2MmFM9U+epTrkCoM1lrswm98m3RWuLDsAuDk=";
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
+ 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 6c4b49d9e843..d2f3ba27005e 100644
+index d2f3ba27005e..85f7c993c1b0 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -92,8 +92,8 @@
-     "version": "72"
-   },
-   "remote_cmds": {
--    "hash": "sha256-a5ELSGJSTlyCb3bPdJqYSX320UzIkS2FiHxSpELIgls=",
--    "version": "303.0.2"
-+    "hash": "sha256-8c/NgQZ+K6jJ3aoYK78/BsEkM1gmRS+9z0437+SvcCw=",
-+    "version": "306"
+@@ -96,8 +96,8 @@
+     "version": "306"
    },
    "removefile": {
-     "hash": "sha256-h1jb4DcgDHwi9eiUguc2e5OLP8ZHxCN3B4Myp/DFDBg=",
+-    "hash": "sha256-h1jb4DcgDHwi9eiUguc2e5OLP8ZHxCN3B4Myp/DFDBg=",
+-    "version": "75"
++    "hash": "sha256-Z5UD0mk/s80CQB0PZWDzSl2JWXmnVmwUvlNb28+hR3k=",
++    "version": "81"
+   },
+   "shell_cmds": {
+     "hash": "sha256-bcu9NNS7NW5oc5yrOk+GxZcQo0AP0+mOnph9HhLdRts=",
