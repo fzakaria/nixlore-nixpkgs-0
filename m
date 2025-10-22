@@ -1,111 +1,55 @@
-From: "Zhaith Izaliel" <zhaith.izaliel@ethereal-edelweiss.cloud>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/iio-niri: init module
-Date: Wed, 22 Oct 2025 13:30:26 +0000
-Message-ID: <454551.patch.207f23bf08f0@nixpkgs.nixlore.dev>
-In-Reply-To: <454551@nixpkgs.nixlore.dev>
-References: <454551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] linux: remove 6.16 & 5.4; update linux_rt; fix build for <6.6
+Date: Wed, 22 Oct 2025 13:30:38 +0000
+Message-ID: <454552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551/commits/207f23bf08f0c30c0f30ae9054c2a6014b08d2aa
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454552
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2111.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/programs/iio-niri.nix           | 59 +++++++++++++++++++
- 3 files changed, 62 insertions(+)
- create mode 100644 nixos/modules/programs/iio-niri.nix
+I suggest to look at each commit individually.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index bf39afd98627..40a1a37483d7 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -166,6 +166,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [twingate](https://docs.twingate.com/docs/linux), a high performance, easy to use zero trust solution that enables access to private resources from any device with better security than a VPN.
- 
-+- [iio-niri](https://github.com/Zhaith-Izaliel/iio-niri), a utils that listens to `iio-sensor-proxy` and updates Niri output orientation depending on the accelerometer orientation.
-+
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
- 
- - The NixOS VM test framework, `pkgs.nixosTest`/`make-test-python.nix` (`pkgs.testers.nixosTest` since 22.05), now requires detaching commands such as `succeed("foo &")` and `succeed("foo | xclip -i")` to close stdout.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2b98c1cc23e1..0fb8a9220d75 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -240,6 +240,7 @@
-   ./programs/iay.nix
-   ./programs/iftop.nix
-   ./programs/iio-hyprland.nix
-+  ./programs/iio-niri.nix
-   ./programs/immersed.nix
-   ./programs/iotop.nix
-   ./programs/java.nix
-diff --git a/nixos/modules/programs/iio-niri.nix b/nixos/modules/programs/iio-niri.nix
-new file mode 100644
-index 000000000000..2c2810b0ee0f
---- /dev/null
-+++ b/nixos/modules/programs/iio-niri.nix
-@@ -0,0 +1,59 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    mkEnableOption
-+    mkPackageOption
-+    mkOption
-+    types
-+    mkIf
-+    getExe
-+    escapeShellArgs
-+    mkDefault
-+    ;
-+  cfg = config.services.iio-niri;
-+in
-+{
-+  options.services.iio-niri = {
-+    enable = mkEnableOption "IIO-Niri";
-+
-+    package = mkPackageOption pkgs "iio-niri" { };
-+
-+    niriUnit = mkOption {
-+      type = types.nonEmptyStr;
-+      default = "niri.service";
-+      description = "The Niri **user** service unit to bind IIO-Niri's **user** service unit to.";
-+    };
-+
-+    extraArgs = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      description = "Extra arguments to pass to IIO-Niri.";
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    hardware.sensor.iio.enable = mkDefault true;
-+
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.user.services.iio-niri = {
-+      description = "IIO-Niri";
-+      wantedBy = [ cfg.niriUnit ];
-+      bindsTo = [ cfg.niriUnit ];
-+      partOf = [ cfg.niriUnit ];
-+      after = [ cfg.niriUnit ];
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = "${getExe cfg.package} ${escapeShellArgs cfg.extraArgs}";
-+        Restart = "on-failure";
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ zhaithizaliel ];
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454552
+base-commit: 77956aeed8381597ba4f280aa8ca967410caddeb
