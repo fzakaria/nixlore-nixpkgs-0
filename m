@@ -1,103 +1,87 @@
-From: "Nikola Knezevic" <nikola@knezevic.ch>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prek: 0.2.4 -> 0.2.11
-Date: Wed, 22 Oct 2025 09:35:41 +0000
-Message-ID: <454497.patch.7d846170c219@nixpkgs.nixlore.dev>
-In-Reply-To: <454497@nixpkgs.nixlore.dev>
-References: <454497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 23.5 -> 25.0
+Date: Wed, 22 Oct 2025 09:35:57 +0000
+Message-ID: <454283.c3431374274@nixpkgs.nixlore.dev>
+In-Reply-To: <454283@nixpkgs.nixlore.dev>
+References: <454283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454497/commits/7d846170c21951a0bcc21e9b9302b6929f616bfe
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454283#issuecomment-3431374274
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The link to changelogs is here:
+Not building for me:
+``` sh
+nixpkgs-review pr 454283
 
-- https://github.com/j178/prek/releases/tag/v0.2.11
-- https://github.com/j178/prek/releases/tag/v0.2.10
-- https://github.com/j178/prek/releases/tag/v0.2.9
-- https://github.com/j178/prek/releases/tag/v0.2.8
-- https://github.com/j178/prek/releases/tag/v0.2.5
+================================================================================
+PR #454283: hwinfo: 23.5 -> 25.0
+================================================================================
+Author: bobvanderlinden
+Branch: bobvanderlinden:hwinfo-25.0 -> NixOS:master
+State: open
 
-This fixes the issue with prek raised in https://github.com/NixOS/nixpkgs/issues/455265.
-The tarmagedon issue in prek was fixed with https://github.com/j178/prek/pull/952
----
- pkgs/by-name/pr/prek/package.nix | 34 +++++++++++++++++++++++++++++---
- 1 file changed, 31 insertions(+), 3 deletions(-)
+Description:
+----------------------------------------
+This upgrades hwinfo from 23.5 to 25.0. This includes a change to Makefile which introduces INSTALL_PREFIX, which defaults to /usr. Instead of replacing /usr we can now use an empty INSTALL_PREFIX.
 
-diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
-index b4099c6c1285..3b04daf72b4a 100644
---- a/pkgs/by-name/pr/prek/package.nix
-+++ b/pkgs/by-name/pr/prek/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prek";
--  version = "0.2.4";
-+  version = "0.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "j178";
-     repo = "prek";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XvNvVWEmJpsY2AxTYLT0/4IiJ2QTI4mWwDleMmZ2LgA=";
-+    hash = "sha256-wzbvofNOAtqbjO5//ECu1FeZrS0FyDvFZPKxC0fOJnE=";
-   };
- 
--  cargoHash = "sha256-PDYCO1ggKwtMR9tnokY7JqVM03FWsO4c2L4GV+7TKu4=";
-+  cargoHash = "sha256-KVGdAPyUlPCgcx1DpZbfNRNmALdJvzOcsv3WQy3Q7OI=";
- 
-   preBuild = ''
-     version312_str=$(${python312}/bin/python -c 'import sys; print(sys.version_info[:3])')
-@@ -38,6 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     export TMP=$TEMP
-     export TMPDIR=$TEMP
-     export PREK_INTERNAL__TEST_DIR=$TEMP
-+
-+    export UV_PROJECT_ENVIRONMENT="$(mktemp -d)"
-+    cleanup() {
-+        rm -rf "$UV_PROJECT_ENVIRONMENT"
-+        rm -rf "$TEMP"
-+    }
-+    trap cleanup EXIT
-   '';
- 
-   __darwinAllowLocalNetworking = true;
-@@ -58,6 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "node"
-     "script"
-     "check_useless_excludes_remote"
-+    "run_worktree"
-     # "meta_hooks"
-     "reuse_env"
-     "docker::docker"
-@@ -99,8 +107,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "builtin_hooks_workspace_mode"
-     "fix_byte_order_marker_hook"
-     "fix_byte_order_marker"
-+    "check_merge_conflict_hook"
-+    "check_merge_conflict_without_assume_flag"
-+    "check_symlinks_hook_unix"
-+    "check_xml_hook"
-+    "check_xml_with_features"
-+    "detect_private_key_hook"
-+    "no_commit_to_branch_hook"
-+    "no_commit_to_branch_hook_with_custom_branches"
-+    "no_commit_to_branch_hook_with_patterns"
-     # does not properly use TMP
-     "hook_impl"
-+    # problems with environment
-+    "try_repo_specific_hook"
-+    "try_repo_specific_rev"
-+    # lua path is hardcoded
-+    "lua::additional_dependencies"
-+    "lua::health_check"
-+    "lua::hook_stderr"
-+    "lua::lua_environment"
-+    "lua::remote_hook"
-+    # error message differs
-+    "run_in_non_git_repo"
-   ];
- 
-   meta = {
+See the relevant changes: https://github.com/openSUSE/hwinfo/compare/23.5..25.0
+
+
+<!--
+^ Please summarise the changes you have done and explain why they are necessary here ^
+
+For package updates please link to a changelog or describe changes, this helps your fellow maintainers discover breaking updates.
+For new packages please briefly describe the package or provide a link to its homepage.
+-->
+
+## Things done
+
+<!-- Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers. -->
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [
+
+... (truncated)
+----------------------------------------
+
+Files changed (1 files):
+  - pkgs/by-name/hw/hwinfo/package.nix
+================================================================================
+
+-> Fetching eval results from GitHub actions
+-> Successfully fetched rebuilds: no local evaluation needed
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs 2c83c70eb487366ab65611b8f48cde52af02fdd6:refs/nixpkgs-review/0
+$ git worktree add /home/emperor/.cache/nixpkgs-review/pr-454283-1/nixpkgs 2c83c70eb487366ab65611b8f48cde52af02fdd6
+Preparing worktree (detached HEAD 2c83c70eb487)
+Updating files: 100% (49440/49440), done.
+HEAD is now at 2c83c70eb487 Merge 7a2e916f0376e343a8795532f3a2824e9ce11f45 into b5d4fb5c91626f5b92493f24397dda548b819717
+
+$ nix build --file /nix/store/dhi1p814nmkwy76d98vfkak3c00mxk21-nixpkgs-review-3.5.1/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/emperor/.cache/nixpkgs-review/pr-454283-1/nixpkgs nixpkgs-overlays=/tmp/tmpbl0fult0' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/emperor/.cache/nixpkgs-review/pr-454283-1/nixpkgs --argstr nixpkgs-config-path /tmp/tmp01stcijk.nix --argstr attrs-path /home/emperor/.cache/nixpkgs-review/pr-454283-1/attrs.nix
+error: cycle detected in build of '/nix/store/5jqd2sf0jrz6xaybqjgd5a3bg5zj70n0-hwinfo-25.0.drv' in the references of output 'lib' from output 'out'
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/454283
+--------- Report for 'x86_64-linux' ---------
+6 packages failed to build:
+hw-probe hwinfo hwinfo.bin hwinfo.dev hwinfo.lib nixos-facter
+
+Logs can be found under:
+/home/emperor/.cache/nixpkgs-review/pr-454283-1/logs
+
+error: build log of '/nix/store/d901fb5mk559650z4ppjwqqpyiav5cp5-hw-probe-1.6.6.drv^*' is not available
+error: build log of '/nix/store/dclz85apph1r4s7rrxn7kbsg8nvkcybc-nixos-facter-0.4.1.drv^*' is not available
+error: build log of '/nix/store/jvp246jadrvq79hm7l99a562gzj1y6id-hw-probe-1.6.6' is not available
+error: build log of '/nix/store/58cwh39rbb4l0b7f5hcr28z109iic4wc-nixos-facter-0.4.1' is not available
+
+$ /nix/store/2hi6rw5m36as8drc4s47snk7bz3mlbgf-nix-2.31.2/bin/nix-shell --argstr local-system x86_64-linux --argstr nixpkgs-path /home/emperor/.cache/nixpkgs-review/pr-454283-1/nixpkgs --argstr nixpkgs-config-path /tmp/tmp01stcijk.nix --argstr attrs-path /home/emperor/.cache/nixpkgs-review/pr-454283-1/attrs.nix --nix-path 'nixpkgs=/home/emperor/.cache/nixpkgs-review/pr-454283-1/nixpkgs nixpkgs-overlays=/tmp/tmpbl0fult0' /nix/store/dhi1p814nmkwy76d98vfkak3c00mxk21-nixpkgs-review-3.5.1/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix
+```
