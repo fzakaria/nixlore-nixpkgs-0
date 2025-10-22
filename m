@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep: 15.0.0 -> 15.1.0
-Date: Wed, 22 Oct 2025 17:45:32 +0000
-Message-ID: <454622.patch.b2d076483ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <454622@nixpkgs.nixlore.dev>
-References: <454622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnl-tiny: 2025-03-19 -> 2025-10-20
+Date: Wed, 22 Oct 2025 17:49:19 +0000
+Message-ID: <454618.merged.1761155359@nixpkgs.nixlore.dev>
+In-Reply-To: <454618@nixpkgs.nixlore.dev>
+References: <454618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454622/commits/b2d076483ff51544cf7f158c06ea0a1dfe7a96d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454618
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/ripgrep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ri/ripgrep/package.nix b/pkgs/by-name/ri/ripgrep/package.nix
-index c5258bba05e7..26cca99406d2 100644
---- a/pkgs/by-name/ri/ripgrep/package.nix
-+++ b/pkgs/by-name/ri/ripgrep/package.nix
-@@ -17,16 +17,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ripgrep";
--  version = "15.0.0";
-+  version = "15.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "ripgrep";
-     rev = version;
--    hash = "sha256-pYQw4LuKBZdLTc/aBpruwrd9U9s++yXbSXfq2JZ/jyI=";
-+    hash = "sha256-0gjwYMUlXYnmIWQS1SVzF1yQw1lpveRLw5qp049lc3I=";
-   };
- 
--  cargoHash = "sha256-vh5adpwdZHjEXLyiMKvL3LHNPZaiB4TWuypTXsieyek=";
-+  cargoHash = "sha256-ry3pLuYNwX776Dpj9IE2+uc7eEa5+sQvdNNeG1eJecs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into master as d2fce4fca202d706261e29d2b301a99fdf02098d.
