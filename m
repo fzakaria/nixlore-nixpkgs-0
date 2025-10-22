@@ -1,449 +1,325 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] chiaki{,-ng}: migrate to pkgs/by-name
-Date: Wed, 22 Oct 2025 00:52:28 +0000
-Message-ID: <454406.patch.bb302f98c293@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] liquidwar{,5}: migrate to pkgs/by-name
+Date: Wed, 22 Oct 2025 00:52:29 +0000
+Message-ID: <454406.patch.cc2c9ea7b447@nixpkgs.nixlore.dev>
 In-Reply-To: <454406@nixpkgs.nixlore.dev>
 References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/bb302f98c293549790bd949eee53a3494945fe79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/cc2c9ea7b447f6b258458fa1954bc800cca56370
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes chiaki's build with cmake4
 ---
- pkgs/by-name/ch/chiaki-ng/package.nix | 128 ++++++++++++++++++++++++++
- pkgs/by-name/ch/chiaki/package.nix    |  67 ++++++++++++++
- pkgs/games/chiaki-ng/default.nix      | 123 -------------------------
- pkgs/games/chiaki/default.nix         |  65 -------------
- pkgs/top-level/all-packages.nix       |   4 -
- 5 files changed, 195 insertions(+), 192 deletions(-)
- create mode 100644 pkgs/by-name/ch/chiaki-ng/package.nix
- create mode 100644 pkgs/by-name/ch/chiaki/package.nix
- delete mode 100644 pkgs/games/chiaki-ng/default.nix
- delete mode 100644 pkgs/games/chiaki/default.nix
+ pkgs/by-name/li/liquidwar/package.nix  | 93 ++++++++++++++++++++++++++
+ pkgs/by-name/li/liquidwar5/package.nix | 36 ++++++++++
+ pkgs/games/liquidwar/5.nix             | 36 ----------
+ pkgs/games/liquidwar/default.nix       | 93 --------------------------
+ pkgs/top-level/all-packages.nix        |  6 --
+ 5 files changed, 129 insertions(+), 135 deletions(-)
+ create mode 100644 pkgs/by-name/li/liquidwar/package.nix
+ create mode 100644 pkgs/by-name/li/liquidwar5/package.nix
+ delete mode 100644 pkgs/games/liquidwar/5.nix
+ delete mode 100644 pkgs/games/liquidwar/default.nix
 
-diff --git a/pkgs/by-name/ch/chiaki-ng/package.nix b/pkgs/by-name/ch/chiaki-ng/package.nix
+diff --git a/pkgs/by-name/li/liquidwar/package.nix b/pkgs/by-name/li/liquidwar/package.nix
 new file mode 100644
-index 000000000000..2574a0dd7252
+index 000000000000..cd9a787f0d53
 --- /dev/null
-+++ b/pkgs/by-name/ch/chiaki-ng/package.nix
-@@ -0,0 +1,128 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  cmake,
-+  pkg-config,
-+  protobuf,
-+  python3,
-+  ffmpeg,
-+  libopus,
-+  kdePackages,
-+  SDL2,
-+  libevdev,
-+  udev,
-+  curlFull,
-+  hidapi,
-+  json_c,
-+  fftw,
-+  miniupnpc,
-+  nanopb,
-+  speexdsp,
-+  libplacebo,
-+  vulkan-loader,
-+  vulkan-headers,
-+  libunwind,
-+  shaderc,
-+  lcms2,
-+  libdovi,
-+  xxHash,
-+}:
-+let
-+  inherit (kdePackages)
-+    qtbase
-+    qtdeclarative
-+    qtmultimedia
-+    qtsvg
-+    qtwayland
-+    qtwebengine
-+    wrapQtAppsHook
-+    ;
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "chiaki-ng";
-+  version = "1.9.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "streetpea";
-+    repo = "chiaki-ng";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapQtAppsHook
-+    protobuf
-+    python3
-+    python3.pkgs.wrapPython
-+    python3.pkgs.protobuf
-+    python3.pkgs.setuptools
-+  ];
-+
-+  buildInputs = [
-+    ffmpeg
-+    libopus
-+    qtbase
-+    qtmultimedia
-+    qtsvg
-+    qtdeclarative
-+    qtwayland
-+    qtwebengine
-+    protobuf
-+    SDL2
-+    curlFull
-+    hidapi
-+    json_c
-+    fftw
-+    miniupnpc
-+    nanopb
-+    libevdev
-+    udev
-+    speexdsp
-+    libplacebo
-+    vulkan-headers
-+    libunwind
-+    shaderc
-+    lcms2
-+    libdovi
-+    xxHash
-+  ];
-+
-+  cmakeFlags = [
-+    "-Wno-dev"
-+    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
-+  ];
-+
-+  pythonPath = [
-+    python3.pkgs.requests
-+  ];
-+
-+  postInstall = ''
-+    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
-+  '';
-+
-+  postFixup = ''
-+    wrapPythonPrograms
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://streetpea.github.io/chiaki-ng/";
-+    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
-+    # Includes OpenSSL linking exception that we currently have no way
-+    # to represent.
-+    #
-+    # See also: <https://github.com/spdx/license-list-XML/issues/939>
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ devusb ];
-+    platforms = platforms.linux;
-+    mainProgram = "chiaki";
-+  };
-+})
-diff --git a/pkgs/by-name/ch/chiaki/package.nix b/pkgs/by-name/ch/chiaki/package.nix
-new file mode 100644
-index 000000000000..da06fabb3912
---- /dev/null
-+++ b/pkgs/by-name/ch/chiaki/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/li/liquidwar/package.nix
+@@ -0,0 +1,93 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchgit,
-+  cmake,
++  fetchurl,
++  xorgproto,
++  libX11,
++  libXrender,
++  gmp,
++  libjpeg,
++  libpng,
++  expat,
++  gettext,
++  perl,
++  guile_2_0,
++  SDL,
++  SDL_image,
++  SDL_mixer,
++  SDL_ttf,
++  curl,
++  sqlite,
++  libtool,
++  readline,
++  libogg,
++  libvorbis,
++  libcaca,
++  csound,
++  cunit,
 +  pkg-config,
-+  ffmpeg,
-+  libopus,
-+  libsForQt5,
-+  SDL2,
-+  libevdev,
-+  udev,
-+  nanopb,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "chiaki";
-+  version = "2.2.0";
++  pname = "liquidwar6";
++  version = "0.6.3902";
 +
-+  src = fetchgit {
-+    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-mLx2ygMlIuDJt9iT4nIj/dcLGjMvvmneKd49L7C3BQk=";
++  src = fetchurl {
++    url = "mirror://gnu/liquidwar6/${pname}-${version}.tar.gz";
++    sha256 = "1976nnl83d8wspjhb5d5ivdvdxgb8lp34wp54jal60z4zad581fn";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "VERSION 3.2" "VERSION 3.10"
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    libsForQt5.wrapQtAppsHook
-+  ];
 +
 +  buildInputs = [
-+    ffmpeg
-+    libopus
-+    libsForQt5.qtbase
-+    libsForQt5.qtmultimedia
-+    libsForQt5.qtsvg
-+    SDL2
-+    nanopb
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libevdev
-+    udev
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libsForQt5.qtmacextras
++    xorgproto
++    libX11
++    gmp
++    guile_2_0
++    libjpeg
++    libpng
++    expat
++    gettext
++    perl
++    SDL
++    SDL_image
++    SDL_mixer
++    SDL_ttf
++    curl
++    sqlite
++    libogg
++    libvorbis
++    csound
++    libXrender
++    libcaca
++    cunit
++    libtool
++    readline
 +  ];
 +
-+  doCheck = true;
++  nativeBuildInputs = [ pkg-config ];
 +
-+  installCheckPhase = "$out/bin/chiaki --help";
++  hardeningDisable = [ "format" ];
++
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
++      # Needed with GCC 12 but problematic with some old GCCs
++      "-Wno-error=address"
++      "-Wno-error=use-after-free"
++    ]
++    ++ [
++      "-Wno-error=deprecated-declarations"
++      # Avoid GL_GLEXT_VERSION double definition
++      " -DNO_SDL_GLEXT"
++    ]
++  );
++
++  # To avoid problems finding SDL_types.h.
++  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
 +
 +  meta = with lib; {
-+    homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
-+    description = "Free and Open Source PlayStation Remote Play Client";
-+    license = licenses.agpl3Only;
-+    maintainers = [ ];
-+    platforms = platforms.all;
-+    mainProgram = "chiaki";
++    description = "Quick tactics game";
++    homepage = "https://www.gnu.org/software/liquidwar6/";
++    maintainers = [ maintainers.raskin ];
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
+diff --git a/pkgs/by-name/li/liquidwar5/package.nix b/pkgs/by-name/li/liquidwar5/package.nix
+new file mode 100644
+index 000000000000..1d49a6cef6e7
+--- /dev/null
++++ b/pkgs/by-name/li/liquidwar5/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  allegro,
++}:
++stdenv.mkDerivation rec {
++  version = "5.6.5";
++  pname = "liquidwar5";
++  src = fetchurl {
++    url = "http://www.ufoot.org/download/liquidwar/v5/${version}/liquidwar-${version}.tar.gz";
++    sha256 = "2tCqhN1BbK0FVCHtm0DfOe+ueNPfdZwFg8ZMVPfy/18=";
++  };
++
++  buildInputs = [ allegro ];
++
++  configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";
++
++  hardeningDisable = [ "format" ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    # Workaround build failure on -fno-common toolchains like upstream
++    # gcc-10. Otherwise build fails as:
++    #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
++    "-fcommon"
++
++    "-lm"
++  ];
++
++  meta = with lib; {
++    description = "Classic version of a quick tactics game LiquidWar";
++    maintainers = [ maintainers.raskin ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/games/liquidwar/5.nix b/pkgs/games/liquidwar/5.nix
 deleted file mode 100644
-index 3ec054b901ed..000000000000
---- a/pkgs/games/chiaki-ng/default.nix
+index 1d49a6cef6e7..000000000000
+--- a/pkgs/games/liquidwar/5.nix
 +++ /dev/null
-@@ -1,123 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
 -  stdenv,
--  cmake,
--  pkg-config,
--  protobuf,
--  python3,
--  ffmpeg,
--  libopus,
--  wrapQtAppsHook,
--  qtbase,
--  qtmultimedia,
--  qtsvg,
--  qtwayland,
--  qtdeclarative,
--  qtwebengine,
--  SDL2,
--  libevdev,
--  udev,
--  curlFull,
--  hidapi,
--  json_c,
--  fftw,
--  miniupnpc,
--  nanopb,
--  speexdsp,
--  libplacebo,
--  vulkan-loader,
--  vulkan-headers,
--  libunwind,
--  shaderc,
--  lcms2,
--  libdovi,
--  xxHash,
+-  fetchurl,
+-  allegro,
 -}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "chiaki-ng";
--  version = "1.9.9";
--
--  src = fetchFromGitHub {
--    owner = "streetpea";
--    repo = "chiaki-ng";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
--    fetchSubmodules = true;
+-stdenv.mkDerivation rec {
+-  version = "5.6.5";
+-  pname = "liquidwar5";
+-  src = fetchurl {
+-    url = "http://www.ufoot.org/download/liquidwar/v5/${version}/liquidwar-${version}.tar.gz";
+-    sha256 = "2tCqhN1BbK0FVCHtm0DfOe+ueNPfdZwFg8ZMVPfy/18=";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapQtAppsHook
--    protobuf
--    python3
--    python3.pkgs.wrapPython
--    python3.pkgs.protobuf
--    python3.pkgs.setuptools
+-  buildInputs = [ allegro ];
+-
+-  configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";
+-
+-  hardeningDisable = [ "format" ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Workaround build failure on -fno-common toolchains like upstream
+-    # gcc-10. Otherwise build fails as:
+-    #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
+-    "-fcommon"
+-
+-    "-lm"
 -  ];
--
--  buildInputs = [
--    ffmpeg
--    libopus
--    qtbase
--    qtmultimedia
--    qtsvg
--    qtdeclarative
--    qtwayland
--    qtwebengine
--    protobuf
--    SDL2
--    curlFull
--    hidapi
--    json_c
--    fftw
--    miniupnpc
--    nanopb
--    libevdev
--    udev
--    speexdsp
--    libplacebo
--    vulkan-headers
--    libunwind
--    shaderc
--    lcms2
--    libdovi
--    xxHash
--  ];
--
--  cmakeFlags = [
--    "-Wno-dev"
--    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
--  ];
--
--  qtWrapperArgs = [
--    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
--  ];
--
--  pythonPath = [
--    python3.pkgs.requests
--  ];
--
--  postInstall = ''
--    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
--  '';
--
--  postFixup = ''
--    wrapPythonPrograms
--  '';
 -
 -  meta = with lib; {
--    homepage = "https://streetpea.github.io/chiaki-ng/";
--    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
--    # Includes OpenSSL linking exception that we currently have no way
--    # to represent.
--    #
--    # See also: <https://github.com/spdx/license-list-XML/issues/939>
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ devusb ];
+-    description = "Classic version of a quick tactics game LiquidWar";
+-    maintainers = [ maintainers.raskin ];
+-    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
--    mainProgram = "chiaki";
 -  };
--})
-diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+-}
+diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
 deleted file mode 100644
-index 608664d61ad5..000000000000
---- a/pkgs/games/chiaki/default.nix
+index c974c71ecd50..000000000000
+--- a/pkgs/games/liquidwar/default.nix
 +++ /dev/null
-@@ -1,65 +0,0 @@
+@@ -1,93 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchgit,
--  cmake,
+-  fetchurl,
+-  xorgproto,
+-  libX11,
+-  libXrender,
+-  gmp,
+-  libjpeg,
+-  libpng,
+-  expat,
+-  gettext,
+-  perl,
+-  guile,
+-  SDL,
+-  SDL_image,
+-  SDL_mixer,
+-  SDL_ttf,
+-  curl,
+-  sqlite,
+-  libtool,
+-  readline,
+-  libogg,
+-  libvorbis,
+-  libcaca,
+-  csound,
+-  cunit,
 -  pkg-config,
--  ffmpeg,
--  libopus,
--  mkDerivation,
--  qtbase,
--  qtmultimedia,
--  qtsvg,
--  SDL2,
--  libevdev,
--  udev,
--  qtmacextras,
--  nanopb,
 -}:
 -
--mkDerivation rec {
--  pname = "chiaki";
--  version = "2.2.0";
+-stdenv.mkDerivation rec {
+-  pname = "liquidwar6";
+-  version = "0.6.3902";
 -
--  src = fetchgit {
--    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
--    rev = "v${version}";
--    fetchSubmodules = true;
--    hash = "sha256-mLx2ygMlIuDJt9iT4nIj/dcLGjMvvmneKd49L7C3BQk=";
+-  src = fetchurl {
+-    url = "mirror://gnu/liquidwar6/${pname}-${version}.tar.gz";
+-    sha256 = "1976nnl83d8wspjhb5d5ivdvdxgb8lp34wp54jal60z4zad581fn";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
 -  buildInputs = [
--    ffmpeg
--    libopus
--    qtbase
--    qtmultimedia
--    qtsvg
--    SDL2
--    nanopb
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    libevdev
--    udev
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    qtmacextras
+-    xorgproto
+-    libX11
+-    gmp
+-    guile
+-    libjpeg
+-    libpng
+-    expat
+-    gettext
+-    perl
+-    SDL
+-    SDL_image
+-    SDL_mixer
+-    SDL_ttf
+-    curl
+-    sqlite
+-    libogg
+-    libvorbis
+-    csound
+-    libXrender
+-    libcaca
+-    cunit
+-    libtool
+-    readline
 -  ];
 -
--  doCheck = true;
+-  nativeBuildInputs = [ pkg-config ];
 -
--  installCheckPhase = "$out/bin/chiaki --help";
+-  hardeningDisable = [ "format" ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
+-      # Needed with GCC 12 but problematic with some old GCCs
+-      "-Wno-error=address"
+-      "-Wno-error=use-after-free"
+-    ]
+-    ++ [
+-      "-Wno-error=deprecated-declarations"
+-      # Avoid GL_GLEXT_VERSION double definition
+-      " -DNO_SDL_GLEXT"
+-    ]
+-  );
+-
+-  # To avoid problems finding SDL_types.h.
+-  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
 -
 -  meta = with lib; {
--    homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
--    description = "Free and Open Source PlayStation Remote Play Client";
--    license = licenses.agpl3Only;
--    maintainers = [ ];
--    platforms = platforms.all;
--    mainProgram = "chiaki";
+-    description = "Quick tactics game";
+-    homepage = "https://www.gnu.org/software/liquidwar6/";
+-    maintainers = [ maintainers.raskin ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70b732c21abb..42ae434c7aad 100644
+index 42ae434c7aad..1a58e74d6413 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13222,10 +13222,6 @@ with pkgs;
+@@ -13369,12 +13369,6 @@ with pkgs;
  
-   cataclysm-dda-git = cataclysmDDA.git.tiles;
+   legendary-gl = python3Packages.callPackage ../games/legendary-gl { };
  
--  chiaki = libsForQt5.callPackage ../games/chiaki { };
+-  liquidwar = callPackage ../games/liquidwar {
+-    guile = guile_2_0;
+-  };
 -
--  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
+-  liquidwar5 = callPackage ../games/liquidwar/5.nix { };
 -
-   cockatrice = libsForQt5.callPackage ../games/cockatrice {
-     protobuf = protobuf_21;
+   mindustry-wayland = callPackage ../by-name/mi/mindustry/package.nix {
+     enableWayland = true;
    };
