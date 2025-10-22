@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.4.0 -> 26.4.1
-Date: Wed, 22 Oct 2025 16:33:04 +0000
-Message-ID: <453261.c3433255423@nixpkgs.nixlore.dev>
-In-Reply-To: <453261@nixpkgs.nixlore.dev>
-References: <453261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flood: add runDir option
+Date: Wed, 22 Oct 2025 19:23:15 +0000
+Message-ID: <453550.c3433895575@nixpkgs.nixlore.dev>
+In-Reply-To: <453550@nixpkgs.nixlore.dev>
+References: <453550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453261#issuecomment-3433255423
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453550#issuecomment-3433895575
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #454596
+OP, note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
+
+See more in the contributing docs.
+
+May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
