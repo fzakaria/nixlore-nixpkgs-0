@@ -1,17 +1,41 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI: request reviews from maintainers of NixOS modules when changed
-Date: Wed, 22 Oct 2025 13:55:05 +0000
-Message-ID: <454385.c3432492924@nixpkgs.nixlore.dev>
-In-Reply-To: <454385@nixpkgs.nixlore.dev>
-References: <454385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.5.10 -> 2.6.6
+Date: Wed, 22 Oct 2025 13:56:57 +0000
+Message-ID: <454349.c3432501448@nixpkgs.nixlore.dev>
+In-Reply-To: <454349@nixpkgs.nixlore.dev>
+References: <454349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454385#issuecomment-3432492924
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454349#issuecomment-3432501448
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One way to implement this, and the easiest I can think of, is to create a map of maintainers to filenames based on the trusted checkout, then feed that into the maintainers check also.
+## `nixpkgs-review` result
 
-It would trigger on _any_ change to the file, rather than if the eval changed, which is more like the OWNERS check than the package level check, since NixOS modules aren't "built" in any meaningful sense.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454349`
+Commit: `620ef1266cac9ca0e3bf3343b49dcbba063c321e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
