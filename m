@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Wed, 22 Oct 2025 22:30:25 +0000
-Message-ID: <450864.c3434410978@nixpkgs.nixlore.dev>
-In-Reply-To: <450864@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.17.2 -> 4.0.0-rc2
+Date: Wed, 22 Oct 2025 23:44:38 +0000
+Message-ID: <450896.c3434571885@nixpkgs.nixlore.dev>
+In-Reply-To: <450896@nixpkgs.nixlore.dev>
+References: <450896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#issuecomment-3434410978
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450896#issuecomment-3434571885
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-I agree that we should do that at some point, but not in this PR, because it would blow up the scope more than necessary, and this PR is already on the upper end of reviewability and reviews. PRs should be as small in scope as possible, so that we can merge fast and make follow-up PRs.
+Going to open a new PR with that.
