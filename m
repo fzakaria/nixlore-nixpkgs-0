@@ -1,19 +1,15 @@
-From: "lunaticabs" <lunaticabs@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mat4py: init at 0.6.0
-Date: Wed, 22 Oct 2025 15:12:33 +0000
-Message-ID: <454464.c3432930261@nixpkgs.nixlore.dev>
-In-Reply-To: <454464@nixpkgs.nixlore.dev>
-References: <454464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: migrate from pkgs/games to pkgs/by-name
+Date: Wed, 22 Oct 2025 15:15:55 +0000
+Message-ID: <454406.c3432956474@nixpkgs.nixlore.dev>
+In-Reply-To: <454406@nixpkgs.nixlore.dev>
+References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454464#issuecomment-3432930261
-X-GitHub-Login: lunaticabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406#issuecomment-3432956474
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I do not have the commit bit, but i can help review that and ask someone to merge.
-> 
-> someone = ping NickCao@4:00
-
-No rush for this PR. I need some time to prepare my `mmcv` package. That can only used on aarch64-darwin currently.
+`chiaki`needed a small patch to build with cmake4. Nothing major though.
