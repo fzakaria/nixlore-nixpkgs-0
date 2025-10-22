@@ -1,24 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval/compare/maintainers: fix maintainer pings without meta.position
-Date: Wed, 22 Oct 2025 19:55:30 +0000
-Message-ID: <454648.rc2453201299@nixpkgs.nixlore.dev>
-In-Reply-To: <454648.rc2453128260@nixpkgs.nixlore.dev>
-References: <454648@nixpkgs.nixlore.dev> <454648.rc2453128260@nixpkgs.nixlore.dev>
+Subject: Re: Please update uv package
+Date: Wed, 22 Oct 2025 19:55:48 +0000
+Message-ID: <454654.c3433998694@nixpkgs.nixlore.dev>
+In-Reply-To: <454654@nixpkgs.nixlore.dev>
+References: <454654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454648#discussion_r2453201299
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454654#issuecomment-3433998694
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-> @@ -72,7 +72,8 @@ let
->            (lib.unsafeGetAttrPos "src" drv)
->            (lib.unsafeGetAttrPos "pname" drv)
->            (lib.unsafeGetAttrPos "version" drv)
-> -
-> +        ]
-> +        ++ lib.optionals (drv.meta.position or null != null) [
-
-Oh, that is a thing? I didn't know. This would certainly match my intent 100% :)
+Please refer to #454422 for the already merged fix
