@@ -1,27 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-completion-sync: init at 0.3.3
-Date: Wed, 22 Oct 2025 12:21:47 +0000
-Message-ID: <451695.rc2451902277@nixpkgs.nixlore.dev>
-In-Reply-To: <451695.rc2426584964@nixpkgs.nixlore.dev>
-References: <451695@nixpkgs.nixlore.dev> <451695.rc2426584964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wheelwizard: init at 2.3.3
+Date: Wed, 22 Oct 2025 13:00:58 +0000
+Message-ID: <451649.r3365694807@nixpkgs.nixlore.dev>
+In-Reply-To: <451649@nixpkgs.nixlore.dev>
+References: <451649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451695#discussion_r2451902277
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451649#pullrequestreview-3365694807
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Automatically loads completions added dynamically to FPATH or XDG_DATA_DIRS";
-> +    homepage = "https://github.com/BronzeDeer/zsh-completion-sync";
-> +    license = lib.licenses.asl20;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ ambroisie ];
+Approved.
 
-Added you to the maintainers list, please verify your info.
+Reviewed-by: yuannan <yuannan@users.noreply.github.com>
