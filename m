@@ -1,27 +1,23 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/modules: remove with lib
-Date: Wed, 22 Oct 2025 16:05:54 +0000
-Message-ID: <446700.rc2452607062@nixpkgs.nixlore.dev>
-In-Reply-To: <446700.rc2452128262@nixpkgs.nixlore.dev>
-References: <446700@nixpkgs.nixlore.dev> <446700.rc2452128262@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 16:06:42 +0000
+Message-ID: <446700.rc2452609020@nixpkgs.nixlore.dev>
+In-Reply-To: <446700.patch.527cb9779ba9@nixpkgs.nixlore.dev>
+References: <446700@nixpkgs.nixlore.dev> <446700.patch.527cb9779ba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446700#discussion_r2452607062
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446700#discussion_r2452609020
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postgrey.nix b/nixos/modules/services/mail/postgrey.nix
-> @@ -203,15 +203,15 @@ in
-> [...]
->        in
->        {
->          description = "Postfix Greylisting Service";
->          wantedBy = [ "multi-user.target" ];
->          before = [ "postfix.service" ];
->          preStart = ''
-> -          mkdir -p /var/postgrey
-> +          lib.mkdir -p /var/postgrey
+> diff --git a/nixos/modules/installer/netboot/netboot-base.nix b/nixos/modules/installer/netboot/netboot-base.nix
+> @@ -1,7 +1,7 @@
+>  # This module contains the basic configuration for building netboot
+>  # images
+>  
+> -{ lib, ... }:
+> +{ ... }:
 
-Fixed
+You can remove this line completely
