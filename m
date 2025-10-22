@@ -1,222 +1,207 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] asc: migrate to pkgs/by-name
-Date: Wed, 22 Oct 2025 00:52:26 +0000
-Message-ID: <454406.patch.8636b8e8e23d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] blightmud: migrate to pkgs/by-name
+Date: Wed, 22 Oct 2025 00:52:27 +0000
+Message-ID: <454406.patch.019a5f0301eb@nixpkgs.nixlore.dev>
 In-Reply-To: <454406@nixpkgs.nixlore.dev>
 References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/8636b8e8e23d0bac5acc69e4679bc6179989f65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/019a5f0301eb294e57f2564624934937d2fa942b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asc/package.nix | 86 +++++++++++++++++++++++++++++++++
- pkgs/games/asc/default.nix      | 86 ---------------------------------
- pkgs/top-level/all-packages.nix |  5 --
- 3 files changed, 86 insertions(+), 91 deletions(-)
- create mode 100644 pkgs/by-name/as/asc/package.nix
- delete mode 100644 pkgs/games/asc/default.nix
+ pkgs/by-name/bl/blightmud/package.nix | 79 +++++++++++++++++++++++++++
+ pkgs/games/blightmud/default.nix      | 79 ---------------------------
+ pkgs/top-level/all-packages.nix       |  4 +-
+ 3 files changed, 80 insertions(+), 82 deletions(-)
+ create mode 100644 pkgs/by-name/bl/blightmud/package.nix
+ delete mode 100644 pkgs/games/blightmud/default.nix
 
-diff --git a/pkgs/by-name/as/asc/package.nix b/pkgs/by-name/as/asc/package.nix
+diff --git a/pkgs/by-name/bl/blightmud/package.nix b/pkgs/by-name/bl/blightmud/package.nix
 new file mode 100644
-index 000000000000..71bf31793b6a
+index 000000000000..23595aa070c2
 --- /dev/null
-+++ b/pkgs/by-name/as/asc/package.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/by-name/bl/blightmud/package.nix
+@@ -0,0 +1,79 @@
 +{
-+  fetchFromGitHub,
-+  lib,
 +  stdenv,
-+  SDL,
-+  SDL_image,
-+  SDL_mixer,
-+  SDL_sound,
-+  libsigcxx,
-+  physfs_2,
-+  boost,
-+  expat,
-+  freetype,
-+  libjpeg,
-+  wxGTK32,
-+  lua5_1,
-+  perl,
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
 +  pkg-config,
-+  zlib,
-+  zip,
-+  bzip2,
-+  libpng,
-+  libtiff,
-+  fluidsynth,
-+  libmikmod,
-+  libvorbis,
-+  flac,
-+  libogg,
++  alsa-lib,
++  openssl,
++  withTTS ? false,
++  speechd-minimal,
 +}:
-+
-+stdenv.mkDerivation {
-+  pname = "asc";
-+  version = "2.6.3.0";
++rustPlatform.buildRustPackage rec {
++  pname = "blightmud";
++  version = "5.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "ValHaris";
-+    repo = "asc-hq";
-+    rev = "fa3bca082a5cea2b35812349f99b877f0113aef0";
-+    sha256 = "atamYCN2mOqxV6auToTeWdpKuFfC+GLfLdRsfT0ouwQ=";
++    owner = "blightmud";
++    repo = "blightmud";
++    rev = "v${version}";
++    hash = "sha256-9GUul5EoejcnCQqq1oX+seBtxttYIUhgcexaZk+7chk=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  cargoHash = "sha256-7cMd7pNWGV5DOSCLRW5fP3L1VnDTEsZZjhVz1AQLEXM=";
 +
-+  buildInputs = [
-+    SDL
-+    SDL_image
-+    SDL_mixer
-+    SDL_sound
-+    physfs_2
-+    boost
-+    expat
-+    freetype
-+    libjpeg
-+    wxGTK32
-+    lua5_1
-+    perl
-+    zlib
-+    zip
-+    bzip2
-+    libpng
-+    libtiff
-+    fluidsynth
-+    libmikmod
-+    flac
-+    libvorbis
-+    libogg
-+    libsigcxx
++  buildFeatures = lib.optional withTTS "tts";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
 +  ];
 +
++  buildInputs = [
++    openssl
++  ]
++  ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
++
++  checkFlags =
++    let
++      # Most of Blightmud's unit tests pass without trouble in the isolated
++      # Nixpkgs build env. The following tests need to be skipped.
++      skipList = [
++        "test_connect"
++        "test_gmcp_negotiation"
++        "test_ttype_negotiation"
++        "test_reconnect"
++        "test_is_connected"
++        "test_mud"
++        "test_server"
++        "test_lua_script"
++        "timer_test"
++        "validate_assertion_fail"
++        "regex_smoke_test"
++        "test_tls_init_verify_err"
++        "test_tls_init_no_verify"
++        "test_tls_init_verify"
++      ];
++      skipFlag = test: "--skip " + test;
++    in
++    builtins.concatStringsSep " " (map skipFlag skipList);
++
 +  meta = with lib; {
-+    description = "Turn based strategy game";
-+
++    description = "Terminal MUD client written in Rust";
++    mainProgram = "blightmud";
 +    longDescription = ''
-+      Advanced Strategic Command is a free, turn based strategy game. It is
-+      designed in the tradition of the Battle Isle series from Bluebyte and is
-+      currently available for Windows and Linux.
++      Blightmud is a terminal client for connecting to Multi User Dungeon (MUD)
++      games. It is written in Rust and supports TLS, GMCP, MSDP, MCCP2, tab
++      completion, text searching and a split view for scrolling. Blightmud can
++      be customized with Lua scripting for aliases, triggers, timers, customized
++      status bars, and more. Blightmud supports several accessibility features
++      including an optional built-in text-to-speech engine and a screen reader
++      friendly mode.
 +    '';
-+
-+    homepage = "https://www.asc-hq.org/";
-+
-+    license = licenses.gpl2Plus;
-+
-+    maintainers = with maintainers; [ raskin ];
-+    platforms = platforms.linux;
++    homepage = "https://github.com/Blightmud/Blightmud";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ cpu ];
++    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/games/asc/default.nix b/pkgs/games/asc/default.nix
+diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
 deleted file mode 100644
-index 008d10ab6566..000000000000
---- a/pkgs/games/asc/default.nix
+index 23595aa070c2..000000000000
+--- a/pkgs/games/blightmud/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,79 +0,0 @@
 -{
--  fetchFromGitHub,
--  lib,
 -  stdenv,
--  SDL,
--  SDL_image,
--  SDL_mixer,
--  SDL_sound,
--  libsigcxx,
--  physfs,
--  boost,
--  expat,
--  freetype,
--  libjpeg,
--  wxGTK32,
--  lua,
--  perl,
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
 -  pkg-config,
--  zlib,
--  zip,
--  bzip2,
--  libpng,
--  libtiff,
--  fluidsynth,
--  libmikmod,
--  libvorbis,
--  flac,
--  libogg,
+-  alsa-lib,
+-  openssl,
+-  withTTS ? false,
+-  speechd-minimal,
 -}:
--
--stdenv.mkDerivation {
--  pname = "asc";
--  version = "2.6.3.0";
+-rustPlatform.buildRustPackage rec {
+-  pname = "blightmud";
+-  version = "5.3.1";
 -
 -  src = fetchFromGitHub {
--    owner = "ValHaris";
--    repo = "asc-hq";
--    rev = "fa3bca082a5cea2b35812349f99b877f0113aef0";
--    sha256 = "atamYCN2mOqxV6auToTeWdpKuFfC+GLfLdRsfT0ouwQ=";
+-    owner = "blightmud";
+-    repo = "blightmud";
+-    rev = "v${version}";
+-    hash = "sha256-9GUul5EoejcnCQqq1oX+seBtxttYIUhgcexaZk+7chk=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
+-  cargoHash = "sha256-7cMd7pNWGV5DOSCLRW5fP3L1VnDTEsZZjhVz1AQLEXM=";
 -
--  buildInputs = [
--    SDL
--    SDL_image
--    SDL_mixer
--    SDL_sound
--    physfs
--    boost
--    expat
--    freetype
--    libjpeg
--    wxGTK32
--    lua
--    perl
--    zlib
--    zip
--    bzip2
--    libpng
--    libtiff
--    fluidsynth
--    libmikmod
--    flac
--    libvorbis
--    libogg
--    libsigcxx
+-  buildFeatures = lib.optional withTTS "tts";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    rustPlatform.bindgenHook
 -  ];
 -
+-  buildInputs = [
+-    openssl
+-  ]
+-  ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+-
+-  checkFlags =
+-    let
+-      # Most of Blightmud's unit tests pass without trouble in the isolated
+-      # Nixpkgs build env. The following tests need to be skipped.
+-      skipList = [
+-        "test_connect"
+-        "test_gmcp_negotiation"
+-        "test_ttype_negotiation"
+-        "test_reconnect"
+-        "test_is_connected"
+-        "test_mud"
+-        "test_server"
+-        "test_lua_script"
+-        "timer_test"
+-        "validate_assertion_fail"
+-        "regex_smoke_test"
+-        "test_tls_init_verify_err"
+-        "test_tls_init_no_verify"
+-        "test_tls_init_verify"
+-      ];
+-      skipFlag = test: "--skip " + test;
+-    in
+-    builtins.concatStringsSep " " (map skipFlag skipList);
+-
 -  meta = with lib; {
--    description = "Turn based strategy game";
--
+-    description = "Terminal MUD client written in Rust";
+-    mainProgram = "blightmud";
 -    longDescription = ''
--      Advanced Strategic Command is a free, turn based strategy game. It is
--      designed in the tradition of the Battle Isle series from Bluebyte and is
--      currently available for Windows and Linux.
+-      Blightmud is a terminal client for connecting to Multi User Dungeon (MUD)
+-      games. It is written in Rust and supports TLS, GMCP, MSDP, MCCP2, tab
+-      completion, text searching and a split view for scrolling. Blightmud can
+-      be customized with Lua scripting for aliases, triggers, timers, customized
+-      status bars, and more. Blightmud supports several accessibility features
+-      including an optional built-in text-to-speech engine and a screen reader
+-      friendly mode.
 -    '';
--
--    homepage = "https://www.asc-hq.org/";
--
--    license = licenses.gpl2Plus;
--
--    maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
+-    homepage = "https://github.com/Blightmud/Blightmud";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ cpu ];
+-    platforms = platforms.linux ++ platforms.darwin;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bc9f799f250..354df0f6d281 100644
+index 354df0f6d281..70b732c21abb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13208,11 +13208,6 @@ with pkgs;
-     fftw = fftwSinglePrec;
+@@ -13398,9 +13398,7 @@ with pkgs;
+     lua = lua5_1;
    };
  
--  asc = callPackage ../games/asc {
--    lua = lua5_1;
--    physfs = physfs_2;
--  };
+-  blightmud = callPackage ../games/blightmud { };
 -
-   beancount-ing-diba = callPackage ../applications/office/beancount/beancount-ing-diba.nix {
-     inherit (python3Packages) beancount beangulp;
-   };
+-  blightmud-tts = callPackage ../games/blightmud { withTTS = true; };
++  blightmud-tts = blightmud.override { withTTS = true; };
+ 
+   npush = callPackage ../games/npush { };
+   run-npush = callPackage ../games/npush/run.nix { };
