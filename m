@@ -1,17 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llguidance: 1.2.0 -> 1.3.0
-Date: Wed, 22 Oct 2025 11:49:05 +0000
-Message-ID: <454509.r3365428916@nixpkgs.nixlore.dev>
-In-Reply-To: <454509@nixpkgs.nixlore.dev>
-References: <454509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iroh: Split into multiple packages
+Date: Wed, 22 Oct 2025 11:51:26 +0000
+Message-ID: <454240.rc2451827235@nixpkgs.nixlore.dev>
+In-Reply-To: <454240.patch.24821f79c9bf@nixpkgs.nixlore.dev>
+References: <454240@nixpkgs.nixlore.dev> <454240.patch.24821f79c9bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454509#pullrequestreview-3365428916
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454240#discussion_r2451827235
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/iroh/iroh-relay.nix b/pkgs/tools/networking/iroh/iroh-relay.nix
+> @@ -0,0 +1,12 @@
+> +{
+> +  callPackage,
+> +  ...
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+```suggestion
+```
