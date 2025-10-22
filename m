@@ -1,17 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfripper: 1.18.0 -> 1.19.0
-Date: Wed, 22 Oct 2025 11:53:52 +0000
-Message-ID: <454271.r3365442888@nixpkgs.nixlore.dev>
-In-Reply-To: <454271@nixpkgs.nixlore.dev>
-References: <454271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: add arunoruto to maintainers list
+Date: Wed, 22 Oct 2025 11:54:28 +0000
+Message-ID: <454229.r3365444639@nixpkgs.nixlore.dev>
+In-Reply-To: <454229@nixpkgs.nixlore.dev>
+References: <454229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454271#pullrequestreview-3365442888
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454229#pullrequestreview-3365444639
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
