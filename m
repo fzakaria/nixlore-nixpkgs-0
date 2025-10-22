@@ -1,34 +1,65 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marl: fix build with cmake4
-Date: Wed, 22 Oct 2025 12:53:18 +0000
-Message-ID: <454541.patch.dacb222c4bd1@nixpkgs.nixlore.dev>
-In-Reply-To: <454541@nixpkgs.nixlore.dev>
-References: <454541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 141.0.7390.107 -> 141.0.7390.122
+Date: Wed, 22 Oct 2025 12:53:31 +0000
+Message-ID: <454409.r3365658323@nixpkgs.nixlore.dev>
+In-Reply-To: <454409@nixpkgs.nixlore.dev>
+References: <454409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454541/commits/dacb222c4bd18164436aca370a1f53ea496dc321
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454409#pullrequestreview-3365658323
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/marl/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ma/marl/package.nix b/pkgs/by-name/ma/marl/package.nix
-index ae5e576bc9c7..b2e338d11bca 100644
---- a/pkgs/by-name/ma/marl/package.nix
-+++ b/pkgs/by-name/ma/marl/package.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation {
-   # Turn on the flag to install after building the library.
-   cmakeFlags = [ "-DMARL_INSTALL=ON" ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/google/marl";
-     description = "Hybrid thread / fiber task scheduler written in C++ 11";
+~~~bash
+# nix-build -A nixosTests.chromium
+/nix/store/0wlabzgqik0mlzrp287n0df6nllygync-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454409`
+Commit: `214898b3b2f9dd42778fdb2075332bdebd8335b7`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
