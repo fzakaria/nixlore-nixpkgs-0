@@ -1,205 +1,60 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.camlp5:_8.03.2_=E2=86=92_8.04.00?=
-Date: Wed, 22 Oct 2025 18:59:55 +0000
-Message-ID: <454641.patch.e9fc04cf0f23@nixpkgs.nixlore.dev>
-In-Reply-To: <454641@nixpkgs.nixlore.dev>
-References: <454641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nanomq: 0.23.6 -> 0.24.5
+Date: Wed, 22 Oct 2025 19:01:23 +0000
+Message-ID: <454642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454641/commits/e9fc04cf0f23058802175f595165905c6e6b6b9a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454642
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/camlp5/default.nix            | 143 ++++++++----------
- pkgs/top-level/ocaml-packages.nix             |  11 +-
- 2 files changed, 77 insertions(+), 77 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/445447
+- ~~Upstream PR: https://github.com/nanomq/nanomq/pull/2150~~
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index 49f70b69960a..38fd24135427 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -14,92 +14,83 @@
-   legacy ? false,
- }:
- 
--if lib.versionOlder ocaml.version "4.02" then
--  throw "camlp5 is not available for OCaml ${ocaml.version}"
--else
--
-+stdenv.mkDerivation (
-+  finalAttrs:
-   let
--    params =
--      if lib.versionAtLeast ocaml.version "4.12" && !legacy then
--        rec {
--          version = "8.03.02";
-+    recent = lib.versionAtLeast (lib.versions.major finalAttrs.version) "8";
-+  in
-+  {
- 
--          src = fetchFromGitHub {
--            owner = "camlp5";
--            repo = "camlp5";
--            rev = version;
--            hash = "sha256-nz+VfGR/6FdBvMzPPpVpviAXXBWNqM3Ora96Yzx964o=";
--          };
-+    version = if lib.versionAtLeast ocaml.version "4.12" && !legacy then "8.04.00" else "7.14";
- 
--          nativeBuildInputs = [
--            makeWrapper
--            ocaml
--            findlib
--            perl
--          ];
--          buildInputs = [
--            bos
--            pcre2
--            re
--            rresult
--          ];
--          propagatedBuildInputs = [ camlp-streams ];
--          postInstall = ''
--            for prog in camlp5 camlp5o camlp5r camlp5sch mkcamlp5 ocpp5
--            do
--              wrapProgram $out/bin/$prog \
--                --prefix CAML_LD_LIBRARY_PATH : "$CAML_LD_LIBRARY_PATH"
--            done
--          '';
-+    pname = "ocaml${ocaml.version}-camlp5";
- 
-+    src = fetchFromGitHub {
-+      owner = "camlp5";
-+      repo = "camlp5";
-+      tag =
-+        if recent then
-+          finalAttrs.version
-+        else
-+          "rel${builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version}";
-+      hash =
-+        {
-+          "8.04.00" = "sha256-5IQVGm/tqEzXmZmSYGbGqX+KN9nQLQgw+sBP+F2keXo=";
-+          "8.03.2" = "sha256-nz+VfGR/6FdBvMzPPpVpviAXXBWNqM3Ora96Yzx964o=";
-+          "7.14" = "sha256-/ORtS0uc/GN+g3y6N5ftjL4OBSqV6iswLRbfpeNCprU=";
-         }
--      else
--        rec {
--          version = "7.14";
--          src = fetchFromGitHub {
--            owner = "camlp5";
--            repo = "camlp5";
--            rev = "rel${builtins.replaceStrings [ "." ] [ "" ] version}";
--            sha256 = "1dd68bisbpqn5lq2pslm582hxglcxnbkgfkwhdz67z4w9d5nvr7w";
--          };
--          nativeBuildInputs = [
--            ocaml
--            perl
--          ];
--        };
--  in
-+        ."${finalAttrs.version}";
-+    };
-+    nativeBuildInputs = [
-+      ocaml
-+      perl
-+    ]
-+    ++ lib.optionals recent [
-+      makeWrapper
-+      findlib
-+    ];
- 
--  stdenv.mkDerivation (
--    params
--    // {
-+    buildInputs = lib.optionals recent [
-+      bos
-+      pcre2
-+      re
-+      rresult
-+    ];
- 
--      pname = "ocaml${ocaml.version}-camlp5";
-+    propagatedBuildInputs = lib.optional recent camlp-streams;
- 
--      strictDeps = true;
-+    strictDeps = true;
- 
--      prefixKey = "-prefix ";
-+    prefixKey = "-prefix ";
- 
--      preConfigure = ''
--        configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
--        patchShebangs ./config/find_stuffversion.pl etc/META.pl
--      '';
-+    preConfigure = ''
-+      configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
-+      patchShebangs ./config/find_stuffversion.pl etc/META.pl tools/ ocaml_src/tools/
-+    '';
- 
--      buildFlags = [ "world.opt" ];
-+    buildFlags = [ "world.opt" ];
- 
--      dontStrip = true;
-+    postInstall = lib.optionalString recent ''
-+      for prog in camlp5 camlp5o camlp5r camlp5sch mkcamlp5 ocpp5
-+      do
-+        wrapProgram $out/bin/$prog \
-+          --prefix CAML_LD_LIBRARY_PATH : "$CAML_LD_LIBRARY_PATH"
-+      done
-+    '';
-+    dontStrip = true;
- 
--      meta = with lib; {
--        description = "Preprocessor-pretty-printer for OCaml";
--        longDescription = ''
--          Camlp5 is a preprocessor and pretty-printer for OCaml programs.
--          It also provides parsing and printing tools.
--        '';
--        homepage = "https://camlp5.github.io/";
--        license = licenses.bsd3;
--        platforms = ocaml.meta.platforms or [ ];
--        maintainers = with maintainers; [
--          vbgl
--        ];
--      };
--    }
--  )
-+    meta = {
-+      broken =
-+        lib.versionAtLeast ocaml.version "5.04" && !lib.versionAtLeast finalAttrs.version "8.04.00";
-+      description = "Preprocessor-pretty-printer for OCaml";
-+      longDescription = ''
-+        Camlp5 is a preprocessor and pretty-printer for OCaml programs.
-+        It also provides parsing and printing tools.
-+      '';
-+      homepage = "https://camlp5.github.io/";
-+      license = lib.licenses.bsd3;
-+      platforms = ocaml.meta.platforms or [ ];
-+      maintainers = [ lib.maintainers.vbgl ];
-+    };
-+  }
-+)
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 290ed9741029..7ad37e506046 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2245,7 +2245,16 @@ let
- 
-         google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
- 
--        hol_light = callPackage ../applications/science/logic/hol_light { };
-+        hol_light = callPackage ../applications/science/logic/hol_light {
-+          camlp5 =
-+            if lib.versionAtLeast camlp5.version "8.04.00" then
-+              camlp5.overrideAttrs {
-+                version = "8.03.2";
-+                __intentionallyOverridingVersion = true;
-+              }
-+            else
-+              camlp5;
-+        };
- 
-         ### End ###
- 
+Updating to `0.24.5`, https://github.com/nanomq/nanomq/pull/2150 got merged upstream
+
+Changelog: https://github.com/nanomq/nanomq/releases/tag/0.24.5
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454642
+base-commit: f20b5685cdd4c5889497710a1c23e51debd8e73b
