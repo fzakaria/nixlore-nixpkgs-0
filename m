@@ -1,12 +1,12 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/trivial: add rem
-Date: Wed, 22 Oct 2025 16:18:05 +0000
-Message-ID: <454593.patch.0eda3aa7ca94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib/trivial: add abs
+Date: Wed, 22 Oct 2025 16:18:06 +0000
+Message-ID: <454593.patch.21732c6a4af6@nixpkgs.nixlore.dev>
 In-Reply-To: <454593@nixpkgs.nixlore.dev>
 References: <454593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454593/commits/0eda3aa7ca94e589474d33f9450ae3520942bf90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454593/commits/21732c6a4af64e840f2b4afb817c02e4258efe09
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 ---
  lib/default.nix |  1 +
- lib/trivial.nix | 45 +++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+)
+ lib/trivial.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index 3eb2ecc308a4..7d0f3fe31764 100644
+index 7d0f3fe31764..3172455b5bf0 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -151,6 +151,7 @@ let
-         isInOldestRelease
+@@ -152,6 +152,7 @@ let
          oldestSupportedReleaseIsAtLeast
          mod
-+        rem
+         rem
++        abs
          compare
          splitByAndCompare
          seq
 diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 9c4deafb402c..4869d80f22d1 100644
+index 4869d80f22d1..a46dd8ff47ef 100644
 --- a/lib/trivial.nix
 +++ b/lib/trivial.nix
-@@ -586,6 +586,51 @@ in
-   */
-   mod = base: int: base - (int * (builtins.div base int));
+@@ -631,6 +631,32 @@ in
+     in
+     dividend - quotient * divisor;
  
 +  /**
-+    C-style remainder
++    Absolute value
 +
 +    # Inputs
 +
-+    `dividend`
++    `n`
 +
-+    : The number to be divided
-+
-+    `divisor`
-+
-+    : The number by which to divide
++    : A number
 +
 +    # Examples
 +    :::{.example}
-+    ## `lib.trivial.rem` usage example
++    ## `lib.trivial.abs` usage example
 +
 +    ```nix
-+    rem 11 10
++    abs 1
 +    # => 1
-+    rem 1 10
++    abs -1
 +    # => 1
-+    rem (-1) 10
-+    # => -1
-+    rem 10 (-3)
-+    # => 1
-+    rem 5.5 2
-+    # => 1.5
-+    rem (-3.7) 2.5
-+    # => -1.2
++    abs -12.34
++    # => 12.34
 +    ```
 +
 +    :::
 +  */
-+  rem =
-+    dividend: divisor:
-+    let
-+      quotient =
-+        if dividend >= 0 then
-+          builtins.floor (dividend / divisor)
-+        else
-+          -builtins.floor (-dividend / divisor);
-+    in
-+    dividend - quotient * divisor;
++  abs = n: if n < 0 then -n else n;
 +
    ## Comparisons
  
