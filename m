@@ -1,53 +1,156 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claude-code-router: 1.0.59 -> 1.0.64
-Date: Wed, 22 Oct 2025 07:33:09 +0000
-Message-ID: <454471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claude-code-router: 1.0.59 -> 1.0.64
+Date: Wed, 22 Oct 2025 07:33:10 +0000
+Message-ID: <454471.patch.c0731d8ae067@nixpkgs.nixlore.dev>
+In-Reply-To: <454471@nixpkgs.nixlore.dev>
+References: <454471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454471/commits/c0731d8ae067f4a4108ca0d1e415a93455217e7b
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/cl/claude-code-router/package.nix | 15 ++--
+ .../cl/claude-code-router/pnpm-lock.patch     | 90 -------------------
+ 2 files changed, 5 insertions(+), 100 deletions(-)
+ delete mode 100644 pkgs/by-name/cl/claude-code-router/pnpm-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454471
-base-commit: 90b761fa7de589ca0165005f171a28cf407f6154
+diff --git a/pkgs/by-name/cl/claude-code-router/package.nix b/pkgs/by-name/cl/claude-code-router/package.nix
+index 435a85ea4cb5..5d4aad31b6f4 100644
+--- a/pkgs/by-name/cl/claude-code-router/package.nix
++++ b/pkgs/by-name/cl/claude-code-router/package.nix
+@@ -13,20 +13,15 @@ let
+ in
+ buildNpmPackage' (finalAttrs: {
+   pname = "claude-code-router";
+-  version = "1.0.59";
++  version = "1.0.64";
+ 
+   src = fetchFromGitHub {
+     owner = "musistudio";
+     repo = "claude-code-router";
+-    rev = "4617d66492cf37539d9567044f6ffec7844af2ee";
+-    hash = "sha256-LC1JIOLaNLYNIIDofgFj+is4mwLjRjD3aAOt/nHRUmo=";
++    rev = "1a4462a92362e8c41d4539dc1a79fb85fccf9559";
++    hash = "sha256-q818e8PcKjdBqYk6WfGLKQ8pybXWVxmNV8KX7GjEQq0=";
+   };
+ 
+-  patches = [
+-    # pnpm install --fix-lockfile --lockfile-only
+-    ./pnpm-lock.patch
+-  ];
+-
+   postPatch = ''
+     substituteInPlace src/cli.ts \
+       --replace-fail '"node"' '"${lib.getExe nodejs_24}"'
+@@ -34,9 +29,9 @@ buildNpmPackage' (finalAttrs: {
+ 
+   npmDeps = null;
+   pnpmDeps = pnpm_9.fetchDeps {
+-    inherit (finalAttrs) pname src patches;
++    inherit (finalAttrs) pname src;
+     fetcherVersion = 2;
+-    hash = "sha256-aPAY7JhzzYQero8f0/w3jtf5IwpDnoZCXGQKzRbj9aU=";
++    hash = "sha256-BLPGTbDvvI40kuXfE/p3+s9hkE0reXr7OJA6UGXN4ys=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/cl/claude-code-router/pnpm-lock.patch b/pkgs/by-name/cl/claude-code-router/pnpm-lock.patch
+deleted file mode 100644
+index b060b630d425..000000000000
+--- a/pkgs/by-name/cl/claude-code-router/pnpm-lock.patch
++++ /dev/null
+@@ -1,90 +0,0 @@
+---- a/pnpm-lock.yaml
+-+++ b/pnpm-lock.yaml
+-@@ -356,6 +356,12 @@
+-     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
+-     engines: {node: '>= 8'}
+- 
+-+  '@types/mute-stream@0.0.4':
+-+    resolution: {integrity: sha512-CPM9nzrCPPJHQNA9keH9CVkVI+WR5kMa+7XEs5jcGQ0VoAGnLv242w8lIVgwAEfmE4oufJRaTc9PNLQl0ioAow==}
+-+
+-+  '@types/node@22.18.9':
+-+    resolution: {integrity: sha512-5yBtK0k/q8PjkMXbTfeIEP/XVYnz1R9qZJ3yUicdEW7ppdDJfe+MqXEhpqDL3mtn4Wvs1u0KLEG0RXzCgNpsSg==}
+-+
+-   '@types/node@24.7.0':
+-     resolution: {integrity: sha512-IbKooQVqUBrlzWTi79E8Fw78l8k1RNtlDDNWsFZs7XonuQSJ8oNYfEeclhprUldXISRMLzBpILuKgPlIxm+/Yw==}
+- 
+-@@ -904,6 +910,9 @@
+-     resolution: {integrity: sha512-b3rppTKm9T+PsVCBEOUR46GWI7fdOs00VKZ1+9c1EWDaDMvjQc6tUwuFyIprgGgTcWoVHSKrU8H31ZHA2e0RHA==}
+-     engines: {node: '>=10'}
+- 
+-+  safer-buffer@2.1.2:
+-+    resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
+-+
+-   secure-json-parse@4.1.0:
+-     resolution: {integrity: sha512-l4KnYfEyqYJxDwlNVyRfO2E4NTHfMKAWdUuA8J0yve2Dz/E/PdBepY03RvyJpssIpRFwJoCD55wA+mEDs6ByWA==}
+- 
+-@@ -1026,11 +1035,18 @@
+-   tr46@0.0.3:
+-     resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
+- 
+-+  type-fest@0.21.3:
+-+    resolution: {integrity: sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w==}
+-+    engines: {node: '>=10'}
+-+
+-   typescript@5.9.3:
+-     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+-     engines: {node: '>=14.17'}
+-     hasBin: true
+- 
+-+  undici-types@6.21.0:
+-+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+-+
+-   undici-types@7.14.0:
+-     resolution: {integrity: sha512-QQiYxHuyZ9gQUIrmPo3IA+hUl4KYk8uSA7cHrcKd/l3p1OTpZcM0Tbp9x7FAtXdAYhlasd60ncPpgu6ihG6TOA==}
+- 
+-@@ -1253,7 +1269,7 @@
+-       '@inquirer/figures': 1.0.13
+-       '@inquirer/type': 2.0.0
+-       '@types/mute-stream': 0.0.4
+--      '@types/node': 22.18.8
+-+      '@types/node': 22.18.9
+-       '@types/wrap-ansi': 3.0.0
+-       ansi-escapes: 4.3.2
+-       cli-width: 4.1.0
+-@@ -1386,6 +1402,14 @@
+-       '@nodelib/fs.scandir': 2.1.5
+-       fastq: 1.19.1
+- 
+-+  '@types/mute-stream@0.0.4':
+-+    dependencies:
+-+      '@types/node': 24.7.0
+-+
+-+  '@types/node@22.18.9':
+-+    dependencies:
+-+      undici-types: 6.21.0
+-+
+-   '@types/node@24.7.0':
+-     dependencies:
+-       undici-types: 7.14.0
+-@@ -1956,6 +1980,8 @@
+- 
+-   safe-stable-stringify@2.5.0: {}
+- 
+-+  safer-buffer@2.1.2: {}
+-+
+-   secure-json-parse@4.1.0: {}
+- 
+-   semver@5.7.2: {}
+-@@ -2054,8 +2080,12 @@
+- 
+-   tr46@0.0.3: {}
+- 
+-+  type-fest@0.21.3: {}
+-+
+-   typescript@5.9.3: {}
+- 
+-+  undici-types@6.21.0: {}
+-+
+-   undici-types@7.14.0: {}
+- 
+-   undici@7.16.0: {}
