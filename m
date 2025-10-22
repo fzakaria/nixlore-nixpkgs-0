@@ -1,27 +1,17 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] within: init at 1.1.4
-Date: Wed, 22 Oct 2025 06:23:37 +0000
-Message-ID: <450469.rc2450563307@nixpkgs.nixlore.dev>
-In-Reply-To: <450469.rc2446473263@nixpkgs.nixlore.dev>
-References: <450469@nixpkgs.nixlore.dev> <450469.rc2446473263@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vllm
+Date: Wed, 22 Oct 2025 07:22:39 +0000
+Message-ID: <450190.c3430811771@nixpkgs.nixlore.dev>
+In-Reply-To: <450190@nixpkgs.nixlore.dev>
+References: <450190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450469#discussion_r2450563307
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450190#issuecomment-3430811771
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/within/package.nix b/pkgs/by-name/wi/within/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  stdenv,
-> +}:
-> +let
-> +  pname = "within";
-> +  version = "1.1.4";
-> +  homepage = "https://github.com/sjmulder/within";
-> +in
-> +stdenv.mkDerivation {
+All looks promising so far, there are a lot of (undocumented) gotchas. We probably need help backporting it to stable and documenting usage, even someone to write a wiki page.
 
-oh, in that case, remove those variables and define `pname`, `version` and `src` in `mkDerivation`. if you want to use them outside of that (so `repo = $pname` for example), do either `rec` or `finalAttrs` if you need overrides
+You might be waiting quite a while with `--cores 1`, it'll take about an hour with 16 cores and 128GB RAM.
