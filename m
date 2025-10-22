@@ -1,20 +1,20 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdmr: add maintainer juliabru
-Date: Wed, 22 Oct 2025 13:18:42 +0000
-Message-ID: <454503.c3432331913@nixpkgs.nixlore.dev>
-In-Reply-To: <454503@nixpkgs.nixlore.dev>
-References: <454503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-10-20
+Date: Wed, 22 Oct 2025 13:19:36 +0000
+Message-ID: <454548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454503#issuecomment-3432331913
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #453991.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 454503`
-Commit: `b9a335b180e8f61b3e027add1d0ade0ef61ce986`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454548
+base-commit: f2c4a067dcc65c69ba81527c2ca8c223857efa27
