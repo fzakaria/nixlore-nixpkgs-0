@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.fcitx5-qt: fix build for Qt 6.10
-Date: Wed, 22 Oct 2025 08:51:22 +0000
-Message-ID: <454184.c3431173918@nixpkgs.nixlore.dev>
-In-Reply-To: <454184@nixpkgs.nixlore.dev>
-References: <454184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-mig-parted: 0.12.3 -> 0.13.0
+Date: Wed, 22 Oct 2025 08:51:43 +0000
+Message-ID: <454416.r3364413660@nixpkgs.nixlore.dev>
+In-Reply-To: <454416@nixpkgs.nixlore.dev>
+References: <454416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454184#issuecomment-3431173918
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454416#pullrequestreview-3364413660
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :-)
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jherland <jherland@users.noreply.github.com>
