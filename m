@@ -1,55 +1,148 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onnxruntime: add ROCm support
-Date: Wed, 22 Oct 2025 00:30:28 +0000
-Message-ID: <454399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onnxruntime: add ROCm support
+Date: Wed, 22 Oct 2025 00:30:29 +0000
+Message-ID: <454399.patch.277672831768@nixpkgs.nixlore.dev>
+In-Reply-To: <454399@nixpkgs.nixlore.dev>
+References: <454399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454399/commits/27767283176858b2786fd485b1a99535a47a05ed
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding ROCm support to onnxruntime. Closes #436498
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/on/onnxruntime/package.nix | 62 +++++++++++++++++++++++--
+ 1 file changed, 58 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454399
-base-commit: b1bf0af2477c6831a29490cced1bb7237b0b814b
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index 05ecb2453419..bd91c2d2584f 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -14,6 +14,7 @@
+   howard-hinnant-date,
+   libpng,
+   nlohmann_json,
++  perl,
+   pkg-config,
+   python3Packages,
+   re2,
+@@ -24,8 +25,10 @@
+   pythonSupport ? true,
+   cudaSupport ? config.cudaSupport,
+   ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
++  rocmSupport ? config.rocmSupport,
+   withFullProtobuf ? false,
+   cudaPackages ? { },
++  rocmPackages,
+ }@inputs:
+ 
+ let
+@@ -121,6 +124,9 @@ effectiveStdenv.mkDerivation rec {
+   ]
+   ++ lib.optionals isCudaJetson [
+     cudaPackages.autoAddCudaCompatRunpath
++  ]
++  ++ lib.optionals rocmSupport [
++    perl # for tools/ci_build/hipify-perl
+   ];
+ 
+   buildInputs = [
+@@ -156,6 +162,22 @@ effectiveStdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals ncclSupport [ nccl ]
+   )
++  ++ lib.optionals rocmSupport [
++    rocmPackages.clr
++    rocmPackages.hipblas
++    rocmPackages.hipcub
++    rocmPackages.hipfft
++    rocmPackages.hiprand
++    rocmPackages.hipsparse
++    rocmPackages.rocblas
++    rocmPackages.rocprim
++    rocmPackages.rocrand
++    rocmPackages.rocthrust
++    rocmPackages.miopen
++    rocmPackages.rccl
++    rocmPackages.rocm-smi
++    rocmPackages.roctracer
++  ]
+   ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
+     (darwinMinVersionHook "13.3")
+   ];
+@@ -203,6 +225,7 @@ effectiveStdenv.mkDerivation rec {
+     (lib.cmakeBool "onnxruntime_USE_FULL_PROTOBUF" withFullProtobuf)
+     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
+     (lib.cmakeBool "onnxruntime_USE_NCCL" (cudaSupport && ncclSupport))
++    (lib.cmakeBool "onnxruntime_USE_ROCM" rocmSupport)
+     (lib.cmakeBool "onnxruntime_ENABLE_LTO" (!cudaSupport || cudaPackages.cudaOlder "12.8"))
+   ]
+   ++ lib.optionals pythonSupport [
+@@ -213,15 +236,43 @@ effectiveStdenv.mkDerivation rec {
+     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" "${cudaPackages.cudnn}")
+     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaArchitecturesString)
+     (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
++  ]
++  ++ lib.optionals rocmSupport [
++    # Werror combines with rocprim header issues to cause errors (warp size const deprecation)
++    "--compile-no-warning-as-error"
++    (lib.cmakeFeature "CMAKE_HIP_ARCHITECTURES" (
++      builtins.concatStringsSep ";" rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets
++    ))
++    (lib.cmakeFeature "onnxruntime_ROCM_HOME" "${rocmPackages.clr}")
++    # Incompatible with packaged version, far too slow to build vendored version
++    (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL" false)
++    (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL_CK_TILE" false)
+   ];
+ 
+-  env = lib.optionalAttrs effectiveStdenv.cc.isClang {
+-    NIX_CFLAGS_COMPILE = "-Wno-error";
+-  };
++  env =
++    lib.optionalAttrs effectiveStdenv.cc.isClang {
++      NIX_CFLAGS_COMPILE = "-Wno-error";
++    }
++    // lib.optionalAttrs rocmSupport {
++      MIOPEN_PATH = rocmPackages.miopen;
++      # HIP steps fail to find ROCm libs when not in HIPFLAGS, causing
++      # fatal error: 'rocrand/rocrand.h' file not found
++      HIPFLAGS = lib.concatMapStringsSep " " (pkg: "-I${lib.getInclude pkg}/include") [
++        rocmPackages.hipblas
++        rocmPackages.hipcub
++        rocmPackages.hiprand
++        rocmPackages.hipsparse
++        rocmPackages.rocblas
++        rocmPackages.rocprim
++        rocmPackages.rocrand
++        rocmPackages.rocthrust
++      ];
++    };
+ 
+   doCheck =
+     !(
+       cudaSupport
++      || rocmSupport
+       || builtins.elem effectiveStdenv.buildPlatform.system [
+         # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
+         "aarch64-linux"
+@@ -231,7 +282,7 @@ effectiveStdenv.mkDerivation rec {
+       ]
+     );
+ 
+-  requiredSystemFeatures = lib.optionals cudaSupport [ "big-parallel" ];
++  requiredSystemFeatures = lib.optionals (cudaSupport || rocmSupport) [ "big-parallel" ];
+ 
+   hardeningEnable = lib.optionals (effectiveStdenv.hostPlatform.system == "loongarch64-linux") [
+     "nostrictaliasing"
+@@ -247,6 +298,9 @@ effectiveStdenv.mkDerivation rec {
+       "GetRuntimePath() const { return PathString(); }" \
+       "GetRuntimePath() const { return PathString(\"$out/lib/\"); }"
+   ''
++  + lib.optionalString rocmSupport ''
++    patchShebangs tools/ci_build/hipify-perl
++  ''
+   + lib.optionalString (effectiveStdenv.hostPlatform.system == "aarch64-linux") ''
+     # https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1663028691
+     rm -v onnxruntime/test/optimizer/nhwc_transformer_test.cc
