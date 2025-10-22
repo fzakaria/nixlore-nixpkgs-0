@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-devel: 1.19.16.1 -> 1.19.17
-Date: Wed, 22 Oct 2025 16:54:57 +0000
-Message-ID: <454594.merged.1761152097@nixpkgs.nixlore.dev>
-In-Reply-To: <454594@nixpkgs.nixlore.dev>
-References: <454594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-tools: Fix build
+Date: Wed, 22 Oct 2025 16:59:59 +0000
+Message-ID: <454597.rc2452742610@nixpkgs.nixlore.dev>
+In-Reply-To: <454597.patch.3ce779cd41f2@nixpkgs.nixlore.dev>
+References: <454597@nixpkgs.nixlore.dev> <454597.patch.3ce779cd41f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454594
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454597#discussion_r2452742610
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e56f862680d265967daee30002cad470768b438.
+> diff --git a/pkgs/by-name/ms/msgpack-tools/package.nix b/pkgs/by-name/ms/msgpack-tools/package.nix
+> @@ -1,51 +1,71 @@
+> [...]
+> -  mpack = fetchurl {
+> -    url = "https://github.com/ludocode/mpack/archive/df17e83f0fa8571b9cd0d8ccf38144fa90e244d1.tar.gz";
+> -    sha256 = "1br8g3rf86h8z8wbqkd50aq40953862lgn0xk7cy68m07fhqc3pg";
+> -  };
+> +  cmakeFlags = [ "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ];
+> +
+> +  patches = [
+> +    (substitute {
+
+replaceVars would be better.
