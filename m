@@ -1,72 +1,56 @@
-From: "yunfachi" <yunfachi@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib/trivial: rewrite mod from integer modulus to mathematical modulo
-Date: Wed, 22 Oct 2025 16:18:07 +0000
-Message-ID: <454593.patch.c53d2ae60c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <454593@nixpkgs.nixlore.dev>
-References: <454593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wesnoth-devel: 1.19.16.1 -> 1.19.17
+Date: Wed, 22 Oct 2025 16:22:32 +0000
+Message-ID: <454594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454593/commits/c53d2ae60c3e366a71ad0dc31497848f5618530a
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454594
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+Changelog: https://github.com/wesnoth/wesnoth/releases/tag/1.19.17
+Diff: https://github.com/wesnoth/wesnoth/compare/1.19.16.1...1.19.17
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index a46dd8ff47ef..fa0476f95116 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -559,17 +559,17 @@ in
-   max = x: y: if x > y then x else y;
- 
-   /**
--    Integer modulus
-+    Mathematical modulus
- 
-     # Inputs
- 
--    `base`
-+    `dividend`
- 
--    : 1\. Function argument
-+    : The number to be divided
- 
--    `int`
-+    `divisor`
- 
--    : 2\. Function argument
-+    : The number by which to divide
- 
-     # Examples
-     :::{.example}
-@@ -580,11 +580,25 @@ in
-     => 1
-     mod 1 10
-     => 1
-+    mod (-1) 10
-+    => 9
-+    mod 10 (-3)
-+    => 1
-+    mod 5.5 2
-+    => 1.5
-+    mod (-3.7) 2.5
-+    => 1.3
-     ```
- 
-     :::
-   */
--  mod = base: int: base - (int * (builtins.div base int));
-+  mod =
-+    dividend: divisor:
-+    let
-+      quotient = builtins.floor (dividend / divisor);
-+      remainder = dividend - quotient * divisor;
-+    in
-+    if remainder < 0 then remainder + lib.abs divisor else remainder;
- 
-   /**
-     C-style remainder
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454594
+base-commit: b52ac33a150f8079c2e2393ee55566d685a40c21
