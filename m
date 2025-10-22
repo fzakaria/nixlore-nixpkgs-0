@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rubyPackages_3_3.nokogiri
-Date: Wed, 22 Oct 2025 07:42:18 +0000
-Message-ID: <449970.c3430866869@nixpkgs.nixlore.dev>
-In-Reply-To: <449970@nixpkgs.nixlore.dev>
-References: <449970@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: Tray icon missing
+Date: Wed, 22 Oct 2025 08:04:42 +0000
+Message-ID: <449783.c3430953093@nixpkgs.nixlore.dev>
+In-Reply-To: <449783@nixpkgs.nixlore.dev>
+References: <449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3430866869
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449783#issuecomment-3430953093
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has already been merged into master, yesterday I think. So this should be available in the unstable channel within the next few days.
+I can confirm that Element 1.12.1 is also missing tray icon on GNOME (NixOS 25.05).
