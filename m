@@ -1,325 +1,169 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] liquidwar{,5}: migrate to pkgs/by-name
-Date: Wed, 22 Oct 2025 00:52:29 +0000
-Message-ID: <454406.patch.cc2c9ea7b447@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pentobi: migrate to pkgs/by-name
+Date: Wed, 22 Oct 2025 00:52:30 +0000
+Message-ID: <454406.patch.2f5bb30ea0ef@nixpkgs.nixlore.dev>
 In-Reply-To: <454406@nixpkgs.nixlore.dev>
 References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/cc2c9ea7b447f6b258458fa1954bc800cca56370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/2f5bb30ea0ef4023033fef40022b4c33f37779ea
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/liquidwar/package.nix  | 93 ++++++++++++++++++++++++++
- pkgs/by-name/li/liquidwar5/package.nix | 36 ++++++++++
- pkgs/games/liquidwar/5.nix             | 36 ----------
- pkgs/games/liquidwar/default.nix       | 93 --------------------------
- pkgs/top-level/all-packages.nix        |  6 --
- 5 files changed, 129 insertions(+), 135 deletions(-)
- create mode 100644 pkgs/by-name/li/liquidwar/package.nix
- create mode 100644 pkgs/by-name/li/liquidwar5/package.nix
- delete mode 100644 pkgs/games/liquidwar/5.nix
- delete mode 100644 pkgs/games/liquidwar/default.nix
+ pkgs/by-name/pe/pentobi/package.nix | 58 ++++++++++++++++++++++++++
+ pkgs/games/pentobi/default.nix      | 64 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 -
+ 3 files changed, 58 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/pe/pentobi/package.nix
+ delete mode 100644 pkgs/games/pentobi/default.nix
 
-diff --git a/pkgs/by-name/li/liquidwar/package.nix b/pkgs/by-name/li/liquidwar/package.nix
+diff --git a/pkgs/by-name/pe/pentobi/package.nix b/pkgs/by-name/pe/pentobi/package.nix
 new file mode 100644
-index 000000000000..cd9a787f0d53
+index 000000000000..6fd3c7c59a62
 --- /dev/null
-+++ b/pkgs/by-name/li/liquidwar/package.nix
-@@ -0,0 +1,93 @@
++++ b/pkgs/by-name/pe/pentobi/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
-+  xorgproto,
-+  libX11,
-+  libXrender,
-+  gmp,
-+  libjpeg,
-+  libpng,
-+  expat,
-+  gettext,
-+  perl,
-+  guile_2_0,
-+  SDL,
-+  SDL_image,
-+  SDL_mixer,
-+  SDL_ttf,
-+  curl,
-+  sqlite,
-+  libtool,
-+  readline,
-+  libogg,
-+  libvorbis,
-+  libcaca,
-+  csound,
-+  cunit,
-+  pkg-config,
++  appstream,
++  fetchFromGitHub,
++  cmake,
++  librsvg,
++  itstool,
++  libsForQt5,
++  docbook_xsl,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "liquidwar6";
-+  version = "0.6.3902";
++  version = "20.0";
++  pname = "pentobi";
 +
-+  src = fetchurl {
-+    url = "mirror://gnu/liquidwar6/${pname}-${version}.tar.gz";
-+    sha256 = "1976nnl83d8wspjhb5d5ivdvdxgb8lp34wp54jal60z4zad581fn";
++  src = fetchFromGitHub {
++    owner = "enz";
++    repo = "pentobi";
++    rev = "v${version}";
++    sha256 = "sha256-DQM3IJ0pRkX4OsrjZGROg50LfKb621UnpvtqSjxchz8=";
 +  };
 +
++  nativeBuildInputs = [
++    cmake
++    docbook_xsl
++    libsForQt5.qttools
++  ];
 +  buildInputs = [
-+    xorgproto
-+    libX11
-+    gmp
-+    guile_2_0
-+    libjpeg
-+    libpng
-+    expat
-+    gettext
-+    perl
-+    SDL
-+    SDL_image
-+    SDL_mixer
-+    SDL_ttf
-+    curl
-+    sqlite
-+    libogg
-+    libvorbis
-+    csound
-+    libXrender
-+    libcaca
-+    cunit
-+    libtool
-+    readline
++    appstream
++    libsForQt5.qtbase
++    libsForQt5.qtsvg
++    libsForQt5.qtquickcontrols2
++    libsForQt5.qtwebview
++    itstool
++    librsvg
 +  ];
 +
-+  nativeBuildInputs = [ pkg-config ];
++  patchPhase = ''
++    substituteInPlace pentobi_thumbnailer/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
++    substituteInPlace pentobi/unix/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
++    substituteInPlace pentobi/docbook/CMakeLists.txt --replace "/html" "/share/xml/docbook-xsl/html"
++  '';
 +
-+  hardeningDisable = [ "format" ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
-+      # Needed with GCC 12 but problematic with some old GCCs
-+      "-Wno-error=address"
-+      "-Wno-error=use-after-free"
-+    ]
-+    ++ [
-+      "-Wno-error=deprecated-declarations"
-+      # Avoid GL_GLEXT_VERSION double definition
-+      " -DNO_SDL_GLEXT"
-+    ]
-+  );
-+
-+  # To avoid problems finding SDL_types.h.
-+  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
++  cmakeFlags = [
++    "-DCMAKE_VERBOSE_MAKEFILE=1"
++    "-DDOCBOOKXSL_DIR=${docbook_xsl}"
++    "-DMETAINFO_ITS=${appstream}/share/gettext/its/metainfo.its"
++  ];
 +
 +  meta = with lib; {
-+    description = "Quick tactics game";
-+    homepage = "https://www.gnu.org/software/liquidwar6/";
-+    maintainers = [ maintainers.raskin ];
++    description = "Computer opponent for the board game Blokus";
++    homepage = "https://pentobi.sourceforge.io";
 +    license = licenses.gpl3Plus;
++    maintainers = [ ];
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/by-name/li/liquidwar5/package.nix b/pkgs/by-name/li/liquidwar5/package.nix
-new file mode 100644
-index 000000000000..1d49a6cef6e7
---- /dev/null
-+++ b/pkgs/by-name/li/liquidwar5/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  allegro,
-+}:
-+stdenv.mkDerivation rec {
-+  version = "5.6.5";
-+  pname = "liquidwar5";
-+  src = fetchurl {
-+    url = "http://www.ufoot.org/download/liquidwar/v5/${version}/liquidwar-${version}.tar.gz";
-+    sha256 = "2tCqhN1BbK0FVCHtm0DfOe+ueNPfdZwFg8ZMVPfy/18=";
-+  };
-+
-+  buildInputs = [ allegro ];
-+
-+  configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";
-+
-+  hardeningDisable = [ "format" ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # Workaround build failure on -fno-common toolchains like upstream
-+    # gcc-10. Otherwise build fails as:
-+    #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
-+    "-fcommon"
-+
-+    "-lm"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Classic version of a quick tactics game LiquidWar";
-+    maintainers = [ maintainers.raskin ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/games/liquidwar/5.nix b/pkgs/games/liquidwar/5.nix
+diff --git a/pkgs/games/pentobi/default.nix b/pkgs/games/pentobi/default.nix
 deleted file mode 100644
-index 1d49a6cef6e7..000000000000
---- a/pkgs/games/liquidwar/5.nix
+index cbcddf570b03..000000000000
+--- a/pkgs/games/pentobi/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,64 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchurl,
--  allegro,
--}:
--stdenv.mkDerivation rec {
--  version = "5.6.5";
--  pname = "liquidwar5";
--  src = fetchurl {
--    url = "http://www.ufoot.org/download/liquidwar/v5/${version}/liquidwar-${version}.tar.gz";
--    sha256 = "2tCqhN1BbK0FVCHtm0DfOe+ueNPfdZwFg8ZMVPfy/18=";
--  };
--
--  buildInputs = [ allegro ];
--
--  configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";
--
--  hardeningDisable = [ "format" ];
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # Workaround build failure on -fno-common toolchains like upstream
--    # gcc-10. Otherwise build fails as:
--    #   ld: random.o:(.bss+0x0): multiple definition of `LW_RANDOM_ON'; game.o:(.bss+0x4): first defined here
--    "-fcommon"
--
--    "-lm"
--  ];
--
--  meta = with lib; {
--    description = "Classic version of a quick tactics game LiquidWar";
--    maintainers = [ maintainers.raskin ];
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
-deleted file mode 100644
-index c974c71ecd50..000000000000
---- a/pkgs/games/liquidwar/default.nix
-+++ /dev/null
-@@ -1,93 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  xorgproto,
--  libX11,
--  libXrender,
--  gmp,
--  libjpeg,
--  libpng,
--  expat,
+-  mkDerivation,
+-  appstream,
+-  fetchFromGitHub,
+-  cmake,
 -  gettext,
--  perl,
--  guile,
--  SDL,
--  SDL_image,
--  SDL_mixer,
--  SDL_ttf,
--  curl,
--  sqlite,
--  libtool,
--  readline,
--  libogg,
--  libvorbis,
--  libcaca,
--  csound,
--  cunit,
--  pkg-config,
+-  libxslt,
+-  librsvg,
+-  itstool,
+-  qtbase,
+-  qtquickcontrols2,
+-  qtsvg,
+-  qttools,
+-  qtwebview,
+-  docbook_xsl,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "liquidwar6";
--  version = "0.6.3902";
+-mkDerivation rec {
+-  version = "20.0";
+-  pname = "pentobi";
 -
--  src = fetchurl {
--    url = "mirror://gnu/liquidwar6/${pname}-${version}.tar.gz";
--    sha256 = "1976nnl83d8wspjhb5d5ivdvdxgb8lp34wp54jal60z4zad581fn";
+-  src = fetchFromGitHub {
+-    owner = "enz";
+-    repo = "pentobi";
+-    rev = "v${version}";
+-    sha256 = "sha256-DQM3IJ0pRkX4OsrjZGROg50LfKb621UnpvtqSjxchz8=";
 -  };
 -
+-  nativeBuildInputs = [
+-    cmake
+-    docbook_xsl
+-    qttools
+-  ];
 -  buildInputs = [
--    xorgproto
--    libX11
--    gmp
--    guile
--    libjpeg
--    libpng
--    expat
--    gettext
--    perl
--    SDL
--    SDL_image
--    SDL_mixer
--    SDL_ttf
--    curl
--    sqlite
--    libogg
--    libvorbis
--    csound
--    libXrender
--    libcaca
--    cunit
--    libtool
--    readline
+-    appstream
+-    qtbase
+-    qtsvg
+-    qtquickcontrols2
+-    qtwebview
+-    itstool
+-    librsvg
 -  ];
 -
--  nativeBuildInputs = [ pkg-config ];
+-  patchPhase = ''
+-    substituteInPlace pentobi_thumbnailer/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
+-    substituteInPlace pentobi/unix/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
+-    substituteInPlace pentobi/docbook/CMakeLists.txt --replace "/html" "/share/xml/docbook-xsl/html"
+-  '';
 -
--  hardeningDisable = [ "format" ];
--
--  env.NIX_CFLAGS_COMPILE = toString (
--    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
--      # Needed with GCC 12 but problematic with some old GCCs
--      "-Wno-error=address"
--      "-Wno-error=use-after-free"
--    ]
--    ++ [
--      "-Wno-error=deprecated-declarations"
--      # Avoid GL_GLEXT_VERSION double definition
--      " -DNO_SDL_GLEXT"
--    ]
--  );
--
--  # To avoid problems finding SDL_types.h.
--  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
+-  cmakeFlags = [
+-    "-DCMAKE_VERBOSE_MAKEFILE=1"
+-    "-DDOCBOOKXSL_DIR=${docbook_xsl}"
+-    "-DMETAINFO_ITS=${appstream}/share/gettext/its/metainfo.its"
+-  ];
 -
 -  meta = with lib; {
--    description = "Quick tactics game";
--    homepage = "https://www.gnu.org/software/liquidwar6/";
--    maintainers = [ maintainers.raskin ];
+-    description = "Computer opponent for the board game Blokus";
+-    homepage = "https://pentobi.sourceforge.io";
 -    license = licenses.gpl3Plus;
+-    maintainers = [ ];
 -    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42ae434c7aad..1a58e74d6413 100644
+index 1a58e74d6413..05aa93c7ec70 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13369,12 +13369,6 @@ with pkgs;
+@@ -13433,8 +13433,6 @@ with pkgs;
  
-   legendary-gl = python3Packages.callPackage ../games/legendary-gl { };
+   path-of-building = qt6Packages.callPackage ../games/path-of-building { };
  
--  liquidwar = callPackage ../games/liquidwar {
--    guile = guile_2_0;
--  };
+-  pentobi = libsForQt5.callPackage ../games/pentobi { };
 -
--  liquidwar5 = callPackage ../games/liquidwar/5.nix { };
--
-   mindustry-wayland = callPackage ../by-name/mi/mindustry/package.nix {
-     enableWayland = true;
+   pokerth = libsForQt5.callPackage ../games/pokerth {
+     protobuf = protobuf_21;
    };
