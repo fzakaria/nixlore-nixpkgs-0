@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-appengine-logging: 1.8.0 -> 1.10.0
-Date: Wed, 22 Oct 2025 19:59:32 +0000
-Message-ID: <454662.patch.dd759b7e0c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <454662@nixpkgs.nixlore.dev>
-References: <454662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: fix meta.position
+Date: Wed, 22 Oct 2025 20:01:05 +0000
+Message-ID: <454659.rc2453212934@nixpkgs.nixlore.dev>
+In-Reply-To: <454659.rc2453204448@nixpkgs.nixlore.dev>
+References: <454659@nixpkgs.nixlore.dev> <454659.rc2453204448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454662/commits/dd759b7e0c3df554e7797f39be9e7f129c9c2368
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454659#discussion_r2453212934
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+> @@ -144,6 +144,8 @@ let
+>  
+>        passthru = { inherit tests; };
+>  
+> +      # The recursiveUpdate below breaks default meta.position, so manually override it.
+> +      pos = __curPos;
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index da57c08873cb..fe7dbded4bd7 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.8.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_appengine_logging";
-     inherit version;
--    hash = "sha256-hLcFpp5BCfwvaN/jbOPfajTVw9mJ7ubQrBsCTdoLpvU=";
-+    hash = "sha256-tVY+dgEKNuat8cxIliDCnuT7O5hrAG0jfpoGHrDwq7c=";
-   };
- 
-   build-system = [ setuptools ];
+This specific file doesn't actually need `recursiveUpdate`; it has no nested attrs[^1] in its `meta`, so a normal `//` would be fine.
+
+[^1]: all its `meta.*` attributes are themselves non-attrset values, so `recursiveUpdate` would not actually recurse into them.
