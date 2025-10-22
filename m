@@ -1,21 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
-Date: Wed, 22 Oct 2025 13:41:53 +0000
-Message-ID: <453957.rc2452149800@nixpkgs.nixlore.dev>
-In-Reply-To: <453957.rc2451890028@nixpkgs.nixlore.dev>
-References: <453957@nixpkgs.nixlore.dev> <453957.rc2451890028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gt: 0-unstable-2022-05-08 -> 0-unstable-2025-06-26, libusbgx: 0-unstable-2021-10-31 -> 0.3.0
+Date: Wed, 22 Oct 2025 13:48:35 +0000
+Message-ID: <453965.rc2452171439@nixpkgs.nixlore.dev>
+In-Reply-To: <453965.rc2452090699@nixpkgs.nixlore.dev>
+References: <453965@nixpkgs.nixlore.dev> <453965.rc2452090699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2452149800
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453965#discussion_r2452171439
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
->    };
+> diff --git a/pkgs/by-name/gt/gt/package.nix b/pkgs/by-name/gt/gt/package.nix
+> @@ -26,6 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
+>    '';
 >  
->    meta = {
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt --replace-fail \
+> +      'cmake_minimum_required(VERSION 2.8)' \
+> +      'cmake_minimum_required(VERSION ${cmake.version})'
 
-What is the motivation here? Will the team start contributing to the package in nixpkgs?
+I think we should indeed use `3.10`
