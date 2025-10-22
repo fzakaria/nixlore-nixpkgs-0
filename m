@@ -1,19 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iroh: Split into multiple packages
-Date: Wed, 22 Oct 2025 14:37:00 +0000
-Message-ID: <454240.r3365435653@nixpkgs.nixlore.dev>
-In-Reply-To: <454240@nixpkgs.nixlore.dev>
-References: <454240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] louvain-community, arjun-cnf: fix build with cmake4
+Date: Wed, 22 Oct 2025 14:37:42 +0000
+Message-ID: <454506.c3432706147@nixpkgs.nixlore.dev>
+In-Reply-To: <454506@nixpkgs.nixlore.dev>
+References: <454506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454240#pullrequestreview-3365435653
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454506#issuecomment-3432706147
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It won't fail if upstream updates the minimum required version, so using substituteInPlace is preferred. 
 
-We also need a `throw` alias for `iroh` since it no longer exists as an attribute.
+I am doing many of those cmake4 fixes so if I skipped updating the package it is probably because it wasn't a quick update. 
 
-To avoid CI failures, please ensure to run `nix-shell --run treefmt` after making the changes.
+You are welcome to open a PR with the update and rebase after this is merged or I can simply remove the patches for it. I am okay with either approach.
