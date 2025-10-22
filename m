@@ -1,48 +1,40 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_prometheus:_3.7.1_=E2=86=92_3.7.2?=
-Date: Wed, 22 Oct 2025 18:11:02 +0000
-Message-ID: <454632.patch.b2e235cfdf21@nixpkgs.nixlore.dev>
-In-Reply-To: <454632@nixpkgs.nixlore.dev>
-References: <454632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop rileyinman
+Date: Wed, 22 Oct 2025 18:14:17 +0000
+Message-ID: <454629.c3433618262@nixpkgs.nixlore.dev>
+In-Reply-To: <454629@nixpkgs.nixlore.dev>
+References: <454629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454632/commits/b2e235cfdf211f842241f01c1fd33cc9d73a0ef1
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454629#issuecomment-3433618262
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index d4967897caaf..05781511931e 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -33,7 +33,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "prometheus";
--  version = "3.7.1";
-+  version = "3.7.2";
- 
-   outputs = [
-     "out"
-@@ -45,14 +45,14 @@ buildGoModule (finalAttrs: {
-     owner = "prometheus";
-     repo = "prometheus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m5dQoEn/989gmG5Q4A/oCY6JKvOLzpAU8kaPQOsajlA=";
-+    hash = "sha256-bitRDX1oymFfzvQVYL31BON6UBfQYnqjZefQKc+yXx0=";
-   };
- 
-   vendorHash = "sha256-V+qLxjqGOaT1veEwtklqcS7iO31ufvDHBA9DbZLzDiE=";
- 
-   webUiStatic = fetchurl {
-     url = "https://github.com/prometheus/prometheus/releases/download/v${finalAttrs.version}/prometheus-web-ui-${finalAttrs.version}.tar.gz";
--    hash = "sha256-88PNQfVM9le+2mqMBq9tyyZ+1J+yloWWIE4VJHSCS1g=";
-+    hash = "sha256-NFv6zNpMacd0RgVYBlWKbXKNCEh7WijpREg0bNojisM=";
-   };
- 
-   excludedPackages = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454629`
+Commit: [`c3ec442f3291ad30ea8a5644febbf3ccef5430bf`](https://github.com/NixOS/nixpkgs/commit/c3ec442f3291ad30ea8a5644febbf3ccef5430bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3ec442f3291ad30ea8a5644febbf3ccef5430bf..pull/454629/head))
+Merge: [`c741b93c4e547838bde899b0133f43e73ddf11ab`](https://github.com/NixOS/nixpkgs/commit/c741b93c4e547838bde899b0133f43e73ddf11ab)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/18725450417
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
