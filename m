@@ -1,190 +1,99 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bat-extras: 2024.08.24 -> 2024.08.24-unstable-2025-02-22
-Date: Wed, 22 Oct 2025 13:12:03 +0000
-Message-ID: <454542.c3432303345@nixpkgs.nixlore.dev>
-In-Reply-To: <454542@nixpkgs.nixlore.dev>
-References: <454542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202510201 -> 0.1.202510211
+Date: Wed, 22 Oct 2025 13:14:34 +0000
+Message-ID: <454261.r3365757305@nixpkgs.nixlore.dev>
+In-Reply-To: <454261@nixpkgs.nixlore.dev>
+References: <454261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454542#issuecomment-3432303345
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454261#pullrequestreview-3365757305
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: Old eval
+Approved.
 
-## `nixpkgs-review` result
+`prowler` fails to build on darwin, but that seems like a failing reverse dependencies, so this is good with me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## `nixpkgs-review` result for [#454261](https://github.com/NixOS/nixpkgs/pull/454261)
 
-Command: `nixpkgs-review pr 454542`
-Commit: `32999f78a6084a92a09e1bdfa3d235f9a25d87be`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454261`
+Commit: [`a9e76a7564113c95a860ada1560b7f88ec45fbcc`](https://github.com/NixOS/nixpkgs/commit/a9e76a7564113c95a860ada1560b7f88ec45fbcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9e76a7564113c95a860ada1560b7f88ec45fbcc..pull/454261/head))
+Merge: [`f70101b455a94759bd19f411ac3f04cfbc05e37d`](https://github.com/NixOS/nixpkgs/commit/f70101b455a94759bd19f411ac3f04cfbc05e37d)
+
+Logs: https://github.com/jopejoe1/nixpkgs-review-gha/actions/runs/18713889643
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 10 packages built:
 
-- bat-extras.batpipe
-
-  :white_check_mark: 6 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 10 packages built:
 
-- bat-extras.batpipe
-
-  :white_check_mark: 6 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- bat-extras.batpipe
-
-  :white_check_mark: 6 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :x: 2 packages failed to build:
 
-- bat-extras.batpipe
+- prowler
+- prowler.dist
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 8 packages built:
 
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-
----
-
-Error logs: `x86_64-linux`
-
-bat-extras.batpipe
-<pre>[SKIP] batpipe_term_width   :: bat-extras does not support &#x27;--theme&#x27; flag
-[PASS] detected_bash_shell  :: 83 ms
-[FAIL] detected_fish_shell  :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      173: ps: command not found
- .... |    2 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      187: ps: command not found
-[FAIL] detected_nu_shell    :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      173: ps: command not found
- .... |    2 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      187: ps: command not found
-[PASS] viewer_gzip          :: 112 ms
-
-Totals:
-    PASS: 2 / 5
-    FAIL: 2 / 5
-    SKIP: 1 / 5</pre>
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
 ---
+### `aarch64-darwin` (sandbox = true)
 
-Error logs: `aarch64-linux`
+  :x: 2 packages failed to build:
 
-bat-extras.batpipe
-<pre>[SKIP] batpipe_term_width   :: bat-extras does not support &#x27;--theme&#x27; flag
-[PASS] detected_bash_shell  :: 52 ms
-[FAIL] detected_fish_shell  :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      173: ps: command not found
- .... |    2 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      187: ps: command not found
-[FAIL] detected_nu_shell    :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      173: ps: command not found
- .... |    2 /build/bat-extras-2024.08.24-unstable-2025-02-22/bin/batpipe: line
- .... |      187: ps: command not found
-[PASS] viewer_gzip          :: 86 ms
+- prowler
+- prowler.dist
 
-Totals:
-    PASS: 2 / 5
-    FAIL: 2 / 5
-    SKIP: 1 / 5</pre>
+  :white_check_mark: 8 packages built:
 
----
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
 
-Error logs: `x86_64-darwin`
-
-bat-extras.batpipe
-<pre>[FAIL] detected_fish_shell  :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 fish: /etc/profile: Operation not permitted
- .... |    2 /nix/var/nix/builds/nix-68329-1965581673/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 173: ps: command not found
- .... |    3 /nix/var/nix/builds/nix-68329-1965581673/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 187: ps: command not found
-[FAIL] detected_nu_shell    :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 nu: /etc/profile: Operation not permitted
- .... |    2 /nix/var/nix/builds/nix-68329-1965581673/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 173: ps: command not found
- .... |    3 /nix/var/nix/builds/nix-68329-1965581673/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 187: ps: command not found
-[PASS] viewer_gzip          :: 1307 ms
-
-Totals:
-    PASS: 2 / 5
-    FAIL: 2 / 5
-    SKIP: 1 / 5</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-bat-extras.batpipe
-<pre>[FAIL] detected_fish_shell  :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 fish: /etc/profile: Operation not permitted
- .... |    2 /nix/var/nix/builds/nix-68326-2974819840/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 173: ps: command not found
- .... |    3 /nix/var/nix/builds/nix-68326-2974819840/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 187: ps: command not found
-[FAIL] detected_nu_shell    :: Detected wrong shell when checking parent process args.
- .... STDERR:
- .... |    1 nu: /etc/profile: Operation not permitted
- .... |    2 /nix/var/nix/builds/nix-68326-2974819840/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 173: ps: command not found
- .... |    3 /nix/var/nix/builds/nix-68326-2974819840/bat-extras-2024.08.24-unst
- .... |      able-2025-02-22/bin/batpipe: line 187: ps: command not found
-[PASS] viewer_gzip          :: 950 ms
-
-Totals:
-    PASS: 2 / 5
-    FAIL: 2 / 5
-    SKIP: 1 / 5</pre>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
