@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mastodon: 4.4.7 -> 4.4.8
-Date: Wed, 22 Oct 2025 11:55:20 +0000
-Message-ID: <454508.r3365448121@nixpkgs.nixlore.dev>
-In-Reply-To: <454508@nixpkgs.nixlore.dev>
-References: <454508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.71.1 -> 1.71.2
+Date: Wed, 22 Oct 2025 11:55:28 +0000
+Message-ID: <454450.r3365448885@nixpkgs.nixlore.dev>
+In-Reply-To: <454450@nixpkgs.nixlore.dev>
+References: <454450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454508#pullrequestreview-3365448121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454450#pullrequestreview-3365448885
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
