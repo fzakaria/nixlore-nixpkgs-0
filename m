@@ -1,29 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Wed, 22 Oct 2025 11:01:13 +0000
-Message-ID: <450864.rc2451687186@nixpkgs.nixlore.dev>
-In-Reply-To: <450864.rc2449254818@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev> <450864.rc2449254818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-drivers: 4.15.4 -> 4.16.0
+Date: Wed, 22 Oct 2025 13:02:58 +0000
+Message-ID: <450968.rc2452025412@nixpkgs.nixlore.dev>
+In-Reply-To: <450968.patch.d41fe6300e93@nixpkgs.nixlore.dev>
+References: <450968@nixpkgs.nixlore.dev> <450968.patch.d41fe6300e93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2451687186
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450968#discussion_r2452025412
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/get-teams.js b/ci/github-script/get-teams.js
-> @@ -0,0 +1,83 @@
-> [...]
-> +          )
-> +          result[team.slug] = {
-> +            description: team.description,
-> +            id: team.id,
-> +            maintainers,
-> +            members,
-> +            name: team.name,
-> +            parent: team.parent != null ? team.parent.slug : null,
+> diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+> @@ -13,17 +13,18 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "tuxedo-drivers-${kernel.version}";
+> -  version = "4.15.4";
+> +  version = "4.16.0";
+> +  hash = "sha256-NjKhr8wsnoKSFx5kEXVaQ2SQzAX8XG8ENpYKOSMB2yc=";
 
-Ah, so that's a change that was manually done to the file, but will be reflected via GitHub modifications later? Got it.
-
-Still: The field is useless in this form, I think.
+```suggestion
+```
