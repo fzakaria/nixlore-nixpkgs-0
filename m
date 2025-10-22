@@ -1,36 +1,38 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMavenPackage: fix keytool path on darwin
-Date: Wed, 22 Oct 2025 21:54:51 +0000
-Message-ID: <454689.patch.524585d1b0fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMavenPackage: fix keytool path on darwin
+Date: Wed, 22 Oct 2025 21:56:01 +0000
+Message-ID: <454689.c3434323707@nixpkgs.nixlore.dev>
 In-Reply-To: <454689@nixpkgs.nixlore.dev>
 References: <454689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454689/commits/524585d1b0fc6634ad5a5df9367f2243b3a3c87e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454689#issuecomment-3434323707
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zulu jdk build for darwin has different lib/ structure. We should be
-able to just call /bin/keytool since it's symlinked in both derivations.
+With the patch, I see certificates loaded during deps generation:
 
-I think this is a regression since:
-https://github.com/NixOS/nixpkgs/pull/437528
----
- pkgs/by-name/ma/maven/build-maven-package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
-index 2e167b02a9df..b829cb71199b 100644
---- a/pkgs/by-name/ma/maven/build-maven-package.nix
-+++ b/pkgs/by-name/ma/maven/build-maven-package.nix
-@@ -63,7 +63,7 @@ let
-         # handle cacert by populating a trust store on the fly
-         if [[ -n "''${NIX_SSL_CERT_FILE-}" ]] && [[ "''${NIX_SSL_CERT_FILE-}" != "/no-cert-file.crt" ]];then
-           echo "using ''${NIX_SSL_CERT_FILE-} as trust store"
--          ${jre-generate-cacerts} ${jdk}/lib/openjdk/bin/keytool $NIX_SSL_CERT_FILE
-+          ${jre-generate-cacerts} ${lib.getBin jdk}/bin/keytool $NIX_SSL_CERT_FILE
- 
-           MAVEN_EXTRA_ARGS="$MAVEN_EXTRA_ARGS -Djavax.net.ssl.trustStore=cacerts -Djavax.net.ssl.trustStorePassword=changeit"
-         fi
+```
+openapi-generator-cli> Running phase: unpackPhase
+openapi-generator-cli> unpacking source archive /nix/store/gniz30gzfjigy8f5wpknqvizdxxxps0a-source
+openapi-generator-cli> source root is source
+openapi-generator-cli> Running phase: patchPhase
+openapi-generator-cli> Running phase: updateAutotoolsGnuConfigScriptsPhase
+openapi-generator-cli> Running phase: configurePhase
+openapi-generator-cli> no configure script, doing nothing
+openapi-generator-cli> Running phase: buildPhase
+openapi-generator-cli> using /etc/ssl/certs/ca-certificates.crt as trust store
+openapi-generator-cli> Certificate was added to keystore
+openapi-generator-cli>
+openapi-generator-cli> Warning:
+openapi-generator-cli> The input uses the SHA1withRSA signature algorithm which is considered a security risk.
+openapi-generator-cli> Certificate was added to keystore
+openapi-generator-cli> Certificate was added to keystore
+openapi-generator-cli> Certificate was added to keystore
+openapi-generator-cli> Certificate was added to keystore
+openapi-generator-cli> Certificate was added to keystore
+openapi-generator-cli> Certificate was added to keystore
+[...]
+```
