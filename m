@@ -1,18 +1,49 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bat-extras: batgrep tests fail
-Date: Wed, 22 Oct 2025 14:00:18 +0000
-Message-ID: <454391.c3432516378@nixpkgs.nixlore.dev>
-In-Reply-To: <454391@nixpkgs.nixlore.dev>
-References: <454391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 1.8.4 -> 1.8.6
+Date: Wed, 22 Oct 2025 14:04:38 +0000
+Message-ID: <454453.c3432535295@nixpkgs.nixlore.dev>
+In-Reply-To: <454453@nixpkgs.nixlore.dev>
+References: <454453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454391#issuecomment-3432516378
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454453#issuecomment-3432535295
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created #454542 to possibly fix some things with bat 0.25.0. The tests broke again after 0.26.0 release, so I skipped those for now 
-Upstream request to update for 0.26.0: https://github.com/eth-p/bat-extras/issues/143
+## `nixpkgs-review` result
 
-BTW this is not a darwin issue, all platforms were affected
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454453`
+Commit: [`5f89e8f61f301e839fee44c801a99f8ee0f884da`](https://github.com/NixOS/nixpkgs/commit/5f89e8f61f301e839fee44c801a99f8ee0f884da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f89e8f61f301e839fee44c801a99f8ee0f884da..pull/454453/head))
+Merge: [`1afea2d28d11ff8d7149d75aec5a0d531f86da84`](https://github.com/NixOS/nixpkgs/commit/1afea2d28d11ff8d7149d75aec5a0d531f86da84)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/18718429662
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
