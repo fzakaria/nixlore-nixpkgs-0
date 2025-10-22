@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.clarifai-grpc: 12.0.6 -> 12.3.1
-Date: Wed, 22 Oct 2025 17:58:31 +0000
-Message-ID: <454625.patch.80dcff1fd9ec@nixpkgs.nixlore.dev>
-In-Reply-To: <454625@nixpkgs.nixlore.dev>
-References: <454625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 8.17.71 -> 8.17.83
+Date: Wed, 22 Oct 2025 17:58:40 +0000
+Message-ID: <454621.r3366890081@nixpkgs.nixlore.dev>
+In-Reply-To: <454621@nixpkgs.nixlore.dev>
+References: <454621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454625/commits/80dcff1fd9ecf2610480440a0d5b2c8478fe42fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454621#pullrequestreview-3366890081
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarifai-grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index 3219f1cb3fc4..0d3850cf63cb 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "12.0.6";
-+  version = "12.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Clarifai";
-     repo = "clarifai-python-grpc";
-     tag = version;
--    hash = "sha256-P+L9sObNYCdjYgpgWVf7Mbr3bCbYzgTypXmoxc4CC3U=";
-+    hash = "sha256-glPzDXIOqR6fek9gFwE7Hu1MkWPIsuTuBwQpruqo2mA=";
-   };
- 
-   build-system = [ setuptools ];
+@NixOS/nixpkgs-merge-bot merge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454621`
+Commit: `73a21101d677580bb7de49f1a996f7ba19f40400`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fflogs
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
