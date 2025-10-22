@@ -1,57 +1,60 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nexusmods-app: predicate test patches on `doCheck`
-Date: Wed, 22 Oct 2025 18:02:29 +0000
-Message-ID: <454628.patch.b2afb050f2df@nixpkgs.nixlore.dev>
-In-Reply-To: <454628@nixpkgs.nixlore.dev>
-References: <454628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop rileyinman
+Date: Wed, 22 Oct 2025 18:03:27 +0000
+Message-ID: <454629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454628/commits/b2afb050f2df66b2b84d9c29dcd3b78bfe7533a3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454629
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only bother with the test patches when `finalAttrs.doCheck` is true.
+Hasn't commented since [March 2022](https://github.com/NixOS/nixpkgs/issues?q=commenter:rileyinman), hasn't opened any tickets themselves since [March 2022 as well](https://github.com/NixOS/nixpkgs/issues?q=author:rileyinman), both of which are _muuuuuch_ longer than the 3 months, specified in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), which makes them eligible for removal from Nixpkgs.
 
-(cherry picked from commit 40c8149187de143a4718f1a9215b71b2a8d0805b)
+Riley, you have a week (until 18:00, Oct 29) to object this. Even if you don't make it, you're still welcome back.
+
+## Note for mergers
+Riley and Thomas (who's getting removed in #454605) co-maintain `pkgs.iosevka`, so its recipe is conflicting between these two branches.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 29bd3c391a52..5b993929fc93 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -66,14 +66,6 @@ buildDotnetModule (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    # for some reason these tests fail (intermittently?) with a zero timestamp
--    touch tests/NexusMods.UI.Tests/WorkspaceSystem/*.verified.png
--
--    # Fix expected version number in text fixture
--    # https://github.com/Nexus-Mods/NexusMods.App/issues/4030
--    substituteInPlace tests/NexusMods.Backend.Tests/EventTrackerTests.Test_PrepareRequest.verified.txt \
--      --replace-fail 0.0.1 ${finalAttrs.version}
--
-     # Specify a fixed date to improve build reproducibility
-     echo "1970-01-01T00:00:00Z" >buildDate.txt
-     substituteInPlace src/NexusMods.Sdk/NexusMods.Sdk.csproj \
-@@ -86,6 +78,16 @@ buildDotnetModule (finalAttrs: {
-     # Use a vendored version of the nexus API's games.json data
-     substituteInPlace src/NexusMods.Networking.NexusWebApi/NexusMods.Networking.NexusWebApi.csproj \
-       --replace-fail '$(BaseIntermediateOutputPath)games.json' ${./vendored/games.json}
-+
-+    ${lib.optionalString finalAttrs.doCheck ''
-+      # For some reason these tests fail (intermittently?) with a zero timestamp
-+      touch tests/NexusMods.UI.Tests/WorkspaceSystem/*.verified.png
-+
-+      # Fix expected version number in text fixture
-+      # https://github.com/Nexus-Mods/NexusMods.App/issues/4030
-+      substituteInPlace tests/NexusMods.Backend.Tests/EventTrackerTests.Test_PrepareRequest.verified.txt \
-+        --replace-fail 0.0.1 ${finalAttrs.version}
-+    ''}
-   '';
- 
-   makeWrapperArgs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454629
+base-commit: 2ab6caac3779c42ec845811eaf0896f2249a608c
