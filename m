@@ -1,27 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagelol: fix darwin and use system libpng
-Date: Wed, 22 Oct 2025 17:57:44 +0000
-Message-ID: <454413.c3433547979@nixpkgs.nixlore.dev>
-In-Reply-To: <454413@nixpkgs.nixlore.dev>
-References: <454413@nixpkgs.nixlore.dev>
+Subject: Re: iroh: Does not provide "iroh" binary which is specified in meta.mainProgram
+Date: Wed, 22 Oct 2025 17:58:09 +0000
+Message-ID: <454227.c3433549467@nixpkgs.nixlore.dev>
+In-Reply-To: <454227@nixpkgs.nixlore.dev>
+References: <454227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454413#issuecomment-3433547979
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454227#issuecomment-3433549467
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 454413`
-Commit: `9da8ee8d57230fea9d2cefa93392e89080a76725`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- imagelol
+I'll try to pick this up when I have some time, it's been on my mental todo list to fix/update this package since the iroh binary was removed from this crate.
