@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amqpcat: 1.0.0 -> 1.0.2
-Date: Wed, 22 Oct 2025 12:43:14 +0000
-Message-ID: <454537.patch.9bd042f4e808@nixpkgs.nixlore.dev>
-In-Reply-To: <454537@nixpkgs.nixlore.dev>
-References: <454537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gitlab: 18.5.0 -> 18.5.1
+Date: Wed, 22 Oct 2025 12:43:23 +0000
+Message-ID: <454538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454537/commits/9bd042f4e8087b81303c96c3100fdb54b43c9c6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amqpcat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #454465.
 
-diff --git a/pkgs/by-name/am/amqpcat/package.nix b/pkgs/by-name/am/amqpcat/package.nix
-index 59aa993a491e..646773b0cd4e 100644
---- a/pkgs/by-name/am/amqpcat/package.nix
-+++ b/pkgs/by-name/am/amqpcat/package.nix
-@@ -9,13 +9,13 @@
- 
- crystal.buildCrystalPackage rec {
-   pname = "amqpcat";
--  version = "1.0.0";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "cloudamqp";
-     repo = "amqpcat";
-     tag = "v${version}";
--    hash = "sha256-QLVFAcymj7dERbUiRcseiDuuKgrQ8n4LbkdhUyXPcWw=";
-+    hash = "sha256-fdDdMjeAlJ0H05LNVdRxwq6RK41d6rXLFQMw6RSlXZM=";
-   };
- 
-   format = "shards";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454538
+base-commit: de7d3c6f03f11ca3d270fb77dbf43805648e4f05
