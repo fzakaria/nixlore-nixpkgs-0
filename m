@@ -1,25 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nexusmods-app: 0.18.2 -> 0.19.4
-Date: Wed, 22 Oct 2025 03:05:01 +0000
-Message-ID: <454144.c3430316710@nixpkgs.nixlore.dev>
-In-Reply-To: <454144@nixpkgs.nixlore.dev>
-References: <454144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gtts: unbreak after click update
+Date: Wed, 22 Oct 2025 03:07:38 +0000
+Message-ID: <454188.rc2450291450@nixpkgs.nixlore.dev>
+In-Reply-To: <454188.patch.cfc3026c045b@nixpkgs.nixlore.dev>
+References: <454188@nixpkgs.nixlore.dev> <454188.patch.cfc3026c045b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454144#issuecomment-3430316710
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454188#discussion_r2450291450
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the info.
+> diff --git a/pkgs/development/python-modules/gtts/default.nix b/pkgs/development/python-modules/gtts/default.nix
+> @@ -27,6 +27,11 @@ buildPythonPackage rec {
+>      hash = "sha256-ryTR7cESDO9pH5r2FBz+6JuNMEQr39hil/FSklgaIGg=";
+>    };
+> 
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail '"click >=7.1, <8.2"' '"click >=7.1, <8.3"'
 
-It's sad to hear linux isn't getting as much support going forward, but I'm still grateful for the support it's had so far, and that the project builds _at all_ on linux.
-
-> & macOS
-
-Is the project at a point where it builds on mac now? We can add darwin to the enabled platforms here in nixpkgs if so.
-
-> May be better to wait for next release.
-
-Is that just a case of backporting https://github.com/Nexus-Mods/NexusMods.App/pull/4026? Assuming the files haven't diverged too much we can just fetch the relevant patches.
+Use `pythonRelaxDeps`.
