@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gtts: unbreak after click update
-Date: Wed, 22 Oct 2025 17:39:36 +0000
-Message-ID: <454188.closed.1761154776@nixpkgs.nixlore.dev>
-In-Reply-To: <454188@nixpkgs.nixlore.dev>
-References: <454188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laravel: 5.21.0 -> 5.22.0
+Date: Wed, 22 Oct 2025 17:41:16 +0000
+Message-ID: <454448.merged.1761154876@nixpkgs.nixlore.dev>
+In-Reply-To: <454448@nixpkgs.nixlore.dev>
+References: <454448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454188
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454448
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7f6fb5ddc5ae4e5a72ba3846ed8fecdb4c140ef4.
