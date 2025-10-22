@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.5.0 -> 18.5.1
-Date: Wed, 22 Oct 2025 12:36:56 +0000
-Message-ID: <454465.c3432151041@nixpkgs.nixlore.dev>
-In-Reply-To: <454465@nixpkgs.nixlore.dev>
-References: <454465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritz-exporter: 2.5.2 -> 2.6.0
+Date: Wed, 22 Oct 2025 12:37:15 +0000
+Message-ID: <454486.merged.1761136635@nixpkgs.nixlore.dev>
+In-Reply-To: <454486@nixpkgs.nixlore.dev>
+References: <454486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454465#issuecomment-3432151041
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454486
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security, self-merging.
+Merged into master as 492fb297a6f75e3afd3c624f8f85df953c547ed0.
