@@ -1,15 +1,101 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openstack-rs: 0.13.1 -> 0.13.2
-Date: Wed, 22 Oct 2025 09:26:03 +0000
-Message-ID: <454477.c3431333931@nixpkgs.nixlore.dev>
-In-Reply-To: <454477@nixpkgs.nixlore.dev>
-References: <454477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.0 -> 1.3.1
+Date: Wed, 22 Oct 2025 09:27:11 +0000
+Message-ID: <454482.c3431338482@nixpkgs.nixlore.dev>
+In-Reply-To: <454482@nixpkgs.nixlore.dev>
+References: <454482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454477#issuecomment-3431333931
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454482#issuecomment-3431338482
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabled Auto Merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454482`
+Commit: [`b52ae9a7e69215184e4f5ad956d2e0a2a62343d5`](https://github.com/NixOS/nixpkgs/commit/b52ae9a7e69215184e4f5ad956d2e0a2a62343d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b52ae9a7e69215184e4f5ad956d2e0a2a62343d5..pull/454482/head))
+Merge: [`5a0accfbefffd9bf94f2585a87cdbd98eba18813`](https://github.com/NixOS/nixpkgs/commit/5a0accfbefffd9bf94f2585a87cdbd98eba18813)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18709861402
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- bun
+- gleam
+- helix-gpt
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
+- windmill
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- bun
+- gleam
+- helix-gpt
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
+- windmill
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gleam
+
+  :white_check_mark: 4 packages built:
+
+- helix-gpt
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
+
+---
+
+Error logs: `x86_64-darwin`
+
+gleam
+<pre>failures:
+    tests::echo::echo_bitarray
+    tests::echo::echo_bool
+    tests::echo::echo_charlist
+    tests::echo::echo_circular_reference
+    tests::echo::echo_custom_type
+    tests::echo::echo_float
+    tests::echo::echo_function
+    tests::echo::echo_importing_module_named_inspect
+    tests::echo::echo_int
+    tests::echo::echo_list
+    tests::echo::echo_nil
+    tests::echo::echo_singleton
+    tests::echo::echo_string
+    tests::echo::echo_tuple
+    tests::echo::echo_with_message
+
+test result: FAILED. 1 passed; 15 failed; 0 ignored; 0 measured; 1 filtered out; finished in 23.04s
+
+error: test failed, to rerun pass `-p test-output --lib`</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- bun
+- gleam
+- helix-gpt
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
