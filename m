@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitoxide: 0.45.0 -> 0.50.0
-Date: Wed, 22 Oct 2025 07:22:52 +0000
-Message-ID: <454470.patch.475e90c01b44@nixpkgs.nixlore.dev>
-In-Reply-To: <454470@nixpkgs.nixlore.dev>
-References: <454470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bentopdf: init at 1.11.2, nixos/bentopdf: init
+Date: Wed, 22 Oct 2025 07:23:57 +0000
+Message-ID: <454213.rc2450685710@nixpkgs.nixlore.dev>
+In-Reply-To: <454213.patch.6661d2fcc798@nixpkgs.nixlore.dev>
+References: <454213@nixpkgs.nixlore.dev> <454213.patch.6661d2fcc798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454470/commits/475e90c01b44db3b901709131ce69e18fcd5336a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#discussion_r2450685710
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/bentopdf.nix b/nixos/modules/services/web-apps/bentopdf.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +in
+> +{
+> +  options.services.bentopdf = {
+> +    enable = lib.mkEnableOption "bentopdf, a privacy-first PDF toolkit";
+> +
+> +    package = lib.mkPackageOption pkgs "bentopdf" {
+> +      extraDescription = ''
+> +        Set this to `pkgs.bentopdf.simple` to use a version of the default `pkgs.bentopdf` package with all marketing, socials, etc. removed.
 
-diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index d5b49da99050..1c7768233016 100644
---- a/pkgs/by-name/gi/gitoxide/package.nix
-+++ b/pkgs/by-name/gi/gitoxide/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitoxide";
--  version = "0.45.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "GitoxideLabs";
-     repo = "gitoxide";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mMmyFFEVvzI5UmpA10XxnfYZiCg3tizplqFVUND/wQc=";
-+    hash = "sha256-TUBBt0RxmyXjBF4fKG6slfU19DjbWkPsaUww0ILz8/k=";
-   };
- 
--  cargoHash = "sha256-JMpNe8jg52wDTJkPy4ZnNcLqjH6K1tXo5SFVPJdITdo=";
-+  cargoHash = "sha256-CLFDZ/fv0FLcbWvF8LN8dTOKeRCsVy2Ff2kqqWk0LLM=";
- 
-   nativeBuildInputs = [
-     cmake
+the override is easy by adding a example
+```
+pkgs.bentopdf.overrideAttrs { SIMPLE_MODE = "true"; };
+```
