@@ -1,15 +1,30 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grav: 1.7.49.5 -> 1.7.50.2
-Date: Wed, 22 Oct 2025 13:40:13 +0000
-Message-ID: <454519.merged.1761140413@nixpkgs.nixlore.dev>
-In-Reply-To: <454519@nixpkgs.nixlore.dev>
-References: <454519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation: ensure the VM Nix store supports `idmap` for nixos-containers
+Date: Wed, 22 Oct 2025 13:41:03 +0000
+Message-ID: <454484.rc2452147009@nixpkgs.nixlore.dev>
+In-Reply-To: <454484.patch.ef0a11d03e5e@nixpkgs.nixlore.dev>
+References: <454484@nixpkgs.nixlore.dev> <454484.patch.ef0a11d03e5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454519
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454484#discussion_r2452147009
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c755b27008913635bef9bd03d7b961a457a5041.
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -1156,6 +1156,19 @@ in
+> [...]
+> +        # Do not mount the hosts Nix store inside the VM if a private user namespace is used
+> +        # Needed as the resulting overlayfs cannot be mounted inside the container with idmap
+> +        # See https://github.com/NixOS/nixpkgs/issues/451167
+> +        # See https://github.com/systemd/systemd/issues/25886
+> +        virtualisation.vmVariant.virtualisation.useNixStoreImage = builtins.any (
+> +          container:
+> +          !(builtins.elem container.privateUsers [
+> +            null
+
+```suggestion
+            0
+```
+`null` should not be a possible value, `0` is, and equivalent to `identity`.
