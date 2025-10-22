@@ -1,38 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
-Date: Tue, 21 Oct 2025 23:59:52 +0000
-Message-ID: <454358.rc2450002531@nixpkgs.nixlore.dev>
-In-Reply-To: <454358.patch.6e1fb5d6b26c@nixpkgs.nixlore.dev>
-References: <454358@nixpkgs.nixlore.dev> <454358.patch.6e1fb5d6b26c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beancount: disable broken encryption tests on Darwin
+Date: Wed, 22 Oct 2025 00:06:24 +0000
+Message-ID: <454388.rc2450009635@nixpkgs.nixlore.dev>
+In-Reply-To: <454388@nixpkgs.nixlore.dev>
+References: <454388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2450002531
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454388#discussion_r2450009635
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-> @@ -99,6 +111,8 @@ in
->  
->        enable = mkEnableOption "Plymouth boot splash screen";
->  
-> +      package = mkPackageOption pkgs "plymouth" { };
+> diff --git a/pkgs/development/python-modules/atproto/default.nix b/pkgs/development/python-modules/atproto/default.nix
+> @@ -39,6 +38,12 @@ buildPythonPackage rec {
+>      hash = "sha256-T1Jdg62fSV+5qC486Agsuk6qrDhGSNHq75uvOyvOwpA=";
+>    };
+> 
+> +  # Loosen the restriction on the cryptography library
+> +  postPatch = ''
+> +    substituteAllInPlace pyproject.toml \
+> +      --replace-fail ">=41.0.7,<46" ">=41.0.7,<47"
 
-Maybe it would be better to move the entire default down here so people aren't locked out of modifying systemd?
-
-
-```suggestion
-      package = mkOption {
-        description = "The plymouth package to use.";
-        type = types.package;
-        default = pkgs.plymouth.override {
-          systemd = config.boot.initrd.systemd.package;
-        };
-        defaultText = literalExpression ''
-          pkgs.plymouth.override {
-            systemd = config.boot.initrd.systemd.package;
-          }
-        '';
-      };
-```
+Is this necessary despite `pythonRelaxDeps`?
