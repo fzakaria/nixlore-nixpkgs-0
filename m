@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sav Tripodi" <42227195+savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] go-sendxmpp: 0.15.0 -> 0.15.1
-Date: Wed, 22 Oct 2025 07:51:18 +0000
-Message-ID: <454475.patch.20360422f214@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] maintainers: add savtrip
+Date: Wed, 22 Oct 2025 07:51:19 +0000
+Message-ID: <454475.patch.c5b495631b90@nixpkgs.nixlore.dev>
 In-Reply-To: <454475@nixpkgs.nixlore.dev>
 References: <454475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454475/commits/20360422f214670e9aeffd8efb6672803f193d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454475/commits/c5b495631b90de5c87f2f7e3ee0128448eff05a0
 X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I use nix everyday. I love the project and want to help maintain some packages to give back to the community. Thanks guys.
 ---
- pkgs/by-name/go/go-sendxmpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
-index e2cc18dad348..90aeea6276e4 100644
---- a/pkgs/by-name/go/go-sendxmpp/package.nix
-+++ b/pkgs/by-name/go/go-sendxmpp/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-sendxmpp";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "mdosch";
-     repo = "go-sendxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S4KoCMlW+uUJcQTYkEtlRT4IAALfRFSj2UDZk4A5e5g=";
-+    hash = "sha256-dXSja3k7Gb9fzP3TrQqB9KRVO90i967eVaLldwhBnvQ=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 52b6e7231b96..c2a5a3ef8c65 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23065,6 +23065,11 @@
+     githubId = 99875823;
+     name = "Michael Savedra";
    };
- 
--  vendorHash = "sha256-Qe95u+M9X45cVO9MNLPxoyMyoWOAYYQ2n/GorD/PMIA=";
-+  vendorHash = "sha256-fnaOgc8RPDQnxTWOLQx1kw0+qj1iaff+UkjnoJYdEG4=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
++  savtrip = {
++    github = "savtrip";
++    githubId = 42227195;
++    name = "Sav Tripodi";
++  };
+   savyajha = {
+     email = "savya.jha@hawkradius.com";
+     github = "savyajha";
