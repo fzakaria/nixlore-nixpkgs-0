@@ -1,22 +1,24 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add support for `NIX_LOCALE_ARCHIVE` (similar to `NIX_SSL_CERT_FILE`)
-Date: Wed, 22 Oct 2025 19:30:16 +0000
-Message-ID: <454653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare/maintainers: fix maintainer pings without meta.position
+Date: Wed, 22 Oct 2025 19:31:08 +0000
+Message-ID: <454648.rc2453149918@nixpkgs.nixlore.dev>
+In-Reply-To: <454648.rc2453128260@nixpkgs.nixlore.dev>
+References: <454648@nixpkgs.nixlore.dev> <454648.rc2453128260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454653
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454648#discussion_r2453149918
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be really great for nix / flake environments used by non nixos users.
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -72,7 +72,8 @@ let
+>            (lib.unsafeGetAttrPos "src" drv)
+>            (lib.unsafeGetAttrPos "pname" drv)
+>            (lib.unsafeGetAttrPos "version" drv)
+> -
+> +        ]
+> +        ++ lib.optionals (drv.meta.position or null != null) [
 
-If I `export "LOCALE_ARCHIVE=${pkgs.glibcLocales}/lib/locale/locale-archive"` so that  it is part of my nix environment, it fixes the nix program I expose via this environment. However, it might breaks system programs my users runs within the environment.
-
-This is where `NIX_SSL_CERT_FILE` shines: it only targets nix openssl based program. Systems program won't be affected by this environment variable.
-
-Would it be possible to patch the libc libraries in a similar way to libopenssl is (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/openssl/3.0/nix-ssl-cert-file.patch) so that  a nix specific `NIX_LOCALE_ARCHIVE` is supported in addition to `LOCALE_ARCHIVE` ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/454653
+because some `drv` might not even have `meta`.
