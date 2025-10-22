@@ -1,15 +1,15 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [testing] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Wed, 22 Oct 2025 02:43:45 +0000
-Message-ID: <445695.reopened.1761101025@nixpkgs.nixlore.dev>
-In-Reply-To: <445695@nixpkgs.nixlore.dev>
-References: <445695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
+Date: Wed, 22 Oct 2025 03:34:06 +0000
+Message-ID: <445668.closed.1761104046@nixpkgs.nixlore.dev>
+In-Reply-To: <445668@nixpkgs.nixlore.dev>
+References: <445668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445695
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
