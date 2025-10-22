@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
-Date: Wed, 22 Oct 2025 16:21:25 +0000
-Message-ID: <454358.rc2452645519@nixpkgs.nixlore.dev>
-In-Reply-To: <454358.rc2452604306@nixpkgs.nixlore.dev>
-References: <454358@nixpkgs.nixlore.dev> <454358.rc2452604306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-unstable: 3.2.7-unstable-2025-09-30 -> 3.2.8-unstable-2025-10-21
+Date: Wed, 22 Oct 2025 16:21:35 +0000
+Message-ID: <454337.c3433215983@nixpkgs.nixlore.dev>
+In-Reply-To: <454337@nixpkgs.nixlore.dev>
+References: <454337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2452645519
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454337#issuecomment-3433215983
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-> @@ -200,13 +220,13 @@ in
-> [...]
-> -      extraBin.plymouth = "${plymouth}/bin/plymouth"; # for the recovery shell
-> +      extraBin.plymouth = "${cfg.package}/bin/plymouth"; # for the recovery shell
->        storePaths = [
-> -        "${lib.getBin config.boot.initrd.systemd.package}/bin/systemd-tty-ask-password-agent"
-> -        "${plymouth}/bin/plymouthd"
-> -        "${plymouth}/sbin/plymouthd"
-> +        "${getBin config.boot.initrd.systemd.package}/bin/systemd-tty-ask-password-agent"
-> +        "${cfg.package}/bin/plymouthd"
-
-can't comment on this, i'm not a Plymouth user, let alone a maintainer
+Enabled Auto Merge (#306934)
