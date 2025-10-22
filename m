@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoldat: unstable-2022-07-02 -> unstable-2024-04-21
-Date: Wed, 22 Oct 2025 11:51:38 +0000
-Message-ID: <452334.c3431983965@nixpkgs.nixlore.dev>
-In-Reply-To: <452334@nixpkgs.nixlore.dev>
-References: <452334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
+Date: Wed, 22 Oct 2025 15:15:24 +0000
+Message-ID: <452218.r3366304696@nixpkgs.nixlore.dev>
+In-Reply-To: <452218@nixpkgs.nixlore.dev>
+References: <452218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452334#issuecomment-3431983965
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#pullrequestreview-3366304696
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we bump to opensoldat @ 220468f558f6932ba1dc180a9ef84913d07ab324, we can drop all patches, right?
+Approved.
+
+Looks great! Like you said, maybe the number of commits could be reduced a bit.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
