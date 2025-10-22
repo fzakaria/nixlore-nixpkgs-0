@@ -1,19 +1,16 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.mkAppleDerivation: use `lib.extendMkDerivation`
-Date: Wed, 22 Oct 2025 01:34:57 +0000
-Message-ID: <453094.r3363338135@nixpkgs.nixlore.dev>
-In-Reply-To: <453094@nixpkgs.nixlore.dev>
-References: <453094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alacritty{-graphics}: 0.15.1 -> 0.16.0
+Date: Wed, 22 Oct 2025 11:54:18 +0000
+Message-ID: <453142.c3431992535@nixpkgs.nixlore.dev>
+In-Reply-To: <453142@nixpkgs.nixlore.dev>
+References: <453142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453094#pullrequestreview-3363338135
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453142#issuecomment-3431992535
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This seems fine. Longer term, the source releases should move towards using an internal SDK with Swift Build. That would get rid of the private headers stuff and the need to maintain our own Meson builds.
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+The bot also made a PR #454394
+It seems to ignore graphics for now, do we close that?
