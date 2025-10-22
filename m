@@ -1,207 +1,449 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] blightmud: migrate to pkgs/by-name
-Date: Wed, 22 Oct 2025 00:52:27 +0000
-Message-ID: <454406.patch.019a5f0301eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] chiaki{,-ng}: migrate to pkgs/by-name
+Date: Wed, 22 Oct 2025 00:52:28 +0000
+Message-ID: <454406.patch.bb302f98c293@nixpkgs.nixlore.dev>
 In-Reply-To: <454406@nixpkgs.nixlore.dev>
 References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/019a5f0301eb294e57f2564624934937d2fa942b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406/commits/bb302f98c293549790bd949eee53a3494945fe79
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fixes chiaki's build with cmake4
 ---
- pkgs/by-name/bl/blightmud/package.nix | 79 +++++++++++++++++++++++++++
- pkgs/games/blightmud/default.nix      | 79 ---------------------------
- pkgs/top-level/all-packages.nix       |  4 +-
- 3 files changed, 80 insertions(+), 82 deletions(-)
- create mode 100644 pkgs/by-name/bl/blightmud/package.nix
- delete mode 100644 pkgs/games/blightmud/default.nix
+ pkgs/by-name/ch/chiaki-ng/package.nix | 128 ++++++++++++++++++++++++++
+ pkgs/by-name/ch/chiaki/package.nix    |  67 ++++++++++++++
+ pkgs/games/chiaki-ng/default.nix      | 123 -------------------------
+ pkgs/games/chiaki/default.nix         |  65 -------------
+ pkgs/top-level/all-packages.nix       |   4 -
+ 5 files changed, 195 insertions(+), 192 deletions(-)
+ create mode 100644 pkgs/by-name/ch/chiaki-ng/package.nix
+ create mode 100644 pkgs/by-name/ch/chiaki/package.nix
+ delete mode 100644 pkgs/games/chiaki-ng/default.nix
+ delete mode 100644 pkgs/games/chiaki/default.nix
 
-diff --git a/pkgs/by-name/bl/blightmud/package.nix b/pkgs/by-name/bl/blightmud/package.nix
+diff --git a/pkgs/by-name/ch/chiaki-ng/package.nix b/pkgs/by-name/ch/chiaki-ng/package.nix
 new file mode 100644
-index 000000000000..23595aa070c2
+index 000000000000..2574a0dd7252
 --- /dev/null
-+++ b/pkgs/by-name/bl/blightmud/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/ch/chiaki-ng/package.nix
+@@ -0,0 +1,128 @@
 +{
-+  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  rustPlatform,
++  stdenv,
++  cmake,
 +  pkg-config,
-+  alsa-lib,
-+  openssl,
-+  withTTS ? false,
-+  speechd-minimal,
++  protobuf,
++  python3,
++  ffmpeg,
++  libopus,
++  kdePackages,
++  SDL2,
++  libevdev,
++  udev,
++  curlFull,
++  hidapi,
++  json_c,
++  fftw,
++  miniupnpc,
++  nanopb,
++  speexdsp,
++  libplacebo,
++  vulkan-loader,
++  vulkan-headers,
++  libunwind,
++  shaderc,
++  lcms2,
++  libdovi,
++  xxHash,
 +}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "blightmud";
-+  version = "5.3.1";
++let
++  inherit (kdePackages)
++    qtbase
++    qtdeclarative
++    qtmultimedia
++    qtsvg
++    qtwayland
++    qtwebengine
++    wrapQtAppsHook
++    ;
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "chiaki-ng";
++  version = "1.9.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "blightmud";
-+    repo = "blightmud";
-+    rev = "v${version}";
-+    hash = "sha256-9GUul5EoejcnCQqq1oX+seBtxttYIUhgcexaZk+7chk=";
++    owner = "streetpea";
++    repo = "chiaki-ng";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
++    fetchSubmodules = true;
 +  };
 +
-+  cargoHash = "sha256-7cMd7pNWGV5DOSCLRW5fP3L1VnDTEsZZjhVz1AQLEXM=";
-+
-+  buildFeatures = lib.optional withTTS "tts";
-+
 +  nativeBuildInputs = [
++    cmake
 +    pkg-config
-+    rustPlatform.bindgenHook
++    wrapQtAppsHook
++    protobuf
++    python3
++    python3.pkgs.wrapPython
++    python3.pkgs.protobuf
++    python3.pkgs.setuptools
 +  ];
 +
 +  buildInputs = [
-+    openssl
-+  ]
-+  ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
++    ffmpeg
++    libopus
++    qtbase
++    qtmultimedia
++    qtsvg
++    qtdeclarative
++    qtwayland
++    qtwebengine
++    protobuf
++    SDL2
++    curlFull
++    hidapi
++    json_c
++    fftw
++    miniupnpc
++    nanopb
++    libevdev
++    udev
++    speexdsp
++    libplacebo
++    vulkan-headers
++    libunwind
++    shaderc
++    lcms2
++    libdovi
++    xxHash
++  ];
 +
-+  checkFlags =
-+    let
-+      # Most of Blightmud's unit tests pass without trouble in the isolated
-+      # Nixpkgs build env. The following tests need to be skipped.
-+      skipList = [
-+        "test_connect"
-+        "test_gmcp_negotiation"
-+        "test_ttype_negotiation"
-+        "test_reconnect"
-+        "test_is_connected"
-+        "test_mud"
-+        "test_server"
-+        "test_lua_script"
-+        "timer_test"
-+        "validate_assertion_fail"
-+        "regex_smoke_test"
-+        "test_tls_init_verify_err"
-+        "test_tls_init_no_verify"
-+        "test_tls_init_verify"
-+      ];
-+      skipFlag = test: "--skip " + test;
-+    in
-+    builtins.concatStringsSep " " (map skipFlag skipList);
++  cmakeFlags = [
++    "-Wno-dev"
++    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
++  ];
++
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
++  ];
++
++  pythonPath = [
++    python3.pkgs.requests
++  ];
++
++  postInstall = ''
++    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
++  '';
++
++  postFixup = ''
++    wrapPythonPrograms
++  '';
 +
 +  meta = with lib; {
-+    description = "Terminal MUD client written in Rust";
-+    mainProgram = "blightmud";
-+    longDescription = ''
-+      Blightmud is a terminal client for connecting to Multi User Dungeon (MUD)
-+      games. It is written in Rust and supports TLS, GMCP, MSDP, MCCP2, tab
-+      completion, text searching and a split view for scrolling. Blightmud can
-+      be customized with Lua scripting for aliases, triggers, timers, customized
-+      status bars, and more. Blightmud supports several accessibility features
-+      including an optional built-in text-to-speech engine and a screen reader
-+      friendly mode.
-+    '';
-+    homepage = "https://github.com/Blightmud/Blightmud";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ cpu ];
-+    platforms = platforms.linux ++ platforms.darwin;
++    homepage = "https://streetpea.github.io/chiaki-ng/";
++    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
++    # Includes OpenSSL linking exception that we currently have no way
++    # to represent.
++    #
++    # See also: <https://github.com/spdx/license-list-XML/issues/939>
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ devusb ];
++    platforms = platforms.linux;
++    mainProgram = "chiaki";
++  };
++})
+diff --git a/pkgs/by-name/ch/chiaki/package.nix b/pkgs/by-name/ch/chiaki/package.nix
+new file mode 100644
+index 000000000000..da06fabb3912
+--- /dev/null
++++ b/pkgs/by-name/ch/chiaki/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchgit,
++  cmake,
++  pkg-config,
++  ffmpeg,
++  libopus,
++  libsForQt5,
++  SDL2,
++  libevdev,
++  udev,
++  nanopb,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "chiaki";
++  version = "2.2.0";
++
++  src = fetchgit {
++    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-mLx2ygMlIuDJt9iT4nIj/dcLGjMvvmneKd49L7C3BQk=";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "VERSION 3.2" "VERSION 3.10"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    ffmpeg
++    libopus
++    libsForQt5.qtbase
++    libsForQt5.qtmultimedia
++    libsForQt5.qtsvg
++    SDL2
++    nanopb
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libevdev
++    udev
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    libsForQt5.qtmacextras
++  ];
++
++  doCheck = true;
++
++  installCheckPhase = "$out/bin/chiaki --help";
++
++  meta = with lib; {
++    homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
++    description = "Free and Open Source PlayStation Remote Play Client";
++    license = licenses.agpl3Only;
++    maintainers = [ ];
++    platforms = platforms.all;
++    mainProgram = "chiaki";
 +  };
 +}
-diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
+diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
 deleted file mode 100644
-index 23595aa070c2..000000000000
---- a/pkgs/games/blightmud/default.nix
+index 3ec054b901ed..000000000000
+--- a/pkgs/games/chiaki-ng/default.nix
 +++ /dev/null
-@@ -1,79 +0,0 @@
+@@ -1,123 +0,0 @@
 -{
--  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  rustPlatform,
+-  stdenv,
+-  cmake,
 -  pkg-config,
--  alsa-lib,
--  openssl,
--  withTTS ? false,
--  speechd-minimal,
+-  protobuf,
+-  python3,
+-  ffmpeg,
+-  libopus,
+-  wrapQtAppsHook,
+-  qtbase,
+-  qtmultimedia,
+-  qtsvg,
+-  qtwayland,
+-  qtdeclarative,
+-  qtwebengine,
+-  SDL2,
+-  libevdev,
+-  udev,
+-  curlFull,
+-  hidapi,
+-  json_c,
+-  fftw,
+-  miniupnpc,
+-  nanopb,
+-  speexdsp,
+-  libplacebo,
+-  vulkan-loader,
+-  vulkan-headers,
+-  libunwind,
+-  shaderc,
+-  lcms2,
+-  libdovi,
+-  xxHash,
 -}:
--rustPlatform.buildRustPackage rec {
--  pname = "blightmud";
--  version = "5.3.1";
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "chiaki-ng";
+-  version = "1.9.9";
 -
 -  src = fetchFromGitHub {
--    owner = "blightmud";
--    repo = "blightmud";
--    rev = "v${version}";
--    hash = "sha256-9GUul5EoejcnCQqq1oX+seBtxttYIUhgcexaZk+7chk=";
+-    owner = "streetpea";
+-    repo = "chiaki-ng";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-7pDQnlElnBkW+Nr6R+NaylZbsGH8dB31nd7jxYD66yQ=";
+-    fetchSubmodules = true;
 -  };
 -
--  cargoHash = "sha256-7cMd7pNWGV5DOSCLRW5fP3L1VnDTEsZZjhVz1AQLEXM=";
--
--  buildFeatures = lib.optional withTTS "tts";
--
 -  nativeBuildInputs = [
+-    cmake
 -    pkg-config
--    rustPlatform.bindgenHook
+-    wrapQtAppsHook
+-    protobuf
+-    python3
+-    python3.pkgs.wrapPython
+-    python3.pkgs.protobuf
+-    python3.pkgs.setuptools
 -  ];
 -
 -  buildInputs = [
--    openssl
--  ]
--  ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+-    ffmpeg
+-    libopus
+-    qtbase
+-    qtmultimedia
+-    qtsvg
+-    qtdeclarative
+-    qtwayland
+-    qtwebengine
+-    protobuf
+-    SDL2
+-    curlFull
+-    hidapi
+-    json_c
+-    fftw
+-    miniupnpc
+-    nanopb
+-    libevdev
+-    udev
+-    speexdsp
+-    libplacebo
+-    vulkan-headers
+-    libunwind
+-    shaderc
+-    lcms2
+-    libdovi
+-    xxHash
+-  ];
 -
--  checkFlags =
--    let
--      # Most of Blightmud's unit tests pass without trouble in the isolated
--      # Nixpkgs build env. The following tests need to be skipped.
--      skipList = [
--        "test_connect"
--        "test_gmcp_negotiation"
--        "test_ttype_negotiation"
--        "test_reconnect"
--        "test_is_connected"
--        "test_mud"
--        "test_server"
--        "test_lua_script"
--        "timer_test"
--        "validate_assertion_fail"
--        "regex_smoke_test"
--        "test_tls_init_verify_err"
--        "test_tls_init_no_verify"
--        "test_tls_init_verify"
--      ];
--      skipFlag = test: "--skip " + test;
--    in
--    builtins.concatStringsSep " " (map skipFlag skipList);
+-  cmakeFlags = [
+-    "-Wno-dev"
+-    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
+-  ];
+-
+-  qtWrapperArgs = [
+-    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
+-  ];
+-
+-  pythonPath = [
+-    python3.pkgs.requests
+-  ];
+-
+-  postInstall = ''
+-    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
+-  '';
+-
+-  postFixup = ''
+-    wrapPythonPrograms
+-  '';
 -
 -  meta = with lib; {
--    description = "Terminal MUD client written in Rust";
--    mainProgram = "blightmud";
--    longDescription = ''
--      Blightmud is a terminal client for connecting to Multi User Dungeon (MUD)
--      games. It is written in Rust and supports TLS, GMCP, MSDP, MCCP2, tab
--      completion, text searching and a split view for scrolling. Blightmud can
--      be customized with Lua scripting for aliases, triggers, timers, customized
--      status bars, and more. Blightmud supports several accessibility features
--      including an optional built-in text-to-speech engine and a screen reader
--      friendly mode.
--    '';
--    homepage = "https://github.com/Blightmud/Blightmud";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ cpu ];
--    platforms = platforms.linux ++ platforms.darwin;
+-    homepage = "https://streetpea.github.io/chiaki-ng/";
+-    description = "Next-Generation of Chiaki (the open-source remote play client for PlayStation)";
+-    # Includes OpenSSL linking exception that we currently have no way
+-    # to represent.
+-    #
+-    # See also: <https://github.com/spdx/license-list-XML/issues/939>
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ devusb ];
+-    platforms = platforms.linux;
+-    mainProgram = "chiaki";
+-  };
+-})
+diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+deleted file mode 100644
+index 608664d61ad5..000000000000
+--- a/pkgs/games/chiaki/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchgit,
+-  cmake,
+-  pkg-config,
+-  ffmpeg,
+-  libopus,
+-  mkDerivation,
+-  qtbase,
+-  qtmultimedia,
+-  qtsvg,
+-  SDL2,
+-  libevdev,
+-  udev,
+-  qtmacextras,
+-  nanopb,
+-}:
+-
+-mkDerivation rec {
+-  pname = "chiaki";
+-  version = "2.2.0";
+-
+-  src = fetchgit {
+-    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
+-    rev = "v${version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-mLx2ygMlIuDJt9iT4nIj/dcLGjMvvmneKd49L7C3BQk=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    ffmpeg
+-    libopus
+-    qtbase
+-    qtmultimedia
+-    qtsvg
+-    SDL2
+-    nanopb
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libevdev
+-    udev
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    qtmacextras
+-  ];
+-
+-  doCheck = true;
+-
+-  installCheckPhase = "$out/bin/chiaki --help";
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
+-    description = "Free and Open Source PlayStation Remote Play Client";
+-    license = licenses.agpl3Only;
+-    maintainers = [ ];
+-    platforms = platforms.all;
+-    mainProgram = "chiaki";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 354df0f6d281..70b732c21abb 100644
+index 70b732c21abb..42ae434c7aad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13398,9 +13398,7 @@ with pkgs;
-     lua = lua5_1;
-   };
+@@ -13222,10 +13222,6 @@ with pkgs;
  
--  blightmud = callPackage ../games/blightmud { };
+   cataclysm-dda-git = cataclysmDDA.git.tiles;
+ 
+-  chiaki = libsForQt5.callPackage ../games/chiaki { };
 -
--  blightmud-tts = callPackage ../games/blightmud { withTTS = true; };
-+  blightmud-tts = blightmud.override { withTTS = true; };
- 
-   npush = callPackage ../games/npush { };
-   run-npush = callPackage ../games/npush/run.nix { };
+-  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
+-
+   cockatrice = libsForQt5.callPackage ../games/cockatrice {
+     protobuf = protobuf_21;
+   };
