@@ -1,17 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.nixpkgs-plugin-update: init from maintainer script
-Date: Wed, 22 Oct 2025 04:31:29 +0000
-Message-ID: <453943.r3363673312@nixpkgs.nixlore.dev>
-In-Reply-To: <453943@nixpkgs.nixlore.dev>
-References: <453943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca: fix cross-compiled builds
+Date: Wed, 22 Oct 2025 04:31:32 +0000
+Message-ID: <453917.rc2450400011@nixpkgs.nixlore.dev>
+In-Reply-To: <453917.rc2448594417@nixpkgs.nixlore.dev>
+References: <453917@nixpkgs.nixlore.dev> <453917.rc2448594417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453943#pullrequestreview-3363673312
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453917#discussion_r2450400011
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+> @@ -47,6 +49,8 @@ python3.pkgs.buildPythonApplication rec {
+>      })
+>    ];
+>  
+> +  depsBuildBuild = [ pkg-config ];
+> +
+>    nativeBuildInputs = [
+>      meson
+>      ninja
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+needed here also.
