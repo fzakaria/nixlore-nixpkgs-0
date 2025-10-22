@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peergos: 1.12.0 -> 1.13.0
-Date: Wed, 22 Oct 2025 14:42:26 +0000
-Message-ID: <453249.merged.1761144146@nixpkgs.nixlore.dev>
-In-Reply-To: <453249@nixpkgs.nixlore.dev>
-References: <453249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lora: 3.006 -> 3.021, install otf and variable files
+Date: Wed, 22 Oct 2025 15:02:40 +0000
+Message-ID: <453354.c3432849012@nixpkgs.nixlore.dev>
+In-Reply-To: <453354@nixpkgs.nixlore.dev>
+References: <453354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453249
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453354#issuecomment-3432849012
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98ff8200c3c99bb82877ae60d8eff9aef66f0a58.
+Thanks for being so responsive, @alexeiva, very much appreciated 🙏 
+
+@magicquark I went ahead and include a change to also install the variable font, thanks for the suggestion 👍
