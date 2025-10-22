@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-bigquery-datatransfer: 3.21.0 -> 3.23.0
-Date: Wed, 22 Oct 2025 22:43:47 +0000
-Message-ID: <454703.patch.cd2cd3bdce28@nixpkgs.nixlore.dev>
-In-Reply-To: <454703@nixpkgs.nixlore.dev>
-References: <454703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozart2: fix build with cmake4
+Date: Wed, 22 Oct 2025 22:45:45 +0000
+Message-ID: <454693.c3434442010@nixpkgs.nixlore.dev>
+In-Reply-To: <454693@nixpkgs.nixlore.dev>
+References: <454693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454703/commits/cd2cd3bdce2835192cdf4b9c28fa025f4de6a3ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454693#issuecomment-3434442010
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-bigquery-datatransfer/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index be89aa73373d..5b815359f57c 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-bigquery-datatransfer";
--  version = "3.21.0";
-+  version = "3.23.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_bigquery_datatransfer";
-     inherit (finalAttrs) version;
--    hash = "sha256-zVgZBASf80Iv4RPHFa9Oy7E8+/UqU+l63UH6nl6+SHA=";
-+    hash = "sha256-LQEAqT9uiaEV1mjU/Cq8DwwiPqCZ9bfHNrzgECumI/k=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454693`
+Commit: [`0449e34b11f15ee2958e75d2b7301341f807e6ac`](https://github.com/NixOS/nixpkgs/commit/0449e34b11f15ee2958e75d2b7301341f807e6ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0449e34b11f15ee2958e75d2b7301341f807e6ac..pull/454693/head))
+Merge: [`69cffdfe24d604bb0eccd7989e21d8504de892eb`](https://github.com/NixOS/nixpkgs/commit/69cffdfe24d604bb0eccd7989e21d8504de892eb)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18731693583
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozart2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozart2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
