@@ -1,17 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildDotnetModule: dotnetConfigureHook fails if packages.lock.json files were generated without `--runtime` flag
-Date: Wed, 22 Oct 2025 14:52:15 +0000
-Message-ID: <454432.c3432776843@nixpkgs.nixlore.dev>
-In-Reply-To: <454432@nixpkgs.nixlore.dev>
-References: <454432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove deprecated lib functions that had warning for more than 2 years
+Date: Wed, 22 Oct 2025 14:56:11 +0000
+Message-ID: <454377.r3366212754@nixpkgs.nixlore.dev>
+In-Reply-To: <454377@nixpkgs.nixlore.dev>
+References: <454377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454432#issuecomment-3432776843
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454377#pullrequestreview-3366212754
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, this will fail if packages.lock.json was created without --runtime flag. For example:
+Approved.
 
-How are you generating it exactly?  Really it should match way you're restoring it.  `fetch-deps` will run `configurePhase`.
+Seems reasonable to me. Nice cleanup work :muscle:
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
