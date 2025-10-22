@@ -1,66 +1,42 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "William" <baduhai@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] valent: 1.0.0.alpha.46-unstable-2024-10-26 -> v1.0.0.alpha.48
-Date: Wed, 22 Oct 2025 17:04:13 +0000
-Message-ID: <454607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] valent: 1.0.0.alpha.46-unstable-2024-10-26 -> v1.0.0.alpha.48
+Date: Wed, 22 Oct 2025 17:04:14 +0000
+Message-ID: <454607.patch.b0f9cde8ea32@nixpkgs.nixlore.dev>
+In-Reply-To: <454607@nixpkgs.nixlore.dev>
+References: <454607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454607/commits/b0f9cde8ea329dc0da564e3e5ada43b35e516ff5
 X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated valent package from 1.0.0.alpha.46-unstable-2024-10-26 to v1.0.0.alpha.48.
-Changelog:
-```
-- Support connecting to devices by IP address
-- Support compose mode and grab release for input remote
-- Support mounting specific SFTP volumes
-- Improve async operations for device connections, file transfers and mDNS
-- Improve cross-platform support for launching URIs
-- Various protocol updates
-- Translation updates (Dutch @Vistaus)
-- Fixes for certificates and devices IDs
-- Fixes for modemmanager and signal strengths
-```
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/va/valent/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454607
-base-commit: f90cde94a44a7645b66518f945c0087d45ab1bfe
+diff --git a/pkgs/by-name/va/valent/package.nix b/pkgs/by-name/va/valent/package.nix
+index 951ebb5a6069..67dd97493e1a 100644
+--- a/pkgs/by-name/va/valent/package.nix
++++ b/pkgs/by-name/va/valent/package.nix
+@@ -24,15 +24,15 @@
+   tinysparql,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "valent";
+-  version = "1.0.0.alpha.46-unstable-2024-10-26";
++  version = "1.0.0.alpha.48";
+ 
+   src = fetchFromGitHub {
+     owner = "andyholmes";
+     repo = "valent";
+-    rev = "165a2791d4bf3e7dee69e3dd7885dbe4948265b9";
+-    hash = "sha256-7klvOvwyAg+Xno6zWo8UByjaS9OkOuCceuZcAIEgdyU=";
++    rev = "v${version}";
++    hash = "sha256-CB3Jb7N8vcNTLCWXKoDh/wQkPW1CH6WRlwXg4efU3GY=";
+     fetchSubmodules = true;
+   };
+ 
