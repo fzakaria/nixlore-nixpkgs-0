@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.mypy-boto3-dynamodb: 1.40.44 -> 1.40.56
-Date: Wed, 22 Oct 2025 16:03:29 +0000
-Message-ID: <454589.patch.702ac68c3ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.mypy-boto3-emr: 1.40.0 -> 1.40.56
+Date: Wed, 22 Oct 2025 16:03:30 +0000
+Message-ID: <454589.patch.facfcf8a43a7@nixpkgs.nixlore.dev>
 In-Reply-To: <454589@nixpkgs.nixlore.dev>
 References: <454589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454589/commits/702ac68c3cccc4371bb27ad474a67b0ac7346e9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454589/commits/facfcf8a43a7ad7ce161dcf0940327820716a2c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index ae9b79cabbee..96f3f68939bb 100644
+index 96f3f68939bb..092e5b901475 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -434,8 +434,8 @@ in
-       "sha256-obbn0FjZQDwFucsnH3N1+zfe1aWFE5PWHUWiLAeupqA=";
+@@ -498,8 +498,8 @@ in
+       "sha256-TGc78KsQ4y8QSFutN+/cj/gr2iJWi7fYh52OYFCFwho=";
  
-   mypy-boto3-dynamodb =
--    buildMypyBoto3Package "dynamodb" "1.40.44"
--      "sha256-WPo6Y4scrvVkS2D1iU4RgqKVH+swo9xt7bNOGwyd7Zk=";
-+    buildMypyBoto3Package "dynamodb" "1.40.56"
-+      "sha256-V23RL+ESV1QGbn+kgPksEjIglwqdafdmOlbXAfKXisU=";
+   mypy-boto3-emr =
+-    buildMypyBoto3Package "emr" "1.40.0"
+-      "sha256-crNaa6bqSP7fCsFV5CnAHazDpXrFkkb46ria2LWTDvY=";
++    buildMypyBoto3Package "emr" "1.40.56"
++      "sha256-Khke6Z4btoZe5VlLDLJEmwxDD3o/uOYImj/bUy92Wdc=";
  
-   mypy-boto3-dynamodbstreams =
-     buildMypyBoto3Package "dynamodbstreams" "1.40.40"
+   mypy-boto3-emr-containers =
+     buildMypyBoto3Package "emr-containers" "1.40.29"
