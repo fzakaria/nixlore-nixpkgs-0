@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.correctionlib: reduce churn on compiler updates
-Date: Wed, 22 Oct 2025 18:15:07 +0000
-Message-ID: <451855.merged.1761156907@nixpkgs.nixlore.dev>
-In-Reply-To: <451855@nixpkgs.nixlore.dev>
-References: <451855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {catala,catala-lsp,catala-format}: Init at 1.0.0
+Date: Wed, 22 Oct 2025 19:55:43 +0000
+Message-ID: <451934.rc2453201954@nixpkgs.nixlore.dev>
+In-Reply-To: <451934.rc2441510283@nixpkgs.nixlore.dev>
+References: <451934@nixpkgs.nixlore.dev> <451934.rc2441510283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451855
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451934#discussion_r2453201954
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abdee2944188d274480e0d8cf2d2b410783eebc4.
+> diff --git a/pkgs/by-name/ca/catala/package.nix b/pkgs/by-name/ca/catala/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    python3Packages.gmpy2
+> +    python3Packages.pygments
+> +    python3Packages.pytest
+> +    python3Packages.pytest-cov
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A domain-specific language for deriving faithful-by-construction algorithms from legislative texts";
+
+I add with ocamlPackages; before
