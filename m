@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: add wrapper helper
-Date: Tue, 21 Oct 2025 15:07:47 +0000
-Message-ID: <438728.merged.1761059267@nixpkgs.nixlore.dev>
-In-Reply-To: <438728@nixpkgs.nixlore.dev>
-References: <438728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_7: fix bazelBootstrap hash mismatch from prior version bump
+Date: Wed, 22 Oct 2025 15:55:38 +0000
+Message-ID: <438781.c3433123993@nixpkgs.nixlore.dev>
+In-Reply-To: <438781@nixpkgs.nixlore.dev>
+References: <438781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438781#issuecomment-3433123993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f9b829b287c05017aad21bc0fdd34795b4b8664.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5974
