@@ -1,28 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwltool: 3.1.20250110105449 -> 3.1.20250925164626
-Date: Wed, 22 Oct 2025 02:57:25 +0000
-Message-ID: <448423.c3430304882@nixpkgs.nixlore.dev>
-In-Reply-To: <448423@nixpkgs.nixlore.dev>
-References: <448423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Wed, 22 Oct 2025 03:56:08 +0000
+Message-ID: <448189.c3430400747@nixpkgs.nixlore.dev>
+In-Reply-To: <448189@nixpkgs.nixlore.dev>
+References: <448189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448423#issuecomment-3430304882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448189#issuecomment-3430400747
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > `todoman` also encounters the error from `test_sane_config` when starting the resulting executable with no arguments/subcommand (with my config at least). I don't have the time to fix this right now though, sorry.
+> 
+> In that case let's stick with version 8.2.1 for now.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 448423`
-Commit: `bbfcbf1c498f56e4fc4b8bd5b2794d7110ad5afe`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cwltool
-- cwltool.dist
+8.3.1 should fix that issue: https://github.com/NixOS/nixpkgs/pull/454434
