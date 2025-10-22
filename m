@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iterm2: 3.5.14 -> 3.6.0
-Date: Sat, 18 Oct 2025 22:07:19 +0000
-Message-ID: <443504.c3418869225@nixpkgs.nixlore.dev>
-In-Reply-To: <443504@nixpkgs.nixlore.dev>
-References: <443504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asapo-client: init at 25.03.0
+Date: Wed, 22 Oct 2025 08:02:41 +0000
+Message-ID: <443444.c3430941929@nixpkgs.nixlore.dev>
+In-Reply-To: <443444@nixpkgs.nixlore.dev>
+References: <443444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443504#issuecomment-3418869225
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443444#issuecomment-3430941929
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build iterm2
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5973
