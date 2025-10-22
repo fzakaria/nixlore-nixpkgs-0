@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresplit: 0-unstable-2025-10-15 -> 0-unstable-2025-11-11
-Date: Wed, 22 Oct 2025 07:08:43 +0000
-Message-ID: <454352.r3363981647@nixpkgs.nixlore.dev>
-In-Reply-To: <454352@nixpkgs.nixlore.dev>
-References: <454352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] percona-server_8_0: 8.0.42-33 -> 8.0.43-34
+Date: Wed, 22 Oct 2025 07:08:57 +0000
+Message-ID: <454458.merged.1761116937@nixpkgs.nixlore.dev>
+In-Reply-To: <454458@nixpkgs.nixlore.dev>
+References: <454458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454352#pullrequestreview-3363981647
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454458
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The repo was moved to https://github.com/LibreSplitDev/LibreSplit
+Merged into release-25.05 as 92c538400a1cd3840243279d8c908036ffba300e.
