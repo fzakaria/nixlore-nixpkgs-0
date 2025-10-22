@@ -1,60 +1,41 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.google-cloud-*: bump to current
-Date: Wed, 22 Oct 2025 18:48:28 +0000
-Message-ID: <454637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.google-api-core: 2.25.1 -> 2.26.0
+Date: Wed, 22 Oct 2025 18:48:29 +0000
+Message-ID: <454637.patch.b2d7f65d5dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <454637@nixpkgs.nixlore.dev>
+References: <454637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454637/commits/b2d7f65d5dd98e7464f6311a9081ee9435e0df9a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.google-cloud-kms: 3.4.1 -> 3.7.0
-python3Packages.google-cloud-iam: 2.19.0 -> 2.20.0
-python3Packages.google-cloud-storage: 3.3.0 -> 3.4.1
-python3Packages.google-auth: 2.40.3 -> 2.41.1
-python3Packages.google-api-python-client: 2.177.0 -> 2.185.0
-python3Packages.google-api-core: 2.25.1 -> 2.26.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/googleapis/python-api-core/releases/tag/v2.26.0
+https://github.com/googleapis/python-api-core/compare/v2.25.1...v2.26.0
 ---
+ pkgs/development/python-modules/google-api-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454637
-base-commit: cbdd34059ff28a6fb9437027b079ecc2251e3518
+diff --git a/pkgs/development/python-modules/google-api-core/default.nix b/pkgs/development/python-modules/google-api-core/default.nix
+index 1f30f82d7f07..7cb99ac62011 100644
+--- a/pkgs/development/python-modules/google-api-core/default.nix
++++ b/pkgs/development/python-modules/google-api-core/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-api-core";
+-  version = "2.25.1";
++  version = "2.26.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-api-core";
+     tag = "v${version}";
+-    hash = "sha256-lh4t03upQQxY2KGwucXfEeNvqVVXlZ6hjR/e47imetk=";
++    hash = "sha256-BA2OWzr0sH77YUkFqMsGJQppqbG3R4sQ2kepicdzejE=";
+   };
+ 
+   build-system = [ setuptools ];
