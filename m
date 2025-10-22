@@ -1,22 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "civodul" <civodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openlinkhub: init
-Date: Wed, 22 Oct 2025 02:14:55 +0000
-Message-ID: <447973.rc2450216299@nixpkgs.nixlore.dev>
-In-Reply-To: <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
-References: <447973@nixpkgs.nixlore.dev> <447973.patch.c03d52ef9950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] guile: Clean up derivations, make a generic guile builder
+Date: Wed, 22 Oct 2025 08:30:39 +0000
+Message-ID: <447898.c3431077421@nixpkgs.nixlore.dev>
+In-Reply-To: <447898@nixpkgs.nixlore.dev>
+References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973#discussion_r2450216299
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#issuecomment-3431077421
+X-GitHub-Login: civodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -284,6 +284,7 @@
->    ./programs/obs-studio.nix
->    ./programs/oddjobd.nix
->    ./programs/opengamepadui.nix
-> +  ./programs/openlinkhub.nix
+Sorry I stopped contributing to Nixpkgs more than a decade ago so I don't think I can meaningfully comment on this.
 
-Could you add a release note?
+(Good to see the Guile package is in good hands!)
