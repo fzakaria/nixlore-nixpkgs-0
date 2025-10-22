@@ -1,198 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.25 -> 0.11.26
-Date: Wed, 22 Oct 2025 18:44:06 +0000
-Message-ID: <454615.c3433753134@nixpkgs.nixlore.dev>
-In-Reply-To: <454615@nixpkgs.nixlore.dev>
-References: <454615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.google-cloud-*: bump to current
+Date: Wed, 22 Oct 2025 18:48:28 +0000
+Message-ID: <454637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454615#issuecomment-3433753134
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454637
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+python3Packages.google-cloud-kms: 3.4.1 -> 3.7.0
+python3Packages.google-cloud-iam: 2.19.0 -> 2.20.0
+python3Packages.google-cloud-storage: 3.3.0 -> 3.4.1
+python3Packages.google-auth: 2.40.3 -> 2.41.1
+python3Packages.google-api-python-client: 2.177.0 -> 2.185.0
+python3Packages.google-api-core: 2.25.1 -> 2.26.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 454615`
-Commit: `42f3540c9e0aac0a66d824aff3c01fd2a2c2a72e`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 80 packages built:
-
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 76 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/454637
+base-commit: cbdd34059ff28a6fb9437027b079ecc2251e3518
