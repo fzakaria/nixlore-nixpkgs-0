@@ -1,21 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
-Date: Wed, 22 Oct 2025 20:42:10 +0000
-Message-ID: <453957.rc2453305724@nixpkgs.nixlore.dev>
-In-Reply-To: <453957.rc2451890028@nixpkgs.nixlore.dev>
-References: <453957@nixpkgs.nixlore.dev> <453957.rc2451890028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-25.05] libarchive: 3.8.0 -> 3.8.2
+Date: Wed, 22 Oct 2025 21:04:41 +0000
+Message-ID: <453870.merged.1761167081@nixpkgs.nixlore.dev>
+In-Reply-To: <453870@nixpkgs.nixlore.dev>
+References: <453870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2453305724
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453870
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
->    };
->  
->    meta = {
-
-Also, I just want to note that Servo was originally [packaged as part of SoN](https://github.com/ngi-nix/ngipkgs/issues/318#issuecomment-2313407663) (which [I even reviewed](https://github.com/NixOS/nixpkgs/pull/337781#pullrequestreview-2299852413)) and the only reason why the NGI team wasn't added at the time was because it didn't exist by then.
+Merged into staging-25.05 as 07acf845a17d5b8295f49304e0cde0798204e2b2.
