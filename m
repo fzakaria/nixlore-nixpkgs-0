@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagelol: fix build with cmake4, mark as broken on darwin
-Date: Wed, 22 Oct 2025 00:39:16 +0000
-Message-ID: <454208.r3363188569@nixpkgs.nixlore.dev>
-In-Reply-To: <454208@nixpkgs.nixlore.dev>
-References: <454208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Python314_3.14.0rc3_=E2=86=92_3.14?=
+Date: Wed, 22 Oct 2025 00:39:29 +0000
+Message-ID: <454384.c3430039920@nixpkgs.nixlore.dev>
+In-Reply-To: <454384@nixpkgs.nixlore.dev>
+References: <454384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454208#pullrequestreview-3363188569
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454384#issuecomment-3430039920
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ah, true. I was thinking of 3.13.6 and later.
 
-Diff and nixpkgs-review LGTM. The marking as broken on Darwin seems correct (it hasn't built on Darwin [since January](https://hydra.nixos.org/build/282874152)), but ideally the commit message would mention that.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+So what's this issue about? Seems like you are too impatient.
