@@ -1,27 +1,22 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] crystal_1_18: init at 1.18.2
-Date: Wed, 22 Oct 2025 11:22:55 +0000
-Message-ID: <453209.rc2451758684@nixpkgs.nixlore.dev>
-In-Reply-To: <453209.patch.78021c7da86d@nixpkgs.nixlore.dev>
-References: <453209@nixpkgs.nixlore.dev> <453209.patch.78021c7da86d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hypr{launcher,pwcenter,toolkit,wire}: init at 0.1.0
+Date: Wed, 22 Oct 2025 11:27:52 +0000
+Message-ID: <453264.c3431906755@nixpkgs.nixlore.dev>
+In-Reply-To: <453264@nixpkgs.nixlore.dev>
+References: <453264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453209#discussion_r2451758684
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#issuecomment-3431906755
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-> @@ -1,7 +1,7 @@
->  {
->    lib,
->    callPackage,
-> -  crystal,
-> +  crystal_1_17,
+> How can I fix this test error?
+> I've removed the alias, but the comparison throws an error.
 
-```suggestion
-  crystal_1_16,
-```
+Interesting case!
 
-Also needed to update this line
+I'll have a look.
+
+Edit: Potential fix in #454527.
