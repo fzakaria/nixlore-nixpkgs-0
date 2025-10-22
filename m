@@ -1,15 +1,17 @@
-From: "MikaelElkiaer" <MikaelElkiaer@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rubyPackages_3_3.nokogiri
-Date: Wed, 22 Oct 2025 05:47:10 +0000
-Message-ID: <449970.c3430592223@nixpkgs.nixlore.dev>
-In-Reply-To: <449970@nixpkgs.nixlore.dev>
-References: <449970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-gitlab: 7.1.0 -> 8.1.0
+Date: Wed, 22 Oct 2025 07:37:24 +0000
+Message-ID: <449872.r3364064586@nixpkgs.nixlore.dev>
+In-Reply-To: <449872@nixpkgs.nixlore.dev>
+References: <449872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3430592223
-X-GitHub-Login: MikaelElkiaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449872#pullrequestreview-3364064586
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would a good workaround be until this is merged into nixpkgs-unstable?
+Approved.
+
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
