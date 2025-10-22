@@ -1,94 +1,55 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 12.0.5 -> 12.0.6
-Date: Wed, 22 Oct 2025 10:38:07 +0000
-Message-ID: <454510.patch.a0286e172fb9@nixpkgs.nixlore.dev>
-In-Reply-To: <454510@nixpkgs.nixlore.dev>
-References: <454510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luastatus: fix build with cmake4
+Date: Wed, 22 Oct 2025 10:38:28 +0000
+Message-ID: <454511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454510/commits/a0286e172fb90626babce5160924b9c20290cac4
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454511
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v12.0.6
----
- pkgs/servers/monitoring/grafana/default.nix | 16 ++++++++--------
- pkgs/top-level/all-packages.nix             |  4 +++-
- 2 files changed, 11 insertions(+), 9 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index bdb757c1cbd6..26e8da5e2355 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -28,23 +28,23 @@ let
-   patchGoVersion = ''
-     find . -name go.mod -not -path "./.bingo/*" -and -not -path "./devenv/*" -and -not -path "./hack/*" -and -not -path "./scripts/*" -and -not -path "./.citools/*" -print0 | while IFS= read -r -d ''' line; do
-       substituteInPlace "$line" \
--        --replace-fail "go 1.24.6" "go 1.24.0"
-+        --replace-fail "go 1.25.3" "go 1.25.0"
-     done
-     find . -name go.mod -path "./.citools/*" -print0 | while IFS= read -r -d ''' line; do
-       substituteInPlace "$line" \
--        --replace-fail "go 1.24.5" "go 1.24.0"
-+        --replace-fail "go 1.25.3" "go 1.25.0"
-     done
-     find . -name go.work -print0 | while IFS= read -r -d ''' line; do
-       substituteInPlace "$line" \
--        --replace-fail "go 1.24.6" "go 1.24.0"
-+        --replace-fail "go 1.25.3" "go 1.25.0"
-     done
-     substituteInPlace Makefile \
--      --replace-fail "GO_VERSION = 1.24.6" "GO_VERSION = 1.24.0"
-+      --replace-fail "GO_VERSION = 1.25.3" "GO_VERSION = 1.25.0"
-   '';
- in
- buildGoModule rec {
-   pname = "grafana";
--  version = "12.0.5";
-+  version = "12.0.6";
- 
-   subPackages = [
-     "pkg/cmd/grafana"
-@@ -56,7 +56,7 @@ buildGoModule rec {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${version}";
--    hash = "sha256-60E/YOW7jlwss0+lvP5twM5xTBW3NM2FzUAnxZcWTJY=";
-+    hash = "sha256-VvySbS5c4jYsSEDRDlifOCNIDgoIQGGobDRHxAASXVY=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
-@@ -70,14 +70,14 @@ buildGoModule rec {
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit src missingHashes;
--    hash = "sha256-qarRn9m12mthKiaTJGpQI4sLadqJm71X9tUfqRbLo2Y=";
-+    hash = "sha256-60I2rAdl5KczfvGevkoP2ahmV9r1Hm30zM2mA9jVdl4=";
-   };
- 
-   disallowedRequisites = [ offlineCache ];
- 
-   postPatch = patchGoVersion;
- 
--  vendorHash = "sha256-BtXwPQThXShORrp7TkOfrvcq5ajrkaBxxUceJtjJSNo=";
-+  vendorHash = "sha256-x9howXCPl/gSQSm1P5VmDbYzoPP2Nzx5WA0ERNqm4As=";
- 
-   proxyVendor = true;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3923b4d76125..2dac79fd9fe0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10427,7 +10427,9 @@ with pkgs;
- 
-   glabels-qt = callPackage ../applications/graphics/glabels-qt { };
- 
--  grafana = callPackage ../servers/monitoring/grafana { };
-+  grafana = callPackage ../servers/monitoring/grafana {
-+    buildGoModule = buildGo125Module;
-+  };
-   grafanaPlugins = callPackages ../servers/monitoring/grafana/plugins { };
- 
-   hasura-cli = callPackage ../servers/hasura/cli.nix { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454511
+base-commit: 2b9d36ae10c475086ace41fad83d9294c0a12ab8
