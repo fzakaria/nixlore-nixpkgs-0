@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linux: remove 6.16 & 5.4; update linux_rt; fix build for <6.6
-Date: Wed, 22 Oct 2025 13:39:35 +0000
-Message-ID: <454552.r3365861310@nixpkgs.nixlore.dev>
-In-Reply-To: <454552@nixpkgs.nixlore.dev>
-References: <454552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav: 1.7.49.5 -> 1.7.50.2
+Date: Wed, 22 Oct 2025 13:40:13 +0000
+Message-ID: <454519.merged.1761140413@nixpkgs.nixlore.dev>
+In-Reply-To: <454519@nixpkgs.nixlore.dev>
+References: <454519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454552#pullrequestreview-3365861310
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454519
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into master as 0c755b27008913635bef9bd03d7b961a457a5041.
