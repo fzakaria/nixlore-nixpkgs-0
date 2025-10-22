@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.32.8 -> 3.33.1
-Date: Wed, 22 Oct 2025 20:16:00 +0000
-Message-ID: <454491.r3367400575@nixpkgs.nixlore.dev>
-In-Reply-To: <454491@nixpkgs.nixlore.dev>
-References: <454491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20251015 -> 20251021
+Date: Wed, 22 Oct 2025 20:16:20 +0000
+Message-ID: <454299.merged.1761164180@nixpkgs.nixlore.dev>
+In-Reply-To: <454299@nixpkgs.nixlore.dev>
+References: <454299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454491#pullrequestreview-3367400575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454299
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as fc88f12092041fdaffb95527004f242bde4ad775.
