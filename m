@@ -1,15 +1,19 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grayjay: 10 -> 12
-Date: Wed, 22 Oct 2025 01:15:37 +0000
-Message-ID: <453129.c3430111653@nixpkgs.nixlore.dev>
-In-Reply-To: <453129@nixpkgs.nixlore.dev>
-References: <453129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.mkAppleDerivation: use `lib.extendMkDerivation`
+Date: Wed, 22 Oct 2025 01:34:57 +0000
+Message-ID: <453094.r3363338135@nixpkgs.nixlore.dev>
+In-Reply-To: <453094@nixpkgs.nixlore.dev>
+References: <453094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453129#issuecomment-3430111653
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453094#pullrequestreview-3363338135
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out that LFS issue is not actually blocking. It just takes a really long time to build.
+Approved.
+
+This seems fine. Longer term, the source releases should move towards using an internal SDK with Swift Build. That would get rid of the private headers stuff and the need to maintain our own Meson builds.
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
