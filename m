@@ -1,49 +1,49 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] linux-rt_5_10: 5.10.240-rt134 -> 5.10.245-rt139
-Date: Wed, 22 Oct 2025 13:30:40 +0000
-Message-ID: <454552.patch.91eb7cd17eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] linux-rt_5_15: 5.15.189-rt87 -> 5.15.195-rt90
+Date: Wed, 22 Oct 2025 13:30:41 +0000
+Message-ID: <454552.patch.204eebe13471@nixpkgs.nixlore.dev>
 In-Reply-To: <454552@nixpkgs.nixlore.dev>
 References: <454552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454552/commits/91eb7cd17eb54b567c14e75a490ba8bc4b3ae5a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454552/commits/204eebe13471d96080918f515c9f708a97043f11
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index a4019bd33645..c3c11fd7cd94 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
+index c930d86de797..822d06217b1e 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
 @@ -10,7 +10,7 @@
  }@args:
  
  let
--  version = "5.10.240-rt134"; # updated by ./update-rt.sh
-+  version = "5.10.245-rt139"; # updated by ./update-rt.sh
+-  version = "5.15.189-rt87"; # updated by ./update-rt.sh
++  version = "5.15.195-rt90"; # updated by ./update-rt.sh
    branch = lib.versions.majorMinor version;
    kversion = builtins.elemAt (lib.splitString "-" version) 0;
  in
-@@ -25,7 +25,7 @@ buildLinux (
+@@ -29,7 +29,7 @@ buildLinux (
  
      src = fetchurl {
        url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--      sha256 = "04sdcf4aqsqchii38anzmk9f9x65wv8q1x3m9dandmi6fabw724d";
-+      sha256 = "17wxs8i8vd5ivv99ra0sri3wmkw5c22wsaw8nf1xcvys2kmpa7hk";
+-      sha256 = "1hshd26ahn6dbw6jnqi0v5afpk672w7p09mk7iri93i7hxdh5l73";
++      sha256 = "0hd4p76qv29zlr0iik4j9y9qynyqisk6bgfiqcwkk7gr6bf81l13";
      };
  
      kernelPatches =
-@@ -34,7 +34,7 @@ buildLinux (
+@@ -38,7 +38,7 @@ buildLinux (
            name = "rt";
            patch = fetchurl {
              url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--            sha256 = "0f2wq6w0707qn798a9lk7r31mfmdll6xwnxq8fy86574gl08ah79";
-+            sha256 = "1nqdshpcf775cmb1kqcq939b7qx6wsy91pf0l0vsd3rdpixidzyk";
+-            sha256 = "151vznvdcdmjsjsz3b4hfxw1v2jyigrh34k2qyxk3fkqg999fx9w";
++            sha256 = "15n1l3b0yq7hl2zady3s3a3zym82clyycvf5icavvd68758sdp25";
            };
          };
        in
