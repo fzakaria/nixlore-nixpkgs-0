@@ -1,22 +1,72 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
-Date: Wed, 22 Oct 2025 09:22:45 +0000
-Message-ID: <454358.rc2451151922@nixpkgs.nixlore.dev>
-In-Reply-To: <454358.rc2449994427@nixpkgs.nixlore.dev>
-References: <454358@nixpkgs.nixlore.dev> <454358.rc2449994427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.26.0 -> 0.26.1
+Date: Wed, 22 Oct 2025 09:24:27 +0000
+Message-ID: <454252.c3431327649@nixpkgs.nixlore.dev>
+In-Reply-To: <454252@nixpkgs.nixlore.dev>
+References: <454252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2451151922
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454252#issuecomment-3431327649
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -325,7 +325,9 @@
->  
->  - `services.dnscrypt-proxy2` was renamed to `services.dnscrypt-proxy` to match the package name. The systemd service is now also `dnscrypt-proxy`, but the old name is still provided as an alias for backwards compatibility.
->  
-> -- `services.dnscrypt-proxy` gains a `package` option to specify dnscrypt-proxy package to use.
+## `nixpkgs-review` result
 
-@getchoo @pyrox0 :pray:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454252`
+Commit: `8ba4ce2f86d81a3892facdefdf8a4f334c789bd6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
