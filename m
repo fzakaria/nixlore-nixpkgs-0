@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: make the version correlated to the release we are in
-Date: Wed, 22 Oct 2025 21:31:44 +0000
-Message-ID: <454680.closed.1761168704@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 21:31:46 +0000
+Message-ID: <454680.reopened.1761168706@nixpkgs.nixlore.dev>
 In-Reply-To: <454680@nixpkgs.nixlore.dev>
 References: <454680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
