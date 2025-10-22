@@ -1,44 +1,59 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kubo: 0.37.0 -> 0.38.2
-Date: Wed, 22 Oct 2025 14:25:32 +0000
-Message-ID: <454562.patch.b8f0ee5c0c22@nixpkgs.nixlore.dev>
-In-Reply-To: <454562@nixpkgs.nixlore.dev>
-References: <454562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.limine.secureBoot: fix secure boot check
+Date: Wed, 22 Oct 2025 14:26:14 +0000
+Message-ID: <454563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454562/commits/b8f0ee5c0c22bb3879459271232e74b195e5c287
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454563
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/kubo/releases/tag/v0.38.0
-https://github.com/ipfs/kubo/releases/tag/v0.38.1
-https://github.com/ipfs/kubo/releases/tag/v0.38.2
----
- pkgs/by-name/ku/kubo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+An easier way to check if secureBoot is enabled is by running `mokutil --sb-state`. We have to do this way now because on systemd v258 `bootctl status` returns non 0 value if systemd-boot is not properly installed, which is to be expected when using Limine. 
 
-diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
-index 5d18579daba1..70636ced3a48 100644
---- a/pkgs/by-name/ku/kubo/package.nix
-+++ b/pkgs/by-name/ku/kubo/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule rec {
-   pname = "kubo";
--  version = "0.37.0"; # When updating, also check if the repo version changed and adjust repoVersion below
-+  version = "0.38.2"; # When updating, also check if the repo version changed and adjust repoVersion below
-   rev = "v${version}";
- 
--  passthru.repoVersion = "17";
-+  passthru.repoVersion = "18";
- 
-   # Kubo makes changes to its source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
--    hash = "sha256-/7yWGxqqbiUajkWF5/YL/HUpH0/aevutQwy70VJuieA=";
-+    hash = "sha256-A02edHUZoU2oQk4OyCmc/wMfk3k+EWkdO2RxPGlUrXg=";
-   };
- 
-   # tarball contains multiple files/directories
+See https://github.com/NixOS/nixpkgs/pull/453583#issuecomment-3432611135 and https://access.redhat.com/articles/5337691.
+
+Thanks @dramforever for finding this!
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454563
+base-commit: a33c727f15ee5610edb78aabdc8334642f7850b3
