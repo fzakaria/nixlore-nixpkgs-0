@@ -1,146 +1,90 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] darwin.ICU: 74222.203 -> 76104.4
-Date: Wed, 22 Oct 2025 00:37:33 +0000
-Message-ID: <454402.patch.f23c4bd83dd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] darwin.libffi: 39 -> 40
+Date: Wed, 22 Oct 2025 00:37:34 +0000
+Message-ID: <454402.patch.3d14f0c84ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <454402@nixpkgs.nixlore.dev>
 References: <454402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454402/commits/f23c4bd83dd3c4b254d1c36afd7806cc0e67db79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454402/commits/3d14f0c84ba9f9c25b063d4fa414a7c57f1b004e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/ICU/compare/ICU-74222.203...ICU-76104.4
+https://github.com/apple-oss-distributions/libffi/compare/libffi-39...libffi-40
 ---
- .../apple-source-releases/ICU/package.nix     | 67 +++++++++++++------
- .../apple-source-releases/versions.json       |  4 +-
- 2 files changed, 47 insertions(+), 24 deletions(-)
+ .../apple-source-releases/libffi/package.nix  |  2 --
+ .../patches/llvm-18-compatibility.patch       | 34 -------------------
+ .../apple-source-releases/versions.json       |  4 +--
+ 3 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libffi/patches/llvm-18-compatibility.patch
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-index 9a7ec4561355..27d7af4b0b95 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-@@ -3,8 +3,10 @@
-   bootstrapStdenv,
-   buildPackages,
-   fetchpatch2,
-+  icu76, # The ICU version should correspond to the same one used by Apple’s ICU package
-   mkAppleDerivation,
-   python3,
-+  stdenvNoCC,
-   testers,
- }:
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
+index 942f0a26da43..7aefb636900e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
+@@ -23,8 +23,6 @@ mkAppleDerivation (finalAttrs: {
+   ];
  
-@@ -12,6 +14,19 @@
- # - ../../../development/libraries/icu/make-icu.nix
- # - https://github.com/apple-oss-distributions/ICU/blob/main/makefile
- let
-+  privateHeaders = stdenvNoCC.mkDerivation {
-+    name = "ICU-deps-private-headers";
-+
-+    buildCommand = ''
-+      mkdir -p "$out/include/os"
-+      cat <<EOF > "$out/include/os/feature_private.h"
-+      #pragma once
-+      extern "C" bool _os_feature_enabled_impl(const char*, const char*);
-+      #define os_feature_enabled(a, b) _os_feature_enabled_impl(#a, #b)
-+      EOF
-+    '';
-+  };
-+
-   stdenv = bootstrapStdenv;
-   withStatic = stdenv.hostPlatform.isStatic;
- 
-@@ -26,13 +41,6 @@ let
-     patches = [
-       # Skip MessageFormatTest test, which is known to crash sometimes and should be suppressed if it does.
-       ./patches/suppress-icu-check-crash.patch
--
--      # Python 3.13 compatibility
--      (fetchpatch2 {
--        url = "https://github.com/unicode-org/icu/commit/60d6bd71efc0cde8f861b109ff87dbbf9fc96586.patch?full_index=1";
--        hash = "sha256-aJBSVvKidPUjD956jLjyRk8fewUZ9f+Ip4ka6rjevzU=";
--        stripLen = 2;
--      })
-     ];
- 
-     preConfigure = ''
-@@ -67,6 +75,7 @@ let
-     env.NIX_CFLAGS_COMPILE = toString [
-       "-DU_SHOW_CPLUSPLUS_API=1"
-       "-DU_SHOW_INTERNAL_API=1"
-+      "-I${privateHeaders}/include"
-     ];
- 
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-@@ -93,24 +102,38 @@ let
-     ++ lib.optional withStatic "static";
-     outputBin = "dev";
- 
--    postPatch = lib.optionalString self.finalPackage.doCheck ''
--      # Skip test for missing encodingSamples data.
--      substituteInPlace test/cintltst/ucsdetst.c \
--        --replace-fail "&TestMailFilterCSS" "NULL"
-+    postPatch =
-+      lib.optionalString self.finalPackage.doCheck (
-+        ''
-+          # Skip test for missing encodingSamples data.
-+          substituteInPlace test/cintltst/ucsdetst.c \
-+            --replace-fail "&TestMailFilterCSS" "NULL"
- 
--      # Disable failing tests
--      substituteInPlace test/cintltst/cloctst.c \
--        --replace-fail 'TESTCASE(TestCanonicalForm);' ""
-+          # Disable failing tests
-+          substituteInPlace test/cintltst/cloctst.c \
-+            --replace-fail 'TESTCASE(TestCanonicalForm);' ""
- 
--      substituteInPlace test/intltest/rbbitst.cpp \
--        --replace-fail 'TESTCASE_AUTO(TestExternalBreakEngineWithFakeYue);' ""
-+          substituteInPlace test/intltest/rbbitst.cpp \
-+            --replace-fail 'TESTCASE_AUTO(TestExternalBreakEngineWithFakeYue);' ""
- 
--      # Otherwise `make install` is broken.
--      substituteInPlace Makefile.in \
--        --replace-fail '$(top_srcdir)/../LICENSE' "$NIX_BUILD_TOP/source/icu/LICENSE"
--      substituteInPlace config/dist-data.sh \
--        --replace-fail "\''${top_srcdir}/../LICENSE" "$NIX_BUILD_TOP/source/icu/LICENSE"
--    '';
-+          # Add missing test data. It’s not included in the source release.
-+          chmod u+w "$NIX_BUILD_TOP/source/icu"
-+          tar -C "$NIX_BUILD_TOP/source" -axf ${lib.escapeShellArg icu76.src} icu/testdata
-+        ''
-+        + lib.optionalString stdenv.hostPlatform.isx86_64 ''
-+          # These tests fail under Rosetta 2 with a floating-point exception.
-+          substituteInPlace test/intltest/caltest.cpp \
-+            --replace-fail 'TESTCASE_AUTO(Test22633RollTwiceGetTimeOverflow);' "" \
-+            --replace-fail 'TESTCASE_AUTO(Test22750Roll);' ""
-+        ''
-+      )
-+      + ''
-+        # Otherwise `make install` is broken.
-+        substituteInPlace Makefile.in \
-+          --replace-fail '$(top_srcdir)/../LICENSE' "$NIX_BUILD_TOP/source/icu/LICENSE"
-+        substituteInPlace config/dist-data.sh \
-+          --replace-fail "\''${top_srcdir}/../LICENSE" "$NIX_BUILD_TOP/source/icu/LICENSE"
-+      '';
- 
-     # remove dependency on bootstrap-tools in early stdenv build
-     postInstall =
+   patches = [
+-    # Clang 18 requires that no non-private symbols by defined after cfi_startproc. Apply the upstream libffi fix.
+-    ./patches/llvm-18-compatibility.patch
+     # Fix a memory leak when using the trampoline dylib. See https://github.com/libffi/libffi/pull/621#discussion_r955298301.
+     ./patches/fix-tramponline-memory-leak.patch
+     # Fix automake-18.18 compatibility, https://github.com/libffi/libffi/issues/853#issuecomment-2909994482
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/llvm-18-compatibility.patch b/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/llvm-18-compatibility.patch
+deleted file mode 100644
+index a264d7b76d1b..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/llvm-18-compatibility.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+-diff --git a/src/aarch64/sysv.S b/src/aarch64/sysv.S
+-index eeaf3f8..329889c 100644
+---- a/src/aarch64/sysv.S
+-+++ b/src/aarch64/sysv.S
+-@@ -76,8 +76,8 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.  */
+-    x5 closure
+- */
+- 
+--	cfi_startproc
+- CNAME(ffi_call_SYSV):
+-+	cfi_startproc
+- 	/* Sign the lr with x1 since that is where it will be stored */
+- 	SIGN_LR_WITH_REG(x1)
+- 
+-@@ -268,8 +268,8 @@ CNAME(ffi_closure_SYSV_V):
+- #endif
+- 
+- 	.align	4
+--	cfi_startproc
+- CNAME(ffi_closure_SYSV):
+-+	cfi_startproc
+- 	SIGN_LR
+- 	stp     x29, x30, [sp, #-ffi_closure_SYSV_FS]!
+- 	cfi_adjust_cfa_offset (ffi_closure_SYSV_FS)
+-@@ -500,8 +500,8 @@ CNAME(ffi_go_closure_SYSV_V):
+- #endif
+- 
+- 	.align	4
+--	cfi_startproc
+- CNAME(ffi_go_closure_SYSV):
+-+	cfi_startproc
+- 	stp     x29, x30, [sp, #-ffi_closure_SYSV_FS]!
+- 	cfi_adjust_cfa_offset (ffi_closure_SYSV_FS)
+- 	cfi_rel_offset (x29, 0)
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 6a8f6c12613f..5e9ff091b017 100644
+index 5e9ff091b017..1d1040bad87b 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -8,8 +8,8 @@
-     "version": "88"
+@@ -56,8 +56,8 @@
+     "version": "457.140.3"
    },
-   "ICU": {
--    "hash": "sha256-7ImBX4SlrFaLnHdQ4bm4F8q9IpHhQMaeVOO6pnnhyzQ=",
--    "version": "74222.203"
-+    "hash": "sha256-dIgrTjHcQm8dy2Ku5wNIHuPjHfoV+48TM0PNDDn6ZPk=",
-+    "version": "76104.4"
+   "libffi": {
+-    "hash": "sha256-YjRMS3H3hIEfQm5MVSxGNTBtFc/9al7iQGDeZy6m/0U=",
+-    "version": "39"
++    "hash": "sha256-xHefZVsZg9kUXV0t/HLdjPkkD/hn/4bvdRVJ4PsQLeM=",
++    "version": "40"
    },
-   "IOKitTools": {
-     "hash": "sha256-Oknsvzn4nv77WU7f0WPS446iwR2BM2q4iw46r/qctAE=",
+   "libiconv": {
+     "hash": "sha256-eaUp0z7HqX0AW2C90gDVFeiJnmGRxPDuzyb1Jlm1pNc=",
