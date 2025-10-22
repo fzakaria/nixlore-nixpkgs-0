@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.17.1 -> 0.17.2
-Date: Wed, 22 Oct 2025 15:42:59 +0000
-Message-ID: <454321.c3433077083@nixpkgs.nixlore.dev>
-In-Reply-To: <454321@nixpkgs.nixlore.dev>
-References: <454321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
+Date: Wed, 22 Oct 2025 15:44:39 +0000
+Message-ID: <454358.rc2452545611@nixpkgs.nixlore.dev>
+In-Reply-To: <454358.rc2449994427@nixpkgs.nixlore.dev>
+References: <454358@nixpkgs.nixlore.dev> <454358.rc2449994427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454321#issuecomment-3433077083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2452545611
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -325,7 +325,9 @@
+>  
+>  - `services.dnscrypt-proxy2` was renamed to `services.dnscrypt-proxy` to match the package name. The systemd service is now also `dnscrypt-proxy`, but the old name is still provided as an alias for backwards compatibility.
+>  
+> -- `services.dnscrypt-proxy` gains a `package` option to specify dnscrypt-proxy package to use.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-454321-to-release-25.05 origin/release-25.05
-cd .worktree/backport-454321-to-release-25.05
-git switch --create backport-454321-to-release-25.05
-git cherry-pick -x 3e89b0f880c6e81e2a9a4a49034669bdb3cdb90a
-```
+understandable, cheers
