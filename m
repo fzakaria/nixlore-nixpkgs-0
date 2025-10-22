@@ -1,17 +1,43 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] maintainers: add savtrip
-Date: Wed, 22 Oct 2025 07:51:17 +0000
-Message-ID: <454475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] go-sendxmpp: 0.15.0 -> 0.15.1
+Date: Wed, 22 Oct 2025 07:51:18 +0000
+Message-ID: <454475.patch.20360422f214@nixpkgs.nixlore.dev>
+In-Reply-To: <454475@nixpkgs.nixlore.dev>
+References: <454475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454475/commits/20360422f214670e9aeffd8efb6672803f193d75
 X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use nix everyday. I love the project and want to help maintain some packages to give back to the community. Thanks guys.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/454475
-base-commit: b13c0b37823afd5c5164de72c4c2562447ec6258
+ pkgs/by-name/go/go-sendxmpp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
+index e2cc18dad348..90aeea6276e4 100644
+--- a/pkgs/by-name/go/go-sendxmpp/package.nix
++++ b/pkgs/by-name/go/go-sendxmpp/package.nix
+@@ -8,17 +8,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-sendxmpp";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "mdosch";
+     repo = "go-sendxmpp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-S4KoCMlW+uUJcQTYkEtlRT4IAALfRFSj2UDZk4A5e5g=";
++    hash = "sha256-dXSja3k7Gb9fzP3TrQqB9KRVO90i967eVaLldwhBnvQ=";
+   };
+ 
+-  vendorHash = "sha256-Qe95u+M9X45cVO9MNLPxoyMyoWOAYYQ2n/GorD/PMIA=";
++  vendorHash = "sha256-fnaOgc8RPDQnxTWOLQx1kw0+qj1iaff+UkjnoJYdEG4=";
+ 
+   passthru = {
+     tests.version = testers.testVersion {
