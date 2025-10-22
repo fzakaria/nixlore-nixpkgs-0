@@ -1,35 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megahit: fix build with cmake4
-Date: Wed, 22 Oct 2025 15:39:40 +0000
-Message-ID: <454580.patch.efecb81e39dc@nixpkgs.nixlore.dev>
-In-Reply-To: <454580@nixpkgs.nixlore.dev>
-References: <454580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbusd: fix build with cmake4
+Date: Wed, 22 Oct 2025 15:39:43 +0000
+Message-ID: <454573.c3433064946@nixpkgs.nixlore.dev>
+In-Reply-To: <454573@nixpkgs.nixlore.dev>
+References: <454573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454580/commits/efecb81e39dcca3a9fe6f253a2a9b461e770d593
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454573#issuecomment-3433064946
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/megahit/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/megahit/package.nix b/pkgs/by-name/me/megahit/package.nix
-index 84b8953a0556..ea0266471781 100644
---- a/pkgs/by-name/me/megahit/package.nix
-+++ b/pkgs/by-name/me/megahit/package.nix
-@@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
-   cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
-     "-DSTATIC_BUILD=ON"
-   ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   meta = with lib; {
-     description = "Ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph";
-     license = licenses.gpl3;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454573`
+Commit: [`e0da918f8f010d0a0f369b0e1bd5da6b18403040`](https://github.com/NixOS/nixpkgs/commit/e0da918f8f010d0a0f369b0e1bd5da6b18403040) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0da918f8f010d0a0f369b0e1bd5da6b18403040..pull/454573/head))
+Merge: [`e8250dc5cc9d6dc14bc886897876c4d1c9494dd5`](https://github.com/NixOS/nixpkgs/commit/e8250dc5cc9d6dc14bc886897876c4d1c9494dd5)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18721394683
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mbusd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mbusd
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mbusd
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mbusd
