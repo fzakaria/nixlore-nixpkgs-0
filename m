@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.web3: 7.13.0 -> 7.14.0
-Date: Wed, 22 Oct 2025 06:09:56 +0000
-Message-ID: <454452.patch.42a9ec36d74d@nixpkgs.nixlore.dev>
-In-Reply-To: <454452@nixpkgs.nixlore.dev>
-References: <454452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plymouth: refresh
+Date: Wed, 22 Oct 2025 06:13:04 +0000
+Message-ID: <454358.rc2450544422@nixpkgs.nixlore.dev>
+In-Reply-To: <454358.rc2449994427@nixpkgs.nixlore.dev>
+References: <454358@nixpkgs.nixlore.dev> <454358.rc2449994427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454452/commits/42a9ec36d74d40c6c6917cd8a6bdfd48b3086483
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454358#discussion_r2450544422
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/web3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -325,7 +325,9 @@
+>  
+>  - `services.dnscrypt-proxy2` was renamed to `services.dnscrypt-proxy` to match the package name. The systemd service is now also `dnscrypt-proxy`, but the old name is still provided as an alias for backwards compatibility.
+>  
+> -- `services.dnscrypt-proxy` gains a `package` option to specify dnscrypt-proxy package to use.
 
-diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
-index 79c6e2c7bfb5..fa594f39b8d0 100644
---- a/pkgs/development/python-modules/web3/default.nix
-+++ b/pkgs/development/python-modules/web3/default.nix
-@@ -39,14 +39,14 @@
- 
- buildPythonPackage rec {
-   pname = "web3";
--  version = "7.13.0";
-+  version = "7.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "web3.py";
-     tag = "v${version}";
--    hash = "sha256-cG4P/mrvQ3GlGT17o5yVGZtIM5Vgi2+iojUsYSBbhFA=";
-+    hash = "sha256-jcRbyYbbqcY7WYIO8wiqLWYnS73NRDfMIpxDFT8ulSY=";
-   };
- 
-   build-system = [ setuptools ];
+Uhhhhhh sure ??? I guess idk, I just copied what other release notes did when I was adding mine
