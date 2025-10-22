@@ -1,27 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaitai-struct-cpp-stl-runtime: init at 0.11
-Date: Wed, 22 Oct 2025 12:56:16 +0000
-Message-ID: <454243.rc2452002109@nixpkgs.nixlore.dev>
-In-Reply-To: <454243.patch.3488184ee710@nixpkgs.nixlore.dev>
-References: <454243@nixpkgs.nixlore.dev> <454243.patch.3488184ee710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 141.0.7390.107 -> 141.0.7390.122
+Date: Wed, 22 Oct 2025 12:57:49 +0000
+Message-ID: <454409.merged.1761137869@nixpkgs.nixlore.dev>
+In-Reply-To: <454409@nixpkgs.nixlore.dev>
+References: <454409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454243#discussion_r2452002109
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454409
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kaitai-struct-cpp-stl-runtime/package.nix b/pkgs/by-name/ka/kaitai-struct-cpp-stl-runtime/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +      };
-> +      inherit (finalAttrs.meta) description;
-> +    })
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Kaitai Struct C++ STL Runtime Library";
-> +    homepage = "https://kaitai.io/";
-
-I'd like to change the homepage to the [GitHub repo](https://github.com/kaitai-io/kaitai_struct_cpp_stl_runtime) since the current site points to a larger project that includes multiple runtimes.
+Merged into release-25.05 as f2c4a067dcc65c69ba81527c2ca8c223857efa27.
