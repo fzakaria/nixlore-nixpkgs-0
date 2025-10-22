@@ -1,17 +1,32 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.systemair: 0.2.0 -> 1.0.11
-Date: Wed, 22 Oct 2025 09:42:23 +0000
-Message-ID: <451755.c3431400443@nixpkgs.nixlore.dev>
-In-Reply-To: <451755@nixpkgs.nixlore.dev>
-References: <451755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.12.1 -> 1.12.2
+Date: Wed, 22 Oct 2025 10:05:00 +0000
+Message-ID: <451578.c3431512766@nixpkgs.nixlore.dev>
+In-Reply-To: <451578@nixpkgs.nixlore.dev>
+References: <451578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451755#issuecomment-3431400443
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451578#issuecomment-3431512766
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on top of the current master and bumped version to 1.0.11 now.
+## `nixpkgs-review` result
 
-@mweinelt do you mind merging this one?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451578`
+Commit: `339e4b3fb6e1db21853525d415167efcd10d19c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- sbomnix
+- sbomnix.dist
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
