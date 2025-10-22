@@ -1,19 +1,20 @@
-From: "osbm" <osbm@osbm.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/by-name: remove with lib
-Date: Wed, 22 Oct 2025 16:32:32 +0000
-Message-ID: <454595.patch.e447d951305d@nixpkgs.nixlore.dev>
-In-Reply-To: <454595@nixpkgs.nixlore.dev>
-References: <454595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] keycloak: 26.4.0 -> 26.4.1
+Date: Wed, 22 Oct 2025 16:33:03 +0000
+Message-ID: <454596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454595/commits/e447d951305dca4fd7b23e10cf27a46baa8a92c5
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454596
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-25.05`, triggered by a label in #453261.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-[nixlore: this commit changes 8697 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e447d951305dca4fd7b23e10cf27a46baa8a92c5.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/454596
+base-commit: e569cb37a4d542b31bb0abfddce956a46954817e
