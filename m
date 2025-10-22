@@ -1,38 +1,40 @@
 From: "scraptux" <git@thomasjasny.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.grpcio-reflection: 1.75.1 -> 1.76.0
-Date: Wed, 22 Oct 2025 19:58:05 +0000
-Message-ID: <454661.patch.4170cee767f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.grpcio-status: 1.75.1 -> 1.76.0
+Date: Wed, 22 Oct 2025 19:58:06 +0000
+Message-ID: <454661.patch.67b690c8850d@nixpkgs.nixlore.dev>
 In-Reply-To: <454661@nixpkgs.nixlore.dev>
 References: <454661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454661/commits/4170cee767f381f59421f6f39f72035a39b04733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454661/commits/67b690c8850dac5101b8e352fd8264165e234a5a
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio-reflection/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-reflection/default.nix b/pkgs/development/python-modules/grpcio-reflection/default.nix
-index 4b6290afd791..5374f5da493d 100644
---- a/pkgs/development/python-modules/grpcio-reflection/default.nix
-+++ b/pkgs/development/python-modules/grpcio-reflection/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
+index 51294793b639..f7d888c7e22d 100644
+--- a/pkgs/development/python-modules/grpcio-status/default.nix
++++ b/pkgs/development/python-modules/grpcio-status/default.nix
+@@ -13,7 +13,7 @@
  # nixpkgs-update: no auto update
  buildPythonPackage rec {
-   pname = "grpcio-reflection";
+   pname = "grpcio-status";
 -  version = "1.75.1";
 +  version = "1.76.0";
-   pyproject = true;
+   format = "setuptools";
  
+   disabled = pythonOlder "3.6";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "grpcio_reflection";
+     pname = "grpcio_status";
      inherit version;
--    hash = "sha256-K+PyC3uT5uaRoLx2H9fpmWqUC0yWxo9spPf7xHw/S2Q=";
-+    hash = "sha256-4OfkmSHC7pUeXd/wvbrL0awacIiL62HVZ/PQG3md7LE=";
+-    hash = "sha256-gWKvohgzoghckQicw5WtiA+sE3ih1gIz2XZkntcky/g=";
++    hash = "sha256-Jfy/7HTBXRoctdo/q47pZyhS3Balqe61uvfXqZUpQ80=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
