@@ -1,19 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] louvain-community, arjun-cnf: fix build with cmake4
-Date: Wed, 22 Oct 2025 14:37:42 +0000
-Message-ID: <454506.c3432706147@nixpkgs.nixlore.dev>
-In-Reply-To: <454506@nixpkgs.nixlore.dev>
-References: <454506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bentopdf: init at 1.11.2, nixos/bentopdf: init
+Date: Wed, 22 Oct 2025 14:40:10 +0000
+Message-ID: <454213.rc2452341444@nixpkgs.nixlore.dev>
+In-Reply-To: <454213.patch.fe8255d90ba5@nixpkgs.nixlore.dev>
+References: <454213@nixpkgs.nixlore.dev> <454213.patch.fe8255d90ba5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454506#issuecomment-3432706147
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#discussion_r2452341444
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It won't fail if upstream updates the minimum required version, so using substituteInPlace is preferred. 
+> diff --git a/pkgs/by-name/be/bentopdf/package.nix b/pkgs/by-name/be/bentopdf/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +    mkdir -p $out
+> +    cp -r dist/* $out/
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.tests.simple = finalAttrs.finalPackage.overrideAttrs { SIMPLE_MODE = "true"; };
 
-I am doing many of those cmake4 fixes so if I skipped updating the package it is probably because it wasn't a quick update. 
-
-You are welcome to open a PR with the update and rebase after this is merged or I can simply remove the patches for it. I am okay with either approach.
+I did not realize that you want make use of bentopdf.simple at first glance and thought you want a passthru.tests attribute. Now we have another option to use simpleMode. This tests attribute will only check build for simpleMode variant (but we do not know if it is really simple mode from the success build of bentopdf.tests.simple). You can keep or delete this line as you wish.
