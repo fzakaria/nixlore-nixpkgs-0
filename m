@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] botan2: drop
-Date: Wed, 22 Oct 2025 19:35:37 +0000
-Message-ID: <446190.c3433938044@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 22:21:53 +0000
+Message-ID: <446190.c3434389322@nixpkgs.nixlore.dev>
 In-Reply-To: <446190@nixpkgs.nixlore.dev>
 References: <446190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446190#issuecomment-3433938044
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446190#issuecomment-3434389322
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed on targeting master (it's a 0-rebuild thing breaking only a package with bindings), and generally looks reasonable.
+> Why is this targeting staging? There are no rebuilds so it shouldn't.
+Yes i will retarget this PR as #446100 is now also in master
