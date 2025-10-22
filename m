@@ -1,51 +1,59 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkclean: fix build with cmake4
-Date: Wed, 22 Oct 2025 21:53:40 +0000
-Message-ID: <454681.c3434319196@nixpkgs.nixlore.dev>
-In-Reply-To: <454681@nixpkgs.nixlore.dev>
-References: <454681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildMavenPackage: fix keytool path on darwin
+Date: Wed, 22 Oct 2025 21:54:50 +0000
+Message-ID: <454689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454681#issuecomment-3434319196
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454689
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+zulu jdk build for darwin has different lib/ structure. We should be
+able to just call /bin/keytool since it's symlinked in both derivations.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I think this is a regression since:
+https://github.com/NixOS/nixpkgs/pull/437528
 
-Command: `nixpkgs-review pr 454681`
-Commit: [`0dabfc547c5616a09426ef48b6b610e9585777ad`](https://github.com/NixOS/nixpkgs/commit/0dabfc547c5616a09426ef48b6b610e9585777ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0dabfc547c5616a09426ef48b6b610e9585777ad..pull/454681/head))
-Merge: [`98d6521733a7bf2205591b29422257dee6517cdc`](https://github.com/NixOS/nixpkgs/commit/98d6521733a7bf2205591b29422257dee6517cdc)
+## Things done
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18730628605
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mkclean
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mkclean
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mkclean
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mkclean
+GitHub: https://github.com/NixOS/nixpkgs/pull/454689
+base-commit: 1f96ea26686494de3d3b7580002bf6011bec85db
