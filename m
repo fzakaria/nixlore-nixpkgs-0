@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.4 -> 0.9.5
-Date: Wed, 22 Oct 2025 02:03:49 +0000
-Message-ID: <454303.c3430196076@nixpkgs.nixlore.dev>
-In-Reply-To: <454303@nixpkgs.nixlore.dev>
-References: <454303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: use exec for start script
+Date: Wed, 22 Oct 2025 02:12:21 +0000
+Message-ID: <454173.r3363438862@nixpkgs.nixlore.dev>
+In-Reply-To: <454173@nixpkgs.nixlore.dev>
+References: <454173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454303#issuecomment-3430196076
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454173#pullrequestreview-3363438862
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good, will open a PR for that.
+Approved.
+
+`nixosTests.lldap` is good, thanks!
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
