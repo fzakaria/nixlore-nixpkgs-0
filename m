@@ -1,59 +1,140 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagelol: fix darwin and use system libpng
-Date: Wed, 22 Oct 2025 01:19:54 +0000
-Message-ID: <454413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagelol: use system libraries, unbreak darwin
+Date: Wed, 22 Oct 2025 01:19:55 +0000
+Message-ID: <454413.patch.9da8ee8d5723@nixpkgs.nixlore.dev>
+In-Reply-To: <454413@nixpkgs.nixlore.dev>
+References: <454413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454413/commits/9da8ee8d57230fea9d2cefa93392e89080a76725
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled zlib failed to compile with clang 21.1.2 due to deprecated C syntax, and the bundled libpng failed due to missing fp.h header on macOS. Replace both with system libraries (zlib is already imported transitively via libpng) and remove the darwin broken flag.
+Replace bundled zlib, libpng, and stb with system libraries via a
+patch file. Some of bundled libraries fail to build on clang.
 
-Also remove the -std=gnu90 compiler flag which is no longer needed.
-
-To be rebased after #454208
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This also removes the broken flag on darwin.
 ---
+ pkgs/by-name/im/imagelol/package.nix          | 36 ++++++++++---------
+ .../by-name/im/imagelol/use-system-libs.patch | 32 +++++++++++++++++
+ 2 files changed, 51 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/by-name/im/imagelol/use-system-libs.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454413
-base-commit: 0e56f862680d265967daee30002cad470768b438
+diff --git a/pkgs/by-name/im/imagelol/package.nix b/pkgs/by-name/im/imagelol/package.nix
+index c177b42a7f8e..1e0c8bed3483 100644
+--- a/pkgs/by-name/im/imagelol/package.nix
++++ b/pkgs/by-name/im/imagelol/package.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
++  libpng,
++  stb,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -25,10 +27,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/MCredstoner2004/ImageLOL/commit/013fb1f901d88f5fd21a896bfab47c7fff0737d7.patch";
+       hash = "sha256-RVaG2xbUqE4CxqI2lhvug2qihT6A8vN+pIfK58CXLDw=";
+       includes = [ "imagelol/ImageLOL.inl" ];
+-      # change lib/ for imagelol
+       stripLen = 2;
+       extraPrefix = "imagelol/";
+     })
++    # use system libraries instead of bundled versions
++    ./use-system-libs.patch
+   ];
+ 
+   # fix for case-sensitive filesystems
+@@ -36,36 +39,35 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     mv imagelol src
+     substituteInPlace CMakeLists.txt \
+-      --replace 'add_subdirectory("imagelol")' 'add_subdirectory("src")'
++      --replace-fail 'add_subdirectory("imagelol")' 'add_subdirectory("src")'
+ 
+-    substituteInPlace External/zlib-no-examples/CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 2.4.4)" "cmake_minimum_required(VERSION 3.10)"
+-    substituteInPlace External/libpng/CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)" \
+-      --replace-fail "cmake_policy(VERSION 3.1)" "cmake_policy(VERSION 3.10)"
++    # use system stb headers
++    substituteInPlace External/stb_image-cmake/CMakeLists.txt \
++      --replace-fail '"''${CMAKE_CURRENT_SOURCE_DIR}/../stb"' '"${stb}/include/stb"'
++
++    # remove bundled libraries
++    rm -r External/zlib External/zlib-no-examples External/libpng External/stb
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = [
++    libpng
++    stb
++  ];
++
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp ./ImageLOL $out/bin
++    runHook preInstall
++    install -Dm755 ImageLOL -t $out/bin
++    runHook postInstall
+   '';
+ 
+-  cmakeFlags = [
+-    (lib.cmakeFeature "CMAKE_C_FLAGS" "-std=gnu90")
+-  ]
+-  ++ lib.optional (
+-    stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64
+-  ) "-DPNG_ARM_NEON=off";
+-
+   meta = with lib; {
+     homepage = "https://github.com/MCredstoner2004/ImageLOL";
+     description = "Simple program to store a file into a PNG image";
+     license = licenses.mit;
+     maintainers = [ ];
+     platforms = platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "ImageLOL";
+   };
+ }
+diff --git a/pkgs/by-name/im/imagelol/use-system-libs.patch b/pkgs/by-name/im/imagelol/use-system-libs.patch
+new file mode 100644
+index 000000000000..05e89a41d16b
+--- /dev/null
++++ b/pkgs/by-name/im/imagelol/use-system-libs.patch
+@@ -0,0 +1,32 @@
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -3,26 +3,12 @@
++ project(ImageLOL VERSION 0.0)
++ set(CMAKE_CXX_STANDARD 20)
++ set(CMAKE_CXX_STANDARD_REQUIRED True)
++-include_directories("External/zlib" "External/libpng")
++ add_subdirectory("External/stb_image-cmake")
++
++-set(SKIP_INSTALL_ALL ON CACHE BOOL "")
++-add_subdirectory("External/zlib-no-examples")
++-
++-set(PNG_BUILD_ZLIB ON CACHE BOOL "")
++-link_libraries(zlibstatic)
++-get_target_property(ZLIB_INCLUDE_DIRECTORIES zlibstatic INCLUDE_DIRECTORIES)
++-include_directories(${ZLIB_INCLUDE_DIRECTORIES})
++-set(ZLIB_INCLUDE_DIR ${ZLIB_INCLUDE_DIRECTORIES} CACHE PATH "")
++-set(PNG_SHARED OFF CACHE BOOL "")
++-set(PNG_EXECUTABLES OFF CACHE BOOL "")
++-add_subdirectory("External/libpng")
++-add_dependencies(png_static zlibstatic zlib)
++-add_dependencies(genfiles zlibstatic)
++-unset(SKIP_INSTALL_ALL CACHE)
++-get_target_property(LIBPNG_INCLUDE_DIRECTORIES png_static INCLUDE_DIRECTORIES)
+++find_package(PNG REQUIRED)
+++set(LIBPNG_INCLUDE_DIRECTORIES ${PNG_INCLUDE_DIRS})
++
++ add_subdirectory("imagelol")
++ add_executable(ImageLOL main.cpp)
++ target_include_directories(ImageLOL PRIVATE ${LIBPNG_INCLUDE_DIRECTORIES})
++-target_link_libraries(ImageLOL PRIVATE stb_image png_static zlibstatic libimagelol)
+++target_link_libraries(ImageLOL PRIVATE stb_image PNG::PNG libimagelol)
