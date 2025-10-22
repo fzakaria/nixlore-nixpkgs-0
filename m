@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.edk2-pytool-library: 0.23.8 -> 0.23.10
-Date: Wed, 22 Oct 2025 02:55:23 +0000
-Message-ID: <454430.patch.2b87c344d64a@nixpkgs.nixlore.dev>
-In-Reply-To: <454430@nixpkgs.nixlore.dev>
-References: <454430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] xen: patch with XSA-475
+Date: Wed, 22 Oct 2025 02:55:34 +0000
+Message-ID: <454207.c3430302173@nixpkgs.nixlore.dev>
+In-Reply-To: <454207@nixpkgs.nixlore.dev>
+References: <454207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454430/commits/2b87c344d64a51f6745c33a55e62bd7ad32e79e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454207#issuecomment-3430302173
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/edk2-pytool-library/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ugh the commit hash is 901ddad0838f69134e863579d140b2d0d28db46e on `master`
 
-diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-index d90b312b155b..a7f996d33900 100644
---- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
-+++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "edk2-pytool-library";
--  version = "0.23.8";
-+  version = "0.23.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "tianocore";
-     repo = "edk2-pytool-library";
-     tag = "v${version}";
--    hash = "sha256-JSOijiH/de/bItNt7yNu8+P21rI7YqiTf54zV2Ij5Gs=";
-+    hash = "sha256-Q10CjpNd6e5xULziJsBTAcEWMaG68ixBnfHUeOxTyj0=";
-   };
- 
-   build-system = [
+i'll fix it in a few hours.
