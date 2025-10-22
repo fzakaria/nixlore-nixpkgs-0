@@ -1,30 +1,40 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mastodon: make updateScript generate a yarnHash again
-Date: Wed, 22 Oct 2025 10:32:30 +0000
-Message-ID: <454508.patch.8a7504fc1549@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mastodon: 4.4.7 -> 4.4.8
+Date: Wed, 22 Oct 2025 10:32:31 +0000
+Message-ID: <454508.patch.3cd7f07ea9b4@nixpkgs.nixlore.dev>
 In-Reply-To: <454508@nixpkgs.nixlore.dev>
 References: <454508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454508/commits/8a7504fc15498862cd06ee67960f51fed5933ddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454508/commits/3cd7f07ea9b4b3ca995d5285aff438c42a3411dd
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.4.8
 ---
- pkgs/servers/mastodon/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/mastodon/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-index 6874b8223c3b..75d7e9b74540 100755
---- a/pkgs/servers/mastodon/update.sh
-+++ b/pkgs/servers/mastodon/update.sh
-@@ -113,6 +113,6 @@ echo "" >> gemset.nix  # Create trailing newline to please EditorConfig checks
- 
- echo "Updating yarnHash"
- yarn-berry-fetcher missing-hashes "$SOURCE_DIR/yarn.lock" > missing-hashes.json
--YARN_HASH="$(yarn-berry-fetcher prefetch "$SOURCE_DIR/yarn.lock" 2>/dev/null)"
-+YARN_HASH="$(yarn-berry-fetcher prefetch "$SOURCE_DIR/yarn.lock" ./missing-hashes.json 2>/dev/null)"
- sed -i "s;sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=;$YARN_HASH;g" source.nix
- 
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index 8f28667c1604..348bd973f3b8 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.4.7";
++  version = "4.4.8";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-jm8qqgYEQMDB/5p/iQecFAGIIazPuv4ruoVgy9YSlVU=";
++    hash = "sha256-EE0A9EH+8ND9Whig2dhM27EONjJfdVtd9g+Mo0/2iHo=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-K1EqeLi4dWnaLIaUU5apxE5ZOM98XBn6KTHWTkPLWE0=";
