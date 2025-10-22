@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlabs: 0.70.2 -> 0.71.0
-Date: Wed, 22 Oct 2025 13:21:02 +0000
-Message-ID: <454133.merged.1761139262@nixpkgs.nixlore.dev>
-In-Reply-To: <454133@nixpkgs.nixlore.dev>
-References: <454133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/stage: assert no by-name overwrites
+Date: Wed, 22 Oct 2025 13:21:10 +0000
+Message-ID: <454525.c3432341748@nixpkgs.nixlore.dev>
+In-Reply-To: <454525@nixpkgs.nixlore.dev>
+References: <454525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454133
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454525#issuecomment-3432341748
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b89c5373e0c265fb2983b7eb89a7bec839ada5e.
+We got into more trouble with this than I expected.
+
+I tried to make this show the `meta.position` of the two cases, but ran into infinite recursion. Sad.
