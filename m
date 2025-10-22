@@ -1,17 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
-Date: Wed, 22 Oct 2025 08:20:13 +0000
-Message-ID: <450864.c3431029084@nixpkgs.nixlore.dev>
-In-Reply-To: <450864@nixpkgs.nixlore.dev>
-References: <450864@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 09:30:09 +0000
+Message-ID: <450864.rc2451184820@nixpkgs.nixlore.dev>
+In-Reply-To: <450864.rc2449254818@nixpkgs.nixlore.dev>
+References: <450864@nixpkgs.nixlore.dev> <450864.rc2449254818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#issuecomment-3431029084
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2451184820
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @peti would you prefer the option with more notifications and involvement or the one with less (== status quo, just differently expressed)?
+> diff --git a/ci/github-script/get-teams.js b/ci/github-script/get-teams.js
+> @@ -0,0 +1,83 @@
+> [...]
+> +          )
+> +          result[team.slug] = {
+> +            description: team.description,
+> +            id: team.id,
+> +            maintainers,
+> +            members,
+> +            name: team.name,
+> +            parent: team.parent != null ? team.parent.slug : null,
 
-The current status quo works great for me. So if that's possible, please use the second option, e.g. no GitHub team membership but access to the repositories. Thank you very much guys!
+`pull` is read access, there's also `triage` and `push` (write access) for other teams
