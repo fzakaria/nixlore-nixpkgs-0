@@ -1,25 +1,19 @@
-From: "gshipunov" <gshipunov@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CubicSDR: fix build with cmake4
-Date: Wed, 22 Oct 2025 22:20:50 +0000
-Message-ID: <453901.rc2453480473@nixpkgs.nixlore.dev>
-In-Reply-To: <453901.rc2451934613@nixpkgs.nixlore.dev>
-References: <453901@nixpkgs.nixlore.dev> <453901.rc2451934613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
+Date: Wed, 22 Oct 2025 22:27:32 +0000
+Message-ID: <453957.rc2453492035@nixpkgs.nixlore.dev>
+In-Reply-To: <453957.rc2451869939@nixpkgs.nixlore.dev>
+References: <453957@nixpkgs.nixlore.dev> <453957.rc2451869939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453901#discussion_r2453480473
-X-GitHub-Login: gshipunov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2453492035
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cubicsdr/package.nix b/pkgs/by-name/cu/cubicsdr/package.nix
-> @@ -53,7 +53,11 @@ stdenv.mkDerivation rec {
->      libX11
->    ];
->  
-> -  cmakeFlags = [ "-DUSE_HAMLIB=ON" ] ++ lib.optional enableDigitalLab "-DENABLE_DIGITAL_LAB=ON";
-> +  cmakeFlags = [
-> +    "-DUSE_HAMLIB=ON"
-> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
+>    };
 
-Thanks for the pointers! See updated version
+Applied.
