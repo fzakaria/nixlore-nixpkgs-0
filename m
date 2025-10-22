@@ -1,17 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lora: 3.006 -> 3.021, install otf and variable files
-Date: Wed, 22 Oct 2025 15:02:40 +0000
-Message-ID: <453354.c3432849012@nixpkgs.nixlore.dev>
-In-Reply-To: <453354@nixpkgs.nixlore.dev>
-References: <453354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hypr{launcher,pwcenter,toolkit,wire}: init at 0.1.0
+Date: Wed, 22 Oct 2025 15:34:07 +0000
+Message-ID: <453264.rc2452515272@nixpkgs.nixlore.dev>
+In-Reply-To: <453264.rc2452000949@nixpkgs.nixlore.dev>
+References: <453264@nixpkgs.nixlore.dev> <453264.rc2452000949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453354#issuecomment-3432849012
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#discussion_r2452515272
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for being so responsive, @alexeiva, very much appreciated 🙏 
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1206,7 +1205,6 @@ mapAliases {
+>    hydron = throw "hydron has been removed as the project has been archived upstream since 2022 and is affected by a severe remote code execution vulnerability"; # Added 2024-08-03
+>    hyenae = throw "hyenae has been removed because it fails to build and was unmaintained for 15 years"; # Added 2025-04-04
+>    hyprgui = throw "hyprgui has been removed as the repository is deleted"; # Added 2024-12-27
 
-@magicquark I went ahead and include a change to also install the variable font, thanks for the suggestion 👍
+Same name, but different package.
