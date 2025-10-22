@@ -1,34 +1,15 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpw: fix cmake 4 compatibility
-Date: Wed, 22 Oct 2025 18:04:39 +0000
-Message-ID: <454631.patch.8358b392b19d@nixpkgs.nixlore.dev>
-In-Reply-To: <454631@nixpkgs.nixlore.dev>
-References: <454631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 141.0.7390.107-1 -> 141.0.7390.122-1
+Date: Wed, 22 Oct 2025 18:08:00 +0000
+Message-ID: <454623.merged.1761156480@nixpkgs.nixlore.dev>
+In-Reply-To: <454623@nixpkgs.nixlore.dev>
+References: <454623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454631/commits/8358b392b19dcb08ad81c9559f81099e04bd0f31
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454623
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpw/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/mp/mpw/package.nix b/pkgs/by-name/mp/mpw/package.nix
-index 495b1384b873..753d03b1b69e 100644
---- a/pkgs/by-name/mp/mpw/package.nix
-+++ b/pkgs/by-name/mp/mpw/package.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
-     substituteInPlace mpw-cli-tests \
-       --replace '/usr/bin/env bash' ${stdenv.shell} \
-       --replace ./mpw ./build/mpw
-+
-+    # See https://github.com/NixOS/nixpkgs/issues/445447
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required( VERSION 3.0.2 )' \
-+      'cmake_minimum_required( VERSION 3.10 )'
-   '';
- 
-   cmakeFlags = [
+Merged into release-25.05 as 6bc8207f14ddad6b86aa6edf0e7f92a6585b958b.
