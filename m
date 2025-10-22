@@ -1,17 +1,15 @@
 From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nemu: 3.3.1 -> 3.4.0
-Date: Wed, 22 Oct 2025 14:03:27 +0000
-Message-ID: <454556.r3365965637@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 14:07:14 +0000
+Message-ID: <454556.merged.1761142034@nixpkgs.nixlore.dev>
 In-Reply-To: <454556@nixpkgs.nixlore.dev>
 References: <454556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454556#pullrequestreview-3365965637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454556
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Merged into master as 98cebbc5b80018a82e681ba44e26555680f15503.
