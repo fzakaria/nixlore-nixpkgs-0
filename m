@@ -1,15 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m1n1: 1.5.0 -> 1.5.2
-Date: Wed, 22 Oct 2025 01:18:18 +0000
-Message-ID: <453767.c3430118384@nixpkgs.nixlore.dev>
-In-Reply-To: <453767@nixpkgs.nixlore.dev>
-References: <453767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/README: add github-script policy
+Date: Wed, 22 Oct 2025 02:51:19 +0000
+Message-ID: <453985.rc2450270242@nixpkgs.nixlore.dev>
+In-Reply-To: <453985.patch.ce8c42d99534@nixpkgs.nixlore.dev>
+References: <453985@nixpkgs.nixlore.dev> <453985.patch.ce8c42d99534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453767#issuecomment-3430118384
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453985#discussion_r2450270242
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the build was broken on 1.5.0, apologies for responding later than I'd like.
+> diff --git a/ci/README.md b/ci/README.md
+> @@ -10,6 +10,14 @@ In order to ensure that the needed packages are generally available without buil
+> [...]
+>  
+> +## GitHub specific code
+> +
+> +Some of the code is specific to GitHub.
+> +This code is currently spread out over multiple places and written in both Bash and JavaScript.
+> +The goal is to eventually have all GitHub specific code in `ci/github-script` and written in JavaScript via `actions/github-script`.
+> +A lot of code has already been migrated, but some Bash code still remains.
+> +New code must not be introduced as Bash, but as JavaScript instead.
+
+```suggestion
+New CI features need to be introduced in JavaScript, not Bash.
+```
