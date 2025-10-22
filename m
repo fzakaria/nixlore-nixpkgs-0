@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.calver: 2025.04.17 -> 2025.10.20
-Date: Wed, 22 Oct 2025 07:06:27 +0000
-Message-ID: <454320.reopened.1761116787@nixpkgs.nixlore.dev>
-In-Reply-To: <454320@nixpkgs.nixlore.dev>
-References: <454320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mat4py: init at 0.6.0
+Date: Wed, 22 Oct 2025 07:07:31 +0000
+Message-ID: <454464.c3430771588@nixpkgs.nixlore.dev>
+In-Reply-To: <454464@nixpkgs.nixlore.dev>
+References: <454464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454320
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454464#issuecomment-3430771588
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I am against adding inactive python project to nixpkgs.
+
+This packages is purely python script, you can pip install it.
