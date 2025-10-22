@@ -1,40 +1,111 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mastodon: 4.4.7 -> 4.4.8
-Date: Wed, 22 Oct 2025 10:32:31 +0000
-Message-ID: <454508.patch.3cd7f07ea9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <454508@nixpkgs.nixlore.dev>
-References: <454508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] louvain-community, arjun-cnf: fix build with cmake4
+Date: Wed, 22 Oct 2025 10:33:56 +0000
+Message-ID: <454506.c3431663539@nixpkgs.nixlore.dev>
+In-Reply-To: <454506@nixpkgs.nixlore.dev>
+References: <454506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454508/commits/3cd7f07ea9b4b3ca995d5285aff438c42a3411dd
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454506#issuecomment-3431663539
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.4.8
----
- pkgs/servers/mastodon/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 8f28667c1604..348bd973f3b8 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -5,14 +5,14 @@
-   patches ? [ ],
- }:
- let
--  version = "4.4.7";
-+  version = "4.4.8";
- in
- applyPatches {
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v${version}";
--    hash = "sha256-jm8qqgYEQMDB/5p/iQecFAGIIazPuv4ruoVgy9YSlVU=";
-+    hash = "sha256-EE0A9EH+8ND9Whig2dhM27EONjJfdVtd9g+Mo0/2iHo=";
-     passthru = {
-       inherit version;
-       yarnHash = "sha256-K1EqeLi4dWnaLIaUU5apxE5ZOM98XBn6KTHWTkPLWE0=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454506`
+Commit: [`ca1811bd0cb2bca8e235a15411734d69faf8febf`](https://github.com/NixOS/nixpkgs/commit/ca1811bd0cb2bca8e235a15411734d69faf8febf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca1811bd0cb2bca8e235a15411734d69faf8febf..pull/454506/head))
+Merge: [`574523772a7fd67eeffb592324ded78831c85280`](https://github.com/NixOS/nixpkgs/commit/574523772a7fd67eeffb592324ded78831c85280)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18713039705
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- approxmc
+- arjun-cnf
+
+  :white_check_mark: 1 package built:
+
+- louvain-community
+
+---
+
+Error logs: `x86_64-linux`
+
+arjun-cnf
+<pre>patching file src/simplify.cpp
+applying patch /nix/store/yiqypdn2by2n40bwl6jj1541lqfvacxz-fix-red-clause.patch
+patching file src/arjun.cpp
+patching file src/arjun.h
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/share/doc/arjun -DCMAKE_INSTALL_INFODIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/include -DCMAKE_INSTALL_SBINDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/x8mydcgbry214s802nzvy7fdljx404ym-gcc-wrapper-14.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/x8mydcgbry214s802nzvy7fdljx404ym-gcc-wrapper-14.3.0/bin/ranlib -DCMAKE_AR=/nix/store/x8mydcgbry214s802nzvy7fdljx404ym-gcc-wrapper-14.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/yammpk7n3kqf8ygnhdibv8mimr4f3qks-arjun-cnf-2.5.2
+CMake Error at CMakeLists.txt:21 (cmake_minimum_required):
+  Compatibility with CMake &lt; 3.5 has been removed from CMake.
+
+  Update the VERSION argument &lt;min&gt; value.  Or, use the &lt;min&gt;...&lt;max&gt; syntax
+  to tell CMake that the project requires at least &lt;min&gt; but has been updated
+  to work with policies introduced by &lt;max&gt; or earlier.
+
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+
+-- Configuring incomplete, errors occurred!</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- approxmc
+- arjun-cnf
+
+  :white_check_mark: 1 package built:
+
+- louvain-community
+
+---
+
+Error logs: `aarch64-linux`
+
+arjun-cnf
+<pre>patching file src/simplify.cpp
+applying patch /nix/store/yiqypdn2by2n40bwl6jj1541lqfvacxz-fix-red-clause.patch
+patching file src/arjun.cpp
+patching file src/arjun.h
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/share/doc/arjun -DCMAKE_INSTALL_INFODIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/include -DCMAKE_INSTALL_SBINDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/hl19vrjrc54fvmwzp6391252j3ygnhja-gcc-wrapper-14.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/hl19vrjrc54fvmwzp6391252j3ygnhja-gcc-wrapper-14.3.0/bin/ranlib -DCMAKE_AR=/nix/store/hl19vrjrc54fvmwzp6391252j3ygnhja-gcc-wrapper-14.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/xqf4piakqqnfsfmqqja6173zmlpgpkkb-arjun-cnf-2.5.2
+CMake Error at CMakeLists.txt:21 (cmake_minimum_required):
+  Compatibility with CMake &lt; 3.5 has been removed from CMake.
+
+  Update the VERSION argument &lt;min&gt; value.  Or, use the &lt;min&gt;...&lt;max&gt; syntax
+  to tell CMake that the project requires at least &lt;min&gt; but has been updated
+  to work with policies introduced by &lt;max&gt; or earlier.
+
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+
+-- Configuring incomplete, errors occurred!</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- louvain-community
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- louvain-community
