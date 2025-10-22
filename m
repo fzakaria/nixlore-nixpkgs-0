@@ -1,36 +1,23 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
-Date: Wed, 22 Oct 2025 12:03:41 +0000
-Message-ID: <453957.rc2451856843@nixpkgs.nixlore.dev>
-In-Reply-To: <453957.rc2451263485@nixpkgs.nixlore.dev>
-References: <453957@nixpkgs.nixlore.dev> <453957.rc2451263485@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 12:08:53 +0000
+Message-ID: <453957.rc2451869939@nixpkgs.nixlore.dev>
+In-Reply-To: <453957.patch.bd66b2590a62@nixpkgs.nixlore.dev>
+References: <453957@nixpkgs.nixlore.dev> <453957.patch.bd66b2590a62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2451856843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2451869939
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-> @@ -141,6 +147,14 @@ rustPlatform.buildRustPackage {
-> [...]
-> +  # preBuild = ''
-> +  #   pushd ../servo-*-vendor/mozjs*sys*/
-> +  #   cat Cargo.toml
-> +  #   cargo metadata
-> +  #   exit 1
-> +  # '';
-> +
->    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
+> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
+>    };
 
-You can also do:
+Perhaps the update script can be changed since Servo has a proper tag, now?
 
 ```nix
-  NIX_CFLAGS_COMPILE = [
-    # mozjs-sys fails with:
-    #  cc1plus: error: '-Wformat-security' ignored without '-Wformat'
-    "-Wno-error=format-security"
-  ]
-  ++ lib.optional stdenv.hostPlatform.isDarwin "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
+    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 ```
