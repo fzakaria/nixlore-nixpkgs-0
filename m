@@ -1,27 +1,33 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 2.6.3 -> 2.8.0
-Date: Wed, 22 Oct 2025 06:17:13 +0000
-Message-ID: <446721.rc2450551614@nixpkgs.nixlore.dev>
-In-Reply-To: <446721.rc2450249208@nixpkgs.nixlore.dev>
-References: <446721@nixpkgs.nixlore.dev> <446721.rc2450249208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/grub: add support for loading deviceTree
+Date: Wed, 22 Oct 2025 06:38:31 +0000
+Message-ID: <446563.rc2450590836@nixpkgs.nixlore.dev>
+In-Reply-To: <446563.rc2429648309@nixpkgs.nixlore.dev>
+References: <446563@nixpkgs.nixlore.dev> <446563.rc2429648309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446721#discussion_r2450551614
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446563#discussion_r2450590836
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-> @@ -53,282 +57,309 @@
-> [...]
->    withNetfilter ? stdenv.hostPlatform.isLinux,
->    withNetworkViewer ? stdenv.hostPlatform.isLinux,
-> +  withOtel ? true,
->    withSsl ? true,
->    withSystemdJournal ? stdenv.hostPlatform.isLinux,
->    withSystemdUnits ? stdenv.hostPlatform.isLinux,
->  }:
-> -stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+> @@ -35,6 +35,9 @@ let
+>                }
+>                // lib.optionalAttrs hasAtLeastOneInitrdSecret {
+>                  initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
+> +              }
 
-I'm not sure how I can prevent this, the reason every line changed is because of the `lib.optionalAttrs (withOtel || withSystemdJournal)` at the bottom, which added indentation to every line. The change itself is not that large. I could create a PR where the cargo stuff is added and pull it out in a later PR to the optional attribute or create 2 commits in the PR to make it easier to review?
+@cole-h
+
+Do we still argue that the migration from `org.nixos.systemd-boot.devicetree` to `org.nixos.bootspec.v2.devicetree` migth (or not) be a problem
+```
+nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+
+bootspec_json.get('org.nixos.systemd-boot', {}) -> bootspec_json.get('org.nixos.bootspec.v2', {}) 
+```
+
+I think this simple migration will drop backward compatibility with old generation that use  `org.nixos.systemd-boot.devicetree`. (So we have to use fallback logical for a while)
+
+What do you think about the right way to push this pr forward. also ping @jmbaur for suggestion.
