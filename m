@@ -1,53 +1,31 @@
-From: "GUIpsp" <GUIpsp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptouch-print: 1.5-unstable-2024-02-11 -> 1.7
-Date: Wed, 22 Oct 2025 07:13:17 +0000
-Message-ID: <453813.c3430786146@nixpkgs.nixlore.dev>
-In-Reply-To: <453813@nixpkgs.nixlore.dev>
-References: <453813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/README: add github-script policy
+Date: Wed, 22 Oct 2025 07:28:52 +0000
+Message-ID: <453985.rc2450696942@nixpkgs.nixlore.dev>
+In-Reply-To: <453985.rc2450067266@nixpkgs.nixlore.dev>
+References: <453985@nixpkgs.nixlore.dev> <453985.rc2450067266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453813#issuecomment-3430786146
-X-GitHub-Login: GUIpsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453985#discussion_r2450696942
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Thank you for the tip on nixpkgs-review-gha. I do not own a mac so I had been previously unable to test it. I believe the darwin issue is now fixed:
+> diff --git a/ci/README.md b/ci/README.md
+> @@ -10,6 +10,14 @@ In order to ensure that the needed packages are generally available without buil
+> [...]
+>  
+> +## GitHub specific code
+> +
+> +Some of the code is specific to GitHub.
+> +This code is currently spread out over multiple places and written in both Bash and JavaScript.
+> +The goal is to eventually have all GitHub specific code in `ci/github-script` and written in JavaScript via `actions/github-script`.
+> +A lot of code has already been migrated, but some Bash code still remains.
+> +New code must not be introduced as Bash, but as JavaScript instead.
 
-## `nixpkgs-review` result
+The way I look at this is: This is `ci/README.md`, not `.github/workflows/README.md`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Once something is complex enough to not be run directly in the workflow file, it's moved to the CI support folder. Then this policy applies.
 
-Command: `nixpkgs-review pr 453813`
-Commit: [`1c8db2fc442b58bb303fd35f9456165888a1977d`](https://github.com/NixOS/nixpkgs/commit/1c8db2fc442b58bb303fd35f9456165888a1977d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c8db2fc442b58bb303fd35f9456165888a1977d..pull/453813/head))
-Merge: [`a2dcbd292941da16817961faaf83ac927f538dc1`](https://github.com/NixOS/nixpkgs/commit/a2dcbd292941da16817961faaf83ac927f538dc1)
-
-Logs: https://github.com/GUIpsp/nixpkgs-review-gha/actions/runs/18708062356
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ptouch-print
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ptouch-print
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ptouch-print
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ptouch-print
+That still leaves us with both options for stuff that is directly in the workflow files, in theory. Personally, I'd still set the bar for "this should be in github-script, not Bash" lower than "this should be in `ci/`, not in the workflow file", but it might be hard to put that into a precisely policy.
