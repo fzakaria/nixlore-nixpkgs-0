@@ -1,19 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 3.25.0 -> 3.31.0
-Date: Wed, 22 Oct 2025 21:11:39 +0000
-Message-ID: <454285.r3367560960@nixpkgs.nixlore.dev>
-In-Reply-To: <454285@nixpkgs.nixlore.dev>
-References: <454285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 23.5 -> 25.0
+Date: Wed, 22 Oct 2025 21:12:51 +0000
+Message-ID: <454283.c3434220774@nixpkgs.nixlore.dev>
+In-Reply-To: <454283@nixpkgs.nixlore.dev>
+References: <454283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454285#pullrequestreview-3367560960
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454283#issuecomment-3434220774
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@brianmcgee it seems nixos-facter fails to build after this change. Are the fixes already adopted by hwinfo?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+I've removed the hwinfo override in nixos-facter and it does succeed to build locally, but I am unsure what changes were made and whether that results in runtime changes.
