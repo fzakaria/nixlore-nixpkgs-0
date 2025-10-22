@@ -1,51 +1,31 @@
 From: "Jonathan Roemer" <jroemer@cytracom.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Address PR feedback
-Date: Wed, 22 Oct 2025 19:25:19 +0000
-Message-ID: <454651.patch.be62bd3c4efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Stray semicolon
+Date: Wed, 22 Oct 2025 19:25:20 +0000
+Message-ID: <454651.patch.6ec6dfd3ddb8@nixpkgs.nixlore.dev>
 In-Reply-To: <454651@nixpkgs.nixlore.dev>
 References: <454651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454651/commits/be62bd3c4efc38d7a53f6ac85febf9bf33730b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454651/commits/6ec6dfd3ddb8b0464874888132cf96d50a283d16
 X-GitHub-Login: pid1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/descope/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/descope/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/descope/default.nix b/pkgs/development/python-modules/descope/default.nix
-index 80c13250abd2..b8decd256ef0 100644
+index b8decd256ef0..b4cf8c1ce419 100644
 --- a/pkgs/development/python-modules/descope/default.nix
 +++ b/pkgs/development/python-modules/descope/default.nix
-@@ -16,8 +16,6 @@ buildPythonPackage rec {
-   version = "1.7.11";
-   pyproject = true;
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+   # Remove liccheck dev dependency from runtime dependencies
+   pythonRemoveDeps = [ "liccheck" ];
  
--  disabled = pythonOlder "3.8.1";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-x4JsBweG7d6htBqDUfAMfgatOD+a03F5Pxa9y/BEFjA=";
-@@ -41,14 +39,14 @@ buildPythonPackage rec {
-   # Package does not include tests in distribution
-   doCheck = false;
- 
--  # Skip runtime dependency check - liccheck is a dev dependency
--  dontCheckRuntimeDeps = true;
-+  # Remove liccheck dev dependency from runtime dependencies
-+  pythonRemoveDeps = [ "liccheck" ];
- 
--  meta = with lib; {
-+  meta = ; {
+-  meta = ; {
++  meta = {
      description = "Descope Python SDK";
      homepage = "https://descope.com/";
      changelog = "https://github.com/descope/python-sdk/releases/tag/${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pid1 ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pid1 ];
-   };
- }
