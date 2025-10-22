@@ -1,19 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.0 -> 1.3.1
-Date: Wed, 22 Oct 2025 12:00:45 +0000
-Message-ID: <454482.r3365465393@nixpkgs.nixlore.dev>
-In-Reply-To: <454482@nixpkgs.nixlore.dev>
-References: <454482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.71.1 -> 1.71.2
+Date: Wed, 22 Oct 2025 12:00:52 +0000
+Message-ID: <454450.merged.1761134452@nixpkgs.nixlore.dev>
+In-Reply-To: <454450@nixpkgs.nixlore.dev>
+References: <454450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454482#pullrequestreview-3365465393
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and runs under `x86_64-linux`
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Merged into master as 656d725d30669168eb7cb5b3f59ed4db06324628.
