@@ -1,34 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iroh: Split into multiple packages
-Date: Wed, 22 Oct 2025 14:26:33 +0000
-Message-ID: <454240.rc2452298961@nixpkgs.nixlore.dev>
-In-Reply-To: <454240.patch.24821f79c9bf@nixpkgs.nixlore.dev>
-References: <454240@nixpkgs.nixlore.dev> <454240.patch.24821f79c9bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mat4py: init at 0.6.0
+Date: Wed, 22 Oct 2025 14:26:44 +0000
+Message-ID: <454464.c3432651958@nixpkgs.nixlore.dev>
+In-Reply-To: <454464@nixpkgs.nixlore.dev>
+References: <454464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454240#discussion_r2452298961
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454464#issuecomment-3432651958
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5065,6 +5065,9 @@ with pkgs;
->      inherit (emacs.pkgs.melpaStablePackages) irony;
->    };
->  
-> +  iroh-relay = callPackage ../tools/networking/iroh/iroh-relay.nix { };
-> +  iroh-dns-server = callPackage ../tools/networking/iroh/iroh-dns-server.nix { };
+> Perhaps this issue requires expertise to deal with? 😂
 
-This needs to follow the code pattern I linked above, or the `nixpkgs-vet` check will not pass.
-
-```suggestion
-  inherit
-    ({
-      iroh-relay = callPackage ../tools/networking/iroh/iroh-relay.nix { };
-      iroh-dns-server = callPackage ../tools/networking/iroh/iroh-dns-server.nix { };
-    })
-    iroh-relay
-    iroh-dns-server
-    ;
+```
+src = pkgs.fetchFromGitHub {
+  owner = "paperswithcode";
+  repo = "model-index";
+  rev = "09c7865ab2cbe00827d3af879a2faf7d286cb1b7";
+  估计你用了错误的hash 不影响构建，但是构建出来的东西不是model-index
+  # hash = "sha256-8WQwgnZcdfbCQm9CjRUKpRfX2Otd9PYMWrDsmArxS4s=";
+  hash = "sha256-hBbxv8nmmBrmzVPFbeD18svq0O963np5ZlDp81dFR8s=";
+};
 ```
