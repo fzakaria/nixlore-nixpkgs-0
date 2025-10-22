@@ -1,41 +1,17 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Wed, 22 Oct 2025 23:52:43 +0000
-Message-ID: <454427.c3434585112@nixpkgs.nixlore.dev>
-In-Reply-To: <454427@nixpkgs.nixlore.dev>
-References: <454427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-udev-rules: drop
+Date: Wed, 22 Oct 2025 23:52:46 +0000
+Message-ID: <454366.c3434585174@nixpkgs.nixlore.dev>
+In-Reply-To: <454366@nixpkgs.nixlore.dev>
+References: <454366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#issuecomment-3434585112
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454366#issuecomment-3434585174
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> We are fine with merging it into master though. Because as far as I can see new systemd is already in master.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 454427`
-Commit: [`c5bfea2783c4c93bea0e725e8363c6fa7cc398de`](https://github.com/NixOS/nixpkgs/commit/c5bfea2783c4c93bea0e725e8363c6fa7cc398de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5bfea2783c4c93bea0e725e8363c6fa7cc398de..pull/454427/head))
-Merge: [`9d89932db144ad0f22a68c2c08a86af305d5d596`](https://github.com/NixOS/nixpkgs/commit/9d89932db144ad0f22a68c2c08a86af305d5d596)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/18732820711
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kdePackages.qxlsx (qt6Packages.qxlsx)
-- libsForQt5.qxlsx (plasma5Packages.qxlsx)
-- stellarium
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kdePackages.qxlsx (qt6Packages.qxlsx)
-- libsForQt5.qxlsx (plasma5Packages.qxlsx)
-- stellarium
+Ah, when I was looking at the PR, it wasn't there yet.
