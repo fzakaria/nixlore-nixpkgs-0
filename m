@@ -1,54 +1,59 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netcdf-mpi: remove reference to openmpi^dev
-Date: Wed, 22 Oct 2025 23:57:20 +0000
-Message-ID: <454715.patch.3a34436787f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pnetcdf: remove reference to openmpi^dev
+Date: Wed, 22 Oct 2025 23:57:21 +0000
+Message-ID: <454715.patch.488097e5bb10@nixpkgs.nixlore.dev>
 In-Reply-To: <454715@nixpkgs.nixlore.dev>
 References: <454715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454715/commits/3a34436787f6ca8eb2d2c30c35d66c80e1b64bd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454715/commits/488097e5bb104eb3bdb274c0d72458bf649d7d07
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduce clousure size of netcdf-mpi.
-Note mpich/mvapich does not has dev outputs.
 ---
- pkgs/by-name/ne/netcdf/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/pn/pnetcdf/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netcdf/package.nix b/pkgs/by-name/ne/netcdf/package.nix
-index 8188631e08e5..958e6a653754 100644
---- a/pkgs/by-name/ne/netcdf/package.nix
-+++ b/pkgs/by-name/ne/netcdf/package.nix
-@@ -45,7 +45,8 @@ stdenv.mkDerivation rec {
-     m4
-     removeReferencesTo
-     libxml2 # xml2-config
--  ];
-+  ]
-+  ++ lib.optional mpiSupport mpi;
+diff --git a/pkgs/by-name/pn/pnetcdf/package.nix b/pkgs/by-name/pn/pnetcdf/package.nix
+index 94011e5b4eb0..6ab754fe0490 100644
+--- a/pkgs/by-name/pn/pnetcdf/package.nix
++++ b/pkgs/by-name/pn/pnetcdf/package.nix
+@@ -21,18 +21,25 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-nz40Ji9qh6UatlLOuChsWYvHwfVNacJI87usGBcYyFk=";
+   };
  
-   buildInputs = [
-     curl
-@@ -82,7 +83,7 @@ stdenv.mkDerivation rec {
-   ++ (lib.optionals mpiSupport [
-     "--enable-pnetcdf"
-     "--enable-parallel-tests"
--    "CC=${lib.getDev mpi}/bin/mpicc"
-+    "CC=mpicc"
-   ]);
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     perl
+     autoreconfHook
+     gfortran
++    mpi
+   ];
  
-   enableParallelBuilding = true;
-@@ -90,7 +91,9 @@ stdenv.mkDerivation rec {
-   disallowedReferences = [ stdenv.cc ];
- 
-   postFixup = ''
--    remove-references-to -t ${stdenv.cc} "$(readlink -f $out/lib/libnetcdf.settings)"
-+    remove-references-to -t ${
-+      if mpiSupport then lib.getDev mpi else stdenv.cc
-+    } "$(readlink -f $out/lib/libnetcdf.settings)"
+-  buildInputs = [ mpi ];
+-
+   postPatch = ''
+     patchShebangs src/binding/f77/buildiface test examples benchmarks
++
++    # do not use fullpath of mpi, remove reference to mpi^dev
++    substituteInPlace  m4/check_mpi.m4 \
++      --replace-fail ''\'''$1=''${ac_mpi_prog_''$1}' ''\'''$1=`basename ''${ac_mpi_prog_''$1}`'
    '';
  
-   doCheck = !mpiSupport;
++  enableParallelBuilding = true;
++
+   __darwinAllowLocalNetworking = true;
+ 
+   doCheck = true;
+@@ -51,8 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # cannot do parallel check otherwise failed
+   enableParallelChecking = false;
+ 
+-  enableParallelBuilding = true;
+-
+   passthru.updateScript = gitUpdater {
+     rev-prefix = "checkpoint.";
+   };
