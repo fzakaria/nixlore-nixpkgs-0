@@ -1,44 +1,51 @@
-From: "Defelo" <mail@defelo.de>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyfetch: 2.0.2 -> 2.0.4
-Date: Wed, 22 Oct 2025 22:25:33 +0000
-Message-ID: <454697.patch.a6d5d6ba57fb@nixpkgs.nixlore.dev>
-In-Reply-To: <454697@nixpkgs.nixlore.dev>
-References: <454697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.83.118 -> 1.83.120
+Date: Wed, 22 Oct 2025 22:25:37 +0000
+Message-ID: <454692.c3434400708@nixpkgs.nixlore.dev>
+In-Reply-To: <454692@nixpkgs.nixlore.dev>
+References: <454692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454697/commits/a6d5d6ba57fb8ff1b91147a8e4d26c09a2393bb8
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454692#issuecomment-3434400708
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hykilpikonna/hyfetch/releases/tag/2.0.4
-Diff: https://github.com/hykilpikonna/hyfetch/compare/2.0.2...2.0.4
----
- pkgs/by-name/hy/hyfetch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyfetch/package.nix b/pkgs/by-name/hy/hyfetch/package.nix
-index 098d367be445..a258372f80fe 100644
---- a/pkgs/by-name/hy/hyfetch/package.nix
-+++ b/pkgs/by-name/hy/hyfetch/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hyfetch";
--  version = "2.0.2";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "hykilpikonna";
-     repo = "hyfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-Y9v2vrpTPlsgFRoo33NDVoyQSgUD/stKQLJXzUxFesA=";
-+    hash = "sha256-nqbdkVEKuzuDDK4NivzJ6hfm3KqkFqorETiEaTqgKNY=";
-   };
- 
--  cargoHash = "sha256-auOeH/1KtxS7a1APOtCMwNTdEQ976BL/jEKj2ADaakQ=";
-+  cargoHash = "sha256-Lem/6q0+P+1Hy+ZCJvP+O7kws49ytKEhzytT2+B4aRE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454692`
+Commit: [`391b77f792f0d237841c6cd2cba2f2da3d6c34fb`](https://github.com/NixOS/nixpkgs/commit/391b77f792f0d237841c6cd2cba2f2da3d6c34fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/391b77f792f0d237841c6cd2cba2f2da3d6c34fb..pull/454692/head))
+Merge: [`d2b000c3ac2be8ff040cc17a96fab3346c5ab38b`](https://github.com/NixOS/nixpkgs/commit/d2b000c3ac2be8ff040cc17a96fab3346c5ab38b)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/18731419065
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
