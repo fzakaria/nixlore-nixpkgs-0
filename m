@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluemap: 5.12 -> 5.13
-Date: Wed, 22 Oct 2025 18:03:59 +0000
-Message-ID: <454630.patch.aabdb0af1e10@nixpkgs.nixlore.dev>
-In-Reply-To: <454630@nixpkgs.nixlore.dev>
-References: <454630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 141.0.7390.107-1 -> 141.0.7390.122-1
+Date: Wed, 22 Oct 2025 18:04:36 +0000
+Message-ID: <454623.r3366916858@nixpkgs.nixlore.dev>
+In-Reply-To: <454623@nixpkgs.nixlore.dev>
+References: <454623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454630/commits/aabdb0af1e10da264d6a5dbe344e5f5c767cb2f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454623#pullrequestreview-3366916858
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluemap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bl/bluemap/package.nix b/pkgs/by-name/bl/bluemap/package.nix
-index 13d5c1226156..da8193a8e798 100644
---- a/pkgs/by-name/bl/bluemap/package.nix
-+++ b/pkgs/by-name/bl/bluemap/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "bluemap";
--  version = "5.12";
-+  version = "5.13";
- 
-   src = fetchurl {
-     url = "https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v${version}/BlueMap-${version}-cli.jar";
--    hash = "sha256-k+tSIlgOj7o7aHPdJzXSW1zxx2pZ67TB3aJ4Fv7U0pM=";
-+    hash = "sha256-NDnslNJ3B6Cjxr6qem9xRX71ddHP014cGynJZdiFDpE=";
-   };
- 
-   dontUnpack = true;
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/0majlc5q82c9jd0wh7mc6zahwin68jn4-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454623`
+Commit: `c63db97cf07a964d2b572456fdc992a880a58f04`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
