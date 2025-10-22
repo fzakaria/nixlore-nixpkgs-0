@@ -1,19 +1,26 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
-Date: Wed, 22 Oct 2025 13:56:38 +0000
-Message-ID: <453957.rc2452197775@nixpkgs.nixlore.dev>
-In-Reply-To: <453957.rc2451869939@nixpkgs.nixlore.dev>
-References: <453957@nixpkgs.nixlore.dev> <453957.rc2451869939@nixpkgs.nixlore.dev>
+Subject: Re: pdfsam-basic: UncaughtExceptionLogger when Starting Application
+Date: Wed, 22 Oct 2025 13:57:40 +0000
+Message-ID: <453783.c3432504499@nixpkgs.nixlore.dev>
+In-Reply-To: <453783@nixpkgs.nixlore.dev>
+References: <453783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2452197775
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453783#issuecomment-3432504499
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
->    };
+Hi, I've tried running:
+``` nix run github:NixOS/nixpkgs/nixos-25.05#pdfsam-basic```and it seems to be working just fine. Do you still experience the issue?
+```
+$ nix run github:NixOS/nixpkgs/nixos-25.05#pdfsam-basic 
 
-Yes, but currently the update script will bump the version to `0-unstable-*`, so we should either modify `update.sh` to account for the new tag (`0.0.1`) or we can use the update script above, which will bump the version to `0.0.1-unstable-*`.
+INFO 15:53:55.935 org.pdfsam.gui.PdfsamApp.init [JavaFX-Launcher] Starting...
+INFO 15:53:56.131 org.sejda.core.context.DefaultSejdaConfiguration.<init> [JavaFX Application Thread] Configuring Sejda 5.1.10
+INFO 15:53:56.819 org.pdfsam.gui.PdfsamApp.start [JavaFX Application Thread] Started in 0 seconds
+INFO 15:53:56.927 org.pdfsam.service.update.UpdatesController.lambda$checkForUpdates$0 [updates-checker-thread] PDFsam 5.4.0 is available for download
+INFO 15:54:00.112 org.pdfsam.gui.PdfsamApp.stop [JavaFX Application Thread] Closing PDFsam...
+
+```
