@@ -1,34 +1,15 @@
-From: "Sav Tripodi" <42227195+savtrip@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pre-commit: add savtrip as maintainer
-Date: Wed, 22 Oct 2025 07:51:24 +0000
-Message-ID: <454475.patch.d836089a2a11@nixpkgs.nixlore.dev>
-In-Reply-To: <454475@nixpkgs.nixlore.dev>
-References: <454475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] createrepo_c: fix build with cmake4
+Date: Wed, 22 Oct 2025 07:51:41 +0000
+Message-ID: <454155.merged.1761119501@nixpkgs.nixlore.dev>
+In-Reply-To: <454155@nixpkgs.nixlore.dev>
+References: <454155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454475/commits/d836089a2a1110abcf2c7619fa23f92be16da393
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454155
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pre-commit/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index 7e5f493deb05..31ffa0a866c6 100644
---- a/pkgs/by-name/pr/pre-commit/package.nix
-+++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -222,7 +222,10 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://pre-commit.com/";
-     changelog = "https://github.com/pre-commit/pre-commit/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ borisbabic ];
-+    maintainers = with lib.maintainers; [
-+      borisbabic
-+      savtrip
-+    ];
-     mainProgram = "pre-commit";
-   };
- }
+Merged into master as ba380014cc0a55ba2a309ddd6388ea4d9eba2abc.
