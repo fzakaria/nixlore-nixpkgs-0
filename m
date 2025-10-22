@@ -1,21 +1,22 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The nixpkgs Go package has runtime components compiled with go1.25.0 but allows toolchain to be different versions and Version mismatches are treated as fatal errors instead of warnings.
-Date: Wed, 22 Oct 2025 20:00:25 +0000
-Message-ID: <454558.c3434013207@nixpkgs.nixlore.dev>
-In-Reply-To: <454558@nixpkgs.nixlore.dev>
-References: <454558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudcompare: fix build with cmake 4
+Date: Wed, 22 Oct 2025 20:16:20 +0000
+Message-ID: <454578.rc2453249630@nixpkgs.nixlore.dev>
+In-Reply-To: <454578.rc2452796769@nixpkgs.nixlore.dev>
+References: <454578@nixpkgs.nixlore.dev> <454578.rc2452796769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454558#issuecomment-3434013207
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454578#discussion_r2453249630
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To elaborate a bit on:
+> diff --git a/pkgs/by-name/cl/cloudcompare/package.nix b/pkgs/by-name/cl/cloudcompare/package.nix
+> @@ -91,6 +91,7 @@ stdenv.mkDerivation rec {
+>      "-DPLUGIN_STANDARD_QRANSAC_SD=OFF" # not compatible with GPL, broken on non-x86
+>      "-DPLUGIN_STANDARD_QSRA=ON"
+>      "-DPLUGIN_STANDARD_QCLOUDLAYERS=ON"
+> +    (lib.strings.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
 
-> Impact: Prevents Go development for all Nix users across all platforms
-
-That does not appear to match my environments with nixpkgs-provided golang toolchains on various projects. This issue is, at least on NixOS for `x86_64-linux` and `aarch64-linux`, not present. 
-
-So the impact is at least not across all platforms, if the issue is actually stemming from nixpkgs and not from a mixed GOROOT issue.
+Is this better?
