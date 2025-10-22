@@ -1,15 +1,17 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC Beta 3
-Date: Wed, 22 Oct 2025 20:30:59 +0000
-Message-ID: <454667.c3434112119@nixpkgs.nixlore.dev>
-In-Reply-To: <454667@nixpkgs.nixlore.dev>
-References: <454667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] retroarch-bare: unpin mbedtls 2
+Date: Wed, 22 Oct 2025 20:31:08 +0000
+Message-ID: <454669.r3367450877@nixpkgs.nixlore.dev>
+In-Reply-To: <454669@nixpkgs.nixlore.dev>
+References: <454669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454667#issuecomment-3434112119
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454669#pullrequestreview-3367450877
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making the PR again @HeitorAugustoLN !
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
