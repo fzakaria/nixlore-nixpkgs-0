@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prisma-language-server: 6.17.1 -> 6.18.0
-Date: Wed, 22 Oct 2025 11:22:04 +0000
-Message-ID: <454524.patch.d0291f419cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <454524@nixpkgs.nixlore.dev>
-References: <454524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level/stage: assert no by-name overwrites
+Date: Wed, 22 Oct 2025 11:23:21 +0000
+Message-ID: <454525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454524/commits/d0291f419cdd70b2a9462270018b84bbce593257
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454525
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prisma-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This asserts that no by-name packages are overwritten by definitions in all-packages.nix.
 
-diff --git a/pkgs/by-name/pr/prisma-language-server/package.nix b/pkgs/by-name/pr/prisma-language-server/package.nix
-index a7b5f6fc35d4..9e5412b94327 100644
---- a/pkgs/by-name/pr/prisma-language-server/package.nix
-+++ b/pkgs/by-name/pr/prisma-language-server/package.nix
-@@ -6,17 +6,17 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "prisma-language-server";
--  version = "6.17.1";
-+  version = "6.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "language-tools";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-L2THhIjCeoNRUWTQ0aMkXeatjunRPhd0m4No5UE11lI=";
-+    hash = "sha256-o6v7IcpSXDBd/R5XmSMklc3GsWWLKAvvzmi7bTTDlpU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/language-server";
--  npmDepsHash = "sha256-Fa6Eajzm3/NHHr4ngsgJ/CFfEcQ2J3DTEQEUcK7ZdeU=";
-+  npmDepsHash = "sha256-XcJ5ky9MLa2Ta7Xuwf57Zs6SzpUR5h5J640TH39Ukbg=";
- 
-   meta = {
-     description = "Language server for Prisma";
+The relevant code from https://github.com/NixOS/nixpkgs/blob/804ab2ecb7d5c8471e91844e9b31d4addca174ed/pkgs/top-level/by-name-overlay.nix#L49-L57 can only be removed once nixpkgs-vet has removed the check, too.
+
+(replacement of #454147)
+
+## Things done
+
+- [x] #453943
+- [ ] #453948
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454525
+base-commit: d4d15344108801b169cfd8d11af68221724e5c8f
