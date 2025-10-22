@@ -1,15 +1,15 @@
-From: "deephack1982" <deephack1982@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gitflow: Switch to CJ-Systems version
-Date: Wed, 22 Oct 2025 08:52:20 +0000
-Message-ID: <437933.c3431178012@nixpkgs.nixlore.dev>
-In-Reply-To: <437933@nixpkgs.nixlore.dev>
-References: <437933@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networking.firewall: trustedInterfaces not fully working with filterForward and checkReversePath
+Date: Wed, 22 Oct 2025 10:19:31 +0000
+Message-ID: <437920.c3431589004@nixpkgs.nixlore.dev>
+In-Reply-To: <437920@nixpkgs.nixlore.dev>
+References: <437920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437933#issuecomment-3431178012
-X-GitHub-Login: deephack1982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437920#issuecomment-3431589004
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Am I okay to merge this now? Checks are showing green.
+Wiki has been updated and PR is being merged.
