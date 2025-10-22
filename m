@@ -1,28 +1,27 @@
-From: "BronzeDeer" <BronzeDeer@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-completion-sync: init at 0.3.3
-Date: Wed, 22 Oct 2025 09:22:16 +0000
-Message-ID: <451695.rc2451149491@nixpkgs.nixlore.dev>
-In-Reply-To: <451695.rc2426584964@nixpkgs.nixlore.dev>
-References: <451695@nixpkgs.nixlore.dev> <451695.rc2426584964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wheelwizard: init at 2.3.3
+Date: Wed, 22 Oct 2025 09:27:14 +0000
+Message-ID: <451649.rc2451171797@nixpkgs.nixlore.dev>
+In-Reply-To: <451649.patch.fedf6ea39740@nixpkgs.nixlore.dev>
+References: <451649@nixpkgs.nixlore.dev> <451649.patch.fedf6ea39740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451695#discussion_r2451149491
-X-GitHub-Login: BronzeDeer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451649#discussion_r2451171797
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
 > +  '';
 > +
-> +  meta = {
-> +    description = "Automatically loads completions added dynamically to FPATH or XDG_DATA_DIRS";
-> +    homepage = "https://github.com/BronzeDeer/zsh-completion-sync";
-> +    license = lib.licenses.asl20;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ ambroisie ];
+> +  desktopItem = makeDesktopItem {
+> +    name = "wheelwizard";
+> +    exec = "WheelWizard";
+> +    comment = "WheelWizard, Retro Rewind Launcher";
+> +    desktopName = "Wheel Wizard";
+> +    categories = [ "Utility" ];
 
-sure!
- thank you for getting the plugin into nixpkgs, I never got around to it <3
+shouldn't this be "Game" or "Gaming"?
