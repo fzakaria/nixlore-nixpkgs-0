@@ -1,21 +1,28 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modules: remove with lib
-Date: Wed, 22 Oct 2025 13:40:20 +0000
-Message-ID: <446700.r3365843425@nixpkgs.nixlore.dev>
-In-Reply-To: <446700@nixpkgs.nixlore.dev>
-References: <446700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.15.0 -> 7.16.0
+Date: Wed, 22 Oct 2025 15:33:24 +0000
+Message-ID: <446907.c3433034566@nixpkgs.nixlore.dev>
+In-Reply-To: <446907@nixpkgs.nixlore.dev>
+References: <446907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446700#pullrequestreview-3365843425
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446907#issuecomment-3433034566
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I couldnt review maubot and synapse modules because of the huge diff but rest seems extremely well done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I just have 1 thing to point out but this seems very much ready.
+Command: `nixpkgs-review pr 446907`
+Commit: `9f68527a7355427f0265b9b160c7526213ba0343`
 
-Thank you so much for this this makes the codes very readable in my opinion
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- openapi-generator-cli
