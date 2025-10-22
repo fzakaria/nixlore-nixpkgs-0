@@ -1,15 +1,15 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: upgrade default from 10.11 to 11.4
-Date: Wed, 22 Oct 2025 10:23:54 +0000
-Message-ID: <452844.c3431610949@nixpkgs.nixlore.dev>
-In-Reply-To: <452844@nixpkgs.nixlore.dev>
-References: <452844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: disable enableDefaultPie when !hasSharedLibraries
+Date: Wed, 22 Oct 2025 13:30:37 +0000
+Message-ID: <452791.c3432377861@nixpkgs.nixlore.dev>
+In-Reply-To: <452791@nixpkgs.nixlore.dev>
+References: <452791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452844#issuecomment-3431610949
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452791#issuecomment-3432377861
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the hint. Found a fix for it: https://github.com/NixOS/nixpkgs/pull/454507
+It seems like we don't know very much so far about _why_ this breaks on mmixware but not on other static platforms?
