@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: prevent nextcloud-occ arguments being parsed by wrapper
-Date: Wed, 22 Oct 2025 11:17:10 +0000
-Message-ID: <451187.merged.1761131830@nixpkgs.nixlore.dev>
-In-Reply-To: <451187@nixpkgs.nixlore.dev>
-References: <451187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.pytest: don't wrap binaries"
+Date: Wed, 22 Oct 2025 12:48:11 +0000
+Message-ID: <451506.merged.1761137291@nixpkgs.nixlore.dev>
+In-Reply-To: <451506@nixpkgs.nixlore.dev>
+References: <451506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451187
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451506
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4fd706dd81f8b321c733ac80de38fd6adc36eba.
+Merged into staging as 833884f2fa5c3472824f5ba4987024d86b28695c.
