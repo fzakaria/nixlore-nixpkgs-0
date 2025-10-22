@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.calver: 2025.04.17 -> 2025.10.20
-Date: Wed, 22 Oct 2025 07:06:24 +0000
-Message-ID: <454320.closed.1761116784@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 07:06:27 +0000
+Message-ID: <454320.reopened.1761116787@nixpkgs.nixlore.dev>
 In-Reply-To: <454320@nixpkgs.nixlore.dev>
 References: <454320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
