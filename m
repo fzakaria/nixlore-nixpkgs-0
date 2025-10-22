@@ -1,34 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] molequeue: fix build with cmake4
-Date: Wed, 22 Oct 2025 21:48:12 +0000
-Message-ID: <454688.patch.d7ce9cddbd15@nixpkgs.nixlore.dev>
-In-Reply-To: <454688@nixpkgs.nixlore.dev>
-References: <454688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mni_autoreg: fix build with cmake4
+Date: Wed, 22 Oct 2025 21:48:13 +0000
+Message-ID: <454684.c3434308127@nixpkgs.nixlore.dev>
+In-Reply-To: <454684@nixpkgs.nixlore.dev>
+References: <454684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454688/commits/d7ce9cddbd1560d76cce350cc45deab031207f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454684#issuecomment-3434308127
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/chemistry/molequeue/default.nix        | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/science/chemistry/molequeue/default.nix b/pkgs/development/libraries/science/chemistry/molequeue/default.nix
-index dba6e33b22e6..122214040a08 100644
---- a/pkgs/development/libraries/science/chemistry/molequeue/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/molequeue/default.nix
-@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ qttools ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.3 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   # Fix the broken CMake files to use the correct paths
-   postInstall = ''
-     substituteInPlace $out/lib/cmake/molequeue/MoleQueueConfig.cmake \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454684`
+Commit: [`3e14dbd9c9e9c43bd73042ea3ff83179b435624f`](https://github.com/NixOS/nixpkgs/commit/3e14dbd9c9e9c43bd73042ea3ff83179b435624f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e14dbd9c9e9c43bd73042ea3ff83179b435624f..pull/454684/head))
+Merge: [`cb34b9689a3d351f5f087904aebaa8d32e962e17`](https://github.com/NixOS/nixpkgs/commit/cb34b9689a3d351f5f087904aebaa8d32e962e17)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18730634307
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mni_autoreg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mni_autoreg
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mni_autoreg
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mni_autoreg
