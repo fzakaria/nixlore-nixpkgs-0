@@ -1,55 +1,79 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] linux: remove 6.16 & 5.4; update linux_rt; fix build for <6.6
-Date: Wed, 22 Oct 2025 13:30:38 +0000
-Message-ID: <454552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linux_6_16: remove
+Date: Wed, 22 Oct 2025 13:30:39 +0000
+Message-ID: <454552.patch.4a8ef0e0cf75@nixpkgs.nixlore.dev>
+In-Reply-To: <454552@nixpkgs.nixlore.dev>
+References: <454552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454552/commits/4a8ef0e0cf75aaf5e65d726a1e87de833d2fd951
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest to look at each commit individually.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+EOL upstream.
 ---
+ pkgs/os-specific/linux/kernel/kernels-org.json |  5 -----
+ pkgs/top-level/linux-kernels.nix               | 11 ++---------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454552
-base-commit: 77956aeed8381597ba4f280aa8ca967410caddeb
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 144d74916ee7..b2addeb3c360 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -34,11 +34,6 @@
+         "hash": "sha256:0qny8c4r9rf55bvchs5vjplfldngmydn0j47a97c9vpgj0rws38v",
+         "lts": true
+     },
+-    "6.16": {
+-        "version": "6.16.12",
+-        "hash": "sha256:0vm257d76hmimnac8hzg66gd1mdg330sai39lywfn4m9bjydx93w",
+-        "lts": false
+-    },
+     "6.17": {
+         "version": "6.17.4",
+         "hash": "sha256:1nwi0hzikziwkxm9xzf819wb3lsz93i1ns1nzybpbfkgdqli42h1",
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 0a43f3394372..478387a5a167 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -204,14 +204,6 @@ in
+           ];
+         };
+ 
+-        linux_6_16 = callPackage ../os-specific/linux/kernel/mainline.nix {
+-          branch = "6.16";
+-          kernelPatches = [
+-            kernelPatches.bridge_stp_helper
+-            kernelPatches.request_key_helper
+-          ];
+-        };
+-
+         linux_6_17 = callPackage ../os-specific/linux/kernel/mainline.nix {
+           branch = "6.17";
+           kernelPatches = [
+@@ -299,6 +291,7 @@ in
+         linux_6_13 = throw "linux 6.13 was removed because it has reached its end of life upstream";
+         linux_6_14 = throw "linux 6.14 was removed because it has reached its end of life upstream";
+         linux_6_15 = throw "linux 6.15 was removed because it has reached its end of life upstream";
++        linux_6_16 = throw "linux 6.16 was removed because it has reached its end of life upstream";
+ 
+         linux_5_10_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+         linux_5_15_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+@@ -735,7 +728,6 @@ in
+     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
+     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
+     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
+-    linux_6_16 = recurseIntoAttrs (packagesFor kernels.linux_6_16);
+     linux_6_17 = recurseIntoAttrs (packagesFor kernels.linux_6_17);
+   }
+   // lib.optionalAttrs config.allowAliases {
+@@ -746,6 +738,7 @@ in
+     linux_6_13 = throw "linux 6.13 was removed because it reached its end of life upstream"; # Added 2025-06-22
+     linux_6_14 = throw "linux 6.14 was removed because it reached its end of life upstream"; # Added 2025-06-22
+     linux_6_15 = throw "linux 6.15 was removed because it reached its end of life upstream"; # Added 2025-08-23
++    linux_6_16 = throw "linux 6.16 was removed because it reached its end of life upstream"; # Added 2025-10-22
+   };
+ 
+   rtPackages = {
