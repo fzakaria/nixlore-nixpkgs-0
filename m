@@ -1,12 +1,12 @@
 From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msgpack-tools: unbreak
-Date: Wed, 22 Oct 2025 16:36:55 +0000
-Message-ID: <436281.rc2452685761@nixpkgs.nixlore.dev>
-In-Reply-To: <436281.rc2402583879@nixpkgs.nixlore.dev>
-References: <436281@nixpkgs.nixlore.dev> <436281.rc2402583879@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 16:37:15 +0000
+Message-ID: <436281.rc2452686861@nixpkgs.nixlore.dev>
+In-Reply-To: <436281.rc2422507314@nixpkgs.nixlore.dev>
+References: <436281@nixpkgs.nixlore.dev> <436281.rc2422507314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2452685761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436281#discussion_r2452686861
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-hyiXygbAHnNgF4TIg+DemBvtdBnSgJ7fAhknVuL+T/c=";
 > +  };
 
-It'd be nice if we could get this into 25.11, so I've raised a new PR myself: https://github.com/NixOS/nixpkgs/pull/454597
-
-@petrzjunior I hope you don't mind!
-
-@JohnRTitor or @SuperSandro2000 would you mind reviewing that one please?
+I've explained on the new PR why I don't think that's possible/optimal.
