@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-sendxmpp: 0.15.0 -> 0.15.1
-Date: Wed, 22 Oct 2025 06:56:45 +0000
-Message-ID: <454462.patch.3fe523fb408e@nixpkgs.nixlore.dev>
-In-Reply-To: <454462@nixpkgs.nixlore.dev>
-References: <454462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] restic: 0.18.0 -> 0.18.1
+Date: Wed, 22 Oct 2025 06:59:00 +0000
+Message-ID: <454463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454462/commits/3fe523fb408e1625abeb53d00705158bd0905ae8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-sendxmpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #445037.
 
-diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
-index e2cc18dad348..90aeea6276e4 100644
---- a/pkgs/by-name/go/go-sendxmpp/package.nix
-+++ b/pkgs/by-name/go/go-sendxmpp/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-sendxmpp";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "mdosch";
-     repo = "go-sendxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S4KoCMlW+uUJcQTYkEtlRT4IAALfRFSj2UDZk4A5e5g=";
-+    hash = "sha256-dXSja3k7Gb9fzP3TrQqB9KRVO90i967eVaLldwhBnvQ=";
-   };
- 
--  vendorHash = "sha256-Qe95u+M9X45cVO9MNLPxoyMyoWOAYYQ2n/GorD/PMIA=";
-+  vendorHash = "sha256-fnaOgc8RPDQnxTWOLQx1kw0+qj1iaff+UkjnoJYdEG4=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454463
+base-commit: 6a4d3b6056fbb146cffb1b33dbd41227ac7dc79e
