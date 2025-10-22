@@ -1,44 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwtinfo: 0.4.4 -> 0.6.0
-Date: Wed, 22 Oct 2025 10:41:43 +0000
-Message-ID: <454513.patch.c131045bab87@nixpkgs.nixlore.dev>
-In-Reply-To: <454513@nixpkgs.nixlore.dev>
-References: <454513@nixpkgs.nixlore.dev>
+Subject: Build failure: arjun-cnf
+Date: Wed, 22 Oct 2025 10:43:57 +0000
+Message-ID: <454514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454513/commits/c131045bab877183abc7f851742e739292380272
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454514
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jw/jwtinfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jw/jwtinfo/package.nix b/pkgs/by-name/jw/jwtinfo/package.nix
-index d307f2c846e3..abcf18969c39 100644
---- a/pkgs/by-name/jw/jwtinfo/package.nix
-+++ b/pkgs/by-name/jw/jwtinfo/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "jwtinfo";
--  version = "0.4.4";
-+  version = "0.6.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage {
-     owner = "lmammino";
-     repo = "jwtinfo";
-     rev = "v${version}";
--    hash = "sha256-FDN9K7KnMro2BluHB7I0HTDdT9YXxi8UcOoBhKx/5dA=";
-+    hash = "sha256-d88RL3Ii2/akIyxmKMEBqILRuaSP2v/RZ5zuWrwyYkc=";
-   };
- 
--  cargoHash = "sha256-pRlnZAFsEBGz0yYfcZ0SCiH2om8URQ4J3+c01pBT7ag=";
-+  cargoHash = "sha256-5lSGVr5iMk4Zai2HNTSXOeJXyXPRAWNEyJeZxMrAMUg=";
- 
-   meta = {
-     description = "Command-line tool to get information about JWTs";
+- Unstable (25.11)
+
+### Steps to reproduce
+
+nix-build -A arjun-cnf
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/310364460
+
+### Relevant log output
+```console
+> CMake Error at CMakeLists.txt:21 (cmake_minimum_required):
+       >   Compatibility with CMake < 3.5 has been removed from CMake.
+       >
+       >   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+       >   to tell CMake that the project requires at least <min> but has been updated
+       >   to work with policies introduced by <max> or earlier.
+       >
+       >   Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+       >
+       >
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.53, NixOS, 25.11 (Xantusia), 25.11.20251019.5e2a59a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/7agp54mgffm9m1wc1kgmkm37pvy18qhf-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/454514
