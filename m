@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astromenace: backport upstream fix for cmake-4
-Date: Wed, 22 Oct 2025 07:05:46 +0000
-Message-ID: <452042.merged.1761116746@nixpkgs.nixlore.dev>
-In-Reply-To: <452042@nixpkgs.nixlore.dev>
-References: <452042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich-kiosk: init module
+Date: Wed, 22 Oct 2025 08:13:43 +0000
+Message-ID: <451977.rc2450848623@nixpkgs.nixlore.dev>
+In-Reply-To: <451977.rc2449916129@nixpkgs.nixlore.dev>
+References: <451977@nixpkgs.nixlore.dev> <451977.rc2449916129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452042
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451977#discussion_r2450848623
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6e232ca47d92085c6981654c84b7c6b34ff5292.
+> diff --git a/nixos/modules/services/web-apps/immich-kiosk.nix b/nixos/modules/services/web-apps/immich-kiosk.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +      type = types.str;
+> +      example = "https://immich.example.com";
+> +      description = ''
+> +        URL of the Immich instance. Must include a port if one is needed.
+> +      '';
+> +    };
+> +
+> +    immichApiKeyFile = mkOption {
+
+Special cased as it's a secret that get loaded in via `LoadCredential`
