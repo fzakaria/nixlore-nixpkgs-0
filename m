@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auth0-cli: 1.21.0 -> 1.22.0
-Date: Wed, 22 Oct 2025 20:23:18 +0000
-Message-ID: <454457.r3367425670@nixpkgs.nixlore.dev>
-In-Reply-To: <454457@nixpkgs.nixlore.dev>
-References: <454457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcphost: 0.31.1 -> 0.31.3
+Date: Wed, 22 Oct 2025 20:23:29 +0000
+Message-ID: <454496.merged.1761164609@nixpkgs.nixlore.dev>
+In-Reply-To: <454496@nixpkgs.nixlore.dev>
+References: <454496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454457#pullrequestreview-3367425670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454496
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 970ecede3e0495942e75d5efe433d0a63ed1322e.
