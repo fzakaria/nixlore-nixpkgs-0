@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.graphql=5Fppx:_1.2.2_=E2=86=92_1.?= =?utf-8?q?2.3?=
-Date: Wed, 22 Oct 2025 12:48:18 +0000
-Message-ID: <454291.merged.1761137298@nixpkgs.nixlore.dev>
-In-Reply-To: <454291@nixpkgs.nixlore.dev>
-References: <454291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/README: add github-script policy
+Date: Wed, 22 Oct 2025 12:52:08 +0000
+Message-ID: <454540.merged.1761137528@nixpkgs.nixlore.dev>
+In-Reply-To: <454540@nixpkgs.nixlore.dev>
+References: <454540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454291
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454540
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb040ed772793f1e5dfd7432487c4fac0cda591c.
+Merged into release-25.05 as 0875d5a04d571de392de23535dfdb70811ba56a7.
