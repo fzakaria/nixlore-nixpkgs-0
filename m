@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: fix CVE-2025-62518
-Date: Wed, 22 Oct 2025 02:43:08 +0000
-Message-ID: <454422.rc2450260284@nixpkgs.nixlore.dev>
-In-Reply-To: <454422.patch.a1d2687541d9@nixpkgs.nixlore.dev>
-References: <454422@nixpkgs.nixlore.dev> <454422.patch.a1d2687541d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuinputplus: fix build with cmake4
+Date: Wed, 22 Oct 2025 02:44:57 +0000
+Message-ID: <454375.merged.1761101097@nixpkgs.nixlore.dev>
+In-Reply-To: <454375@nixpkgs.nixlore.dev>
+References: <454375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454422#discussion_r2450260284
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454375
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uv/uv/CVE-2025-62518.patch b/pkgs/by-name/uv/uv/CVE-2025-62518.patch
-> @@ -0,0 +1,106 @@
-> [...]
-> +  "filetime",
-> +  "futures-core",
-> +@@ -761,7 +761,7 @@
-> + checksum = "117725a109d387c937a1533ce01b450cbde6b88abceea8473c4d7a85853cda3c"
-> + dependencies = [
-> +  "lazy_static",
-> +- "windows-sys 0.48.0",
-> ++ "windows-sys 0.59.0",
-
-I assume you got an error without bumping windows-sys?
+Merged into master as 760b1171bf6979a2a5350e1cb689676dfc5e575c.
