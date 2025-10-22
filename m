@@ -1,41 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] various: fix meta.position
-Date: Wed, 22 Oct 2025 19:47:20 +0000
-Message-ID: <454659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hadoop: fix meta.position
+Date: Wed, 22 Oct 2025 19:47:21 +0000
+Message-ID: <454659.patch.08b5cabfe4ef@nixpkgs.nixlore.dev>
+In-Reply-To: <454659@nixpkgs.nixlore.dev>
+References: <454659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454659/commits/08b5cabfe4efc0c46485cc7dc000acfd9b607180
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `recursiveUpdate` over meta or similar, breaks `builtins.unsafeGetAttrPos` for `meta.description`. This causes `meta.position` to be unset. Fixing by passing `pos = __curPos` manually in the right spots.
-
-This helped cause various unwanted maintainer pings in combination with #454648 recently.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was broken because the `recursiveUpdate` in the `meta` block causes
+Nix to lose track of `meta.description`'s position.
 ---
+ pkgs/applications/networking/cluster/hadoop/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454659
-base-commit: 90debb41655d5aa090678d0baaa754655ec179b7
+diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+index dc3759d31ea4..b771864c5b65 100644
+--- a/pkgs/applications/networking/cluster/hadoop/default.nix
++++ b/pkgs/applications/networking/cluster/hadoop/default.nix
+@@ -144,6 +144,8 @@ let
+ 
+       passthru = { inherit tests; };
+ 
++      # The recursiveUpdate below breaks default meta.position, so manually override it.
++      pos = __curPos;
+       meta =
+         with lib;
+         recursiveUpdate {
