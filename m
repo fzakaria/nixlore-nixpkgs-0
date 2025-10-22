@@ -1,15 +1,27 @@
-From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iroh: Split into multiple packages
-Date: Wed, 22 Oct 2025 17:57:04 +0000
-Message-ID: <454240.c3433545121@nixpkgs.nixlore.dev>
-In-Reply-To: <454240@nixpkgs.nixlore.dev>
-References: <454240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagelol: fix darwin and use system libpng
+Date: Wed, 22 Oct 2025 17:57:40 +0000
+Message-ID: <454413.c3433547744@nixpkgs.nixlore.dev>
+In-Reply-To: <454413@nixpkgs.nixlore.dev>
+References: <454413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454240#issuecomment-3433545121
-X-GitHub-Login: cameronfyfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454413#issuecomment-3433547744
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to pick this up when I have some time, it's been on my mental todo list to fix/update this package since the `iroh` binary was removed from this crate.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454413`
+Commit: `9da8ee8d57230fea9d2cefa93392e89080a76725`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- imagelol
