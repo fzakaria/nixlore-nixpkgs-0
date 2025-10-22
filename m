@@ -1,19 +1,15 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tuliprox: init at 3.1.7
-Date: Wed, 22 Oct 2025 15:10:50 +0000
-Message-ID: <453861.r3366284424@nixpkgs.nixlore.dev>
-In-Reply-To: <453861@nixpkgs.nixlore.dev>
-References: <453861@nixpkgs.nixlore.dev>
+Subject: Re: pdfsam-basic: UncaughtExceptionLogger when Starting Application
+Date: Wed, 22 Oct 2025 15:25:25 +0000
+Message-ID: <453783.c3433001479@nixpkgs.nixlore.dev>
+In-Reply-To: <453783@nixpkgs.nixlore.dev>
+References: <453783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453861#pullrequestreview-3366284424
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453783#issuecomment-3433001479
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jasonxue1 <jasonxue1@users.noreply.github.com>
+@Supermarcel10 I'm not sure what you mean by `Pull pdfsam from package manager.` - how are you running the app?
