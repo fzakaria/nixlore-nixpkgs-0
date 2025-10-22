@@ -1,17 +1,22 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdrpp: 1.1.0-unstable-2024-01-22 -> 1.2.1-unstable-2025-10-09
-Date: Wed, 22 Oct 2025 20:29:13 +0000
-Message-ID: <450737.r3367446015@nixpkgs.nixlore.dev>
-In-Reply-To: <450737@nixpkgs.nixlore.dev>
-References: <450737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lib.teams: Sync from GitHub (members/shortName/scope)
+Date: Wed, 22 Oct 2025 21:00:05 +0000
+Message-ID: <450864.c3434186646@nixpkgs.nixlore.dev>
+In-Reply-To: <450864@nixpkgs.nixlore.dev>
+References: <450864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450737#pullrequestreview-3367446015
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450864#issuecomment-3434186646
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: dani0854 <dani0854@users.noreply.github.com>
+> > I think we should do [#450864 (files)](https://github.com/NixOS/nixpkgs/pull/450864/files#r2452738182), too - I like that suggestion.
+> 
+> The link doesn't work, but I hope it's included now
+
+Those links break when the comment is on an outdated diff.
+
+You can manually fix broken `/files#` links by replacing `/files#` with `#discussion_`, so that they link to the "conversation" tab instead of the "files" tab: https://github.com/NixOS/nixpkgs/pull/450864#discussion_r2452738182
