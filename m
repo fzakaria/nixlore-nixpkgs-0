@@ -1,63 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.async-modbus: modernize
-Date: Wed, 22 Oct 2025 15:48:10 +0000
-Message-ID: <454583.patch.b750702053f2@nixpkgs.nixlore.dev>
-In-Reply-To: <454583@nixpkgs.nixlore.dev>
-References: <454583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megaglest: fix build with cmake4
+Date: Wed, 22 Oct 2025 15:48:52 +0000
+Message-ID: <454575.c3433099307@nixpkgs.nixlore.dev>
+In-Reply-To: <454575@nixpkgs.nixlore.dev>
+References: <454575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454583/commits/b750702053f21dc06f8ce49b3278e1a5119b57b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454575#issuecomment-3433099307
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/async-modbus/default.nix          | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/async-modbus/default.nix b/pkgs/development/python-modules/async-modbus/default.nix
-index e302b4f7568e..ce18fc2268f2 100644
---- a/pkgs/development/python-modules/async-modbus/default.nix
-+++ b/pkgs/development/python-modules/async-modbus/default.nix
-@@ -7,7 +7,6 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
-   umodbus,
- }:
-@@ -15,9 +14,7 @@
- buildPythonPackage rec {
-   pname = "async-modbus";
-   version = "0.2.3";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tiagocoutinho";
-@@ -39,9 +36,9 @@ buildPythonPackage rec {
-       --replace '"--durations=2", "--verbose"' ""
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     connio
-     umodbus
-   ];
-@@ -57,7 +54,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for Modbus communication";
-     homepage = "https://github.com/tiagocoutinho/async_modbus";
--    license = with licenses; [ gpl3Plus ];
-+    changelog = "https://github.com/tiagocoutinho/async_modbus/releases/tag/${src.tag}";
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454575`
+Commit: [`18fbd0d1d30d7094b59ce4edbf79e79cf9a14c5d`](https://github.com/NixOS/nixpkgs/commit/18fbd0d1d30d7094b59ce4edbf79e79cf9a14c5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18fbd0d1d30d7094b59ce4edbf79e79cf9a14c5d..pull/454575/head))
+Merge: [`8cfd99dc3c464a1eec0236396d5587ed593324bb`](https://github.com/NixOS/nixpkgs/commit/8cfd99dc3c464a1eec0236396d5587ed593324bb)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18721450237
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- megaglest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- megaglest
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
