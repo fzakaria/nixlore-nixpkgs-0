@@ -1,15 +1,27 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nvidia-x11: Nvidia drivers fail to unpack
-Date: Wed, 22 Oct 2025 15:06:07 +0000
-Message-ID: <451980.closed.1761145567@nixpkgs.nixlore.dev>
-In-Reply-To: <451980@nixpkgs.nixlore.dev>
-References: <451980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich-kiosk: init module
+Date: Wed, 22 Oct 2025 16:02:28 +0000
+Message-ID: <451977.rc2452598101@nixpkgs.nixlore.dev>
+In-Reply-To: <451977.rc2449916129@nixpkgs.nixlore.dev>
+References: <451977@nixpkgs.nixlore.dev> <451977.rc2449916129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451980
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451977#discussion_r2452598101
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/web-apps/immich-kiosk.nix b/nixos/modules/services/web-apps/immich-kiosk.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +      type = types.str;
+> +      example = "https://immich.example.com";
+> +      description = ''
+> +        URL of the Immich instance. Must include a port if one is needed.
+> +      '';
+> +    };
+> +
+> +    immichApiKeyFile = mkOption {
+
+But environmentFile can also be readable by root only.
