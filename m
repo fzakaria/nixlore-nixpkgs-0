@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.12.0 -> 8.13.0
-Date: Wed, 22 Oct 2025 19:55:06 +0000
-Message-ID: <453932.closed.1761162906@nixpkgs.nixlore.dev>
-In-Reply-To: <453932@nixpkgs.nixlore.dev>
-References: <453932@nixpkgs.nixlore.dev>
+Subject: Re: Prettier: adds lots of junk to Nix profile
+Date: Wed, 22 Oct 2025 20:07:13 +0000
+Message-ID: <453920.c3434033366@nixpkgs.nixlore.dev>
+In-Reply-To: <453920@nixpkgs.nixlore.dev>
+References: <453920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453932
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453920#issuecomment-3434033366
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+At least based off the [nixpkgs reference documentation](https://nixos.org/manual/nixpkgs/stable/#javascript-yarn-v3-v4) for yarn berry, `stdenv.mkDerivation` with `yarn-berry` hooks appears to be the appropiate tooling. Regardless, the outputs from dist can likely be reduced though
