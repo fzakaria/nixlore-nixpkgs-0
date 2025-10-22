@@ -1,17 +1,17 @@
-From: "cleeyv" <cleeyv@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jitsi-meet: 1.0.8043 -> 1.0.8792, from GitHub
-Date: Mon, 20 Oct 2025 04:00:26 +0000
-Message-ID: <426541.c3420457630@nixpkgs.nixlore.dev>
-In-Reply-To: <426541@nixpkgs.nixlore.dev>
-References: <426541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-scatter: init at 2.1.2
+Date: Wed, 22 Oct 2025 12:34:36 +0000
+Message-ID: <426378.c3432141674@nixpkgs.nixlore.dev>
+In-Reply-To: <426378@nixpkgs.nixlore.dev>
+References: <426378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426541#issuecomment-3420457630
-X-GitHub-Login: cleeyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426378#issuecomment-3432141674
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can any maintainer please speak up, even just if to drop maintainership?
+> How have you been testing this? It doesn't eval currently because cudaVersion isn't present in cudaPackages.
 
-Yes, good idea. I haven't had any useful contributions or feedback in a while so I opened a PR to remove myself from the Jitsi team https://github.com/NixOS/nixpkgs/pull/453703. Those of you who are active in hosting an instance and contributing to the modules will be better able to take this role.
+It is present for me, although it does throw a deprecation warning. I will rework the package a bit.
