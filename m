@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: make rootcint and genreflex available again
-Date: Wed, 22 Oct 2025 18:10:38 +0000
-Message-ID: <437927.r3366943257@nixpkgs.nixlore.dev>
-In-Reply-To: <437927@nixpkgs.nixlore.dev>
-References: <437927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Wed, 22 Oct 2025 20:15:54 +0000
+Message-ID: <437723.c3434066539@nixpkgs.nixlore.dev>
+In-Reply-To: <437723@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437927#pullrequestreview-3366943257
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3434066539
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Rebased on `master`, removed the files mistakenly added back to `_cuda/fixups` by rebasing on the qt6 removal PR.
