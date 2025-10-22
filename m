@@ -1,28 +1,24 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.limine.secureBoot: fix secure boot check
-Date: Wed, 22 Oct 2025 14:33:43 +0000
-Message-ID: <454563.c3432685539@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 14:34:00 +0000
+Message-ID: <454563.c3432686649@nixpkgs.nixlore.dev>
 In-Reply-To: <454563@nixpkgs.nixlore.dev>
 References: <454563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454563#issuecomment-3432685539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454563#issuecomment-3432686649
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Also just for future reference, or until mokutil stops working, `sbctl status` works too:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 454563`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18719595354
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.limine.secureBoot
+```
+❯  sbctl status
+Installed:	✓ sbctl is installed
+Owner GUID:	bc10798e-e105-4037-a218-c7cd0a2547fd
+Setup Mode:	✓ Disabled
+Secure Boot:	✓ Enabled
+Vendor Keys:	microsoft tpm-eventlog builtin-db builtin-db builtin-KEK
+```
