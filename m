@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: More temporary uaccess fixes
-Date: Wed, 22 Oct 2025 06:34:48 +0000
-Message-ID: <454455.merged.1761114888@nixpkgs.nixlore.dev>
-In-Reply-To: <454455@nixpkgs.nixlore.dev>
-References: <454455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: fix CVE-2025-62518
+Date: Wed, 22 Oct 2025 06:36:46 +0000
+Message-ID: <454422.r3363899182@nixpkgs.nixlore.dev>
+In-Reply-To: <454422@nixpkgs.nixlore.dev>
+References: <454422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454455
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454422#pullrequestreview-3363899182
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01f116e4df6a15f4ccdffb1bcd41096869fb385c.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
