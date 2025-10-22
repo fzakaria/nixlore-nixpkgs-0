@@ -1,20 +1,27 @@
-From: "Bazinga9000" <Bazinga9000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovely-injector: 0.7.1 -> 0.8.0
-Date: Tue, 21 Oct 2025 20:56:19 +0000
-Message-ID: <446993.c3429523450@nixpkgs.nixlore.dev>
-In-Reply-To: <446993@nixpkgs.nixlore.dev>
-References: <446993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: 2.6.3 -> 2.8.0
+Date: Wed, 22 Oct 2025 02:35:41 +0000
+Message-ID: <446721.rc2450249208@nixpkgs.nixlore.dev>
+In-Reply-To: <446721.patch.bd25e53de06d@nixpkgs.nixlore.dev>
+References: <446721@nixpkgs.nixlore.dev> <446721.patch.bd25e53de06d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446993#issuecomment-3429523450
-X-GitHub-Login: Bazinga9000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446721#discussion_r2450249208
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 1 package failed to build:
->
->    balatro
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -53,282 +57,309 @@
+> [...]
+>    withNetfilter ? stdenv.hostPlatform.isLinux,
+>    withNetworkViewer ? stdenv.hostPlatform.isLinux,
+> +  withOtel ? true,
+>    withSsl ? true,
+>    withSystemdJournal ? stdenv.hostPlatform.isLinux,
+>    withSystemdUnits ? stdenv.hostPlatform.isLinux,
+>  }:
+> -stdenv.mkDerivation (finalAttrs: {
 
-
-`balatro` failing to build is expected in the github action because it doesn't have access to unfree `Balatro.exe`. It builds and works locally.
+Very large diff, might be good to split into a separate commit if it's a formatting change?
