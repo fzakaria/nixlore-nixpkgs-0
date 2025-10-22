@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jhentai: 8.0.10+299 -> 8.0.10+302
-Date: Wed, 22 Oct 2025 19:44:59 +0000
-Message-ID: <454657.patch.5035a4c8f090@nixpkgs.nixlore.dev>
-In-Reply-To: <454657@nixpkgs.nixlore.dev>
-References: <454657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci/eval/compare/maintainers: fix maintainer pings without meta.position
+Date: Wed, 22 Oct 2025 19:45:35 +0000
+Message-ID: <454658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454657/commits/5035a4c8f0905ca9b29fff890a00bbeb2be1d951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jh/jhentai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #454648.
 
-diff --git a/pkgs/by-name/jh/jhentai/package.nix b/pkgs/by-name/jh/jhentai/package.nix
-index 1f3b613fd990..1c0d4eb1af2d 100644
---- a/pkgs/by-name/jh/jhentai/package.nix
-+++ b/pkgs/by-name/jh/jhentai/package.nix
-@@ -14,13 +14,13 @@
- 
- flutter329.buildFlutterApplication rec {
-   pname = "jhentai";
--  version = "8.0.10+299";
-+  version = "8.0.10+302";
- 
-   src = fetchFromGitHub {
-     owner = "jiangtian616";
-     repo = "JHenTai";
-     tag = "v${version}";
--    hash = "sha256-gRWYwWKGFeEsBUk4zkGYe8eAnJsf1lk6msEWK9bzk6U=";
-+    hash = "sha256-ilGmIdLn2oUNBhxAOWeAPW7C21kizUiqna8ZY+hzSFs=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454658
+base-commit: cd0689fe056f5f2144bf9a7f31ecb68d213f8e8f
