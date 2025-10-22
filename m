@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MikaelElkiaer" <MikaelElkiaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeradius: 3.2.7 -> 3.2.8
-Date: Tue, 21 Oct 2025 16:16:03 +0000
-Message-ID: <449965.c3427490117@nixpkgs.nixlore.dev>
-In-Reply-To: <449965@nixpkgs.nixlore.dev>
-References: <449965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rubyPackages_3_3.nokogiri
+Date: Wed, 22 Oct 2025 05:47:10 +0000
+Message-ID: <449970.c3430592223@nixpkgs.nixlore.dev>
+In-Reply-To: <449970@nixpkgs.nixlore.dev>
+References: <449970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449965#issuecomment-3427490117
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449970#issuecomment-3430592223
+X-GitHub-Login: MikaelElkiaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2604
+What would a good workaround be until this is merged into nixpkgs-unstable?
