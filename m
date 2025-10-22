@@ -1,42 +1,198 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: 0.9.0 -> 0.10.0
-Date: Wed, 22 Oct 2025 18:39:50 +0000
-Message-ID: <454636.patch.79dae2290e98@nixpkgs.nixlore.dev>
-In-Reply-To: <454636@nixpkgs.nixlore.dev>
-References: <454636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.25 -> 0.11.26
+Date: Wed, 22 Oct 2025 18:44:06 +0000
+Message-ID: <454615.c3433753134@nixpkgs.nixlore.dev>
+In-Reply-To: <454615@nixpkgs.nixlore.dev>
+References: <454615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454636/commits/79dae2290e98edc9480032ce059423f3da2083bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454615#issuecomment-3433753134
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 20d75f63e3e7..789b24efd95a 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QvcC/QzotP1OhcOyZoNK5FkZwVKm4ZNfU5s3B9UKhc0=";
-+    hash = "sha256-h6JyiIh0+PI/5JHlztMKlXlK5XQC8x6V7Yq1VyboaXs=";
-   };
- 
--  npmDepsHash = "sha256-0Tbwco+9Int7krl2bsphCMPtObJtJhYw8X3zyof30qA=";
-+  npmDepsHash = "sha256-4RsZAs9+Q7vnRiyA1OMXC185d9Y9k6mwG+QkOE+5Pas=";
- 
-   nativeBuildInputs = [
-     jq
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454615`
+Commit: `42f3540c9e0aac0a66d824aff3c01fd2a2c2a72e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 80 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 76 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
