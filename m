@@ -1,26 +1,26 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] python3.pkgs.pymorphy2-dicts-ru: use pyproject attribute
-Date: Wed, 22 Oct 2025 08:56:59 +0000
-Message-ID: <454488.patch.b2a38b0bfadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] python3.pkgs.pymorphy3-dicts-ru: use pyproject attribute
+Date: Wed, 22 Oct 2025 08:57:00 +0000
+Message-ID: <454488.patch.bcf30ec0bde4@nixpkgs.nixlore.dev>
 In-Reply-To: <454488@nixpkgs.nixlore.dev>
 References: <454488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454488/commits/b2a38b0bfadb10e503bb07cc9a8a117a461455bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454488/commits/bcf30ec0bde4469b74e517e89b80fe5d6942e91b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymorphy2-dicts-ru/default.nix        | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../python-modules/pymorphy3-dicts-ru/default.nix          | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pymorphy2-dicts-ru/default.nix b/pkgs/development/python-modules/pymorphy2-dicts-ru/default.nix
-index 9155377b120a..b273ef8eef7e 100644
---- a/pkgs/development/python-modules/pymorphy2-dicts-ru/default.nix
-+++ b/pkgs/development/python-modules/pymorphy2-dicts-ru/default.nix
-@@ -2,18 +2,25 @@
+diff --git a/pkgs/development/python-modules/pymorphy3-dicts-ru/default.nix b/pkgs/development/python-modules/pymorphy3-dicts-ru/default.nix
+index 39a85139f39e..c30e31b6efb8 100644
+--- a/pkgs/development/python-modules/pymorphy3-dicts-ru/default.nix
++++ b/pkgs/development/python-modules/pymorphy3-dicts-ru/default.nix
+@@ -2,6 +2,9 @@
    lib,
    fetchPypi,
    buildPythonPackage,
@@ -30,14 +30,8 @@ index 9155377b120a..b273ef8eef7e 100644
  }:
  
  buildPythonPackage rec {
-   pname = "pymorphy2-dicts-ru";
-   version = "2.4.417127.4579844";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-eMrQOtymBQIavTh6Oy61FchRuG6UaCoe8jVKLHT8wZY=";
+@@ -14,6 +17,10 @@ buildPythonPackage rec {
+     hash = "sha256-Oas3nUypBbr+1Q9a/Do95vlkNgV3b7yrxNMIjU7TgrA=";
    };
  
 +  build-system = [
