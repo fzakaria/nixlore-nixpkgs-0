@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crd2pulumi: 1.5.4 -> 1.6.0
-Date: Wed, 22 Oct 2025 07:49:46 +0000
-Message-ID: <454401.merged.1761119386@nixpkgs.nixlore.dev>
-In-Reply-To: <454401@nixpkgs.nixlore.dev>
-References: <454401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] maintainers: add savtrip
+Date: Wed, 22 Oct 2025 07:51:17 +0000
+Message-ID: <454475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454401
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454475
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e04a16d6c7e3187819d89d80d6b45b05a6efb346.
+I use nix everyday. I love the project and want to help maintain some packages to give back to the community. Thanks guys.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454475
+base-commit: b13c0b37823afd5c5164de72c4c2562447ec6258
