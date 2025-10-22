@@ -1,26 +1,21 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdfsam-basic: UncaughtExceptionLogger when Starting Application
-Date: Wed, 22 Oct 2025 13:57:40 +0000
-Message-ID: <453783.c3432504499@nixpkgs.nixlore.dev>
-In-Reply-To: <453783@nixpkgs.nixlore.dev>
-References: <453783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: update all plugins
+Date: Wed, 22 Oct 2025 14:10:53 +0000
+Message-ID: <453928.rc2452242886@nixpkgs.nixlore.dev>
+In-Reply-To: <453928.rc2451999502@nixpkgs.nixlore.dev>
+References: <453928@nixpkgs.nixlore.dev> <453928.rc2451999502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453783#issuecomment-3432504499
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453928#discussion_r2452242886
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I've tried running:
-``` nix run github:NixOS/nixpkgs/nixos-25.05#pdfsam-basic```and it seems to be working just fine. Do you still experience the issue?
-```
-$ nix run github:NixOS/nixpkgs/nixos-25.05#pdfsam-basic 
+> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+> @@ -1,5 +1,5 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell -i python -p nix 'python3.withPackages (pp: [ pp.requests ])'
+> +#!nix-shell --pure -i python3 -p nix cacert nixfmt-rfc-style 'python3.withPackages (ps: [ ps.requests ])'
 
-INFO 15:53:55.935 org.pdfsam.gui.PdfsamApp.init [JavaFX-Launcher] Starting...
-INFO 15:53:56.131 org.sejda.core.context.DefaultSejdaConfiguration.<init> [JavaFX Application Thread] Configuring Sejda 5.1.10
-INFO 15:53:56.819 org.pdfsam.gui.PdfsamApp.start [JavaFX Application Thread] Started in 0 seconds
-INFO 15:53:56.927 org.pdfsam.service.update.UpdatesController.lambda$checkForUpdates$0 [updates-checker-thread] PDFsam 5.4.0 is available for download
-INFO 15:54:00.112 org.pdfsam.gui.PdfsamApp.stop [JavaFX Application Thread] Closing PDFsam...
-
-```
+Could this be merged for now? I will manually update these from now on if auto-updates don't work. Or maybe raise an issue at r-ryantm's repo.
