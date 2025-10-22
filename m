@@ -1,17 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venera: 1.5.0 -> 1.5.3
-Date: Wed, 22 Oct 2025 09:00:43 +0000
-Message-ID: <446000.r3364475470@nixpkgs.nixlore.dev>
-In-Reply-To: <446000@nixpkgs.nixlore.dev>
-References: <446000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qt6gtk2: 0.5 -> 0.6
+Date: Wed, 22 Oct 2025 14:11:29 +0000
+Message-ID: <445713.r3365998434@nixpkgs.nixlore.dev>
+In-Reply-To: <445713@nixpkgs.nixlore.dev>
+References: <445713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446000#pullrequestreview-3364475470
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445713#pullrequestreview-3365998434
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zendo <zendo@users.noreply.github.com>
+Merging since this fixes the build on master after the latest staging merge.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
