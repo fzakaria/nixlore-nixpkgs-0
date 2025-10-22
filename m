@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.polyfactory: 2.22.2 -> 2.22.3
-Date: Wed, 22 Oct 2025 20:30:45 +0000
-Message-ID: <454670.patch.1efa75a50766@nixpkgs.nixlore.dev>
-In-Reply-To: <454670@nixpkgs.nixlore.dev>
-References: <454670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare/maintainers: simplify `meta.position` predicate
+Date: Wed, 22 Oct 2025 20:30:46 +0000
+Message-ID: <454665.r3367449883@nixpkgs.nixlore.dev>
+In-Reply-To: <454665@nixpkgs.nixlore.dev>
+References: <454665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454670/commits/1efa75a507669ccb6e3471a8256e143b3d399acb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454665#pullrequestreview-3367449883
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/polyfactory/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Off the dome rewrite to make this make more sense to me.
 
-diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
-index 2b7d81d99777..3e0d3b275268 100644
---- a/pkgs/development/python-modules/polyfactory/default.nix
-+++ b/pkgs/development/python-modules/polyfactory/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "polyfactory";
--  version = "2.22.2";
-+  version = "2.22.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "litestar-org";
-     repo = "polyfactory";
-     tag = "v${version}";
--    hash = "sha256-Mm9Yj8yBaH1KQJxQJY/sbrkfL/eDpMyWd/9ThQfmzx8=";
-+    hash = "sha256-/LHGUQsYwEPBHWSyzaX0gUrqNm2cvWGraxMhWWvMkBc=";
-   };
- 
-   build-system = [ hatchling ];
+```nix
+  relevantFilenames =
+    let
+      removeCommonPrefix = lib.removePrefix "${toString ../../..}/";
+      matchPosition = lib.match "^([^:]+):[[:digit:]]+";
+    in
+    drv:
+    let
+      # Use ".meta.position" for cases when most of the package is defined in a "common" section
+      # and the only place where reference to the file with a derivation the "pos" attribute.
+      #
+      # ".meta.position" has the following form:
+      #   "pkgs/tools/package-management/nix/default.nix:155"
+      #
+      # We transform it to the following:
+      #   [ "pkgs/tools/package-management/nix/default.nix" ]
+      metaPosition = matchPosition (drv.meta.position or "");
+
+      locations = lib.filter lib.isString [
+        (drv.meta.maintainersPosition.file or null)
+        (drv.meta.teamsPosition.file or null)
+        ((lib.unsafeGetAttrPos "src" drv).file or null)
+        ((lib.unsafeGetAttrPos "pname" drv).file or null)
+        ((lib.unsafeGetAttrPos "version" drv).file or null)
+        (if metaPosition == null then null else lib.head metaPosition)
+      ];
+    in
+    lib.unique (map removeCommonPrefix locations);
+```
