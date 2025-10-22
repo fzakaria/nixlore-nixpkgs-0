@@ -1,23 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: update all plugins
-Date: Wed, 22 Oct 2025 13:54:35 +0000
-Message-ID: <453928.rc2452190906@nixpkgs.nixlore.dev>
-In-Reply-To: <453928.rc2451999502@nixpkgs.nixlore.dev>
-References: <453928@nixpkgs.nixlore.dev> <453928.rc2451999502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
+Date: Wed, 22 Oct 2025 13:56:38 +0000
+Message-ID: <453957.rc2452197775@nixpkgs.nixlore.dev>
+In-Reply-To: <453957.rc2451869939@nixpkgs.nixlore.dev>
+References: <453957@nixpkgs.nixlore.dev> <453957.rc2451869939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453928#discussion_r2452190906
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2452197775
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i python -p nix 'python3.withPackages (pp: [ pp.requests ])'
-> +#!nix-shell --pure -i python3 -p nix cacert nixfmt-rfc-style 'python3.withPackages (ps: [ ps.requests ])'
+> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
+>    };
 
-So, removing nixfmt from the update script will not fix the issue the current pr is trying to address.
-
-Because I don't see why gplane* plugins in the dprint plugins folder haven't received updates via r-ryantm apart from missing nixfmt.
+Yes, but currently the update script will bump the version to `0-unstable-*`, so we should either modify `update.sh` to account for the new tag (`0.0.1`) or we can use the update script above, which will bump the version to `0.0.1-unstable-*`.
