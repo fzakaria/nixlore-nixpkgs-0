@@ -1,15 +1,63 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.6.1 -> 0.6.6.2
-Date: Wed, 22 Oct 2025 14:51:05 +0000
-Message-ID: <454554.merged.1761144665@nixpkgs.nixlore.dev>
-In-Reply-To: <454554@nixpkgs.nixlore.dev>
-References: <454554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mat4py: init at 0.6.0
+Date: Wed, 22 Oct 2025 14:51:34 +0000
+Message-ID: <454464.c3432774192@nixpkgs.nixlore.dev>
+In-Reply-To: <454464@nixpkgs.nixlore.dev>
+References: <454464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454554
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454464#issuecomment-3432774192
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e232b3b4af5bf8a3a602a2d32c4459ae46b6ad50.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454464`
+Commit: [`6904a459eb00957709b9217babdf6e78d9c13641`](https://github.com/NixOS/nixpkgs/commit/6904a459eb00957709b9217babdf6e78d9c13641) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6904a459eb00957709b9217babdf6e78d9c13641..pull/454464/head))
+Merge: [`dc9b24eb91af49b591c7e1b7d8351ee7acfa966d`](https://github.com/NixOS/nixpkgs/commit/dc9b24eb91af49b591c7e1b7d8351ee7acfa966d)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18720015979
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mat4py
+- python312Packages.mat4py.dist
+- python313Packages.mat4py
+- python313Packages.mat4py.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mat4py
+- python312Packages.mat4py.dist
+- python313Packages.mat4py
+- python313Packages.mat4py.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mat4py
+- python312Packages.mat4py.dist
+- python313Packages.mat4py
+- python313Packages.mat4py.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mat4py
+- python312Packages.mat4py.dist
+- python313Packages.mat4py
+- python313Packages.mat4py.dist
