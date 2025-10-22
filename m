@@ -1,17 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.fcitx5-qt: fix build for Qt 6.10
-Date: Wed, 22 Oct 2025 07:35:24 +0000
-Message-ID: <454184.r3364059003@nixpkgs.nixlore.dev>
-In-Reply-To: <454184@nixpkgs.nixlore.dev>
-References: <454184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.24 -> 2.0.25
+Date: Wed, 22 Oct 2025 07:35:40 +0000
+Message-ID: <454451.r3364059761@nixpkgs.nixlore.dev>
+In-Reply-To: <454451@nixpkgs.nixlore.dev>
+References: <454451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454184#pullrequestreview-3364059003
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454451#pullrequestreview-3364059761
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zendo <zendo@users.noreply.github.com>
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
