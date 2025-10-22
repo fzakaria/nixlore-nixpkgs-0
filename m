@@ -1,16 +1,14 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.curl-cffi: 0.12.0 -> 0.14.0b2
+Subject: [PATCH 0/2] linstor-client: init at 1.26.1
 Date: Wed, 22 Oct 2025 17:27:17 +0000
-Message-ID: <454616@nixpkgs.nixlore.dev>
+Message-ID: <454617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454616
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454617
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-https://github.com/lexiforest/curl_cffi/compare/v0.12.0...v0.13.0
 
 ## Things done
 
@@ -18,12 +16,12 @@ https://github.com/lexiforest/curl_cffi/compare/v0.12.0...v0.13.0
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/454616
-base-commit: b2d367b1512c11a777fead163a198a1b0335f2e0
+GitHub: https://github.com/NixOS/nixpkgs/pull/454617
+base-commit: 0e56f862680d265967daee30002cad470768b438
