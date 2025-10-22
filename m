@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-10-16 -> 1.21.1-unstable-2025-10-20
-Date: Wed, 22 Oct 2025 23:28:08 +0000
-Message-ID: <454553.merged.1761175688@nixpkgs.nixlore.dev>
-In-Reply-To: <454553@nixpkgs.nixlore.dev>
-References: <454553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.ecdsa: mark insecure
+Date: Wed, 22 Oct 2025 23:40:46 +0000
+Message-ID: <454346.c3434566634@nixpkgs.nixlore.dev>
+In-Reply-To: <454346@nixpkgs.nixlore.dev>
+References: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454553
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346#issuecomment-3434566634
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c143203829c23e92dae47fce34b5a0572b468e.
+> Should we target staging-next at least?
+
+I don't see why. There's very few rebuilds if you don't count Home Assistant tests.
