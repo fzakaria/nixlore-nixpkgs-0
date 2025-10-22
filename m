@@ -1,58 +1,59 @@
-From: "kpbaks" <kristoffer.pbs@tuta.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-config-doctor: init at 0.3.8
-Date: Wed, 22 Oct 2025 18:49:29 +0000
-Message-ID: <454638.patch.dfe229410ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <454638@nixpkgs.nixlore.dev>
-References: <454638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.textual: 6.3.0 -> 6.4.0
+Date: Wed, 22 Oct 2025 18:52:33 +0000
+Message-ID: <454639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454638/commits/dfe229410ad9f42139d792148fb7aeee70afe396
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ku/kubectl-config-doctor/package.nix      | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubectl-config-doctor/package.nix
 
-diff --git a/pkgs/by-name/ku/kubectl-config-doctor/package.nix b/pkgs/by-name/ku/kubectl-config-doctor/package.nix
-new file mode 100644
-index 000000000000..2da6376129d1
---- /dev/null
-+++ b/pkgs/by-name/ku/kubectl-config-doctor/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "kubectl-config-doctor";
-+  version = "0.3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "aptakube";
-+    repo = "kubectl-config-doctor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-I4BRpNzQI7WM4JWhPZlGpMLR6XyIYNNdZXt0UMAO0oo=";
-+  };
-+
-+  cargoHash = "sha256-A7MNMX8cpBxgT2rKHs4ySzkpQTn96nX3f+wkEAg2P/E=";
-+
-+  doCheck = false; # Package has no tests
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Kubectl plugin to validate and test kubeconfigs";
-+    homepage = "https://github.com/aptakube/kubectl-config-doctor";
-+    changelog = "https://github.com/aptakube/kubectl-config-doctor/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "kubectl-config-doctor";
-+  };
-+})
+## Things done
+
+Diff: https://github.com/Textualize/textual/compare/v6.3.0...v6.4.0
+Changelog: https://github.com/Textualize/textual/blob/v6.4.0/CHANGELOG.md
+
+cc @gepbird
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454639
+base-commit: 50a0b8b57a29f56174ee796b37606595f59bb5b4
