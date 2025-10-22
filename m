@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependabot-cli: 1.76.0 -> 1.76.1
-Date: Wed, 22 Oct 2025 15:21:32 +0000
-Message-ID: <454572.r3366330035@nixpkgs.nixlore.dev>
-In-Reply-To: <454572@nixpkgs.nixlore.dev>
-References: <454572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: 4.1.2-unstable-2025-09-06 -> 4.1.2
+Date: Wed, 22 Oct 2025 15:24:49 +0000
+Message-ID: <454566.c3432998218@nixpkgs.nixlore.dev>
+In-Reply-To: <454566@nixpkgs.nixlore.dev>
+References: <454566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454572#pullrequestreview-3366330035
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454566#issuecomment-3432998218
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+downgrade (again), also too many pings
