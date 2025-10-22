@@ -1,55 +1,96 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudcompare: fix for CMake v4
-Date: Wed, 22 Oct 2025 09:05:37 +0000
-Message-ID: <454492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudcompare: fix for CMake v4
+Date: Wed, 22 Oct 2025 09:05:38 +0000
+Message-ID: <454492.patch.fda6d7123c71@nixpkgs.nixlore.dev>
+In-Reply-To: <454492@nixpkgs.nixlore.dev>
+References: <454492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454492/commits/fda6d7123c71257128cf538c6bb8c9bea267ee30
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 part of https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/cloudcompare/package.nix | 34 +++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454492
-base-commit: eed14b513798bb8ad0cfd0170ee6476477846120
+diff --git a/pkgs/by-name/cl/cloudcompare/package.nix b/pkgs/by-name/cl/cloudcompare/package.nix
+index 496b0e7a761e..9967a42b0304 100644
+--- a/pkgs/by-name/cl/cloudcompare/package.nix
++++ b/pkgs/by-name/cl/cloudcompare/package.nix
+@@ -13,6 +13,7 @@
+   gmp,
+   laszip,
+   mpfr,
++  nanoflann,
+   pcl,
+   libsForQt5,
+   onetbb,
+@@ -20,18 +21,36 @@
+   wrapGAppsHook3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cloudcompare";
+   version = "2.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "CloudCompare";
+     repo = "CloudCompare";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-a/0lf3Mt5ZpLFRM8jAoqZer8pY1ROgPRY4dPt34Bk3E=";
+     fetchSubmodules = true;
+   };
+ 
++  postPatch = ''
++    # unvendor nanoflann to fix build with CMake v4
++    substituteInPlace libs/qCC_db/extern/CCCoreLib/CMakeLists.txt --replace-fail \
++      "add_subdirectory( extern/nanoflann EXCLUDE_FROM_ALL )" \
++      "find_package(nanoflann REQUIRED CONFIG)"
++
++    # ref. https://github.com/CloudCompare/CloudCompare/pull/2011
++    # merged upstream but not applying because of git submodules
++    substituteInPlace \
++      plugins/core/IO/qStepCADImport/CMakeLists.txt \
++      plugins/core/Standard/qColorimetricSegmenter/CMakeLists.txt \
++      plugins/core/Standard/qMasonry/qAutoSeg/CMakeLists.txt \
++      plugins/core/Standard/qMasonry/qManualSeg/CMakeLists.txt \
++      --replace-fail \
++      "cmake_minimum_required( VERSION 3.0 )" \
++      "cmake_minimum_required( VERSION 3.5 )"
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     eigen # header-only
+@@ -48,6 +67,7 @@ stdenv.mkDerivation rec {
+     gmp
+     laszip
+     mpfr
++    nanoflann
+     pcl
+     libsForQt5.qtbase
+     libsForQt5.qtsvg
+@@ -149,12 +169,12 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "3D point cloud and mesh processing software";
+     homepage = "https://cloudcompare.org";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ nh2 ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ nh2 ];
+     mainProgram = "CloudCompare";
+-    platforms = with platforms; linux; # only tested here; might work on others
++    platforms = with lib.platforms; linux; # only tested here; might work on others
+   };
+-}
++})
