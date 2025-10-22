@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-cbindgen: 0.29.0 -> 0.29.1
-Date: Wed, 22 Oct 2025 01:07:33 +0000
-Message-ID: <454410.patch.5bbfb97a8a61@nixpkgs.nixlore.dev>
-In-Reply-To: <454410@nixpkgs.nixlore.dev>
-References: <454410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: migrate from pkgs/games to pkgs/by-name
+Date: Wed, 22 Oct 2025 01:11:25 +0000
+Message-ID: <454406.c3430094923@nixpkgs.nixlore.dev>
+In-Reply-To: <454406@nixpkgs.nixlore.dev>
+References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454410/commits/5bbfb97a8a615d3e1dbea00c1433efa59cbb96a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406#issuecomment-3430094923
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-cbindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rust-cbindgen/package.nix b/pkgs/by-name/ru/rust-cbindgen/package.nix
-index 57b3004ecc25..1989f9bf0bbc 100644
---- a/pkgs/by-name/ru/rust-cbindgen/package.nix
-+++ b/pkgs/by-name/ru/rust-cbindgen/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-cbindgen";
--  version = "0.29.0";
-+  version = "0.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "cbindgen";
-     rev = "v${version}";
--    hash = "sha256-wCl2GpHqF7wKIE8UFyZRY0M1hxonZek2FN6+5x/jGWI=";
-+    hash = "sha256-w1vLgdyxyZNnPQUJL6yYPHhB99svsryVkwelblEAisQ=";
-   };
- 
--  cargoHash = "sha256-BErgOnmatxpfF5Ip44WOqnEWOzOJaVP6vfhXPsF9wuc=";
-+  cargoHash = "sha256-POpdgDlBzHs4/fgV1SWSWcxVrn0UTTfvqYBRGqwD98s=";
- 
-   nativeCheckInputs = [
-     cmake
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454406`
+Commit: [`99785df8f985fc6eccf6ee1150efa80982b93e8e`](https://github.com/NixOS/nixpkgs/commit/99785df8f985fc6eccf6ee1150efa80982b93e8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99785df8f985fc6eccf6ee1150efa80982b93e8e..pull/454406/head))
+Merge: [`d9fb2cc658895b216cf5dd185292826c726530ab`](https://github.com/NixOS/nixpkgs/commit/d9fb2cc658895b216cf5dd185292826c726530ab)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18702093826
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pentobi
+
+  :x: 1 package failed to build:
+
+- chiaki
+
+---
+
+Error logs: `x86_64-linux`
+
+chiaki
+<pre>Running phase: qtPreHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtPreHook&quot; }
+Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.</pre>
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pentobi
+
+  :x: 1 package failed to build:
+
+- chiaki
+
+---
+
+Error logs: `aarch64-linux`
+
+chiaki
+<pre>Running phase: qtPreHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtPreHook&quot; }
+Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- chiaki
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- chiaki
