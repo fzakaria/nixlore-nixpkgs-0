@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.3.10 -> 4.3.12
-Date: Wed, 22 Oct 2025 20:38:53 +0000
-Message-ID: <454421.merged.1761165533@nixpkgs.nixlore.dev>
-In-Reply-To: <454421@nixpkgs.nixlore.dev>
-References: <454421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.edk2-pytool-library: 0.23.8 -> 0.23.10
+Date: Wed, 22 Oct 2025 20:40:17 +0000
+Message-ID: <454430.merged.1761165617@nixpkgs.nixlore.dev>
+In-Reply-To: <454430@nixpkgs.nixlore.dev>
+References: <454430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454430
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb6e0c354f8b0023fde56cde63b2f9d6b0bcc8d.
+Merged into master as e859654e9da0de6aba175fa4b67cd198e3451502.
