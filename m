@@ -1,17 +1,27 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bentopdf: init at 1.11.2, nixos/bentopdf: init
-Date: Wed, 22 Oct 2025 15:57:28 +0000
-Message-ID: <454213.r3366479804@nixpkgs.nixlore.dev>
-In-Reply-To: <454213@nixpkgs.nixlore.dev>
-References: <454213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iroh: Split into multiple packages
+Date: Wed, 22 Oct 2025 15:57:53 +0000
+Message-ID: <454240.rc2452584934@nixpkgs.nixlore.dev>
+In-Reply-To: <454240.rc2452327705@nixpkgs.nixlore.dev>
+References: <454240@nixpkgs.nixlore.dev> <454240.rc2452327705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#pullrequestreview-3366479804
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454240#discussion_r2452584934
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/iroh/irohPackage.nix b/pkgs/tools/networking/iroh/irohPackage.nix
+> @@ -20,14 +25,27 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      );
+> +
+> +      binaryFlag = lib.optionals (!isNull targetBinary) ("--bin ${targetBinary}");
+> +    in
+> +    [
+> +      featureFlag
+> +      binaryFlag
+> +    ];
 
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+Much less readable IMO
