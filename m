@@ -1,61 +1,31 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "osbm" <osbm@osbm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: fix changelog url
-Date: Wed, 22 Oct 2025 17:14:35 +0000
-Message-ID: <454612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: fix changelog url
+Date: Wed, 22 Oct 2025 17:14:36 +0000
+Message-ID: <454612.patch.10c0ba45be36@nixpkgs.nixlore.dev>
+In-Reply-To: <454612@nixpkgs.nixlore.dev>
+References: <454612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454612/commits/10c0ba45be36d7a7b8247e22fa30fc4148bbd907
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Found this out while working on #454595
-
-Related to #208242
-
-I guess this shows why the `with lib;` is an anti-pattern. :)
-
-CC @obadz 
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ne/networkmanager/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454612
-base-commit: 0e56f862680d265967daee30002cad470768b438
+diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
+index dd1d931001a2..51e267cb8a28 100644
+--- a/pkgs/by-name/ne/networkmanager/package.nix
++++ b/pkgs/by-name/ne/networkmanager/package.nix
+@@ -233,7 +233,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://networkmanager.dev";
+     description = "Network configuration and management tool";
+     license = licenses.gpl2Plus;
+-    changelog = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/${version}/NEWS";
++    changelog = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/${finalAttrs.version}/NEWS";
+     maintainers = with maintainers; [
+       obadz
+     ];
