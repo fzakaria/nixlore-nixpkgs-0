@@ -1,17 +1,28 @@
-From: "civodul" <civodul@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] guile: Clean up derivations, make a generic guile builder
-Date: Wed, 22 Oct 2025 08:30:39 +0000
-Message-ID: <447898.c3431077421@nixpkgs.nixlore.dev>
-In-Reply-To: <447898@nixpkgs.nixlore.dev>
-References: <447898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harper: 0.65.0 -> 0.68.0
+Date: Wed, 22 Oct 2025 12:20:32 +0000
+Message-ID: <447791.c3432089393@nixpkgs.nixlore.dev>
+In-Reply-To: <447791@nixpkgs.nixlore.dev>
+References: <447791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#issuecomment-3431077421
-X-GitHub-Login: civodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447791#issuecomment-3432089393
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I stopped contributing to Nixpkgs more than a decade ago so I don't think I can meaningfully comment on this.
+## `nixpkgs-review` result
 
-(Good to see the Guile package is in good hands!)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447791`
+Commit: `3671f9ddb7a87951b9d61a679d1b971ef0488494`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
