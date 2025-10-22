@@ -1,16 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alacritty{-graphics}: 0.15.1 -> 0.16.0
-Date: Wed, 22 Oct 2025 11:54:18 +0000
-Message-ID: <453142.c3431992535@nixpkgs.nixlore.dev>
-In-Reply-To: <453142@nixpkgs.nixlore.dev>
-References: <453142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.10.2 -> 9.10.3
+Date: Wed, 22 Oct 2025 12:35:12 +0000
+Message-ID: <453087.merged.1761136512@nixpkgs.nixlore.dev>
+In-Reply-To: <453087@nixpkgs.nixlore.dev>
+References: <453087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453142#issuecomment-3431992535
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453087
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bot also made a PR #454394
-It seems to ignore graphics for now, do we close that?
+Merged into master as b24ce2d8c1bf7ec3a205b2caff1fcd27c7dd8ec4.
