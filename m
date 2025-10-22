@@ -1,15 +1,23 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prettier: adds lots of junk to Nix profile
-Date: Wed, 22 Oct 2025 21:54:30 +0000
-Message-ID: <453920.c3434320765@nixpkgs.nixlore.dev>
-In-Reply-To: <453920@nixpkgs.nixlore.dev>
-References: <453920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] servo: 0-unstable-2025-07-30 -> 0.0.1-unstable-2025-10-20
+Date: Wed, 22 Oct 2025 22:10:36 +0000
+Message-ID: <453957.rc2453463433@nixpkgs.nixlore.dev>
+In-Reply-To: <453957.rc2451890028@nixpkgs.nixlore.dev>
+References: <453957@nixpkgs.nixlore.dev> <453957.rc2451890028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453920#issuecomment-3434320765
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453957#discussion_r2453463433
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done some work on this and incrementally tried to figure out the minimal set of required files, the work is in Chaostheorie/nixpkgs@72d4a897cfcc438169c6c38a54c44e904c1ad670. I can open a PR if the maintainers are interested in this
+> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+> @@ -159,7 +173,6 @@ rustPlatform.buildRustPackage {
+>    };
+>  
+>    meta = {
+
+And from there it went unmaintained for 4 months until I was fed up with it being outdated and created the autoupdater.
+
+I'll add the team now, and we'll see how it goes. At least now you are aware of my concerns.
