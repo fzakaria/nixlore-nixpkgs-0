@@ -1,15 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various: refresh outdated nixos.org links
-Date: Thu, 23 Oct 2025 08:29:42 +0000
-Message-ID: <454790.c3435729684@nixpkgs.nixlore.dev>
-In-Reply-To: <454790@nixpkgs.nixlore.dev>
-References: <454790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] async-autotiling: init at 0.1.0
+Date: Thu, 23 Oct 2025 08:29:47 +0000
+Message-ID: <454816.rc2454337986@nixpkgs.nixlore.dev>
+In-Reply-To: <454816.patch.dc08ddd2243f@nixpkgs.nixlore.dev>
+References: <454816@nixpkgs.nixlore.dev> <454816.patch.dc08ddd2243f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454790#issuecomment-3435729684
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454816#discussion_r2454337986
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-undrafting temporarily to attract the necessary maintainers
+> diff --git a/pkgs/by-name/as/async-autotiling/package.nix b/pkgs/by-name/as/async-autotiling/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    description = "Automatically switch between horizontal/vertical split layout for sway(and possibly i3)";
+> +    homepage = "https://github.com/Ruixi-rebirth/async-autotiling";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ Ruixi-rebirth ];
+> +    mainProgram = "async-autotiling";
+> +  };
+> +}
+
+```suggestion
+})
+```
