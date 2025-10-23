@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots_0_18: 0.18.2 -> 0.18.3
+Subject: Re: [PATCH 0/2] melonDS: 1.0-unstable-2025-08-10 -> 1.0-unstable-2025-10-13; melonDS: fix build with Qt 6.10
 Date: Thu, 23 Oct 2025 17:11:26 +0000
-Message-ID: <454868.c3438164409@nixpkgs.nixlore.dev>
-In-Reply-To: <454868@nixpkgs.nixlore.dev>
-References: <454868@nixpkgs.nixlore.dev>
+Message-ID: <454953.r3371324932@nixpkgs.nixlore.dev>
+In-Reply-To: <454953@nixpkgs.nixlore.dev>
+References: <454953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454868#issuecomment-3438164409
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454953#pullrequestreview-3371324932
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waylib will be removed. It is a development library for Treeland and will not be maintained as an independent development library for the time being due to its lack of maturity.
+Approved.
+
+Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
