@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] macvim: 179 -> 181
-Date: Thu, 23 Oct 2025 17:01:26 +0000
-Message-ID: <454837.rc2456096935@nixpkgs.nixlore.dev>
-In-Reply-To: <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
-References: <454837@nixpkgs.nixlore.dev> <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: 0.3.14 -> 0.3.15
+Date: Thu, 23 Oct 2025 17:01:30 +0000
+Message-ID: <454963.c3438120435@nixpkgs.nixlore.dev>
+In-Reply-To: <454963@nixpkgs.nixlore.dev>
+References: <454963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837#discussion_r2456096935
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454963#issuecomment-3438120435
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-> @@ -191,12 +212,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # Remove manpages from tools we aren't providing
-> -    find $out/Applications/MacVim.app/Contents/man -name evim.1 -delete
-> +    find $out/Applications/MacVim.app/Contents/man \( -name evim.1 -or -name eview.1 \) -delete
-> +    rm $out/Applications/MacVim.app/Contents/man/man1/mvim.1
-> +  ''
-> +  + optionalString stdenv.isAarch64 ''
-> +    # Resign the binary and set the linker-signed flag.
-> +    rcodesign sign --code-signature-flags linker-signed $exe
-
-Is there a reason not to use `autoSignDarwinBinariesHook` here?
+@NixOS/nixpkgs-merge-bot merge
