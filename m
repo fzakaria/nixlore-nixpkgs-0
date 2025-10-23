@@ -1,55 +1,56 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "XBagon" <xbagon@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gate: 0.53.0 -> 0.57.1
-Date: Thu, 23 Oct 2025 17:04:57 +0000
-Message-ID: <454966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gate: 0.53.0 -> 0.57.1
+Date: Thu, 23 Oct 2025 17:04:58 +0000
+Message-ID: <454966.patch.dc12b5912482@nixpkgs.nixlore.dev>
+In-Reply-To: <454966@nixpkgs.nixlore.dev>
+References: <454966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454966/commits/dc12b5912482e81f19ed5854f25437cdaef20f22
 X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/minekube/gate/compare/v0.53.0...v0.57.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ga/gate/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454966
-base-commit: 0e30ffe0ed303d330bfaf250e870b27b214cd3d4
+diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
+index 0bb69f91f75d..91fa29ed0e8c 100644
+--- a/pkgs/by-name/ga/gate/package.nix
++++ b/pkgs/by-name/ga/gate/package.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   pname = "gate";
+-  version = "0.53.0";
++  version = "0.57.1";
+ in
+ buildGoModule {
+   inherit pname version;
+@@ -15,16 +15,21 @@ buildGoModule {
+     owner = "minekube";
+     repo = "gate";
+     tag = "v${version}";
+-    hash = "sha256-wrvq2opwT4bbplUljasWmT+JF3/lS8AyzBSfyUB3nUw=";
++    hash = "sha256-G4kmXGiogl/W6SYVWZyQsQE+6YO5Yggk8K4rH+t9znE=";
+   };
+ 
+-  vendorHash = "sha256-0NcfuCZHR4QHbMNqc+ilPouie+9k7FqOG/JdNX8uO8c=";
++  vendorHash = "sha256-2ZRfvjIGUznHjn7KA20uzEpVbI7EByNUYu6xALJEUfo=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+   ];
+ 
++  # this test requires network access, therefore it should not be run
++  preCheck = ''
++    rm ./pkg/edition/bedrock/geyser/managed/download_test.go
++  '';
++
+   excludedPackages = [ ".web" ];
+ 
+   meta = {
