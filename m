@@ -1,31 +1,46 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] harlequin: fix eval when textual-textarea doesn't have pythonRelaxDeps
-Date: Thu, 23 Oct 2025 21:03:42 +0000
-Message-ID: <455024.patch.53c2ede33d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.textual-textarea: 0.16.0 -> 0.17.1
+Date: Thu, 23 Oct 2025 21:03:43 +0000
+Message-ID: <455024.patch.b9fe891b60c6@nixpkgs.nixlore.dev>
 In-Reply-To: <455024@nixpkgs.nixlore.dev>
 References: <455024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455024/commits/53c2ede33d81afc18f538b125b130c40ea266f1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455024/commits/b9fe891b60c61f49c3ab630ac9288cb0e715bbc5
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/harlequin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/textual-textarea/default.nix            | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index b12abb6b7a03..186fa4ae2c04 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -28,7 +28,7 @@ let
-       });
+diff --git a/pkgs/development/python-modules/textual-textarea/default.nix b/pkgs/development/python-modules/textual-textarea/default.nix
+index 89638f9586b6..8ab356d467ef 100644
+--- a/pkgs/development/python-modules/textual-textarea/default.nix
++++ b/pkgs/development/python-modules/textual-textarea/default.nix
+@@ -20,21 +20,18 @@
  
-       textual-textarea = super.textual-textarea.overridePythonAttrs (old: {
--        pythonRelaxDeps = old.pythonRelaxDeps ++ [ "textual" ];
-+        pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "textual" ];
-       });
-     };
+ buildPythonPackage rec {
+   pname = "textual-textarea";
+-  version = "0.16.0";
++  version = "0.17.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tconbeer";
+     repo = "textual-textarea";
+     tag = "v${version}";
+-    hash = "sha256-AIt3UqfZbJBgAACxJHElhvAsJWk9I6zjdeRjBtI/FiA=";
++    hash = "sha256-E6Yw/NRjfrdCeERgM0jdjfmG9zL2GhY2qAWUB1XwFic=";
    };
+ 
+   build-system = [ hatchling ];
+ 
+-  pythonRelaxDeps = [
+-    "tree-sitter-sql"
+-  ];
+   dependencies = [
+     pyperclip
+     textual
