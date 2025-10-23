@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [staging-next] Qt 6.10
-Date: Thu, 23 Oct 2025 15:10:55 +0000
-Message-ID: <449572.c3437546078@nixpkgs.nixlore.dev>
-In-Reply-To: <449572@nixpkgs.nixlore.dev>
-References: <449572@nixpkgs.nixlore.dev>
+Subject: Re: Nixos no longer boots since kernel 6.17
+Date: Thu, 23 Oct 2025 16:38:32 +0000
+Message-ID: <449939.c3438011819@nixpkgs.nixlore.dev>
+In-Reply-To: <449939@nixpkgs.nixlore.dev>
+References: <449939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449572#issuecomment-3437546078
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3438011819
+X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @romildo: interested in lxqt regressions? https://hydra.nixos.org/eval/1819581?filter=lxqt
-
-Fixed in https://github.com/NixOS/nixpkgs/pull/454500
+Still not working with latest nixos-unstable and 6.17.5
