@@ -1,27 +1,34 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: disable enableDefaultPie when !hasSharedLibraries
-Date: Thu, 23 Oct 2025 13:43:29 +0000
-Message-ID: <452791.c3437095508@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 13:52:58 +0000
+Message-ID: <452791.r3370077484@nixpkgs.nixlore.dev>
 In-Reply-To: <452791@nixpkgs.nixlore.dev>
 References: <452791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452791#issuecomment-3437095508
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452791#pullrequestreview-3370077484
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That matches what I'm seeing. `x86_64-linux`'s `pkgsStatic` can still produce shared libraries + pie, but we ask it to default to static.
+Approved.
 
-`x86_64-linux`'s `pkgsCross.riscv64-embedded` can't do shared libraries with PIE at all and having passed enable-default-pie at configure time gets us a compiler that doesn't work.
+Basically it seems wrong that we set `!hasSharedLibraries` when `isStatic`. `lib/systems/default.nix` says:
 
-Sample failure:
-
+```nix
+        # The difference between `isStatic` and `hasSharedLibraries` is mainly the
+        # addition of the `staticMarker` (see make-derivation.nix).  Some
+        # platforms, like embedded machines without a libc (e.g. arm-none-eabi)
+        # don't support dynamic linking, but don't get the `staticMarker`.
+        # `pkgsStatic` sets `isStatic=true`, so `pkgsStatic.hostPlatform` always
+        # has the `staticMarker`.
 ```
- 106   │ configure:3252: checking whether the C compiler works
- 107   │ configure:3274: riscv64-none-elf-gcc    conftest.c  >&5
- 108   │ /nix/store/ackn6biybagdqkir2jgx1yhc87l5glh3-riscv64-none-elf-binutils-2.44/bin/riscv64-none-elf-ld: -pie not supported
-```
 
-I don't like that this PR turns this off for cases where it was fine; I'm not sure what would be a better test.
+so perhaps that is intentional, and we shouldn’t even imagine the idea of dynamic executables on an `isStatic` platform. But I prefer to think of `pkgsStatic` as setting a default, instead, in the same way that we can build static libraries in the main package set; I suppose the disadvantage is that dependencies might “creep in” accidentally, though without a dynamic libc that seems unlikely. Not sure if Alyssa has opinions.
+
+Anyway, I think this is fine, and if we want to keep passing this to `pkgsStatic`, we should adjust the definition of `hasSharedLibraries` instead.
+
+Can I nerd‐snipe you into trying to adjust `-static` to `-static-pie` in `pkgs/stdenv/adapters.nix` next? 😆
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
