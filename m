@@ -1,56 +1,15 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php82Extensions.dom: fix build with libxml 2.15.0
-Date: Thu, 23 Oct 2025 12:36:43 +0000
-Message-ID: <454879.patch.1f6186dd9ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <454879@nixpkgs.nixlore.dev>
-References: <454879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vital: cleanup, add desktop item, add maintainer l1npengtul
+Date: Thu, 23 Oct 2025 12:36:51 +0000
+Message-ID: <454877.c3436701622@nixpkgs.nixlore.dev>
+In-Reply-To: <454877@nixpkgs.nixlore.dev>
+References: <454877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454879/commits/1f6186dd9ad4b8836553db163e25ae6ffe39a10f
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454877#issuecomment-3436701622
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 2e3fe3d68310..fd753977bf87 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -447,14 +447,25 @@ lib.makeScope pkgs.newScope (
-               configureFlags = [
-                 "--enable-dom"
-               ];
--              patches = lib.optionals (lib.versionAtLeast php.version "8.4") [
--                # Fix build of ext-dom.
--                # https://github.com/php/php-src/pull/20023 (will be part of 8.4.14)
--                (fetchpatch {
--                  url = "https://github.com/php/php-src/commit/4fe040290da2822c70d3b60d30a2c1256264735d.patch";
--                  hash = "sha256-hCs59X5gCApXMjU9dKEtgdTJBHYq3BcKr9tlQjRCTIA=";
--                })
--              ];
-+              patches =
-+                lib.optionals (lib.versionAtLeast php.version "8.4") [
-+                  # Fix build of ext-dom.
-+                  # https://github.com/php/php-src/pull/20023 (will be part of 8.4.14)
-+                  (fetchpatch {
-+                    url = "https://github.com/php/php-src/commit/4fe040290da2822c70d3b60d30a2c1256264735d.patch";
-+                    hash = "sha256-hCs59X5gCApXMjU9dKEtgdTJBHYq3BcKr9tlQjRCTIA=";
-+                  })
-+                ]
-+                ++ lib.optionals (lib.versionOlder php.version "8.3") [
-+                  # Fix gh10234 test with libxml 2.15.0
-+                  (fetchpatch {
-+                    url = "https://github.com/php/php-src/commit/d6e70e705323a50b616ffee9402245ab97de3e4e.patch";
-+                    hash = "sha256-Axu09l3uQ83qe30aDsR+Bt29cJiF4mLknwDyQf94vic=";
-+                    includes = [
-+                      "ext/dom/tests/gh10234.phpt"
-+                    ];
-+                  })
-+                ];
-             }
-             {
-               name = "enchant";
+@lortane I see you have made a previous PR that does essentially the same things that this PR does. Would you also be interested in becoming a maintainer?
