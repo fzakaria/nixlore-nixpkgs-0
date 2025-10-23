@@ -1,27 +1,57 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixbit: init at 0.1.5, nixos/nixbit: init module
-Date: Thu, 23 Oct 2025 13:22:16 +0000
-Message-ID: <454801.rc2455121499@nixpkgs.nixlore.dev>
-In-Reply-To: <454801.rc2454581623@nixpkgs.nixlore.dev>
-References: <454801@nixpkgs.nixlore.dev> <454801.rc2454581623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.03.2_=E2=86=92_8.04.00?=
+Date: Thu, 23 Oct 2025 13:23:00 +0000
+Message-ID: <454641.r3369894210@nixpkgs.nixlore.dev>
+In-Reply-To: <454641@nixpkgs.nixlore.dev>
+References: <454641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454801#discussion_r2455121499
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454641#pullrequestreview-3369894210
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixbit/package.nix b/pkgs/by-name/ni/nixbit/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A KDE Plasma application to update your nixos system from a git repository";
-> +    homepage = "https://github.com/pbek/nixbit";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ pbek ];
-> +    platforms = platforms.linux;
-> +    mainProgram = "nixbit";
+small nit, otherwise lgtm
 
-Thank you.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454641`
+Commit: `c507a7a37ef1536d5a09ce31347abb8e6d591137`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- coq_8_7
+- coq_8_8
+- coq_8_9
+
+  :white_check_mark: 7 packages built:
+
+- haxe_4_0
+- hol_light
+- ledit
+- nixpkgs-manual
+- ocamlPackages.camlp5
+- orpie
+- prooftree
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- coq_8_7
+- coq_8_8
+- coq_8_9
+- haxe_4_0
+- hol_light
+- ledit
+- nixpkgs-manual
+- ocamlPackages.camlp5
+- orpie
+- prooftree
