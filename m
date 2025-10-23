@@ -1,15 +1,15 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Thu, 23 Oct 2025 16:38:32 +0000
-Message-ID: <449939.c3438011819@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.livekit-protocol: 1.0.6 -> 1.0.8
+Date: Thu, 23 Oct 2025 17:29:04 +0000
+Message-ID: <449936.merged.1761240544@nixpkgs.nixlore.dev>
+In-Reply-To: <449936@nixpkgs.nixlore.dev>
+References: <449936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3438011819
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449936
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still not working with latest nixos-unstable and 6.17.5
+Merged into master as cb52d447283ef768ad3ca209864c58a02aa720ee.
