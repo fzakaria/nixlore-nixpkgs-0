@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-awscrt: 0.28.2 -> 0.28.4
-Date: Thu, 23 Oct 2025 17:36:51 +0000
-Message-ID: <454977.patch.094789b951ac@nixpkgs.nixlore.dev>
-In-Reply-To: <454977@nixpkgs.nixlore.dev>
-References: <454977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.25.0 -> 1.25.1
+Date: Thu, 23 Oct 2025 17:37:56 +0000
+Message-ID: <454967.merged.1761241076@nixpkgs.nixlore.dev>
+In-Reply-To: <454967@nixpkgs.nixlore.dev>
+References: <454967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454977/commits/094789b951ac22cd1af536b7b9783fd04652aebd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454967
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index 22f329b3afac..69dbecefa95e 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "types-awscrt";
--  version = "0.28.2";
-+  version = "0.28.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
--    hash = "sha256-Q0m2/Hsc2cnreCcB+yE4dduJqxeBIZwOlH3XxNnc1l4=";
-+    hash = "sha256-FZKdqEgC8nAZ7o5EhPscEC4fbUzyLrSGiMNKWobQLrY=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as ab8100a135fe3e7f14c3c8b45c97a413a252a22c.
