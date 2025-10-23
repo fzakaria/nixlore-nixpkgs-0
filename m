@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyomo: 6.9.4 -> 6.9.5
-Date: Thu, 23 Oct 2025 13:43:44 +0000
-Message-ID: <454906.patch.6d58236faa30@nixpkgs.nixlore.dev>
-In-Reply-To: <454906@nixpkgs.nixlore.dev>
-References: <454906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: fix build
+Date: Thu, 23 Oct 2025 13:44:37 +0000
+Message-ID: <454876.rc2455196336@nixpkgs.nixlore.dev>
+In-Reply-To: <454876.patch.3fdfbf7a4770@nixpkgs.nixlore.dev>
+References: <454876@nixpkgs.nixlore.dev> <454876.patch.3fdfbf7a4770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454906/commits/6d58236faa30567283d997417e2e3bc11444a6a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454876#discussion_r2455196336
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyomo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+> @@ -97,7 +97,10 @@ buildPythonPackage rec {
+>      "tests/"
+>    ];
+>  
+> -  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+> +  disabledTestPaths = [
+> +    "tests/api_test.py::BackendsTest::test_no_backend_warning_on_cpu_if_platform_specified"
 
-diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
-index 469c667942cb..a02778e42f56 100644
---- a/pkgs/development/python-modules/pyomo/default.nix
-+++ b/pkgs/development/python-modules/pyomo/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyomo";
--  version = "6.9.4";
-+  version = "6.9.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     repo = "pyomo";
-     owner = "pyomo";
-     tag = version;
--    hash = "sha256-iH6vxxA/CdPCXqiw3BUmhUwhS2hfwaJy5jIic4id0Jw=";
-+    hash = "sha256-DHA/OukSK1p65imJEZg7hbErJGL7aQiDbW4vUUuSEko=";
-   };
- 
-   build-system = [
+This is not the correct syntax for skipping a test.
+You can either add `"tests/api_test.py"` to `disabledTestPaths` if all tests in this file fail, or, add `test_no_backend_warning_on_cpu_if_platform_specified` to `disabledTests` to skip this very test.
+
+Also, please add a comment above the line explaining why skipping this test is necessary.
+You may also add the error message.
