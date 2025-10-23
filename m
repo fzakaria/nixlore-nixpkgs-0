@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/facter: add boot and storage detection
-Date: Thu, 23 Oct 2025 10:48:30 +0000
-Message-ID: <454847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/facter: add boot and storage detection
+Date: Thu, 23 Oct 2025 10:48:31 +0000
+Message-ID: <454847.patch.cb883c36e3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <454847@nixpkgs.nixlore.dev>
+References: <454847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454847/commits/cb883c36e3ee6551fa2b67c481a58d1186e83c38
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,51 +14,96 @@ Content-Transfer-Encoding: 8bit
 
 This adds automatic kernel module detection for boot-critical hardware:
 
-- disk.nix: Detects and loads kernel modules for storage controllers Auto-detects modules for: disk controllers, storage controllers, and FireWire controllers (for FireWire-attached disks). Modules are automatically added to boot.initrd.availableKernelModules.
+- disk.nix: Detects and loads kernel modules for storage controllers
+  Auto-detects modules for: disk controllers, storage controllers,
+  and FireWire controllers (for FireWire-attached disks).
+  Modules are automatically added to boot.initrd.availableKernelModules.
 
-- keyboard.nix: Detects USB controller drivers for keyboard support Ensures USB HID drivers are loaded in initrd for keyboard access during boot (critical for LUKS password entry, etc.).
+- keyboard.nix: Detects USB controller drivers for keyboard support
+  Ensures USB HID drivers are loaded in initrd for keyboard access
+  during boot (critical for LUKS password entry, etc.).
 
 Follow up to #454237.
 Part of incremental upstreaming from nixos-facter-modules.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/hardware/facter/default.nix  |  2 ++
+ nixos/modules/hardware/facter/disk.nix     | 28 ++++++++++++++++++++++
+ nixos/modules/hardware/facter/keyboard.nix | 21 ++++++++++++++++
+ 3 files changed, 51 insertions(+)
+ create mode 100644 nixos/modules/hardware/facter/disk.nix
+ create mode 100644 nixos/modules/hardware/facter/keyboard.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454847
-base-commit: 368ed53d31e34116ab05052446481c16e1bd95ff
+diff --git a/nixos/modules/hardware/facter/default.nix b/nixos/modules/hardware/facter/default.nix
+index 471bee49b95b..324471b16e70 100644
+--- a/nixos/modules/hardware/facter/default.nix
++++ b/nixos/modules/hardware/facter/default.nix
+@@ -5,6 +5,8 @@
+ }:
+ {
+   imports = [
++    ./disk.nix
++    ./keyboard.nix
+     ./system.nix
+   ];
+ 
+diff --git a/nixos/modules/hardware/facter/disk.nix b/nixos/modules/hardware/facter/disk.nix
+new file mode 100644
+index 000000000000..4bb76f16366d
+--- /dev/null
++++ b/nixos/modules/hardware/facter/disk.nix
+@@ -0,0 +1,28 @@
++{ lib, config, ... }:
++let
++  facterLib = import ./lib.nix lib;
++
++  inherit (config.hardware.facter) report;
++in
++{
++  options.hardware.facter.detected.boot.disk.kernelModules = lib.mkOption {
++    type = lib.types.listOf lib.types.str;
++    default = lib.uniqueStrings (
++      facterLib.collectDrivers (
++        # A disk might be attached.
++        (report.hardware.firewire_controller or [ ])
++        # definitely important
++        ++ (report.hardware.disk or [ ])
++        ++ (report.hardware.storage_controller or [ ])
++      )
++    );
++    defaultText = "hardware dependent";
++    description = ''
++      List of kernel modules that are needed to access the disk.
++    '';
++  };
++
++  config = {
++    boot.initrd.availableKernelModules = config.hardware.facter.detected.boot.disk.kernelModules;
++  };
++}
+diff --git a/nixos/modules/hardware/facter/keyboard.nix b/nixos/modules/hardware/facter/keyboard.nix
+new file mode 100644
+index 000000000000..d19e17cd6901
+--- /dev/null
++++ b/nixos/modules/hardware/facter/keyboard.nix
+@@ -0,0 +1,21 @@
++{ lib, config, ... }:
++let
++  facterLib = import ./lib.nix lib;
++
++  inherit (config.hardware.facter) report;
++in
++{
++  options.hardware.facter.detected.boot.keyboard.kernelModules = lib.mkOption {
++    type = lib.types.listOf lib.types.str;
++    default = lib.uniqueStrings (facterLib.collectDrivers (report.hardware.usb_controller or [ ]));
++    defaultText = "hardware dependent";
++    example = [ "usbhid" ];
++    description = ''
++      List of kernel modules to include in the initrd to support the keyboard.
++    '';
++  };
++
++  config = {
++    boot.initrd.availableKernelModules = config.hardware.facter.detected.boot.keyboard.kernelModules;
++  };
++}
