@@ -1,27 +1,51 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-lts: fix check failure
-Date: Thu, 23 Oct 2025 15:45:30 +0000
-Message-ID: <454941.rc2455693964@nixpkgs.nixlore.dev>
-In-Reply-To: <454941.r3370676645@nixpkgs.nixlore.dev>
-References: <454941@nixpkgs.nixlore.dev> <454941.r3370676645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.23 -> 0.0.1-alpha.24
+Date: Thu, 23 Oct 2025 15:45:52 +0000
+Message-ID: <454931.c3437744496@nixpkgs.nixlore.dev>
+In-Reply-To: <454931@nixpkgs.nixlore.dev>
+References: <454931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454941#discussion_r2455693964
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454931#issuecomment-3437744496
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-> @@ -8,4 +8,8 @@ import ./generic.nix {
->      "--override-filename"
->      "pkgs/by-name/fo/forgejo/lts.nix"
->    ];
-> +  patches = [
-> +    # fix ipv6 url in tests, remove > 11.0.6
-> +    ./0d9a8e3fa2cf9228290ed1a9a5767e6ba204edd7.patch
-> +  ];
+## `nixpkgs-review` result
 
-Personally I would move this into `generic.nix`, as we already use a version conditional there, and it's less noisy when having to undo this again with the upcoming 11.0.7.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-But I can see how this argument can go in both directions. Not blocking.
+Command: `nixpkgs-review pr 454931`
+Commit: [`7eebd4369e1947832394a78044bc170eee5e96e0`](https://github.com/NixOS/nixpkgs/commit/7eebd4369e1947832394a78044bc170eee5e96e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7eebd4369e1947832394a78044bc170eee5e96e0..pull/454931/head))
+Merge: [`b8ddd9f7ab0d9dabceb9d08c4513158856107dc0`](https://github.com/NixOS/nixpkgs/commit/b8ddd9f7ab0d9dabceb9d08c4513158856107dc0)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752603909
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ty
