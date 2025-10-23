@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msgpack-tools: Fix build
-Date: Thu, 23 Oct 2025 15:53:32 +0000
-Message-ID: <454597.c3437781643@nixpkgs.nixlore.dev>
-In-Reply-To: <454597@nixpkgs.nixlore.dev>
-References: <454597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pymitsubishi: 0.3.0 -> 0.4.0, home-assistant-custom-components.mitsubishi: 0.2.0 -> 0.4.0
+Date: Thu, 23 Oct 2025 15:53:56 +0000
+Message-ID: <454836.c3437784554@nixpkgs.nixlore.dev>
+In-Reply-To: <454836@nixpkgs.nixlore.dev>
+References: <454836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454597#issuecomment-3437781643
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454836#issuecomment-3437784554
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,34 +16,50 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454597`
+Command: `nixpkgs-review pr 454836`
+Commit: [`727e8a98d0702a93c0d9bbc62172042955855584`](https://github.com/NixOS/nixpkgs/commit/727e8a98d0702a93c0d9bbc62172042955855584) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/727e8a98d0702a93c0d9bbc62172042955855584..pull/454836/head))
+Merge: [`f528b5845582be27986f363016b066bdef2dae45`](https://github.com/NixOS/nixpkgs/commit/f528b5845582be27986f363016b066bdef2dae45)
 
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/18754079604
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752611632
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- msgpack-tools
+- home-assistant-custom-components.mitsubishi
+- python312Packages.pymitsubishi
+- python312Packages.pymitsubishi.dist
+- python313Packages.pymitsubishi
+- python313Packages.pymitsubishi.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- msgpack-tools
+- home-assistant-custom-components.mitsubishi
+- python312Packages.pymitsubishi
+- python312Packages.pymitsubishi.dist
+- python313Packages.pymitsubishi
+- python313Packages.pymitsubishi.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- msgpack-tools
+- python312Packages.pymitsubishi
+- python312Packages.pymitsubishi.dist
+- python313Packages.pymitsubishi
+- python313Packages.pymitsubishi.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- msgpack-tools
+- python312Packages.pymitsubishi
+- python312Packages.pymitsubishi.dist
+- python313Packages.pymitsubishi
+- python313Packages.pymitsubishi.dist
