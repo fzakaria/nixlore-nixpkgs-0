@@ -1,44 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] expat: 2.7.1 -> 2.7.2
-Date: Thu, 23 Oct 2025 12:12:22 +0000
-Message-ID: <454871.patch.929e42415749@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] libssh: 0.11.2 -> 0.11.3
+Date: Thu, 23 Oct 2025 12:12:23 +0000
+Message-ID: <454871.patch.6abb118cfa9d@nixpkgs.nixlore.dev>
 In-Reply-To: <454871@nixpkgs.nixlore.dev>
 References: <454871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/929e42415749878f2a0c6d796e5fb2c964bddc1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454871/commits/6abb118cfa9df2ba63ed3974455dce4ae9b54fec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libexpat/libexpat/blob/R_2_7_2/expat/Changes
-
-Fixes: CVE-2025-59375
-(cherry picked from commit 80b18f9a53047da5e85f0bc816516a4b2c62aef5)
+(cherry picked from commit e3bf0d65e8177dcc1686d8c91adf8dc2b7a29ff9)
 ---
- pkgs/by-name/ex/expat/package.nix | 4 ++--
+ pkgs/by-name/li/libssh/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index e8ead2467c64..ba5a46d034f8 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
+diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
+index ed4aedfd2965..99b19b71e871 100644
+--- a/pkgs/by-name/li/libssh/package.nix
++++ b/pkgs/by-name/li/libssh/package.nix
+@@ -16,11 +16,11 @@
  
- let
--  version = "2.7.1";
-+  version = "2.7.2";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-NUVSVEuPmQEuUGL31XDsd/FLQSo/9cfY0NrmLA0hfDA=";
-+    hash = "sha256-Ibd4s07IN8KsKFrvNA+ftfoGOoEbIepNJBKpcCyImVw=";
+ stdenv.mkDerivation rec {
+   pname = "libssh";
+-  version = "0.11.2";
++  version = "0.11.3";
+ 
+   src = fetchurl {
+     url = "https://www.libssh.org/files/${lib.versions.majorMinor version}/libssh-${version}.tar.xz";
+-    hash = "sha256-aVKfwY9bYB8Lrw5aRQGivCbfXi8Rb1+PB/Gfr6ptBOc=";
++    hash = "sha256-fYoTYbsJTsP1EZZOeKWk26aJtZhuESr6vk9NDWxhJcM=";
    };
  
-   strictDeps = true;
+   outputs = [
