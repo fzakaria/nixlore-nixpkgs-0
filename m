@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme: 25.10.14 -> 25.10.17.2
-Date: Thu, 23 Oct 2025 07:23:39 +0000
-Message-ID: <454803.patch.cc4a6e2f84d4@nixpkgs.nixlore.dev>
-In-Reply-To: <454803@nixpkgs.nixlore.dev>
-References: <454803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mmctl: 10.5.11 -> 10.5.12
+Date: Thu, 23 Oct 2025 07:24:13 +0000
+Message-ID: <454804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454803/commits/cc4a6e2f84d4562484036fdb70822c4a796eebee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #453257.
 
-diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
-index efe9fa722c65..0e597a783999 100644
---- a/pkgs/data/icons/numix-icon-theme/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme";
--  version = "25.10.14";
-+  version = "25.10.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = "numix-icon-theme";
-     rev = version;
--    sha256 = "sha256-g+6tinHNGodnsQBxlFCNJ05vSqu7YlaT9khUjqVqIjk=";
-+    sha256 = "sha256-0s35a7GkjNL/DNEJI/A2TfI+FawvpKn/HY46tqXKbcY=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/454804
+base-commit: 993f818ca123a52ec76a851987cfa9c772a379bd
