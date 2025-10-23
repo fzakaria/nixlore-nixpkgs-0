@@ -1,18 +1,32 @@
-From: "Sewer56" <Sewer56@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dolphin-emu
-Date: Thu, 23 Oct 2025 11:48:34 +0000
-Message-ID: <454802.c3436514043@nixpkgs.nixlore.dev>
-In-Reply-To: <454802@nixpkgs.nixlore.dev>
-References: <454802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macvim: 179 -> 181
+Date: Thu, 23 Oct 2025 11:48:42 +0000
+Message-ID: <454837.rc2454856392@nixpkgs.nixlore.dev>
+In-Reply-To: <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
+References: <454837@nixpkgs.nixlore.dev> <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454802#issuecomment-3436514043
-X-GitHub-Login: Sewer56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837#discussion_r2454856392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems this also affects `pcsx2`, possibly some other Qt applications too.
-Exact same cause, so might aswell tag @0david0mp @hrdinka @govanify @matteopacini .
+> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+> @@ -149,9 +170,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    postConfigure = ''
+>      substituteInPlace src/auto/config.mk \
+> -      --replace " -L${stdenv.cc.libc}/lib" "" \
+> -      --replace " -L${darwin.libunwind}/lib" "" \
+> -      --replace " -L${libiconv}/lib" ""
+> +      --replace-warn " -L${stdenv.cc.libc}/lib" "" \
+> +      --replace-warn " -L${darwin.libunwind}/lib" "" \
+> +      --replace-warn " -L${libiconv}/lib" ""
 
-Whatever winds up being the solution here, will be the solution there.
+```suggestion
+      --replace-fail " -L${stdenv.cc.libc}/lib" "" \
+      --replace-fail " -L${darwin.libunwind}/lib" "" \
+      --replace-fail " -L${libiconv}/lib" ""
+```
+we probably want to fail to build if anything about this changes
