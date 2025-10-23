@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermaid-cli: 11.6.0 -> 11.12.0
-Date: Thu, 23 Oct 2025 15:06:53 +0000
-Message-ID: <453200.c3437527643@nixpkgs.nixlore.dev>
-In-Reply-To: <453200@nixpkgs.nixlore.dev>
-References: <453200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: 16.4.0 -> 16.23.1
+Date: Thu, 23 Oct 2025 15:07:40 +0000
+Message-ID: <453235.c3437531414@nixpkgs.nixlore.dev>
+In-Reply-To: <453235@nixpkgs.nixlore.dev>
+References: <453235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453200#issuecomment-3437527643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453235#issuecomment-3437531414
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
