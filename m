@@ -1,60 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyperglot: init at 0.7.3
-Date: Thu, 23 Oct 2025 12:50:25 +0000
-Message-ID: <444808.c3436753706@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 12:51:41 +0000
+Message-ID: <444808.r3369787775@nixpkgs.nixlore.dev>
 In-Reply-To: <444808@nixpkgs.nixlore.dev>
 References: <444808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444808#issuecomment-3436753706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444808#pullrequestreview-3369787775
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444808`
-Commit: `c4d68593f42683615c9a0b5215dd3f7c1c734fca`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- hyperglot (python313Packages.hyperglot)
-- hyperglot.dist (python313Packages.hyperglot.dist)
-- python312Packages.hyperglot
-- python312Packages.hyperglot.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- hyperglot (python313Packages.hyperglot)
-- hyperglot.dist (python313Packages.hyperglot.dist)
-- python312Packages.hyperglot
-- python312Packages.hyperglot.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- hyperglot (python313Packages.hyperglot)
-- hyperglot.dist (python313Packages.hyperglot.dist)
-- python312Packages.hyperglot
-- python312Packages.hyperglot.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- hyperglot (python313Packages.hyperglot)
-- hyperglot.dist (python313Packages.hyperglot.dist)
-- python312Packages.hyperglot
-- python312Packages.hyperglot.dist
+Fails at runtime on my system:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-444808]$ ./results/hyperglot-x86_64-linux/bin/hyperglot --version
+Traceback (most recent call last):
+  File "/nix/store/v5f2vk30gdj4js65a5n0k8krwddflrj9-hyperglot-0.7.3/bin/.hyperglot-wrapped", line 6, in <module>
+    from hyperglot.cli import cli
+  File "/nix/store/85w5y6w35hacsvk2lm8586fp1iv368rd-hyperglot-0.7.3/lib/python3.12/site-packages/hyperglot/__init__.py", line 137, in <module>
+    from hyperglot.languages import Languages
+  File "/nix/store/85w5y6w35hacsvk2lm8586fp1iv368rd-hyperglot-0.7.3/lib/python3.12/site-packages/hyperglot/languages.py", line 7, in <module>
+    from hyperglot.language import Language
+  File "/nix/store/85w5y6w35hacsvk2lm8586fp1iv368rd-hyperglot-0.7.3/lib/python3.12/site-packages/hyperglot/language.py", line 16, in <module>
+    from hyperglot.orthography import Orthography
+  File "/nix/store/85w5y6w35hacsvk2lm8586fp1iv368rd-hyperglot-0.7.3/lib/python3.12/site-packages/hyperglot/orthography.py", line 12, in <module>
+    from hyperglot.shaper import Shaper
+  File "/nix/store/85w5y6w35hacsvk2lm8586fp1iv368rd-hyperglot-0.7.3/lib/python3.12/site-packages/hyperglot/shaper.py", line 6, in <module>
+    import uharfbuzz as hb
+  File "/nix/store/vbxjn9ihmwciy0qp0g0s83237bdhv1il-python3.12-uharfbuzz-0.51.1/lib/python3.12/site-packages/uharfbuzz/__init__.py", line 6, in <module>
+    from ._harfbuzz import *
+ModuleNotFoundError: No module named 'uharfbuzz._harfbuzz'
+```
