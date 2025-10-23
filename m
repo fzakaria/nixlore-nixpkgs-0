@@ -1,25 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jart-jsoncpp: init at 0-unstable-2025-10-25
-Date: Thu, 23 Oct 2025 18:37:46 +0000
-Message-ID: <454770.c3438555803@nixpkgs.nixlore.dev>
-In-Reply-To: <454770@nixpkgs.nixlore.dev>
-References: <454770@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.wasi32.llvmPackages.libcxx is broken
+Date: Thu, 23 Oct 2025 18:39:57 +0000
+Message-ID: <454709.c3438565548@nixpkgs.nixlore.dev>
+In-Reply-To: <454709@nixpkgs.nixlore.dev>
+References: <454709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454770#issuecomment-3438555803
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454709#issuecomment-3438565548
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh i see double-conversion is a Google library.
-is it duplicated in the json.cpp codebase?
-
-Is there any modifications in your version that are different from upstream?
-Can I somehow configure cmake to use it if it's provided by the system instead?
-
-It already exists in nixpkgs
-https://search.nixos.org/packages?channel=25.05&show=double-conversion&query=double-conversion
-
-
-Last option would be to manually prune it from the lib folder and have the pkg-config point to the nixpkgs one instead.
+Has nobody fixed this yet? AFAIK it's just a matter of making sure the compiler package has the `hardeningUnsupportedFlags` passthru defined (and listing the flags in question). A compiler package not defining that implies that all flags are a-ok.
