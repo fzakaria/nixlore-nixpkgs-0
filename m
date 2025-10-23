@@ -1,37 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruiser: init at 5.7.1
-Date: Thu, 23 Oct 2025 15:42:28 +0000
-Message-ID: <454192.c3437726012@nixpkgs.nixlore.dev>
-In-Reply-To: <454192@nixpkgs.nixlore.dev>
-References: <454192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] darwin.apple-source-releases: 15.2 -> 15.6
+Date: Thu, 23 Oct 2025 15:44:10 +0000
+Message-ID: <454402.rc2455687706@nixpkgs.nixlore.dev>
+In-Reply-To: <454402.patch.f01a6b3deee6@nixpkgs.nixlore.dev>
+References: <454402@nixpkgs.nixlore.dev> <454402.patch.f01a6b3deee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454192#issuecomment-3437726012
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454402#discussion_r2455687706
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in
+> @@ -86,6 +87,79 @@ lsl_dep = declare_dependency(
+> [...]
+> +        'mach_o/Fixups.cpp',
+> +        'mach_o/FunctionStarts.cpp',
+> +        'mach_o/FunctionVariants.cpp',
+> +        'mach_o/GradedArchitectures.cpp',
+> +        'mach_o/Header.cpp',
+> +        'mach_o/Image.cpp',
+> +        'mach_o/Instructions.cpp',
+> +        # 'mach_o/LinkerOptimizationHints.cpp',
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 454192`
-Commit: [`327ca27f23c00d3023a1dd837e5079ebcd78d494`](https://github.com/NixOS/nixpkgs/commit/327ca27f23c00d3023a1dd837e5079ebcd78d494) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/327ca27f23c00d3023a1dd837e5079ebcd78d494..pull/454192/head))
-Merge: [`626e028898368ce3a4308486f5f10aead3821c73`](https://github.com/NixOS/nixpkgs/commit/626e028898368ce3a4308486f5f10aead3821c73)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752644022
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cruiser
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cruiser
+Is there a reason for the omission here? I see `mach_o_writer/LinkerOptimizationHintsWriter.cpp` is still included.
