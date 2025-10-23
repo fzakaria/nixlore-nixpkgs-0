@@ -1,46 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: add krunkit to wrapped closure
-Date: Thu, 23 Oct 2025 16:22:05 +0000
-Message-ID: <454729.c3437934611@nixpkgs.nixlore.dev>
-In-Reply-To: <454729@nixpkgs.nixlore.dev>
-References: <454729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-lts: fix check failure
+Date: Thu, 23 Oct 2025 16:22:12 +0000
+Message-ID: <454941.rc2455883352@nixpkgs.nixlore.dev>
+In-Reply-To: <454941.rc2455659925@nixpkgs.nixlore.dev>
+References: <454941@nixpkgs.nixlore.dev> <454941.rc2455659925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454729#issuecomment-3437934611
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454941#discussion_r2455883352
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+> @@ -52,7 +53,7 @@ let
+>      '';
+>    };
+>  in
+> -buildGoModule rec {
+> +buildGoModule (finalAttrs: {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The only thing you moved to `finalAttrs` is `tags`. There is much more work needed to make proper use of the `finalAttrs` pattern.
 
-Command: `nixpkgs-review pr 454729`
-Commit: [`9288b02819144c668dc26e9d9329beaa2d51eb65`](https://github.com/NixOS/nixpkgs/commit/9288b02819144c668dc26e9d9329beaa2d51eb65) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9288b02819144c668dc26e9d9329beaa2d51eb65..pull/454729/head))
-Merge: [`cc11986f0cd3c4c62c25104a862bdeeca80ebd4c`](https://github.com/NixOS/nixpkgs/commit/cc11986f0cd3c4c62c25104a862bdeeca80ebd4c)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752618500
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 13 packages built:
-
-- ansible-builder (python313Packages.ansible-builder)
-- ansible-builder.dist (python313Packages.ansible-builder.dist)
-- ansible-navigator
-- ansible-navigator.dist
-- out-of-tree
-- podman
-- podman-desktop
-- podman.man
-- python312Packages.ansible-builder
-- python312Packages.ansible-builder.dist
-- ramalama
-- ramalama.dist
-- sh4d0wup
+`overrideAttrs` won't apply to the `frontend`, nor `src`, nor `data-compressed`, nor `version`.
