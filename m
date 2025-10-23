@@ -1,76 +1,40 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wgpu-native: 25.0.2.2 -> 27.0.2.0
-Date: Thu, 23 Oct 2025 21:14:21 +0000
-Message-ID: <455027.patch.bbd882103734@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wgpu-py: 0.25.0 -> 0.26.0
+Date: Thu, 23 Oct 2025 21:14:22 +0000
+Message-ID: <455027.patch.00338fa51ed6@nixpkgs.nixlore.dev>
 In-Reply-To: <455027@nixpkgs.nixlore.dev>
 References: <455027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455027/commits/bbd882103734bb55feb8358db243b24d73a78898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455027/commits/00338fa51ed66f8390ac49751b00cf18abe03beb
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gfx-rs/wgpu-native/compare/v25.0.2.2...v27.0.2.0
+https://github.com/pygfx/wgpu-py/blob/v0.26.0/CHANGELOG.md
 ---
- pkgs/by-name/wg/wgpu-native/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/wgpu-py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wg/wgpu-native/package.nix b/pkgs/by-name/wg/wgpu-native/package.nix
-index 6a1b1fbacbaf..0ac8d12ce6ed 100644
---- a/pkgs/by-name/wg/wgpu-native/package.nix
-+++ b/pkgs/by-name/wg/wgpu-native/package.nix
-@@ -9,15 +9,15 @@
-   callPackage,
+diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+index a00c2e7f8ab8..affdc5361208 100644
+--- a/pkgs/development/python-modules/wgpu-py/default.nix
++++ b/pkgs/development/python-modules/wgpu-py/default.nix
+@@ -39,14 +39,14 @@
  }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wgpu-native";
--  version = "25.0.2.2";
-+  version = "27.0.2.0";
+ buildPythonPackage rec {
+   pname = "wgpu-py";
+-  version = "0.25.0";
++  version = "0.26.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "gfx-rs";
-     repo = "wgpu-native";
--    tag = "v${version}";
--    hash = "sha256-ihA1pfTW6EHpihL4IUv7YTsU1SLkxEM6wUDr7NiHmLc=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sJEDCt8DTP6FjtbROVCZVD0we0OA07wjkiLnXoQfTuc=";
-     fetchSubmodules = true;
+     owner = "pygfx";
+     repo = "wgpu-py";
+     tag = "v${version}";
+-    hash = "sha256-TErwgzujuHafvSiNpfmga9GQtvGFFkDjBqe8eX/dlP8=";
++    hash = "sha256-TaWrodP1KtCLIKi+NOnq2U7CLGVEhnlJilD6Txt7vgo=";
    };
  
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-     "dev"
-   ];
- 
--  cargoHash = "sha256-8Axm9gIX6yW0ScV5SjB6AWlmlIeGuQYonWsGwcIH2os=";
-+  cargoHash = "sha256-ZQiX7IZsbjlDzRNlYgpRnLfCKGAYnSwvACRMNkZPjbE=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
-@@ -37,6 +37,8 @@ rustPlatform.buildRustPackage rec {
-     vulkan-loader
-   ];
- 
-+  env.WGPU_NATIVE_VERSION = finalAttrs.version;
-+
-   postInstall = ''
-     rm $out/lib/libwgpu_native.a
-     install -Dm644 ./ffi/wgpu.h -t $dev/include/webgpu
-@@ -46,7 +48,7 @@ rustPlatform.buildRustPackage rec {
-   passthru = {
-     updateScript = nix-update-script { };
-     examples = callPackage ./examples.nix {
--      inherit version src;
-+      inherit (finalAttrs) version src;
-     };
-   };
- 
-@@ -59,4 +61,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     maintainers = with lib.maintainers; [ niklaskorz ];
-   };
--}
-+})
+   postPatch =
