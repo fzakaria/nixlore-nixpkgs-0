@@ -1,33 +1,17 @@
-From: "redbeardymcgee" <redbeardymcgee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/sunshine: bugs and settings limitations
-Date: Mon, 20 Oct 2025 13:06:58 +0000
-Message-ID: <433058.c3421992526@nixpkgs.nixlore.dev>
-In-Reply-To: <433058@nixpkgs.nixlore.dev>
-References: <433058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.mitmproxy: test mitmproxy2swagger
+Date: Thu, 23 Oct 2025 19:16:54 +0000
+Message-ID: <433299.c3438723206@nixpkgs.nixlore.dev>
+In-Reply-To: <433299@nixpkgs.nixlore.dev>
+References: <433299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433058#issuecomment-3421992526
-X-GitHub-Login: redbeardymcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433299#issuecomment-3438723206
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears to be very difficult to get valid `do` commands in my configuration. The following fails to execute.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```json
-{
-  "do": "${wayDisplaysBin} -s mode 'ASUSTek COMPUTER INC VG27AQ3A T6LMAV005817' 1920 1080 120",
-  "undo": "${wayDisplaysBin} -s mode 'ASUSTek COMPUTER INC VG27AQ3A T6LMAV005817' 2560 1440 180"
-}
-```
-
-But this modification runs fine.
-
-```json
-{
-  "do": "sh -c \"${wayDisplaysBin} -d scale 'ASUSTek COMPUTER INC VG27AQ3A T6LMAV005817'\"",
-  "undo": "sh -c \"${wayDisplaysBin} -s scale 'ASUSTek COMPUTER INC VG27AQ3A T6LMAV005817' 1.5\""
-}
-```
-
-It is unclear what makes these behave differently.
+https://discourse.nixos.org/t/nix-ngi-team-update-july-august-2025/71199/1
