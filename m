@@ -1,30 +1,34 @@
 From: "Sav Tripodi" <sav@sanico.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] maintainers: add savtrip to beam team
-Date: Thu, 23 Oct 2025 07:25:24 +0000
-Message-ID: <454805.patch.f9ff37cdc3ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gum: add savtrip as maintainer
+Date: Thu, 23 Oct 2025 07:25:25 +0000
+Message-ID: <454805.patch.f19caec025a2@nixpkgs.nixlore.dev>
 In-Reply-To: <454805@nixpkgs.nixlore.dev>
 References: <454805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454805/commits/f9ff37cdc3ade4bc45f501af0e7f7520a9543f1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454805/commits/f19caec025a2b849442aae384f73705ebe1c72b1
 X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/gu/gum/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index f23ccf22f840..89fcb5dc007e 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -115,6 +115,7 @@ with lib.maintainers;
-       happysalada
-       minijackson
-       yurrriq
+diff --git a/pkgs/by-name/gu/gum/package.nix b/pkgs/by-name/gu/gum/package.nix
+index afbcd246a4af..20858d53c588 100644
+--- a/pkgs/by-name/gu/gum/package.nix
++++ b/pkgs/by-name/gu/gum/package.nix
+@@ -48,7 +48,10 @@ buildGoModule rec {
+     homepage = "https://github.com/charmbracelet/gum";
+     changelog = "https://github.com/charmbracelet/gum/releases/tag/v${version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ maaslalani ];
++    maintainers = with lib.maintainers; [
++      maaslalani
 +      savtrip
-     ];
-     github = "beam";
-     scope = "Maintain BEAM-related packages and modules.";
++    ];
+     mainProgram = "gum";
+   };
+ }
