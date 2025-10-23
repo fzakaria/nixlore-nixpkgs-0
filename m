@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: don't hardcode kubeadm, make it an overridable component
-Date: Thu, 23 Oct 2025 11:38:56 +0000
-Message-ID: <446317.merged.1761219536@nixpkgs.nixlore.dev>
-In-Reply-To: <446317@nixpkgs.nixlore.dev>
-References: <446317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec-firewall-bouncer: init module
+Date: Thu, 23 Oct 2025 16:06:10 +0000
+Message-ID: <446106.c3437850488@nixpkgs.nixlore.dev>
+In-Reply-To: <446106@nixpkgs.nixlore.dev>
+References: <446106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446317
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446106#issuecomment-3437850488
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c31e033fca3309fee19f44fd1a60f5256ad3e39.
+> Anything I can do to help move this along?
+
+I see nothing left to do code-wise, the only things left to advance this PR are mainly for people to review and then commit.
+
+I have personnally tested both managed and unmanaged `nftables` modes successfully, but I have not tested the managed `iptables` mode (however, it should work since it is similar to the managed nftables mode).
