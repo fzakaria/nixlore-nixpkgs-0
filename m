@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-udev-rules: drop
-Date: Wed, 22 Oct 2025 23:52:46 +0000
-Message-ID: <454366.c3434585174@nixpkgs.nixlore.dev>
-In-Reply-To: <454366@nixpkgs.nixlore.dev>
-References: <454366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.ecdsa: mark insecure
+Date: Thu, 23 Oct 2025 00:13:46 +0000
+Message-ID: <454346.merged.1761178426@nixpkgs.nixlore.dev>
+In-Reply-To: <454346@nixpkgs.nixlore.dev>
+References: <454346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454366#issuecomment-3434585174
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454346
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We are fine with merging it into master though. Because as far as I can see new systemd is already in master.
-
-Ah, when I was looking at the PR, it wasn't there yet.
+Merged into master as 424c8636c245d37a95bda8c826b449fc965b27d8.
