@@ -1,17 +1,16 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 4.0.9 -> 4.1.4
-Date: Thu, 23 Oct 2025 14:42:10 +0000
-Message-ID: <454921.r3370323307@nixpkgs.nixlore.dev>
-In-Reply-To: <454921@nixpkgs.nixlore.dev>
-References: <454921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndpi: 4.10 -> 4.14; netcap: 0.6.11 -> 0.7.0
+Date: Thu, 23 Oct 2025 14:42:47 +0000
+Message-ID: <454929.c3437412588@nixpkgs.nixlore.dev>
+In-Reply-To: <454929@nixpkgs.nixlore.dev>
+References: <454929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454921#pullrequestreview-3370323307
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454929#issuecomment-3437412588
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+Due to the LFS server being offline, netcap v0.6.11is no longer functional (vulnerability databases cannot be cloned)
+see https://github.com/dreadl0ck/netcap-dbs/issues/4 for more details
