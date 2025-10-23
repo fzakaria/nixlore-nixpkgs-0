@@ -1,29 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "gerwin3" <gerwin3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
-Date: Thu, 23 Oct 2025 13:19:22 +0000
-Message-ID: <445668.rc2455113067@nixpkgs.nixlore.dev>
-In-Reply-To: <445668.rc2374294779@nixpkgs.nixlore.dev>
-References: <445668@nixpkgs.nixlore.dev> <445668.rc2374294779@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.nsight_systems: nsys-ui: No such file or directory
+Date: Thu, 23 Oct 2025 13:25:12 +0000
+Message-ID: <445783.c3436974859@nixpkgs.nixlore.dev>
+In-Reply-To: <445783@nixpkgs.nixlore.dev>
+References: <445783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#discussion_r2455113067
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445783#issuecomment-3436974859
+X-GitHub-Login: gerwin3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -1240,22 +1246,19 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-> [...]
-> -                    # into the bootstrap. This means that there are no man pages in darwin.binutils, but they are still
-> -                    # available from llvm-manpages, ld64, and cctools.
-> -                    // {
-> -                      inherit (super."llvmPackages_${llvmVersion}") llvm-manpages;
-> -                    }
-> -                    // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
-> -                      inherit (prevStage.llvmPackages) clang;
-> -                    }
-
-Yay! Down to zero rebuilds now.
-
-stdenv mess to get it there was not fun, thanks for helping out.
+cc @ConnorBaker @samuela @SomeoneSerge (should have done this under notify maintainers in the original issue I think)
