@@ -1,53 +1,55 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] melonDS: 1.0-unstable-2025-08-10 -> 1.0-unstable-2025-10-13; melonDS: fix build with Qt 6.10
-Date: Thu, 23 Oct 2025 16:05:31 +0000
-Message-ID: <454953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] melonDS: 1.0-unstable-2025-08-10 -> 1.0-unstable-2025-10-13
+Date: Thu, 23 Oct 2025 16:05:32 +0000
+Message-ID: <454953.patch.b48f55f989d9@nixpkgs.nixlore.dev>
+In-Reply-To: <454953@nixpkgs.nixlore.dev>
+References: <454953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454953/commits/b48f55f989d9ef010e27ec9a201ddf5c06c414bd
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/melonDS/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454953
-base-commit: 5d2b7c7fdca6c11c2b3bece95a501852035e57c8
+diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
+index dd612f49c779..831f12648b4e 100644
+--- a/pkgs/by-name/me/melonDS/package.nix
++++ b/pkgs/by-name/me/melonDS/package.nix
+@@ -5,6 +5,7 @@
+   enet,
+   extra-cmake-modules,
+   fetchFromGitHub,
++  faad2,
+   libGL,
+   libarchive,
+   libpcap,
+@@ -28,13 +29,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "melonDS";
+-  version = "1.0-unstable-2025-08-10";
++  version = "1.0-unstable-2025-10-13";
+ 
+   src = fetchFromGitHub {
+     owner = "melonDS-emu";
+     repo = "melonDS";
+-    rev = "f9e46fdc29f8e55aca6bc121c424890faee2e51d";
+-    hash = "sha256-g5TVvnCoWQej9v2aii5klx7gRzUrokiwy0By0G3LkiI=";
++    rev = "91ab68090c0aa588aabaeaa5e2c62564fd661ccc";
++    hash = "sha256-04Wr7xUwz6Q9JDiEfTQh6Vx5q71dFVI9rScIpt6ywGY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
+     enet
++    faad2
+     libarchive
+     libslirp
+     libGL
