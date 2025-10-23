@@ -1,22 +1,25 @@
-From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
-Date: Thu, 23 Oct 2025 08:10:12 +0000
-Message-ID: <454551.rc2454287150@nixpkgs.nixlore.dev>
-In-Reply-To: <454551.rc2454098474@nixpkgs.nixlore.dev>
-References: <454551@nixpkgs.nixlore.dev> <454551.rc2454098474@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 08:41:54 +0000
+Message-ID: <454551.r3368839571@nixpkgs.nixlore.dev>
+In-Reply-To: <454551@nixpkgs.nixlore.dev>
+References: <454551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454287150
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#pullrequestreview-3368839571
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -240,6 +240,7 @@
->    ./programs/iay.nix
->    ./programs/iftop.nix
->    ./programs/iio-hyprland.nix
-> +  ./programs/iio-niri.nix
+Approved.
 
-Resolved in [207f23b](https://github.com/NixOS/nixpkgs/pull/454551/commits/207f23bf08f0c30c0f30ae9054c2a6014b08d2aa)
+Built a machine with 
+
+```nix
+nix-repl> :b (lib.nixosSystem { system = "x86_64-linux"; modules = [{ boot.isContainer = true; services.iio-niri.enable = true; }]; }).config.system.build.toplevel
+```
+
+And inspected the system units, looks good :+1:
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
