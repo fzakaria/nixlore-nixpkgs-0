@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nebula-lighthouse-service: init at 2.0.0
-Date: Thu, 23 Oct 2025 15:41:21 +0000
-Message-ID: <454855.c3437719503@nixpkgs.nixlore.dev>
-In-Reply-To: <454855@nixpkgs.nixlore.dev>
-References: <454855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tart: 2.28.6 -> 2.30.0
+Date: Thu, 23 Oct 2025 15:41:23 +0000
+Message-ID: <454930.c3437719580@nixpkgs.nixlore.dev>
+In-Reply-To: <454930@nixpkgs.nixlore.dev>
+References: <454930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454855#issuecomment-3437719503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454930#issuecomment-3437719580
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,34 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454855`
-Commit: [`3d69d3f76dcf037df693114d3dcbc42cb361fdb7`](https://github.com/NixOS/nixpkgs/commit/3d69d3f76dcf037df693114d3dcbc42cb361fdb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d69d3f76dcf037df693114d3dcbc42cb361fdb7..pull/454855/head))
-Merge: [`1cf6d060e3ffc617f3264e2f36d2f8f8849404a7`](https://github.com/NixOS/nixpkgs/commit/1cf6d060e3ffc617f3264e2f36d2f8f8849404a7)
+Command: `nixpkgs-review pr 454930`
+Commit: [`f375a68a5aeef07fb897ba4b50e819d4282cf844`](https://github.com/NixOS/nixpkgs/commit/f375a68a5aeef07fb897ba4b50e819d4282cf844) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f375a68a5aeef07fb897ba4b50e819d4282cf844..pull/454930/head))
+Merge: [`cad11833e31d98ab6e046fa8108c489f06270f39`](https://github.com/NixOS/nixpkgs/commit/cad11833e31d98ab6e046fa8108c489f06270f39)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752610468
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nebula-lighthouse-service
-- nebula-lighthouse-service.dist
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752603212
 
 ---
-### `aarch64-linux`
+### `x86_64-darwin` (sandbox = true)
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- tart
 
-  :white_check_mark: 2 packages built:
+---
+### `aarch64-darwin` (sandbox = true)
 
-- nebula-lighthouse-service
-- nebula-lighthouse-service.dist
+  :white_check_mark: 1 package built:
+
+- tart
