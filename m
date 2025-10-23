@@ -1,34 +1,43 @@
 From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] macvim: delete incorrect manpages
-Date: Thu, 23 Oct 2025 09:51:26 +0000
-Message-ID: <454837.patch.427a98e1292d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] macvim: ensure we can change install names
+Date: Thu, 23 Oct 2025 09:51:27 +0000
+Message-ID: <454837.patch.3693c2dc20c9@nixpkgs.nixlore.dev>
 In-Reply-To: <454837@nixpkgs.nixlore.dev>
 References: <454837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837/commits/427a98e1292d7cb6a1693af54b8176fb184e6cc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837/commits/3693c2dc20c98f22c05bd43130079d14bd68ad39
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't provide `eview` so we need to get rid of that manpage, and
-there's also a bad `man/man1/mvim.1` symlink that goes nowhere.
+Pass `-headerpad_max_install_names` again. This is something we used to
+do, and then the flag got removed at some point. For some reason we need
+to provide it both to configure and to Xcode.
 ---
- pkgs/applications/editors/vim/macvim.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/vim/macvim.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index a4c87e2283bd..cb6c36d51451 100644
+index cb6c36d51451..85aab70ef948 100644
 --- a/pkgs/applications/editors/vim/macvim.nix
 +++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -203,7 +203,8 @@ stdenv.mkDerivation (finalAttrs: {
-     install_name_tool -add_rpath ${ruby}/lib $exe
- 
-     # Remove manpages from tools we aren't providing
--    find $out/Applications/MacVim.app/Contents/man -name evim.1 -delete
-+    find $out/Applications/MacVim.app/Contents/man \( -name evim.1 -or -name eview.1 \) -delete
-+    rm $out/Applications/MacVim.app/Contents/man/man1/mvim.1
-   '';
- 
-   # We rely on the user's Xcode install to build. It may be located in an arbitrary place, and
+@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+     let
+       # ideally we'd recurse, but we don't need that right now
+       inputs = [ ncurses ] ++ perl.propagatedBuildInputs;
+-      ldflags = map (drv: "-L${lib.getLib drv}/lib") inputs;
++      ldflags = map (drv: "-L${lib.getLib drv}/lib") inputs ++ [ "-headerpad_max_install_names" ];
+       cppflags = map (drv: "-isystem ${lib.getDev drv}/include") inputs;
+     in
+     ''
+@@ -138,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # as the scheme seems to have the wrong default.
+     + ''
+       configureFlagsArray+=(
+-        XCODEFLAGS="-scheme MacVim -derivedDataPath $NIX_BUILD_TOP/derivedData"
++        XCODEFLAGS="-scheme MacVim -derivedDataPath $NIX_BUILD_TOP/derivedData LDFLAGS='\$(inherited) -headerpad_max_install_names' ENABLE_CODE_COVERAGE=NO"
+         --with-xcodecfg="Release"
+       )
+     '';
