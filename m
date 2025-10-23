@@ -1,122 +1,101 @@
-From: "dhirsch1138" <dhirsch1138@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lutris (mbedtls_2 dependency)
-Date: Thu, 23 Oct 2025 19:34:41 +0000
-Message-ID: <454995.c3438792725@nixpkgs.nixlore.dev>
-In-Reply-To: <454995@nixpkgs.nixlore.dev>
-References: <454995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdserve: 0.4.1 -> 0.5.0
+Date: Thu, 23 Oct 2025 19:35:22 +0000
+Message-ID: <455000.c3438795833@nixpkgs.nixlore.dev>
+In-Reply-To: <455000@nixpkgs.nixlore.dev>
+References: <455000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454995#issuecomment-3438792725
-X-GitHub-Login: dhirsch1138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455000#issuecomment-3438795833
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference : [25.05 pkgs/applications/misc/lutris/fhsenv.nix](https://github.com/NixOS/nixpkgs/blob/481cf557888e05d3128a76f14c76397b7d7cc869/pkgs/applications/misc/lutris/fhsenv.nix#L106)
-` # Dolphin
+## `nixpkgs-review` result
 
-     ...
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-      mbedtls_2    ### THIS RIGHT HERE
-`
+Command: `nixpkgs-review pr 455000`
+Commit: [`3de5254b4bdafcc8f5f7a1fd05d334c9f6b30d17`](https://github.com/NixOS/nixpkgs/commit/3de5254b4bdafcc8f5f7a1fd05d334c9f6b30d17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3de5254b4bdafcc8f5f7a1fd05d334c9f6b30d17..pull/455000/head))
+Merge: [`723011695593602746d19e6d2c61b4d645c2701b`](https://github.com/NixOS/nixpkgs/commit/723011695593602746d19e6d2c61b4d645c2701b)
 
+Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/18759418886
 
---show-trace of failed nixos-rebuild switch
+---
+### `x86_64-linux`
 
-Encountering this issue during switch attempts:
-`       … while evaluating derivation 'lutris-0.5.19-fhsenv-rootfs'
-         whose name attribute is located at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/stdenv/generic/make-derivation.nix:480:13
+  :white_check_mark: 1 package built:
 
-       … while evaluating attribute 'exportReferencesGraph' of derivation 'lutris-0.5.19-fhsenv-rootfs'
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix:214:9:
-          213|         __structuredAttrs = true;
-          214|         exportReferencesGraph.graph = lib.concatMap (p: p.paths) allPaths;
-             |         ^
-          215|         inherit
+- mdserve
 
-       … while evaluating attribute 'graph'
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix:214:9:
-          213|         __structuredAttrs = true;
-          214|         exportReferencesGraph.graph = lib.concatMap (p: p.paths) allPaths;
-             |         ^
-          215|         inherit
+---
+### `aarch64-linux`
 
-       … while evaluating list element at index 86
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix:214:9:
-          213|         __structuredAttrs = true;
-          214|         exportReferencesGraph.graph = lib.concatMap (p: p.paths) allPaths;
-             |         ^
-          215|         inherit
+  :white_check_mark: 1 package built:
 
-       … in the condition of the assert statement
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/lib/customisation.nix:401:15:
-          400|             outPath =
-          401|               assert condition;
-             |               ^
-          402|               drv.${outputName}.outPath;
+- mdserve
 
-       … while evaluating the attribute 'handled'
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/stdenv/generic/check-meta.nix:653:9:
-          652|         # or, alternatively, just output a warning message.
-          653|         handled = (
-             |         ^
-          654|           if valid == "yes" then
+---
+### `x86_64-darwin` (sandbox = true)
 
-       … from call site
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/stdenv/generic/check-meta.nix:657:14:
-          656|           else if valid == "no" then
-          657|             (handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; })
-             |              ^
-          658|           else if valid == "warn" then
+  :x: 1 package failed to build:
 
-       … while calling 'handleEvalIssue'
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/stdenv/generic/check-meta.nix:301:5:
-          300|     { meta, attrs }:
-          301|     {
-             |     ^
-          302|       reason,
+- mdserve
 
-       … while calling the 'throw' builtin
-         at /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/stdenv/generic/check-meta.nix:318:5:
-          317|     in
-          318|     handler msg;
-             |     ^
-          319|
+---
 
-       error: Package ‘mbedtls-2.28.10’ in /nix/store/58hq018zklzi0jyjfks7g4q02bckvp7j-source/pkgs/development/libraries/mbedtls/generic.nix:68 is marked as insecure, refusing to evaluate.
+Error logs: `x86_64-darwin`
 
+mdserve
+<pre>---- test_directory_mode_websocket_file_modification stdout ----
 
-       Known issues:
-        - Mbed TLS 2 is not maintained anymore. Please migrate to newer versions
+thread &#x27;test_directory_mode_websocket_file_modification&#x27; panicked at tests/integration_test.rs:667:13:
+Timeout waiting for WebSocket update after file modification
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
-       You can install it anyway by allowing this package, using the
-       following methods:
+---- test_no_404_during_editor_save_sequence stdout ----
 
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
+thread &#x27;test_no_404_during_editor_save_sequence&#x27; panicked at tests/integration_test.rs:862:5:
+Should receive reload after save
 
-            $ export NIXPKGS_ALLOW_INSECURE=1
+failures:
+    test_directory_mode_new_file_triggers_reload
+    test_directory_mode_websocket_file_modification
+    test_no_404_during_editor_save_sequence
 
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
+test result: FAILED. 21 passed; 3 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.78s
 
-       b) for `nixos-rebuild` you can add ‘mbedtls-2.28.10’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
+error: test failed, to rerun pass `--test integration_test`</pre>
 
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "mbedtls-2.28.10"
-              ];
-            }
+---
+### `aarch64-darwin` (sandbox = true)
 
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘mbedtls-2.28.10’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
+  :x: 1 package failed to build:
 
-            {
-              permittedInsecurePackages = [
-                "mbedtls-2.28.10"
-              ];
-            }
-`
+- mdserve
+
+---
+
+Error logs: `aarch64-darwin`
+
+mdserve
+<pre>
+---- test_directory_mode_new_file_triggers_reload stdout ----
+
+thread &#x27;test_directory_mode_new_file_triggers_reload&#x27; panicked at tests/integration_test.rs:703:13:
+Timeout waiting for WebSocket update after new file creation
+
+---- test_no_404_during_editor_save_sequence stdout ----
+
+thread &#x27;test_no_404_during_editor_save_sequence&#x27; panicked at tests/integration_test.rs:862:5:
+Should receive reload after save
+
+failures:
+    test_directory_mode_new_file_triggers_reload
+    test_directory_mode_websocket_file_modification
+    test_no_404_during_editor_save_sequence
+
+test result: FAILED. 21 passed; 3 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.71s
+
+error: test failed, to rerun pass `--test integration_test`</pre>
