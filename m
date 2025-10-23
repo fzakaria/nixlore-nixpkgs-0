@@ -1,74 +1,55 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caffe: fix build with cmake 4
-Date: Thu, 23 Oct 2025 23:42:32 +0000
-Message-ID: <455066.patch.366d65722acf@nixpkgs.nixlore.dev>
-In-Reply-To: <455066@nixpkgs.nixlore.dev>
-References: <455066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podofo_0_9: fix build with cmake4
+Date: Thu, 23 Oct 2025 23:45:53 +0000
+Message-ID: <455067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455066/commits/366d65722acf7c1b596d5bd00e0e81a4c3f9a38d
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455067
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../math/caffe/cmake-minimum-required.patch        | 10 ++++++++++
- pkgs/applications/science/math/caffe/default.nix   |  2 ++
- .../math/caffe/random-shuffle-includes.patch       | 14 ++++++++++++++
- 3 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/science/math/caffe/cmake-minimum-required.patch
- create mode 100644 pkgs/applications/science/math/caffe/random-shuffle-includes.patch
+- https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/pkgs/applications/science/math/caffe/cmake-minimum-required.patch b/pkgs/applications/science/math/caffe/cmake-minimum-required.patch
-new file mode 100644
-index 000000000000..218196a65a7b
---- /dev/null
-+++ b/pkgs/applications/science/math/caffe/cmake-minimum-required.patch
-@@ -0,0 +1,10 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 08f56a33..c5291fd7 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1,4 +1,4 @@
-+-cmake_minimum_required(VERSION 2.8.7)
-++cmake_minimum_required(VERSION 3.10)
-+ if(POLICY CMP0046)
-+   cmake_policy(SET CMP0046 NEW)
-+ endif()
-diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-index a022fcd8e1dd..46f792e67ec5 100644
---- a/pkgs/applications/science/math/caffe/default.nix
-+++ b/pkgs/applications/science/math/caffe/default.nix
-@@ -112,9 +112,11 @@ stdenv.mkDerivation rec {
-   propagatedBuildOutputs = [ ]; # otherwise propagates out -> bin cycle
- 
-   patches = [
-+    ./cmake-minimum-required.patch
-     ./darwin.patch
-     ./glog-cmake.patch
-     ./random-shuffle.patch
-+    ./random-shuffle-includes.patch
-     (fetchpatch {
-       name = "support-opencv4";
-       url = "https://github.com/BVLC/caffe/pull/6638/commits/0a04cc2ccd37ba36843c18fea2d5cbae6e7dd2b5.patch";
-diff --git a/pkgs/applications/science/math/caffe/random-shuffle-includes.patch b/pkgs/applications/science/math/caffe/random-shuffle-includes.patch
-new file mode 100644
-index 000000000000..bfc1f4e459e9
---- /dev/null
-+++ b/pkgs/applications/science/math/caffe/random-shuffle-includes.patch
-@@ -0,0 +1,14 @@
-+diff --git a/src/caffe/layers/hdf5_data_layer.cpp b/src/caffe/layers/hdf5_data_layer.cpp
-+index 01213691..f42e7bea 100644
-+--- a/src/caffe/layers/hdf5_data_layer.cpp
-++++ b/src/caffe/layers/hdf5_data_layer.cpp
-+@@ -6,7 +6,9 @@ TODO:
-+   :: don't forget to update hdf5_daa_layer.cu accordingly
-+ - add ability to shuffle filenames if flag is set
-+ */
-++#include <algorithm>
-+ #include <fstream>  // NOLINT(readability/streams)
-++#include <random>
-+ #include <string>
-+ #include <vector>
-+ 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/455067
+base-commit: 63d886731f737acc2c20d71ed350f3506ee37c64
