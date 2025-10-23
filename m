@@ -1,27 +1,58 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ruby_{3_1,3_2}: drop
-Date: Thu, 23 Oct 2025 00:29:29 +0000
-Message-ID: <451385.rc2453636525@nixpkgs.nixlore.dev>
-In-Reply-To: <451385.rc2453615361@nixpkgs.nixlore.dev>
-References: <451385@nixpkgs.nixlore.dev> <451385.rc2453615361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sirius: 7.8.0-unstable-2025-07-23 -> 7.9.0
+Date: Thu, 23 Oct 2025 00:42:29 +0000
+Message-ID: <451209.c3434688697@nixpkgs.nixlore.dev>
+In-Reply-To: <451209@nixpkgs.nixlore.dev>
+References: <451209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451385#discussion_r2453636525
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451209#issuecomment-3434688697
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-> @@ -217,5 +217,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      "CVE-2024-47814"
-> +      "CVE-2025-1215"
-> +      "CVE-2025-22134"
-> +      "CVE-2025-24014"
-> +      "CVE-2025-26603"
-> +      "CVE-2025-29768"
-> +      "CVE-2025-53905"
-> +      "CVE-2025-53906"
+## `nixpkgs-review` result
 
-It’s from https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:vim:vim:9.0.1897:*:*:*:*:*:*:*&resultType=records; I think I mixed up the base Vim version with the previous one. The correct list is presumably https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:vim:vim:9.1.0000:*:*:*:*:*:*:*&resultType=records, which matches CVE-2024-41957 as the starting point. Sorry about that. Fix is https://github.com/NixOS/nixpkgs/pull/454720.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 451209`
+Commit: [`433b75b5781b1f7596683919b522679e35a64ff7`](https://github.com/NixOS/nixpkgs/commit/433b75b5781b1f7596683919b522679e35a64ff7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/433b75b5781b1f7596683919b522679e35a64ff7..pull/451209/head))
+Merge: [`c9643643e4d90b7f2d3fe3b6fec518c88e6b55a9`](https://github.com/NixOS/nixpkgs/commit/c9643643e4d90b7f2d3fe3b6fec518c88e6b55a9)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/18732555011
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- cp2k
+- cp2k.dev
+- python312Packages.sirius
+- python312Packages.sirius.dev
+- python313Packages.sirius
+- python313Packages.sirius.dev
+- sirius
+- sirius.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python312Packages.sirius
+- python312Packages.sirius.dev
+- python313Packages.sirius
+- python313Packages.sirius.dev
+- sirius
+- sirius.dev
+- umpire
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
