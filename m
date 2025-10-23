@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-10-17 -> 0-unstable-2025-10-22
-Date: Thu, 23 Oct 2025 08:19:47 +0000
-Message-ID: <454719.merged.1761207587@nixpkgs.nixlore.dev>
-In-Reply-To: <454719@nixpkgs.nixlore.dev>
-References: <454719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003: 0-unstable-2025-08-26 -> 0-unstable-2025-10-21
+Date: Thu, 23 Oct 2025 08:20:03 +0000
+Message-ID: <454786.merged.1761207603@nixpkgs.nixlore.dev>
+In-Reply-To: <454786@nixpkgs.nixlore.dev>
+References: <454786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454786
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f16e83381ce1d1e19e896cb4ea5b5355a4306bd.
+Merged into master as 1a3b87aa3b85c96a19cc03c16282eddb1ddf2ab1.
