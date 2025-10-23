@@ -1,34 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_integrity-scrub:_0.6.5_=E2=86=92_0.6.6;_provide?= =?utf-8?q?_meta.mainProgram?=
-Date: Thu, 23 Oct 2025 14:33:07 +0000
-Message-ID: <454905.c3437360654@nixpkgs.nixlore.dev>
-In-Reply-To: <454905@nixpkgs.nixlore.dev>
-References: <454905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 4.6.2 -> 4.6.3
+Date: Thu, 23 Oct 2025 14:34:32 +0000
+Message-ID: <454915.c3437370238@nixpkgs.nixlore.dev>
+In-Reply-To: <454915@nixpkgs.nixlore.dev>
+References: <454915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454905#issuecomment-3437360654
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454915#issuecomment-3437370238
+X-GitHub-Login: denisfalqueto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+According to upstream, MuseScore should not be built with QT 6.10 just yet. I've built musescore locally using QT 6.10 and it openned and loaded a simple score just fine. Should we worry about that? 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 454905`
-Commit: `337378e8fc5f69e439fc353460ae4ece07978387`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- integrity-scrub
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- integrity-scrub
+https://github.com/musescore/MuseScore/pull/30691#pullrequestreview-3370169635
