@@ -1,13 +1,13 @@
-From: "onnimonni" <onnimonni@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Thu, 23 Oct 2025 13:36:04 +0000
-Message-ID: <444225.rc2455168276@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 13:45:31 +0000
+Message-ID: <444225.rc2455199301@nixpkgs.nixlore.dev>
 In-Reply-To: <444225.rc2455049178@nixpkgs.nixlore.dev>
 References: <444225@nixpkgs.nixlore.dev> <444225.rc2455049178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#discussion_r2455168276
-X-GitHub-Login: onnimonni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#discussion_r2455199301
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-```
-[0/2212 built, 16/1243/3675 copied (6978.5/37062.5 MiB), 1611.0/9286.8 MiB DL] fetching source from https:
-```
-
-Damn. I wish I would have purchased slightly bigger hard disk for my Macbook but there's still enough room for this.
+Yes, this is a big PR... I am running `nixpkgs-review` on `x86_64-linux` right now.
