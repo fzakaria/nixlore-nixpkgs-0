@@ -1,29 +1,27 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "sunworms" <sunworms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async-autotiling: init at 0.1.0
-Date: Thu, 23 Oct 2025 08:30:55 +0000
-Message-ID: <454816.rc2454341046@nixpkgs.nixlore.dev>
-In-Reply-To: <454816.patch.dc08ddd2243f@nixpkgs.nixlore.dev>
-References: <454816@nixpkgs.nixlore.dev> <454816.patch.dc08ddd2243f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.typst-preview: init at 0-unstable-2025-10-13
+Date: Thu, 23 Oct 2025 08:31:00 +0000
+Message-ID: <454810.rc2454341600@nixpkgs.nixlore.dev>
+In-Reply-To: <454810.rc2454288855@nixpkgs.nixlore.dev>
+References: <454810@nixpkgs.nixlore.dev> <454810.rc2454288855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454816#discussion_r2454341046
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454810#discussion_r2454341600
+X-GitHub-Login: sunworms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/async-autotiling/package.nix b/pkgs/by-name/as/async-autotiling/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/typst-preview/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/typst-preview/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "async-autotiling";
-> +  version = "0.1.0";
+> +    websocket
+> +    f
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Ruixi-rebirth";
-> +    repo = "async-autotiling";
-> +    rev = "v${version}";
+> +  meta = {
+> +    description = "Typst live preview minor mode for emacs";
+> +    homepage = "https://github.com/havarddj/typst-preview.el";
+> +    license = lib.licenses.unlicense;
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+i corrected it now
