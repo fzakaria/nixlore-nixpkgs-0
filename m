@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awf: drop
-Date: Thu, 23 Oct 2025 12:51:01 +0000
-Message-ID: <448332.merged.1761223861@nixpkgs.nixlore.dev>
-In-Reply-To: <448332@nixpkgs.nixlore.dev>
-References: <448332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polylith: 0.2.22 -> 0.3.30
+Date: Thu, 23 Oct 2025 12:51:04 +0000
+Message-ID: <448173.r3369784636@nixpkgs.nixlore.dev>
+In-Reply-To: <448173@nixpkgs.nixlore.dev>
+References: <448173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448332
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448173#pullrequestreview-3369784636
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81171830bdc24acd9865034e36adcffc54cdd198.
+Approved.
+
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
