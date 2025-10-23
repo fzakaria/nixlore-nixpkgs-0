@@ -1,15 +1,23 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kfactory: 1.14.4 -> 2.0.0
-Date: Thu, 23 Oct 2025 07:06:34 +0000
-Message-ID: <454694.r3368508316@nixpkgs.nixlore.dev>
-In-Reply-To: <454694@nixpkgs.nixlore.dev>
-References: <454694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] victoriametrics: 1.127.0 -> 1.128.0
+Date: Thu, 23 Oct 2025 07:08:43 +0000
+Message-ID: <454778.rc2454132745@nixpkgs.nixlore.dev>
+In-Reply-To: <454778.patch.ba492b59a3c7@nixpkgs.nixlore.dev>
+References: <454778@nixpkgs.nixlore.dev> <454778.patch.ba492b59a3c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454694#pullrequestreview-3368508316
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454778#discussion_r2454132745
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kfactory` should be updated in sync with `gdsfactor`, as the latter has a dependency on the former with tight version requirements.
+> diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+> @@ -60,7 +60,7 @@ buildGoModule (finalAttrs: {
+>  
+>      # Allow older go versions
+>      substituteInPlace go.mod \
+> -      --replace-fail "go 1.25.1" "go ${finalAttrs.passthru.go.version}"
+> +      --replace-fail "go 1.25.3" "go ${finalAttrs.passthru.go.version}"
+
+A generic sed replace for `^go.*$` or some better regex, should make it easier.
