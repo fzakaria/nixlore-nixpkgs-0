@@ -1,25 +1,25 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] python3Packages.langchain-ollama: 0.3.8 -> 1.0.0
-Date: Thu, 23 Oct 2025 21:30:21 +0000
-Message-ID: <455030.patch.f356a05f8b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] python3Packages.langchain-perplexity: 0.1.2 -> 1.0.0
+Date: Thu, 23 Oct 2025 21:30:22 +0000
+Message-ID: <455030.patch.fa0922dd7702@nixpkgs.nixlore.dev>
 In-Reply-To: <455030@nixpkgs.nixlore.dev>
 References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/f356a05f8b0771984b32ab022ffce3d91a2d3899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/fa0922dd770243fbe8b8d5fb4a18bbc5f2db5782
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-ollama/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/langchain-perplexity/default.nix  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
-index b315678abe78..93072b464538 100644
---- a/pkgs/development/python-modules/langchain-ollama/default.nix
-+++ b/pkgs/development/python-modules/langchain-ollama/default.nix
+diff --git a/pkgs/development/python-modules/langchain-perplexity/default.nix b/pkgs/development/python-modules/langchain-perplexity/default.nix
+index 9638e5aa883d..55d0109f1ad5 100644
+--- a/pkgs/development/python-modules/langchain-perplexity/default.nix
++++ b/pkgs/development/python-modules/langchain-perplexity/default.nix
 @@ -4,7 +4,7 @@
    fetchFromGitHub,
  
@@ -29,27 +29,37 @@ index b315678abe78..93072b464538 100644
  
    # dependencies
    langchain-core,
-@@ -22,20 +22,20 @@
+@@ -23,19 +23,19 @@
  
  buildPythonPackage rec {
-   pname = "langchain-ollama";
--  version = "0.3.8";
+   pname = "langchain-perplexity";
+-  version = "0.1.2";
 +  version = "1.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-ollama==${version}";
--    hash = "sha256-r6O06JHJOtMPA/FOmkr6YCT5pUnlcG9wu2Bm3Gae5Mk=";
-+    hash = "sha256-BINQYT+tLHAOKU54Cu6KP2vDg02MgkK9+XOYli8AXzs=";
+     tag = "langchain-perplexity==${version}";
+-    hash = "sha256-4KYLyhGbG8Y8cDGffE4/8OM61eAKRFTgxKDKMTQExic=";
++    hash = "sha256-RUvzV1DQqg0nK/SABBekXlhuKmMT7vHTlyxb7RVpoiI=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/ollama";
+   sourceRoot = "${src.name}/libs/partners/perplexity";
  
-   build-system = [
--    pdm-backend
-+    hatchling
-   ];
+-  build-system = [ pdm-backend ];
++  build-system = [ hatchling ];
  
-   pythonRelaxDeps = [
+   dependencies = [
+     langchain-core
+@@ -73,8 +73,8 @@ buildPythonPackage rec {
+     description = "Build LangChain applications with Perplexity";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/perplexity";
+     license = lib.licenses.mit;
+-    maintainers = [
+-      lib.maintainers.sarahec
++    maintainers = with lib.maintainers; [
++      sarahec
+     ];
+   };
+ }
