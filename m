@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.atproto: allow cryptography 46
-Date: Thu, 23 Oct 2025 17:05:04 +0000
-Message-ID: <454387.c3438136629@nixpkgs.nixlore.dev>
-In-Reply-To: <454387@nixpkgs.nixlore.dev>
-References: <454387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: 10.0.0.0 -> 10.0.2.0
+Date: Thu, 23 Oct 2025 17:06:23 +0000
+Message-ID: <454328.c3438142511@nixpkgs.nixlore.dev>
+In-Reply-To: <454328@nixpkgs.nixlore.dev>
+References: <454328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454387#issuecomment-3438136629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454328#issuecomment-3438142511
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 454387`
-Commit: [`8ca28141fae0506df41503e0e02291aead93639f`](https://github.com/NixOS/nixpkgs/commit/8ca28141fae0506df41503e0e02291aead93639f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ca28141fae0506df41503e0e02291aead93639f..pull/454387/head))
-Merge: [`f806840bf8a79b141493cd5c30ed20847307f436`](https://github.com/NixOS/nixpkgs/commit/f806840bf8a79b141493cd5c30ed20847307f436)
+Command: `nixpkgs-review pr 454328`
+Commit: [`3a506a348c44167f77caaccf02bf48174e805c7b`](https://github.com/NixOS/nixpkgs/commit/3a506a348c44167f77caaccf02bf48174e805c7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a506a348c44167f77caaccf02bf48174e805c7b..pull/454328/head))
+Merge: [`4a8003f663767f4c974de8c9e27b34264b1d7916`](https://github.com/NixOS/nixpkgs/commit/4a8003f663767f4c974de8c9e27b34264b1d7916)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752639751
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752640704
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.atproto
-- python312Packages.atproto.dist
-- python313Packages.atproto
-- python313Packages.atproto.dist
+- jruby
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.atproto
-- python312Packages.atproto.dist
-- python313Packages.atproto
-- python313Packages.atproto.dist
+- jruby
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.atproto
-- python312Packages.atproto.dist
-- python313Packages.atproto
-- python313Packages.atproto.dist
+- jruby
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.atproto
-- python312Packages.atproto.dist
-- python313Packages.atproto
-- python313Packages.atproto.dist
+- jruby
