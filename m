@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: fix build failure with Qt 6.10
-Date: Thu, 23 Oct 2025 21:01:34 +0000
-Message-ID: <454758.c3439161417@nixpkgs.nixlore.dev>
-In-Reply-To: <454758@nixpkgs.nixlore.dev>
-References: <454758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minia: fix build with cmake4
+Date: Thu, 23 Oct 2025 21:03:33 +0000
+Message-ID: <454673.r3372700214@nixpkgs.nixlore.dev>
+In-Reply-To: <454673@nixpkgs.nixlore.dev>
+References: <454673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454758#issuecomment-3439161417
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454673#pullrequestreview-3372700214
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'll apply the changes when I get a chance.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
