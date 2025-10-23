@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncer: 0.0.9 -> 0.0.10
-Date: Thu, 23 Oct 2025 03:57:16 +0000
-Message-ID: <454764.patch.ff6aa284b184@nixpkgs.nixlore.dev>
-In-Reply-To: <454764@nixpkgs.nixlore.dev>
-References: <454764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemap: 5.12 -> 5.13
+Date: Thu, 23 Oct 2025 03:59:03 +0000
+Message-ID: <454630.r3368165348@nixpkgs.nixlore.dev>
+In-Reply-To: <454630@nixpkgs.nixlore.dev>
+References: <454630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454764/commits/ff6aa284b184627430b60facd67692dff08f0fd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454630#pullrequestreview-3368165348
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/asyncer/default.nix b/pkgs/development/python-modules/asyncer/default.nix
-index daa9524cf7ea..6047204329b7 100644
---- a/pkgs/development/python-modules/asyncer/default.nix
-+++ b/pkgs/development/python-modules/asyncer/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "asyncer";
--  version = "0.0.9";
-+  version = "0.0.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastapi";
-     repo = "asyncer";
-     tag = version;
--    hash = "sha256-1M5MGaxfEfJMCfAoGorNGbRBZdvLue5lHu8DuR96mLo=";
-+    hash = "sha256-LjQOhcnCwM4Vcw+lBq6bexPYewRuhkU/R/pkDTEVHWQ=";
-   };
- 
-   build-system = [ pdm-backend ];
+Built and scanned the upstream release notes + diff for changes that would require module changes, all looks good.
+
+On a different note, we might want to fix this at some points
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-454630]$ ./results/bluemap-x86_64-linux/bin/bluemap -h
+Picked up _JAVA_OPTIONS: -Djava.util.prefs.userRoot=/home/h7x4/.config/java
+usage: java -jar
+            ./../../../../../nix/store/ap368l63b5kdw1zr0xan8h9y4zhwyjzy-Bl
+            ueMap-5.13-cli.jar [options]
+            
+...
+```
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
