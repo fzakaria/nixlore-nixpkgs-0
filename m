@@ -1,27 +1,52 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 2.6.3 -> 2.8.0
-Date: Wed, 22 Oct 2025 23:55:41 +0000
-Message-ID: <446721.rc2453602924@nixpkgs.nixlore.dev>
-In-Reply-To: <446721.rc2450249208@nixpkgs.nixlore.dev>
-References: <446721@nixpkgs.nixlore.dev> <446721.rc2450249208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.15.0 -> 7.16.0
+Date: Thu, 23 Oct 2025 00:11:04 +0000
+Message-ID: <446907.c3434615381@nixpkgs.nixlore.dev>
+In-Reply-To: <446907@nixpkgs.nixlore.dev>
+References: <446907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446721#discussion_r2453602924
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446907#issuecomment-3434615381
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-> @@ -53,282 +57,309 @@
-> [...]
->    withNetfilter ? stdenv.hostPlatform.isLinux,
->    withNetworkViewer ? stdenv.hostPlatform.isLinux,
-> +  withOtel ? true,
->    withSsl ? true,
->    withSystemdJournal ? stdenv.hostPlatform.isLinux,
->    withSystemdUnits ? stdenv.hostPlatform.isLinux,
->  }:
-> -stdenv.mkDerivation (finalAttrs: {
+## `nixpkgs-review` result
 
-I'm not meaning to prevent it. Just so it's easier to see what changed, it'd be good to have 2 commits. One commit with the changes, the other with everything formatted.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446907 --additional-package openapi-generator-cli.passthru.tests`
+Commit: `9f68527a7355427f0265b9b160c7526213ba0343`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
