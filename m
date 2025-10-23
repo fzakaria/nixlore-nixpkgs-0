@@ -1,17 +1,15 @@
-From: "loispostula" <loispostula@users.noreply.github.com>
+From: "onnimonni" <onnimonni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 1.0.26 -> 1.0.29
-Date: Thu, 23 Oct 2025 12:44:32 +0000
-Message-ID: <444258.r3369755851@nixpkgs.nixlore.dev>
-In-Reply-To: <444258@nixpkgs.nixlore.dev>
-References: <444258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
+Date: Thu, 23 Oct 2025 12:56:23 +0000
+Message-ID: <444225.c3436776091@nixpkgs.nixlore.dev>
+In-Reply-To: <444225@nixpkgs.nixlore.dev>
+References: <444225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444258#pullrequestreview-3369755851
-X-GitHub-Login: loispostula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3436776091
+X-GitHub-Login: onnimonni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: loispostula <loispostula@users.noreply.github.com>
+Git rebasing is a quite complex beast. Hopefully the claude code assisted rebasing worked properly.
