@@ -1,19 +1,15 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: fix desktop executable name
-Date: Thu, 23 Oct 2025 15:52:25 +0000
-Message-ID: <454825.r3370767143@nixpkgs.nixlore.dev>
-In-Reply-To: <454825@nixpkgs.nixlore.dev>
-References: <454825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.14.1 -> 0.14.2
+Date: Thu, 23 Oct 2025 15:53:13 +0000
+Message-ID: <454922.closed.1761234793@nixpkgs.nixlore.dev>
+In-Reply-To: <454922@nixpkgs.nixlore.dev>
+References: <454922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454825#pullrequestreview-3370767143
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454922
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for catching this.
-
-Reviewed-by: weirdrock <weirdrock@users.noreply.github.com>
+Closed without merging.
