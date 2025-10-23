@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `readOnlyPkgs` Fails Due to lib.mkIf Definition in `hardware/facter/system.nix`
-Date: Thu, 23 Oct 2025 13:41:11 +0000
-Message-ID: <454884.c3437080767@nixpkgs.nixlore.dev>
-In-Reply-To: <454884@nixpkgs.nixlore.dev>
-References: <454884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.57.0 -> 0.58.0
+Date: Thu, 23 Oct 2025 13:41:20 +0000
+Message-ID: <454875.c3437081920@nixpkgs.nixlore.dev>
+In-Reply-To: <454875@nixpkgs.nixlore.dev>
+References: <454875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454884#issuecomment-3437080767
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454875#issuecomment-3437081920
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean anything in NixOS that uses `nixpkgs.*` will break when using `readOnlyPkgs`. That doesn't sound like a bug.
+Enabled Auto Merge (#306934)
