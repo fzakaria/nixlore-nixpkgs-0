@@ -1,25 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-lts: fix check failure
-Date: Thu, 23 Oct 2025 16:02:48 +0000
-Message-ID: <454941.rc2455780736@nixpkgs.nixlore.dev>
-In-Reply-To: <454941.rc2455693964@nixpkgs.nixlore.dev>
-References: <454941@nixpkgs.nixlore.dev> <454941.rc2455693964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-vault: 7.2.0 -> 7.7.5, switch to maintained fork
+Date: Thu, 23 Oct 2025 16:03:30 +0000
+Message-ID: <454705.c3437835703@nixpkgs.nixlore.dev>
+In-Reply-To: <454705@nixpkgs.nixlore.dev>
+References: <454705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454941#discussion_r2455780736
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454705#issuecomment-3437835703
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-> @@ -8,4 +8,8 @@ import ./generic.nix {
->      "--override-filename"
->      "pkgs/by-name/fo/forgejo/lts.nix"
->    ];
-> +  patches = [
-> +    # fix ipv6 url in tests, remove > 11.0.6
-> +    ./0d9a8e3fa2cf9228290ed1a9a5767e6ba204edd7.patch
-> +  ];
+## `nixpkgs-review` result
 
-We can't leave it here if you want it fetched, since this file has nothing passed to it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 454705`
+Commit: [`c12b3eb6641be7014552e44afcee4b04a6f43e89`](https://github.com/NixOS/nixpkgs/commit/c12b3eb6641be7014552e44afcee4b04a6f43e89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c12b3eb6641be7014552e44afcee4b04a6f43e89..pull/454705/head))
+Merge: [`de8ce9d1800e7b48686dbdf6e3dc103e3c952bc4`](https://github.com/NixOS/nixpkgs/commit/de8ce9d1800e7b48686dbdf6e3dc103e3c952bc4)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752614931
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aws-vault
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aws-vault
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- aws-vault
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- aws-vault
