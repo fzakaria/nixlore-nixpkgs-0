@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: disable enableDefaultPie when !hasSharedLibraries
-Date: Thu, 23 Oct 2025 00:35:05 +0000
-Message-ID: <452791.c3434666653@nixpkgs.nixlore.dev>
-In-Reply-To: <452791@nixpkgs.nixlore.dev>
-References: <452791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacectl: 1.16.1 -> 1.17.0
+Date: Thu, 23 Oct 2025 02:22:12 +0000
+Message-ID: <453014.c3434836270@nixpkgs.nixlore.dev>
+In-Reply-To: <453014@nixpkgs.nixlore.dev>
+References: <453014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452791#issuecomment-3434666653
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453014#issuecomment-3434836270
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is that it doesn’t break on platforms that *support* shared libraries even when we’re not using them, but it does break on platforms that don’t support them at all? (But I am just guessing and have done no investigation.)
+@NixOS/nixpkgs-merge-bot merge
