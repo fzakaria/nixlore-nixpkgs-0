@@ -1,17 +1,27 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: fix build failure
-Date: Thu, 23 Oct 2025 11:46:00 +0000
-Message-ID: <454785.r3369532844@nixpkgs.nixlore.dev>
-In-Reply-To: <454785@nixpkgs.nixlore.dev>
-References: <454785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixbit: init at 0.1.5, nixos/nixbit: init module
+Date: Thu, 23 Oct 2025 11:47:04 +0000
+Message-ID: <454801.rc2454852163@nixpkgs.nixlore.dev>
+In-Reply-To: <454801.rc2454838428@nixpkgs.nixlore.dev>
+References: <454801@nixpkgs.nixlore.dev> <454801.rc2454838428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454785#pullrequestreview-3369532844
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454801#discussion_r2454852163
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/nixbit.nix b/nixos/modules/programs/nixbit.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +    repository = mkOption {
+> +      type = types.str;
+> +      default = "";
+> +      description = "Git repository URL for Nixbit";
+> +    };
+> +
+> +    forceAutostart = mkEnableOption "Force creation of autostart desktop entry when application starts";
 
-Reviewed-by: dguibert <dguibert@users.noreply.github.com>
+Thank you
