@@ -1,133 +1,100 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/31] python3Packages.langchain: 0.3.27 -> 1.0.2
-Date: Thu, 23 Oct 2025 21:30:09 +0000
-Message-ID: <455030.patch.2ad4864f83d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/31] python312Packages.langchain-openai: 0.3.28 -> 1.0.1
+Date: Thu, 23 Oct 2025 21:30:10 +0000
+Message-ID: <455030.patch.768ba4e12994@nixpkgs.nixlore.dev>
 In-Reply-To: <455030@nixpkgs.nixlore.dev>
 References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/2ad4864f83d59382530f05d77522ee268a26c3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/768ba4e129942a46df9ce5abc79e2fb1d9bfcb2f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain/default.nix      | 58 +++++--------------
- 1 file changed, 16 insertions(+), 42 deletions(-)
+ .../langchain-openai/default.nix              | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 30355d4f18cc..77e77ce0e5e7 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -5,16 +5,14 @@
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index 2e6bb2ab23fe..8d3d8fe6c6d7 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
  
    # build-system
 -  pdm-backend,
--
--  # buildInputs
--  bash,
 +  hatchling,
  
    # dependencies
-   aiohttp,
-   async-timeout,
    langchain-core,
-   langchain-text-splitters,
-+  langgraph,
-   langsmith,
-   numpy,
-   pydantic,
-@@ -44,21 +42,19 @@
+@@ -13,6 +13,7 @@
+ 
+   # tests
+   freezegun,
++  langchain,
+   langchain-tests,
+   lark,
+   pandas,
+@@ -32,19 +33,19 @@
  
  buildPythonPackage rec {
-   pname = "langchain";
--  version = "0.3.27";
-+  version = "1.0.2";
+   pname = "langchain-openai";
+-  version = "0.3.28";
++  version = "1.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain==${version}";
--    hash = "";
-+    hash = "sha256-NQra/L7OfnVyFTbGkSDcG30r8W733eAs9abII53wy4g=";
+     tag = "langchain-openai==${version}";
+-    hash = "sha256-HpAdCHxmfGJcqXArvtlYagNuEBGBjrbICIwh9nI0qMQ=";
++    hash = "sha256-lKZZw9kMV3oM7fNpVvofZJfOcyoUdqByWQmBV5MTFZo=";
    };
  
--  sourceRoot = "${src.name}/libs/langchain";
--
--  build-system = [ pdm-backend ];
-+  sourceRoot = "${src.name}/libs/langchain_v1";
+   sourceRoot = "${src.name}/libs/partners/openai";
  
--  buildInputs = [ bash ];
+-  build-system = [ pdm-backend ];
 +  build-system = [ hatchling ];
  
    pythonRelaxDeps = [
      # Each component release requests the exact latest core.
-@@ -72,6 +68,7 @@ buildPythonPackage rec {
-     aiohttp
-     langchain-core
-     langchain-text-splitters
-+    langgraph
-     langsmith
-     numpy
-     pydantic
-@@ -111,41 +108,19 @@ buildPythonPackage rec {
-     "tests/unit_tests"
-   ];
+@@ -60,6 +61,7 @@ buildPythonPackage rec {
  
-+  # All pass with sandbox=false
+   nativeCheckInputs = [
+     freezegun
++    langchain
+     langchain-tests
+     lark
+     pandas
+@@ -78,26 +80,16 @@ buildPythonPackage rec {
+ 
    disabledTests = [
--    # These tests have database access
--    "test_table_info"
--    "test_sql_database_run"
--    # These tests have network access
--    "test_socket_disabled"
--    "test_openai_agent_with_streaming"
--    "test_openai_agent_tools_agent"
--    # This test may require a specific version of langchain-community
--    "test_compatible_vectorstore_documentation"
--    # AssertionErrors
--    "test_callback_handlers"
--    "test_generic_fake_chat_model"
--    # Test is outdated
--    "test_serializable_mapping"
--    "test_person"
--    "test_aliases_hidden"
--    # AssertionError: (failed string match due to terminal control chars in output)
--    # https://github.com/langchain-ai/langchain/issues/32150
--    "test_filecallback"
-+    # Depends on shell's truncation style
-+    "test_truncation_indicator_present"
-+    # Depends on the sleep shell command
-+    "test_timeout_returns_error"
-+    # Can't see the shell session results when sandboxed
-+    "test_startup_and_shutdown_commands"
+     # These tests require network access
+-    "test__convert_dict_to_message_tool_call"
+     "test__get_encoding_model"
+-    "test_azure_openai_api_key_is_secret_string"
+-    "test_azure_openai_api_key_masked_when_passed_from_env"
+-    "test_azure_openai_api_key_masked_when_passed_via_constructor"
+-    "test_azure_openai_secrets"
+-    "test_azure_openai_uses_actual_secret_value_from_secretstr"
+-    "test_azure_serialized_secrets"
+     "test_chat_openai_get_num_tokens"
+     "test_embed_documents_with_custom_chunk_size"
+     "test_get_num_tokens_from_messages"
+     "test_get_token_ids"
+     "test_init_o1"
+-    "test_openai_get_num_tokens"
+-  ];
+ 
+-  disabledTestPaths = [
+-    # TODO recheck on next update. Langchain has been working on Pydantic errors.
+-    # ValidationError from pydantic
+-    "tests/unit_tests/chat_models/test_responses_stream.py"
++    # TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
++    # https://github.com/langchain-ai/langchain/issues/33705
++    "test_init_minimal_reasoning_effort"
    ];
  
-   disabledTestPaths = [
--    # pydantic.errors.PydanticUserError: `ConversationSummaryMemory` is not fully defined; you should define `BaseCache`, then call `ConversationSummaryMemory.model_rebuild()`.
--    "tests/unit_tests/chains/test_conversation.py"
--    # pydantic.errors.PydanticUserError: `ConversationSummaryMemory` is not fully defined; you should define `BaseCache`, then call `ConversationSummaryMemory.model_rebuild()`.
--    "tests/unit_tests/chains/test_memory.py"
--    # pydantic.errors.PydanticUserError: `ConversationSummaryBufferMemory` is not fully defined; you should define `BaseCache`, then call `ConversationSummaryBufferMemory.model_rebuild()`.
--    "tests/unit_tests/chains/test_summary_buffer_memory.py"
--    "tests/unit_tests/output_parsers/test_fix.py"
--    "tests/unit_tests/chains/test_llm_checker.py"
--    # TypeError: Can't instantiate abstract class RunnableSerializable[RetryOutputParserRetryChainInput, str] without an implementation for abstract method 'invoke'
--    "tests/unit_tests/output_parsers/test_retry.py"
--    # pydantic.errors.PydanticUserError: `LLMSummarizationCheckerChain` is not fully defined; you should define `BaseCache`, then call `LLMSummarizationCheckerChain.model_rebuild()`.
--    "tests/unit_tests/chains/test_llm_summarization_checker.py"
-+    # Their configuration tests don't place nicely with nixpkgs
-+    "tests/unit_tests/test_pytest_config.py"
-   ];
- 
-   pythonImportsCheck = [ "langchain" ];
-@@ -168,6 +143,5 @@ buildPythonPackage rec {
-       natsukium
-       sarahec
-     ];
--    mainProgram = "langchain-server";
-   };
- }
+   pythonImportsCheck = [ "langchain_openai" ];
