@@ -1,19 +1,76 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: init at 2.2.1, python3Packages.wgpu-py: 0.23.0 -> 0.25.0
-Date: Thu, 23 Oct 2025 20:51:08 +0000
-Message-ID: <448620.c3439114149@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 20:52:22 +0000
+Message-ID: <448620.c3439119134@nixpkgs.nixlore.dev>
 In-Reply-To: <448620@nixpkgs.nixlore.dev>
 References: <448620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448620#issuecomment-3439114149
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448620#issuecomment-3439119134
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unrelated note: wgpu-native doesn't seem to report its version, thus giving this log in wgpu-py:
+## `nixpkgs-review` result
 
-> Expected wgpu-native version (25, 0, 2, 2) but got (0, 0, 0).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But that has to be fixed in the wgpu-native package, so really unrelated.
+Command: `nixpkgs-review pr 448620`
+Commit: `cd6b9e73c542fe8bc503b3d8749dbece56cddfb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
