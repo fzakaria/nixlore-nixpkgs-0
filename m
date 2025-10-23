@@ -1,33 +1,30 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 0.15.10 -> 0.15.14
+Subject: [PATCH 0/1] php82Extensions.dom: fix build with libxml 2.15.0
 Date: Thu, 23 Oct 2025 12:36:42 +0000
-Message-ID: <454878@nixpkgs.nixlore.dev>
+Message-ID: <454879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454878
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454879
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sst/opencode/releases/tag/v0.15.11
-https://github.com/sst/opencode/releases/tag/v0.15.12
-https://github.com/sst/opencode/releases/tag/v0.15.13
-https://github.com/sst/opencode/releases/tag/v0.15.14
+libxml2 commit https://gitlab.gnome.org/GNOME/libxml2/-/commit/https://gitlab.gnome.org/GNOME/libxml2/commit/cdaf657ffbbab5dffa83b17c140fd68497ad82fc broke php82Extensions.dom, already fixed in newer versions.
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -54,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/454878
+GitHub: https://github.com/NixOS/nixpkgs/pull/454879
 base-commit: 2dd2b010cdcb1dda41955227a6debe40fcaaf6d1
