@@ -1,45 +1,27 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncdu: fix infinite loop on Zig 0.15.2
-Date: Thu, 23 Oct 2025 17:01:07 +0000
-Message-ID: <454965.patch.13c33dc3659c@nixpkgs.nixlore.dev>
-In-Reply-To: <454965@nixpkgs.nixlore.dev>
-References: <454965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macvim: 179 -> 181
+Date: Thu, 23 Oct 2025 17:01:26 +0000
+Message-ID: <454837.rc2456096935@nixpkgs.nixlore.dev>
+In-Reply-To: <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
+References: <454837@nixpkgs.nixlore.dev> <454837.patch.f20cb87b0a86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454965/commits/13c33dc3659cb6a73bca87232207d2d44ec01e74
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454837#discussion_r2456096935
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/ncdu/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+> @@ -191,12 +212,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      # Remove manpages from tools we aren't providing
+> -    find $out/Applications/MacVim.app/Contents/man -name evim.1 -delete
+> +    find $out/Applications/MacVim.app/Contents/man \( -name evim.1 -or -name eview.1 \) -delete
+> +    rm $out/Applications/MacVim.app/Contents/man/man1/mvim.1
+> +  ''
+> +  + optionalString stdenv.isAarch64 ''
+> +    # Resign the binary and set the linker-signed flag.
+> +    rcodesign sign --code-signature-flags linker-signed $exe
 
-diff --git a/pkgs/by-name/nc/ncdu/package.nix b/pkgs/by-name/nc/ncdu/package.nix
-index 850f03521303..ddc2ab69c617 100644
---- a/pkgs/by-name/nc/ncdu/package.nix
-+++ b/pkgs/by-name/nc/ncdu/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch2,
-   ncurses,
-   pkg-config,
-   zig_0_15,
-@@ -20,6 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-v9EJThQA7onP1ZIA6rlA8CXM3AwjgGcQXJhKPEhXv34=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # Fix infinite loop when reading config file on Zig 0.15.2
-+      url = "https://code.blicky.net/yorhel/ncdu/commit/f45224457687a55aa885aca8e7300f1fbf0af59b.patch";
-+      hash = "sha256-80Igx1MOINdeufCsNoisNo3dJ2iUTpZIxyXy/KzQ1Ng=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     zig_0_15.hook
-     installShellFiles
+Is there a reason not to use `autoSignDarwinBinariesHook` here?
