@@ -1,115 +1,61 @@
-From: "Spatchy" <Spatchy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nextcloud-client
-Date: Thu, 23 Oct 2025 10:24:40 +0000
-Message-ID: <454841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: do not define gtk_modules in darwin
+Date: Thu, 23 Oct 2025 10:25:38 +0000
+Message-ID: <454842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454841
-X-GitHub-Login: Spatchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454842
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This is causing an unnecessary dependency in libcanberra-gtk3 being added to the wrapper.
 
-- Unstable (25.11)
+Right now gtk3 derivation is broken so firefox is broken in aarch64-darwin, but even if gtk3 was working having an unnecessary dependency being added is a waste of storage.
 
-### Steps to reproduce
+This commit fixes it.
 
-`nix-build -A nextcloud-client`
+Fix #451884.
 
-### Can Hydra reproduce this build failure?
+## Things done
 
-Hydra is currently rebuilding this package.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Link to Hydra build job
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-https://hydra.nixos.org/build/310615122
-
-### Relevant log output
-
-```console
-building the system configuration...
-error: Cannot build '/nix/store/bb5xjxgcpq8iv094f0zzgn4glw3kai77-nextcloud-client-3.17.2.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/rja3y82rkg14kf3vdkxb1akdla9341kp-nextcloud-client-3.17.2
-         /nix/store/x3pxj6w295693kl1h8yy0fvrpxf76mag-nextcloud-client-3.17.2-dev
-       Last 25 log lines:
-       > -- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
-       > -- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
-       > -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
-       > -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
-       > -- Performing Test COMPILER_HAS_DEPRECATED_ATTR
-       > -- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
-       > list of plugins suffix;cfapi;xattr
-       > discovery suffix
-       > /build/source/src/libsync/vfs/suffix
-       > /build/source/src/libsync/vfs/suffix suffix
-       > -- Added vfsPlugin without tests: suffix
-       > discovery cfapi
-       > /build/source/src/libsync/vfs/cfapi
-       > /build/source/src/libsync/vfs/cfapi cfapi
-       > -- Added vfsPlugin without tests: cfapi
-       > discovery xattr
-       > /build/source/src/libsync/vfs/xattr
-       > /build/source/src/libsync/vfs/xattr xattr
-       > -- Added vfsPlugin without tests: xattr
-       > CMake Error at src/gui/CMakeLists.txt:10 (message):
-       >   Could not find GuiPrivate component of Qt.  It might be shipped as a
-       >   separate package, please check that.
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-       For full logs, run:
-         nix log /nix/store/bb5xjxgcpq8iv094f0zzgn4glw3kai77-nextcloud-client-3.17.2.drv
-error: Cannot build '/nix/store/p2cjgi6wdmaqwwf8xi7ggdqm98n2dkzp-system-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/n0s7hix96kcq28kahnbj2p72ck4vn2h9-system-path
-error: Cannot build '/nix/store/gla9zmmvjd9224jq6lnvgm12j1b39iqd-nixos-system-Crane-25.11.20251022.01f116e.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/jca5nnxpaxzrzd37h96ygxmgw1pjqmg8-nixos-system-Crane-25.11.20251022.01f116e
-Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/etc/nixos#nixosConfigurations."Crane".config.system.build.toplevel' --no-link' returned non-zero exit status 1.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.4, NixOS, 25.11 (Xantusia), 25.11.20251022.01f116e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/sqilaxdxljyalv530z1qrd1q3nd4lyxq-source`
-
-
-### Notify maintainers
-
-@Kranzes @SuperSandro2000
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/454841
+GitHub: https://github.com/NixOS/nixpkgs/pull/454842
+base-commit: 667993862518f5a890747dfe7aba2c6d0c7787ce
