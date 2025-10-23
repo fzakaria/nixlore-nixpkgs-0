@@ -1,15 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
-Date: Thu, 23 Oct 2025 08:45:47 +0000
-Message-ID: <454551.merged.1761209147@nixpkgs.nixlore.dev>
-In-Reply-To: <454551@nixpkgs.nixlore.dev>
-References: <454551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.2.4 -> 0.2.11
+Date: Thu, 23 Oct 2025 08:49:34 +0000
+Message-ID: <454497.c3435799066@nixpkgs.nixlore.dev>
+In-Reply-To: <454497@nixpkgs.nixlore.dev>
+References: <454497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454497#issuecomment-3435799066
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6044a81193cf62e144d772922004fdae5d417376.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454497`
+Commit: `9f665b4bfaf99a281cf6a8d21a3837cbe7993995`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- prek
