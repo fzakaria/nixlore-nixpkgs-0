@@ -1,55 +1,105 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vital: cleanup, add desktop item, add maintainer l1npengtul
-Date: Thu, 23 Oct 2025 12:30:59 +0000
-Message-ID: <454877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vital: cleanup, add desktop item
+Date: Thu, 23 Oct 2025 12:31:00 +0000
+Message-ID: <454877.patch.d2975943120a@nixpkgs.nixlore.dev>
+In-Reply-To: <454877@nixpkgs.nixlore.dev>
+References: <454877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454877/commits/d2975943120a5ac1fe8bd4d52119463e0c46e110
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added desktop item, and removed a `with lib;` from `meta`. Adding myself as maintainer on @PowerUser64's request.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/vital/package.nix | 38 ++++++++++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/454877
-base-commit: 2dd2b010cdcb1dda41955227a6debe40fcaaf6d1
+diff --git a/pkgs/by-name/vi/vital/package.nix b/pkgs/by-name/vi/vital/package.nix
+index e52b265c8bb7..1cf7b72c8a62 100644
+--- a/pkgs/by-name/vi/vital/package.nix
++++ b/pkgs/by-name/vi/vital/package.nix
+@@ -2,9 +2,9 @@
+   lib,
+   stdenv,
+   fetchzip,
++  fetchurl,
+   autoPatchelfHook,
+   makeBinaryWrapper,
+-
+   alsa-lib,
+   libjack2,
+   curl,
+@@ -12,8 +12,15 @@
+   libGL,
+   freetype,
+   zenity,
++  makeDesktopItem,
++  copyDesktopItems,
+ }:
+-
++let
++  icon = fetchurl {
++    url = "https://vital.audio/images/apple_touch_icon.png";
++    hash = "sha256-NZ/AQ2gjBXUPUj3ITbowD7HuxRmEDuATOWidLqLNrww=";
++  };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vital";
+   version = "1.5.5";
+@@ -24,10 +31,25 @@ stdenv.mkDerivation (finalAttrs: {
+     }/VitalInstaller.zip";
+     hash = "sha256-hCwXSUiBB0YpQ1oN6adLprwAoel6f72tBG5fEb61OCI=";
+   };
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "vital";
++      desktopName = "Vital";
++      comment = "Spectral warping wavetable synth";
++      icon = "Vital";
++      exec = "Vital";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
+     makeBinaryWrapper
++    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+@@ -46,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
++    install -Dm444 ${icon} $out/share/pixmaps/Vital.png
++
+     # copy each output to its destination (individually)
+     mkdir -p $out/{bin,lib/{clap,vst,vst3}}
+     for f in bin/Vital lib/{clap/Vital.clap,vst/Vital.so,vst3/Vital.vst3}; do
+@@ -68,15 +92,13 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Spectral warping wavetable synth";
+     homepage = "https://vital.audio/";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = with licenses; [
+-      unfree # https://vital.audio/eula/
+-    ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.unfree; # https://vital.audio/eula/
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ PowerUser64 ];
++    maintainers = with lib.maintainers; [ PowerUser64 ];
+     mainProgram = "Vital";
+   };
+ })
