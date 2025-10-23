@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmg: 5.7.3-unstable-2024-05-31 -> 5.8.0; parmmg: 1.4.0-unstable-2024-04-22 -> 1.5.0
-Date: Wed, 22 Oct 2025 21:28:15 +0000
-Message-ID: <453036.c3434263468@nixpkgs.nixlore.dev>
-In-Reply-To: <453036@nixpkgs.nixlore.dev>
-References: <453036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: disable enableDefaultPie when !hasSharedLibraries
+Date: Thu, 23 Oct 2025 00:35:05 +0000
+Message-ID: <452791.c3434666653@nixpkgs.nixlore.dev>
+In-Reply-To: <452791@nixpkgs.nixlore.dev>
+References: <452791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453036#issuecomment-3434263468
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452791#issuecomment-3434666653
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
+My guess is that it doesn’t break on platforms that *support* shared libraries even when we’re not using them, but it does break on platforms that don’t support them at all? (But I am just guessing and have done no investigation.)
