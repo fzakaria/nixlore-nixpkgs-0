@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.botocore-stubs: 1.40.73 -> 1.40.74
-Date: Thu, 23 Oct 2025 19:59:21 +0000
-Message-ID: <455010.patch.2745c9237e55@nixpkgs.nixlore.dev>
-In-Reply-To: <455010@nixpkgs.nixlore.dev>
-References: <455010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prettier: don't put anything in package root, and wrap plugins properly
+Date: Thu, 23 Oct 2025 20:01:13 +0000
+Message-ID: <454726.r3372361587@nixpkgs.nixlore.dev>
+In-Reply-To: <454726@nixpkgs.nixlore.dev>
+References: <454726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455010/commits/2745c9237e55ff2f7dba428d4818a4dc25d2f459
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454726#pullrequestreview-3372361587
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index ae2b40a8a998..703da536cb77 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.40.73";
-+  version = "1.40.74";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-i9UrmWP3DR0q4Z3CMy0X1K2oqlnBbHnDsq/LwUBdryw=";
-+    hash = "sha256-CIslnEUAEn7MM9TN6nhdUOADWyRWp5TqqCzlLLOHEQc=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Thanks for the fix, I tested it and looks good!
+
+Nit: since the plugins fix is separate from fixing the output directory structure, can you put it in a different commit?
+
+Also the PR description is messed up, maybe you forgot a closing ```?
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
