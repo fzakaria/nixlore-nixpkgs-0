@@ -1,34 +1,34 @@
 From: "Sav Tripodi" <sav@sanico.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add savtrip
-Date: Thu, 23 Oct 2025 07:25:21 +0000
-Message-ID: <454805.patch.a2d88e8b7b1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.copier: add savtrip as maintainer
+Date: Thu, 23 Oct 2025 07:25:22 +0000
+Message-ID: <454805.patch.86c3b4dc4195@nixpkgs.nixlore.dev>
 In-Reply-To: <454805@nixpkgs.nixlore.dev>
 References: <454805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454805/commits/a2d88e8b7b1a0237a484935adb1c863776d43c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454805/commits/86c3b4dc4195c60a7cece3017a1d44cb03e7962b
 X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/copier/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0948524fc6a4..d3a59e2ad27e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23072,6 +23072,11 @@
-     githubId = 99875823;
-     name = "Michael Savedra";
+diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+index ccfd20310fb3..bc0e79c3867a 100644
+--- a/pkgs/development/python-modules/copier/default.nix
++++ b/pkgs/development/python-modules/copier/default.nix
+@@ -79,7 +79,10 @@ buildPythonPackage rec {
+     homepage = "https://copier.readthedocs.io";
+     changelog = "https://github.com/copier-org/copier/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ greg ];
++    maintainers = with lib.maintainers; [
++      greg
++      savtrip
++    ];
+     mainProgram = "copier";
    };
-+  savtrip = {
-+    github = "savtrip";
-+    githubId = 42227195;
-+    name = "Sav Tripodi";
-+  };
-   savyajha = {
-     email = "savya.jha@hawkradius.com";
-     github = "savyajha";
+ }
