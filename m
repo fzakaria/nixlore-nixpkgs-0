@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchao: 0.13.0 -> 0.14.1
-Date: Thu, 23 Oct 2025 23:40:52 +0000
-Message-ID: <454442.r3373435789@nixpkgs.nixlore.dev>
-In-Reply-To: <454442@nixpkgs.nixlore.dev>
-References: <454442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scopehal-apps: build fix
+Date: Thu, 23 Oct 2025 23:42:54 +0000
+Message-ID: <454171.r3373446341@nixpkgs.nixlore.dev>
+In-Reply-To: <454171@nixpkgs.nixlore.dev>
+References: <454171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454442#pullrequestreview-3373435789
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454171#pullrequestreview-3373446341
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+line 36, 37 and 41 should ideally be inherits.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Also we should probably just drop the werror here https://github.com/ngscopeclient/scopehal-apps/blob/47ce3fbf919aacd47e4fe3fecba084a2ed808023/CMakeLists.txt#L99 to not add more and more warning ignores
