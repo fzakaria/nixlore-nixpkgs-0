@@ -1,39 +1,38 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] python3Packages.openai: 1.101.0 -> 2.6.0
-Date: Thu, 23 Oct 2025 21:29:56 +0000
-Message-ID: <455030.patch.fecbb869233e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] python3Packages.instructor: fix github tag expression
+Date: Thu, 23 Oct 2025 21:29:57 +0000
+Message-ID: <455030.patch.9fe8f07c723f@nixpkgs.nixlore.dev>
 In-Reply-To: <455030@nixpkgs.nixlore.dev>
 References: <455030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/fecbb869233e8f9711acbecc85623bd6a550c6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455030/commits/9fe8f07c723fdf28997b9a22a05ec80ab68c4971
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openai/default.nix | 4 ++--
+ pkgs/development/python-modules/instructor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index c127e68c1923..c1f9d59eea50 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -51,14 +51,14 @@
+diff --git a/pkgs/development/python-modules/instructor/default.nix b/pkgs/development/python-modules/instructor/default.nix
+index 959449e53e76..d419801f315e 100644
+--- a/pkgs/development/python-modules/instructor/default.nix
++++ b/pkgs/development/python-modules/instructor/default.nix
+@@ -33,13 +33,13 @@
  
  buildPythonPackage rec {
-   pname = "openai";
--  version = "1.101.0";
-+  version = "2.6.0";
+   pname = "instructor";
+-  version = "1.10.0";
++  version = "1.11.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "openai";
-     repo = "openai-python";
-     tag = "v${version}";
--    hash = "sha256-XCstUYM2jiq3PbNiRmLnguzQtvrGk0Ik5K0tk37bq2U=";
-+    hash = "sha256-GD9+81r0vw4n5jdpJW72cmtfqfz7zGs01YuwiziC3h4=";
+     owner = "jxnl";
+     repo = "instructor";
+-    tag = version;
++    tag = "v${version}";
+     hash = "sha256-vknPfRHyLoLo2838p/fbjrqyaBORZzLp9+fN98yVDz0=";
    };
  
-   postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';
