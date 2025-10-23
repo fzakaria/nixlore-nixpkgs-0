@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: 2.29.0 -> 2.30.1
-Date: Thu, 23 Oct 2025 19:28:32 +0000
-Message-ID: <446161.merged.1761247712@nixpkgs.nixlore.dev>
-In-Reply-To: <446161@nixpkgs.nixlore.dev>
-References: <446161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: 1.0.10 -> 1.1.0
+Date: Thu, 23 Oct 2025 19:35:17 +0000
+Message-ID: <446470.rc2456959036@nixpkgs.nixlore.dev>
+In-Reply-To: <446470.rc2418572813@nixpkgs.nixlore.dev>
+References: <446470@nixpkgs.nixlore.dev> <446470.rc2418572813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446161
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446470#discussion_r2456959036
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa25bbb2f8b0ce36cbf6d9108504543fb6ea8845.
+> diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
+> @@ -39,32 +39,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>          ]
+>        }"
+> 
+> +    # Rather than going through the build step for completions, we trigger it
+> +    # ourselves
+>      ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+>        installShellCompletion --cmd fish-lsp \
+>          --fish <($out/bin/fish-lsp complete --fish)
+
+I think the completions were actually working - I just wasn't testing correctly!
