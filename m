@@ -1,22 +1,27 @@
-From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iio-niri: init at 1.2.1
-Date: Thu, 23 Oct 2025 07:37:03 +0000
-Message-ID: <454551.rc2454206803@nixpkgs.nixlore.dev>
-In-Reply-To: <454551.rc2454098474@nixpkgs.nixlore.dev>
-References: <454551@nixpkgs.nixlore.dev> <454551.rc2454098474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fstar:_2025.08.07_=E2=86=92_2025.10.06?=
+Date: Thu, 23 Oct 2025 07:42:28 +0000
+Message-ID: <454454.c3435569843@nixpkgs.nixlore.dev>
+In-Reply-To: <454454@nixpkgs.nixlore.dev>
+References: <454454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454551#discussion_r2454206803
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454454#issuecomment-3435569843
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -240,6 +240,7 @@
->    ./programs/iay.nix
->    ./programs/iftop.nix
->    ./programs/iio-hyprland.nix
-> +  ./programs/iio-niri.nix
+## `nixpkgs-review` result
 
-Can you point me to the documentation on where to write (and how to format) that release note please?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454454`
+Commit: `bcf1dd999f32c7608f19e0b45ce0d46476dbfef3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fstar
