@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nextcloud-client
-Date: Thu, 23 Oct 2025 09:17:27 +0000
-Message-ID: <454824.closed.1761211047@nixpkgs.nixlore.dev>
-In-Reply-To: <454824@nixpkgs.nixlore.dev>
-References: <454824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsduck: 3.40-4165 -> 3.44-4676; build fixes
+Date: Thu, 23 Oct 2025 09:18:05 +0000
+Message-ID: <454832.c3435906360@nixpkgs.nixlore.dev>
+In-Reply-To: <454832@nixpkgs.nixlore.dev>
+References: <454832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#issuecomment-3435906360
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454832`
+Commit: `1ee526e83170e9a2fd6c877c36ff90066e99fa45`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
