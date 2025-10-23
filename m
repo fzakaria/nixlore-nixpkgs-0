@@ -1,15 +1,15 @@
-From: "brancz" <brancz@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] parca-agent: 0.42.0 -> 0.43.0
-Date: Thu, 23 Oct 2025 20:14:29 +0000
-Message-ID: <454988.c3438958556@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 20:14:38 +0000
+Message-ID: <454988.c3438959089@nixpkgs.nixlore.dev>
 In-Reply-To: <454988@nixpkgs.nixlore.dev>
 References: <454988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454988#issuecomment-3438958556
-X-GitHub-Login: brancz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454988#issuecomment-3438959089
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Enabled Auto Merge (#306934)
