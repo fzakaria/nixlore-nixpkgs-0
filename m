@@ -1,39 +1,27 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nginxModules.lua: 0.10.26 -> 0.10.28
-Date: Thu, 23 Oct 2025 16:34:27 +0000
-Message-ID: <454960.patch.6a0f6a042fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <454960@nixpkgs.nixlore.dev>
-References: <454960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antec-flux-pro-display: init at 1.0
+Date: Thu, 23 Oct 2025 16:36:03 +0000
+Message-ID: <454768.rc2455952847@nixpkgs.nixlore.dev>
+In-Reply-To: <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
+References: <454768@nixpkgs.nixlore.dev> <454768.patch.cc7882e92261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454960/commits/6a0f6a042fbdb24d8d1d95966e72074c40a00bde
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454768#discussion_r2455952847
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/hardware/antec.nix b/nixos/modules/hardware/antec.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ antec-flux-pro-pkg ];
+> +    services.udev.packages = [ antec-flux-pro-pkg.udev ];
+> +
+> +    systemd.services.antec-flux-pro-display = {
+> +      unitConfig = {
+> +        Description = "Antec Flux Pro Display Service";
+> +        StartLimitIntervalSec = "5";
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index ded98d770493..b7b8c50e7a21 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -384,14 +384,14 @@ let
- 
-     lua = rec {
-       name = "lua";
--      version = "0.10.26";
-+      version = "0.10.28";
- 
-       src = fetchFromGitHub {
-         name = "lua";
-         owner = "openresty";
-         repo = "lua-nginx-module";
-         rev = "v${version}";
--        hash = "sha256-007up/XncaSBimBumHpbwgB1WnkXgBe8e/q/yT6vthI=";
-+        hash = "sha256-GT1PpJWpEu5EciK4n9ZDz1gIU/ZdC/SAsIdu0niQy8o=";
-       };
- 
-       inputs = [ luajit_openresty ];
+I don't think this does what you intended. With both a sleep of 5 and a restart sec of 5, this makes sure that if the service fails, it's allowed to keep restarting forever, which is probably a bad thing.
