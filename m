@@ -1,13 +1,13 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stellarium, qt6Packages.qxlsx: fix build and migrate stellarium to pkgs/by-name
-Date: Thu, 23 Oct 2025 03:35:25 +0000
-Message-ID: <454427.rc2453835259@nixpkgs.nixlore.dev>
-In-Reply-To: <454427.patch.afed1365ffae@nixpkgs.nixlore.dev>
-References: <454427@nixpkgs.nixlore.dev> <454427.patch.afed1365ffae@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 03:47:44 +0000
+Message-ID: <454427.rc2453847162@nixpkgs.nixlore.dev>
+In-Reply-To: <454427.rc2453835259@nixpkgs.nixlore.dev>
+References: <454427@nixpkgs.nixlore.dev> <454427.rc2453835259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2453835259
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454427#discussion_r2453847162
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,9 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/QtExcel/QXlsx/commit/90d762625750c6b2c73f6cd96b633e9158aed72e.patch";
 
-```suggestion
-      url = "https://github.com/QtExcel/QXlsx/commit/90d762625750c6b2c73f6cd96b633e9158aed72e.patch?full_index=1";
-```
-Future-proofing to prevent hash mismatch of the patch if and when the repo holds more commits. See [here](https://github.com/NixOS/nixpkgs/issues/266556#issuecomment-1837651068) for more info.
+Interesting. Thank you for the review.
 
-Ah, the `hash` will require updating after the change, I’m afraid.
+I have made the change, but no hash update was required, even when setting `hash=""` and rebuilding to get an updated hash.
