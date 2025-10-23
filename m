@@ -1,13 +1,13 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixbit: init at 0.1.5, nixos/nixbit: init module
-Date: Thu, 23 Oct 2025 10:04:49 +0000
-Message-ID: <454801.c3436111983@nixpkgs.nixlore.dev>
-In-Reply-To: <454801@nixpkgs.nixlore.dev>
-References: <454801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] cachix: 1.7.9 -> 1.9.1
+Date: Thu, 23 Oct 2025 10:09:35 +0000
+Message-ID: <454831.c3436129559@nixpkgs.nixlore.dev>
+In-Reply-To: <454831@nixpkgs.nixlore.dev>
+References: <454831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454801#issuecomment-3436111983
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454831#issuecomment-3436129559
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,86 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 454801`
-Commit: `e82b6ab40a8044ce1b74c531ff57006f575d44b4`
+Command: `nixpkgs-review pr 454831`
+Commit: `f1d47ca7fa89e0bb198f9c7e6cdcb84fb134b280`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 14 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- cachix (cachix.bin, cachix.doc, haskellPackages.cachix.bin)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hercules-ci-agent
+- omnix
 
-  :white_check_mark: 1 package built:
+---
+### `aarch64-linux`
 
-- nixbit
+  :white_check_mark: 14 packages built:
+
+- cachix (cachix.bin, cachix.doc, haskellPackages.cachix.bin)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hercules-ci-agent
+- omnix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- cachix (cachix.bin, cachix.doc, haskellPackages.cachix.bin)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hercules-ci-agent
+- omnix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- cachix (cachix.bin, cachix.doc, haskellPackages.cachix.bin)
+- devenv
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix-api
+- haskellPackages.cachix-api.doc
+- haskellPackages.cachix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- hci
+- hci.doc
+- hercules-ci-agent
+- omnix
