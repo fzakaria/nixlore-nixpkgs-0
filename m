@@ -1,60 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchao: 0.13.0 -> 0.14.1
-Date: Thu, 23 Oct 2025 22:54:01 +0000
-Message-ID: <454442.c3439594033@nixpkgs.nixlore.dev>
-In-Reply-To: <454442@nixpkgs.nixlore.dev>
-References: <454442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: warn about trustedInterfaces
+Date: Thu, 23 Oct 2025 23:24:24 +0000
+Message-ID: <454518.c3439734770@nixpkgs.nixlore.dev>
+In-Reply-To: <454518@nixpkgs.nixlore.dev>
+References: <454518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454442#issuecomment-3439594033
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454518#issuecomment-3439734770
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I agree it might be annoying, but it just issues a warning and does not require immediate action on `nixos-rebuild`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tailscale still bypasses the NixOS firewall in ways which might not be expected by the user and would now require an opt-in (of sorts) so they are at least are made actively aware that their existing firewall is effectively disabled.
 
-Command: `nixpkgs-review pr 454442`
-Commit: `be5d4d6107b4e658c745b008923b58f413c0de24`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.torchao
-- python312Packages.torchao.dist
-- python313Packages.torchao
-- python313Packages.torchao.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.torchao
-- python312Packages.torchao.dist
-- python313Packages.torchao
-- python313Packages.torchao.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.torchao
-- python312Packages.torchao.dist
-- python313Packages.torchao
-- python313Packages.torchao.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.torchao
-- python312Packages.torchao.dist
-- python313Packages.torchao
-- python313Packages.torchao.dist
+*Edit: Maybe the warning could also contain a hint to the user to instead configure their firewall with ACLs. (But the ACL might not be in control of the host's user, but the network admin.)*
