@@ -1,31 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: fix build failure with Qt 6.10
-Date: Thu, 23 Oct 2025 14:01:07 +0000
-Message-ID: <454758.rc2455254378@nixpkgs.nixlore.dev>
-In-Reply-To: <454758.patch.2f9a730105bb@nixpkgs.nixlore.dev>
-References: <454758@nixpkgs.nixlore.dev> <454758.patch.2f9a730105bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcdfcxx4: fix build with cmake4
+Date: Thu, 23 Oct 2025 14:01:26 +0000
+Message-ID: <454882.c3437198882@nixpkgs.nixlore.dev>
+In-Reply-To: <454882@nixpkgs.nixlore.dev>
+References: <454882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454758#discussion_r2455254378
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454882#issuecomment-3437198882
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
-> @@ -77,6 +78,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # Remove musescore > 4.6.3
-> +    (fetchpatch2 {
-> +      url = "https://patch-diff.githubusercontent.com/raw/musescore/MuseScore/pull/30667.patch";
-> +      hash = "sha256-FY2F3UqxXI5tNmKzMWJDxZ7gbXzxDcQzd8TTi2mGvrU=";
-> +    })
-> +  ];
-> +
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-interference-size";
+## `nixpkgs-review` result
 
-I don't like this. I think it is not needed if https://github.com/musescore/MuseScore/pull/30422 is fetched too. My PR also includes the update and it now works:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- https://github.com/NixOS/nixpkgs/pull/454915
+Command: `nixpkgs-review pr 454882`
+Commit: [`427229d2cfa28b1b8b3d092b39edc0e63f2a838f`](https://github.com/NixOS/nixpkgs/commit/427229d2cfa28b1b8b3d092b39edc0e63f2a838f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/427229d2cfa28b1b8b3d092b39edc0e63f2a838f..pull/454882/head))
+Merge: [`0660c8c12405d4a116e4acf66a916466c797f51c`](https://github.com/NixOS/nixpkgs/commit/0660c8c12405d4a116e4acf66a916466c797f51c)
 
-I still made it a draft because I wish to fetch the merge commit of https://github.com/musescore/MuseScore/pull/30691 instead of `https://github.com/musescore/MuseScore/pull/30691.patch`.
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18750695776
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nco
+- netcdfcxx4
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nco
+- netcdfcxx4
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
